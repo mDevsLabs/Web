@@ -5,18 +5,22 @@ import { useConfig } from "../config"
 import { useTheme } from "../context/theme"
 import { tint } from "../theme/color"
 import { logo, monogram, palette } from "../logo"
-import { computeLogoShimmerColor, shouldAnimateTerminal } from "../ui/shimmer-wave"
+import { computeLogoRevealColor, computeLogoShimmerColor, shouldAnimateTerminal } from "../ui/shimmer-wave"
 
 export function Logo() {
   const theme = useTheme()
   const config = useConfig()
   const dimensions = useTerminalDimensions()
   const [phase, setPhase] = createSignal(0)
+  const [reveal, setReveal] = createSignal(shouldAnimateTerminal(config.data.animations) ? 0 : 1)
   const animated = () => shouldAnimateTerminal(config.data.animations)
 
   onAnimationTick(
     () => (animated() ? 65 : undefined),
-    (delta) => setPhase((prev) => (prev + delta / 3200) % 1),
+    (delta) => {
+      setPhase((prev) => (prev + delta / 3200) % 1)
+      if (reveal() < 1) setReveal((prev) => Math.min(1, prev + delta / 650))
+    },
   )
 
   const renderLine = (
@@ -33,15 +37,24 @@ export function Logo() {
       const hex = spectrum?.length ? spectrum[Math.min(colIndex, spectrum.length - 1)] : undefined
       const cellBase = hex ? RGBA.fromHex(hex) : fg
       const shadow = tint(theme.background.base, cellBase, 0.25)
+      const revealedBase = computeLogoRevealColor({
+        base: cellBase,
+        backdrop: theme.background.base,
+        col: colIndex,
+        row: rowIndex,
+        totalCols: Math.max(1, line.length),
+        revealProgress: reveal(),
+        animated: isAnimated,
+      })
       const lit =
         char === " "
-          ? cellBase
+          ? revealedBase
           : computeLogoShimmerColor({
-              base: cellBase,
+              base: revealedBase,
               col: colIndex,
               row: rowIndex,
               phase: currentPhase,
-              animated: isAnimated,
+              animated: isAnimated && reveal() >= 1,
               strength: bold ? 0.5 : 0.35,
             })
       if (char === "_") {

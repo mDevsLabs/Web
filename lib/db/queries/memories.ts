@@ -206,22 +206,8 @@ function memoryScopeConditions({
   return conditions;
 }
 
-function memoryScopeLockKey({
-  userId,
-  agentId,
-  projectId,
-}: {
-  userId: string;
-  agentId?: string | null;
-  projectId?: string | null;
-}): string {
-  if (agentId) {
-    return `memory:${userId}:agent:${agentId}`;
-  }
-  if (projectId) {
-    return `memory:${userId}:project:${projectId}`;
-  }
-  return `memory:${userId}:global`;
+function userMemoryLockKey(userId: string): string {
+  return `memory-user:${userId}`;
 }
 
 export type CreateMemoryWithinLimitOutcome =
@@ -229,15 +215,39 @@ export type CreateMemoryWithinLimitOutcome =
   | { status: "limit_reached" }
   | { status: "empty_content" };
 
+export type ImportMemoryItemInput = {
+  agentId?: string | null;
+  content: string;
+  isEnabled?: boolean;
+  isImportant?: boolean;
+  projectId?: string | null;
+  tags?: string[];
+};
+
+export type ImportMemoriesWithinLimitOutcome =
+  | {
+      currentCount: number;
+      inserted: (typeof userMemory.$inferSelect)[];
+      skippedCount: number;
+      status: "imported";
+      totalRemaining: number;
+    }
+  | {
+      currentCount: number;
+      remainingSlots: number;
+      requestedCount: number;
+      status: "limit_reached";
+    };
+
 /**
  * Crée une mémoire SI le plafond de sa portée n'est pas atteint, en une seule
  * transaction.
  *
  * Lire le compte puis insérer dans deux requêtes séparées laissait une fenêtre
  * de course : deux appels simultanés lisaient le même compteur et dépassaient
- * le plafond (CWE-362). Le verrou consultatif transactionnel sérialise les
- * créations d'une même portée ; il est libéré automatiquement au commit ou au
- * rollback, donc un échec ne bloque jamais la portée.
+ * le plafond (CWE-362). Le verrou consultatif transactionnel par utilisateur
+ * sérialise les créations et imports d'un même compte ; il est libéré
+ * automatiquement au commit ou au rollback.
  */
 export async function createMemoryWithinLimit({
   userId,
@@ -263,10 +273,10 @@ export async function createMemoryWithinLimit({
     return { status: "empty_content" };
   }
   const database = await getDb();
-  const scopeKey = memoryScopeLockKey({ agentId, projectId, userId });
+  const lockKey = userMemoryLockKey(userId);
   return database.transaction(async (tx) => {
     await tx.execute(
-      sql`SELECT pg_advisory_xact_lock(hashtext(${scopeKey})::bigint)`
+      sql`SELECT pg_advisory_xact_lock(hashtext(${lockKey})::bigint)`
     );
     const [current] = await tx
       .select({ value: count() })
@@ -291,6 +301,119 @@ export async function createMemoryWithinLimit({
       return { status: "limit_reached" as const };
     }
     return { memory: created, status: "created" as const };
+  });
+}
+
+/**
+ * Importe un lot de mémoires de façon atomique sous verrou consultatif
+ * transactionnel par utilisateur (`pg_advisory_xact_lock`).
+ *
+ * Sérialise les imports concurrents et garantit qu'un lot ne peut jamais
+ * dépasser le plafond du forfait : le comptage, le dédoublonnage et l'insertion
+ * s'exécutent dans la même transaction avec refus complet si la capacité
+ * restante est insuffisante.
+ */
+export async function importMemoriesWithinLimit({
+  items,
+  limit,
+  userId,
+}: {
+  items: readonly ImportMemoryItemInput[];
+  limit: number;
+  userId: string;
+}): Promise<ImportMemoriesWithinLimitOutcome> {
+  const database = await getDb();
+  const lockKey = userMemoryLockKey(userId);
+
+  return database.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtext(${lockKey})::bigint)`
+    );
+
+    const existing = await tx
+      .select({ content: userMemory.content })
+      .from(userMemory)
+      .where(eq(userMemory.userId, userId));
+
+    const currentCount = existing.length;
+    const remainingSlots = Math.max(0, limit - currentCount);
+
+    if (remainingSlots === 0) {
+      return {
+        currentCount,
+        remainingSlots: 0,
+        requestedCount: items.length,
+        status: "limit_reached" as const,
+      };
+    }
+
+    const existingContents = new Set(
+      existing.map((m) => m.content.toLowerCase().trim())
+    );
+
+    const toInsert: Array<{
+      agentId: string | null;
+      content: string;
+      isEnabled: boolean;
+      isImportant: boolean;
+      projectId: string | null;
+      tags: string[];
+      userId: string;
+    }> = [];
+    let skippedCount = 0;
+
+    for (const item of items) {
+      const cleanContent = sanitizeMemoryContent(item.content);
+      if (!cleanContent) {
+        continue;
+      }
+
+      const normalizedKey = cleanContent.toLowerCase();
+      if (existingContents.has(normalizedKey)) {
+        skippedCount += 1;
+        continue;
+      }
+
+      existingContents.add(normalizedKey);
+      toInsert.push({
+        agentId: item.agentId ?? null,
+        content: cleanContent,
+        isEnabled: item.isEnabled ?? true,
+        isImportant: item.isImportant ?? false,
+        projectId: item.projectId ?? null,
+        tags: item.tags ?? [],
+        userId,
+      });
+    }
+
+    if (toInsert.length > remainingSlots) {
+      return {
+        currentCount,
+        remainingSlots,
+        requestedCount: toInsert.length,
+        status: "limit_reached" as const,
+      };
+    }
+
+    if (toInsert.length === 0) {
+      return {
+        currentCount,
+        inserted: [],
+        skippedCount,
+        status: "imported" as const,
+        totalRemaining: remainingSlots,
+      };
+    }
+
+    const inserted = await tx.insert(userMemory).values(toInsert).returning();
+
+    return {
+      currentCount,
+      inserted,
+      skippedCount,
+      status: "imported" as const,
+      totalRemaining: Math.max(0, limit - (currentCount + inserted.length)),
+    };
   });
 }
 

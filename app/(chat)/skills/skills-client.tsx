@@ -254,11 +254,18 @@ export default function SkillsClient({
   // Épinglage rapide
   const handleTogglePin = async (s: Skill) => {
     try {
-      await fetch(`/api/skills/${s.id}`, {
+      const res = await fetch(`/api/skills/${s.id}`, {
         body: JSON.stringify({ togglePin: true }),
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
       });
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as {
+          message?: string;
+        };
+        toast.error(err.message ?? "Impossible de modifier l'épinglage");
+        return;
+      }
       toast.success(
         s.pinned
           ? `Skill "${s.name}" désépinglé`
@@ -395,7 +402,7 @@ export default function SkillsClient({
       className={
         embedded
           ? "flex w-full flex-col text-foreground"
-          : "flex flex-col min-h-screen bg-background text-foreground"
+          : "flex flex-col min-h-dvh bg-background text-foreground"
       }
     >
       {/* Boutons portés dans la rangée globale de la page Outils */}
@@ -415,28 +422,44 @@ export default function SkillsClient({
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem
                     onClick={() =>
-                      window.open("/api/skills/export?format=json", "_blank")
+                      window.open(
+                        "/api/skills/export?format=json",
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
                     }
                   >
                     Skills JSON
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() =>
-                      window.open("/api/skills/export?format=csv", "_blank")
+                      window.open(
+                        "/api/skills/export?format=csv",
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
                     }
                   >
                     Skills CSV
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() =>
-                      window.open("/api/skills/export?format=md", "_blank")
+                      window.open(
+                        "/api/skills/export?format=md",
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
                     }
                   >
                     Skills MD
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() =>
-                      window.open("/api/skills/export?format=txt", "_blank")
+                      window.open(
+                        "/api/skills/export?format=txt",
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
                     }
                   >
                     Skills TXT
@@ -506,28 +529,44 @@ export default function SkillsClient({
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem
                     onClick={() =>
-                      window.open("/api/skills/export?format=json", "_blank")
+                      window.open(
+                        "/api/skills/export?format=json",
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
                     }
                   >
                     Skills JSON
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() =>
-                      window.open("/api/skills/export?format=csv", "_blank")
+                      window.open(
+                        "/api/skills/export?format=csv",
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
                     }
                   >
                     Skills CSV
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() =>
-                      window.open("/api/skills/export?format=md", "_blank")
+                      window.open(
+                        "/api/skills/export?format=md",
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
                     }
                   >
                     Skills MD
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() =>
-                      window.open("/api/skills/export?format=txt", "_blank")
+                      window.open(
+                        "/api/skills/export?format=txt",
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
                     }
                   >
                     Skills TXT

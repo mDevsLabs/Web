@@ -20,34 +20,84 @@ import {
   MESSAGE_MAINTENANCE_API,
 } from "./lib/maintenance/maintenance-policy";
 import { getMaintenanceState } from "./lib/maintenance/maintenance-service";
+import { estMusiquePublique } from "./lib/music/public-policy";
 import { estPagePublique } from "./lib/pages/public-policy";
 import {
   buildContentSecurityPolicy,
   generateCspNonce,
 } from "./lib/security/csp";
+import { origineConfiance } from "./lib/security/origine-confiance-pure";
 import {
+  cheminSansBasePath,
+  doitAppliquerGardeCsrfProxy,
   estCheminStatiquePublic,
   estRouteApiAutonome,
+  routeAutoriseFramesAppsCommunaute,
 } from "./lib/security/proxy-policy";
+
+/** Politique CSP minimale pour les réponses API JSON (aucun document HTML). */
+const API_CONTENT_SECURITY_POLICY =
+  "default-src 'none'; frame-ancestors 'none'";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const normalizedPath = cheminSansBasePath(pathname, base);
+  const isApiPath =
+    normalizedPath === "/api" || normalizedPath.startsWith("/api/");
 
-  // CSP construite par requête : le nonce est unique, et Next.js l'applique
-  // automatiquement à ses scripts dès qu'il le lit dans l'en-tête CSP de la
-  // requête. C'est ce qui permet de retirer `'unsafe-inline'` de `script-src`.
-  const nonce = generateCspNonce();
-  const csp = buildContentSecurityPolicy({ nonce });
   const cspHeaderKey =
     process.env.CSP_REPORT_ONLY === "1"
       ? "Content-Security-Policy-Report-Only"
       : "Content-Security-Policy";
 
+  // Sur Vercel, `experimental.sri: { algorithm: "sha256" }` sécurise les
+  // scripts des pages publiques pré-rendues (`/site/**`, `/changelog`) par
+  // empreinte de contenu : éviter le nonce par requête et le clonage de
+  // `request.headers` sur ces routes permet au CDN Vercel de servir en
+  // `HIT`/`PRERENDER` (0 ms de Fluid Active CPU) sans réintroduire
+  // `'unsafe-inline'`. Hors Vercel (Cloudflare, dev), le nonce par requête
+  // reste appliqué.
+  const isVercelStaticSriPage =
+    process.env.VERCEL === "1" &&
+    !isApiPath &&
+    (normalizedPath === "/site" ||
+      normalizedPath.startsWith("/site/") ||
+      normalizedPath === "/changelog");
+
+  // Sur `/api/*` (JSON/flux, jamais HTML) et sur les pages vitrines SRI Vercel,
+  // inutile de générer un nonce crypto CSPRNG ni de cloner les en-têtes.
+  let cachedHtmlCsp: { csp: string; nonce: string } | null = null;
+  const getHtmlCsp = () => {
+    if (!cachedHtmlCsp) {
+      const nonce = generateCspNonce();
+      cachedHtmlCsp = {
+        csp: buildContentSecurityPolicy({
+          allowCommunityAppFrames:
+            routeAutoriseFramesAppsCommunaute(normalizedPath),
+          nonce,
+        }),
+        nonce,
+      };
+    }
+    return cachedHtmlCsp;
+  };
+
   // Toute réponse du proxy porte la politique. Les documents rendus y gagnent
   // aussi le nonce côté REQUÊTE : c'est ce que Next.js lit pour estampiller
   // ses scripts inline.
   const continueWithCsp = () => {
+    if (isApiPath) {
+      const response = NextResponse.next();
+      response.headers.set(cspHeaderKey, API_CONTENT_SECURITY_POLICY);
+      return response;
+    }
+    if (isVercelStaticSriPage) {
+      const response = NextResponse.next();
+      response.headers.set(cspHeaderKey, buildContentSecurityPolicy());
+      return response;
+    }
+    const { csp, nonce } = getHtmlCsp();
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("Content-Security-Policy", csp);
     requestHeaders.set("x-nonce", nonce);
@@ -59,7 +109,14 @@ export async function proxy(request: NextRequest) {
   };
 
   const withCsp = <T extends Response>(response: T): T => {
-    response.headers.set(cspHeaderKey, csp);
+    response.headers.set(
+      cspHeaderKey,
+      isApiPath
+        ? API_CONTENT_SECURITY_POLICY
+        : isVercelStaticSriPage
+          ? buildContentSecurityPolicy()
+          : getHtmlCsp().csp
+    );
     return response;
   };
 
@@ -71,6 +128,37 @@ export async function proxy(request: NextRequest) {
 
   if (pathname === "/ping" || pathname === "/ping/") {
     return withCsp(new Response("pong", { status: 200 }));
+  }
+
+  // Garde CSRF centralisée pour toutes les mutations `/api/*` non exemptées
+  // (évaluée avant maintenance, DB ou handler : 0 requête base sur CSRF rejeté).
+  if (isApiPath) {
+    const hasBearerAuthorization = /^bearer\s+\S+/i.test(
+      request.headers.get("authorization") ?? ""
+    );
+    const hasSessionCookie = MAI_SESSION_COOKIE_NAMES.some((name) =>
+      Boolean(request.cookies.get(name)?.value)
+    );
+    if (
+      doitAppliquerGardeCsrfProxy({
+        hasBearerAuthorization,
+        hasSessionCookie,
+        method: request.method,
+        normalizedPath,
+      }) &&
+      !origineConfiance(request)
+    ) {
+      return withCsp(
+        NextResponse.json(
+          {
+            code: "access_denied",
+            message: "Origine de la requête non autorisée.",
+            status: API_ERROR_STATUS.access_denied,
+          },
+          { status: API_ERROR_STATUS.access_denied }
+        )
+      );
+    }
   }
 
   // Exemptions avant toute lecture de maintenance (NEON) :
@@ -100,7 +188,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // ─────────────────────────────────────────────
-  // 🔒 VÉRIFICATION DE LA PÉRIODE DE MAINTENANCE
+  // VÉRIFICATION DE LA PÉRIODE DE MAINTENANCE
   // ─────────────────────────────────────────────
   const isMaintenancePage = estPageMaintenance(pathname, base);
 
@@ -113,8 +201,19 @@ export async function proxy(request: NextRequest) {
     const isBypassed = isMaintenanceBypassValid(
       bypassToken,
       activeMaintenance.id,
-      activeMaintenance.accessCode
+      activeMaintenance.accessCode,
+      activeMaintenance.bypassId
     );
+
+    if (isBypassed && isMaintenancePage) {
+      // L'accès est déjà déverrouillé pour cette maintenance : rediriger vers
+      // l'application au lieu de réafficher la page de maintenance.
+      const redirectResponse = NextResponse.redirect(
+        new URL(`${base}/`, request.url)
+      );
+      redirectResponse.headers.set("Cache-Control", "no-store, private");
+      return withCsp(redirectResponse);
+    }
 
     // Si la maintenance est active, non bypassée et que la route n'est pas exemptée :
     if (!isBypassed && !estExempteDeMaintenance(pathname, base)) {
@@ -149,14 +248,23 @@ export async function proxy(request: NextRequest) {
       }
 
       // Toute tentative de navigation vers n'importe quelle URL est redirigée vers /maintenance
-      return withCsp(
-        NextResponse.redirect(new URL(`${base}/maintenance`, request.url))
-      );
+      // (sans mise en cache afin d'éviter toute boucle après la fin de maintenance).
+      if (!isMaintenancePage) {
+        const redirectResponse = NextResponse.redirect(
+          new URL(`${base}/maintenance`, request.url)
+        );
+        redirectResponse.headers.set("Cache-Control", "no-store, private");
+        return withCsp(redirectResponse);
+      }
     }
   } else if (isMaintenancePage) {
     // Si aucune maintenance n'est en cours et que l'utilisateur tente d'aller sur /maintenance,
-    // on le redirige vers l'accueil.
-    return withCsp(NextResponse.redirect(new URL(`${base}/`, request.url)));
+    // on le redirige vers l'accueil sans mise en cache de la redirection.
+    const redirectResponse = NextResponse.redirect(
+      new URL(`${base}/`, request.url)
+    );
+    redirectResponse.headers.set("Cache-Control", "no-store, private");
+    return withCsp(redirectResponse);
   }
 
   // La page de maintenance est exemptée du blocage ci-dessus : une fois atteinte
@@ -172,18 +280,18 @@ export async function proxy(request: NextRequest) {
     return continueWithCsp();
   }
 
-  // Page partagée ou conversation publique : lisible sans session uniquement
-  // sur `/p/<jeton>` ou `/c/<jeton>`. Toute autre variante retombe dans l'auth.
-  if (estPagePublique(pathname, base) || estChatPublic(pathname, base)) {
+  // Page partagée, conversation publique ou playlist Music partagée :
+  // lisibles sans session uniquement sur `/p/<jeton>`, `/c/<jeton>` ou `/music/share/<jeton>`.
+  if (
+    estPagePublique(pathname, base) ||
+    estChatPublic(pathname, base) ||
+    estMusiquePublique(pathname, base)
+  ) {
     return continueWithCsp();
   }
 
-  // Le site officiel et portail vitrine (/site) est public par défaut.
-  // Seul l'espace de gestion de compte (/site/account) exige une authentification.
-  if (
-    pathname === "/site" ||
-    (pathname.startsWith("/site/") && !pathname.startsWith("/site/account"))
-  ) {
+  // Le site officiel et portail vitrine (/site) est public.
+  if (pathname === "/site" || pathname.startsWith("/site/")) {
     return continueWithCsp();
   }
 
@@ -204,8 +312,6 @@ export async function proxy(request: NextRequest) {
   // Elles ne requièrent pas de cookie de session navigateur. La liste et la
   // normalisation du basePath vivent dans lib/security/proxy-policy.ts, module pur
   // dont la frontière d'authentification est testable sans runtime Next.
-  // `/api/site/v1/devices` est explicitement exclu de l'exemption : ce relais
-  // ne sert que la session du porteur, le cookie y est donc requis dès ici.
   if (estRouteApiAutonome(pathname, process.env.NEXT_PUBLIC_BASE_PATH ?? "")) {
     return continueWithCsp();
   }
@@ -219,9 +325,7 @@ export async function proxy(request: NextRequest) {
   // Bypass limité aux assets réellement statiques, identifiés par leur
   // RÉPERTOIRE de publication — jamais par l'extension du chemin. L'ancienne
   // règle exemptait tout chemin hors `/api/` finissant par `.png` : une route
-  // dynamique comme `/chat/mon-id.png` traversait le proxy sans session. Les
-  // artefacts Blackline restent exemptés : ce sont des fichiers servis avec un
-  // cache long, qu'une expiration de cookie rendrait inutilisables.
+  // dynamique comme `/chat/mon-id.png` traversait le proxy sans session.
   const isStaticRoute =
     estCheminStatiquePublic(pathname) || pathname === "/api/app-version";
 
@@ -306,6 +410,6 @@ export const config = {
     // Aucune exemption par EXTENSION : une route applicative nommée
     // `/chat/mon-id.png` doit traverser le proxy comme n'importe quelle page
     // privée. Seuls les répertoires d'assets déclarés sont exclus.
-    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|preview\\.mp4|site/logo\\.png|sitemap\\.xml|robots\\.txt|models/|blackline/|images/|icons/|demo-assets/).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|may\\.png|music\\.png|download\\.png|apple\\.png|windows\\.png|android\\.png|linux\\.png|manifest\\.webmanifest|sw\\.js|theme-init\\.js|preview\\.mp4|coder/logo\\.png|vibe/logo\\.png|music/covers/|music/[^/]+\\.mp3$|site/(?:[^/]+\\.(?:ico|png|jpg|JPG|jpeg|webp|svg)|(?:devices|mai-[^/]+|news|sounds)/)|quizzly/[^/]+\\.(?:gif|webp)$|sitemap\\.xml|robots\\.txt|models/|images/|icons/|plugins/|voice/|workers/|demo-assets/|may/avatar-(?:32|64|192|512)\\.(?:png|webp)$|may/may-(?:contente|coucou|idee|pc|recherche)\\.gif$).*)",
   ],
 };

@@ -1,8 +1,9 @@
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — REALTIME CLIENT (src/services/realtimeService.ts)
- * Connexion Server-Sent Events unique pour toute l'app : notifications,
- * messages privés, indicateur de frappe et compteurs de posts en direct.
+ * Polling adaptatif ultra-court (`GET /v1/realtime/poll`, 1 requête SQL) :
+ * remplace la boucle SSE permanente de 55 s afin de libérer Vercel Fluid
+ * Compute tout en conservant les mêmes événements et garanties côté interface.
  *
  * Les événements serveur sont rediffusés de deux façons découplées :
  *  - window CustomEvent 'vibe:realtime' (detail: { type, payload }) — générique
@@ -18,90 +19,91 @@ export type RealtimeHandler = (
   payload: RealtimePayload | null
 ) => void;
 
-const EVENT_TYPES = [
-  "connected",
-  "unread_counts",
-  "notification",
-  "dm_message",
-  "dm_typing",
-  "post_stats",
-  "dm_pin_updated",
-  "dm_message_edited",
-  "dm_message_deleted",
-  "group_updated",
-  "stream_end",
-];
-const MAX_RECONNECT_DELAY = 30_000;
+type PollResponse = {
+  events?: Array<{ id: number; payload: unknown; type: string }>;
+  notifications?: Array<Record<string, unknown> & { id?: unknown }>;
+  server_time?: string;
+  unread_counts?: {
+    unread_messages?: number;
+    unread_notifications?: number;
+  };
+};
+
+const ACTIVE_MESSAGES_POLL_MS = 6000;
+const IDLE_MESSAGES_POLL_MS = 15_000;
+const DEFAULT_POLL_MS = 30_000;
+const IDLE_DEFAULT_POLL_MS = 60_000;
+const IDLE_THRESHOLD_MS = 90_000;
+const MAX_ERROR_BACKOFF_MS = 60_000;
+const MAX_SEEN_NOTIFICATIONS = 200;
 
 class RealtimeClient {
-  private es: EventSource | null = null;
   private readonly handlers = new Set<RealtimeHandler>();
   private readonly stateListeners = new Set<(connected: boolean) => void>();
-  private reconnectDelay = 1000;
-  private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly seenNotificationIds = new Set<string>();
+  private pollTimer: ReturnType<typeof setTimeout> | null = null;
+  private activeController: AbortController | null = null;
   private currentToken: string | null = null;
   private manuallyStopped = false;
+  private connected = false;
   private visibilityListenerAttached = false;
+  private lastEventId = 0;
+  private notifSince: string | null = null;
+  private lastActivityAt = Date.now();
+  private errorBackoffMs = 4000;
 
   private readonly handleVisibilityChange = () => {
     if (typeof document === "undefined") {
       return;
     }
     if (document.hidden) {
-      // Onglet masqué : fermer le flux sans effacer le jeton afin de rouvrir
-      // automatiquement lorsque l'utilisateur revient sur l'onglet.
       this.pause();
       return;
     }
-    if (!this.manuallyStopped && this.currentToken && !this.es) {
-      this.reconnectDelay = 1000;
-      this.connect();
+    if (!this.manuallyStopped && this.currentToken) {
+      this.errorBackoffMs = 4000;
+      this.lastActivityAt = Date.now();
+      this.scheduleNextPoll(150);
     }
   };
 
   /**
-   * Ouvre (ou réutilise) la connexion SSE. Idempotent.
+   * Démarre (ou réutilise) la synchronisation adaptative. Idempotent.
    */
   start(sessionKey = "cookie-session") {
-    // `sessionKey` n'est PAS un secret : il ne sert qu'à identifier la session
-    // locale pour éviter de rouvrir un flux déjà connecté. L'identité réelle
-    // voyage dans le cookie httpOnly (`withCredentials`).
-    if (
-      !sessionKey ||
-      typeof window === "undefined" ||
-      typeof EventSource === "undefined"
-    )
+    if (!sessionKey || typeof window === "undefined") {
       return;
-    if (this.es && this.currentToken === sessionKey) return;
-    if (this.es || this.reconnectTimer) {
-      this.pause();
     }
+    if (this.currentToken === sessionKey && !this.manuallyStopped) {
+      return;
+    }
+    this.pause();
     this.currentToken = sessionKey;
     this.manuallyStopped = false;
-    this.reconnectDelay = 1000;
+    this.errorBackoffMs = 4000;
+    this.lastActivityAt = Date.now();
     this.attachVisibilityListener();
     if (typeof document !== "undefined" && document.hidden) {
       return;
     }
-    this.connect();
+    this.scheduleNextPoll(0);
   }
 
-  /** Ferme la connexion (déconnexion de l'utilisateur). */
+  /** Arrête la synchronisation (déconnexion). */
   stop() {
     this.manuallyStopped = true;
     this.detachVisibilityListener();
     this.pause();
     this.currentToken = null;
-    this.reconnectDelay = 1000;
+    this.lastEventId = 0;
+    this.notifSince = null;
+    this.seenNotificationIds.clear();
+    this.errorBackoffMs = 4000;
   }
 
-  /**
-   * Reset complet de l'état de connexion sans désabonner les composants
-   * montés. Utile au logout puis à une nouvelle session.
-   */
+  /** Reset complet sans désabonner les composants montés. */
   reset() {
     this.stop();
-    this.reconnectDelay = 1000;
   }
 
   /** Abonnement programmatique — renvoie une fonction de désabonnement. */
@@ -112,7 +114,7 @@ class RealtimeClient {
     };
   }
 
-  /** Abonnement aux changements d'état de connexion SSE. */
+  /** Abonnement aux changements d'état de connexion temps réel. */
   onStateChange(listener: (connected: boolean) => void): () => void {
     this.stateListeners.add(listener);
     return () => {
@@ -121,7 +123,24 @@ class RealtimeClient {
   }
 
   get isConnected(): boolean {
-    return this.es !== null;
+    return this.connected;
+  }
+
+  private setConnected(next: boolean) {
+    if (this.connected === next) {
+      return;
+    }
+    this.connected = next;
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("vibe:realtime_state", { detail: { connected: next } })
+      );
+    }
+    for (const listener of this.stateListeners) {
+      try {
+        listener(next);
+      } catch {}
+    }
   }
 
   private attachVisibilityListener() {
@@ -143,113 +162,172 @@ class RealtimeClient {
     this.visibilityListenerAttached = false;
   }
 
-  private notifyStateChange() {
-    const connected = this.isConnected;
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("vibe:realtime_state", { detail: { connected } })
-      );
-    }
-    for (const listener of this.stateListeners) {
-      try {
-        listener(connected);
-      } catch {}
-    }
-  }
-
   private pause() {
-    if (this.reconnectTimer) {
-      clearTimeout(this.reconnectTimer);
-      this.reconnectTimer = null;
+    if (this.pollTimer) {
+      clearTimeout(this.pollTimer);
+      this.pollTimer = null;
     }
-    if (this.es) {
-      this.es.close();
-      this.es = null;
-      this.notifyStateChange();
+    if (this.activeController) {
+      this.activeController.abort();
+      this.activeController = null;
     }
+    this.setConnected(false);
   }
 
-  private scheduleReconnect(delayMs: number) {
+  private computeNextDelayMs(): number {
+    const isMessagesPage =
+      typeof window !== "undefined" &&
+      window.location.pathname.includes("/vibe/messages");
+    const idleMs = Date.now() - this.lastActivityAt;
+    if (isMessagesPage) {
+      return idleMs < IDLE_THRESHOLD_MS
+        ? ACTIVE_MESSAGES_POLL_MS
+        : IDLE_MESSAGES_POLL_MS;
+    }
+    return idleMs < IDLE_THRESHOLD_MS ? DEFAULT_POLL_MS : IDLE_DEFAULT_POLL_MS;
+  }
+
+  private scheduleNextPoll(delayMs: number) {
     if (this.manuallyStopped || !this.currentToken) {
       return;
     }
     if (typeof document !== "undefined" && document.hidden) {
       return;
     }
-    if (this.reconnectTimer) {
-      clearTimeout(this.reconnectTimer);
+    if (this.pollTimer) {
+      clearTimeout(this.pollTimer);
     }
-    this.reconnectTimer = setTimeout(() => {
-      this.reconnectTimer = null;
-      this.connect();
+    this.pollTimer = setTimeout(() => {
+      this.pollTimer = null;
+      void this.pollOnce();
     }, delayMs);
   }
 
-  private connect() {
-    if (this.es || !this.currentToken) return;
-    if (typeof document !== "undefined" && document.hidden) return;
-    try {
-      const url = `${API_BASE}/v1/realtime/stream`;
-      const es = new EventSource(url, { withCredentials: true });
-      this.es = es;
-      this.notifyStateChange();
+  private async pollOnce(): Promise<void> {
+    if (this.manuallyStopped || !this.currentToken) {
+      return;
+    }
+    if (typeof document !== "undefined" && document.hidden) {
+      return;
+    }
 
-      for (const type of EVENT_TYPES) {
-        es.addEventListener(type, (e: MessageEvent) => {
-          this.reconnectDelay = 1000;
-          if (type === "stream_end") {
-            // Fin normale côté serveur après 5 min : fermeture propre + reconnexion immédiate.
-            es.close();
-            this.es = null;
-            this.notifyStateChange();
-            this.scheduleReconnect(1000);
-            return;
-          }
-          let payload: unknown = e.data;
-          try {
-            payload = JSON.parse(String(e.data));
-          } catch {}
-          this.dispatch(type, payload);
-        });
+    const controller = new AbortController();
+    this.activeController = controller;
+
+    try {
+      const params = new URLSearchParams();
+      if (this.lastEventId > 0) {
+        params.set("last_event_id", String(this.lastEventId));
+      }
+      if (this.notifSince) {
+        params.set("notif_since", this.notifSince);
+      }
+      const queryString = params.toString();
+      const url = `${API_BASE}/v1/realtime/poll${queryString ? `?${queryString}` : ""}`;
+      const response = await fetch(url, {
+        cache: "no-store",
+        credentials: "include",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+
+      if (response.status === 401) {
+        this.setConnected(false);
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
       }
 
-      es.onerror = () => {
-        es.close();
-        this.es = null;
-        this.notifyStateChange();
-        if (this.manuallyStopped) return;
-        const delay = this.reconnectDelay;
-        this.reconnectDelay = Math.min(
-          this.reconnectDelay * 2,
-          MAX_RECONNECT_DELAY
-        );
-        this.scheduleReconnect(delay);
-      };
-    } catch {
-      if (this.manuallyStopped) return;
-      const delay = this.reconnectDelay;
-      this.reconnectDelay = Math.min(
-        this.reconnectDelay * 2,
-        MAX_RECONNECT_DELAY
+      const data = (await response.json()) as PollResponse;
+      this.errorBackoffMs = 4000;
+      this.setConnected(true);
+
+      let hadNewActivity = false;
+
+      if (Array.isArray(data.events)) {
+        for (const ev of data.events) {
+          const evId = Number(ev.id || 0);
+          if (evId > this.lastEventId) {
+            this.lastEventId = evId;
+          }
+          if (ev.type) {
+            hadNewActivity = true;
+            this.dispatch(ev.type, ev.payload ?? {});
+          }
+        }
+      }
+
+      if (Array.isArray(data.notifications)) {
+        for (const notif of data.notifications) {
+          const notifId = String(notif.id ?? "");
+          if (notifId && this.seenNotificationIds.has(notifId)) {
+            continue;
+          }
+          if (notifId) {
+            this.seenNotificationIds.add(notifId);
+            if (this.seenNotificationIds.size > MAX_SEEN_NOTIFICATIONS) {
+              const oldest = this.seenNotificationIds.values().next().value;
+              if (oldest !== undefined) {
+                this.seenNotificationIds.delete(oldest);
+              }
+            }
+          }
+          hadNewActivity = true;
+          this.dispatch("notification", notif);
+        }
+      }
+
+      if (data.unread_counts) {
+        this.dispatch("unread_counts", data.unread_counts);
+      }
+
+      if (typeof data.server_time === "string" && data.server_time) {
+        this.notifSince = data.server_time;
+      }
+
+      if (hadNewActivity) {
+        this.lastActivityAt = Date.now();
+      }
+
+      this.scheduleNextPoll(this.computeNextDelayMs());
+    } catch (err) {
+      if ((err as { name?: string })?.name === "AbortError") {
+        return;
+      }
+      this.setConnected(false);
+      if (this.manuallyStopped) {
+        return;
+      }
+      const delay = this.errorBackoffMs;
+      this.errorBackoffMs = Math.min(
+        this.errorBackoffMs * 2,
+        MAX_ERROR_BACKOFF_MS
       );
-      this.scheduleReconnect(delay);
+      this.scheduleNextPoll(delay);
+    } finally {
+      if (this.activeController === controller) {
+        this.activeController = null;
+      }
     }
   }
 
   private dispatch(type: string, payload: unknown) {
     if (type === "ping" || type === "connected") return;
-    if (type === "unread_counts") {
+    if (typeof window !== "undefined") {
+      if (type === "unread_counts") {
+        window.dispatchEvent(
+          new CustomEvent("vibe:realtime_unread", { detail: payload })
+        );
+      } else if (type === "notification") {
+        window.dispatchEvent(
+          new CustomEvent("vibe:notification_received", { detail: payload })
+        );
+      }
       window.dispatchEvent(
-        new CustomEvent("vibe:realtime_unread", { detail: payload })
-      );
-    } else if (type === "notification") {
-      window.dispatchEvent(
-        new CustomEvent("vibe:notification_received", { detail: payload })
+        new CustomEvent("vibe:realtime", { detail: { payload, type } })
       );
     }
-    window.dispatchEvent(
-      new CustomEvent("vibe:realtime", { detail: { payload, type } })
-    );
     const record: RealtimePayload | null =
       typeof payload === "object" && payload !== null && !Array.isArray(payload)
         ? (payload as RealtimePayload)

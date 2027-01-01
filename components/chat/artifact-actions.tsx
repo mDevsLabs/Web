@@ -89,17 +89,19 @@ function PureArtifactActions({
   );
 
   if (!artifactDefinition) {
-    throw new Error("Artifact definition not found!");
+    throw new Error("Définition d'artefact introuvable !");
   }
 
   const actionContext: ArtifactActionContext = {
     content: artifact.content,
     currentVersionIndex,
+    documentId: artifact.documentId,
     handleVersionChange,
     isCurrentVersion,
     metadata,
     mode,
     setMetadata,
+    title: artifact.title,
   };
 
   return (
@@ -117,7 +119,9 @@ function PureArtifactActions({
             action={action}
             actionContext={actionContext}
             disabled={disabled}
-            isActive={mode === "diff" && action.description === "View changes"}
+            isActive={
+              mode === "diff" && action.description === "Voir les modifications"
+            }
             key={action.description}
             setIsLoading={setIsLoading}
           />

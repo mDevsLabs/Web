@@ -2,6 +2,11 @@ import { z } from "zod";
 import { scheduleMutationSchema } from "@/lib/agent/contracts";
 import { nextOccurrenceFromRule } from "@/lib/agent/scheduler/occurrence";
 import { resolveOnceDueAt } from "@/lib/agent/scheduler/once";
+import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedJson,
+} from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { enforceChatRateLimit } from "@/lib/chat/auth";
@@ -15,6 +20,7 @@ import {
   listOccurrencesByScheduleId,
   mutateAgentSchedule,
 } from "@/lib/db/agent-foundation-queries";
+import { getProjectAccess } from "@/lib/projects/access";
 
 // Mutation d'une tâche planifiée : pause, reprise, modification, suppression
 // logique — toutes protégées par la révision optimiste. Une modification de
@@ -65,7 +71,17 @@ export async function PATCH(
 
   let body: unknown;
   try {
-    body = await request.json();
+    const bodyResult = await readBoundedJson(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      if (bodyResult.reason === "too_large") {
+        return payloadTooLargeResponse();
+      }
+      throw new SyntaxError("Corps JSON invalide.");
+    }
+    body = bodyResult.data;
   } catch {
     return errorResponse("invalid_request", { message: "Requête invalide." });
   }
@@ -85,9 +101,21 @@ export async function PATCH(
 
   const { expectedRevision, mutation } = parsed.data;
 
-  // Modification : recalcul de la prochaine échéance si la règle change.
+  // Modification : validation d'accès au projet (R-04a, fail-closed, même
+  // réponse que la création pour éviter tout oracle d'existence) puis recalcul
+  // de la prochaine échéance si la règle change.
   let patch: Record<string, unknown> = {};
   if (mutation.action === "update") {
+    if (mutation.patch.projectId) {
+      const projectAccess = await getProjectAccess({
+        projectId: mutation.patch.projectId,
+        userEmail: user.email,
+        userId,
+      });
+      if (!projectAccess) {
+        return errorResponse("not_found", { message: "Projet introuvable." });
+      }
+    }
     patch = { ...mutation.patch };
     if (mutation.patch.rule || mutation.patch.timezone) {
       const rule = mutation.patch.rule ?? existing.rule;

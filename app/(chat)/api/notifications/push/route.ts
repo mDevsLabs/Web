@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { readBoundedBody } from "@/lib/api/bounded-body";
+import {
+  BODY_LIMITS,
+  readBoundedBody,
+  readBoundedJsonBody,
+} from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import {
@@ -11,6 +15,7 @@ import {
 } from "@/lib/notifications/push";
 import { validatePushSubscriptionInput } from "@/lib/notifications/push-crypto";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
+import { validateAndResolveUrl } from "@/lib/web/ssrf";
 
 /**
  * Gestion des souscriptions Web Push de l'utilisateur connecté.
@@ -54,7 +59,7 @@ export async function POST(request: Request) {
 
   if (!isWebPushConfigured()) {
     return errorResponse("service_unavailable", {
-      message: "Le service Web Push n'est pas configuré sur cette instance.",
+      message: "Les notifications push sont momentanément indisponibles.",
       status: 503,
     });
   }
@@ -85,6 +90,22 @@ export async function POST(request: Request) {
     });
   }
 
+  // Résolution DNS immédiate à l'enregistrement : refuse tout nom public qui
+  // pointe vers une adresse interne/privée/boucle locale (anti-SSRF).
+  const resolvedEndpoint = await validateAndResolveUrl(
+    validation.subscription.endpoint
+  );
+  if (
+    resolvedEndpoint.error !== undefined ||
+    resolvedEndpoint.host.url.protocol !== "https:"
+  ) {
+    return errorResponse("invalid_request", {
+      message:
+        "Endpoint push refusé : l'hôte ne résout pas vers une adresse HTTPS publique valide.",
+      status: 400,
+    });
+  }
+
   const saved = await savePushSubscription({
     subscription: validation.subscription,
     userAgent: request.headers.get("user-agent"),
@@ -110,7 +131,14 @@ export async function DELETE(request: Request) {
 
   let endpoint: string | undefined;
   try {
-    const body = (await request.json()) as { endpoint?: unknown };
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data as { endpoint?: unknown };
     if (typeof body?.endpoint === "string" && body.endpoint.trim()) {
       endpoint = body.endpoint.trim();
     }

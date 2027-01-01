@@ -27,6 +27,11 @@ import {
 } from "@mdevs/icons";
 import { motion } from "framer-motion";
 import React from "react";
+import {
+  MessageBubbleTail,
+  type MessageGroupPosition,
+  shouldShowMessageTail,
+} from "@/components/common/message-bubble";
 import { ProfileAvatar } from "@/components/vibe/common/ProfileAvatar";
 import {
   htmlToPlainText,
@@ -34,6 +39,10 @@ import {
   RichContent,
 } from "@/components/vibe/common/RichContent";
 import { stripUrlsFromHtml } from "@/components/vibe/common/richTextUtils";
+import {
+  REACTION_EMOJI_ICONS,
+  REACTION_EMOJI_LABELS,
+} from "@/components/vibe/messages/reaction-icons";
 import { REACTION_EMOJIS } from "@/components/vibe/messages/reactionEmojis";
 import {
   MESSAGE_BUBBLE_SHAPES,
@@ -58,6 +67,7 @@ export interface MessageItemProps {
   currentUser: { id?: string | number; username?: string } | null;
   firstUnreadId: string | null;
   formatTime: (dateStr: string) => string;
+  groupPosition?: MessageGroupPosition;
   highlightedMessageId: string | null;
   isGroupConv: boolean;
   message: DirectMessage;
@@ -128,6 +138,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
   translatingIds,
   pinnedMessages,
   formatTime,
+  groupPosition = "single",
   onSetRef,
   onToggleActionMenu,
   onCloseActionMenu,
@@ -145,6 +156,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
   onHideMessage,
 }) => {
   const navigate = useNavigate();
+  const [menuOpenDownward, setMenuOpenDownward] = React.useState(false);
 
   const isMe =
     user &&
@@ -197,6 +209,10 @@ export const MessageItem: React.FC<MessageItemProps> = ({
     Array.isArray((m as any).urgent_mentions) &&
     (m as any).urgent_mentions.length > 0;
 
+  const showTail = shouldShowMessageTail(groupPosition);
+  const isGroupStart = groupPosition === "single" || groupPosition === "first";
+  const isGroupEnd = groupPosition === "single" || groupPosition === "last";
+
   return (
     <React.Fragment key={m.id}>
       {/* Mention urgente (@tous / @user) : bandeau au-dessus du message */}
@@ -208,13 +224,13 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           </span>
         </div>
       )}
-      {/* Groupe : nom de l'expéditeur au-dessus des bulles des autres */}
-      {isGroupConv && !isMe && (
-        <span className="text-[10px] font-bold text-zinc-500 px-1 mb-0.5">
+      {/* Groupe : nom de l'expéditeur au début d'une rafale des autres */}
+      {isGroupConv && !isMe && isGroupStart && (
+        <span className="text-[10px] font-bold text-zinc-500 px-1 mb-0.5 mt-1 block">
           @{m.sender_username || "membre"}
         </span>
       )}
-      {/* Séparateur « Non lus » (style WhatsApp) */}
+      {/* Séparateur « Non lus » */}
       {isFirstUnread && (
         <div
           aria-label="Messages non lus"
@@ -228,11 +244,13 @@ export const MessageItem: React.FC<MessageItemProps> = ({
         </div>
       )}
       <div
-        className={`flex flex-col ${isMe ? "items-end" : "items-start"} relative my-1 group ${
+        className={`flex flex-col ${isMe ? "items-end" : "items-start"} relative ${
+          isGroupEnd ? "mb-1.5" : "mb-0.5"
+        } group ${
           matchesSearch ? "rounded-2xl ring-1 ring-yellow-400/60" : ""
         } ${
           highlightedMessageId === String(m.id)
-            ? "rounded-2xl ring-2 ring-sky-400/70 bg-sky-500/10 px-1"
+            ? "rounded-2xl ring-2 ring-zinc-400/70 bg-zinc-500/10 px-1"
             : ""
         } ${animationsEnabled ? "animate-messageIn" : ""}`}
         key={m.id}
@@ -314,9 +332,9 @@ export const MessageItem: React.FC<MessageItemProps> = ({
             </div>
           ) : (
             <div
-              className={`p-3 text-xs leading-relaxed relative shadow-sm min-w-[70px] ${
+              className={`px-3.5 py-2.5 text-xs leading-relaxed relative shadow-sm min-w-[48px] ${
                 isMe
-                  ? `${currentShapeConfig.meRadius} ${
+                  ? `vibe-msg-grouped-me ${currentShapeConfig.meRadius} ${
                       currentThemeConfig.id === "monochrome"
                         ? "vibe-msg-bubble-me-mono"
                         : currentThemeConfig.textColor === "light"
@@ -325,154 +343,181 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                             ? "vibe-msg-text-dark"
                             : "vibe-msg-text-adaptive"
                     } font-medium`
-                  : `${currentShapeConfig.partnerRadius} vibe-msg-bubble-partner`
+                  : `vibe-msg-grouped-partner ${currentShapeConfig.partnerRadius} vibe-msg-bubble-partner`
               }`}
+              data-group={groupPosition}
               style={
                 isMe && currentThemeConfig.id !== "monochrome"
-                  ? {
+                  ? ({
+                      "--vibe-bubble-tail-color": currentThemeConfig.tailColor,
                       background: currentThemeConfig.gradient,
                       border: currentThemeConfig.border,
-                    }
+                    } as React.CSSProperties)
                   : undefined
               }
             >
-              {/* Attribution d'un message transféré */}
-              {(m as any).forwarded_from?.username && (
-                <p className="text-[10px] font-semibold opacity-70 mb-1.5 flex items-center gap-1">
-                  <Forward className="w-3 h-3 shrink-0" />
-                  Transféré de @{(m as any).forwarded_from.username}
-                </p>
-              )}
-
-              {/* Citation du message auquel on répond */}
-              {(m as any).reply_to_content && (
-                <div
-                  className={`mb-2 p-2 rounded-xl text-left border-l-4 transition-colors ${
+              {showTail && (
+                <MessageBubbleTail
+                  className={
                     isMe
-                      ? currentThemeConfig.id === "monochrome"
-                        ? "vibe-msg-quote-me-mono"
-                        : "vibe-msg-quote-gradient"
-                      : "vibe-msg-quote-partner"
-                  }`}
-                >
-                  <p className="text-[10px] font-bold flex items-center gap-1 opacity-90 truncate">
-                    <Reply className="w-3 h-3 shrink-0" />
-                    <span>@{(m as any).reply_to_username || "message"}</span>
-                  </p>
-                  <p className="text-[10px] opacity-90 truncate max-w-[240px] mt-0.5">
-                    {htmlToPlainText((m as any).reply_to_content)}
-                  </p>
-                </div>
+                      ? "vibe-msg-tail vibe-msg-tail-out"
+                      : "vibe-msg-tail vibe-msg-tail-in"
+                  }
+                  color={
+                    isMe && currentThemeConfig.id !== "monochrome"
+                      ? currentThemeConfig.tailColor
+                      : undefined
+                  }
+                  direction={isMe ? "outgoing" : "incoming"}
+                />
               )}
-
-              {/* Publication du Livre jointe (carte cliquable) */}
-              {(m as DirectMessage).attached_post && (
-                <button
-                  className="w-full mb-2 p-2 rounded-xl text-left bg-black/10 vibe-dark:bg-white/10 hover:bg-black/20 vibe-dark:hover:bg-white/20 transition-colors flex items-start gap-2"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    navigate(`/post/${(m as DirectMessage).attached_post!.id}`);
-                  }}
-                  title="Ouvrir la publication"
-                  type="button"
-                >
-                  <ProfileAvatar
-                    alt={(m as DirectMessage).attached_post!.username}
-                    className="shrink-0"
-                    fallbackName={(m as DirectMessage).attached_post!.username}
-                    size="xs"
-                    src={
-                      (m as DirectMessage).attached_post!.avatar_url ||
-                      undefined
-                    }
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-bold truncate">
-                      @{(m as DirectMessage).attached_post!.username} ·
-                      Publication du Livre
-                    </span>
-                    <span className="block text-[10px] opacity-80 truncate max-w-[240px]">
-                      {(m as DirectMessage).attached_post!.excerpt}
-                    </span>
-                  </span>
-                </button>
-              )}
-
-              {nonUrlText &&
-                (matchesSearch && searchQ ? (
-                  <p className="leading-relaxed break-words">
-                    {highlightMatches(nonUrlText, searchQ)}
+              <div className="relative z-[1]">
+                {/* Attribution d'un message transféré */}
+                {(m as any).forwarded_from?.username && (
+                  <p className="text-[10px] font-semibold opacity-70 mb-1.5 flex items-center gap-1">
+                    <Forward className="w-3 h-3 shrink-0" />
+                    Transféré de @{(m as any).forwarded_from.username}
                   </p>
-                ) : (
-                  <RichContent
-                    className="leading-relaxed"
-                    content={
-                      richMsg ? richSource : hasMdLinks ? m.content : nonUrlText
-                    }
-                  />
-                ))}
+                )}
 
-              {urls.length > 0 && (
-                <div className="mt-2 space-y-1.5">
-                  {urls.map((url, i) => {
-                    const isVid =
-                      url.includes(".mp4") ||
-                      url.includes(".webm") ||
-                      url.includes("video");
-                    const isImage =
-                      /\.(png|jpe?g|webp|gif|svg|bmp)(\?|#|$)/i.test(url);
-                    if (isVid) {
+                {/* Citation du message auquel on répond */}
+                {(m as any).reply_to_content && (
+                  <div
+                    className={`mb-2 p-2 rounded-xl text-left border-l-4 transition-colors ${
+                      isMe
+                        ? currentThemeConfig.id === "monochrome"
+                          ? "vibe-msg-quote-me-mono"
+                          : "vibe-msg-quote-gradient"
+                        : "vibe-msg-quote-partner"
+                    }`}
+                  >
+                    <p className="text-[10px] font-bold flex items-center gap-1 opacity-90 truncate">
+                      <Reply className="w-3 h-3 shrink-0" />
+                      <span>@{(m as any).reply_to_username || "message"}</span>
+                    </p>
+                    <p className="text-[10px] opacity-90 truncate max-w-[240px] mt-0.5">
+                      {htmlToPlainText((m as any).reply_to_content)}
+                    </p>
+                  </div>
+                )}
+
+                {/* Publication du Livre jointe (carte cliquable) */}
+                {(m as DirectMessage).attached_post && (
+                  <button
+                    className="w-full mb-2 p-2.5 rounded-2xl text-left bg-black/[0.05] border border-black/10 vibe-dark:bg-white/10 vibe-dark:border-white/10 hover:bg-black/10 vibe-dark:hover:bg-white/15 transition-colors flex items-start gap-2"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(
+                        `/post/${(m as DirectMessage).attached_post!.id}`
+                      );
+                    }}
+                    title="Ouvrir la publication"
+                    type="button"
+                  >
+                    <ProfileAvatar
+                      alt={(m as DirectMessage).attached_post!.username}
+                      className="shrink-0"
+                      fallbackName={
+                        (m as DirectMessage).attached_post!.username
+                      }
+                      size="xs"
+                      src={
+                        (m as DirectMessage).attached_post!.avatar_url ||
+                        undefined
+                      }
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[10px] font-bold truncate">
+                        @{(m as DirectMessage).attached_post!.username} ·
+                        Publication du Livre
+                      </span>
+                      <span className="block text-[10px] opacity-80 truncate max-w-[240px]">
+                        {(m as DirectMessage).attached_post!.excerpt}
+                      </span>
+                    </span>
+                  </button>
+                )}
+
+                {nonUrlText &&
+                  (matchesSearch && searchQ ? (
+                    <p className="leading-relaxed break-words">
+                      {highlightMatches(nonUrlText, searchQ)}
+                    </p>
+                  ) : (
+                    <RichContent
+                      className="leading-relaxed"
+                      content={
+                        richMsg
+                          ? richSource
+                          : hasMdLinks
+                            ? m.content
+                            : nonUrlText
+                      }
+                    />
+                  ))}
+
+                {urls.length > 0 && (
+                  <div className="mt-2 space-y-1.5">
+                    {urls.map((url, i) => {
+                      const isVid =
+                        url.includes(".mp4") ||
+                        url.includes(".webm") ||
+                        url.includes("video");
+                      const isImage =
+                        /\.(png|jpe?g|webp|gif|svg|bmp)(\?|#|$)/i.test(url);
+                      if (isVid) {
+                        return (
+                          <video
+                            className="rounded-xl max-h-48 w-full object-cover"
+                            controls
+                            key={i}
+                            src={url}
+                          />
+                        );
+                      }
+                      if (!isImage) {
+                        const fileName = (() => {
+                          try {
+                            return decodeURIComponent(
+                              url.split("?")[0].split("/").pop() || "Document"
+                            );
+                          } catch {
+                            return "Document";
+                          }
+                        })();
+                        return (
+                          <a
+                            className="flex items-center gap-2.5 p-2.5 rounded-xl bg-black/10 vibe-dark:bg-white/10 hover:bg-black/20 vibe-dark:hover:bg-white/20 transition-colors max-w-[240px]"
+                            href={url}
+                            key={i}
+                            onClick={(e) => e.stopPropagation()}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <FileText className="w-6 h-6 shrink-0" />
+                            <span className="min-w-0">
+                              <span className="block text-[11px] font-bold truncate">
+                                {fileName}
+                              </span>
+                              <span className="block text-[10px] opacity-70">
+                                Ouvrir le document
+                              </span>
+                            </span>
+                          </a>
+                        );
+                      }
                       return (
-                        <video
+                        <img
+                          alt="Pièce jointe"
                           className="rounded-xl max-h-48 w-full object-cover"
-                          controls
                           key={i}
                           src={url}
                         />
                       );
-                    }
-                    if (!isImage) {
-                      const fileName = (() => {
-                        try {
-                          return decodeURIComponent(
-                            url.split("?")[0].split("/").pop() || "Document"
-                          );
-                        } catch {
-                          return "Document";
-                        }
-                      })();
-                      return (
-                        <a
-                          className="flex items-center gap-2.5 p-2.5 rounded-xl bg-black/10 vibe-dark:bg-white/10 hover:bg-black/20 vibe-dark:hover:bg-white/20 transition-colors max-w-[240px]"
-                          href={url}
-                          key={i}
-                          onClick={(e) => e.stopPropagation()}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                        >
-                          <FileText className="w-6 h-6 shrink-0" />
-                          <span className="min-w-0">
-                            <span className="block text-[11px] font-bold truncate">
-                              {fileName}
-                            </span>
-                            <span className="block text-[10px] opacity-70">
-                              Ouvrir le document
-                            </span>
-                          </span>
-                        </a>
-                      );
-                    }
-                    return (
-                      <img
-                        alt="Pièce jointe"
-                        className="rounded-xl max-h-48 w-full object-cover"
-                        key={i}
-                        src={url}
-                      />
-                    );
-                  })}
-                </div>
-              )}
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
@@ -486,7 +531,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
             une fois le menu ouvert.
           */}
           <div
-            className={`shrink-0 flex items-center gap-0.5 transition-opacity ${
+            className={`shrink-0 flex items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/95 p-0.5 shadow-xs transition-opacity ${
               actionMenuFor === String(m.id)
                 ? "opacity-100"
                 : "opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
@@ -507,6 +552,8 @@ export const MessageItem: React.FC<MessageItemProps> = ({
               className="vibe-chat-icon-btn p-1.5 transition-colors"
               onClick={(e) => {
                 e.stopPropagation();
+                const rect = e.currentTarget.getBoundingClientRect();
+                setMenuOpenDownward(rect.top < 360);
                 onToggleActionMenu(String(m.id));
               }}
               title="Options du message"
@@ -517,26 +564,38 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           </div>
         </div>
 
-        {/* Menu d'actions flottant au-dessus du message */}
+        {/* Menu d'actions flottant (ouvre vers le bas en haut du fil pour ne pas être tronqué) */}
         {actionMenuFor === String(m.id) && (
           <>
             <div className="fixed inset-0 z-30" onClick={onCloseActionMenu} />
             <div
-              className={`absolute z-40 bottom-full ${
+              className={`absolute z-40 ${
+                menuOpenDownward ? "top-full mt-2" : "bottom-full mb-2"
+              } ${
                 isMe ? "right-0" : "left-0"
-              } mb-2 p-1.5 rounded-2xl vibe-menu shadow-2xl flex flex-col gap-0.5 animate-fadeIn min-w-[210px]`}
+              } p-1.5 rounded-2xl vibe-menu shadow-2xl flex flex-col gap-0.5 animate-fadeIn min-w-[215px] max-h-72 overflow-y-auto`}
             >
               <div className="flex items-center justify-between px-1.5 py-1">
-                {REACTION_EMOJIS.map((emoji) => (
-                  <button
-                    className="p-1 rounded-lg hover:bg-zinc-200/60 vibe-dark:hover:bg-zinc-800/60 text-base transition-transform hover:scale-125"
-                    key={emoji}
-                    onClick={() => onToggleReaction(m, emoji)}
-                    type="button"
-                  >
-                    {emoji}
-                  </button>
-                ))}
+                {REACTION_EMOJIS.map((emoji) => {
+                  const Icon = REACTION_EMOJI_ICONS[emoji];
+                  const label = REACTION_EMOJI_LABELS[emoji] ?? emoji;
+                  return (
+                    <button
+                      aria-label={`Réagir : ${label}`}
+                      className="p-1 rounded-lg hover:bg-zinc-200/60 vibe-dark:hover:bg-zinc-800/60 text-base transition-transform hover:scale-125"
+                      key={emoji}
+                      onClick={() => onToggleReaction(m, emoji)}
+                      title={label}
+                      type="button"
+                    >
+                      {Icon ? (
+                        <Icon aria-hidden="true" className="size-4" />
+                      ) : (
+                        emoji
+                      )}
+                    </button>
+                  );
+                })}
               </div>
               <div className="w-full border-t border-zinc-200 vibe-dark:border-zinc-800 my-0.5" />
 
@@ -672,28 +731,38 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           (m as any).reactions.length > 0 && (
             <div className="flex gap-1 mt-1">
               {(m as any).reactions.map(
-                (r: { emoji: string; count: number; mine: boolean }) => (
-                  <motion.button
-                    className={`vibe-chat-reaction-chip px-1.5 py-0.5 rounded-full text-[10px] border transition-colors ${
-                      animationsEnabled ? "animate-reactionPop" : ""
-                    } ${
-                      r.mine
-                        ? "bg-sky-500/20 border-sky-500 text-sky-600 vibe-dark:text-sky-300"
-                        : ""
-                    }`}
-                    key={r.emoji}
-                    onClick={() => onToggleReaction(m, r.emoji)}
-                    transition={{
-                      damping: 20,
-                      stiffness: 500,
-                      type: "spring",
-                    }}
-                    type="button"
-                    whileTap={animationsEnabled ? { scale: 0.8 } : undefined}
-                  >
-                    {r.emoji} {r.count}
-                  </motion.button>
-                )
+                (r: { emoji: string; count: number; mine: boolean }) => {
+                  const Icon = REACTION_EMOJI_ICONS[r.emoji];
+                  return (
+                    <motion.button
+                      className={`vibe-chat-reaction-chip px-1.5 py-0.5 rounded-full text-[10px] border transition-colors ${
+                        animationsEnabled ? "animate-reactionPop" : ""
+                      } ${
+                        r.mine
+                          ? "bg-zinc-500/20 border-zinc-400 text-zinc-600 vibe-dark:text-zinc-200"
+                          : ""
+                      }`}
+                      key={r.emoji}
+                      onClick={() => onToggleReaction(m, r.emoji)}
+                      transition={{
+                        damping: 20,
+                        stiffness: 500,
+                        type: "spring",
+                      }}
+                      type="button"
+                      whileTap={animationsEnabled ? { scale: 0.8 } : undefined}
+                    >
+                      <span className="inline-flex items-center gap-1">
+                        {Icon ? (
+                          <Icon aria-hidden="true" className="size-3" />
+                        ) : (
+                          r.emoji
+                        )}
+                        {r.count}
+                      </span>
+                    </motion.button>
+                  );
+                }
               )}
             </div>
           )}
@@ -723,7 +792,13 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           </span>
         )}
 
-        <div className="flex items-center gap-1.5 mt-1 text-[10px] text-zinc-500 px-1 font-mono">
+        <div
+          className={`flex items-center gap-1.5 mt-0.5 text-[10px] text-zinc-500 px-1 font-mono transition-opacity ${
+            isGroupEnd
+              ? "opacity-100"
+              : "h-0 overflow-hidden mt-0 opacity-0 group-hover:h-auto group-hover:mt-0.5 group-hover:opacity-100"
+          }`}
+        >
           <span>{formatTime(m.created_at)}</span>
           {m.is_edited && (
             <span
@@ -738,7 +813,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           {isMe &&
             (m.is_read || (m as any).read_at ? (
               <span
-                className="inline-flex items-center gap-0.5 text-sky-400 font-medium"
+                className="inline-flex items-center gap-0.5 text-zinc-400 font-medium"
                 title="Vu"
               >
                 <Eye className="w-3 h-3" />

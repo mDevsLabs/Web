@@ -28,7 +28,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { createHighlighter } from "shiki";
 
 // Shiki uses bitflags for font styles: 1=italic, 2=bold, 4=underline
 // biome-ignore lint/suspicious/noBitwiseOperators: shiki bitflag check
@@ -126,30 +125,53 @@ const highlighterCache = new Map<
   Promise<HighlighterGeneric<BundledLanguage, BundledTheme>>
 >();
 
-// Token cache
+// Token cache borné LRU (BUG-26)
+const TOKENS_CACHE_MAX_ENTRIES = 100;
 const tokensCache = new Map<string, TokenizedCode>();
 
 // Subscribers for async token updates
 const subscribers = new Map<string, Set<(result: TokenizedCode) => void>>();
 
-const getTokensCacheKey = (code: string, language: BundledLanguage) => {
-  const start = code.slice(0, 100);
-  const end = code.length > 100 ? code.slice(-100) : "";
-  return `${language}:${code.length}:${start}:${end}`;
-};
+// BUG-26 : clé sur le contenu complet (langue + code entier) pour éviter toute
+// collision entre deux blocs ayant même longueur, début et fin.
+const getTokensCacheKey = (code: string, language: BundledLanguage) =>
+  `${language}\0${code}`;
+
+function setTokensCache(key: string, value: TokenizedCode): void {
+  if (tokensCache.has(key)) {
+    tokensCache.delete(key);
+  } else if (tokensCache.size >= TOKENS_CACHE_MAX_ENTRIES) {
+    const oldestKey = tokensCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      tokensCache.delete(oldestKey);
+    }
+  }
+  tokensCache.set(key, value);
+}
+
+export function getTokensCacheSize(): number {
+  return tokensCache.size;
+}
 
 const getHighlighter = (
   language: BundledLanguage
 ): Promise<HighlighterGeneric<BundledLanguage, BundledTheme>> => {
+  if (typeof window === "undefined") {
+    return Promise.reject(
+      new Error("Coloration syntaxique réservée au navigateur.")
+    );
+  }
   const cached = highlighterCache.get(language);
   if (cached) {
     return cached;
   }
 
-  const highlighterPromise = createHighlighter({
-    langs: [language],
-    themes: ["github-light", "github-dark"],
-  });
+  const highlighterPromise = import("shiki").then(({ createHighlighter }) =>
+    createHighlighter({
+      langs: [language],
+      themes: ["github-light", "github-dark"],
+    })
+  );
 
   highlighterCache.set(language, highlighterPromise);
   return highlighterPromise;
@@ -159,7 +181,7 @@ const getHighlighter = (
 const createRawTokens = (code: string): TokenizedCode => ({
   bg: "transparent",
   fg: "inherit",
-  tokens: code.split("\n").map((line) =>
+  tokens: (typeof code === "string" ? code : "").split("\n").map((line) =>
     line === ""
       ? []
       : [
@@ -180,9 +202,11 @@ export const highlightCode = (
 ): TokenizedCode | null => {
   const tokensCacheKey = getTokensCacheKey(code, language);
 
-  // Return cached result if available
+  // Return cached result if available (LRU touch)
   const cached = tokensCache.get(tokensCacheKey);
   if (cached) {
+    tokensCache.delete(tokensCacheKey);
+    tokensCache.set(tokensCacheKey, cached);
     return cached;
   }
 
@@ -215,8 +239,8 @@ export const highlightCode = (
         tokens: result.tokens,
       };
 
-      // Cache the result
-      tokensCache.set(tokensCacheKey, tokenized);
+      // Cache the result (bounded LRU)
+      setTokensCache(tokensCacheKey, tokenized);
 
       // Notify all subscribers
       const subs = subscribers.get(tokensCacheKey);
@@ -229,12 +253,26 @@ export const highlightCode = (
     })
     // oxlint-disable-next-line eslint-plugin-promise(prefer-await-to-then), eslint-plugin-promise(prefer-await-to-callbacks)
     .catch((error) => {
-      console.error("Failed to highlight code:", error);
+      console.error("Échec de la coloration du code :", error);
       subscribers.delete(tokensCacheKey);
     });
 
   return null;
 };
+
+export function unsubscribeHighlightCode(
+  code: string,
+  language: BundledLanguage,
+  callback: (result: TokenizedCode) => void
+): void {
+  const key = getTokensCacheKey(code, language);
+  const subs = subscribers.get(key);
+  if (!subs) return;
+  subs.delete(callback);
+  if (subs.size === 0) {
+    subscribers.delete(key);
+  }
+}
 
 // Line number styles using CSS counters
 const LINE_NUMBER_CLASSES = cn(
@@ -399,15 +437,18 @@ export const CodeBlockContent = ({
     // Reset to raw tokens when code changes (shows current code, not stale tokens)
     setTokenized(highlightCode(code, language) ?? rawTokens);
 
-    // Subscribe to async highlighting result
-    highlightCode(code, language, (result) => {
+    const listener = (result: TokenizedCode) => {
       if (!cancelled) {
         setTokenized(result);
       }
-    });
+    };
+
+    // Subscribe to async highlighting result
+    highlightCode(code, language, listener);
 
     return () => {
       cancelled = true;
+      unsubscribeHighlightCode(code, language, listener);
     };
   }, [code, language, rawTokens]);
 
@@ -462,7 +503,7 @@ export const CodeBlockCopyButton = ({
 
   const copyToClipboard = useCallback(async () => {
     if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
-      onError?.(new Error("Clipboard API not available"));
+      onError?.(new Error("Presse-papiers indisponible"));
       return;
     }
 

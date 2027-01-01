@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-auth",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "publishConfig": {
@@ -31,7 +31,7 @@
     "@types/node": "catalog:",
     "typescript": "catalog:"
   },
-  "description": "Authentification unique OTP/JWT mAI pour mAI Code",
+  "description": "Authentification unique OTP/JWT mAI pour mAICLI",
   "author": "mDevsLabs <contact@mdevslabs.com>",
   "homepage": "https://mai-officiel.vercel.app/coder",
   "bugs": {

@@ -52,10 +52,27 @@ describe("resolveChatExperience (garde de mode Chat | Agent)", () => {
     ).toEqual({ status: "agent" });
   });
 
-  it("bloque uniquement un tier CONNU comme free", () => {
-    expect(
-      resolveChatExperience({ agentEnabled: true, mode: "agent", tier: "free" })
-    ).toEqual({ reason: "plan", status: "blocked" });
+  it("bloque uniquement un tier CONNU comme free (Agent, Plan et May sur Web et Desktop)", () => {
+    for (const isDesktop of [false, true]) {
+      for (const mode of ["agent", "plan", "may"] as const) {
+        expect(
+          resolveChatExperience({
+            agentEnabled: true,
+            isDesktop,
+            mode,
+            tier: "free",
+          })
+        ).toEqual({ reason: "plan", status: "blocked" });
+      }
+    }
+  });
+
+  it("autorise Plan pour les forfaits payants connus", () => {
+    for (const tier of ["plus", "pro", "max"] as const) {
+      expect(
+        resolveChatExperience({ agentEnabled: true, mode: "plan", tier })
+      ).toEqual({ status: "plan" });
+    }
   });
 
   it("ne verrouille JAMAIS sur un tier inconnu (chargement ou échec réseau)", () => {

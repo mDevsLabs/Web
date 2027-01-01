@@ -6,7 +6,7 @@ import {
   planGuardResponse,
   requireAuthenticatedTier,
 } from "@/lib/auth/plan-guard";
-import { isEventDrivenCronEnabled, planifierReveil } from "@/lib/cron/schedule";
+import { planifierReveil } from "@/lib/cron/schedule";
 import { getUserPreferences } from "@/lib/db/queries";
 import {
   createUserSearchAlert,
@@ -60,7 +60,6 @@ export async function GET() {
         maxAlerts: getTierSearchAlertLimit(tier),
         maxResultsPerSource: getTierSearchResultsMax(tier),
       },
-      qstashConfigured: isEventDrivenCronEnabled(),
     },
     { headers: { "Cache-Control": "no-store" } }
   );
@@ -111,14 +110,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const existing = await listUserSearchAlerts(userId);
   const maxAlerts = getTierSearchAlertLimit(tier);
-  if (existing.length >= maxAlerts) {
-    return errorResponse("quota_exceeded", {
-      message: `Vous avez atteint le plafond de ${maxAlerts} veilles pour votre forfait.`,
-      status: 429,
-    });
-  }
 
   const prefs = await getUserPreferences(userId).catch(() => null);
   const resolved = resolveAlertSearchConfig({
@@ -143,6 +135,7 @@ export async function POST(request: Request) {
   const alert = await createUserSearchAlert({
     frequency: parsed.data.frequency,
     lang,
+    maxAlerts,
     nextRunAt,
     query: parsed.data.query,
     resultCount: resolved.count,
@@ -150,6 +143,13 @@ export async function POST(request: Request) {
     timezone,
     userId,
   });
+
+  if (!alert) {
+    return errorResponse("quota_exceeded", {
+      message: `Vous avez atteint le plafond de ${maxAlerts} veilles pour votre forfait.`,
+      status: 429,
+    });
+  }
 
   const wake = await planifierReveil({
     deduplicationId: `mai-search-alert-${alert.id}-${nextRunAt.getTime()}`,

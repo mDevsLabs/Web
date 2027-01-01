@@ -1,8 +1,10 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { getMaiUser } from "@/lib/auth/session";
 import { bulkUpdateChats, deleteAllChatsByUserId } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const bulkSchema = z.object({
   action: z.enum([
@@ -20,6 +22,10 @@ const bulkSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   try {
     const user = await getMaiUser();
     if (!user) {
@@ -39,7 +45,14 @@ export async function POST(request: Request) {
       return limited;
     }
 
-    const body = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = bulkSchema.parse(body);
 
     const result = await bulkUpdateChats({
@@ -59,13 +72,17 @@ export async function POST(request: Request) {
     if (error instanceof z.ZodError) {
       return new ChatbotError("bad_request:api", error.message).toResponse();
     }
-    console.error("Bulk history error:", error);
+    console.error("Erreur de traitement groupé de l'historique :", error);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }
 
 // DELETE all with optional filters? Keep simple: delete all non-archived or all
 export async function DELETE(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const user = await getMaiUser();
   if (!user) {
     return new ChatbotError("unauthorized:chat").toResponse();

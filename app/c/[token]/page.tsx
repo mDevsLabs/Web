@@ -22,7 +22,7 @@ async function PublicChatContent({
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground px-4 py-10">
+    <main className="min-h-dvh bg-background text-foreground px-4 py-10">
       <div className="mx-auto max-w-3xl flex flex-col gap-6">
         <header className="surface-card flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -89,7 +89,7 @@ export default async function PublicChatPage({
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen flex items-center justify-center text-sm text-muted-foreground">
+        <main className="min-h-dvh flex items-center justify-center text-sm text-muted-foreground">
           Chargement de la conversation partagée...
         </main>
       }

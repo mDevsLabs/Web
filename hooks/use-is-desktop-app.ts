@@ -71,7 +71,7 @@ export function useIsDesktopApp(): {
       setIsDesktop(detected);
       setPlatform(desktop?.platform);
       setVersion(desktop?.version);
-      setHasCode(Boolean(desktop?.hasCode || shell));
+      setHasCode(Boolean(desktop?.hasCode));
       const readStatus = desktop?.getCodeStatus;
       if (readStatus) {
         void readStatus()

@@ -7,6 +7,11 @@ import {
   mcpOAuthStateContext,
   mcpOAuthTransactionContext,
 } from "@/lib/mcp/encryption";
+import {
+  isCloudflarePreview,
+  isNetlifyPreview,
+  isServerlessPreview,
+} from "@/lib/runtime/platform";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { readEnv } from "@/lib/utils/env";
 import "server-only";
@@ -39,9 +44,7 @@ function deriveNonceHmacKey(): Buffer | null {
 export function sealNonceCookie(binding: OauthNonceCookieBinding): string {
   const key = deriveNonceHmacKey();
   if (!key) {
-    throw new Error(
-      "MCP_ENCRYPTION_KEY manquante pour signer le cookie OAuth."
-    );
+    throw new Error("La connexion sécurisée est momentanément indisponible.");
   }
   const encoded = Buffer.from(
     JSON.stringify({
@@ -169,23 +172,52 @@ function nonceKey(nonce: string): string {
   return `oauth:state:${nonce}`;
 }
 
+const PREVIEW_OAUTH_NONCES_MAX = 2000;
+const previewOauthNonces = new Map<string, number>();
+
+function prunePreviewOauthNonces(now: number): void {
+  for (const [candidate, exp] of previewOauthNonces) {
+    if (now >= exp) {
+      previewOauthNonces.delete(candidate);
+    }
+  }
+  while (previewOauthNonces.size >= PREVIEW_OAUTH_NONCES_MAX) {
+    const oldest = previewOauthNonces.keys().next().value;
+    if (!oldest) {
+      break;
+    }
+    previewOauthNonces.delete(oldest);
+  }
+}
+
 export async function issueOauthNonce(nonce: string): Promise<boolean> {
   if (!nonce || nonce.length > 128) {
     return false;
   }
   try {
     const redis = await getRedisClient();
-    if (!redis?.isReady) {
+    if (redis?.isReady) {
+      await redis.set(nonceKey(nonce), "1", {
+        EX: Math.floor(STATE_TTL_MS / 1000),
+        NX: true,
+      });
+      return true;
+    }
+  } catch {
+    if (!isServerlessPreview()) {
       return false;
     }
-    await redis.set(nonceKey(nonce), "1", {
-      EX: Math.floor(STATE_TTL_MS / 1000),
-      NX: true,
-    });
-    return true;
-  } catch {
+  }
+  if (!isServerlessPreview()) {
     return false;
   }
+  const now = Date.now();
+  prunePreviewOauthNonces(now);
+  if (previewOauthNonces.has(nonce)) {
+    return false;
+  }
+  previewOauthNonces.set(nonce, now + STATE_TTL_MS);
+  return true;
 }
 
 /** `true` uniquement si ce nonce existait et vient d'être supprimé. */
@@ -195,13 +227,20 @@ export async function consumeOauthNonce(nonce: string): Promise<boolean> {
   }
   try {
     const redis = await getRedisClient();
-    if (!redis?.isReady) {
+    if (redis?.isReady) {
+      return (await redis.del(nonceKey(nonce))) === 1;
+    }
+  } catch {
+    if (!isServerlessPreview()) {
       return false;
     }
-    return (await redis.del(nonceKey(nonce))) === 1;
-  } catch {
+  }
+  if (!isServerlessPreview()) {
     return false;
   }
+  const exp = previewOauthNonces.get(nonce);
+  previewOauthNonces.delete(nonce);
+  return exp !== undefined && Date.now() < exp;
 }
 
 export type OAuthStatePayload = {
@@ -236,7 +275,7 @@ export function sealState(
 ): string {
   if (!isEncryptionConfigured()) {
     throw new McpEncryptionConfigError(
-      "Coffre non configuré : MCP_ENCRYPTION_KEY manquante, impossible de sceller un état OAuth."
+      "La connexion sécurisée est momentanément indisponible."
     );
   }
   return encrypt(JSON.stringify(payload), context);
@@ -331,7 +370,7 @@ export async function issueMcpTemplateOAuthState(params: {
 } | null> {
   if (!isEncryptionConfigured()) {
     throw new McpEncryptionConfigError(
-      "Coffre non configuré : MCP_ENCRYPTION_KEY manquante, impossible d'initier le flux OAuth MCP."
+      "La connexion sécurisée est momentanément indisponible."
     );
   }
   if (!params.canonicalUserId || !params.templateId) {
@@ -575,6 +614,162 @@ const TRUSTED_ORIGIN_ENV = [
   "NEXT_PUBLIC_APP_URL",
 ] as const;
 
+function trustedPreviewOrigins(): {
+  exact: Set<string>;
+  wildcardSuffixes: string[];
+} {
+  const exact = new Set<string>();
+  const wildcardSuffixes: string[] = [];
+  const isVercelPreview = readEnv("VERCEL_ENV") === "preview";
+  const isCfPreview = isCloudflarePreview();
+  const isNfPreview = isNetlifyPreview();
+  const isExplicitPreview =
+    readEnv("MAI_DEPLOY_ENV")?.trim().toLowerCase() === "preview";
+  if (!(isVercelPreview || isCfPreview || isNfPreview || isExplicitPreview)) {
+    return { exact, wildcardSuffixes };
+  }
+  // Variables fournies par l'environnement de déploiement preview (non falsifiables par Host).
+  const platformHosts: Array<string | undefined> = [];
+  if (isVercelPreview) {
+    platformHosts.push(readEnv("VERCEL_URL"), readEnv("VERCEL_BRANCH_URL"));
+  }
+  if (isCfPreview || isExplicitPreview) {
+    platformHosts.push(readEnv("CF_PAGES_URL"));
+  }
+  if (isNfPreview || isExplicitPreview) {
+    // Accès littéraux directs `process.env.NEXT_PUBLIC_NETLIFY_*` pour
+    // garantir l'inlining au build (DefinePlugin) — `readEnv(...)` utilise
+    // une lecture dynamique `process.env[cle]` non remplacée par Next.js.
+    platformHosts.push(
+      readEnv("DEPLOY_PRIME_URL"),
+      process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL?.trim() || undefined,
+      readEnv("DEPLOY_URL"),
+      process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL?.trim() || undefined,
+      readEnv("URL")
+    );
+  }
+  for (const rawHost of platformHosts) {
+    const clean = rawHost
+      ?.trim()
+      .replace(/^https?:\/\//i, "")
+      .replace(/\/+$/, "");
+    if (!clean || clean.includes("/")) {
+      continue;
+    }
+    try {
+      const parsed = new URL(`https://${clean}`);
+      if (parsed.protocol === "https:") {
+        exact.add(parsed.origin);
+      }
+    } catch {
+      // Valeur illisible : ignorée (fail-closed).
+    }
+  }
+  const extraList = readEnv("MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS") ?? "";
+  for (const rawEntry of extraList.split(",")) {
+    const entry = rawEntry.trim();
+    if (!entry) {
+      continue;
+    }
+    // Motifs joker HTTPS stricts (`https://*.netlify.app`, `*.netlify.app`,
+    // `https://**.workers.dev`) : au moins 2 labels fixes après le joker afin
+    // d'empêcher tout motif trop large (`*` ou `*.com`).
+    const wildcardMatch =
+      /^(?:https:\/\/)?\*{1,2}\.([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/?$/i.exec(entry);
+    if (wildcardMatch) {
+      wildcardSuffixes.push(`.${wildcardMatch[1].toLowerCase()}`);
+      continue;
+    }
+    try {
+      const parsed = new URL(
+        entry.includes("://") ? entry : `https://${entry}`
+      );
+      if (parsed.protocol === "https:") {
+        exact.add(parsed.origin);
+      }
+    } catch {
+      // Valeur illisible : ignorée (fail-closed).
+    }
+  }
+  return { exact, wildcardSuffixes };
+}
+
+function matchesPreviewWildcard(
+  candidate: URL,
+  wildcardSuffixes: readonly string[]
+): boolean {
+  if (candidate.protocol !== "https:" || wildcardSuffixes.length === 0) {
+    return false;
+  }
+  const hostname = candidate.hostname.trim().toLowerCase();
+  const labels = hostname.split(".").filter(Boolean);
+  if (labels.length < 3) {
+    return false;
+  }
+  return wildcardSuffixes.some(
+    (suffix) => hostname.endsWith(suffix) && hostname.length > suffix.length
+  );
+}
+
+/**
+ * Détecte un hôte de prévisualisation Cloudflare officiel (`*.workers.dev` ou
+ * `*.pages.dev` avec au moins 3 labels DNS, jamais un hôte tiers).
+ * Utilisé uniquement lorsque l'instance s'exécute explicitement en preview
+ * Cloudflare (`CLOUDFLARE=1` + `MAI_DEPLOY_ENV=preview`) et qu'aucune liste
+ * blanche `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` plus restrictive n'est posée.
+ */
+function isCloudflarePreviewHostname(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase();
+  const labels = normalized.split(".").filter(Boolean);
+  if (labels.length < 3) {
+    return false;
+  }
+  return (
+    normalized.endsWith(".workers.dev") || normalized.endsWith(".pages.dev")
+  );
+}
+
+function isAllowedCloudflareDynamicPreviewOrigin(candidate: URL): boolean {
+  if (!isCloudflarePreview()) {
+    return false;
+  }
+  if (readEnv("MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS")) {
+    return false;
+  }
+  return (
+    candidate.protocol === "https:" &&
+    isCloudflarePreviewHostname(candidate.hostname)
+  );
+}
+
+/**
+ * Détecte un hôte de prévisualisation ou de branche Netlify officiel
+ * (`*.netlify.app` avec au moins 3 labels DNS, jamais un hôte tiers).
+ * Actif uniquement en preview/branch-deploy Netlify et sans liste blanche
+ * `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` plus restrictive.
+ */
+function isNetlifyPreviewHostname(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase();
+  const labels = normalized.split(".").filter(Boolean);
+  if (labels.length < 3) {
+    return false;
+  }
+  return normalized.endsWith(".netlify.app");
+}
+
+function isAllowedNetlifyDynamicPreviewOrigin(candidate: URL): boolean {
+  if (!isNetlifyPreview()) {
+    return false;
+  }
+  if (readEnv("MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS")) {
+    return false;
+  }
+  return (
+    candidate.protocol === "https:" &&
+    isNetlifyPreviewHostname(candidate.hostname)
+  );
+}
+
 function trustedOrigins(): Set<string> {
   const origins = new Set<string>();
   for (const key of TRUSTED_ORIGIN_ENV) {
@@ -633,7 +828,28 @@ function forwardedScheme(protocol: string | null | undefined): string | null {
  *     par l'instance (`APP_URL`, `NEXTAUTH_URL`, `NEXT_PUBLIC_APP_URL`) ; tout
  *     autre hôte lève `OAuthRedirectConfigError`.
  */
+function forwardedHostCandidate(
+  forwardedHost: string | null | undefined,
+  scheme: string
+): URL | null {
+  const hops = String(forwardedHost ?? "")
+    .split(",")
+    .map((hop) => hop.trim())
+    .filter(Boolean);
+  const last = hops.at(-1);
+  if (!last || last.includes("/") || last.includes("@")) {
+    return null;
+  }
+  try {
+    return new URL(`${scheme}//${last}`);
+  } catch {
+    return null;
+  }
+}
+
 export function callbackUriFor(params: {
+  forwardedHost?: string | null;
+  host?: string | null;
   protocol?: string | null;
   requestUrl: string;
 }): string | null {
@@ -651,6 +867,34 @@ export function callbackUriFor(params: {
     "/callback"
   );
   const isProduction = process.env.NODE_ENV === "production";
+  const scheme = forwardedScheme(params.protocol) ?? url.protocol;
+  const forwardedUrl = forwardedHostCandidate(params.forwardedHost, scheme);
+  const hostUrl = forwardedHostCandidate(params.host, scheme);
+  const requestHostUrl = forwardedHostCandidate(url.host, scheme) ?? url;
+
+  // En Preview (Vercel, Cloudflare ou Netlify), autoriser dynamiquement
+  // l'origine de la preview si elle figure dans la liste blanche serveur
+  // (`VERCEL_URL`, `VERCEL_BRANCH_URL`, `DEPLOY_PRIME_URL`, `DEPLOY_URL`,
+  // `CF_PAGES_URL` ou `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS`), afin que le cookie
+  // nonce et le callback partagent strictement la même origine sans faire
+  // confiance à un en-tête Host non vérifié.
+  const previewOrigins = trustedPreviewOrigins();
+  const isAllowedPreviewCandidate = (candidate: URL): boolean =>
+    previewOrigins.exact.has(candidate.origin) ||
+    matchesPreviewWildcard(candidate, previewOrigins.wildcardSuffixes) ||
+    isAllowedCloudflareDynamicPreviewOrigin(candidate) ||
+    isAllowedNetlifyDynamicPreviewOrigin(candidate);
+
+  for (const candidate of [forwardedUrl, hostUrl, requestHostUrl, url]) {
+    if (candidate && isAllowedPreviewCandidate(candidate)) {
+      if (scheme !== "https:") {
+        throw new OAuthRedirectConfigError(
+          "Protocole de retour OAuth preview refusé : https est requis."
+        );
+      }
+      return `${scheme}//${candidate.host}${pathname}`;
+    }
+  }
 
   const override = readEnv("MAI_OAUTH_REDIRECT_BASE_URL");
   if (override) {
@@ -670,20 +914,26 @@ export function callbackUriFor(params: {
     return `${base.origin}${pathname}`;
   }
 
-  if (!trustedOrigins().has(url.origin)) {
+  const allowedOrigins = trustedOrigins();
+  const effectiveHostUrl =
+    [forwardedUrl, hostUrl, requestHostUrl, url].find(
+      (candidate): candidate is URL =>
+        Boolean(candidate && allowedOrigins.has(candidate.origin))
+    ) ?? url;
+  if (!allowedOrigins.has(effectiveHostUrl.origin)) {
     throw new OAuthRedirectConfigError(
       "Hôte de retour OAuth non autorisé : configurez MAI_OAUTH_REDIRECT_BASE_URL " +
         "(ou APP_URL / NEXTAUTH_URL) avec l'origine publique de l'application."
     );
   }
 
-  const scheme = forwardedScheme(params.protocol) ?? url.protocol;
-  const loopbackDev = !isProduction && isLoopbackHostname(url.hostname);
+  const loopbackDev =
+    !isProduction && isLoopbackHostname(effectiveHostUrl.hostname);
   if (scheme !== "https:" && !(scheme === "http:" && loopbackDev)) {
     throw new OAuthRedirectConfigError(
       "Protocole de retour OAuth refusé : https est requis (http toléré uniquement sur la boucle locale en développement)."
     );
   }
 
-  return `${scheme}//${url.host}${pathname}`;
+  return `${scheme}//${effectiveHostUrl.host}${pathname}`;
 }

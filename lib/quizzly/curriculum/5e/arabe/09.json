@@ -1,2293 +1,2354 @@
 {
+  "flashcards": [
+    {
+      "answer": "Les nouvelles du jour / L'actualité d'aujourd'hui",
+      "hint": "Akhbar = nouvelles, al-yawm = aujourd'hui, donc l'actu du jour.",
+      "id": "5e-arabe-09-fc-1",
+      "question": "« أخبار اليوم » (akhbar al-yawm) : quelles idées sont justes ? (deux réponses)"
+    },
+    {
+      "answer": "أخبار (akhbar) / جديد (jadīd)",
+      "hint": "Akhbar et jadīd reviennent dans les gros titres faciles.",
+      "id": "5e-arabe-09-fc-2",
+      "question": "Mots utiles dans un titre simple ? (deux réponses)"
+    },
+    {
+      "answer": "Une nouvelle du jour / Une info récente aujourd'hui",
+      "hint": "Khabar jadīd + al-yawm = nouvelle fraîche du jour.",
+      "id": "5e-arabe-09-fc-3",
+      "question": "« خبر جديد اليوم » : deux traductions possibles ?"
+    },
+    {
+      "answer": "اليوم (al-yawm) / جديد (jadīd)",
+      "hint": "Al-yawm et jadīd situent l'info dans le présent.",
+      "id": "5e-arabe-09-fc-4",
+      "question": "Deux mots de date / fraîcheur dans les titres ?"
+    }
+  ],
   "id": "5e-arabe-09",
-  "year": "5e",
-  "subject": "arabe",
-  "title": "Médias et actualité en l'arabe",
   "order": 9,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un titre » et « Commenter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un titre",
+      "Unité 2 — Commenter",
+      "Akhbar = nouvelles, al-yawm = aujourd'hui, donc l'actu du jour.",
+      "Akhbar et jadīd reviennent dans les gros titres faciles.",
+      "Khabar jadīd + al-yawm = nouvelle fraîche du jour."
+    ],
+    "summary": "Synthèse de Arabe (5e) sur « Médias et actualité en l'arabe » : Lire un titre et Commenter.",
+    "title": "Médias et actualité en l'arabe"
+  },
+  "title": "Médias et actualité en l'arabe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un titre",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« أخبار اليوم » (akhbar al-yawm) : quelles idées sont justes ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Akhbar = nouvelles, al-yawm = aujourd'hui, donc l'actu du jour.",
+              "id": "q1",
               "options": [
                 "Les nouvelles du jour",
                 "L'actualité d'aujourd'hui",
                 "Un conte pour dormir",
                 "Un cours de géographie"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« أخبار اليوم » (akhbar al-yawm) : quelles idées sont justes ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "اليوم (al-yawm) signifie :",
+              "correctAnswers": [0],
               "explanation": "Al-yawm est très fréquent dans les bandeaux d'info.",
+              "id": "q2",
               "options": ["Aujourd'hui", "Demain", "Jamais", "Dehors"],
-              "correctAnswers": [0]
+              "question": "اليوم (al-yawm) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "جديد (jadīd) dans un titre veut dire :",
+              "correctAnswers": [0],
               "explanation": "Jadīd = nouveau, signal d'une info fraîche.",
+              "id": "q3",
               "options": ["Nouveau", "Fermé", "Triste", "Lent"],
-              "correctAnswers": [0]
+              "question": "جديد (jadīd) dans un titre veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أخبار (akhbar), c'est :",
+              "correctAnswers": [0],
               "explanation": "Pluriel de khabar : informations.",
+              "id": "q4",
               "options": [
                 "Des nouvelles",
                 "Des chaussures",
                 "Des fruits",
                 "Des jeux"
               ],
-              "correctAnswers": [0]
+              "question": "أخبار (akhbar), c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« عاجل » (ʿājil) annonce :",
+              "correctAnswers": [0],
               "explanation": "ʿĀjil = urgent, dernière minute.",
+              "id": "q5",
               "options": ["Urgence", "Calme", "Sommeil", "Pluie fine"],
-              "correctAnswers": [0]
+              "question": "« عاجل » (ʿājil) annonce :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« رياضة » (riyāda) = rubrique :",
+              "correctAnswers": [0],
               "explanation": "Riyāda = sport dans les médias.",
+              "id": "q6",
               "options": [
                 "Sport",
                 "Cuisine",
                 "Musique classique",
                 "Histoire ancienne"
               ],
-              "correctAnswers": [0]
+              "question": "« رياضة » (riyāda) = rubrique :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« صحيفة » (sahīfa) évoque :",
+              "correctAnswers": [0],
               "explanation": "Sahīfa = journal ou feuille d'actualité.",
+              "id": "q7",
               "options": ["Un journal", "Une montagne", "Un bus", "Un crayon"],
-              "correctAnswers": [0]
+              "question": "« صحيفة » (sahīfa) évoque :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« في » (fī) dans un titre, souvent :",
+              "correctAnswers": [0],
               "explanation": "Préposition « dans / à ».",
+              "id": "q8",
               "options": ["Dans", "Sans", "Malgré", "Hier"],
-              "correctAnswers": [0]
+              "question": "« في » (fī) dans un titre, souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« خبر » (khabar) au singulier :",
+              "correctAnswers": [0],
               "explanation": "Une seule nouvelle.",
+              "id": "q9",
               "options": ["Une info", "Dix infos", "Un adieu", "Un chiffre"],
-              "correctAnswers": [0]
+              "question": "« خبر » (khabar) au singulier :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Titre court « اليوم » : on pense à :",
+              "correctAnswers": [0],
               "explanation": "Cap sur la journée actuelle.",
+              "id": "q10",
               "options": [
                 "Le fil du jour",
                 "La préhistoire",
                 "Les vacances passées",
                 "Un devoir"
               ],
-              "correctAnswers": [0]
+              "question": "Titre court « اليوم » : on pense à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Mots utiles dans un titre simple ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Akhbar et jadīd reviennent dans les gros titres faciles.",
+              "id": "q1",
               "options": [
                 "أخبار (akhbar)",
                 "جديد (jadīd)",
                 "نوم (nawm)",
                 "قديم (qadīm) seul pour « breaking »"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Mots utiles dans un titre simple ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« طقس اليوم » (taqs al-yawm) :",
+              "correctAnswers": [0],
               "explanation": "Taqs = météo + al-yawm.",
+              "id": "q2",
               "options": ["Météo du jour", "Match hier", "Poème", "Recette"],
-              "correctAnswers": [0]
+              "question": "« طقس اليوم » (taqs al-yawm) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« كبير » (kabīr) avec « خبر » :",
+              "correctAnswers": [0],
               "explanation": "Kabīr = grand, important.",
+              "id": "q3",
               "options": ["Grosse info", "Petite note", "Silence", "Erreur"],
-              "correctAnswers": [0]
+              "question": "« كبير » (kabīr) avec « خبر » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« مدينة » (madīna) dans un titre :",
+              "correctAnswers": [0],
               "explanation": "Madīna = ville.",
+              "id": "q4",
               "options": ["Ville", "Mer", "Forêt", "Stylo"],
-              "correctAnswers": [0]
+              "question": "« مدينة » (madīna) dans un titre :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Lire un titre : d'abord :",
+              "correctAnswers": [0],
               "explanation": "Repérer al-yawm, jadīd, akhbar aide le sens.",
+              "id": "q5",
               "options": [
                 "Mots clés connus",
                 "Tout ignorer",
                 "Seulement les chiffres",
                 "Lire à l'envers"
               ],
-              "correctAnswers": [0]
+              "question": "Lire un titre : d'abord :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« تلفزيون » (tilfizyūn) :",
+              "correctAnswers": [0],
               "explanation": "Média télé.",
+              "id": "q6",
               "options": ["Télévision", "Vélo", "Table", "Nuage"],
-              "correctAnswers": [0]
+              "question": "« تلفزيون » (tilfizyūn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« مع » (maʿa) :",
+              "correctAnswers": [0],
               "explanation": "Avec.",
+              "id": "q7",
               "options": ["Avec", "Contre", "Sous", "Avant hier"],
-              "correctAnswers": [0]
+              "question": "« مع » (maʿa) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« اليوم جديد » suggère :",
+              "correctAnswers": [0],
               "explanation": "Journée avec du nouveau.",
+              "id": "q8",
               "options": [
                 "Du neuf aujourd'hui",
                 "Nuit sans étoiles",
                 "Examen fini",
                 "Repas froid"
               ],
-              "correctAnswers": [0]
+              "question": "« اليوم جديد » suggère :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« مدرسة » (madrasa) dans un titre scolaire :",
+              "correctAnswers": [0],
               "explanation": "Madrasa = école.",
+              "id": "q9",
               "options": ["École", "Stade", "Marché", "Plage"],
-              "correctAnswers": [0]
+              "question": "« مدرسة » (madrasa) dans un titre scolaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Titre « أخبار » seul :",
+              "correctAnswers": [0],
               "explanation": "Rubrique informations.",
+              "id": "q10",
               "options": ["Actualités", "Couleurs", "Nombres", "Salutations"],
-              "correctAnswers": [0]
+              "question": "Titre « أخبار » seul :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« خبر جديد اليوم » : deux traductions possibles ?",
+              "correctAnswers": [0, 1],
               "explanation": "Khabar jadīd + al-yawm = nouvelle fraîche du jour.",
+              "id": "q1",
               "options": [
                 "Une nouvelle du jour",
                 "Une info récente aujourd'hui",
                 "Un vieux roman",
                 "Une chanson lente"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« خبر جديد اليوم » : deux traductions possibles ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ordre logique dans « أخبار اليوم » :",
+              "correctAnswers": [0],
               "explanation": "On lit « nouvelles » puis « aujourd'hui ».",
+              "id": "q2",
               "options": [
                 "Nouvelles + aujourd'hui",
                 "Hier + demain",
                 "Couleur + forme",
                 "Nombre + lettre"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre logique dans « أخبار اليوم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« فريق » (farīq) dans « فريق كبير » :",
+              "correctAnswers": [0],
               "explanation": "Farīq = équipe (souvent sport).",
+              "id": "q3",
               "options": ["Équipe", "Nuage", "Porte", "Sel"],
-              "correctAnswers": [0]
+              "question": "« فريق » (farīq) dans « فريق كبير » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« مباراة » (mubārāh) :",
+              "correctAnswers": [0],
               "explanation": "Match (sport).",
+              "id": "q4",
               "options": ["Match", "Pluie", "Livre", "Silence"],
-              "correctAnswers": [0]
+              "question": "« مباراة » (mubārāh) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« فوز » (fawz) dans un titre sportif :",
+              "correctAnswers": [0],
               "explanation": "Victoire.",
+              "id": "q5",
               "options": ["Victoire", "Défaite cachée", "Sommeil", "Peinture"],
-              "correctAnswers": [0]
+              "question": "« فوز » (fawz) dans un titre sportif :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« مدرسة » + « اليوم » :",
+              "correctAnswers": [0],
               "explanation": "Actu scolaire du jour.",
+              "id": "q6",
               "options": [
                 "École aujourd'hui",
                 "École hier seulement",
                 "École fermée toujours",
                 "École = couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« مدرسة » + « اليوم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« طالب » (ṭālib) :",
+              "correctAnswers": [0],
               "explanation": "Élève / étudiant.",
+              "id": "q7",
               "options": [
                 "Élève",
                 "Professeur de cuisine",
                 "Voiture",
                 "Montagne"
               ],
-              "correctAnswers": [0]
+              "question": "« طالب » (ṭālib) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« امتحان » (imtiḥān) dans un titre :",
+              "correctAnswers": [0],
               "explanation": "Examen, sujet scolaire.",
+              "id": "q8",
               "options": ["Examen", "Foot", "Film", "Gateau"],
-              "correctAnswers": [0]
+              "question": "« امتحان » (imtiḥān) dans un titre :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« نتيجة » (natīja) :",
+              "correctAnswers": [0],
               "explanation": "Résultat (notes, score).",
+              "id": "q9",
               "options": ["Résultat", "Couleur", "Parfum", "Vent"],
-              "correctAnswers": [0]
+              "question": "« نتيجة » (natīja) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Titre avec « جديد » attire car :",
+              "correctAnswers": [0],
               "explanation": "Promet du contenu récent.",
+              "id": "q10",
               "options": [
                 "C'est récent",
                 "C'est ancien",
                 "C'est vide",
                 "C'est secret"
               ],
-              "correctAnswers": [0]
+              "question": "Titre avec « جديد » attire car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots de date / fraîcheur dans les titres ?",
+              "correctAnswers": [0, 1],
               "explanation": "Al-yawm et jadīd situent l'info dans le présent.",
+              "id": "q1",
               "options": [
                 "اليوم (al-yawm)",
                 "جديد (jadīd)",
                 "أمس (ams) seul pour « breaking »",
                 "بعيد (baʿīd) = loin"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux mots de date / fraîcheur dans les titres ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أمس » (ams) :",
+              "correctAnswers": [0],
               "explanation": "Hier.",
+              "id": "q2",
               "options": ["Hier", "Demain", "Aujourd'hui", "Toujours"],
-              "correctAnswers": [0]
+              "question": "« أمس » (ams) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« غدا » (ghadan) :",
+              "correctAnswers": [0],
               "explanation": "Demain.",
+              "id": "q3",
               "options": ["Demain", "Hier", "Maintenant", "Jamais"],
-              "correctAnswers": [0]
+              "question": "« غدا » (ghadan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« الآن » (al-ān) dans un bandeau :",
+              "correctAnswers": [0],
               "explanation": "Maintenant, en direct.",
+              "id": "q4",
               "options": ["Maintenant", "Autrefois", "Plus tard", "Nulle part"],
-              "correctAnswers": [0]
+              "question": "« الآن » (al-ān) dans un bandeau :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« مباشر » (mubāshir) :",
+              "correctAnswers": [0],
               "explanation": "En direct (live).",
+              "id": "q5",
               "options": [
                 "En direct",
                 "En retard",
                 "En silence",
                 "En cachette"
               ],
-              "correctAnswers": [0]
+              "question": "« مباشر » (mubāshir) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« صورة » (ṣūra) dans « صورة اليوم » :",
+              "correctAnswers": [0],
               "explanation": "Photo du jour.",
+              "id": "q6",
               "options": [
                 "Image du jour",
                 "Texte sans image",
                 "Musique",
                 "Carte"
               ],
-              "correctAnswers": [0]
+              "question": "« صورة » (ṣūra) dans « صورة اليوم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« فيديو » (fīdyū) :",
+              "correctAnswers": [0],
               "explanation": "Vidéo, format média.",
+              "id": "q7",
               "options": ["Vidéo", "Pierre", "Vent", "Sel"],
-              "correctAnswers": [0]
+              "question": "« فيديو » (fīdyū) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« رadio » arabe courant « راديو » (rādyū) :",
+              "correctAnswers": [0],
               "explanation": "Radio.",
+              "id": "q8",
               "options": ["Radio", "Téléphone cassé", "Stylo", "Chaise"],
-              "correctAnswers": [0]
+              "question": "« رadio » arabe courant « راديو » (rādyū) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« موقع » (mawqiʿ) web :",
+              "correctAnswers": [0],
               "explanation": "Site (internet).",
+              "id": "q9",
               "options": ["Site web", "Maison en pierre", "Train", "Arbre"],
-              "correctAnswers": [0]
+              "question": "« موقع » (mawqiʿ) web :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lire « أخبار » + nom de ville :",
+              "correctAnswers": [0],
               "explanation": "Actu locale.",
+              "id": "q10",
               "options": [
                 "Nouvelles de ce lieu",
                 "Recette",
                 "Blague",
                 "Exercice"
               ],
-              "correctAnswers": [0]
+              "question": "Lire « أخبار » + nom de ville :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« عاجل » + « اليوم » ensemble indiquent ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Urgence + aujourd'hui = flash du jour.",
+              "id": "q1",
               "options": [
                 "Info urgente du jour",
                 "Dernière minute actuelle",
                 "Conte pour enfants",
                 "Menu cantine"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« عاجل » + « اليوم » ensemble indiquent ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« صحة » (ṣiḥḥa) rubrique :",
+              "correctAnswers": [0],
               "explanation": "Santé.",
+              "id": "q2",
               "options": ["Santé", "Sport seul", "Mode", "Jardinage"],
-              "correctAnswers": [0]
+              "question": "« صحة » (ṣiḥḥa) rubrique :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« طقس » (taqs) :",
+              "correctAnswers": [0],
               "explanation": "Météo.",
+              "id": "q3",
               "options": ["Météo", "Musique", "Histoire", "Grammaire"],
-              "correctAnswers": [0]
+              "question": "« طقس » (taqs) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« حار » (ḥārr) météo :",
+              "correctAnswers": [0],
               "explanation": "Chaud.",
+              "id": "q4",
               "options": ["Chaud", "Froid", "Neige", "Vent léger"],
-              "correctAnswers": [0]
+              "question": "« حار » (ḥārr) météo :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« مطر » (maṭar) :",
+              "correctAnswers": [0],
               "explanation": "Pluie.",
+              "id": "q5",
               "options": ["Pluie", "Soleil fixe", "Sable", "Feu"],
-              "correctAnswers": [0]
+              "question": "« مطر » (maṭar) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« شمس » (shams) :",
+              "correctAnswers": [0],
               "explanation": "Soleil.",
+              "id": "q6",
               "options": ["Soleil", "Lune seule", "Nuage", "Glace"],
-              "correctAnswers": [0]
+              "question": "« شمس » (shams) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« بارد » (bārid) :",
+              "correctAnswers": [0],
               "explanation": "Froid.",
+              "id": "q7",
               "options": ["Froid", "Chaud", "Coloré", "Rapide"],
-              "correctAnswers": [0]
+              "question": "« بارد » (bārid) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Titre météo « اليوم » :",
+              "correctAnswers": [0],
               "explanation": "Prévisions du jour.",
+              "id": "q8",
               "options": [
                 "Pour aujourd'hui",
                 "Pour l'an 1000",
                 "Pour jamais",
                 "Sans date"
               ],
-              "correctAnswers": [0]
+              "question": "Titre météo « اليوم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« أخبار » + « طقس » :",
+              "correctAnswers": [0],
               "explanation": "Bulletin météo.",
+              "id": "q9",
               "options": [
                 "Infos météo",
                 "Infos sport seules",
                 "Poème",
                 "Devinette"
               ],
-              "correctAnswers": [0]
+              "question": "« أخبار » + « طقس » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Après le titre, on peut :",
+              "correctAnswers": [0],
               "explanation": "En 5e, lire le début du texte confirme le sujet.",
+              "id": "q10",
               "options": [
                 "Lire le début de l'article",
                 "Fermer les yeux",
                 "Changer de langue",
                 "Effacer le titre"
               ],
-              "correctAnswers": [0]
+              "question": "Après le titre, on peut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Titres scolaires possibles ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Madrasa et imtiḥān sont des mots de titres simples.",
+              "id": "q1",
               "options": [
                 "« امتحان اليوم »",
                 "« أخبار المدرسة »",
                 "« قمر بعيد » seul",
                 "« نوم طويل »"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Titres scolaires possibles ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« درس » (dars) :",
+              "correctAnswers": [0],
               "explanation": "Leçon / cours.",
+              "id": "q2",
               "options": ["Cours", "Match", "Film", "Gateau"],
-              "correctAnswers": [0]
+              "question": "« درس » (dars) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« كتاب » (kitāb) dans « كتاب جديد » :",
+              "correctAnswers": [0],
               "explanation": "Livre nouveau.",
+              "id": "q3",
               "options": ["Nouveau livre", "Vieux vélo", "Pluie", "Silence"],
-              "correctAnswers": [0]
+              "question": "« كتاب » (kitāb) dans « كتاب جديد » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« معلم » (muʿallim) :",
+              "correctAnswers": [0],
               "explanation": "Enseignant.",
+              "id": "q4",
               "options": ["Professeur", "Stylo", "Champ", "Nuage"],
-              "correctAnswers": [0]
+              "question": "« معلم » (muʿallim) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« فصل » (faṣl) classe :",
+              "correctAnswers": [0],
               "explanation": "Classe / trimestre selon contexte; ici classe.",
+              "id": "q5",
               "options": ["Classe", "Océan seul", "Musique", "Rêve"],
-              "correctAnswers": [0]
+              "question": "« فصل » (faṣl) classe :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« vacation » scolaire « عطلة » (ʿuṭla) :",
+              "correctAnswers": [0],
               "explanation": "Vacances.",
+              "id": "q6",
               "options": ["Vacances", "Examen", "Cloche", "Table"],
-              "correctAnswers": [0]
+              "question": "« vacation » scolaire « عطلة » (ʿuṭla) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« نشاط » (nashāṭ) :",
+              "correctAnswers": [0],
               "explanation": "Activité.",
+              "id": "q7",
               "options": ["Activité", "Pierre", "Nuit", "Sel"],
-              "correctAnswers": [0]
+              "question": "« نشاط » (nashāṭ) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« اليوم » + « مدرسة » :",
+              "correctAnswers": [0],
               "explanation": "Actu école du jour.",
+              "id": "q8",
               "options": [
                 "École aujourd'hui",
                 "École interdite",
                 "École = couleur",
                 "École hier uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "« اليوم » + « مدرسة » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« جديد » + « كتاب » :",
+              "correctAnswers": [0],
               "explanation": "Livre neuf, titre type bibliothèque.",
+              "id": "q9",
               "options": [
                 "Livre neuf",
                 "Livre illisible",
                 "Livre absent",
                 "Livre = eau"
               ],
-              "correctAnswers": [0]
+              "question": "« جديد » + « كتاب » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mot arabe + transcription sert à :",
+              "correctAnswers": [0],
               "explanation": "Relier l'écriture arabe au son, niveau 5e.",
+              "id": "q10",
               "options": [
                 "Reconnaître le mot",
                 "Oublier l'arabe",
                 "Effacer le titre",
                 "Tricher"
               ],
-              "correctAnswers": [0]
+              "question": "Mot arabe + transcription sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux rubriques médias faciles ?",
+              "correctAnswers": [0, 1],
               "explanation": "Riyāda et akhbar sont des titres fréquents.",
+              "id": "q1",
               "options": [
                 "رياضة (riyāda)",
                 "أخبار (akhbar)",
                 "حجر (ḥajar) seul",
                 "ماء (mā') seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux rubriques médias faciles ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« لاعب » (lāʿib) :",
+              "correctAnswers": [0],
               "explanation": "Joueur.",
+              "id": "q2",
               "options": ["Joueur", "Arbitre de cuisine", "Nuage", "Porte"],
-              "correctAnswers": [0]
+              "question": "« لاعب » (lāʿib) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« هدف » (hadaf) sport :",
+              "correctAnswers": [0],
               "explanation": "But (foot).",
+              "id": "q3",
               "options": ["But", "Pluie", "Chanson", "Stylo"],
-              "correctAnswers": [0]
+              "question": "« هدف » (hadaf) sport :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« كأس » (kaʾs) :",
+              "correctAnswers": [0],
               "explanation": "Coupe (trophée).",
+              "id": "q4",
               "options": ["Coupe", "Verre d'eau seul", "Chaise", "Route"],
-              "correctAnswers": [0]
+              "question": "« كأس » (kaʾs) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« فريق » + « فوز » :",
+              "correctAnswers": [0],
               "explanation": "Équipe gagne.",
+              "id": "q5",
               "options": ["Victoire d'équipe", "Pluie", "Silence", "Devoir"],
-              "correctAnswers": [0]
+              "question": "« فريق » + « فوز » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« مباراة » + « اليوم » :",
+              "correctAnswers": [0],
               "explanation": "Match aujourd'hui.",
+              "id": "q6",
               "options": [
                 "Match du jour",
                 "Match l'an passé",
                 "Match invisible",
                 "Match = couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« مباراة » + « اليوم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« خبر » + « رياضة » :",
+              "correctAnswers": [0],
               "explanation": "Info sportive.",
+              "id": "q7",
               "options": [
                 "Info sport",
                 "Info cuisine",
                 "Info sans sens",
                 "Info interdite"
               ],
-              "correctAnswers": [0]
+              "question": "« خبر » + « رياضة » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« كبير » + « فوز » :",
+              "correctAnswers": [0],
               "explanation": "Grande victoire.",
+              "id": "q8",
               "options": [
                 "Grande victoire",
                 "Petite pluie",
                 "Petit stylo",
                 "Petit silence"
               ],
-              "correctAnswers": [0]
+              "question": "« كبير » + « فوز » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Titre sans verbe long :",
+              "correctAnswers": [0],
               "explanation": "Les titres restent courts en arabe comme en français.",
+              "id": "q9",
               "options": [
                 "C'est normal",
                 "C'est impossible",
                 "C'est une faute",
                 "C'est interdit"
               ],
-              "correctAnswers": [0]
+              "question": "Titre sans verbe long :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription « al-yawm » aide à :",
+              "correctAnswers": [0],
               "explanation": "Prononcer et mémoriser.",
+              "id": "q10",
               "options": [
                 "Prononcer اليوم",
                 "Ignorer l'arabe",
                 "Effacer le titre",
                 "Traduire en chiffres"
               ],
-              "correctAnswers": [0]
+              "question": "Transcription « al-yawm » aide à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« أخبار » + « جديد » : deux sens proches ?",
+              "correctAnswers": [0, 1],
               "explanation": "Nouvelles récentes / infos fraîches.",
+              "id": "q1",
               "options": [
                 "Des infos récentes",
                 "Des nouvelles fraîches",
                 "Un dictionnaire",
                 "Une sieste"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« أخبار » + « جديد » : deux sens proches ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« بلد » (balad) :",
+              "correctAnswers": [0],
               "explanation": "Pays / localité.",
+              "id": "q2",
               "options": ["Pays", "Stylo", "Chanson", "Gateau"],
-              "correctAnswers": [0]
+              "question": "« بلد » (balad) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« عالم » (ʿālam) info :",
+              "correctAnswers": [0],
               "explanation": "Monde (international).",
+              "id": "q3",
               "options": ["Monde", "Chambre", "Stylo", "Sel"],
-              "correctAnswers": [0]
+              "question": "« عالم » (ʿālam) info :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« أخبار » + « العالم » :",
+              "correctAnswers": [0],
               "explanation": "Actu internationale.",
+              "id": "q4",
               "options": [
                 "Monde entier",
                 "Ma chambre",
                 "Mon cartable",
                 "Mon stylo"
               ],
-              "correctAnswers": [0]
+              "question": "« أخبار » + « العالم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« محلي » (maḥallī) :",
+              "correctAnswers": [0],
               "explanation": "Local.",
+              "id": "q5",
               "options": ["Local", "Global seul", "Secret", "Vide"],
-              "correctAnswers": [0]
+              "question": "« محلي » (maḥallī) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« أخبار » + « محلي » :",
+              "correctAnswers": [0],
               "explanation": "Info de proximité.",
+              "id": "q6",
               "options": [
                 "Actu locale",
                 "Actu sur Mars seule",
                 "Actu sans lieu",
                 "Actu = couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« أخبار » + « محلي » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« حدث » (ḥadath) :",
+              "correctAnswers": [0],
               "explanation": "Événement.",
+              "id": "q7",
               "options": ["Événement", "Silence", "Pierre", "Nuage"],
-              "correctAnswers": [0]
+              "question": "« حدث » (ḥadath) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« مهم » (muhim) :",
+              "correctAnswers": [0],
               "explanation": "Important.",
+              "id": "q8",
               "options": ["Important", "Petit", "Lent", "Fermé"],
-              "correctAnswers": [0]
+              "question": "« مهم » (muhim) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« خبر » + « مهم » :",
+              "correctAnswers": [0],
               "explanation": "Info importante.",
+              "id": "q9",
               "options": [
                 "Info importante",
                 "Info invisible",
                 "Info = eau",
                 "Info = stylo"
               ],
-              "correctAnswers": [0]
+              "question": "« خبر » + « مهم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Voir « جديد » en premier :",
+              "correctAnswers": [0],
               "explanation": "Met en avant la nouveauté.",
+              "id": "q10",
               "options": [
                 "Insiste sur le neuf",
                 "Efface la date",
                 "Interdit la lecture",
                 "Change la langue"
               ],
-              "correctAnswers": [0]
+              "question": "Voir « جديد » en premier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Mots « temps » utiles dans les titres ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Al-yawm et al-ān marquent le présent.",
+              "id": "q1",
               "options": [
                 "اليوم (al-yawm)",
                 "الآن (al-ān)",
                 "أبد (abad) = toujours loin",
                 "بعيد (baʿīd)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Mots « temps » utiles dans les titres ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« سريع » (sarīʿ) :",
+              "correctAnswers": [0],
               "explanation": "Rapide.",
+              "id": "q2",
               "options": ["Rapide", "Lent", "Fermé", "Bleu"],
-              "correctAnswers": [0]
+              "question": "« سريع » (sarīʿ) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« خبر » + « سريع » :",
+              "correctAnswers": [0],
               "explanation": "Flash rapide.",
+              "id": "q3",
               "options": [
                 "Info rapide",
                 "Info lente",
                 "Info absente",
                 "Info = table"
               ],
-              "correctAnswers": [0]
+              "question": "« خبر » + « سريع » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« قناة » (qanāh) TV :",
+              "correctAnswers": [0],
               "explanation": "Chaîne (télé).",
+              "id": "q4",
               "options": ["Chaîne TV", "Rivière seule", "Stylo", "Chaise"],
-              "correctAnswers": [0]
+              "question": "« قناة » (qanāh) TV :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« برنامج » (barnāmaj) :",
+              "correctAnswers": [0],
               "explanation": "Émission / programme.",
+              "id": "q5",
               "options": ["Programme", "Pierre", "Vent", "Sel"],
-              "correctAnswers": [0]
+              "question": "« برنامج » (barnāmaj) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« اليوم » + « برنامج » :",
+              "correctAnswers": [0],
               "explanation": "Programme du jour.",
+              "id": "q6",
               "options": [
                 "Émission du jour",
                 "Émission d'hier seule",
                 "Émission interdite",
                 "Émission = couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« اليوم » + « برنامج » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« مقابلة » (muqābala) :",
+              "correctAnswers": [0],
               "explanation": "Interview.",
+              "id": "q7",
               "options": ["Interview", "Match seul", "Pluie", "Gateau"],
-              "correctAnswers": [0]
+              "question": "« مقابلة » (muqābala) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« شخص » (shakhṣ) :",
+              "correctAnswers": [0],
               "explanation": "Personne.",
+              "id": "q8",
               "options": ["Personne", "Nuage", "Route", "Stylo"],
-              "correctAnswers": [0]
+              "question": "« شخص » (shakhṣ) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« خبر » + « شخص » :",
+              "correctAnswers": [0],
               "explanation": "Info sur une personne.",
+              "id": "q9",
               "options": [
                 "Info people",
                 "Info sans sujet",
                 "Info = eau",
                 "Info = chaise"
               ],
-              "correctAnswers": [0]
+              "question": "« خبر » + « شخص » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Titre « صورة » + « اليوم » :",
+              "correctAnswers": [0],
               "explanation": "Photo du jour, format média.",
+              "id": "q10",
               "options": [
                 "Image du jour",
                 "Texte sans image",
                 "Musique",
                 "Carte"
               ],
-              "correctAnswers": [0]
+              "question": "Titre « صورة » + « اليوم » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour deviner un titre, repère… (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Al-yawm et le thème (sport, école…) suffisent en 5e.",
+              "id": "q1",
               "options": [
                 "اليوم (al-yawm)",
                 "Un mot-thème (رياضة, مدرسة…)",
                 "Tous les verbes rares",
                 "Les chiffres seuls"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour deviner un titre, repère… (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« مجلة » (majalla) :",
+              "correctAnswers": [0],
               "explanation": "Magazine.",
+              "id": "q2",
               "options": ["Magazine", "Stylo", "Pluie", "Chaise"],
-              "correctAnswers": [0]
+              "question": "« مجلة » (majalla) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« جريدة » (jarīda) :",
+              "correctAnswers": [0],
               "explanation": "Journal (papier).",
+              "id": "q3",
               "options": ["Journal", "Gateau", "Vent", "Sel"],
-              "correctAnswers": [0]
+              "question": "« جريدة » (jarīda) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« أخبار » + « جريدة » :",
+              "correctAnswers": [0],
               "explanation": "Actu presse écrite.",
+              "id": "q4",
               "options": ["Presse", "Cuisine", "Sport seul", "Silence"],
-              "correctAnswers": [0]
+              "question": "« أخبار » + « جريدة » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« كتب » (kutub) :",
+              "correctAnswers": [0],
               "explanation": "Livres.",
+              "id": "q5",
               "options": ["Livres", "Chaussures", "Nuages", "Routes"],
-              "correctAnswers": [0]
+              "question": "« كتب » (kutub) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ثقافة » (thaqāfa) :",
+              "correctAnswers": [0],
               "explanation": "Culture.",
+              "id": "q6",
               "options": ["Culture", "Météo", "Foot", "Gateau"],
-              "correctAnswers": [0]
+              "question": "« ثقافة » (thaqāfa) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« فن » (fann) :",
+              "correctAnswers": [0],
               "explanation": "Art.",
+              "id": "q7",
               "options": ["Art", "Pluie", "Examen", "Stylo"],
-              "correctAnswers": [0]
+              "question": "« فن » (fann) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« خبر » + « ثقافة » :",
+              "correctAnswers": [0],
               "explanation": "Rubrique culture.",
+              "id": "q8",
               "options": [
                 "Actu culture",
                 "Actu météo seule",
                 "Actu vide",
                 "Actu = couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« خبر » + « ثقافة » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« اليوم » en fin de titre :",
+              "correctAnswers": [0],
               "explanation": "Peut aussi préciser la date en fin de phrase.",
+              "id": "q9",
               "options": [
                 "Peut préciser « aujourd'hui »",
                 "Interdit",
                 "Efface le sens",
                 "Change l'alphabet"
               ],
-              "correctAnswers": [0]
+              "question": "« اليوم » en fin de titre :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif « Lire un titre » en 5e :",
+              "correctAnswers": [0],
               "explanation": "Comprendre le sujet global sans analyse de lycée.",
+              "id": "q10",
               "options": [
                 "Saisir le sujet",
                 "Analyser tout le journal",
                 "Traduire 50 pages",
                 "Ignorer l'arabe"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif « Lire un titre » en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Lire un titre"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Commenter",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "أعتقد (aʿtaqidu) sert à… (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Aʿtaqidu = je crois / je pense, pour donner son avis.",
+              "id": "q1",
               "options": [
                 "Donner son opinion",
                 "Exprimer une idée personnelle",
                 "Lire un titre sans avis",
                 "Compter des chiffres"
               ],
-              "correctAnswers": [0, 1]
+              "question": "أعتقد (aʿtaqidu) sert à… (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أعتقد » (aʿtaqidu) signifie :",
+              "correctAnswers": [0],
               "explanation": "Formule d'avis simple, niveau 5e.",
+              "id": "q2",
               "options": ["Je pense", "Je mange", "Je cours", "Je dors"],
-              "correctAnswers": [0]
+              "question": "« أعتقد » (aʿtaqidu) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Après « أعتقد », on peut ajouter en français :",
+              "correctAnswers": [0],
               "explanation": "On enchaîne une phrase courte d'opinion.",
+              "id": "q3",
               "options": [
                 "Que le titre est clair",
                 "Un tableau de nombres",
                 "Une liste de couleurs",
                 "Rien du tout"
               ],
-              "correctAnswers": [0]
+              "question": "Après « أعتقد », on peut ajouter en français :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Commenter un titre « خبر جديد » :",
+              "correctAnswers": [0],
               "explanation": "On dit si l'info semble récente ou intéressante.",
+              "id": "q4",
               "options": [
                 "C'est une nouvelle fraîche",
                 "C'est une couleur",
                 "C'est un animal",
                 "C'est un verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Commenter un titre « خبر جديد » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أعتقد أن » + sujet :",
+              "correctAnswers": [0],
               "explanation": "An = que, pour introduire l'avis.",
+              "id": "q5",
               "options": [
                 "Je pense que…",
                 "Je pense sans suite",
                 "Je pense hier",
                 "Je pense demain"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد أن » + sujet :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Titre sportif : commentaire simple :",
+              "correctAnswers": [0],
               "explanation": "On relie le titre au sport.",
+              "id": "q6",
               "options": [
                 "Je pense que c'est du sport",
                 "Je pense que c'est une recette",
                 "Je pense que c'est une pluie",
                 "Je pense que c'est un stylo"
               ],
-              "correctAnswers": [0]
+              "question": "Titre sportif : commentaire simple :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Titre « اليوم » :",
+              "correctAnswers": [0],
               "explanation": "On peut dire que l'info est pour aujourd'hui.",
+              "id": "q7",
               "options": [
                 "Je pense que c'est pour aujourd'hui",
                 "Je pense que c'est pour l'an 900",
                 "Je pense que c'est sans date",
                 "Je pense que c'est interdit"
               ],
-              "correctAnswers": [0]
+              "question": "Titre « اليوم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Politesse en commentaire court :",
+              "correctAnswers": [0],
               "explanation": "Reste simple et respectueux, sans insulte.",
+              "id": "q8",
               "options": [
                 "Phrase calme",
                 "Cri insultant",
                 "Texte vide",
                 "Chiffres seuls"
               ],
-              "correctAnswers": [0]
+              "question": "Politesse en commentaire court :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« جيد » (jayyid) dans un avis :",
+              "correctAnswers": [0],
               "explanation": "Jayyid = bon, bien.",
+              "id": "q9",
               "options": ["Bon / bien", "Mauvais", "Fermé", "Lent"],
-              "correctAnswers": [0]
+              "question": "« جيد » (jayyid) dans un avis :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« ممتاز » (mumtāz) :",
+              "correctAnswers": [0],
               "explanation": "Excellent.",
+              "id": "q10",
               "options": ["Très bien", "Très mal", "Très lent", "Très froid"],
-              "correctAnswers": [0]
+              "question": "« ممتاز » (mumtāz) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots pour apprécier un article ?",
+              "correctAnswers": [0, 1],
               "explanation": "Jayyid et mumtāz sont faciles pour commenter.",
+              "id": "q1",
               "options": [
                 "جيد (jayyid)",
                 "ممتاز (mumtāz)",
                 "سيء (sayyi') seul interdit",
                 "بعيد (baʿīd)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux mots pour apprécier un article ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« سيء » (sayyi') :",
+              "correctAnswers": [0],
               "explanation": "Mauvais (avis négatif simple).",
+              "id": "q2",
               "options": ["Mauvais", "Excellent", "Rapide", "Chaud"],
-              "correctAnswers": [0]
+              "question": "« سيء » (sayyi') :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Commenter négativement avec respect :",
+              "correctAnswers": [0],
               "explanation": "Phrase courte, sans attaque personnelle.",
+              "id": "q3",
               "options": [
                 "Je pense que ce n'est pas clair",
                 "Je insulte quelqu'un",
                 "Je reste muet",
                 "Je copie le titre"
               ],
-              "correctAnswers": [0]
+              "question": "Commenter négativement avec respect :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« مهم » (muhim) dans un commentaire :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est important.",
+              "id": "q4",
               "options": ["Important", "Petit", "Vide", "Bleu"],
-              "correctAnswers": [0]
+              "question": "« مهم » (muhim) dans un commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Titre météo : « أعتقد » +",
+              "correctAnswers": [0],
               "explanation": "Lier à la météo du jour.",
+              "id": "q5",
               "options": [
                 "… que c'est la météo",
                 "… que c'est un match",
                 "… que c'est un gateau",
                 "… que c'est un stylo"
               ],
-              "correctAnswers": [0]
+              "question": "Titre météo : « أعتقد » +",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« مفيد » (mufīd) :",
+              "correctAnswers": [0],
               "explanation": "Utile.",
+              "id": "q6",
               "options": ["Utile", "Inutile", "Fermé", "Lent"],
-              "correctAnswers": [0]
+              "question": "« مفيد » (mufīd) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Commentaire « مفيد » :",
+              "correctAnswers": [0],
               "explanation": "L'article aide à comprendre.",
+              "id": "q7",
               "options": [
                 "Je pense que c'est utile",
                 "Je pense que c'est vide",
                 "Je pense que c'est interdit",
                 "Je pense que c'est une couleur"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire « مفيد » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« واضح » (wāḍiḥ) :",
+              "correctAnswers": [0],
               "explanation": "Clair.",
+              "id": "q8",
               "options": ["Clair", "Confus", "Secret", "Fermé"],
-              "correctAnswers": [0]
+              "question": "« واضح » (wāḍiḥ) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Titre confus :",
+              "correctAnswers": [0],
               "explanation": "On peut dire qu'il n'est pas clair.",
+              "id": "q9",
               "options": [
                 "Je pense que ce n'est pas clair",
                 "Je pense que c'est parfait",
                 "Je pense que c'est un animal",
                 "Je pense que c'est hier"
               ],
-              "correctAnswers": [0]
+              "question": "Titre confus :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mot arabe + transcription en commentaire :",
+              "correctAnswers": [0],
               "explanation": "On réutilise jayyid, aʿtaqidu, etc.",
+              "id": "q10",
               "options": [
                 "Aide à s'exprimer",
                 "Empêche de parler",
                 "Efface l'avis",
                 "Change la langue"
               ],
-              "correctAnswers": [0]
+              "question": "Mot arabe + transcription en commentaire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« أعتقد » peut introduire… (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Opinion sur le titre ou l'importance.",
+              "id": "q1",
               "options": [
                 "Un avis sur le sujet",
                 "Une idée sur l'intérêt",
                 "Une liste de courses",
                 "Un tableau sans phrase"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« أعتقد » peut introduire… (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« مثير » (muthīr) :",
+              "correctAnswers": [0],
               "explanation": "Passionnant / qui suscite l'intérêt.",
+              "id": "q2",
               "options": ["Intéressant", "Ennuyeux", "Fermé", "Bleu"],
-              "correctAnswers": [0]
+              "question": "« مثير » (muthīr) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Titre « عاجل » : commentaire :",
+              "correctAnswers": [0],
               "explanation": "Urgent, donc important maintenant.",
+              "id": "q3",
               "options": [
                 "Je pense que c'est urgent",
                 "Je pense que c'est lent",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est hier"
               ],
-              "correctAnswers": [0]
+              "question": "Titre « عاجل » : commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ممل » (mumil) :",
+              "correctAnswers": [0],
               "explanation": "Ennuyeux.",
+              "id": "q4",
               "options": ["Ennuyeux", "Excitant", "Rapide", "Chaud"],
-              "correctAnswers": [0]
+              "question": "« ممل » (mumil) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« جميل » (jamīl) :",
+              "correctAnswers": [0],
               "explanation": "Beau, joli (photo, titre accrocheur).",
+              "id": "q5",
               "options": ["Beau", "Laid", "Fermé", "Lent"],
-              "correctAnswers": [0]
+              "question": "« جميل » (jamīl) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Photo « صورة اليوم » :",
+              "correctAnswers": [0],
               "explanation": "On peut dire que l'image est belle.",
+              "id": "q6",
               "options": [
                 "Je pense que la photo est belle",
                 "Je pense que c'est un examen",
                 "Je pense que c'est de la pluie",
                 "Je pense que c'est un stylo"
               ],
-              "correctAnswers": [0]
+              "question": "Photo « صورة اليوم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« حقيقي » (ḥaqīqī) :",
+              "correctAnswers": [0],
               "explanation": "Vrai / réel (prudence en 5e : « je pense »).",
+              "id": "q7",
               "options": ["Réel / vrai", "Faux toujours", "Vide", "Bleu"],
-              "correctAnswers": [0]
+              "question": "« حقيقي » (ḥaqīqī) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Prudence avec l'info :",
+              "correctAnswers": [0],
               "explanation": "On peut dire « je pense » plutôt qu'affirmer sans preuve.",
+              "id": "q8",
               "options": [
                 "Utiliser « je pense »",
                 "Affirmer sans lire",
                 "Insulter",
                 "Ignorer le titre"
               ],
-              "correctAnswers": [0]
+              "question": "Prudence avec l'info :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« أعتقد » + « جيد » :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est bien.",
+              "id": "q9",
               "options": [
                 "Avis positif",
                 "Avis sans sens",
                 "Avis interdit",
                 "Avis = nombre"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد » + « جيد » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Commentaire en français sur titre arabe :",
+              "correctAnswers": [0],
               "explanation": "Autorisé en 5e : français + quelques mots arabes.",
+              "id": "q10",
               "options": [
                 "Français + mots arabes",
                 "Arabe seul obligatoire",
                 "Chiffres seuls",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire en français sur titre arabe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réagir à « أخبار اليوم » ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Actu du jour, sujet d'actualité.",
+              "id": "q1",
               "options": [
                 "Je pense que c'est l'actu du jour",
                 "Je pense que c'est pour aujourd'hui",
                 "Je pense que c'est une chanson",
                 "Je pense que c'est un stylo"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Réagir à « أخبار اليوم » ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« طويل » (ṭawīl) texte :",
+              "correctAnswers": [0],
               "explanation": "Long.",
+              "id": "q2",
               "options": ["Long", "Court", "Fermé", "Bleu"],
-              "correctAnswers": [0]
+              "question": "« طويل » (ṭawīl) texte :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« قصير » (qaṣīr) :",
+              "correctAnswers": [0],
               "explanation": "Court.",
+              "id": "q3",
               "options": ["Court", "Long", "Chaud", "Lent"],
-              "correctAnswers": [0]
+              "question": "« قصير » (qaṣīr) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Titre court : commentaire :",
+              "correctAnswers": [0],
               "explanation": "On peut dire qu'il est court et clair.",
+              "id": "q4",
               "options": [
                 "Je pense que le titre est court",
                 "Je pense que le titre est un gateau",
                 "Je pense que le titre est une pluie",
                 "Je pense que le titre est interdit"
               ],
-              "correctAnswers": [0]
+              "question": "Titre court : commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« سهل » (sahl) :",
+              "correctAnswers": [0],
               "explanation": "Facile.",
+              "id": "q5",
               "options": ["Facile", "Difficile", "Fermé", "Bleu"],
-              "correctAnswers": [0]
+              "question": "« سهل » (sahl) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Texte facile à lire :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est facile à comprendre.",
+              "id": "q6",
               "options": [
                 "Je pense que c'est facile",
                 "Je pense que c'est impossible",
                 "Je pense que c'est vide",
                 "Je pense que c'est un animal"
               ],
-              "correctAnswers": [0]
+              "question": "Texte facile à lire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« صعب » (ṣaʿb) :",
+              "correctAnswers": [0],
               "explanation": "Difficile.",
+              "id": "q7",
               "options": ["Difficile", "Facile", "Rapide", "Chaud"],
-              "correctAnswers": [0]
+              "question": "« صعب » (ṣaʿb) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« أعتقد » + titre scolaire :",
+              "correctAnswers": [0],
               "explanation": "Lier à l'école.",
+              "id": "q8",
               "options": [
                 "Je pense que c'est pour l'école",
                 "Je pense que c'est pour le foot seul",
                 "Je pense que c'est sans sujet",
                 "Je pense que c'est une couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد » + titre scolaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« مدرسة » dans le titre :",
+              "correctAnswers": [0],
               "explanation": "Commentaire sur l'éducation.",
+              "id": "q9",
               "options": [
                 "Je pense que ça parle de l'école",
                 "Je pense que ça parle de la lune",
                 "Je pense que ça parle d'un stylo",
                 "Je pense que ça parle d'un gateau"
               ],
-              "correctAnswers": [0]
+              "question": "« مدرسة » dans le titre :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Finir un commentaire :",
+              "correctAnswers": [0],
               "explanation": "Une phrase courte suffit en 5e.",
+              "id": "q10",
               "options": ["Une phrase", "Dix pages", "Rien", "Chiffres"],
-              "correctAnswers": [0]
+              "question": "Finir un commentaire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Opinion avec « je pense » en arabe ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Aʿtaqidu et an (que) structurent l'avis.",
+              "id": "q1",
               "options": [
                 "أعتقد (aʿtaqidu)",
                 "أن (an) = que",
                 "فقط chiffres",
                 "Sans verbe"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Opinion avec « je pense » en arabe ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« رائع » (rā'iʿ) :",
+              "correctAnswers": [0],
               "explanation": "Génial / super.",
+              "id": "q2",
               "options": ["Super", "Mauvais", "Lent", "Fermé"],
-              "correctAnswers": [0]
+              "question": "« رائع » (rā'iʿ) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Article intéressant :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est super.",
+              "id": "q3",
               "options": [
                 "Je pense que c'est super",
                 "Je pense que c'est un stylo",
                 "Je pense que c'est hier",
                 "Je pense que c'est vide"
               ],
-              "correctAnswers": [0]
+              "question": "Article intéressant :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ممل » dans un avis :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est ennuyeux.",
+              "id": "q4",
               "options": ["Ennuyeux", "Passionnant", "Rapide", "Chaud"],
-              "correctAnswers": [0]
+              "question": "« ممل » dans un avis :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Titre « رياضة » :",
+              "correctAnswers": [0],
               "explanation": "Commentaire sport.",
+              "id": "q5",
               "options": [
                 "Je pense que c'est du sport",
                 "Je pense que c'est de la cuisine",
                 "Je pense que c'est un examen",
                 "Je pense que c'est une pluie"
               ],
-              "correctAnswers": [0]
+              "question": "Titre « رياضة » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« أعتقد » n'est pas :",
+              "correctAnswers": [0],
               "explanation": "Ce n'est pas un fait prouvé, c'est un avis.",
+              "id": "q6",
               "options": [
                 "Une opinion",
                 "Une insulte",
                 "Une phrase",
                 "Une idée"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد » n'est pas :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« جديد » dans le titre : commentaire :",
+              "correctAnswers": [0],
               "explanation": "Je pense que l'info est récente.",
+              "id": "q7",
               "options": [
                 "Je pense que c'est récent",
                 "Je pense que c'est très vieux",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est un stylo"
               ],
-              "correctAnswers": [0]
+              "question": "« جديد » dans le titre : commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« مهم » + « أعتقد » :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est important.",
+              "id": "q8",
               "options": [
                 "Sujet sérieux",
                 "Sujet sans intérêt",
                 "Sujet = couleur",
                 "Sujet interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« مهم » + « أعتقد » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« لا أعتقد » (lā aʿtaqidu) :",
+              "correctAnswers": [0],
               "explanation": "Je ne pense pas (négation simple).",
+              "id": "q9",
               "options": [
                 "Je ne pense pas",
                 "Je pense toujours",
                 "Je mange",
                 "Je dors"
               ],
-              "correctAnswers": [0]
+              "question": "« لا أعتقد » (lā aʿtaqidu) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Commenter, c'est :",
+              "correctAnswers": [0],
               "explanation": "Donner son avis, pas réécrire tout l'article.",
+              "id": "q10",
               "options": [
                 "Donner son avis",
                 "Recopier 10 pages",
                 "Effacer le titre",
                 "Ignorer le sujet"
               ],
-              "correctAnswers": [0]
+              "question": "Commenter, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux réactions positives simples ?",
+              "correctAnswers": [0, 1],
               "explanation": "Jayyid et rā'iʿ pour dire « bien / super ».",
+              "id": "q1",
               "options": [
                 "جيد (jayyid)",
                 "رائع (rā'iʿ)",
                 "ممل (mumil)",
                 "سيء (sayyi')"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux réactions positives simples ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أحب » (uḥibb) :",
+              "correctAnswers": [0],
               "explanation": "J'aime.",
+              "id": "q2",
               "options": ["J'aime", "Je déteste", "Je dors", "Je cours"],
-              "correctAnswers": [0]
+              "question": "« أحب » (uḥibb) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Sujet plaisant :",
+              "correctAnswers": [0],
               "explanation": "Je pense que j'aime ce sujet.",
+              "id": "q3",
               "options": [
                 "Je pense que j'aime le sujet",
                 "Je pense que je dors",
                 "Je pense que c'est un stylo",
                 "Je pense que c'est hier"
               ],
-              "correctAnswers": [0]
+              "question": "Sujet plaisant :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« لا أحب » (lā uḥibb) :",
+              "correctAnswers": [0],
               "explanation": "Je n'aime pas.",
+              "id": "q4",
               "options": [
                 "Je n'aime pas",
                 "J'aime tout",
                 "Je cours",
                 "Je mange"
               ],
-              "correctAnswers": [0]
+              "question": "« لا أحب » (lā uḥibb) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Titre « طقس » :",
+              "correctAnswers": [0],
               "explanation": "Commentaire météo.",
+              "id": "q5",
               "options": [
                 "Je pense que c'est la météo",
                 "Je pense que c'est un match",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est un livre interdit"
               ],
-              "correctAnswers": [0]
+              "question": "Titre « طقس » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« مفيد للمدرسة » idée :",
+              "correctAnswers": [0],
               "explanation": "Utile pour les cours.",
+              "id": "q6",
               "options": [
                 "Je pense que c'est utile à l'école",
                 "Je pense que c'est inutile toujours",
                 "Je pense que c'est une couleur",
                 "Je pense que c'est un animal"
               ],
-              "correctAnswers": [0]
+              "question": "« مفيد للمدرسة » idée :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« واضح » dans un commentaire :",
+              "correctAnswers": [0],
               "explanation": "Titre ou texte clair.",
+              "id": "q7",
               "options": [
                 "Je pense que c'est clair",
                 "Je pense que c'est confus",
                 "Je pense que c'est vide",
                 "Je pense que c'est un stylo"
               ],
-              "correctAnswers": [0]
+              "question": "« واضح » dans un commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« غريب » (gharīb) :",
+              "correctAnswers": [0],
               "explanation": "Bizarre / étrange.",
+              "id": "q8",
               "options": ["Bizarre", "Normal", "Rapide", "Chaud"],
-              "correctAnswers": [0]
+              "question": "« غريب » (gharīb) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Titre surprenant :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est bizarre.",
+              "id": "q9",
               "options": [
                 "Je pense que c'est surprenant",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est hier",
                 "Je pense que c'est interdit"
               ],
-              "correctAnswers": [0]
+              "question": "Titre surprenant :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Respect en ligne :",
+              "correctAnswers": [0],
               "explanation": "Pas d'insultes dans le commentaire.",
+              "id": "q10",
               "options": [
                 "Rester poli",
                 "Insulter",
                 "Copier des gros mots",
                 "Rester muet"
               ],
-              "correctAnswers": [0]
+              "question": "Respect en ligne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« أعتقد » + adjectif arabe ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "On peut dire jayyid ou muhim après l'avis.",
+              "id": "q1",
               "options": [
                 "… que c'est جيد (jayyid)",
                 "… que c'est مهم (muhim)",
                 "… sans adjectif ni sens",
                 "… seulement des chiffres"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« أعتقد » + adjectif arabe ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« صحيح » (ṣaḥīḥ) :",
+              "correctAnswers": [0],
               "explanation": "Correct / vrai (avec prudence).",
+              "id": "q2",
               "options": ["Correct", "Faux", "Vide", "Bleu"],
-              "correctAnswers": [0]
+              "question": "« صحيح » (ṣaḥīḥ) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« خطأ » (khaṭa') :",
+              "correctAnswers": [0],
               "explanation": "Erreur.",
+              "id": "q3",
               "options": ["Erreur", "Vérité", "Rapidité", "Chaleur"],
-              "correctAnswers": [0]
+              "question": "« خطأ » (khaṭa') :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Titre avec faute évidente :",
+              "correctAnswers": [0],
               "explanation": "Je pense qu'il y a une erreur (avec respect).",
+              "id": "q4",
               "options": [
                 "Je pense qu'il y a une erreur",
                 "Je insulte l'auteur",
                 "Je reste muet",
                 "Je copie le titre"
               ],
-              "correctAnswers": [0]
+              "question": "Titre avec faute évidente :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أعتقد » + « مثير » :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est passionnant.",
+              "id": "q5",
               "options": [
                 "Avis positif vif",
                 "Avis sans sens",
                 "Avis = couleur",
                 "Avis interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد » + « مثير » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ممل » + « أعتقد » :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est ennuyeux.",
+              "id": "q6",
               "options": [
                 "Avis négatif doux",
                 "Avis super",
                 "Avis = gateau",
                 "Avis = stylo"
               ],
-              "correctAnswers": [0]
+              "question": "« ممل » + « أعتقد » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Titre « فيديو » :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est une vidéo.",
+              "id": "q7",
               "options": [
                 "Je pense que c'est une vidéo",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est un examen",
                 "Je pense que c'est une pluie"
               ],
-              "correctAnswers": [0]
+              "question": "Titre « فيديو » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« قناة » dans le titre :",
+              "correctAnswers": [0],
               "explanation": "Chaîne TV.",
+              "id": "q8",
               "options": [
                 "Je pense que c'est une chaîne",
                 "Je pense que c'est un stylo",
                 "Je pense que c'est une chaise",
                 "Je pense que c'est hier"
               ],
-              "correctAnswers": [0]
+              "question": "« قناة » dans le titre :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« أعتقد » reste :",
+              "correctAnswers": [0],
               "explanation": "Formule d'opinion, pas un titre.",
+              "id": "q9",
               "options": [
                 "Une opinion",
                 "Un titre seul",
                 "Un nombre",
                 "Une couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد » reste :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Unité « Commenter » en 5e :",
+              "correctAnswers": [0],
               "explanation": "Phrases courtes avec aʿtaqidu et quelques adjectifs.",
+              "id": "q10",
               "options": [
                 "Avis simple",
                 "Analyse de presse lycée",
                 "Dissertation",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Unité « Commenter » en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux façons de dire « je pense que c'est bien » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Aʿtaqidu an… jayyid / mumtāz.",
+              "id": "q1",
               "options": [
                 "أعتقد أن الخبر جيد",
                 "Je pense que c'est ممتاز (mumtāz)",
                 "Liste de chiffres",
                 "Titre seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux façons de dire « je pense que c'est bien » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« سؤال » (su'āl) :",
+              "correctAnswers": [0],
               "explanation": "Question.",
+              "id": "q2",
               "options": ["Question", "Réponse", "Gateau", "Pluie"],
-              "correctAnswers": [0]
+              "question": "« سؤال » (su'āl) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Commentaire = poser une question :",
+              "correctAnswers": [0],
               "explanation": "Je me demande si… (avis interrogatif simple).",
+              "id": "q3",
               "options": [
                 "Je me demande si le titre est clair",
                 "Je copie sans lire",
                 "J'insulte",
                 "Je dors"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire = poser une question :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« لماذا » (limādhā) :",
+              "correctAnswers": [0],
               "explanation": "Pourquoi.",
+              "id": "q4",
               "options": ["Pourquoi", "Quand", "Où", "Sans"],
-              "correctAnswers": [0]
+              "question": "« لماذا » (limādhā) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« لماذا » dans un commentaire :",
+              "correctAnswers": [0],
               "explanation": "Pourquoi ce titre ? (curiosité).",
+              "id": "q5",
               "options": [
                 "Je me demande pourquoi",
                 "Je ne lis pas",
                 "Je change de langue",
                 "Je efface"
               ],
-              "correctAnswers": [0]
+              "question": "« لماذا » dans un commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« أعتقد » + « سهل » :",
+              "correctAnswers": [0],
               "explanation": "Facile à comprendre.",
+              "id": "q6",
               "options": [
                 "Je pense que c'est facile",
                 "Je pense que c'est impossible",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est un stylo"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد » + « سهل » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« صعب » + titre long :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est difficile.",
+              "id": "q7",
               "options": [
                 "Je pense que c'est difficile",
                 "Je pense que c'est un match",
                 "Je pense que c'est une pluie",
                 "Je pense que c'est hier"
               ],
-              "correctAnswers": [0]
+              "question": "« صعب » + titre long :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« أخبار » commentaire :",
+              "correctAnswers": [0],
               "explanation": "Je pense que ce sont des nouvelles.",
+              "id": "q8",
               "options": [
                 "Je pense que ce sont des nouvelles",
                 "Je pense que ce sont des chaussures",
                 "Je pense que ce sont des nuages",
                 "Je pense que ce sont des stylos"
               ],
-              "correctAnswers": [0]
+              "question": "« أخبار » commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« اليوم » commentaire :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est pour aujourd'hui.",
+              "id": "q9",
               "options": [
                 "Je pense que c'est pour aujourd'hui",
                 "Je pense que c'est pour l'an 100",
                 "Je pense que c'est sans date",
                 "Je pense que c'est interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« اليوم » commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mélanger français et arabe :",
+              "correctAnswers": [0],
               "explanation": "Niveau 5e : phrase française + mot arabe transcrit.",
+              "id": "q10",
               "options": [
                 "Autorisé et utile",
                 "Interdit",
                 "Sans sens",
                 "Danger"
               ],
-              "correctAnswers": [0]
+              "question": "Mélanger français et arabe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Commenter « خبر جديد » ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Info fraîche / récente.",
+              "id": "q1",
               "options": [
                 "Je pense que c'est une nouvelle",
                 "Je pense que c'est récent",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est un stylo"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Commenter « خبر جديد » ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« حقا » (ḥaqqan) :",
+              "correctAnswers": [0],
               "explanation": "Vraiment (renforce l'avis).",
+              "id": "q2",
               "options": ["Vraiment", "Jamais", "Peut-être interdit", "Hier"],
-              "correctAnswers": [0]
+              "question": "« حقا » (ḥaqqan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« ربما » (rubamā) :",
+              "correctAnswers": [0],
               "explanation": "Peut-être (prudence).",
+              "id": "q3",
               "options": [
                 "Peut-être",
                 "Certainement toujours",
                 "Jamais",
                 "Hier"
               ],
-              "correctAnswers": [0]
+              "question": "« ربما » (rubamā) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Prudent avec une rumeur :",
+              "correctAnswers": [0],
               "explanation": "Je pense peut-être… / je ne suis pas sûr.",
+              "id": "q4",
               "options": [
                 "Je pense peut-être",
                 "J'affirme sans lire",
                 "J'insulte",
                 "Je copie"
               ],
-              "correctAnswers": [0]
+              "question": "Prudent avec une rumeur :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أعتقد » + « ربما » idée :",
+              "correctAnswers": [0],
               "explanation": "Opinion pas totalement sûre.",
+              "id": "q5",
               "options": [
                 "Je pense peut-être que…",
                 "Je pense sans doute à 100 %",
                 "Je pense hier",
                 "Je pense demain"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد » + « ربما » idée :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« محلي » titre : commentaire :",
+              "correctAnswers": [0],
               "explanation": "Actu de proximité.",
+              "id": "q6",
               "options": [
                 "Je pense que c'est local",
                 "Je pense que c'est sur la lune",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est un stylo"
               ],
-              "correctAnswers": [0]
+              "question": "« محلي » titre : commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« عالم » titre :",
+              "correctAnswers": [0],
               "explanation": "Monde / international.",
+              "id": "q7",
               "options": [
                 "Je pense que c'est international",
                 "Je pense que c'est ma chambre",
                 "Je pense que c'est un crayon",
                 "Je pense que c'est une pluie"
               ],
-              "correctAnswers": [0]
+              "question": "« عالم » titre :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« أعتقد » + « مفيد » :",
+              "correctAnswers": [0],
               "explanation": "Utile pour apprendre.",
+              "id": "q8",
               "options": [
                 "Je pense que c'est utile",
                 "Je pense que c'est inutile",
                 "Je pense que c'est vide",
                 "Je pense que c'est interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد » + « مفيد » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« لا » (lā) :",
+              "correctAnswers": [0],
               "explanation": "Non / ne… pas.",
+              "id": "q9",
               "options": ["Négation", "Oui", "Toujours", "Demain"],
-              "correctAnswers": [0]
+              "question": "« لا » (lā) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif commenter en 5e :",
+              "correctAnswers": [0],
               "explanation": "Exprimer un avis simple sur un titre ou un flash.",
+              "id": "q10",
               "options": ["Avis court", "Rapport de lycée", "Roman", "Silence"],
-              "correctAnswers": [0]
+              "question": "Objectif commenter en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bons réflexes pour commenter ? (deux réponses)",
+              "correctAnswers": [0, 1],
               "explanation": "Lire le titre, utiliser aʿtaqidu, rester poli.",
+              "id": "q1",
               "options": [
                 "Lire le titre d'abord",
                 "Utiliser « je pense » (أعتقد)",
                 "Insulter",
                 "Ne rien lire"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Bons réflexes pour commenter ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أعتقد » (aʿtaqidu) rappel :",
+              "correctAnswers": [0],
               "explanation": "Je pense / je crois.",
+              "id": "q2",
               "options": ["Je pense", "Je mange", "Je cours", "Je dors"],
-              "correctAnswers": [0]
+              "question": "« أعتقد » (aʿtaqidu) rappel :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Titre « عاجل » :",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est urgent.",
+              "id": "q3",
               "options": [
                 "Je pense que c'est urgent",
                 "Je pense que c'est lent",
                 "Je pense que c'est un gateau",
                 "Je pense que c'est hier"
               ],
-              "correctAnswers": [0]
+              "question": "Titre « عاجل » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« جيد » rappel :",
+              "correctAnswers": [0],
               "explanation": "Bon / bien.",
+              "id": "q4",
               "options": ["Bien", "Mal", "Fermé", "Bleu"],
-              "correctAnswers": [0]
+              "question": "« جيد » rappel :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« جديد » rappel :",
+              "correctAnswers": [0],
               "explanation": "Nouveau.",
+              "id": "q5",
               "options": ["Nouveau", "Vieux", "Lent", "Fermé"],
-              "correctAnswers": [0]
+              "question": "« جديد » rappel :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Synthèse u2 : on commente avec :",
+              "correctAnswers": [0],
               "explanation": "Aʿtaqidu + adjectifs simples + français.",
+              "id": "q6",
               "options": [
                 "Opinion courte",
                 "Analyse lycée",
                 "50 pages",
                 "Chiffres"
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse u2 : on commente avec :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« أعتقد أن العنوان واضح » :",
+              "correctAnswers": [0],
               "explanation": "Je pense que le titre est clair.",
+              "id": "q7",
               "options": [
                 "Titre clair",
                 "Titre = gateau",
                 "Titre = pluie",
                 "Titre interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد أن العنوان واضح » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« أعتقد أن الخبر مهم » :",
+              "correctAnswers": [0],
               "explanation": "Je pense que la nouvelle est importante.",
+              "id": "q8",
               "options": [
                 "Info importante",
                 "Info = stylo",
                 "Info = couleur",
                 "Info sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد أن الخبر مهم » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dernier conseil médias 5e :",
+              "correctAnswers": [0],
               "explanation": "Titre court + avis simple, pas analyse de presse lycée.",
+              "id": "q9",
               "options": [
                 "Rester simple",
                 "Faire un dossier lycée",
                 "Ignorer l'arabe",
                 "Copier la 6e"
               ],
-              "correctAnswers": [0]
+              "question": "Dernier conseil médias 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre « Médias et actualité » :",
+              "correctAnswers": [0],
               "explanation": "Lire des titres et commenter avec des mots faciles.",
+              "id": "q10",
               "options": [
                 "Titres + avis",
                 "Grammaire seule",
                 "Géographie seule",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Chapitre « Médias et actualité » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Commenter"
     }
-  ]
+  ],
+  "year": "5e"
 }

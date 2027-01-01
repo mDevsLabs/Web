@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-settings.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
@@ -167,7 +163,12 @@ export function registerVibeSettingsRoutes(
 
       return c.json({ logged: true, success: true });
     } catch (err: any) {
-      return c.json({ error: err.message, success: false });
+      // BUG-67 : retourner un vrai statut HTTP d'erreur au lieu de 200.
+      console.error("[Vibe Usage Log Error]:", err);
+      return c.json(
+        { error: err?.message || "Impossible d'enregistrer la consommation.", success: false },
+        500
+      );
     }
   };
 

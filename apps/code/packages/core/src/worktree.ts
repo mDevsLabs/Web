@@ -9,6 +9,8 @@ import { Git } from "./git.js"
 import { Node } from "@mdevs/mai-util/effect/app-node"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Slug } from "./util/slug.js"
+import { buildAllowlistedChildEnv } from "./security/child-env-sanitize.js"
+import { canonicalizeWithLongestPrefix, isCanonicalPathWithin } from "./security/workspace-trust.js"
 import { Bus } from "./bus.js"
 import { Database } from "./database/database.js"
 import { Location } from "./location.js"
@@ -214,12 +216,24 @@ const layer = Layer.effect(
       const sourceDirectory = yield* source(input.projectID, input.from ?? row.worktree)
       yield* fs.makeDirectory(directory, { recursive: true }).pipe(Effect.orDie)
       const name = input.name ?? Slug.create()
+      // SEC-52 : validation stricte du nom de worktree (segment unique sans traversée).
+      if (!name || name === "." || name === ".." || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(name)) {
+        return yield* new Worktree.OperationError({
+          message: `Nom de worktree invalide : ${name}`,
+        })
+      }
+      const canonicalParent = canonicalizeWithLongestPrefix(directory)
       let suffix = 1
-      let worktreeDirectory = AbsolutePath.make(path.join(directory, name))
+      let worktreeDirectory = AbsolutePath.make(path.join(canonicalParent, name))
+      if (!isCanonicalPathWithin(canonicalParent, worktreeDirectory)) {
+        return yield* new Worktree.OperationError({
+          message: "Le chemin de worktree sort du répertoire parent autorisé.",
+        })
+      }
       while (yield* fs.existsSafe(worktreeDirectory)) {
         suffix++
         if (suffix > 10) return yield* new DestinationExistsError({ directory: worktreeDirectory })
-        worktreeDirectory = AbsolutePath.make(path.join(directory, `${name}-${suffix}`))
+        worktreeDirectory = AbsolutePath.make(path.join(canonicalParent, `${name}-${suffix}`))
       }
 
       const created = yield* selected
@@ -245,11 +259,12 @@ const layer = Layer.effect(
           .run(
             ChildProcess.make(windows ? command : "bash", windows ? [] : ["-lc", command], {
               cwd: result.directory,
-              env: {
+              // SEC-52 / SEC-48 : environnement minimal en allowlist, jamais extendEnv: true.
+              env: buildAllowlistedChildEnv(process.env, {
                 MAI_CODE_WORKTREE_BASE: sourceDirectory,
                 MAI_CODE_WORKTREE_PATH: result.directory,
-              },
-              extendEnv: true,
+              }),
+              extendEnv: false,
               stdin: "ignore",
               shell: windows,
             }),

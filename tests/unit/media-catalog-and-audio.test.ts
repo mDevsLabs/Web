@@ -6,12 +6,12 @@ import {
   resolveCometImageRequestModel,
   resolveSpeechGenerationParams,
 } from "@/lib/ai/catalog/media-models-pure";
+import type { StoredModel } from "@/lib/ai/openrouter-models";
 import {
   normalizePlayableAudioBinary,
   parsePcmAudioParams,
   wrapPcm16AsWav,
 } from "@/lib/audio/format";
-import type { StoredModel } from "@/openrouter-models";
 
 function makeStoredModel(
   id: string,

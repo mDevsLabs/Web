@@ -1,12 +1,22 @@
 import { describe, expect, test } from "bun:test"
-import path from "path"
 import { parse } from "../src/highlights"
 
+const SAMPLE_RELEASE_NOTES = `### Highlights
+
+- **Built-In Worktree Tools:** Ask MaiCode to use \`worktree_create\`, \`worktree_list\`, and \`worktree_remove\` in Code Mode. You can create isolated worktrees, move sessions into them, and remove them with normal edit approval. ([#101](https://github.com/mDevsLabs/Web/pull/101))
+- **Safer Remote Pairing:** Use short-lived pairing codes.
+- **Installable Web App:** Use Chrome or Edge’s Install button to install the MaiCode web app, including when it runs behind an authenticating proxy. ([#102](https://github.com/mDevsLabs/Web/pull/102))
+- **Clear Session Failures:** Surface transport failures clearly.
+- **Automatic Project Cleanup:** Prune removed directories.
+
+### Core
+
+- Internal maintenance.
+`
+
 describe("highlights", () => {
-  test("parses the v2.0.27 release notes", async () => {
-    const changelog = await Bun.file(path.resolve(import.meta.dir, "../../../CHANGELOG.md")).text()
-    const notes = changelog.split(/^## v2\.0\.27 .*$/m)[1].split(/^## /m)[0]
-    const result = parse(notes)
+  test("parses multi-section release notes", () => {
+    const result = parse(SAMPLE_RELEASE_NOTES)
 
     expect(result.problems).toEqual([])
     expect(result.items.map((item) => item.title)).toEqual([

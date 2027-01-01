@@ -2,18 +2,18 @@
 
 Cible de génération privée pour les clients dérivés directement de la surface `HttpApi` Effect de **mAI Code**.
 
-## Entrypoints
+## Points d'entrée
 
-- `@mdevs/mai-client`: zero-Effect Promise client using `fetch`.
-- `@mdevs/mai-client/effect`: rich Effect network client using an environment-provided `HttpClient`.
+- `@mdevs/mai-client` : client Promise sans Effect, fondé sur `fetch`.
+- `@mdevs/mai-client/effect` : client réseau Effect complet, qui utilise un `HttpClient` fourni par l'environnement.
 
-The generated surface includes every standard HTTP group from Server's concrete API. The build compiler reads `@mdevs/mai-server/api`; the generated Effect runtime imports a client-local projection built from Protocol, with a generation-equivalence test preventing transport drift. Custom transports such as the PTY WebSocket connection remain outside the generic HTTP client. Run `bun run generate` after changing the contract and `bun run check:generated` to detect committed-output drift.
+La surface générée comprend tous les groupes HTTP standards de l'API concrète du serveur. Le compilateur de build lit `@mdevs/mai-server/api` ; le code Effect généré importe une projection locale au client, construite à partir de Protocol, et un test d'équivalence de génération empêche toute dérive du transport. Les transports particuliers, comme la connexion WebSocket du PTY, restent hors du client HTTP générique. Lancez `bun run generate` après une modification du contrat, et `bun run check:generated` pour détecter un écart avec la sortie versionnée.
 
-The Effect entrypoint uses canonical decoded values such as `Session.ID`, `Location.Ref`, and `Prompt`. These datatypes come from the lightweight `@mdevs/mai-schema` package and are re-exported so callers depend only on the client surface. Protocol owns endpoint construction and middleware placement; Server supplies the concrete middleware keys used by the build-time API.
+Le point d'entrée Effect utilise des valeurs décodées canoniques telles que `Session.ID`, `Location.Ref` et `Prompt`. Ces types proviennent du paquet léger `@mdevs/mai-schema` et sont réexportés pour que les appelants ne dépendent que de la surface du client. Protocol gère la construction des points d'accès et le placement des middlewares ; Server fournit les clés de middleware concrètes utilisées par l'API au moment du build.
 
-The Promise root remains structural and has no Core or Effect runtime dependency. `/effect` depends only on Effect, Schema, and Protocol and is browser-bundle safe. Bundle-boundary tests enforce both import graphs.
+La racine Promise reste structurelle et ne dépend ni de Core ni d'Effect à l'exécution. `/effect` dépend uniquement d'Effect, Schema et Protocol, et peut être intégré sans risque dans un bundle navigateur. Des tests de frontières de bundle font respecter les deux graphes d'importation.
 
-Effect consumers construct canonical decoded inputs:
+Les consommateurs Effect construisent des entrées décodées canoniques :
 
 ```ts
 import { AbsolutePath, Location, MaiCode, Prompt } from "@mdevs/mai-client/effect"

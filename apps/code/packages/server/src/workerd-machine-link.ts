@@ -2,6 +2,7 @@ export * as WorkerdMachineLink from "./workerd-machine-link"
 
 import type { Identity } from "@mdevs/mai-core/machine/identity"
 import { Link } from "@mdevs/mai-core/machine/link"
+import { Mux } from "@mdevs/mai-core/machine/mux"
 import { Machines } from "@mdevs/mai-core/machine/machines"
 import { WorkerClient } from "@mdevs/mai-core/machine/worker-client"
 import { MACHINE_LINK_PATH } from "@mdevs/mai-protocol/groups/machine"
@@ -200,7 +201,10 @@ export const make = (options: Options = {}, fixed: Link.Fixed = {}) =>
         if (Option.isNone(saved)) return
         // Online before anything else this wake runs, as nothing is sent to resume it. Only a link upgraded with
         // machines on was ever saved; should they be off now, the socket is closed once that is known.
-        const link = yield* Link.resume(held.carrier, saved.value, fixed, { persist: held.keeper.persist })
+        const link = yield* Link.resume(held.carrier, saved.value, fixed, {
+          persist: held.keeper.persist,
+          budgets: Mux.WORKERD_BUDGETS,
+        })
         const machines = yield* Machines.Service
         yield* Effect.raceFirst(
           machines.connect(link.machine, { ...link.connection, busy: held.keeper.busy }),
@@ -216,9 +220,10 @@ export const make = (options: Options = {}, fixed: Link.Fixed = {}) =>
       state.acceptWebSocket(pair[1], [TAG])
       return Effect.gen(function* () {
         const held = yield* hibernating(pair[1])
-        const link = yield* Link.serve(held.carrier, fixed, { persist: held.keeper.persist }).pipe(
-          Effect.ensuring(release),
-        )
+        const link = yield* Link.serve(held.carrier, fixed, {
+          persist: held.keeper.persist,
+          budgets: Mux.WORKERD_BUDGETS,
+        }).pipe(Effect.ensuring(release))
         const machines = yield* Machines.Service
         yield* machines.connect(link.machine, { ...link.connection, busy: held.keeper.busy })
       }).pipe(Effect.ensuring(release), Effect.ignore, Effect.scoped)
@@ -354,7 +359,9 @@ export const serve = (socket: Socket, release: Effect.Effect<unknown>, fixed: Li
       return release
     })
     return Effect.gen(function* () {
-      const link = yield* Link.serve(yield* carrier(socket), fixed).pipe(Effect.ensuring(once))
+      const link = yield* Link.serve(yield* carrier(socket), fixed, { budgets: Mux.WORKERD_BUDGETS }).pipe(
+        Effect.ensuring(once),
+      )
       const machines = yield* Machines.Service
       yield* machines.connect(link.machine, link.connection)
     }).pipe(Effect.ensuring(once), Effect.ignore, Effect.scoped)

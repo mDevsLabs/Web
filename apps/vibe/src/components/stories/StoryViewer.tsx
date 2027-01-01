@@ -2,6 +2,10 @@ import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { StoryRing } from "./StoryRing";
+import {
+  describeStorySticker,
+  StoryStickerGlyph,
+} from "./story-sticker-glyphs";
 import { ApiService } from "../../services/api";
 import { haptics } from "../../services/haptics";
 import type {
@@ -22,7 +26,7 @@ const IMAGE_DURATION_MS = 6000;
 const TICK_MS = 50;
 const SWIPE_THRESHOLD_PX = 60;
 
-const REACTIONS = ["", "", ""] as const;
+const REACTIONS = ["❤️", "🔥", "😮"] as const;
 
 type Item = { media: StoryMedia | null; story: Story };
 
@@ -439,14 +443,19 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
           return (
             <span
               className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 ${
-                estBadge
-? "vibe-story-badge shadow-xl"
-: "text-4xl drop-shadow"
+                estBadge ? "vibe-story-badge shadow-xl" : "drop-shadow"
               }`}
               key={`${sticker.emoji}-${index}`}
               style={{ left: `${sticker.x * 100}%`, top: `${sticker.y * 100}%` }}
             >
-              {sticker.emoji}
+              {estBadge ? (
+                sticker.emoji
+              ) : (
+                <StoryStickerGlyph
+                  className="size-10 drop-shadow"
+                  value={sticker.emoji}
+                />
+              )}
             </span>
           );
         })}
@@ -559,7 +568,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
         <div className="flex items-center gap-1">
           {REACTIONS.map((emoji) => (
             <button
-              aria-label={`Réagir ${emoji}`}
+              aria-label={`Réagir avec ${describeStorySticker(emoji)}`}
               className={`flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-2 text-base transition ${
                 maReaction === emoji
 ? "bg-white/20 scale-110"
@@ -569,7 +578,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
               onClick={() => reagir(emoji)}
               type="button"
             >
-              {emoji}
+              <StoryStickerGlyph className="size-5" value={emoji} />
             </button>
           ))}
           {auteur?.isMine? (

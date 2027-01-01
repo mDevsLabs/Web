@@ -1,12 +1,31 @@
 "use client";
 
-import { CheckIcon, Loader2Icon, PlusIcon, Trash2Icon } from "@mdevs/icons";
+import {
+  ArrowUpRightIcon,
+  AtSignIcon,
+  CheckIcon,
+  CopyIcon,
+  LayoutGridIcon,
+  ListIcon,
+  Loader2Icon,
+  PlusIcon,
+  Settings2Icon,
+  Trash2Icon,
+  WrenchIcon,
+} from "@mdevs/icons";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Stat } from "@/components/ui/stat";
+import { Switch } from "@/components/ui/switch";
+import { IntegrationLogo } from "@/lib/integrations/logo";
 import { getIntegrationByPluginId } from "@/lib/integrations/providers";
 import type { IntegrationStatus } from "@/lib/integrations/status";
 import { PLUGIN_CATEGORIES } from "@/lib/plugins/core/catalog";
@@ -16,11 +35,24 @@ import { matchesQuery, sortByRelevance } from "@/lib/tools/search";
 import { TOOLS_ACTIONS_ID } from "@/lib/tools/tabs";
 import { confirmInApp } from "@/lib/ui/app-dialog";
 import { cn, fetcher } from "@/lib/utils";
+import McpPanel from "./mcp-panel";
 import { PersonalPlugins } from "./personal-plugins";
 
 type PluginsResponse = { plugins: PluginCatalogEntry[] };
 type IntegrationsResponse = { integrations: IntegrationStatus[] };
 type AccessFilter = "all" | "instant" | "token";
+type InstallFilter = "all" | "installed" | "available";
+type SortMode = "relevance" | "name" | "tools" | "installed";
+type ViewMode = "grid" | "list";
+
+function renderPluginGraphic(plugin: PluginCatalogEntry, sizeClass = "size-5") {
+  const desc = getIntegrationByPluginId(plugin.id);
+  return desc ? (
+    <IntegrationLogo className={sizeClass} descriptor={desc} />
+  ) : (
+    <PluginIcon className={sizeClass} icon={plugin.icon} />
+  );
+}
 
 export default function PluginsPanel({
   searchQuery = "",
@@ -41,10 +73,15 @@ export default function PluginsPanel({
     }
     return map;
   }, [integrationData]);
+
   const plugins = useMemo(() => data?.plugins ?? [], [data]);
   const [category, setCategory] = useState<string | null>(null);
   const [accessFilter, setAccessFilter] = useState<AccessFilter>("all");
+  const [installFilter, setInstallFilter] = useState<InstallFilter>("all");
+  const [sortMode, setSortMode] = useState<SortMode>("relevance");
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [busyPluginId, setBusyPluginId] = useState<string | null>(null);
+  const [copiedMentionId, setCopiedMentionId] = useState<string | null>(null);
   const [actionsAnchor, setActionsAnchor] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -52,7 +89,42 @@ export default function PluginsPanel({
   }, []);
 
   const entries: PluginCatalogEntry[] = plugins;
-  const installed = entries.filter((p) => p.installed);
+  const installed = useMemo(
+    () => entries.filter((p) => p.installed),
+    [entries]
+  );
+  const activeInstalled = useMemo(
+    () => installed.filter((p) => p.enabled),
+    [installed]
+  );
+
+  const stats = useMemo(() => {
+    let connectedAccounts = 0;
+    for (const item of integrationData?.integrations ?? []) {
+      if (item.connected) {
+        connectedAccounts += Math.max(1, item.accounts?.length ?? 1);
+      }
+    }
+    const activeTools = activeInstalled.reduce(
+      (sum, p) => sum + p.tools.length,
+      0
+    );
+    return {
+      activeCount: activeInstalled.length,
+      activeTools,
+      connectedAccounts,
+      installedCount: installed.length,
+      totalCount: entries.length,
+    };
+  }, [activeInstalled, entries.length, installed.length, integrationData]);
+
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const plugin of entries) {
+      counts.set(plugin.category, (counts.get(plugin.category) ?? 0) + 1);
+    }
+    return counts;
+  }, [entries]);
 
   async function runAction(
     pluginId: string,
@@ -87,7 +159,7 @@ export default function PluginsPanel({
       router.push(`/tools/plugins/${plugin.id}`);
       return;
     }
-    runAction(
+    void runAction(
       plugin.id,
       () =>
         fetch("/api/plugins", {
@@ -102,12 +174,12 @@ export default function PluginsPanel({
   const handleUninstall = async (plugin: PluginCatalogEntry) => {
     if (
       !(await confirmInApp(
-        `Désinstaller ${plugin.name} ? Cette action est définitive sur cet appareil.`
+        `Désinstaller ${plugin.name} ? Cette action est définitive.`
       ))
     ) {
       return;
     }
-    runAction(
+    void runAction(
       plugin.id,
       () => fetch(`/api/plugins/${plugin.id}`, { method: "DELETE" }),
       `${plugin.name} désinstallé.`
@@ -115,7 +187,7 @@ export default function PluginsPanel({
   };
 
   const handleToggleEnabled = (plugin: PluginCatalogEntry) => {
-    runAction(
+    void runAction(
       plugin.id,
       () =>
         fetch(`/api/plugins/${plugin.id}`, {
@@ -127,6 +199,20 @@ export default function PluginsPanel({
     );
   };
 
+  const handleCopyMention = async (plugin: PluginCatalogEntry) => {
+    const mention = `@${plugin.name}`;
+    try {
+      await navigator.clipboard.writeText(mention);
+      setCopiedMentionId(plugin.id);
+      toast.success(`Mention « ${mention} » copiée.`);
+      setTimeout(() => {
+        setCopiedMentionId((prev) => (prev === plugin.id ? null : prev));
+      }, 1500);
+    } catch {
+      toast.error("Impossible de copier la mention.");
+    }
+  };
+
   const openPluginPage = (plugin: PluginCatalogEntry) => {
     router.push(`/tools/plugins/${plugin.id}`);
   };
@@ -134,6 +220,12 @@ export default function PluginsPanel({
   const filtered = useMemo(() => {
     const matching = entries.filter((plugin) => {
       if (category && plugin.category !== category) {
+        return false;
+      }
+      if (installFilter === "installed" && !plugin.installed) {
+        return false;
+      }
+      if (installFilter === "available" && plugin.installed) {
         return false;
       }
       const hasConnector = Boolean(getIntegrationByPluginId(plugin.id));
@@ -152,6 +244,24 @@ export default function PluginsPanel({
         tags: plugin.tags,
       });
     });
+
+    if (sortMode === "name") {
+      return [...matching].sort((a, b) => a.name.localeCompare(b.name, "fr"));
+    }
+    if (sortMode === "tools") {
+      return [...matching].sort(
+        (a, b) =>
+          b.tools.length - a.tools.length || a.name.localeCompare(b.name, "fr")
+      );
+    }
+    if (sortMode === "installed") {
+      return [...matching].sort(
+        (a, b) =>
+          Number(b.installed) - Number(a.installed) ||
+          Number(b.enabled) - Number(a.enabled) ||
+          a.name.localeCompare(b.name, "fr")
+      );
+    }
     return sortByRelevance(matching, searchQuery, (plugin) => ({
       primary: plugin.name,
       secondary: [
@@ -160,7 +270,7 @@ export default function PluginsPanel({
       ],
       tags: plugin.tags,
     }));
-  }, [entries, searchQuery, category, accessFilter]);
+  }, [entries, searchQuery, category, accessFilter, installFilter, sortMode]);
 
   const sortedInstalled = useMemo(
     () =>
@@ -175,11 +285,23 @@ export default function PluginsPanel({
     [installed, searchQuery]
   );
 
+  const hasActiveFilters =
+    category !== null || accessFilter !== "all" || installFilter !== "all";
+
   return (
-    <div className="flex w-full flex-col gap-8">
+    <div className="flex w-full flex-col gap-7">
       {actionsAnchor
         ? createPortal(
             <div className="flex flex-wrap items-center gap-2">
+              <Button asChild className="h-8 gap-1.5 text-xs" variant="outline">
+                <Link href="/mcp">Mes serveurs MCP</Link>
+              </Button>
+              <Button asChild className="h-8 gap-1.5 text-xs" variant="outline">
+                <Link href="/mcp?create=1">
+                  <PlusIcon className="size-3.5" />
+                  Créer un serveur MCP
+                </Link>
+              </Button>
               <Button
                 className="h-11 gap-1.5 text-xs font-medium sm:h-8"
                 onClick={() => router.push("/tools/plugins/custom/new")}
@@ -193,241 +315,532 @@ export default function PluginsPanel({
           )
         : null}
 
-      <PersonalPlugins searchQuery={searchQuery} />
-
-      {isLoading ? (
-        <div className="py-16 text-center text-sm text-muted-foreground">
-          Chargement du catalogue…
-        </div>
+      {/* Synthèse rapide (@mdevs/ui Stat) */}
+      {!isLoading && entries.length > 0 ? (
+        <section
+          aria-label="Synthèse de vos plugins"
+          className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+        >
+          <Stat
+            change={`sur ${stats.totalCount} disponibles`}
+            label="Installés"
+            value={stats.installedCount}
+          />
+          <Stat
+            change={
+              stats.installedCount > 0
+                ? `${stats.installedCount - stats.activeCount} en pause`
+                : "Aucun installé"
+            }
+            label="Actifs"
+            tone={stats.activeCount > 0 ? "success" : "neutral"}
+            value={stats.activeCount}
+          />
+          <Stat
+            change="OAuth & jetons sécurisés"
+            label="Comptes connectés"
+            tone={stats.connectedAccounts > 0 ? "success" : "neutral"}
+            value={stats.connectedAccounts}
+          />
+          <Stat
+            change="prêts via @mention et Agent"
+            label="Outils actifs"
+            value={stats.activeTools}
+          />
+        </section>
       ) : null}
 
-      {/* Installés */}
+      {/* Installés & actifs — cartes lisibles avec activation directe */}
       {installed.length > 0 ? (
         <section className="flex flex-col gap-3">
-          <h3 className="text-sm font-semibold text-foreground">Installés</h3>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold text-foreground">
+                Installés ({installed.length})
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Activez, configurez ou copiez la mention <code>@Plugin</code>{" "}
+                pour les invoquer dans le Chat et Agent.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
             {sortedInstalled.map((plugin) => {
               const isBusy = busyPluginId === plugin.id;
+              const connector = connectedByPlugin.get(plugin.id);
+              const connectorDescriptor = getIntegrationByPluginId(plugin.id);
+              const isCopied = copiedMentionId === plugin.id;
               return (
-                <div className="group relative" key={plugin.id}>
-                  <button
-                    className={cn(
-                      "flex size-12 min-h-11 min-w-11 items-center justify-center rounded-2xl border border-border/50 bg-card shadow-sm transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer",
-                      !plugin.enabled && "opacity-45"
-                    )}
-                    onClick={() => openPluginPage(plugin)}
-                    title={`${plugin.name} — voir la page du plugin`}
-                    type="button"
-                  >
-                    <PluginIcon className="size-6" icon={plugin.icon} />
-                  </button>
-                  <button
-                    aria-label={`Désinstaller ${plugin.name}`}
-                    className="absolute -top-2 -right-2 z-10 flex size-8 items-center justify-center rounded-full border border-border/60 bg-background text-muted-foreground shadow-sm transition hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer sm:hidden"
-                    disabled={isBusy}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      handleUninstall(plugin);
-                    }}
-                    title={`Désinstaller ${plugin.name}`}
-                    type="button"
-                  >
-                    {isBusy ? (
-                      <Loader2Icon className="size-3 animate-spin" />
-                    ) : (
-                      <Trash2Icon className="size-3" />
-                    )}
-                  </button>
-                </div>
+                <article
+                  className={cn(
+                    "surface-card group flex flex-col gap-3 p-3.5 transition-colors hover:border-border",
+                    !plugin.enabled && "opacity-70"
+                  )}
+                  key={plugin.id}
+                >
+                  <div className="flex items-start justify-between gap-2.5">
+                    <button
+                      className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+                      onClick={() => openPluginPage(plugin)}
+                      type="button"
+                    >
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-background shadow-xs">
+                        {renderPluginGraphic(plugin, "size-5")}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-1.5">
+                          <span className="truncate text-sm font-semibold text-foreground">
+                            {plugin.name}
+                          </span>
+                          <span
+                            className={cn(
+                              "size-1.5 shrink-0 rounded-full",
+                              plugin.enabled
+                                ? "bg-success"
+                                : "bg-muted-foreground/40"
+                            )}
+                          />
+                        </span>
+                        <span className="block truncate text-[11px] text-muted-foreground">
+                          {connectorDescriptor
+                            ? connector?.connected
+                              ? connector.needsReconnect
+                                ? "Reconnexion requise"
+                                : (connector.accounts?.length ?? 0) > 1
+                                  ? `${connector.accounts?.length} comptes connectés`
+                                  : `Connecté${connector.accountLabel ? ` · ${connector.accountLabel}` : ""}`
+                              : "Compte à connecter"
+                            : `${plugin.tools.length} outil${plugin.tools.length > 1 ? "s" : ""} · prêt`}
+                        </span>
+                      </span>
+                    </button>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {isBusy ? (
+                        <Loader2Icon className="size-4 animate-spin text-muted-foreground" />
+                      ) : (
+                        <Switch
+                          aria-label={
+                            plugin.enabled
+                              ? `Désactiver ${plugin.name}`
+                              : `Activer ${plugin.name}`
+                          }
+                          checked={plugin.enabled}
+                          disabled={isBusy}
+                          onCheckedChange={() => handleToggleEnabled(plugin)}
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-border/40 pt-2.5">
+                    <button
+                      className="inline-flex max-w-[55%] cursor-pointer items-center gap-1 rounded-md bg-muted/60 px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      onClick={() => void handleCopyMention(plugin)}
+                      title={`Copier @${plugin.name}`}
+                      type="button"
+                    >
+                      {isCopied ? (
+                        <CheckIcon className="size-3 shrink-0 text-success" />
+                      ) : (
+                        <AtSignIcon className="size-3 shrink-0" />
+                      )}
+                      <span className="truncate">{plugin.name}</span>
+                    </button>
+
+                    <div className="flex items-center gap-1">
+                      <Button
+                        className="h-7 gap-1 px-2 text-[11px]"
+                        onClick={() => openPluginPage(plugin)}
+                        size="sm"
+                        type="button"
+                        variant="ghost"
+                      >
+                        <Settings2Icon className="size-3" />
+                        Configurer
+                      </Button>
+                      <Button
+                        aria-label={`Désinstaller ${plugin.name}`}
+                        className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive"
+                        disabled={isBusy}
+                        onClick={() => void handleUninstall(plugin)}
+                        size="sm"
+                        title={`Désinstaller ${plugin.name}`}
+                        type="button"
+                        variant="ghost"
+                      >
+                        <Trash2Icon className="size-3.5" />
+                      </Button>
+                    </div>
+                  </div>
+                </article>
               );
             })}
           </div>
         </section>
       ) : null}
 
-      {/* Filtres : mode d'accès + catégories métier */}
+      <PersonalPlugins searchQuery={searchQuery} />
+
+      {isLoading ? (
+        <div className="flex items-center justify-center gap-2 py-14 text-sm text-muted-foreground">
+          <Loader2Icon className="size-4 animate-spin" />
+          Chargement du catalogue…
+        </div>
+      ) : null}
+
+      {/* Filtres, tri et vue catalogue */}
       <section className="flex flex-col gap-3">
-        <div
-          aria-label="Mode d'accès"
-          className="flex flex-wrap items-center gap-2"
-        >
-          {(
-            [
-              { id: "all", label: "Tous les accès" },
-              { id: "instant", label: "Sans clé (prêts à l'emploi)" },
-              { id: "token", label: "Avec jeton personnel" },
-            ] as const
-          ).map((mode) => (
-            <button
-              aria-pressed={accessFilter === mode.id}
-              className={cn(
-                "min-h-9 shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
-                accessFilter === mode.id
-                  ? "border-foreground/30 bg-foreground/10 text-foreground"
-                  : "border-border/60 text-muted-foreground hover:text-foreground"
-              )}
-              key={mode.id}
-              onClick={() => setAccessFilter(mode.id)}
-              type="button"
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <SegmentedControl
+              label="Filtrer par statut d'installation"
+              onValueChange={(val) => setInstallFilter(val as InstallFilter)}
+              options={[
+                { label: "Tous", value: "all" },
+                { label: "Installés", value: "installed" },
+                { label: "Disponibles", value: "available" },
+              ]}
+              value={installFilter}
+            />
+            <SegmentedControl
+              label="Filtrer par mode d'accès"
+              onValueChange={(val) => setAccessFilter(val as AccessFilter)}
+              options={[
+                { label: "Tous les accès", value: "all" },
+                { label: "Sans clé", value: "instant" },
+                { label: "Connexion", value: "token" },
+              ]}
+              value={accessFilter}
+            />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <select
+              aria-label="Trier les plugins"
+              className="field-input h-9 rounded-full px-3 text-xs"
+              onChange={(e) => setSortMode(e.target.value as SortMode)}
+              value={sortMode}
             >
-              {mode.label}
-            </button>
-          ))}
+              <option value="relevance">Tri : Pertinence</option>
+              <option value="installed">Tri : Installés d&apos;abord</option>
+              <option value="name">Tri : Nom (A–Z)</option>
+              <option value="tools">Tri : Plus d&apos;outils</option>
+            </select>
+
+            <div
+              aria-label="Disposition du catalogue"
+              className="inline-flex items-center rounded-full border border-border/60 bg-card p-0.5"
+            >
+              <button
+                aria-label="Vue grille"
+                aria-pressed={viewMode === "grid"}
+                className={cn(
+                  "flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors",
+                  viewMode === "grid"
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+                onClick={() => setViewMode("grid")}
+                title="Vue grille"
+                type="button"
+              >
+                <LayoutGridIcon className="size-3.5" />
+              </button>
+              <button
+                aria-label="Vue liste"
+                aria-pressed={viewMode === "list"}
+                className={cn(
+                  "flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors",
+                  viewMode === "list"
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+                onClick={() => setViewMode("list")}
+                title="Vue liste"
+                type="button"
+              >
+                <ListIcon className="size-3.5" />
+              </button>
+            </div>
+          </div>
         </div>
 
         <div
           aria-label="Catégories de plugins"
-          className="flex max-w-full items-center gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0"
+          className="flex max-w-full items-center gap-2 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           <button
             aria-pressed={category === null}
-            className={cn(
-              "min-h-11 shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-              category === null
-                ? "border-primary/40 bg-primary/10 text-primary"
-                : "border-border/60 text-muted-foreground hover:text-foreground"
-            )}
+            className="chip min-h-9 shrink-0 whitespace-nowrap px-3 py-1.5 text-xs"
+            data-active={category === null ? "true" : undefined}
             onClick={() => setCategory(null)}
             type="button"
           >
-            Toutes
+            Toutes ({entries.length})
           </button>
-          {PLUGIN_CATEGORIES.map((cat) => (
-            <button
-              aria-pressed={category === cat.id}
-              className={cn(
-                "flex shrink-0 items-center gap-1.5 whitespace-nowrap min-h-11 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-                category === cat.id
-                  ? "border-primary/40 bg-primary/10 text-primary"
-                  : "border-border/60 text-muted-foreground hover:text-foreground"
-              )}
-              key={cat.id}
-              onClick={() => setCategory(cat.id)}
-              type="button"
-            >
-              <PluginIcon
-                className="size-3.5"
-                icon={{ name: cat.icon, type: "lucide" }}
-              />
-              {cat.label}
-            </button>
-          ))}
+          {PLUGIN_CATEGORIES.map((cat) => {
+            const count = categoryCounts.get(cat.id) ?? 0;
+            if (count === 0) return null;
+            return (
+              <button
+                aria-pressed={category === cat.id}
+                className="chip min-h-9 shrink-0 whitespace-nowrap px-3 py-1.5 text-xs"
+                data-active={category === cat.id ? "true" : undefined}
+                key={cat.id}
+                onClick={() => setCategory(cat.id)}
+                type="button"
+              >
+                <PluginIcon
+                  className="size-3.5"
+                  icon={{ name: cat.icon, type: "lucide" }}
+                />
+                {cat.label}
+                <span className="opacity-65">({count})</span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {/* Catalogue */}
+      {/* Catalogue principal */}
       <section className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-sm font-semibold text-foreground">
-            Tous les plugins
-          </h3>
+          <h2 className="text-sm font-semibold text-foreground">
+            Catalogue des plugins
+          </h2>
           <span className="text-xs text-muted-foreground">
-            {filtered.length} disponible{filtered.length > 1 ? "s" : ""}
+            {filtered.length} résultat{filtered.length > 1 ? "s" : ""}
           </span>
         </div>
+
         {filtered.length === 0 ? (
-          <p className="py-10 text-center text-sm text-muted-foreground">
-            Aucun plugin ne correspond à votre recherche.
-          </p>
+          <EmptyState
+            action={
+              hasActiveFilters ? (
+                <Button
+                  onClick={() => {
+                    setCategory(null);
+                    setAccessFilter("all");
+                    setInstallFilter("all");
+                  }}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  Réinitialiser les filtres
+                </Button>
+              ) : undefined
+            }
+            description="Aucun plugin ne correspond aux filtres ou à la recherche actuelle."
+            heading="Aucun plugin trouvé"
+          />
         ) : (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div
+            className={cn(
+              viewMode === "grid"
+                ? "grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
+                : "flex flex-col gap-2"
+            )}
+          >
             {filtered.map((plugin) => {
               const isBusy = busyPluginId === plugin.id;
               const connector = connectedByPlugin.get(plugin.id);
               const connectorDescriptor = getIntegrationByPluginId(plugin.id);
+              const previewTools = plugin.tools.slice(0, 3);
+              const extraTools = Math.max(
+                0,
+                plugin.tools.length - previewTools.length
+              );
+              const needsConnection = Boolean(
+                connectorDescriptor && !connector?.connected
+              );
+
               return (
-                <div
-                  className="group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition-colors hover:border-border/50 hover:bg-muted/30"
+                <article
+                  className={cn(
+                    "surface-card group flex transition-colors hover:border-border",
+                    viewMode === "grid"
+                      ? "flex-col justify-between gap-3.5 p-4"
+                      : "flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:justify-between"
+                  )}
                   key={plugin.id}
                 >
-                  <button
-                    className="flex min-w-0 flex-1 items-center gap-3 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
-                    onClick={() => openPluginPage(plugin)}
-                    title={`${plugin.name} — voir la page du plugin`}
-                    type="button"
-                  >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-card shadow-sm">
-                      <PluginIcon className="size-5" icon={plugin.icon} />
-                    </span>
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate text-sm font-semibold text-foreground">
-                        {plugin.name}
-                      </span>
-                      <span className="truncate text-xs text-muted-foreground">
-                        {plugin.description}
-                      </span>
-                      {connector ? (
-                        <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                          <span
-                            className={cn(
-                              "size-1.5 rounded-full",
-                              connector.connected
-                                ? "bg-success"
-                                : "bg-muted-foreground/40"
-                            )}
-                          />
-                          {connector.connected
-                            ? `Connecté${connector.accountLabel ? ` — ${connector.accountLabel}` : ""}`
-                            : "Jeton personnel requis"}
-                        </span>
-                      ) : (
-                        <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                          <span className="size-1.5 rounded-full bg-success/70" />
-                          Sans clé · {plugin.tools.length} outil
-                          {plugin.tools.length > 1 ? "s" : ""}
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                  {plugin.installed ? (
-                    <Button
-                      className="size-9 shrink-0 rounded-full"
-                      disabled={isBusy}
-                      onClick={() => handleToggleEnabled(plugin)}
-                      title={plugin.enabled ? "Désactiver" : "Activer"}
-                      variant="outline"
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    <button
+                      aria-label={`Ouvrir la fiche de ${plugin.name}`}
+                      className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-border/60 bg-background shadow-xs transition-transform group-hover:scale-[1.03]"
+                      onClick={() => openPluginPage(plugin)}
+                      type="button"
                     >
-                      {isBusy ? (
-                        <Loader2Icon className="size-4 animate-spin" />
-                      ) : (
-                        <CheckIcon
-                          className={cn(
-                            "size-4",
-                            plugin.enabled
-                              ? "text-success"
-                              : "text-muted-foreground"
-                          )}
-                        />
-                      )}
-                    </Button>
-                  ) : (
+                      {renderPluginGraphic(plugin, "size-5")}
+                    </button>
+
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          className="cursor-pointer truncate text-left text-sm font-semibold text-foreground hover:underline"
+                          onClick={() => openPluginPage(plugin)}
+                          type="button"
+                        >
+                          {plugin.name}
+                        </button>
+                        {plugin.installed ? (
+                          <Badge
+                            className={cn(
+                              "px-1.5 py-0 text-[10px]",
+                              plugin.enabled
+                                ? "border-success/30 bg-success/10 text-success"
+                                : "text-muted-foreground"
+                            )}
+                            variant="outline"
+                          >
+                            {plugin.enabled ? "Actif" : "En pause"}
+                          </Badge>
+                        ) : null}
+                        {connectorDescriptor ? (
+                          <Badge
+                            className={cn(
+                              "px-1.5 py-0 text-[10px]",
+                              connector?.connected
+                                ? connector.needsReconnect
+                                  ? "border-warning/40 bg-warning/10 text-warning"
+                                  : "border-success/30 bg-success/10 text-success"
+                                : "text-muted-foreground"
+                            )}
+                            variant="outline"
+                          >
+                            {isIntegrationLoading && !connector
+                              ? "Vérification…"
+                              : connector?.connected
+                                ? connector.needsReconnect
+                                  ? "À reconnecter"
+                                  : "Connecté"
+                                : connector?.supportsOAuth
+                                  ? "OAuth"
+                                  : "Jeton"}
+                          </Badge>
+                        ) : (
+                          <Badge
+                            className="px-1.5 py-0 text-[10px] text-muted-foreground"
+                            variant="secondary"
+                          >
+                            Sans clé
+                          </Badge>
+                        )}
+                      </div>
+
+                      <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                        {plugin.description}
+                      </p>
+
+                      {previewTools.length > 0 ? (
+                        <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                          <WrenchIcon className="size-3 shrink-0 text-muted-foreground/70" />
+                          {previewTools.map((tool) => (
+                            <span
+                              className="max-w-36 truncate rounded-md bg-muted/60 px-1.5 py-0.5 text-[10.5px] text-muted-foreground"
+                              key={tool.id}
+                              title={tool.description}
+                            >
+                              {tool.label}
+                            </span>
+                          ))}
+                          {extraTools > 0 ? (
+                            <span className="text-[10.5px] text-muted-foreground">
+                              +{extraTools}
+                            </span>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div
+                    className={cn(
+                      "flex shrink-0 items-center justify-between gap-2",
+                      viewMode === "grid"
+                        ? "border-t border-border/40 pt-3"
+                        : "sm:justify-end"
+                    )}
+                  >
                     <Button
-                      className="size-9 shrink-0 rounded-full"
-                      disabled={
-                        isBusy ||
-                        Boolean(connectorDescriptor && isIntegrationLoading)
-                      }
-                      onClick={() => handleInstall(plugin)}
-                      title={
-                        connectorDescriptor && !connector?.connected
-                          ? `Configurer le jeton ${connectorDescriptor.label}`
-                          : "Installer"
-                      }
+                      className="h-8 gap-1 px-2.5 text-xs text-muted-foreground"
+                      onClick={() => openPluginPage(plugin)}
+                      size="sm"
+                      type="button"
                       variant="ghost"
                     >
-                      {isBusy ? (
-                        <Loader2Icon className="size-4 animate-spin" />
-                      ) : (
-                        <PlusIcon className="size-4" />
-                      )}
+                      Détails
+                      <ArrowUpRightIcon className="size-3.5" />
                     </Button>
-                  )}
-                </div>
+
+                    <div className="flex items-center gap-1.5">
+                      {plugin.installed ? (
+                        <>
+                          <Button
+                            aria-label={`Copier la mention @${plugin.name}`}
+                            className="h-8 w-8 p-0 text-muted-foreground"
+                            onClick={() => void handleCopyMention(plugin)}
+                            size="sm"
+                            title={`Copier @${plugin.name}`}
+                            type="button"
+                            variant="ghost"
+                          >
+                            {copiedMentionId === plugin.id ? (
+                              <CheckIcon className="size-3.5 text-success" />
+                            ) : (
+                              <CopyIcon className="size-3.5" />
+                            )}
+                          </Button>
+                          {isBusy ? (
+                            <Loader2Icon className="size-4 animate-spin text-muted-foreground" />
+                          ) : (
+                            <Switch
+                              aria-label={
+                                plugin.enabled
+                                  ? `Désactiver ${plugin.name}`
+                                  : `Activer ${plugin.name}`
+                              }
+                              checked={plugin.enabled}
+                              disabled={isBusy}
+                              onCheckedChange={() =>
+                                handleToggleEnabled(plugin)
+                              }
+                            />
+                          )}
+                        </>
+                      ) : (
+                        <Button
+                          className="h-8 gap-1.5 px-3 text-xs"
+                          disabled={
+                            isBusy ||
+                            Boolean(connectorDescriptor && isIntegrationLoading)
+                          }
+                          onClick={() => handleInstall(plugin)}
+                          size="sm"
+                          type="button"
+                          variant={needsConnection ? "outline" : "default"}
+                        >
+                          {isBusy ? (
+                            <Loader2Icon className="size-3.5 animate-spin" />
+                          ) : (
+                            <PlusIcon className="size-3.5" />
+                          )}
+                          {needsConnection ? "Connecter" : "Installer"}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </article>
               );
             })}
           </div>
         )}
       </section>
+
+      <McpPanel embedded searchQuery={searchQuery} />
     </div>
   );
 }

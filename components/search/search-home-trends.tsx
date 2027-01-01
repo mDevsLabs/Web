@@ -36,12 +36,16 @@ export function HomeTrends({
   recentSearches?: readonly RecentTrendSignal[];
 }) {
   const [category, setCategory] = useState<TrendCategoryFilter>("all");
+  const [dynamicItems, setDynamicItems] =
+    useState<readonly TrendItem[]>(TRENDING_ITEMS);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
   const catalog = useMemo(
     () =>
       category === "all"
-        ? mergeTrendsWithRecent(TRENDING_ITEMS, recentSearches, 1)
-        : TRENDING_ITEMS,
-    [category, recentSearches]
+        ? mergeTrendsWithRecent(dynamicItems, recentSearches, 1)
+        : dynamicItems,
+    [category, dynamicItems, recentSearches]
   );
 
   // État initial déterministe pour éviter tout décalage d'hydratation SSR/CSR.
@@ -53,10 +57,51 @@ export function HomeTrends({
     setItems(selectInitialTrendItems(catalog, category, TREND_COUNT));
   }, [catalog, category]);
 
-  const handleRefresh = () => {
+  // Synchronisation initiale silencieuse avec les tendances dynamiques du serveur.
+  useEffect(() => {
+    let active = true;
+    const loadTrends = async () => {
+      try {
+        const res = await fetch("/api/mai-search/trends");
+        if (!res.ok) return;
+        const data = (await res.json()) as { items?: TrendItem[] };
+        if (active && Array.isArray(data.items) && data.items.length > 0) {
+          setDynamicItems(data.items);
+        }
+      } catch {
+        // Le catalogue éditorial local reste affiché en repli.
+      }
+    };
+    void loadTrends();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleRefresh = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    let nextCatalog = catalog;
+    try {
+      const res = await fetch("/api/mai-search/trends?refresh=1");
+      if (res.ok) {
+        const data = (await res.json()) as { items?: TrendItem[] };
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          setDynamicItems(data.items);
+          nextCatalog =
+            category === "all"
+              ? mergeTrendsWithRecent(data.items, recentSearches, 1)
+              : data.items;
+        }
+      }
+    } catch {
+      // Conserve le catalogue déjà chargé en cas d'échec réseau.
+    } finally {
+      setIsRefreshing(false);
+    }
     setItems((current) =>
       pickTrendItems(
-        catalog,
+        nextCatalog,
         current.map((item) => item.id),
         category,
         TREND_COUNT
@@ -96,11 +141,14 @@ export function HomeTrends({
 
         <button
           className="chip ml-auto inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-[11px]"
-          onClick={handleRefresh}
-          title="Afficher d'autres tendances"
+          disabled={isRefreshing}
+          onClick={() => void handleRefresh()}
+          title="Actualiser les tendances"
           type="button"
         >
-          <RotateCcwIcon className="size-3" />
+          <RotateCcwIcon
+            className={`size-3 ${isRefreshing ? "animate-spin" : ""}`}
+          />
           <span>Actualiser</span>
         </button>
       </div>

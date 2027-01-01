@@ -163,5 +163,5 @@ if (fs.existsSync(srcStyles) && fs.existsSync(srcExtensions)) {
 }
 
 console.log(
-  `✅ [build-mdevs-packages] ${path.basename(pkgDir)} compilé (${entryPoints.length} fichiers).`
+  `[OK] [build-mdevs-packages] ${path.basename(pkgDir)} compilé (${entryPoints.length} fichiers).`
 );

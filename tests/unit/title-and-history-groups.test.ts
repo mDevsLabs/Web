@@ -17,7 +17,7 @@ describe("Génération de titre par le modèle de la conversation", () => {
     expect(sanitizeGeneratedTitle("Nouvelle discussion")).toBeNull();
   });
 
-  it("utilise le modèle actif de la conversation puis bascule sur mai-2.5-omni en cas d'échec", async () => {
+  it("utilise le modèle actif de la conversation puis bascule sur mai-3-omni en cas d'échec", async () => {
     const attemptedModels: string[] = [];
     const resolveModel = (id: string) =>
       ({ modelId: id }) as unknown as LanguageModel;
@@ -38,7 +38,7 @@ describe("Génération de titre par le modèle de la conversation", () => {
     expect(direct).toBe("Analyse architecture TypeScript");
     expect(attemptedModels).toEqual(["anthropic/claude-4.5-sonnet"]);
 
-    // 2. Échec du modèle de conversation -> repli sur mai-2.5-omni
+    // 2. Échec du modèle de conversation -> repli sur mai-3-omni
     attemptedModels.length = 0;
     const fallbackOmni = await generateConversationTitleWithModel({
       assistantText: "Bonjour !",
@@ -56,17 +56,17 @@ describe("Génération de titre par le modèle de la conversation", () => {
       userText: "Salut",
     });
     expect(fallbackOmni).toBe("Premier échange amical");
-    expect(attemptedModels).toEqual(["broken/model", "mai-2.5-omni"]);
+    expect(attemptedModels).toEqual(["broken/model", "mai-3-omni"]);
   });
 
-  it("retombe sur le texte utilisateur si même mai-2.5-omni échoue", async () => {
+  it("retombe sur le texte utilisateur si même mai-3-omni échoue", async () => {
     const title = await generateConversationTitleWithModel({
       assistantText: "",
       generate: (async () => {
         throw new Error("network down");
       }) as never,
       instructions: "title",
-      modelId: "mai-2.5-omni",
+      modelId: "mai-3-omni",
       resolveModel: (id) => ({ modelId: id }) as unknown as LanguageModel,
       userText: "  Corriger mon script SQL  ",
     });

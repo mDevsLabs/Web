@@ -1,2303 +1,2344 @@
 {
+  "flashcards": [
+    {
+      "answer": "mother / father",
+      "hint": "Mother et father sont la mère et le père ; sister et cousin ne sont pas des parents.",
+      "id": "5e-anglais-02-fc-1",
+      "question": "Quels mots anglais désignent des parents ? (deux réponses)"
+    },
+    {
+      "answer": "brother / sister",
+      "hint": "Brother et sister désignent un frère et une sœur.",
+      "id": "5e-anglais-02-fc-2",
+      "question": "Quels mots sont des frères et sœurs ? (deux réponses)"
+    },
+    {
+      "answer": "I have got a sister. / We have got two cats.",
+      "hint": "Avec she/he, on emploie has got, pas have got ; I et we prennent have got.",
+      "id": "5e-anglais-02-fc-3",
+      "question": "Quelles phrases utilisent correctement have got à l'affirmatif ? (deux réponses)"
+    },
+    {
+      "answer": "I haven't got a brother. / She hasn't got a car.",
+      "hint": "Haven't avec I/they ; hasn't avec she/he ; les mélanges he haven't et they hasn't sont faux.",
+      "id": "5e-anglais-02-fc-4",
+      "question": "Quelles formes négatives sont correctes ? (deux réponses)"
+    }
+  ],
   "id": "5e-anglais-02",
-  "year": "5e",
-  "subject": "anglais",
-  "title": "Famille et loisirs",
   "order": 2,
+  "subject": "anglais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « La famille » et « Les loisirs »."
+    ],
+    "keyPoints": [
+      "Unité 1 — La famille",
+      "Unité 2 — Les loisirs",
+      "Mother et father sont la mère et le père ; sister et cousin ne sont pas des parents.",
+      "Brother et sister désignent un frère et une sœur.",
+      "Avec she/he, on emploie has got, pas have got ; I et we prennent have got."
+    ],
+    "summary": "Synthèse de Anglais (5e) sur « Famille et loisirs » : La famille et Les loisirs.",
+    "title": "Famille et loisirs"
+  },
+  "title": "Famille et loisirs",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "La famille",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Les membres de la famille",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots anglais désignent des parents ? (deux réponses)",
-              "options": ["mother", "sister", "father", "cousin"],
               "correctAnswers": [0, 2],
-              "explanation": "Mother et father sont la mère et le père ; sister et cousin ne sont pas des parents."
+              "explanation": "Mother et father sont la mère et le père ; sister et cousin ne sont pas des parents.",
+              "id": "q1",
+              "options": ["mother", "sister", "father", "cousin"],
+              "question": "Quels mots anglais désignent des parents ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Brother signifie « frère ».",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « le frère » en anglais ?",
               "options": ["brother", "sister", "uncle", "nephew"],
-              "correctAnswers": [0],
-              "explanation": "Brother signifie « frère »."
+              "question": "Comment dit-on « le frère » en anglais ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Grandmother correspond à « grand-mère ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle est la traduction de « la grand-mère » ?",
               "options": ["grandfather", "grandmother", "aunt", "grandparent"],
-              "correctAnswers": [1],
-              "explanation": "Grandmother correspond à « grand-mère »."
+              "question": "Quelle est la traduction de « la grand-mère » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Cousin se traduit par « cousin » (ou « cousine » pour une fille).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Cousin » en français, c'est…",
               "options": ["le neveu", "le cousin", "l'oncle", "le petit-fils"],
-              "correctAnswers": [1],
-              "explanation": "Cousin se traduit par « cousin » (ou « cousine » pour une fille)."
+              "question": "« Cousin » en français, c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Comment dit-on « les parents » (père et mère) ?",
-              "options": ["parents", "relatives", "children", "grandparents"],
               "correctAnswers": [0],
-              "explanation": "Parents désigne le père et la mère."
+              "explanation": "Parents désigne le père et la mère.",
+              "id": "q5",
+              "options": ["parents", "relatives", "children", "grandparents"],
+              "question": "Comment dit-on « les parents » (père et mère) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot anglais signifie « la fille » ?",
-              "options": ["son", "daughter", "wife", "niece"],
               "correctAnswers": [1],
-              "explanation": "Daughter signifie « fille » (enfant féminin)."
+              "explanation": "Daughter signifie « fille » (enfant féminin).",
+              "id": "q6",
+              "options": ["son", "daughter", "wife", "niece"],
+              "question": "Quel mot anglais signifie « la fille » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nephew signifie « neveu ».",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Nephew » correspond à…",
               "options": [
                 "le neveu",
                 "le petit-fils",
                 "le beau-frère",
                 "le cousin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nephew signifie « neveu »."
+              "question": "« Nephew » correspond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Comment dit-on « l'oncle » ?",
-              "options": ["aunt", "uncle", "father-in-law", "brother"],
               "correctAnswers": [1],
-              "explanation": "Uncle se traduit par « oncle »."
+              "explanation": "Uncle se traduit par « oncle ».",
+              "id": "q8",
+              "options": ["aunt", "uncle", "father-in-law", "brother"],
+              "question": "Comment dit-on « l'oncle » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle traduction convient pour « aunt » ?",
-              "options": ["la tante", "la nièce", "la belle-sœur", "la mère"],
               "correctAnswers": [0],
-              "explanation": "Aunt signifie « tante »."
+              "explanation": "Aunt signifie « tante ».",
+              "id": "q9",
+              "options": ["la tante", "la nièce", "la belle-sœur", "la mère"],
+              "question": "Quelle traduction convient pour « aunt » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [3],
+              "explanation": "Son peut être « fils » ou le possessif « son / sa » selon la phrase.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Son » en anglais familial signifie…",
               "options": [
                 "le fils",
                 "sa / son (possessif)",
                 "le petit-fils",
                 "les deux premières réponses selon le contexte"
               ],
-              "correctAnswers": [3],
-              "explanation": "Son peut être « fils » ou le possessif « son / sa » selon la phrase."
+              "question": "« Son » en anglais familial signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les membres de la famille"
         },
         {
           "id": "q02",
-          "title": "Ma famille — vocabulaire",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des frères et sœurs ? (deux réponses)",
-              "options": ["brother", "father", "sister", "grandmother"],
               "correctAnswers": [0, 2],
-              "explanation": "Brother et sister désignent un frère et une sœur."
+              "explanation": "Brother et sister désignent un frère et une sœur.",
+              "id": "q1",
+              "options": ["brother", "father", "sister", "grandmother"],
+              "question": "Quels mots sont des frères et sœurs ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Dans « This is my family », que signifie « my » ?",
-              "options": ["mon / ma / mes", "ton / ta", "son / sa", "notre"],
               "correctAnswers": [0],
-              "explanation": "My est l'adjectif possessif « mon, ma, mes »."
+              "explanation": "My est l'adjectif possessif « mon, ma, mes ».",
+              "id": "q2",
+              "options": ["mon / ma / mes", "ton / ta", "son / sa", "notre"],
+              "question": "Dans « This is my family », que signifie « my » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On associe my + father pour « mon père ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dit-on « mon père » ?",
               "options": [
                 "my father",
                 "your father",
                 "his father",
                 "her father"
               ],
-              "correctAnswers": [0],
-              "explanation": "On associe my + father pour « mon père »."
+              "question": "Comment dit-on « mon père » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Her + sister = sa sœur (à une fille ou une femme).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Her sister » signifie…",
               "options": [
                 "sa sœur (à elle)",
                 "ta sœur",
                 "ma sœur",
                 "leur sœur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Her + sister = sa sœur (à une fille ou une femme)."
+              "question": "« Her sister » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "This is my family présente la famille.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle phrase présente la famille ?",
               "options": [
                 "This is my family.",
                 "I like swimming.",
                 "She has got a dog.",
                 "We play football."
               ],
-              "correctAnswers": [0],
-              "explanation": "This is my family présente la famille."
+              "question": "Quelle phrase présente la famille ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Their = leur / leurs.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Their grandparents » veut dire…",
               "options": [
                 "leurs grands-parents",
                 "mes grands-parents",
                 "tes grands-parents",
                 "nos grands-parents"
               ],
-              "correctAnswers": [0],
-              "explanation": "Their = leur / leurs."
+              "question": "« Their grandparents » veut dire…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Our children = nos enfants.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Comment traduire « nos enfants » ?",
               "options": [
                 "our children",
                 "your children",
                 "their children",
                 "my children"
               ],
-              "correctAnswers": [0],
-              "explanation": "Our children = nos enfants."
+              "question": "Comment traduire « nos enfants » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Baby désigne un très jeune enfant, un bébé.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le mot « baby » signifie…",
               "options": [
                 "bébé",
                 "enfant (âge scolaire)",
                 "adolescent",
                 "adulte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Baby désigne un très jeune enfant, un bébé."
+              "question": "Le mot « baby » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Twin = jumeau ou jumelle.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Twin » désigne…",
               "options": [
                 "un jumeau / une jumelle",
                 "un cousin",
                 "un beau-père",
                 "un petit-enfant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Twin = jumeau ou jumelle."
+              "question": "« Twin » désigne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Only child = enfant unique (sans frères ni sœurs).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Dans une famille, « only child » signifie…",
               "options": [
                 "enfant unique",
                 "premier enfant",
                 "dernier enfant",
                 "enfant adopté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Only child = enfant unique (sans frères ni sœurs)."
+              "question": "Dans une famille, « only child » signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ma famille — vocabulaire"
         },
         {
           "id": "q03",
-          "title": "Have got — affirmatif",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Avec she/he, on emploie has got, pas have got ; I et we prennent have got.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement have got à l'affirmatif ? (deux réponses)",
               "options": [
                 "I have got a sister.",
                 "She have got a brother.",
                 "We have got two cats.",
                 "He have got a bike."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Avec she/he, on emploie has got, pas have got ; I et we prennent have got."
+              "question": "Quelles phrases utilisent correctement have got à l'affirmatif ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec I, la forme est I have got + nom.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « J'ai un frère » ?",
               "options": [
                 "I have got a brother.",
                 "I has got a brother.",
                 "I have a got brother.",
                 "I got have a brother."
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec I, la forme est I have got + nom."
+              "question": "Comment dit-on « J'ai un frère » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Has got exprime la possession ou une caractéristique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« She has got blue eyes » signifie…",
               "options": [
                 "Elle a les yeux bleus.",
                 "Elle aime les yeux bleus.",
                 "Elle n'a pas les yeux bleus.",
                 "Elle voit en bleu."
               ],
-              "correctAnswers": [0],
-              "explanation": "Has got exprime la possession ou une caractéristique."
+              "question": "« She has got blue eyes » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "They s'accorde avec have got.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle forme est correcte pour « ils ont » ?",
               "options": [
                 "They have got",
                 "They has got",
                 "They have get",
                 "They haves got"
               ],
-              "correctAnswers": [0],
-              "explanation": "They s'accorde avec have got."
+              "question": "Quelle forme est correcte pour « ils ont » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cousin (he/she) → has got au singulier.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pour « mon cousin a », on écrit…",
               "options": [
                 "My cousin has got",
                 "My cousin have got",
                 "My cousin haves got",
                 "My cousin has get"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cousin (he/she) → has got au singulier."
+              "question": "Pour « mon cousin a », on écrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Have got indique ce que l'on possède ou ce dont on dispose.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« We have got a big family » veut dire…",
               "options": [
                 "Nous avons une grande famille.",
                 "Nous sommes une grande famille.",
                 "Nous visitons une grande famille.",
                 "Nous aimons les grandes familles."
               ],
-              "correctAnswers": [0],
-              "explanation": "Have got indique ce que l'on possède ou ce dont on dispose."
+              "question": "« We have got a big family » veut dire…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Have got est très courant en anglais britannique pour la possession.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Have got est surtout utilisé en anglais…",
               "options": [
                 "britannique",
                 "uniquement écrit",
                 "uniquement au passé",
                 "jamais à l'oral"
               ],
-              "correctAnswers": [0],
-              "explanation": "Have got est très courant en anglais britannique pour la possession."
+              "question": "Have got est surtout utilisé en anglais…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "You prend have got, que ce soit singulier ou pluriel.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« You have got a nice smile » s'adresse à…",
               "options": [
                 "une ou plusieurs personnes (tu / vous)",
                 "lui seulement",
                 "elle seulement",
                 "moi"
               ],
-              "correctAnswers": [0],
-              "explanation": "You prend have got, que ce soit singulier ou pluriel."
+              "question": "« You have got a nice smile » s'adresse à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "He → has got ; sisters est au pluriel.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour dire « il a deux sœurs », on choisit…",
               "options": [
                 "He has got two sisters.",
                 "He have got two sisters.",
                 "He has got two sister.",
                 "He have two sisters got."
               ],
-              "correctAnswers": [0],
-              "explanation": "He → has got ; sisters est au pluriel."
+              "question": "Pour dire « il a deux sœurs », on choisit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Have got = avoir (possession).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Got dans have got exprime…",
               "options": [
                 "la possession (avoir)",
                 "l'action de courir",
                 "le futur",
                 "la négation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Have got = avoir (possession)."
+              "question": "Got dans have got exprime…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Have got — affirmatif"
         },
         {
           "id": "q04",
-          "title": "Have got — négatif",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Haven't avec I/they ; hasn't avec she/he ; les mélanges he haven't et they hasn't sont faux.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes négatives sont correctes ? (deux réponses)",
               "options": [
                 "I haven't got a brother.",
                 "She hasn't got a car.",
                 "They hasn't got pets.",
                 "He haven't got a dog."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Haven't avec I/they ; hasn't avec she/he ; les mélanges he haven't et they hasn't sont faux."
+              "question": "Quelles formes négatives sont correctes ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La négation de have got est haven't got.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « Je n'ai pas de sœur » ?",
               "options": [
                 "I haven't got a sister.",
                 "I don't has got a sister.",
                 "I haven't get a sister.",
                 "I not have got a sister."
               ],
-              "correctAnswers": [0],
-              "explanation": "La négation de have got est haven't got."
+              "question": "Comment dit-on « Je n'ai pas de sœur » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hasn't got = n'a pas ; any renforce la négation.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« He hasn't got any cousins » signifie…",
               "options": [
                 "Il n'a pas de cousins.",
                 "Il a beaucoup de cousins.",
                 "Il a un cousin.",
                 "Il cherche des cousins."
               ],
-              "correctAnswers": [0],
-              "explanation": "Hasn't got = n'a pas ; any renforce la négation."
+              "question": "« He hasn't got any cousins » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Has not → hasn't.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La contraction de has not got est…",
               "options": [
                 "hasn't got",
                 "haven't got",
                 "has'nt got",
                 "has not've got"
               ],
-              "correctAnswers": [0],
-              "explanation": "Has not → hasn't."
+              "question": "La contraction de has not got est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Haven't got = n'avons pas.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« We haven't got a garden » veut dire…",
               "options": [
                 "Nous n'avons pas de jardin.",
                 "Nous avons un petit jardin.",
                 "Nous aimons le jardin.",
                 "Nous sommes dans le jardin."
               ],
-              "correctAnswers": [0],
-              "explanation": "Haven't got = n'avons pas."
+              "question": "« We haven't got a garden » veut dire…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Any est fréquent dans les phrases négatives.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Après une négation, on emploie souvent…",
               "options": ["any", "some", "a lot", "every"],
-              "correctAnswers": [0],
-              "explanation": "Any est fréquent dans les phrases négatives."
+              "question": "Après une négation, on emploie souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Avec it/he/she, on dit hasn't, pas haven't.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle phrase est incorrecte ?",
               "options": [
                 "She hasn't got a bike.",
                 "They haven't got time.",
                 "It haven't got a name.",
                 "You haven't got homework."
               ],
-              "correctAnswers": [2],
-              "explanation": "Avec it/he/she, on dit hasn't, pas haven't."
+              "question": "Quelle phrase est incorrecte ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Parents est pluriel → haven't got.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« My parents haven't got a car » : sujet + négation = …",
               "options": [
                 "My parents haven't got",
                 "My parents hasn't got",
                 "My parents don't has got",
                 "My parents not have got"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parents est pluriel → haven't got."
+              "question": "« My parents haven't got a car » : sujet + négation = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "She → hasn't got.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour dire « elle n'a pas d'animal », on écrit…",
               "options": [
                 "She hasn't got a pet.",
                 "She haven't got a pet.",
                 "She hasn't get a pet.",
                 "She not has got a pet."
               ],
-              "correctAnswers": [0],
-              "explanation": "She → hasn't got."
+              "question": "Pour dire « elle n'a pas d'animal », on écrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ce sont les contractions de have not / has not dans have got.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Haven't et hasn't remplacent…",
               "options": [
                 "have not et has not",
                 "do not et does not",
                 "is not et are not",
                 "will not et would not"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ce sont les contractions de have not / has not dans have got."
+              "question": "Haven't et hasn't remplacent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Have got — négatif"
         },
         {
           "id": "q05",
-          "title": "Have got — questions",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Have + you/we/they ; Has + he/she/it.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions avec have got sont bien formées ? (deux réponses)",
               "options": [
                 "Have you got a sister?",
                 "Has she got a brother?",
                 "Have he got a dog?",
                 "Has they got a cat?"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Have + you/we/they ; Has + he/she/it."
+              "question": "Quelles questions avec have got sont bien formées ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On inverse Have + sujet + got.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment demander « As-tu un frère ? »",
               "options": [
                 "Have you got a brother?",
                 "Do you have got a brother?",
                 "Has you got a brother?",
                 "You have got a brother?"
               ],
-              "correctAnswers": [0],
-              "explanation": "On inverse Have + sujet + got."
+              "question": "Comment demander « As-tu un frère ? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On répond avec has/hasn't pour have got.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Has your mother got long hair? » attend une réponse du type…",
               "options": [
                 "Yes, she has. / No, she hasn't.",
                 "Yes, she have. / No, she haven't.",
                 "Yes, she is. / No, she isn't.",
                 "Yes, she does. / No, she doesn't."
               ],
-              "correctAnswers": [0],
-              "explanation": "On répond avec has/hasn't pour have got."
+              "question": "« Has your mother got long hair? » attend une réponse du type…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "They → Have they got…?",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pour « Est-ce qu'ils ont des enfants ? » on choisit…",
               "options": [
                 "Have they got children?",
                 "Has they got children?",
                 "Do they has got children?",
                 "They have got children?"
               ],
-              "correctAnswers": [0],
-              "explanation": "They → Have they got…?"
+              "question": "Pour « Est-ce qu'ils ont des enfants ? » on choisit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure : Have/Has + sujet + got + …?",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Dans une question, got reste…",
               "options": [
                 "après le sujet",
                 "avant Have/Has",
                 "omis",
                 "remplacé par get"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure : Have/Has + sujet + got + …?"
+              "question": "Dans une question, got reste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tom = he → Has Tom got…?",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Has Tom got a big family? » : Tom est…",
               "options": ["he → Has", "they → Have", "I → Have", "we → Has"],
-              "correctAnswers": [0],
-              "explanation": "Tom = he → Has Tom got…?"
+              "question": "« Has Tom got a big family? » : Tom est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse courte : Yes, I have. (sans répéter got).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Une réponse courte positive à « Have you got cousins? » est…",
               "options": [
                 "Yes, I have.",
                 "Yes, I has.",
                 "Yes, I do got.",
                 "Yes, I've got."
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponse courte : Yes, I have. (sans répéter got)."
+              "question": "Une réponse courte positive à « Have you got cousins? » est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Your = tes / vos.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Have your grandparents got a house? » parle de…",
               "options": [
                 "tes grands-parents",
                 "mes grands-parents",
                 "ses grands-parents",
                 "nos grands-parents"
               ],
-              "correctAnswers": [0],
-              "explanation": "Your = tes / vos."
+              "question": "« Have your grandparents got a house? » parle de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "She → Has she got…?",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour interroger sur « elle », on commence par…",
               "options": ["Has", "Have", "Do", "Are"],
-              "correctAnswers": [0],
-              "explanation": "She → Has she got…?"
+              "question": "Pour interroger sur « elle », on commence par…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Haven't répond à Have … got.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« No, we haven't » répond à une question avec…",
               "options": [
                 "Have we got…?",
                 "Are we…?",
                 "Do we like…?",
                 "Can we…?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Haven't répond à Have … got."
+              "question": "« No, we haven't » répond à une question avec…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Have got — questions"
         },
         {
           "id": "q06",
-          "title": "Décrire sa famille",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adjectifs peuvent décrire une personne ? (deux réponses)",
-              "options": ["tall", "mother", "kind", "brother"],
               "correctAnswers": [0, 2],
-              "explanation": "Tall (grand) et kind (gentil) sont des adjectifs ; mother et brother sont des noms."
+              "explanation": "Tall (grand) et kind (gentil) sont des adjectifs ; mother et brother sont des noms.",
+              "id": "q1",
+              "options": ["tall", "mother", "kind", "brother"],
+              "question": "Quels adjectifs peuvent décrire une personne ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Funny = drôle, amusant.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« My dad is funny » signifie…",
               "options": [
                 "Mon papa est drôle.",
                 "Mon papa est grand.",
                 "Mon papa est strict.",
                 "Mon papa est fatigué."
               ],
-              "correctAnswers": [0],
-              "explanation": "Funny = drôle, amusant."
+              "question": "« My dad is funny » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "My mum is + adjectif.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dire « ma mère est gentille » ?",
               "options": [
                 "My mum is kind.",
                 "My mum is kind of.",
                 "My mum are kind.",
                 "My mum have kind."
               ],
-              "correctAnswers": [0],
-              "explanation": "My mum is + adjectif."
+              "question": "Comment dire « ma mère est gentille » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Young = jeune.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Young » décrit quelqu'un…",
               "options": ["jeune", "vieux", "grand", "petit (taille)"],
-              "correctAnswers": [0],
-              "explanation": "Young = jeune."
+              "question": "« Young » décrit quelqu'un…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Years old exprime l'âge.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Dans « She is twelve years old », twelve indique…",
               "options": ["l'âge", "la taille", "le métier", "la nationalité"],
-              "correctAnswers": [0],
-              "explanation": "Years old exprime l'âge."
+              "question": "Dans « She is twelve years old », twelve indique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Brown hair = cheveux bruns.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« He has got brown hair » parle de…",
               "options": [
                 "la couleur des cheveux",
                 "la longueur des cheveux",
                 "les yeux",
                 "la peau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Brown hair = cheveux bruns."
+              "question": "« He has got brown hair » parle de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Old = vieux, âgé (ou ancien selon le contexte).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Old signifie souvent…",
               "options": ["âgé / vieux", "nouveau", "content", "occupé"],
-              "correctAnswers": [0],
-              "explanation": "Old = vieux, âgé (ou ancien selon le contexte)."
+              "question": "Old signifie souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Friendly = amical, sympathique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« They are friendly » veut dire qu'ils sont…",
               "options": ["sympathiques", "tristes", "en colère", "silencieux"],
-              "correctAnswers": [0],
-              "explanation": "Friendly = amical, sympathique."
+              "question": "« They are friendly » veut dire qu'ils sont…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sister → her name.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour présenter sa sœur : « This is my sister. ___ name is Emma. »",
               "options": ["Her", "His", "Your", "Their"],
-              "correctAnswers": [0],
-              "explanation": "Sister → her name."
+              "question": "Pour présenter sa sœur : « This is my sister. ___ name is Emma. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Live in = habiter à.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« We live in Paris » indique…",
               "options": [
                 "le lieu de vie de la famille",
                 "un hobby",
                 "un repas",
                 "un sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Live in = habiter à."
+              "question": "« We live in Paris » indique…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire sa famille"
         },
         {
           "id": "q07",
-          "title": "Âges et famille",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Am fourteen et ten years old indiquent l'âge.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent de l'âge ? (deux réponses)",
               "options": [
                 "I am fourteen.",
                 "She is my aunt.",
                 "He is ten years old.",
                 "They have got a cat."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Am fourteen et ten years old indiquent l'âge."
+              "question": "Quelles phrases parlent de l'âge ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "How old are you? est la formule standard.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment demander l'âge en anglais ?",
               "options": [
                 "How old are you?",
                 "How many years you?",
                 "What age have you?",
                 "How old you are?"
               ],
-              "correctAnswers": [0],
-              "explanation": "How old are you? est la formule standard."
+              "question": "Comment demander l'âge en anglais ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Thirteen = treize (13).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« I am thirteen » : thirteen = …",
               "options": ["13", "30", "3", "33"],
-              "correctAnswers": [0],
-              "explanation": "Thirteen = treize (13)."
+              "question": "« I am thirteen » : thirteen = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "He is eleven ou eleven years old.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pour un garçon de 11 ans : « He is ___ »",
               "options": ["eleven", "eleventh", "eleven years", "eleven old"],
-              "correctAnswers": [0],
-              "explanation": "He is eleven ou eleven years old."
+              "question": "Pour un garçon de 11 ans : « He is ___ »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Little brother = petit frère.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« My little brother is six » : little brother = …",
               "options": ["petit frère", "grand frère", "cousin", "oncle"],
-              "correctAnswers": [0],
-              "explanation": "Little brother = petit frère."
+              "question": "« My little brother is six » : little brother = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Older = plus âgé.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Older » signifie…",
               "options": [
                 "plus âgé",
                 "plus jeune",
                 "plus petit",
                 "plus gentil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Older = plus âgé."
+              "question": "« Older » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sister → she.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse à « How old is your sister? » : « ___ is fifteen. »",
               "options": ["She", "He", "It", "They"],
-              "correctAnswers": [0],
-              "explanation": "Sister → she."
+              "question": "Réponse à « How old is your sister? » : « ___ is fifteen. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Teenager = adolescent (environ 13–19 ans).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Teenager » désigne…",
               "options": [
                 "un adolescent",
                 "un bébé",
                 "un adulte",
                 "un grand-parent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Teenager = adolescent (environ 13–19 ans)."
+              "question": "« Teenager » désigne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Same age = même âge.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« We are the same age » veut dire…",
               "options": [
                 "Nous avons le même âge.",
                 "Nous sommes cousins.",
                 "Nous habitons ensemble.",
                 "Nous sommes jumeaux."
               ],
-              "correctAnswers": [0],
-              "explanation": "Same age = même âge."
+              "question": "« We are the same age » veut dire…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Eighteen years old correspond à…",
-              "options": ["18 ans", "8 ans", "80 ans", "28 ans"],
               "correctAnswers": [0],
-              "explanation": "Eighteen = dix-huit."
+              "explanation": "Eighteen = dix-huit.",
+              "id": "q10",
+              "options": ["18 ans", "8 ans", "80 ans", "28 ans"],
+              "question": "Eighteen years old correspond à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Âges et famille"
         },
         {
           "id": "q08",
-          "title": "Pluriels et mots de famille",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels pluriels de mots de famille sont corrects ? (deux réponses)",
-              "options": ["brothers", "childs", "children", "mothers"],
               "correctAnswers": [0, 2],
-              "explanation": "Brothers et children sont corrects ; child → children (irrégulier)."
+              "explanation": "Brothers et children sont corrects ; child → children (irrégulier).",
+              "id": "q1",
+              "options": ["brothers", "childs", "children", "mothers"],
+              "question": "Quels pluriels de mots de famille sont corrects ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Child a un pluriel irrégulier : children.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le pluriel de child est…",
               "options": ["children", "childs", "childes", "childrens"],
-              "correctAnswers": [0],
-              "explanation": "Child a un pluriel irrégulier : children."
+              "question": "Le pluriel de child est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On ajoute -s : brothers.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Deux brother → …",
               "options": ["brothers", "brotheres", "brother", "brothers'"],
-              "correctAnswers": [0],
-              "explanation": "On ajoute -s : brothers."
+              "question": "Deux brother → …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Grandparents = grands-parents.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Grandparents » signifie…",
               "options": [
                 "grands-parents (les deux ou plusieurs)",
                 "grand-mère seulement",
                 "grand-père seulement",
                 "parents"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grandparents = grands-parents."
+              "question": "« Grandparents » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cousins est le pluriel de cousin.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« They are my cousins » : cousins est…",
               "options": ["pluriel", "singulier", "un verbe", "une question"],
-              "correctAnswers": [0],
-              "explanation": "Cousins est le pluriel de cousin."
+              "question": "« They are my cousins » : cousins est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "People = personnes (pluriel de person).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "People signifie souvent…",
               "options": [
                 "des personnes / des gens",
                 "des animaux",
                 "des maisons",
                 "des pays"
               ],
-              "correctAnswers": [0],
-              "explanation": "People = personnes (pluriel de person)."
+              "question": "People signifie souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Woman → women (irrégulier).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Women » est le pluriel de…",
               "options": ["woman", "women", "wife", "girl"],
-              "correctAnswers": [0],
-              "explanation": "Woman → women (irrégulier)."
+              "question": "« Women » est le pluriel de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Man → men.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Men » est le pluriel de…",
               "options": ["man", "men", "boy", "husband"],
-              "correctAnswers": [0],
-              "explanation": "Man → men."
+              "question": "« Men » est le pluriel de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sisters = sœurs.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Three sisters » décrit…",
               "options": [
                 "trois sœurs",
                 "trois frères",
                 "trois cousins",
                 "trois oncles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sisters = sœurs."
+              "question": "« Three sisters » décrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Families = des familles.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Family au pluriel families signifie…",
               "options": [
                 "plusieurs familles",
                 "une grande famille",
                 "la famille royale",
                 "famille (singulier)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Families = des familles."
+              "question": "Family au pluriel families signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pluriels et mots de famille"
         },
         {
           "id": "q09",
-          "title": "Famille — phrases à compléter",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Family est singulier (is) ; parents est pluriel.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sur la famille sont correctes en anglais ? (deux réponses)",
               "options": [
                 "My family is big.",
                 "My family are big.",
                 "I love my parents.",
                 "I love my parent."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Family est singulier (is) ; parents est pluriel."
+              "question": "Quelles phrases sur la famille sont correctes en anglais ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "People compte les personnes.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« There are four people in my family » : people = …",
               "options": ["personnes", "animaux", "maisons", "villes"],
-              "correctAnswers": [0],
-              "explanation": "People compte les personnes."
+              "question": "« There are four people in my family » : people = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "She's got = She has got.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Choisis la bonne phrase : « ___ got a sister. » (Elle)",
               "options": ["She's", "She're", "She've", "She"],
-              "correctAnswers": [0],
-              "explanation": "She's got = She has got."
+              "question": "Choisis la bonne phrase : « ___ got a sister. » (Elle)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Who = qui.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Who is he? » demande…",
               "options": ["qui est-ce", "combien", "où", "quand"],
-              "correctAnswers": [0],
-              "explanation": "Who = qui."
+              "question": "« Who is he? » demande…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Uncle → he → He's.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Réponse : « ___ my uncle. »",
               "options": ["He's", "She's", "They're", "I'm"],
-              "correctAnswers": [0],
-              "explanation": "Uncle → he → He's."
+              "question": "Réponse : « ___ my uncle. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Brothers = frères ; any avec la négation.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« I haven't got any brothers » = …",
               "options": [
                 "Je n'ai pas de frères.",
                 "Je n'ai pas de sœurs.",
                 "J'ai un frère.",
                 "J'ai deux frères."
               ],
-              "correctAnswers": [0],
-              "explanation": "Brothers = frères ; any avec la négation."
+              "question": "« I haven't got any brothers » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Meet = rencontrer, faire connaissance.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Meet my family » invite à…",
               "options": [
                 "faire connaissance avec la famille",
                 "quitter la famille",
                 "telephoner",
                 "manger"
               ],
-              "correctAnswers": [0],
-              "explanation": "Meet = rencontrer, faire connaissance."
+              "question": "« Meet my family » invite à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Her → elle.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Her name is Lisa » : Lisa est…",
               "options": [
                 "une fille / femme (she)",
                 "un garçon (he)",
                 "un animal (it)",
                 "plusieurs personnes (they)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Her → elle."
+              "question": "« Her name is Lisa » : Lisa est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Happy = heureux.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« We are a happy family » : happy = …",
               "options": ["heureux / heureuse", "grand", "riche", "nombreux"],
-              "correctAnswers": [0],
-              "explanation": "Happy = heureux."
+              "question": "« We are a happy family » : happy = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Live with = habiter avec.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Do you live with your grandparents? » parle de…",
               "options": [
                 "habiter avec les grands-parents",
                 "aimer les grands-parents",
                 "appeler les grands-parents",
                 "visiter une fois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Live with = habiter avec."
+              "question": "« Do you live with your grandparents? » parle de…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Famille — phrases à compléter"
         },
         {
           "id": "q10",
-          "title": "Révision — la famille",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont liés à have got ? (deux réponses)",
-              "options": ["hasn't", "playing", "haven't", "swimming"],
               "correctAnswers": [0, 2],
-              "explanation": "Hasn't et haven't sont des formes de have got ; playing/swimming relèvent de like + -ing."
+              "explanation": "Hasn't et haven't sont des formes de have got ; playing/swimming relèvent de like + -ing.",
+              "id": "q1",
+              "options": ["hasn't", "playing", "haven't", "swimming"],
+              "question": "Quels mots sont liés à have got ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Have got = avoir ; big brother = grand frère.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction : « I have got a big brother. »",
               "options": [
                 "J'ai un grand frère.",
                 "J'aime mon grand frère.",
                 "Mon grand frère est grand.",
                 "Je suis grand frère."
               ],
-              "correctAnswers": [0],
-              "explanation": "Have got = avoir ; big brother = grand frère."
+              "question": "Traduction : « I have got a big brother. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Niece = nièce.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Niece » = …",
               "options": ["nièce", "tante", "cousine", "sœur"],
-              "correctAnswers": [0],
-              "explanation": "Niece = nièce."
+              "question": "« Niece » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Your father = he → Has.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Question correcte : « ___ your father got a job? »",
               "options": ["Has", "Have", "Do", "Are"],
-              "correctAnswers": [0],
-              "explanation": "Your father = he → Has."
+              "question": "Question correcte : « ___ your father got a job? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pets = animaux domestiques.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« They haven't got any pets » : pets = …",
               "options": [
                 "animaux de compagnie",
                 "parents",
                 "jouets",
                 "cousins"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pets = animaux domestiques."
+              "question": "« They haven't got any pets » : pets = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Husband = mari.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Husband » signifie…",
               "options": ["mari", "épouse", "frère", "fils"],
-              "correctAnswers": [0],
-              "explanation": "Husband = mari."
+              "question": "« Husband » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wife = épouse.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Wife » signifie…",
               "options": ["épouse", "sœur", "mère", "fille"],
-              "correctAnswers": [0],
-              "explanation": "Wife = épouse."
+              "question": "« Wife » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Family tree = arbre généalogique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Our family tree » : family tree = …",
               "options": [
                 "arbre généalogique",
                 "maison familiale",
                 "photo de famille",
                 "repas de famille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Family tree = arbre généalogique."
+              "question": "« Our family tree » : family tree = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "He's = He is ou He has ; ici He has got → He's got.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« He's got green eyes » : contraction de He has got = …",
               "options": ["He's got", "He've got", "He're got", "He'd got"],
-              "correctAnswers": [0],
-              "explanation": "He's = He is ou He has ; ici He has got → He's got."
+              "question": "« He's got green eyes » : contraction de He has got = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour parler de toute la famille réunie : « ___ family » (toute la)",
-              "options": ["whole", "sport", "music", "reading"],
               "correctAnswers": [0],
-              "explanation": "Whole family = toute la famille (vocabulaire utile en 5e)."
+              "explanation": "Whole family = toute la famille (vocabulaire utile en 5e).",
+              "id": "q10",
+              "options": ["whole", "sport", "music", "reading"],
+              "question": "Pour parler de toute la famille réunie : « ___ family » (toute la)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision — la famille"
         }
-      ]
+      ],
+      "title": "La famille"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Les loisirs",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Vocabulaire des loisirs",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots désignent des loisirs ? (deux réponses)",
-              "options": ["hobby", "homework", "free time", "exam"],
               "correctAnswers": [0, 2],
-              "explanation": "Hobby et free time concernent les passe-temps ; homework et exam sont scolaires."
+              "explanation": "Hobby et free time concernent les passe-temps ; homework et exam sont scolaires.",
+              "id": "q1",
+              "options": ["hobby", "homework", "free time", "exam"],
+              "question": "Quels mots désignent des loisirs ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hobby = activité de loisir qu'on aime.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Hobby » signifie…",
               "options": [
                 "passe-temps / loisir favori",
                 "devoir",
                 "école",
                 "travail"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hobby = activité de loisir qu'on aime."
+              "question": "« Hobby » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Free time = temps libre.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dit-on « le temps libre » ?",
               "options": ["free time", "busy time", "school time", "bed time"],
-              "correctAnswers": [0],
-              "explanation": "Free time = temps libre."
+              "question": "Comment dit-on « le temps libre » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Weekend = week-end.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« At the weekend » veut dire…",
               "options": ["le week-end", "en semaine", "le matin", "la nuit"],
-              "correctAnswers": [0],
-              "explanation": "Weekend = week-end."
+              "question": "« At the weekend » veut dire…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Guitar = guitare.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Play the guitar » : guitar = …",
               "options": ["guitare", "piano", "violon", "batterie"],
-              "correctAnswers": [0],
-              "explanation": "Guitar = guitare."
+              "question": "« Play the guitar » : guitar = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Watch TV = regarder la télévision.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Watch TV » signifie…",
               "options": [
                 "regarder la télé",
                 "écouter la radio",
                 "lire un livre",
                 "jouer au foot"
               ],
-              "correctAnswers": [0],
-              "explanation": "Watch TV = regarder la télévision."
+              "question": "« Watch TV » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Go shopping = aller faire les courses.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Go shopping » = …",
               "options": [
                 "faire les courses / shopping",
                 "aller à l'école",
                 "faire du sport",
                 "dormir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Go shopping = aller faire les courses."
+              "question": "« Go shopping » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ride a bike = faire du vélo.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Ride a bike » décrit…",
               "options": [
                 "faire du vélo",
                 "conduire une voiture",
                 "courir",
                 "nager"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ride a bike = faire du vélo."
+              "question": "« Ride a bike » décrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Listen to = écouter.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Listen to music » : listen = …",
               "options": ["écouter", "jouer", "chanter", "danser"],
-              "correctAnswers": [0],
-              "explanation": "Listen to = écouter."
+              "question": "« Listen to music » : listen = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Activity » signifie…",
-              "options": ["activité", "animal", "anniversaire", "adresse"],
               "correctAnswers": [0],
-              "explanation": "Activity = activité."
+              "explanation": "Activity = activité.",
+              "id": "q10",
+              "options": ["activité", "animal", "anniversaire", "adresse"],
+              "question": "« Activity » signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vocabulaire des loisirs"
         },
         {
           "id": "q02",
-          "title": "Like + -ing — bases",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Après like, quelles formes sont correctes ? (deux réponses)",
-              "options": ["swimming", "swim", "reading", "to reading"],
               "correctAnswers": [0, 2],
-              "explanation": "Like + verbe en -ing ; swim seul ou to reading sont incorrects ici."
+              "explanation": "Like + verbe en -ing ; swim seul ou to reading sont incorrects ici.",
+              "id": "q1",
+              "options": ["swimming", "swim", "reading", "to reading"],
+              "question": "Après like, quelles formes sont correctes ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Like + -ing exprime une activité aimée.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« I like playing football » signifie…",
               "options": [
                 "J'aime jouer au football.",
                 "Je joue au football maintenant.",
                 "Je n'aime pas le football.",
                 "Je vais jouer au football."
               ],
-              "correctAnswers": [0],
-              "explanation": "Like + -ing exprime une activité aimée."
+              "question": "« I like playing football » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On ajoute -ing : playing.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Play → … après like",
               "options": ["playing", "played", "plays", "playings"],
-              "correctAnswers": [0],
-              "explanation": "On ajoute -ing : playing."
+              "question": "Play → … après like",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dance + ing → dancing (e muet supprimé).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« She likes dancing » : dancing vient de…",
               "options": ["dance", "danced", "dances", "dancer"],
-              "correctAnswers": [0],
-              "explanation": "Dance + ing → dancing (e muet supprimé)."
+              "question": "« She likes dancing » : dancing vient de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Run double le n : running.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Run → … (like + -ing)",
               "options": ["running", "runing", "runned", "runs"],
-              "correctAnswers": [0],
-              "explanation": "Run double le n : running."
+              "question": "Run → … (like + -ing)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Films = films (cinéma).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« We like watching films » : films = …",
               "options": [
                 "films",
                 "film (toujours singulier)",
                 "filmes",
                 "filming"
               ],
-              "correctAnswers": [0],
-              "explanation": "Films = films (cinéma)."
+              "question": "« We like watching films » : films = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e personne singulier : likes.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Avec he/she/it, like devient…",
               "options": ["likes", "like", "liking", "liked"],
-              "correctAnswers": [0],
-              "explanation": "3e personne singulier : likes."
+              "question": "Avec he/she/it, like devient…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Draw → drawing = dessiner.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« I like drawing » : drawing = …",
               "options": [
                 "dessiner / le dessin",
                 "dormir",
                 "nager",
                 "cuisiner"
               ],
-              "correctAnswers": [0],
-              "explanation": "Draw → drawing = dessiner."
+              "question": "« I like drawing » : drawing = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comme run → running, on double la consonne.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Swim → swimming : pourquoi deux m ?",
               "options": [
                 "consonne finale accentuée courte + une voyelle",
                 "règle du pluriel",
                 "faute d'orthographe",
                 "passé simple"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comme run → running, on double la consonne."
+              "question": "Swim → swimming : pourquoi deux m ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Like + -ing = aimer faire (activité).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« They like singing » parle de…",
               "options": [
                 "aimer chanter",
                 "chanter maintenant",
                 "ne pas aimer chanter",
                 "demander de chanter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Like + -ing = aimer faire (activité)."
+              "question": "« They like singing » parle de…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Like + -ing — bases"
         },
         {
           "id": "q03",
-          "title": "N'aime pas — don't like",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Don't / doesn't like indiquent ce qu'on n'aime pas.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment une aversion ? (deux réponses)",
               "options": [
                 "I don't like running.",
                 "She doesn't like cooking.",
                 "He likes swimming.",
                 "We love reading."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Don't / doesn't like indiquent ce qu'on n'aime pas."
+              "question": "Quelles phrases expriment une aversion ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Don't like + -ing pour I.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Je n'aime pas jouer aux jeux vidéo » : …",
               "options": [
                 "I don't like playing video games.",
                 "I don't like play video games.",
                 "I not like playing video games.",
                 "I doesn't like playing video games."
               ],
-              "correctAnswers": [0],
-              "explanation": "Don't like + -ing pour I."
+              "question": "« Je n'aime pas jouer aux jeux vidéo » : …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "She doesn't like (+ base ou -ing selon structure ; ici -ing après like).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Avec she, la négation de like est…",
               "options": [
                 "doesn't like",
                 "don't like",
                 "not likes",
                 "doesn't likes"
               ],
-              "correctAnswers": [0],
-              "explanation": "She doesn't like (+ base ou -ing selon structure ; ici -ing après like)."
+              "question": "Avec she, la négation de like est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Get up = se lever.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« He doesn't like getting up early » : getting up = …",
               "options": ["se lever", "se coucher", "manger", "étudier"],
-              "correctAnswers": [0],
-              "explanation": "Get up = se lever."
+              "question": "« He doesn't like getting up early » : getting up = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Do not → don't avec I, you, we, they.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Don't s'utilise avec…",
               "options": [
                 "I / you / we / they",
                 "he / she / it",
                 "uniquement I",
                 "uniquement they"
               ],
-              "correctAnswers": [0],
-              "explanation": "Do not → don't avec I, you, we, they."
+              "question": "Don't s'utilise avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Homework = devoirs.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« We don't like doing homework » : doing homework = …",
               "options": [
                 "faire les devoirs",
                 "aimer l'école",
                 "jouer",
                 "dormir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Homework = devoirs."
+              "question": "« We don't like doing homework » : doing homework = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Don't you like…? avec you.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Question : « ___ you like swimming? » (négatif)",
               "options": ["Don't", "Doesn't", "Not", "Aren't"],
-              "correctAnswers": [0],
-              "explanation": "Don't you like…? avec you."
+              "question": "Question : « ___ you like swimming? » (négatif)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hate = détester, plus intense que not like.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« She hates waiting » : hate est plus fort que…",
               "options": ["don't like", "love", "enjoy", "prefer"],
-              "correctAnswers": [0],
-              "explanation": "Hate = détester, plus intense que not like."
+              "question": "« She hates waiting » : hate est plus fort que…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Like (et don't like) + -ing en 5e.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Après doesn't like, le verbe d'activité reste en…",
               "options": [
                 "-ing",
                 "infinitif sans to seul",
                 "passé",
                 "participe passé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Like (et don't like) + -ing en 5e."
+              "question": "Après doesn't like, le verbe d'activité reste en…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Enjoy = apprécier (souvent + -ing aussi).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« They don't enjoy fishing » : enjoy ≈ …",
               "options": [
                 "aimer / apprécier",
                 "refuser",
                 "oublier",
                 "commencer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjoy = apprécier (souvent + -ing aussi)."
+              "question": "« They don't enjoy fishing » : enjoy ≈ …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "N'aime pas — don't like"
         },
         {
           "id": "q04",
-          "title": "Sports et jeux",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Play + tennis/football ; go + swimming/skiing.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels sports utilisent souvent play + sport ? (deux réponses)",
               "options": [
                 "play tennis",
                 "play football",
                 "go swimming",
                 "go skiing"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Play + tennis/football ; go + swimming/skiing."
+              "question": "Quels sports utilisent souvent play + sport ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« I like playing basketball » : basketball = …",
-              "options": ["basket-ball", "volley", "rugby", "handball"],
               "correctAnswers": [0],
-              "explanation": "Basketball = basket."
+              "explanation": "Basketball = basket.",
+              "id": "q2",
+              "options": ["basket-ball", "volley", "rugby", "handball"],
+              "question": "« I like playing basketball » : basketball = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Go swimming / go skiing sont des collocations.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Go swimming » utilise…",
               "options": [
                 "go + activité en -ing",
                 "play + sport",
                 "do + sport",
                 "make + sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Go swimming / go skiing sont des collocations."
+              "question": "« Go swimming » utilise…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Do + gym, judo, etc.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Do martial arts » : do s'emploie avec…",
               "options": [
                 "certaines activités (gym, judo…)",
                 "tous les sports avec ballon",
                 "uniquement la musique",
                 "jamais les loisirs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Do + gym, judo, etc."
+              "question": "« Do martial arts » : do s'emploie avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Team = équipe.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Team sport » = …",
               "options": [
                 "sport d'équipe",
                 "sport individuel",
                 "jeu de société",
                 "sport extrême"
               ],
-              "correctAnswers": [0],
-              "explanation": "Team = équipe."
+              "question": "« Team sport » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chess = échecs.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« She likes playing chess » : chess = …",
               "options": ["échecs", "dames", "cartes", "Monopoly"],
-              "correctAnswers": [0],
-              "explanation": "Chess = échecs."
+              "question": "« She likes playing chess » : chess = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Expression courante : video games.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Video games » en loisir : « I like playing ___ »",
               "options": [
                 "video games",
                 "the video game",
                 "videos game",
                 "gaming video"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression courante : video games."
+              "question": "« Video games » en loisir : « I like playing ___ »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Match = rencontre sportive.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Match » dans le sport = …",
               "options": [
                 "match (rencontre)",
                 "entraînement",
                 "arbitre",
                 "terrain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Match = rencontre sportive."
+              "question": "« Match » dans le sport = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Win = gagner.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Win » signifie…",
               "options": ["gagner", "perdre", "jouer", "s'entraîner"],
-              "correctAnswers": [0],
-              "explanation": "Win = gagner."
+              "question": "« Win » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Practise = s'entraîner.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Practise » (UK) / practice (US) = …",
               "options": [
                 "s'entraîner / pratiquer",
                 "arrêter",
                 "regarder",
                 "acheter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Practise = s'entraîner."
+              "question": "« Practise » (UK) / practice (US) = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sports et jeux"
         },
         {
           "id": "q05",
-          "title": "Musique et arts",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Piano et choir (chorale) sont artistiques.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles activités sont des loisirs artistiques ? (deux réponses)",
               "options": [
                 "playing the piano",
                 "doing maths homework",
                 "singing in a choir",
                 "taking an exam"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Piano et choir (chorale) sont artistiques."
+              "question": "Quelles activités sont des loisirs artistiques ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Play the piano » : on utilise l'article…",
-              "options": ["the", "a", "an", "aucun article"],
               "correctAnswers": [0],
-              "explanation": "Instruments : play the piano, the guitar…"
+              "explanation": "Instruments : play the piano, the guitar…",
+              "id": "q2",
+              "options": ["the", "a", "an", "aucun article"],
+              "question": "« Play the piano » : on utilise l'article…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pop music = musique pop.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« I like listening to pop music » : pop = …",
               "options": [
                 "musique pop",
                 "musique classique",
                 "jazz",
                 "rock uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pop music = musique pop."
+              "question": "« I like listening to pop music » : pop = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sing → singing.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Singing » vient de…",
               "options": ["sing", "song", "singer", "sang"],
-              "correctAnswers": [0],
-              "explanation": "Sing → singing."
+              "question": "« Singing » vient de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paint → painting.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Painting » peut signifier…",
               "options": [
                 "peindre / la peinture",
                 "jouer au tennis",
                 "nager",
                 "cuisiner"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paint → painting."
+              "question": "« Painting » peut signifier…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Band = groupe de musique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Band » dans la musique = …",
               "options": [
                 "groupe (musical)",
                 "orchestre symphonique seulement",
                 "solo",
                 "concours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Band = groupe de musique."
+              "question": "« Band » dans la musique = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Violin = violon.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« She loves playing the violin » : violin = …",
               "options": ["violon", "guitare", "flûte", "trompette"],
-              "correctAnswers": [0],
-              "explanation": "Violin = violon."
+              "question": "« She loves playing the violin » : violin = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Concert = même mot en français.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Concert » = …",
               "options": [
                 "concert",
                 "cours de musique",
                 "partition",
                 "microphone"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concert = même mot en français."
+              "question": "« Concert » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Photography = photographie.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Photography » : hobby = …",
               "options": ["photographie", "cinéma", "théâtre", "danse"],
-              "correctAnswers": [0],
-              "explanation": "Photography = photographie."
+              "question": "« Photography » : hobby = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« I enjoy writing stories » : writing = …",
-              "options": ["écrire", "lire", "parler", "écouter"],
               "correctAnswers": [0],
-              "explanation": "Write → writing."
+              "explanation": "Write → writing.",
+              "id": "q10",
+              "options": ["écrire", "lire", "parler", "écouter"],
+              "question": "« I enjoy writing stories » : writing = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Musique et arts"
         },
         {
           "id": "q06",
-          "title": "Activités de plein air",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Hiking et camping se pratiquent dehors.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent des activités dehors ? (deux réponses)",
               "options": [
                 "I like hiking.",
                 "I like sleeping indoors.",
                 "We enjoy camping.",
                 "She likes doing the dishes."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Hiking et camping se pratiquent dehors."
+              "question": "Quelles phrases décrivent des activités dehors ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Walk = promenade.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Go for a walk » = …",
               "options": [
                 "faire une promenade",
                 "courir un marathon",
                 "dormir",
                 "regarder la TV"
               ],
-              "correctAnswers": [0],
-              "explanation": "Walk = promenade."
+              "question": "« Go for a walk » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Skateboard → skateboarding.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Skateboarding » = …",
               "options": [
                 "faire du skateboard",
                 "faire du ski",
                 "faire du surf",
                 "faire du vélo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Skateboard → skateboarding."
+              "question": "« Skateboarding » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Park = parc.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« I like going to the park » : park = …",
               "options": ["parc", "plage", "montagne", "musée"],
-              "correctAnswers": [0],
-              "explanation": "Park = parc."
+              "question": "« I like going to the park » : park = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fish → fishing = pêcher.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Fishing » = …",
               "options": ["pêche", "chasse", "natation", "voile"],
-              "correctAnswers": [0],
-              "explanation": "Fish → fishing = pêcher."
+              "question": "« Fishing » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Climb → climbing.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Climbing » peut signifier…",
               "options": ["escalade", "plongée", "patinage", "équitation"],
-              "correctAnswers": [0],
-              "explanation": "Climb → climbing."
+              "question": "« Climbing » peut signifier…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Beach = plage.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Beach » + loisir : « go to the ___ »",
               "options": ["beach", "kitchen", "classroom", "office"],
-              "correctAnswers": [0],
-              "explanation": "Beach = plage."
+              "question": "« Beach » + loisir : « go to the ___ »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Horse riding = équitation.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Horse riding » = …",
               "options": ["équitation", "course à pied", "gymnastique", "boxe"],
-              "correctAnswers": [0],
-              "explanation": "Horse riding = équitation."
+              "question": "« Horse riding » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Picnic = pique-nique.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Picnic » = …",
               "options": [
                 "pique-nique",
                 "camping-car",
                 "barbecue seulement",
                 "restaurant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Picnic = pique-nique."
+              "question": "« Picnic » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Outdoor = en plein air.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Outdoor activities » = …",
               "options": [
                 "activités en plein air",
                 "activités à la maison",
                 "devoirs",
                 "cours magistral"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outdoor = en plein air."
+              "question": "« Outdoor activities » = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Activités de plein air"
         },
         {
           "id": "q07",
-          "title": "Fréquence et habitudes",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes indiquent la fréquence ? (deux réponses)",
-              "options": ["always", "never", "brother", "happy"],
               "correctAnswers": [0, 1],
-              "explanation": "Always et never parlent de fréquence."
+              "explanation": "Always et never parlent de fréquence.",
+              "id": "q1",
+              "options": ["always", "never", "brother", "happy"],
+              "question": "Quels adverbes indiquent la fréquence ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Always = toujours.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« I always play football on Saturdays » : always = …",
               "options": ["toujours", "jamais", "parfois", "rarement"],
-              "correctAnswers": [0],
-              "explanation": "Always = toujours."
+              "question": "« I always play football on Saturdays » : always = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Never = jamais.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Never » signifie…",
               "options": ["jamais", "toujours", "souvent", "de temps en temps"],
-              "correctAnswers": [0],
-              "explanation": "Never = jamais."
+              "question": "« Never » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sometimes = parfois.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Sometimes I read comics » : sometimes = …",
               "options": [
                 "parfois",
                 "tous les jours",
                 "jamais",
                 "chaque heure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sometimes = parfois."
+              "question": "« Sometimes I read comics » : sometimes = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Often = souvent.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Often » = …",
               "options": ["souvent", "rarement", "une fois", "demain"],
-              "correctAnswers": [0],
-              "explanation": "Often = souvent."
+              "question": "« Often » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Every day = tous les jours.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Every day » avec like + -ing : « I like reading ___ »",
               "options": ["every day", "yesterday", "tomorrow", "never day"],
-              "correctAnswers": [0],
-              "explanation": "Every day = tous les jours."
+              "question": "« Every day » avec like + -ing : « I like reading ___ »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Once a week = une fois par semaine.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Once a week » = …",
               "options": [
                 "une fois par semaine",
                 "deux fois par jour",
                 "chaque mois",
                 "jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Once a week = une fois par semaine."
+              "question": "« Once a week » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Usually = en général.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Usually » = …",
               "options": [
                 "d'habitude / généralement",
                 "exceptionnellement",
                 "soudainement",
                 "hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usually = en général."
+              "question": "« Usually » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En 5e, on voit souvent I sometimes like… ou I like… every day.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Adverbe de fréquence : place courante avec like…",
               "options": [
                 "avant ou après le verbe like selon la phrase (souvent après le sujet)",
                 "toujours en fin de phrase en 5e",
                 "jamais en anglais",
                 "uniquement au début"
               ],
-              "correctAnswers": [0],
-              "explanation": "En 5e, on voit souvent I sometimes like… ou I like… every day."
+              "question": "Adverbe de fréquence : place courante avec like…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hardly ever = presque jamais.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Hardly ever » signifie…",
               "options": [
                 "presque jamais",
                 "toujours",
                 "très souvent",
                 "deux fois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hardly ever = presque jamais."
+              "question": "« Hardly ever » signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fréquence et habitudes"
         },
         {
           "id": "q08",
-          "title": "Questions sur les loisirs",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "What do you like doing et Do you like swimming concernent les hobbies.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions parlent de loisirs ? (deux réponses)",
               "options": [
                 "What do you like doing?",
                 "How old are you?",
                 "Do you like swimming?",
                 "Have you got a sister?"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "What do you like doing et Do you like swimming concernent les hobbies."
+              "question": "Quelles questions parlent de loisirs ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Free time = temps libre.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« What do you like doing in your free time? » demande…",
               "options": [
                 "ce que tu aimes faire pendant ton temps libre",
                 "ton âge",
                 "ta famille",
                 "ton école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Free time = temps libre."
+              "question": "« What do you like doing in your free time? » demande…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Like + reading.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse : « I like ___ books. » (lire)",
               "options": ["reading", "read", "to read", "reads"],
-              "correctAnswers": [0],
-              "explanation": "Like + reading."
+              "question": "Réponse : « I like ___ books. » (lire)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse avec do/don't.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Do you like dancing? » — réponse courte oui : …",
               "options": [
                 "Yes, I do.",
                 "Yes, I like.",
                 "Yes, I does.",
                 "Yes, I am."
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponse avec do/don't."
+              "question": "« Do you like dancing? » — réponse courte oui : …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "He → does/doesn't.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Does he like playing rugby? » — réponse non : …",
               "options": [
                 "No, he doesn't.",
                 "No, he don't.",
                 "No, he isn't.",
                 "No, he hasn't."
               ],
-              "correctAnswers": [0],
-              "explanation": "He → does/doesn't."
+              "question": "« Does he like playing rugby? » — réponse non : …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Favourite = préféré.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« What's your favourite hobby? » : favourite = …",
               "options": ["préféré", "dernier", "difficile", "secret"],
-              "correctAnswers": [0],
-              "explanation": "Favourite = préféré."
+              "question": "« What's your favourite hobby? » : favourite = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Who = qui.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Who do you play football with? » parle de…",
               "options": [
                 "avec qui tu joues",
                 "où tu joues",
                 "quand tu joues",
                 "pourquoi tu joues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Who = qui."
+              "question": "« Who do you play football with? » parle de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "When = quand.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« When do you practise the guitar? » : when = …",
               "options": ["quand", "comment", "pourquoi", "combien"],
-              "correctAnswers": [0],
-              "explanation": "When = quand."
+              "question": "« When do you practise the guitar? » : when = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Why = pourquoi.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Why do you like cooking? » attend…",
               "options": [
                 "une raison",
                 "un lieu",
                 "un nombre",
                 "un membre de famille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Why = pourquoi."
+              "question": "« Why do you like cooking? » attend…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "How often = combien de fois / à quelle fréquence.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« How often do you go swimming? » : how often = …",
               "options": [
                 "à quelle fréquence",
                 "combien de temps",
                 "comment",
                 "où"
               ],
-              "correctAnswers": [0],
-              "explanation": "How often = combien de fois / à quelle fréquence."
+              "question": "« How often do you go swimming? » : how often = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Questions sur les loisirs"
         },
         {
           "id": "q09",
-          "title": "Loisirs — phrases mixtes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Go shopping et go swimming suivent go + -ing.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles activités utilisent go + -ing ? (deux réponses)",
               "options": [
                 "go shopping",
                 "go swimming",
                 "play the drums",
                 "read a book"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Go shopping et go swimming suivent go + -ing."
+              "question": "Quelles activités utilisent go + -ing ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prefer = préférer.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« I prefer reading to watching TV » : prefer = …",
               "options": ["préférer", "détester", "commencer", "arrêter"],
-              "correctAnswers": [0],
-              "explanation": "Prefer = préférer."
+              "question": "« I prefer reading to watching TV » : prefer = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fun = amusant.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Cooking is fun » : fun = …",
               "options": ["amusant", "difficile", "dangereux", "ennuyeux"],
-              "correctAnswers": [0],
-              "explanation": "Fun = amusant."
+              "question": "« Cooking is fun » : fun = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Boring = ennuyeux.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Boring » décrit une activité…",
               "options": ["ennuyeuse", "passionnante", "rapide", "gratuite"],
-              "correctAnswers": [0],
-              "explanation": "Boring = ennuyeux."
+              "question": "« Boring » décrit une activité…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exciting = excitant.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Exciting » = …",
               "options": ["passionnant / excitant", "calme", "facile", "long"],
-              "correctAnswers": [0],
-              "explanation": "Exciting = excitant."
+              "question": "« Exciting » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stamps = timbres.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Collect stamps » : hobby = …",
               "options": [
                 "collectionner des timbres",
                 "jouer au foot",
                 "nager",
                 "danser"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stamps = timbres."
+              "question": "« Collect stamps » : hobby = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chat online = tchatter en ligne.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Chat online » (loisir) = …",
               "options": ["discuter en ligne", "dormir", "courir", "peindre"],
-              "correctAnswers": [0],
-              "explanation": "Chat online = tchatter en ligne."
+              "question": "« Chat online » (loisir) = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Like + relaxing.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Relax » après les cours : « I like ___ »",
               "options": ["relaxing", "relax", "relaxed", "relaxes"],
-              "correctAnswers": [0],
-              "explanation": "Like + relaxing."
+              "question": "« Relax » après les cours : « I like ___ »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Meet friends = retrouver des amis.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Meet friends » = …",
               "options": [
                 "voir / retrouver des amis",
                 "appeler la police",
                 "faire les devoirs",
                 "manger seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Meet friends = retrouver des amis."
+              "question": "« Meet friends » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Board games = jeux de plateau / société.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Stay at home and play board games » : board games = …",
               "options": [
                 "jeux de société",
                 "jeux vidéo seulement",
                 "sports",
                 "films"
               ],
-              "correctAnswers": [0],
-              "explanation": "Board games = jeux de plateau / société."
+              "question": "« Stay at home and play board games » : board games = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Loisirs — phrases mixtes"
         },
         {
           "id": "q10",
-          "title": "Révision — loisirs",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "He/I → likes ; like sans s est faux pour he et I (I like, pas I likes).",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont correctes ? (deux réponses)",
               "options": [
                 "She likes riding her bike.",
                 "He like playing tennis.",
                 "They like going to the cinema.",
                 "I likes swimming."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "He/I → likes ; like sans s est faux pour he et I (I like, pas I likes)."
+              "question": "Quelles phrases sont correctes ? (deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Don't like + getting up early.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction : « We don't like getting up early. »",
               "options": [
                 "Nous n'aimons pas nous lever tôt.",
                 "Nous aimons nous coucher tôt.",
                 "Nous nous levons tôt.",
                 "Nous n'avons pas de lit."
               ],
-              "correctAnswers": [0],
-              "explanation": "Don't like + getting up early."
+              "question": "Traduction : « We don't like getting up early. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hobby = activité de loisir préférée.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Hobby » dans « My favourite hobby is drawing » = …",
               "options": [
                 "loisir / passe-temps",
                 "matière scolaire",
                 "membre de famille",
                 "repas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hobby = activité de loisir préférée."
+              "question": "« Hobby » dans « My favourite hobby is drawing » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Make → making.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Make → … (like + -ing) pour « faire du gâteau »",
               "options": [
                 "making cakes",
                 "make cakes",
                 "maked cakes",
                 "making cakeing"
               ],
-              "correctAnswers": [0],
-              "explanation": "Make → making."
+              "question": "Make → … (like + -ing) pour « faire du gâteau »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Love = adorer, plus intense que like.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« I love playing with my dog » : love est plus fort que…",
               "options": ["like", "hate", "never", "don't"],
-              "correctAnswers": [0],
-              "explanation": "Love = adorer, plus intense que like."
+              "question": "« I love playing with my dog » : love est plus fort que…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cinema = cinéma.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Cinema » = …",
               "options": ["cinéma", "théâtre", "stade", "piscine"],
-              "correctAnswers": [0],
-              "explanation": "Cinema = cinéma."
+              "question": "« Cinema » = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Take → taking.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Take photos » en -ing : « I like ___ photos. »",
               "options": ["taking", "take", "taked", "takes"],
-              "correctAnswers": [0],
-              "explanation": "Take → taking."
+              "question": "« Take photos » en -ing : « I like ___ photos. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lessons = cours (leçons).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« On Mondays I have guitar lessons » : lessons = …",
               "options": ["cours", "matchs", "vacances", "devoirs seulement"],
-              "correctAnswers": [0],
-              "explanation": "Lessons = cours (leçons)."
+              "question": "« On Mondays I have guitar lessons » : lessons = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Spend time = passer du temps.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Spend time with friends » : spend = …",
               "options": ["passer (du temps)", "gagner", "perdre", "voler"],
-              "correctAnswers": [0],
-              "explanation": "Spend time = passer du temps."
+              "question": "« Spend time with friends » : spend = …",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On liste des activités avec like + -ing.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Pour résumer ses loisirs : « In my free time, I like ___ and ___. »",
               "options": [
                 "deux activités en -ing",
                 "deux noms de famille",
                 "have got",
                 "has got"
               ],
-              "correctAnswers": [0],
-              "explanation": "On liste des activités avec like + -ing."
+              "question": "Pour résumer ses loisirs : « In my free time, I like ___ and ___. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision — loisirs"
         }
-      ]
+      ],
+      "title": "Les loisirs"
     }
-  ]
+  ],
+  "year": "5e"
 }

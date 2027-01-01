@@ -63,9 +63,15 @@ vi.mock("@/lib/db/queries/mcp", () => ({
   updateMcpServerStats: mockUpdateMcpServerStats,
 }));
 
-vi.mock("@/lib/plugins/core/catalog", () => ({
-  getPluginManifest: mockGetPluginManifest,
-}));
+vi.mock("@/lib/plugins/core/catalog", async () => {
+  const actual = await vi.importActual<
+    typeof import("@/lib/plugins/core/catalog")
+  >("@/lib/plugins/core/catalog");
+  return {
+    getPluginManifest: mockGetPluginManifest,
+    resolvePluginId: actual.resolvePluginId,
+  };
+});
 
 vi.mock("@/lib/plugins/core/server", () => ({
   createPluginTools: mockCreatePluginTools,
@@ -336,7 +342,7 @@ describe("Synchronisation mAI Web -> mAI Code et passerelle MCP", () => {
     mockCreatePluginTools.mockImplementation(
       (_deps: unknown, pluginIds?: string[]) => {
         const result: Record<string, unknown> = {};
-        if (pluginIds?.includes("weather")) {
+        if (pluginIds?.includes("meteo")) {
           result.get_weather = {
             description: "Météo actuelle",
             execute: async () => "Ensoleillé",
@@ -368,7 +374,7 @@ describe("Synchronisation mAI Web -> mAI Code et passerelle MCP", () => {
     };
     expect(mockCreatePluginTools).toHaveBeenCalledWith(
       expect.objectContaining({ userId: "user-1" }),
-      ["weather"]
+      ["meteo"]
     );
     expect(listJson.result.tools.map((t) => t.name)).toEqual(["get_weather"]);
   });

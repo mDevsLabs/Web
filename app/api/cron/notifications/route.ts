@@ -32,14 +32,16 @@
  * AUTHENTIFICATION : identique aux autres routes cron de l'hôte — `CRON_SECRET`
  * par en-tête uniquement, fail-closed en production.
  */
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { sendPendingEmailDigests } from "@/lib/notifications/digest";
+import { sendQuotaRefreshedNotifications } from "@/lib/notifications/quota-refresh";
 import {
   listVibeRecipients,
+  replicateAllVibeNotificationsSet,
   replicateVibeNotifications,
 } from "@/lib/notifications/replication";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
-export const maxDuration = 120;
 
 /**
  * Cause d'échec journalisable : jamais l'e-mail ni l'identifiant du compte,
@@ -73,27 +75,63 @@ export async function POST(request: Request) {
     return errorResponse("auth_required", { message: "Non autorisé." });
   }
 
+  const bodyResult = await readBoundedJsonBody<{ action?: string } | null>(
+    request,
+    BODY_LIMITS.STANDARD_CRUD,
+    { fallbackOnInvalidJson: null }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data;
+
+  if (body?.action === "quota_refreshed") {
+    try {
+      const summary = await sendQuotaRefreshedNotifications();
+      return Response.json({
+        action: "quota_refreshed",
+        ...summary,
+        success: true,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (error) {
+      console.error(
+        "[cron/notifications] échec quota_refreshed:",
+        causeEchec(error)
+      );
+      return errorResponse("internal_error", {
+        message: "L'envoi des notifications de quotas actualisés a échoué.",
+      });
+    }
+  }
+
   let vibe = 0;
   const echecs: string[] = [];
 
   // ── Vibe ──────────────────────────────────────────────────────────────
-  // Traitement par petits lots parallèles (concurrence bornée à 5) pour
-  // minimiser la durée d'exécution sans saturer le pool de connexions.
-  const CHUNK_SIZE = 5;
+  // Chemin prioritaire : 1 seule opération ensembliste PostgreSQL pour tous les
+  // comptes, au lieu de N×5 allers-retours séquentiels. Repli automatique sur
+  // la boucle bornée si la fonction SQL n'est pas encore présente.
   try {
-    const destinataires = await listVibeRecipients();
-    for (let i = 0; i < destinataires.length; i += CHUNK_SIZE) {
-      const chunk = destinataires.slice(i, i + CHUNK_SIZE);
-      await Promise.all(
-        chunk.map(async (email) => {
-          try {
-            const count = await replicateVibeNotifications(email);
-            vibe += count;
-          } catch (error) {
-            echecs.push(`vibe:${causeEchec(error)}`);
-          }
-        })
-      );
+    const setBased = await replicateAllVibeNotificationsSet();
+    if (setBased === null) {
+      const CHUNK_SIZE = 5;
+      const destinataires = await listVibeRecipients();
+      for (let i = 0; i < destinataires.length; i += CHUNK_SIZE) {
+        const chunk = destinataires.slice(i, i + CHUNK_SIZE);
+        await Promise.all(
+          chunk.map(async (email) => {
+            try {
+              const count = await replicateVibeNotifications(email);
+              vibe += count;
+            } catch (error) {
+              echecs.push(`vibe:${causeEchec(error)}`);
+            }
+          })
+        );
+      }
+    } else {
+      vibe = setBased.inserted;
     }
   } catch (error) {
     echecs.push(`vibe:globaux:${causeEchec(error)}`);

@@ -9,11 +9,12 @@ import {
 import { verifyTotpChallengeToken } from "@/lib/auth/otp-challenge";
 import { completeTotpLoginSession } from "@/lib/auth/server-auth";
 import { verifyUserTotpOrBackupCode } from "@/lib/auth/totp";
+import { BACKUP_CODE_MAX_INPUT_LENGTH } from "@/lib/auth/totp/recovery-codes";
 import { getClientIp } from "@/lib/net/client-ip";
 import { checkAuthRateLimit } from "@/lib/ratelimit";
 
 const verifyTotpSchema = z.object({
-  code: z.string().trim().min(6).max(32),
+  code: z.string().trim().min(6).max(BACKUP_CODE_MAX_INPUT_LENGTH),
   totpChallengeToken: z.string().trim().min(10).max(4096),
 });
 
@@ -77,6 +78,23 @@ export async function POST(request: Request) {
       userId: challenge.userId,
     });
     if (!verification.valid) {
+      console.info(
+        "[totp] Échec de vérification CLI /api/code/auth/verify-totp",
+        {
+          reason: verification.reason ?? "unknown",
+          userId: challenge.userId,
+        }
+      );
+      if (
+        verification.reason === "decrypt_failed" ||
+        verification.reason === "vault_unconfigured"
+      ) {
+        return errorResponse("service_unavailable", {
+          message:
+            "Votre clé TOTP ne peut pas être vérifiée sur cette instance. Utilisez « Autres méthodes de connexion » (code par e-mail ou code de récupération).",
+          status: 503,
+        });
+      }
       return errorResponse("invalid_credentials", {
         message: GENERIC_TOTP_ERROR,
       });

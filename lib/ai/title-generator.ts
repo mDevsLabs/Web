@@ -1,6 +1,6 @@
 import { generateText, type LanguageModel } from "ai";
 
-export const TITLE_FALLBACK_MODEL_ID = "mai-2.5-omni";
+export const TITLE_FALLBACK_MODEL_ID = "mai-3-omni";
 export const TITLE_GENERATION_TIMEOUT_MS = 12_000;
 
 export type TitleUsageReport = {
@@ -55,7 +55,7 @@ export function buildFallbackTitleFromUserText(userText: string): string {
 
 /**
  * Génère un titre court avec le modèle actif de la conversation, puis tente un
- * repli sur `mai-2.5-omni` si le premier modèle échoue ou renvoie un résultat vide.
+ * repli sur `mai-3-omni` si le premier modèle échoue ou renvoie un résultat vide.
  */
 export async function generateConversationTitleWithModel(params: {
   abortSignal?: AbortSignal;

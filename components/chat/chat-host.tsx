@@ -11,7 +11,7 @@ import { RouteSkeleton } from "@/components/common/route-skeleton";
  * l'application : il tire le rendu Markdown (`streamdown`, `shiki`,
  * `mermaid`), l'éditeur de code (`codemirror`) et tout le compositeur. Il
  * était monté par le layout `(chat)`, donc téléchargé et évalué sur CHAQUE
- * route du groupe — y compris `/site`, `/vibe`, `/blackline` ou
+ * route du groupe — y compris `/site`, `/vibe`, `/quizzly` ou
  * `/settings`, où il ne rendait strictement rien.
  *
  * Le noyau est donc chargé à la demande, et seulement sur les routes de

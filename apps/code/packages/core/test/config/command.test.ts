@@ -25,6 +25,7 @@ import { Global } from "@mdevs/mai-util/global"
 import { AppProcess } from "@mdevs/mai-util/process"
 import { Location } from "@mdevs/mai-core/location"
 import { Mcp } from "@mdevs/mai-core/mcp/index"
+import { Permission } from "@mdevs/mai-core/permission"
 import { AbsolutePath } from "@mdevs/mai-core/schema"
 import { ShellSelect } from "@mdevs/mai-core/shell/select"
 import { Watcher } from "@mdevs/mai-core/filesystem/watcher"
@@ -52,8 +53,10 @@ const it = testEffect(
       Command.node,
       Bus.node,
       FSUtil.node,
+      Global.node,
       AppProcess.node,
       Location.node,
+      Permission.node,
       ShellSelect.node,
       Session.node,
       Job.node,
@@ -125,6 +128,18 @@ describe("ConfigCommandPlugin.Plugin", () => {
       expected: "First $ARGUMENTS. Rest tail.",
     },
     { template: "$ARGUMENTS / $ARGUMENTS", input: "$& $$", expected: "$& $$ / $& $$" },
+    { template: "Fix $1 in $2.", input: "it's src/app.ts", expected: "Fix it's in src/app.ts." },
+    { template: "Fix $1 in $2.", input: "O'Brien src/app.ts", expected: "Fix O'Brien in src/app.ts." },
+    {
+      template: "Review $1. Rest $2.",
+      input: "don't touch the user's config",
+      expected: "Review don't. Rest touch the user's config.",
+    },
+    {
+      template: "First $1. Rest $2.",
+      input: "'alpha beta' gamma",
+      expected: "First alpha beta. Rest gamma.",
+    },
   ]) {
     it.live(`interpolates ${JSON.stringify(item.template)} with literal input ${JSON.stringify(item.input)}`, () =>
       Effect.gen(function* () {

@@ -27,7 +27,11 @@ import {
   startOccurrence,
   waitOccurrence,
 } from "@/lib/db/agent-foundation-queries";
-import { getAgentRunById, updateAgentRunStatus } from "@/lib/db/agent-queries";
+import {
+  expireStaleAgentRuns,
+  getAgentRunById,
+  updateAgentRunStatus,
+} from "@/lib/db/agent-queries";
 // Scheduler central des tâches planifiées Agent : indépendant du fournisseur
 // d'infrastructure (il n'exige qu'un déclencheur périodique — le tick cron —
 // et la base). Invariants :
@@ -225,6 +229,29 @@ export async function processDueSchedule(params: {
       return { outcome: "claimed", runId: execution.runId };
     }
 
+    if (execution.outcome === "failed") {
+      if (execution.runId) {
+        await startOccurrence({
+          id: occurrence.id,
+          now: params.now,
+          runId: execution.runId,
+        });
+      }
+      await finishOccurrence({
+        id: occurrence.id,
+        now: params.now,
+        status: "failed",
+        workerId: params.workerId,
+      });
+
+      await setAgentScheduleError({
+        expectedRevision: params.schedule.revision,
+        id: params.schedule.id,
+        lastError: execution.reason,
+      });
+      return { outcome: "claimed", runId: execution.runId ?? undefined };
+    }
+
     if (execution.outcome === "no_tools") {
       if (execution.runId) {
         await startOccurrence({
@@ -388,6 +415,9 @@ export async function runSchedulerTick(params: {
     scheduleId: string;
   }> = [];
   const deadline = Date.now() + TICK_TIMEOUT_MS;
+
+  // B1 : nettoyer les runs restés `running` après un crash (lease expirée).
+  await expireStaleAgentRuns({ now }).catch(() => 0);
 
   for (const occurrence of await listWaitingOccurrences({})) {
     if (Date.now() >= deadline - 5000) break;

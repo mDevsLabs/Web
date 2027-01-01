@@ -8,7 +8,7 @@ import type { LeagueId } from "@/lib/quizzly/leagues";
 import { libelleLigue } from "@/lib/quizzly/leagues";
 import { LEAGUE_COLOR } from "@/lib/quizzly/palette";
 import { libelleAnnee, type SchoolYear } from "@/lib/quizzly/program";
-import { libelleArticle } from "@/lib/quizzly/shop";
+import { libelleArticle, type ShopItem } from "@/lib/quizzly/shop";
 
 export type CarteStats = {
   bonnesReponses: number;
@@ -31,6 +31,7 @@ export type CarteSucces = {
 
 export type CarteProfil = {
   avatarUrl: string | null;
+  customShopItems?: ShopItem[];
   displayName: string;
   equippedBadge?: string | null;
   equippedTitle?: string | null;
@@ -204,7 +205,8 @@ async function dessinerCarte(
 
   if (donnees.equippedBadge) {
     const badge = tronquerTexte(
-      libelleArticle(donnees.equippedBadge) ?? "Insigne",
+      libelleArticle(donnees.equippedBadge, donnees.customShopItems) ??
+        "Insigne",
       18
     );
     crayon.font = "700 26px sans-serif";
@@ -236,7 +238,8 @@ async function dessinerCarte(
     crayon.fillStyle = encre;
     crayon.fillText(
       tronquerTexte(
-        libelleArticle(donnees.equippedTitle) ?? donnees.equippedTitle,
+        libelleArticle(donnees.equippedTitle, donnees.customShopItems) ??
+          donnees.equippedTitle,
         32
       ),
       540,

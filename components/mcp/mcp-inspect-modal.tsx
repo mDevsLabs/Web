@@ -42,7 +42,7 @@ export function McpInspectToolsModal({
           <DialogTitle>Outils : {isInspectingTools?.name}</DialogTitle>
           <DialogDescription>
             {((isInspectingTools?.toolsCache as any[]) || []).length} outil(s) —
-            cochez per-tool + permission.
+            cochez chaque outil et sa permission.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 py-2">
@@ -91,7 +91,9 @@ export function McpInspectToolsModal({
                     {t.description || "Aucune description"}
                   </p>
                   <div className="flex items-center gap-2">
-                    <Label className="text-[11px]">Permission outil:</Label>
+                    <Label className="text-[11px]">
+                      Permission de l&apos;outil :
+                    </Label>
                     <select
                       className="h-7 rounded-md border bg-background px-2 text-xs"
                       onChange={(e) =>
@@ -104,20 +106,27 @@ export function McpInspectToolsModal({
                       value={approval ?? ""}
                     >
                       <option value="">
-                        Hérite (
-                        {(isInspectingTools as any)?.requireApproval ??
-                          "write_only"}
-                        )
+                        {`Hérite (${
+                          (isInspectingTools as any)?.requireApproval ===
+                          "always_allow"
+                            ? "toujours autoriser"
+                            : (isInspectingTools as any)?.requireApproval ===
+                                "ask_permission"
+                              ? "demander l'accord"
+                              : "écriture uniquement"
+                        })`}
                       </option>
-                      <option value="always_allow">always_allow</option>
-                      <option value="write_only">write_only</option>
-                      <option value="ask_permission">ask_permission</option>
+                      <option value="always_allow">Toujours autoriser</option>
+                      <option value="write_only">Écriture uniquement</option>
+                      <option value="ask_permission">
+                        Demander l&apos;accord
+                      </option>
                     </select>
                   </div>
                   {t.inputSchema?.properties && (
                     <div className="pt-2 border-t border-border/30 text-[11px] font-mono">
                       <span className="block font-sans font-medium text-[10px] uppercase mb-1">
-                        Params:
+                        Paramètres :
                       </span>
                       {Object.entries(t.inputSchema.properties).map(
                         ([k, p]: [string, any]) => (

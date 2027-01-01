@@ -179,7 +179,7 @@ export type FooterState = {
   status: string
   notice: string
   model: string
-  usage: { tokens: number; percent?: number; cost?: number } | undefined
+  usage: { tokens: number; percent?: number; cacheHitPercent?: number; cost?: number } | undefined
   first: boolean
   interrupt: number
   exit: number
@@ -385,6 +385,10 @@ export type FooterEvent =
   | {
       type: "stream.subagent"
       state: FooterSubagentState
+    }
+  | {
+      type: "auth"
+      authenticated: boolean
     }
 
 export type PermissionReply = Parameters<MaiCodeClient["permission"]["reply"]>[0]

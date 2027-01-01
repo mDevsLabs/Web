@@ -4,6 +4,7 @@ import {
   getIntegrationProvider,
   NOTION_API_VERSION,
 } from "@/lib/integrations/providers";
+import { wrapUntrustedContent } from "@/lib/security/untrusted-content";
 import type {
   PluginDefinition,
   PluginManifest,
@@ -187,7 +188,15 @@ function notionReadPage(deps: PluginToolDeps) {
             .join("\n\n")
         : "";
       return {
-        content: truncateText(content, 6000) ?? "",
+        connectorCard: {
+          kind: "notion_page" as const,
+          provider: "Notion",
+          subtitle: truncateText(content, 140) ?? undefined,
+          title: titleOf(page.data),
+          tone: "default" as const,
+          url: typeof page.data.url === "string" ? page.data.url : null,
+        },
+        content: wrapUntrustedContent(truncateText(content, 6000) ?? "", 6200),
         source: sourceRef(String(page.data.url ?? NOTION_BASE), "Page Notion"),
         title: titleOf(page.data),
         url: page.data.url,
@@ -374,6 +383,49 @@ function notionAppendBlocks(deps: PluginToolDeps) {
   });
 }
 
+function notionUpdatePage(deps: PluginToolDeps) {
+  return tool({
+    description:
+      "Met à jour le titre d'une page Notion existante accessible. Soumis à approbation.",
+    execute: async ({ pageId, title }) => {
+      const id = notionId(pageId);
+      if (!id) return { error: "Identifiant de page Notion invalide." };
+      const token = await bearerFor(deps, "notion");
+      if (!token.ok) return { error: token.error };
+      const result = await callAuthorized<Record<string, unknown>>({
+        accessToken: token.data,
+        base: NOTION_BASE,
+        body: JSON.stringify({
+          properties: {
+            title: {
+              title: [{ text: { content: title.slice(0, 200) } }],
+            },
+          },
+        }),
+        descriptor,
+        headers: NOTION_HEADERS,
+        method: "PATCH",
+        path: `/pages/${encodeSegment(id)}`,
+        signal: deps.signal,
+      });
+      if (!result.ok) return { error: result.error };
+      return {
+        pageId: result.data.id ?? id,
+        source: sourceRef(
+          String(result.data.url ?? NOTION_BASE),
+          `Page Notion : ${title}`
+        ),
+        updated: true,
+        url: result.data.url ?? null,
+      };
+    },
+    inputSchema: z.object({
+      pageId: z.string().min(8).max(200),
+      title: z.string().min(1).max(200),
+    }),
+  });
+}
+
 export const notionPlugin: PluginDefinition = {
   createTools: (deps) => ({
     notionAppendBlocks: notionAppendBlocks(deps),
@@ -381,6 +433,7 @@ export const notionPlugin: PluginDefinition = {
     notionQueryDatabase: notionQueryDatabase(deps),
     notionReadPage: notionReadPage(deps),
     notionSearch: notionSearch(deps),
+    notionUpdatePage: notionUpdatePage(deps),
   }),
   manifest: manifest as PluginManifest,
 };

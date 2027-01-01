@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 async function MaintenanceContent() {
   await connection();
-  const status = await getMaintenanceStatus();
+  const status = await getMaintenanceStatus({ forceRefresh: true });
 
   return <MaintenancePanel initialMaintenance={status.currentMaintenance} />;
 }

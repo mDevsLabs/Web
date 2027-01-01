@@ -118,3 +118,40 @@ export function askUserSection(input: PromptCapabilities): string | null {
   }
   return "QUESTIONS — Si une information indispensable manque et qu'aucune hypothèse raisonnable n'est possible, pose une question précise avec l'outil dédié plutôt que d'inventer. Le run attend alors la réponse de l'utilisateur avant de reprendre.";
 }
+
+const COMPUTER_WRITE_TOOL_IDS = new Set([
+  "computerbrowserclick",
+  "computerbrowserdownload",
+  "computerbrowsersubmit",
+  "computerbrowsertype",
+  "computereraseworkspace",
+  "computerfiledelete",
+  "computerfilesendtothread",
+  "computerfilewrite",
+  "computerterminalexec",
+]);
+
+export function computerSection(input: PromptCapabilities): string | null {
+  const vmTools = effectiveTools(input).filter((tool) =>
+    tool.id.startsWith("computer")
+  );
+  if (vmTools.length === 0) {
+    return null;
+  }
+  const hasWriteOrExec = vmTools.some((tool) =>
+    COMPUTER_WRITE_TOOL_IDS.has(tool.id)
+  );
+  if (!hasWriteOrExec) {
+    return [
+      "MACHINE VIRTUELLE CLOUD (LECTURE SEULE) — Tu disposes uniquement des outils en lecture seule de l'espace cloud partagé (forfaits Plus/Pro/Max) : consultation de sites publics (`computerbrowseropen`), liste (`computerfilelist`) et lecture bornée (`computerfileread`) des fichiers temporaires (1 Go, 7 jours).",
+      "Aucune exécution shell, aucune écriture et aucune suppression ne sont autorisées dans ce mode. Ne révèle jamais d'identifiant technique, d'IP ou de secret.",
+    ].join("\n");
+  }
+  return [
+    "MACHINE VIRTUELLE CLOUD — Tu partages le même espace de travail isolé (1 Go, conservation 7 jours, même journal) que May et Plan (forfaits Plus/Pro/Max).",
+    "- Si l'utilisateur demande explicitement d'utiliser la machine virtuelle ou le terminal Linux, appelle directement les outils `computer*` sans substituer silencieusement `search_web`.",
+    "- Navigation strictement publique : zéro connexion, création de compte, mot de passe, paiement ou contournement de CAPTCHA.",
+    "- Limites : 5 minutes max par commande, aucune installation système, aucun sudo, aucun exécutable. Approbation explicite requise pour `computerbrowsersubmit`, `computerfiledelete` et `computereraseworkspace`.",
+    "- Si la machine virtuelle échoue ou est indisponible, explique-le honnêtement en français sans exposer d'ID, d'IP ni de détail d'infrastructure.",
+  ].join("\n");
+}

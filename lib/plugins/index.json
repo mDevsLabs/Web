@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026.12.06",
+  "catalogVersion": "2026.12.29",
   "categories": [
     {
       "id": "dev",
@@ -66,26 +66,19 @@
       "id": "food",
       "label": "Alimentation",
       "icon": "Leaf"
+    },
+    {
+      "id": "education",
+      "label": "Éducation & Orientation",
+      "icon": "GraduationCap"
     }
   ],
   "plugins": [
-    {
-      "id": "air-quality",
-      "dir": "packs/meteo/air-quality",
-      "entry": "./packs/meteo/air-quality",
-      "manifest": "./packs/meteo/air-quality/index.json"
-    },
     {
       "id": "airtable",
       "dir": "packs/productivite/airtable",
       "entry": "./packs/productivite/airtable",
       "manifest": "./packs/productivite/airtable/index.json"
-    },
-    {
-      "id": "arxiv",
-      "dir": "packs/research/arxiv",
-      "entry": "./packs/research/arxiv",
-      "manifest": "./packs/research/arxiv/index.json"
     },
     {
       "id": "asana",
@@ -112,10 +105,28 @@
       "manifest": "./packs/infra/cloudflare/index.json"
     },
     {
-      "id": "crossref",
-      "dir": "packs/research/crossref",
-      "entry": "./packs/research/crossref",
-      "manifest": "./packs/research/crossref/index.json"
+      "id": "culture-oeuvres",
+      "dir": "packs/culture/culture-oeuvres",
+      "entry": "./packs/culture/culture-oeuvres",
+      "manifest": "./packs/culture/culture-oeuvres/index.json"
+    },
+    {
+      "id": "data-gouv-geo",
+      "dir": "packs/data/data-gouv-geo",
+      "entry": "./packs/data/data-gouv-geo",
+      "manifest": "./packs/data/data-gouv-geo/index.json"
+    },
+    {
+      "id": "dev-opensource",
+      "dir": "packs/dev/dev-opensource",
+      "entry": "./packs/dev/dev-opensource",
+      "manifest": "./packs/dev/dev-opensource/index.json"
+    },
+    {
+      "id": "dev-web-toolbox",
+      "dir": "packs/dev/dev-web-toolbox",
+      "entry": "./packs/dev/dev-web-toolbox",
+      "manifest": "./packs/dev/dev-web-toolbox/index.json"
     },
     {
       "id": "discord",
@@ -130,12 +141,6 @@
       "manifest": "./packs/dev/dockerhub/index.json"
     },
     {
-      "id": "eurostat",
-      "dir": "packs/data/eurostat",
-      "entry": "./packs/data/eurostat",
-      "manifest": "./packs/data/eurostat/index.json"
-    },
-    {
       "id": "exchange-rate",
       "dir": "packs/finance/exchange-rate",
       "entry": "./packs/finance/exchange-rate",
@@ -148,22 +153,22 @@
       "manifest": "./packs/productivite/fr-holidays/index.json"
     },
     {
+      "id": "gallica",
+      "dir": "packs/culture/gallica",
+      "entry": "./packs/culture/gallica",
+      "manifest": "./packs/culture/gallica/index.json"
+    },
+    {
       "id": "github",
       "dir": "packs/dev/github",
       "entry": "./packs/dev/github",
       "manifest": "./packs/dev/github/index.json"
     },
     {
-      "id": "gitlab-public",
-      "dir": "packs/dev/gitlab-public",
-      "entry": "./packs/dev/gitlab-public",
-      "manifest": "./packs/dev/gitlab-public/index.json"
-    },
-    {
-      "id": "huggingface",
-      "dir": "packs/research/huggingface",
-      "entry": "./packs/research/huggingface",
-      "manifest": "./packs/research/huggingface/index.json"
+      "id": "google",
+      "dir": "packs/productivite/google",
+      "entry": "./packs/productivite/google",
+      "manifest": "./packs/productivite/google/index.json"
     },
     {
       "id": "google-maps",
@@ -172,16 +177,16 @@
       "manifest": "./packs/mobilite/google-maps/index.json"
     },
     {
+      "id": "huggingface",
+      "dir": "packs/research/huggingface",
+      "entry": "./packs/research/huggingface",
+      "manifest": "./packs/research/huggingface/index.json"
+    },
+    {
       "id": "jira",
       "dir": "packs/productivite/jira",
       "entry": "./packs/productivite/jira",
       "manifest": "./packs/productivite/jira/index.json"
-    },
-    {
-      "id": "json-toolbox",
-      "dir": "packs/dev/json-toolbox",
-      "entry": "./packs/dev/json-toolbox",
-      "manifest": "./packs/dev/json-toolbox/index.json"
     },
     {
       "id": "linear",
@@ -202,10 +207,22 @@
       "manifest": "./packs/mobilite/mapbox/index.json"
     },
     {
-      "id": "mobilite-fr",
-      "dir": "packs/mobilite/mobilite-fr",
-      "entry": "./packs/mobilite/mobilite-fr",
-      "manifest": "./packs/mobilite/mobilite-fr/index.json"
+      "id": "meteo",
+      "dir": "packs/meteo/meteo",
+      "entry": "./packs/meteo/meteo",
+      "manifest": "./packs/meteo/meteo/index.json"
+    },
+    {
+      "id": "mobilite-cartes",
+      "dir": "packs/mobilite/mobilite-cartes",
+      "entry": "./packs/mobilite/mobilite-cartes",
+      "manifest": "./packs/mobilite/mobilite-cartes/index.json"
+    },
+    {
+      "id": "nasa",
+      "dir": "packs/research/nasa",
+      "entry": "./packs/research/nasa",
+      "manifest": "./packs/research/nasa/index.json"
     },
     {
       "id": "neon",
@@ -232,16 +249,10 @@
       "manifest": "./packs/food/open-food-facts/index.json"
     },
     {
-      "id": "open-library",
-      "dir": "packs/culture/open-library",
-      "entry": "./packs/culture/open-library",
-      "manifest": "./packs/culture/open-library/index.json"
-    },
-    {
-      "id": "openalex",
-      "dir": "packs/research/openalex",
-      "entry": "./packs/research/openalex",
-      "manifest": "./packs/research/openalex/index.json"
+      "id": "orientation",
+      "dir": "packs/education/orientation",
+      "entry": "./packs/education/orientation",
+      "manifest": "./packs/education/orientation/index.json"
     },
     {
       "id": "posthog",
@@ -250,16 +261,16 @@
       "manifest": "./packs/data/posthog/index.json"
     },
     {
+      "id": "recherche-scientifique",
+      "dir": "packs/research/recherche-scientifique",
+      "entry": "./packs/research/recherche-scientifique",
+      "manifest": "./packs/research/recherche-scientifique/index.json"
+    },
+    {
       "id": "resend",
       "dir": "packs/communication/resend",
       "entry": "./packs/communication/resend",
       "manifest": "./packs/communication/resend/index.json"
-    },
-    {
-      "id": "semantic-scholar",
-      "dir": "packs/research/semantic-scholar",
-      "entry": "./packs/research/semantic-scholar",
-      "manifest": "./packs/research/semantic-scholar/index.json"
     },
     {
       "id": "sentry",
@@ -268,22 +279,16 @@
       "manifest": "./packs/dev/sentry/index.json"
     },
     {
-      "id": "slack",
-      "dir": "packs/communication/slack",
-      "entry": "./packs/communication/slack",
-      "manifest": "./packs/communication/slack/index.json"
-    },
-    {
       "id": "sonarcloud",
       "dir": "packs/dev/sonarcloud",
       "entry": "./packs/dev/sonarcloud",
       "manifest": "./packs/dev/sonarcloud/index.json"
     },
     {
-      "id": "stack-exchange",
-      "dir": "packs/dev/stack-exchange",
-      "entry": "./packs/dev/stack-exchange",
-      "manifest": "./packs/dev/stack-exchange/index.json"
+      "id": "statistiques",
+      "dir": "packs/data/statistiques",
+      "entry": "./packs/data/statistiques",
+      "manifest": "./packs/data/statistiques/index.json"
     },
     {
       "id": "stripe",
@@ -298,10 +303,10 @@
       "manifest": "./packs/infra/supabase/index.json"
     },
     {
-      "id": "tvmaze",
-      "dir": "packs/culture/tvmaze",
-      "entry": "./packs/culture/tvmaze",
-      "manifest": "./packs/culture/tvmaze/index.json"
+      "id": "todoist",
+      "dir": "packs/productivite/todoist",
+      "entry": "./packs/productivite/todoist",
+      "manifest": "./packs/productivite/todoist/index.json"
     },
     {
       "id": "twilio",
@@ -322,34 +327,10 @@
       "manifest": "./packs/infra/vercel/index.json"
     },
     {
-      "id": "weather",
-      "dir": "packs/meteo/weather",
-      "entry": "./packs/meteo/weather",
-      "manifest": "./packs/meteo/weather/index.json"
-    },
-    {
-      "id": "web-toolbox",
-      "dir": "packs/web/web-toolbox",
-      "entry": "./packs/web/web-toolbox",
-      "manifest": "./packs/web/web-toolbox/index.json"
-    },
-    {
-      "id": "wikidata",
-      "dir": "packs/research/wikidata",
-      "entry": "./packs/research/wikidata",
-      "manifest": "./packs/research/wikidata/index.json"
-    },
-    {
-      "id": "wikipedia",
-      "dir": "packs/research/wikipedia",
-      "entry": "./packs/research/wikipedia",
-      "manifest": "./packs/research/wikipedia/index.json"
-    },
-    {
-      "id": "world-bank",
-      "dir": "packs/data/world-bank",
-      "entry": "./packs/data/world-bank",
-      "manifest": "./packs/data/world-bank/index.json"
+      "id": "wikimedia",
+      "dir": "packs/research/wikimedia",
+      "entry": "./packs/research/wikimedia",
+      "manifest": "./packs/research/wikimedia/index.json"
     },
     {
       "id": "youtube",

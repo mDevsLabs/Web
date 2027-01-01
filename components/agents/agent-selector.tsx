@@ -65,13 +65,15 @@ export function AgentSelectorCompact({
           disabled={disabled}
           size="sm"
           title={
-            activeAgent ? `Bot actif : ${activeAgent.name}` : "Choisir un bot"
+            activeAgent
+              ? `Modèle d'agent actif : ${activeAgent.name}`
+              : "Choisir un modèle d'agent"
           }
           variant="ghost"
         >
           <BotGlyph className="size-3.5" />
           <span className="max-w-[100px] truncate hidden sm:inline">
-            {activeAgent ? activeAgent.name : "Bot"}
+            {activeAgent ? activeAgent.name : "Modèle d'agent"}
           </span>
           {activeAgent && (
             <span
@@ -91,7 +93,7 @@ export function AgentSelectorCompact({
       >
         <div className="px-2 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
           <span className="flex items-center gap-1.5">
-            <BotGlyph className="size-3.5" /> Bots
+            <BotGlyph className="size-3.5" /> Modèles d&apos;Agents
           </span>
           <span className="text-[10px] normal-case font-normal">
             {agents.length}/{limit ?? "∞"}
@@ -108,7 +110,9 @@ export function AgentSelectorCompact({
             <BotGlyph className="size-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <span className="font-medium text-xs">Aucun bot</span>
+            <span className="font-medium text-xs">
+              Aucun modèle d&apos;agent
+            </span>
             <p className="text-[11px] text-muted-foreground">
               Style par défaut
             </p>
@@ -120,7 +124,7 @@ export function AgentSelectorCompact({
         <div className="max-h-64 overflow-y-auto flex flex-col gap-1 no-scrollbar">
           {agents.length === 0 ? (
             <div className="px-3 py-4 text-center text-xs text-muted-foreground">
-              Aucun bot créé.{" "}
+              Aucun modèle d&apos;agent créé.{" "}
               <a
                 className="text-primary hover:underline"
                 href="/agents"
@@ -166,7 +170,7 @@ export function AgentSelectorCompact({
             href="/agents"
             onClick={() => setOpen(false)}
           >
-            Gérer mes bots →
+            Gérer mes modèles d&apos;agents →
           </a>
         </div>
       </PopoverContent>

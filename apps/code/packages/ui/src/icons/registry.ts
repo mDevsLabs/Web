@@ -6,10 +6,16 @@ import { observeReducedMotion, prefersReducedMotion } from "../motion/reduced"
  */
 export type RegisteredIconName = `${string}:${string}`
 
+type ArtworkAttribute = {
+  readonly namespaceURI: string | null
+  readonly name: string
+  readonly value: string
+}
+
 /** Registered artwork, parsed once: what its symbol frames, the root's other attributes, and the drawing. */
 type Artwork = {
   readonly viewBox: string
-  readonly attributes: readonly Attr[]
+  readonly attributes: readonly ArtworkAttribute[]
   readonly content: DocumentFragment
 }
 
@@ -40,8 +46,8 @@ export function ensureIconSpriteHost() {
   return host
 }
 
-// What the artwork's root says about its document or its frame, not about the drawing.
-const structural = new Set(["xmlns", "width", "height", "viewBox", "id"])
+// What the artwork's root says about its document or its frame, not about the drawing, plus fixed color overrides.
+const structural = new Set(["xmlns", "width", "height", "viewBox", "id", "color"])
 
 /** Each name's artwork, how many icons draw each name now, the artwork each symbol holds, and each name's symbol id. */
 const state = {
@@ -197,11 +203,26 @@ function parse(name: string, source: string): Artwork {
 
   content.append(...Array.from(root.childNodes, (node) => document.importNode(node, true)))
 
+  const sanitizedStyle = (() => {
+    const raw = root.getAttribute("style")
+    if (!raw) return undefined
+    const kept = raw
+      .split(";")
+      .map((decl) => decl.trim())
+      .filter((decl) => decl.length > 0 && !/^color\s*:/i.test(decl))
+    return kept.length ? kept.join("; ") : undefined
+  })()
+
   return {
     viewBox: root.getAttribute("viewBox") ?? frame(name, root),
-    attributes: Array.from(root.attributes).filter(
-      (attribute) => !structural.has(attribute.name) && attribute.prefix !== "xmlns",
-    ),
+    attributes: Array.from(root.attributes).flatMap((attribute) => {
+      if (structural.has(attribute.name) || attribute.prefix === "xmlns") return []
+      if (attribute.name === "style") {
+        if (!sanitizedStyle) return []
+        return [{ namespaceURI: attribute.namespaceURI, name: attribute.name, value: sanitizedStyle }]
+      }
+      return [{ namespaceURI: attribute.namespaceURI, name: attribute.name, value: attribute.value }]
+    }),
     content,
   }
 }

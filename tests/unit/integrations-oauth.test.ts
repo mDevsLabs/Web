@@ -129,7 +129,7 @@ describe("sealState / openState", () => {
         u: "user-1",
         x: Date.now() + 60_000,
       })
-    ).toThrow(/MCP_ENCRYPTION_KEY/);
+    ).toThrow(/momentanément indisponible/);
     expect(
       openState("mai1.v0.AAA", { nonce: "n", provider: "custom-1" })
     ).toBeNull();

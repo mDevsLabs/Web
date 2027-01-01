@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -42,7 +43,14 @@ export async function PATCH(
   const { id } = await params;
 
   try {
-    const parsed = updateCommandSchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = updateCommandSchema.parse(bodyResult.data);
     // Même garde que POST : renommer une commande en « /image » la ferait
     // passer devant la commande système au prochain chargement du menu.
     if (parsed.trigger && isReservedSlashCommandTrigger(parsed.trigger)) {

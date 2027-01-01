@@ -103,7 +103,7 @@ export function ProfileCreatorTabs({
                       );
                       return (
                         <div
-                          className="flex-1 rounded-t-sm bg-sky-400/70"
+                          className="flex-1 rounded-t-sm bg-zinc-400/70"
                           key={i}
                           style={{
                             height: `${Math.max(6, (Number(d.views || 0) / maxV) * 100)}%`,

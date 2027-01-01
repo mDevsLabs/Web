@@ -1,10 +1,9 @@
 import { redirect } from "next/navigation";
 
 /**
- * Route /settings/applications
- * Redirige de façon transparente vers l'onglet dédié aux applications
- * dans les paramètres globaux mAI.
+ * Route héritée `/settings/applications`.
+ * Redirige vers l'espace central mAI Tools (`/tools`).
  */
 export default function ApplicationsSettingsRedirectPage() {
-  redirect("/settings?tab=applications");
+  redirect("/tools");
 }

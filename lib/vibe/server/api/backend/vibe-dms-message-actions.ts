@@ -1,17 +1,13 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-dms-message-actions.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 import { fetchOpenRouter } from "./openrouter-fetch";
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — DMs : ACTIONS MESSAGE (vibe-dms-message-actions.ts)
  * Épinglage, recherche dans la conversation, marquage non lu, réactions emoji
- * et suggestion de réponse mAI. Scindé de vibe-dms.ts (limite Val Town).
+ * et suggestion de réponse mAI. Scindé de vibe-dms.ts (découpage modulaire historique).
  * ============================================================================
  */
 
@@ -622,7 +618,7 @@ export function registerDMMessageActionRoutes(
                 headers: {
                   Authorization: `Bearer ${openRouterApiKey}`,
                   "Content-Type": "application/json",
-                  "HTTP-Referer": "https://mai.val.run",
+                  "HTTP-Referer": "https://mai-officiel.vercel.app",
                   "X-Title": "mAI Social Assistant",
                 },
                 method: "POST",

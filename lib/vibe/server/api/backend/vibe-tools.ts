@@ -1,16 +1,11 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-tools.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
- * VIBE — CATALOGUE D'OUTILS mAI (vibe-tools.ts — fichier racine de l'API)
- * Miroir embarqué de lib/tools/index.json (catalogue v1.1.0 du 2026-09-12) :
- * l'API Val Town (mai.val.run) est un projet plat, sans sous-dossier lib/.
+ * VIBE — CATALOGUE D'OUTILS mAI (vibe-tools.ts)
+ * Catalogue des outils embarqués du studio IA de Vibe :
  * Expose :
  *  - MAI_TOOLS_CATALOG : entrées typées du catalogue
  *  - getToolDeclarations() : déclarations function-calling filtrées
@@ -635,16 +630,37 @@ export const TOOL_EXECUTORS: Record<
   update_settings: fleetExecutor("update_settings"),
 };
 
-/** Cache des outils activés par utilisateur (TTL 60 s, miroir userModelCache). */
+/** Cache des outils activés par utilisateur (TTL 60 s, borné BUG-76). */
+const USER_TOOLS_CACHE_MAX = 10_000;
 const userToolsCache = new Map<
   string,
   { ids: string[] | null; expiresAt: number }
 >();
 
+function setUserToolsCache(key: string, ids: string[] | null): void {
+  const now = Date.now();
+  if (userToolsCache.size >= USER_TOOLS_CACHE_MAX) {
+    for (const [k, v] of userToolsCache) {
+      if (v.expiresAt <= now) {
+        userToolsCache.delete(k);
+      }
+    }
+    if (userToolsCache.size >= USER_TOOLS_CACHE_MAX) {
+      const oldestKey = userToolsCache.keys().next().value;
+      if (oldestKey !== undefined) {
+        userToolsCache.delete(oldestKey);
+      }
+    }
+  }
+  userToolsCache.set(key, { expiresAt: now + 60_000, ids });
+}
+
 /**
  * Liste des outils activés pour un utilisateur.
  * - user_settings.mai_enabled_tools = NULL ou [] → tous les outils du catalogue
  * - sinon → l'intersection catalogue ∩ liste choisie dans les Paramètres
+ * - erreur DB (BUG-16) → fail-closed : jamais le catalogue complet, rien mis
+ *   en cache ; retourne la dernière valeur connue si présente, sinon [].
  */
 export async function loadUserEnabledTools(
   userId: number | string
@@ -656,28 +672,45 @@ export async function loadUserEnabledTools(
       cached.ids ?? MAI_TOOLS_CATALOG.filter((t) => t.enabled).map((t) => t.id)
     );
   }
-  let enabledIds: string[] | null = null;
   try {
     const sql = getDb();
     await sql`ALTER TABLE user_settings ADD COLUMN IF NOT EXISTS mai_enabled_tools JSONB DEFAULT NULL`.catch(
-      () => {}
+      (alterErr: unknown) => {
+        console.warn(
+          "[vibe-tools] ALTER TABLE user_settings impossible:",
+          alterErr instanceof Error ? alterErr.message : alterErr
+        );
+      }
     );
     const rows =
       await sql`SELECT mai_enabled_tools FROM user_settings WHERE user_id = ${Number(
         key
       )} LIMIT 1`;
     const raw = rows[0]?.mai_enabled_tools;
+    let enabledIds: string[] | null = null;
     if (Array.isArray(raw) && raw.length > 0) {
       const valid = new Set(
         MAI_TOOLS_CATALOG.filter((t) => t.enabled).map((t) => t.id)
       );
       enabledIds = raw.map(String).filter((id) => valid.has(id));
     }
-  } catch {}
-  userToolsCache.set(key, { expiresAt: Date.now() + 60_000, ids: enabledIds });
-  return (
-    enabledIds ?? MAI_TOOLS_CATALOG.filter((t) => t.enabled).map((t) => t.id)
-  );
+    setUserToolsCache(key, enabledIds);
+    return (
+      enabledIds ?? MAI_TOOLS_CATALOG.filter((t) => t.enabled).map((t) => t.id)
+    );
+  } catch (err) {
+    console.error(
+      "[vibe-tools] Lecture des outils activés échouée (fail-closed, non mis en cache):",
+      {
+        error: err instanceof Error ? err.message : String(err),
+        userId: key,
+      }
+    );
+    if (cached?.ids) {
+      return cached.ids;
+    }
+    return [];
+  }
 }
 
 /** Indique si un outil est activé pour l'utilisateur (défaut : oui). */

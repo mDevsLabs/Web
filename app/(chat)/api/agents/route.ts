@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import {
   planGuardResponse,
@@ -49,7 +50,7 @@ export async function GET() {
   // sans avoir à refaire un appel de résolution de forfait.
   return Response.json({
     agents,
-    limit: getTierAgentLimit(user.tier),
+    limit: getTierAgentLimit(guard.tier),
   });
 }
 
@@ -64,10 +65,17 @@ export async function POST(request: Request) {
   // Quota d'agents : Free 8 / Plus 15 / Pro 25 / Max illimité (null = pas de contrôle).
   // Le comptage et l'insertion sont ATOMIQUES : deux créations concurrentes
   // avec une seule place restante ne peuvent pas la dépasser.
-  const agentLimit = getTierAgentLimit(user.tier);
+  const agentLimit = getTierAgentLimit(guard.tier);
 
   try {
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = createAgentSchema.parse(json);
     const input = {
       ...parsed,
@@ -101,7 +109,7 @@ export async function POST(request: Request) {
     }
     logError("Erreur création agent", err);
     return errorResponse("internal_error", {
-      message: "Erreur lors de la création du bot.",
+      message: "Erreur lors de la création du modèle d'agent.",
     });
   }
 }

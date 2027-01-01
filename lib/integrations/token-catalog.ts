@@ -29,24 +29,6 @@ export function extraTokenProviders(
   return [
     tokenProvider({
       accessSummary:
-        "Salons, messages et fils de discussion Slack accessibles à votre bot, et envoi de message dans l'Agent après approbation. Le jeton se révoque depuis votre application Slack.",
-      account: {
-        expect: { equals: "true", path: "ok" },
-        idField: "user_id",
-        labelFallback: "Workspace Slack",
-        labelFields: ["user", "team"],
-        method: "POST",
-        url: "https://slack.com/api/auth.test",
-      },
-      helpUrl: "https://api.slack.com/apps",
-      hosts: ["slack.com"],
-      id: "slack",
-      label: "Slack",
-      mentionToken: "Slack",
-      placeholder: "Jeton Bot Slack (xoxb-…)",
-    }),
-    tokenProvider({
-      accessSummary:
         "Bases, tables et enregistrements Airtable accessibles à votre jeton personnel, avec création de fiche dans l'Agent après approbation. Le jeton se révoque depuis votre compte Airtable.",
       account: {
         emailField: "email",
@@ -415,6 +397,51 @@ export function extraTokenProviders(
       label: "Make",
       mentionToken: "Make",
       placeholder: "Jeton d'API Make",
+    }),
+    tokenProvider({
+      accessSummary:
+        "Projets et tâches Todoist via OAuth 2.0 ou jeton API personnel. La création et la clôture de tâches n'ont lieu que dans l'Agent, après approbation.",
+      account: {
+        body: new URLSearchParams({
+          resource_types: '["user"]',
+          sync_token: "*",
+        }).toString(),
+        emailField: "email",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        idFallback: "todoist",
+        idField: "id",
+        labelFallback: "Compte Todoist",
+        labelFields: ["full_name", "email"],
+        method: "POST",
+        responsePath: "user",
+        url: "https://api.todoist.com/sync/v9/sync",
+      },
+      helpUrl: "https://app.todoist.com/app/settings/integrations/developer",
+      hosts: ["api.todoist.com"],
+      id: "todoist",
+      label: "Todoist",
+      mentionToken: "Todoist",
+      placeholder: "Jeton API personnel Todoist",
+    }),
+    tokenProvider({
+      accessSummary:
+        "Profil, modèles, jeux de données et Spaces Hugging Face (publics et privés) en lecture seule via OAuth 2.0 (+ PKCE) ou jeton d'accès personnel (hf_…).",
+      account: {
+        emailField: "email",
+        idField: "id",
+        labelFallback: "Compte Hugging Face",
+        labelFields: ["fullname", "name", "email"],
+        url: "https://huggingface.co/api/whoami-v2",
+      },
+      helpUrl: "https://huggingface.co/settings/tokens",
+      hosts: ["huggingface.co"],
+      id: "huggingface",
+      label: "Hugging Face",
+      mentionToken: "HuggingFace",
+      placeholder: "Jeton d'accès Hugging Face (hf_…)",
     }),
   ];
 }

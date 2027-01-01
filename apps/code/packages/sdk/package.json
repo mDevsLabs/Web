@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "name": "@mdevs/mai-sdk",
   "type": "module",
   "license": "MIT",
@@ -68,11 +68,12 @@
   },
   "devDependencies": {
     "@mdevs/mai-ai": "workspace:*",
-    "@mdevs/mai-httpapi-codegen": "workspace:*",
     "@mdevs/mai-protocol": "workspace:*",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
-    "@typescript/native": "catalog:"
+    "@typescript/native": "catalog:",
+    "miniflare": "4.20260708.1",
+    "typescript": "catalog:"
   },
   "description": "Kit de développement logiciel `@mdevs/mai-sdk` pour mAI Code",
   "author": "mDevsLabs <contact@mdevslabs.com>",

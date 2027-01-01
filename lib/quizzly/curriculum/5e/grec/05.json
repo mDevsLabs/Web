@@ -1,2523 +1,2584 @@
 {
+  "flashcards": [
+    {
+      "answer": "Il signifie hier / Il situe la veille",
+      "hint": "χθés signifie hier et sert à situer la veille dans le récit.",
+      "id": "5e-grec-05-fc-1",
+      "question": "Deux vérités sur χθές (chthés) :"
+    },
+    {
+      "answer": "Action accomplie / Convient au récit d hier",
+      "hint": "Accompli et adapté au récit d hier.",
+      "id": "5e-grec-05-fc-2",
+      "question": "Deux idées vraies sur l aoriste en 5e :"
+    },
+    {
+      "answer": "Forme du verbe voir / Il ou elle a vu",
+      "hint": "Aoriste de voir, 3e singulier.",
+      "id": "5e-grec-05-fc-3",
+      "question": "Deux affirmations exactes sur εἶδε (eide) :"
+    },
+    {
+      "answer": "χθés (chthés) / verbe à l aoriste",
+      "hint": "χθés date le jour, l aoriste le fait.",
+      "id": "5e-grec-05-fc-4",
+      "question": "Deux outils pour raconter hier :"
+    }
+  ],
   "id": "5e-grec-05",
-  "year": "5e",
-  "subject": "grec",
-  "title": "Le passé en grec ancien",
   "order": 5,
+  "subject": "grec",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Raconter hier » et « Marqueurs de temps »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Raconter hier",
+      "Unité 2 — Marqueurs de temps",
+      "χθés signifie hier et sert à situer la veille dans le récit.",
+      "Accompli et adapté au récit d hier.",
+      "Aoriste de voir, 3e singulier."
+    ],
+    "summary": "Synthèse de Grec (5e) sur « Le passé en grec ancien » : Raconter hier et Marqueurs de temps.",
+    "title": "Le passé en grec ancien"
+  },
+  "title": "Le passé en grec ancien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Raconter hier",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux vérités sur χθές (chthés) :",
+              "correctAnswers": [0, 2],
               "explanation": "χθés signifie hier et sert à situer la veille dans le récit.",
+              "id": "q1",
               "options": [
                 "Il signifie hier",
                 "Il signifie demain",
                 "Il situe la veille",
                 "Il remplace le verbe"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux vérités sur χθές (chthés) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "χθές (chthés) en français :",
+              "correctAnswers": [0],
               "explanation": "Traduction usuelle : hier.",
+              "id": "q2",
               "options": ["hier", "demain", "maintenant", "ensuite"],
-              "correctAnswers": [0]
+              "question": "χθές (chthés) en français :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "εἶδε (eide) veut dire :",
+              "correctAnswers": [0],
               "explanation": "Aoriste simple : il ou elle a vu.",
+              "id": "q3",
               "options": [
                 "il/elle a vu",
                 "il/elle voit",
                 "il/elle verra",
                 "il/elle entend"
               ],
-              "correctAnswers": [0]
+              "question": "εἶδε (eide) veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Adverbe de la veille :",
+              "correctAnswers": [1],
               "explanation": "χθés (chthés) marque hier.",
+              "id": "q4",
               "options": [
                 "σήμερον (sémeron)",
                 "χθές (chthés)",
                 "αὔριον (aúrion)",
                 "ἔπειτα (epeita)"
               ],
-              "correctAnswers": [1]
+              "question": "Adverbe de la veille :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "χθὲς εἶδον (chthès eidon) :",
+              "correctAnswers": [1],
               "explanation": "J ai vu hier.",
+              "id": "q5",
               "options": [
                 "Je vois aujourd hui",
                 "J ai vu hier",
                 "Je verrai demain",
                 "Je n ai pas vu"
               ],
-              "correctAnswers": [1]
+              "question": "χθὲς εἶδον (chthès eidon) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Fait d hier : le verbe est surtout à l",
+              "correctAnswers": [0],
               "explanation": "L aoriste rend l action accomplie.",
+              "id": "q6",
               "options": ["aoriste", "présent", "futur", "infinitif seul"],
-              "correctAnswers": [0]
+              "question": "Fait d hier : le verbe est surtout à l",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "εἶδε (eide) vient du verbe :",
+              "correctAnswers": [0],
               "explanation": "ὁράω (horáô), voir.",
+              "id": "q7",
               "options": [
                 "ὁράω (horáô)",
                 "τρέχω (trékhô)",
                 "πίνω (pínô)",
                 "λέγω (légô)"
               ],
-              "correctAnswers": [0]
+              "question": "εἶδε (eide) vient du verbe :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "σήμερον (sémeron) et χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "Dates opposées : aujourd hui et hier.",
+              "id": "q8",
               "options": [
                 "dates opposées",
                 "identiques",
                 "prépositions",
                 "mois"
               ],
-              "correctAnswers": [0]
+              "question": "σήμερον (sémeron) et χθés (chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Personne de εἶδε (eide) :",
+              "correctAnswers": [2],
               "explanation": "3e personne du singulier.",
+              "id": "q9",
               "options": [
                 "1re singulier",
                 "2e singulier",
                 "3e singulier",
                 "1re pluriel"
               ],
-              "correctAnswers": [2]
+              "question": "Personne de εἶδε (eide) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase qui situe l action hier :",
+              "correctAnswers": [1],
               "explanation": "χθès ἔπαιξε place le jeu hier.",
+              "id": "q10",
               "options": [
                 "νῦν παίζω (nun paízô)",
                 "χθὲς ἔπαιξε (chthès épaike)",
                 "αὔριον παίξω (aúrion paíxô)",
                 "ἀεὶ παίζει (aeí paízei)"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase qui situe l action hier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux idées vraies sur l aoriste en 5e :",
+              "correctAnswers": [0, 2],
               "explanation": "Accompli et adapté au récit d hier.",
+              "id": "q1",
               "options": [
                 "Action accomplie",
                 "Toujours futur",
                 "Convient au récit d hier",
                 "Remplace les noms"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux idées vraies sur l aoriste en 5e :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ὁ πατὴρ χθὲς εἶδε (ho patêr chthès eide) :",
+              "correctAnswers": [1],
               "explanation": "Le père a vu hier.",
+              "id": "q2",
               "options": [
                 "Le père verra demain",
                 "Le père a vu hier",
                 "Le père parle maintenant",
                 "Personne n a vu"
               ],
-              "correctAnswers": [1]
+              "question": "Ὁ πατὴρ χθὲς εἶδε (ho patêr chthès eide) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἐχθές (echthés) :",
+              "correctAnswers": [0],
               "explanation": "Variante qui garde le sens hier.",
+              "id": "q3",
               "options": ["aussi hier", "demain", "ensuite", "ici"],
-              "correctAnswers": [0]
+              "question": "ἐχθές (echthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "αὔριον (aúrion) signifie :",
+              "correctAnswers": [1],
               "explanation": "Adverbe demain.",
+              "id": "q4",
               "options": ["hier", "demain", "alors", "jamais"],
-              "correctAnswers": [1]
+              "question": "αὔριον (aúrion) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle forme est un aoriste ?",
+              "correctAnswers": [1],
               "explanation": "ἦλθe = il ou elle est venu(e).",
+              "id": "q5",
               "options": [
                 "ἔρχεται (érkhetai)",
                 "ἦλθε (êlthe)",
                 "ἐλεύσεται (eleusetai)",
                 "ἔρχομαι (érkhomai)"
               ],
-              "correctAnswers": [1]
+              "question": "Quelle forme est un aoriste ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "χθὲς ἔγραψα (chthès égrapsa) :",
+              "correctAnswers": [1],
               "explanation": "J ai écrit hier.",
+              "id": "q6",
               "options": [
                 "J écris aujourd hui",
                 "J ai écrit hier",
                 "J écrirai",
                 "Je n écris pas"
               ],
-              "correctAnswers": [1]
+              "question": "χθὲς ἔγραψα (chthès égrapsa) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "εἶδε (eide) ne décrit pas :",
+              "correctAnswers": [2],
               "explanation": "Pas une vue au présent.",
+              "id": "q7",
               "options": [
                 "une vue d hier",
                 "une vue passée",
                 "une vue en ce moment",
                 "une vue du temple"
               ],
-              "correctAnswers": [2]
+              "question": "εἶδε (eide) ne décrit pas :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "νῦν (nun) signifie :",
+              "correctAnswers": [1],
               "explanation": "Maintenant.",
+              "id": "q8",
               "options": ["hier", "maintenant", "ensuite", "alors"],
-              "correctAnswers": [1]
+              "question": "νῦν (nun) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Raconter hier combine :",
+              "correctAnswers": [0],
               "explanation": "χθés et aoriste.",
+              "id": "q9",
               "options": [
                 "χθés (chthés) et aoriste",
                 "futur et νῦν (nun)",
                 "présent seul",
                 "αὔριον (aúrion) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Raconter hier combine :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "εἶδε τὸν ἵππον (eide ton híppon) : objet",
+              "correctAnswers": [0],
               "explanation": "Accusatif : le cheval.",
+              "id": "q10",
               "options": ["le cheval", "la maison", "la mer", "le vent"],
-              "correctAnswers": [0]
+              "question": "εἶδε τὸν ἵππον (eide ton híppon) : objet",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux affirmations exactes sur εἶδε (eide) :",
+              "correctAnswers": [0, 1],
               "explanation": "Aoriste de voir, 3e singulier.",
+              "id": "q1",
               "options": [
                 "Forme du verbe voir",
                 "Il ou elle a vu",
                 "Adverbe de lieu",
                 "Toujours futur"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux affirmations exactes sur εἶδε (eide) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "L aoriste indique en général :",
+              "correctAnswers": [1],
               "explanation": "Une action terminée.",
+              "id": "q2",
               "options": [
                 "action en cours",
                 "action accomplie",
                 "couleur",
                 "question"
               ],
-              "correctAnswers": [1]
+              "question": "L aoriste indique en général :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase au passé d hier :",
+              "correctAnswers": [0],
               "explanation": "χθès ἤκουσa = j ai entendu hier.",
+              "id": "q3",
               "options": [
                 "χθὲς ἤκουσα (chthès êkousa)",
                 "νῦν ἀκούω (nun akoúô)",
                 "αὔριον ἀκούσω (aúrion akoúsô)",
                 "ἀεὶ ἀκούω (aeí akoúô)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase au passé d hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un récit d hier commence souvent par :",
+              "correctAnswers": [0],
               "explanation": "χθés ouvre le cadre.",
+              "id": "q4",
               "options": [
                 "χθés (chthés)",
                 "μή (mê) seul",
                 "ὦ (ô) seul",
                 "οὐ (ou) pour la date"
               ],
-              "correctAnswers": [0]
+              "question": "Un récit d hier commence souvent par :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ἡ μήτηρ χθès ἔμαθε (hê mêtêr chthès emathe) :",
+              "correctAnswers": [1],
               "explanation": "La mère a appris hier.",
+              "id": "q5",
               "options": [
                 "La mère apprend demain",
                 "La mère a appris hier",
                 "La mère n apprend jamais",
                 "La mère enseigne maintenant"
               ],
-              "correctAnswers": [1]
+              "question": "Ἡ μήτηρ χθès ἔμαθε (hê mêtêr chthès emathe) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot n indique pas hier ?",
+              "correctAnswers": [3],
               "explanation": "ἔπειτα = ensuite.",
+              "id": "q6",
               "options": [
                 "χθés (chthés)",
                 "ἐχθés (echthés)",
                 "χθès (chthès)",
                 "ἔπειτα (epeita)"
               ],
-              "correctAnswers": [3]
+              "question": "Quel mot n indique pas hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "χθès ἦλθες (chthès êlthes) :",
+              "correctAnswers": [1],
               "explanation": "Tu es venu(e) hier.",
+              "id": "q7",
               "options": [
                 "Tu viens",
                 "Tu es venu(e) hier",
                 "Tu viendras",
                 "Ils sont venus"
               ],
-              "correctAnswers": [1]
+              "question": "χθès ἦλθες (chthès êlthes) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "εἶδον (eidon) à la 1re personne :",
+              "correctAnswers": [1],
               "explanation": "J ai vu.",
+              "id": "q8",
               "options": ["je vois", "j ai vu", "tu as vu", "nous courons"],
-              "correctAnswers": [1]
+              "question": "εἶδον (eidon) à la 1re personne :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Après χθés (chthés), on attend :",
+              "correctAnswers": [0],
               "explanation": "Un verbe au passé, souvent l aoriste.",
+              "id": "q9",
               "options": [
                 "un verbe au passé",
                 "uniquement un nom",
                 "le futur obligatoire",
                 "rien"
               ],
-              "correctAnswers": [0]
+              "question": "Après χθés (chthés), on attend :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Εἶδε τὴν θάλατταν (eide tên thálassan) sans adverbe :",
+              "correctAnswers": [1],
               "explanation": "Il ou elle a vu la mer.",
+              "id": "q10",
               "options": [
                 "voit maintenant",
                 "a vu la mer",
                 "n a jamais vu",
                 "nage"
               ],
-              "correctAnswers": [1]
+              "question": "Εἶδε τὴν θάλατταν (eide tên thálassan) sans adverbe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux outils pour raconter hier :",
+              "correctAnswers": [0, 1],
               "explanation": "χθés date le jour, l aoriste le fait.",
+              "id": "q1",
               "options": [
                 "χθés (chthés)",
                 "verbe à l aoriste",
                 "αὔριον (aúrion) seul",
                 "νῦν (nun) pour le passé"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux outils pour raconter hier :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Contraire temporal de χθés (chthés) ici :",
+              "correctAnswers": [0],
               "explanation": "αὔριον = demain.",
+              "id": "q2",
               "options": [
                 "αὔριον (aúrion)",
                 "καί (kaí)",
                 "ἐν (en)",
                 "μετά (metá)"
               ],
-              "correctAnswers": [0]
+              "question": "Contraire temporal de χθés (chthés) ici :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Préciser hier avec il a vu : ajouter",
+              "correctAnswers": [0],
               "explanation": "χθés (chthés).",
+              "id": "q3",
               "options": [
                 "χθés (chthés)",
                 "ὦ (ô)",
                 "ἰδού (idoú) seul",
                 "μή (mê)"
               ],
-              "correctAnswers": [0]
+              "question": "Préciser hier avec il a vu : ajouter",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "χθès ἐν τῇ ἀγορᾷ (chthès en tê agora) situe :",
+              "correctAnswers": [1],
               "explanation": "Hier au marché.",
+              "id": "q4",
               "options": [
                 "demain à l école",
                 "hier au marché",
                 "maintenant à la mer",
                 "jamais"
               ],
-              "correctAnswers": [1]
+              "question": "χθès ἐν τῇ ἀγορᾷ (chthès en tê agora) situe :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Aoriste 3e singulier :",
+              "correctAnswers": [1],
               "explanation": "ἔφαγε = il ou elle a mangé.",
+              "id": "q5",
               "options": [
                 "τρώγει (trôgei)",
                 "ἔφαγε (éphage)",
                 "φάγεται (phagetai)",
                 "ἐσθίει (esthíei)"
               ],
-              "correctAnswers": [1]
+              "question": "Aoriste 3e singulier :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Οὐκ εἶδε χθés (ouk eide chthés) :",
+              "correctAnswers": [1],
               "explanation": "Il ou elle n a pas vu hier.",
+              "id": "q6",
               "options": [
                 "a tout vu hier",
                 "n a pas vu hier",
                 "verra demain",
                 "voit double"
               ],
-              "correctAnswers": [1]
+              "question": "Οὐκ εἶδε χθés (ouk eide chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "εἶπε (eîpe), εἶδε (eide), ἦλθε (êlthe) partagent :",
+              "correctAnswers": [0],
               "explanation": "Temps du fait accompli.",
+              "id": "q7",
               "options": [
                 "fait accompli",
                 "présent continu",
                 "futur seul",
                 "infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "εἶπε (eîpe), εἶδε (eide), ἦλθε (êlthe) partagent :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "χθès ἐπαίξαμεν (chthès epaíxamen) :",
+              "correctAnswers": [1],
               "explanation": "Nous avons joué hier.",
+              "id": "q8",
               "options": [
                 "nous jouons demain",
                 "nous avons joué hier",
                 "vous jouez seuls",
                 "ils ne jouent pas"
               ],
-              "correctAnswers": [1]
+              "question": "χθès ἐπαίξαμεν (chthès epaíxamen) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ordre clair dans un petit récit :",
+              "correctAnswers": [0],
               "explanation": "χθés, sujet, aoriste.",
+              "id": "q9",
               "options": [
                 "χθés — sujet — aoriste",
                 "futur — adjectif",
                 "sans verbe",
                 "αὔριον — présent pour hier"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre clair dans un petit récit :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L aoriste εἶδε (eide) présente la vision :",
+              "correctAnswers": [1],
               "explanation": "Comme déjà accomplie.",
+              "id": "q10",
               "options": [
                 "en train de durer",
                 "déjà accomplie",
                 "impossible",
                 "future obligatoirement"
               ],
-              "correctAnswers": [1]
+              "question": "L aoriste εἶδε (eide) présente la vision :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases qui situent l action hier :",
+              "correctAnswers": [0, 2],
               "explanation": "χθés avec aoriste.",
+              "id": "q1",
               "options": [
                 "χθès ἔλυσα (chthès élusa)",
                 "νῦν λύω (nun lúô)",
                 "χθès εὗρε (chthès heûre)",
                 "αὔριον εὑρήσω (aúrion heurêsô)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases qui situent l action hier :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Χθès ὁ κύριος εἶπε (chthès ho kúrios eîpe) :",
+              "correctAnswers": [1],
               "explanation": "Le maître a dit hier.",
+              "id": "q2",
               "options": [
                 "dira demain",
                 "a dit hier",
                 "parle toujours",
                 "silence"
               ],
-              "correctAnswers": [1]
+              "question": "Χθès ὁ κύριος εἶπε (chthès ho kúrios eîpe) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "εἶδε (eide) avec χθés (chthés) : la vue date",
+              "correctAnswers": [1],
               "explanation": "D hier.",
+              "id": "q3",
               "options": ["du futur", "d hier", "sans date", "d aujourd hui"],
-              "correctAnswers": [1]
+              "question": "εἶδε (eide) avec χθés (chthés) : la vue date",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour ils ont vu hier :",
+              "correctAnswers": [0],
               "explanation": "χθès εἶδον possible en 5e.",
+              "id": "q4",
               "options": [
                 "χθès εἶδον (chthès eidon)",
                 "αὔριον ὁρῶ (aúrion horô)",
                 "νῦν βλέπω seul",
                 "μή eide affirmatif"
               ],
-              "correctAnswers": [0]
+              "question": "Pour ils ont vu hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Mot qui n est pas hier :",
+              "correctAnswers": [1],
               "explanation": "ἔπειτα enchaîne.",
+              "id": "q5",
               "options": [
                 "χθés (chthés)",
                 "ἔπειτα (epeita)",
                 "ἐχθés (echthés)",
                 "χθès (chthès)"
               ],
-              "correctAnswers": [1]
+              "question": "Mot qui n est pas hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Récit d école d hier, première ligne :",
+              "correctAnswers": [0],
               "explanation": "Χθès ἐν τῷ σχολείῳ.",
+              "id": "q6",
               "options": [
                 "Χθὲς ἐν τῷ σχολείῳ (chthès en tô skholeíô)",
                 "Αὔριον ἐν τῷ σχολείῳ",
                 "Οὐδέποτε seul",
                 "Νῦν αὔριον"
               ],
-              "correctAnswers": [0]
+              "question": "Récit d école d hier, première ligne :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "χθés avec aoriste car hier est :",
+              "correctAnswers": [1],
               "explanation": "Action accomplie.",
+              "id": "q7",
               "options": ["future", "accomplie", "interdite", "sans verbe"],
-              "correctAnswers": [1]
+              "question": "χθés avec aoriste car hier est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Εἶδες τὸν φίλον χθés (eides ton phílon chthés) :",
+              "correctAnswers": [1],
               "explanation": "Tu as vu ton ami hier.",
+              "id": "q8",
               "options": [
                 "verras demain",
                 "as vu l ami hier",
                 "vois maintenant",
                 "ami absent"
               ],
-              "correctAnswers": [1]
+              "question": "Εἶδες τὸν φίλον χθés (eides ton phílon chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Aoriste entendre 3e singulier :",
+              "correctAnswers": [1],
               "explanation": "ἤκουσε.",
+              "id": "q9",
               "options": [
                 "ἀκούει (akoúei)",
                 "ἤκουσε (êkouse)",
                 "ἀκούσει (akoúsei)",
                 "ἀκούσαι (akoúsai)"
               ],
-              "correctAnswers": [1]
+              "question": "Aoriste entendre 3e singulier :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Erreur à éviter après χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "Présent pour l action d hier.",
+              "id": "q10",
               "options": ["présent pour hier", "aoriste", "sujet", "lieu"],
-              "correctAnswers": [0]
+              "question": "Erreur à éviter après χθés (chthés) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "εἶδε (eide) peut décrire :",
+              "correctAnswers": [0, 1],
               "explanation": "Il ou elle a vu stade ou lune.",
+              "id": "q1",
               "options": [
                 "Il a vu le stade",
                 "Elle a vu la lune",
                 "Nous mangeons",
                 "Ils courront"
               ],
-              "correctAnswers": [0, 1]
+              "question": "εἶδε (eide) peut décrire :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "σήμερον (sémeron) s oppose à :",
+              "correctAnswers": [0],
               "explanation": "χθés (chthés).",
+              "id": "q2",
               "options": ["χθés (chthés)", "τὸ (to)", "ὁ (ho)", "ἡ (hê)"],
-              "correctAnswers": [0]
+              "question": "σήμερον (sémeron) s oppose à :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "χθès ἔπεσον (chthès épeson) :",
+              "correctAnswers": [1],
               "explanation": "Je suis tombé(e) hier.",
+              "id": "q3",
               "options": [
                 "je tombe",
                 "tombé(e) hier",
                 "tomberai",
                 "ne tombe pas"
               ],
-              "correctAnswers": [1]
+              "question": "χθès ἔπεσον (chthès épeson) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Graphie du mot entendu chthés :",
+              "correctAnswers": [1],
               "explanation": "χθés (chthés).",
+              "id": "q4",
               "options": [
                 "αὔριον (aúrion)",
                 "χθés (chthés)",
                 "τότε (tote)",
                 "νῦν (nun)"
               ],
-              "correctAnswers": [1]
+              "question": "Graphie du mot entendu chthés :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Χθès ὁ μαθητὴς ἀπῆλθε (chthès ho mathêtês apêlthe) :",
+              "correctAnswers": [1],
               "explanation": "L élève est parti hier.",
+              "id": "q5",
               "options": ["part demain", "parti hier", "reste", "absent"],
-              "correctAnswers": [1]
+              "question": "Χθès ὁ μαθητὴς ἀπῆλθε (chthès ho mathêtês apêlthe) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Passé d hier vs maintenant :",
+              "correctAnswers": [0],
               "explanation": "Adverbe et temps du verbe.",
+              "id": "q6",
               "options": [
                 "adverbe et temps",
                 "ponctuation",
                 "sans sujet",
                 "syllabes FR"
               ],
-              "correctAnswers": [0]
+              "question": "Passé d hier vs maintenant :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Εἶδε τὰς βίβλους (eide tas bíblous) :",
+              "correctAnswers": [0],
               "explanation": "Il ou elle a vu les livres.",
+              "id": "q7",
               "options": [
                 "a vu les livres",
                 "livres mangent",
                 "demain",
                 "sans livres"
               ],
-              "correctAnswers": [0]
+              "question": "Εἶδε τὰς βίβλους (eide tas bíblous) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Après χθés en récit oral :",
+              "correctAnswers": [0],
               "explanation": "Faits à l aoriste.",
+              "id": "q8",
               "options": [
                 "faits à l aoriste",
                 "adjectifs seuls",
                 "futur",
                 "rien"
               ],
-              "correctAnswers": [0]
+              "question": "Après χθés en récit oral :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pas un marqueur de hier :",
+              "correctAnswers": [2],
               "explanation": "τότε = alors.",
+              "id": "q9",
               "options": [
                 "χθés (chthés)",
                 "ἐχθés (echthés)",
                 "τότε (tote)",
                 "χθès (chthès)"
               ],
-              "correctAnswers": [2]
+              "question": "Pas un marqueur de hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Réviser u1 : relier surtout",
+              "correctAnswers": [1],
               "explanation": "χθés et aoriste.",
+              "id": "q10",
               "options": [
                 "τότε et futur",
                 "χθés et aoriste",
                 "αὔριον et présent",
                 "μή et infinitif"
               ],
-              "correctAnswers": [1]
+              "question": "Réviser u1 : relier surtout",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Traduire hier il a couru : deux besoins",
+              "correctAnswers": [0, 1],
               "explanation": "χθés et aoriste de courir.",
+              "id": "q1",
               "options": [
                 "χθés (chthés)",
                 "aoriste de courir",
                 "αὔριον (aúrion) seul",
                 "présent τρέχει pour hier"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Traduire hier il a couru : deux besoins",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Phrase au présent, pas hier :",
+              "correctAnswers": [2],
               "explanation": "νῦν βλέπω = maintenant.",
+              "id": "q2",
               "options": [
                 "χθès εἶδον (chthès eidon)",
                 "χθès εἶδε (chthès eide)",
                 "νῦν βλέπω (nun blépô)",
                 "χθès ἦλθε (chthès êlthe)"
               ],
-              "correctAnswers": [2]
+              "question": "Phrase au présent, pas hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "εἶδε (eide) + τὸν ναόν (ton naón) :",
+              "correctAnswers": [0],
               "explanation": "Il ou elle a vu le temple.",
+              "id": "q3",
               "options": [
                 "a vu le temple",
                 "le temple voit",
                 "nous courons",
                 "demain"
               ],
-              "correctAnswers": [0]
+              "question": "εἶδε (eide) + τὸν ναόν (ton naón) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "χθès ἐν τῇ οἰκίᾳ ἔμεινα (chthès en tê oikíā émeina) :",
+              "correctAnswers": [1],
               "explanation": "Resté(e) hier à la maison.",
+              "id": "q4",
               "options": [
                 "demain",
                 "resté(e) hier maison",
                 "part maintenant",
                 "maison court"
               ],
-              "correctAnswers": [1]
+              "question": "χθès ἐν τῇ οἰκίᾳ ἔμεινα (chthès en tê oikíā émeina) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Aoriste reconnaissable en 5e par :",
+              "correctAnswers": [0],
               "explanation": "Formes courtes εἶδε ἦλθε εἶπε.",
+              "id": "q5",
               "options": [
                 "formes courtes passé",
                 "-ω présent",
                 "latin",
                 "sans voyelle"
               ],
-              "correctAnswers": [0]
+              "question": "Aoriste reconnaissable en 5e par :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "χθès οὐκ ἦλθον (chthès ouk êlthon) :",
+              "correctAnswers": [1],
               "explanation": "Je ne suis pas venu(e) hier.",
+              "id": "q6",
               "options": ["venu hier", "non venu hier", "viendrai", "viens"],
-              "correctAnswers": [1]
+              "question": "χθès οὐκ ἦλθον (chthès ouk êlthon) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ὁ κύων εἶδε (ho kúôn eide) :",
+              "correctAnswers": [0],
               "explanation": "Le chien a vu.",
+              "id": "q7",
               "options": [
                 "chien a vu",
                 "chien parle",
                 "demain",
                 "pas de chien"
               ],
-              "correctAnswers": [0]
+              "question": "Ὁ κύων εἶδε (ho kúôn eide) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Opposer hier et aujourd hui en grec :",
+              "correctAnswers": [0],
               "explanation": "χθés / σήμερον.",
+              "id": "q8",
               "options": [
                 "χθés / σήμερον (sémeron)",
                 "τότε / τότε",
                 "νῦν / νῦν",
                 "ἔπειτα / ἔπειτα"
               ],
-              "correctAnswers": [0]
+              "question": "Opposer hier et aujourd hui en grec :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ἡ θεὰ χθès ἐφάνη (hê theà chthès ephanê) :",
+              "correctAnswers": [1],
               "explanation": "Déesse apparue hier.",
+              "id": "q9",
               "options": ["demain", "apparue hier", "absente", "présent"],
-              "correctAnswers": [1]
+              "question": "Ἡ θεὰ χθès ἐφάνη (hê theà chthès ephanê) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "u1 exclut en 5e :",
+              "correctAnswers": [0],
               "explanation": "Paradigme complet aoriste lycée.",
+              "id": "q10",
               "options": [
                 "paradigme aoriste strong complet",
                 "χθés (chthés)",
                 "εἶδε (eide)",
                 "petits récits"
               ],
-              "correctAnswers": [0]
+              "question": "u1 exclut en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Ne pas confondre χθés (chthés) avec :",
+              "correctAnswers": [0, 1],
               "explanation": "τότε = alors ; ἔπειτα = ensuite.",
+              "id": "q1",
               "options": [
                 "τότε (tote)",
                 "ἔπειτα (epeita)",
                 "σήμερον (sémeron) comme même sens que hier",
                 "χθès (chthès)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Ne pas confondre χθés (chthés) avec :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Transcription de χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "chthés.",
+              "id": "q2",
               "options": ["chthés", "tote", "epeita", "aúrion"],
-              "correctAnswers": [0]
+              "question": "Transcription de χθés (chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἔφαγον (éphagon) + χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "J ai mangé hier.",
+              "id": "q3",
               "options": [
                 "mangé hier",
                 "mange demain",
                 "ne mange pas",
                 "il pleut"
               ],
-              "correctAnswers": [0]
+              "question": "ἔφαγον (éphagon) + χθés (chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "χθès εἶδε (chthès eide) renforce :",
+              "correctAnswers": [1],
               "explanation": "Vue d hier accomplie.",
+              "id": "q4",
               "options": ["futur", "vue d hier", "négation", "impératif"],
-              "correctAnswers": [1]
+              "question": "χθès εἶδε (chthès eide) renforce :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ἡ ἀδελφὴ χθès ἔγραψε (hê adelphê chthès égrapse) :",
+              "correctAnswers": [1],
               "explanation": "Sœur a écrit hier.",
+              "id": "q5",
               "options": ["demain", "écrit hier", "frère court", "silence"],
-              "correctAnswers": [1]
+              "question": "Ἡ ἀδελφὴ χθès ἔγραψε (hê adelphê chthès égrapse) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pourquoi χθés près du verbe ?",
+              "correctAnswers": [1],
               "explanation": "Dater à hier.",
+              "id": "q6",
               "options": [
                 "futur",
                 "dater à hier",
                 "effacer sujet",
                 "interdire aoriste"
               ],
-              "correctAnswers": [1]
+              "question": "Pourquoi χθés près du verbe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ἔμαθες (emathe) + χθés (chthés) :",
+              "correctAnswers": [1],
               "explanation": "Tu as appris hier.",
+              "id": "q7",
               "options": ["demain", "appris hier", "impératif", "nous"],
-              "correctAnswers": [1]
+              "question": "ἔμαθες (emathe) + χθés (chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "χθès ἤσαμεν (chthès êsamen) :",
+              "correctAnswers": [1],
               "explanation": "Nous avons chanté hier.",
+              "id": "q8",
               "options": [
                 "chantons demain",
                 "chanté hier",
                 "chantez",
                 "silence"
               ],
-              "correctAnswers": [1]
+              "question": "χθès ἤσαμεν (chthès êsamen) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "εἶδε (eide) répond en français à :",
+              "correctAnswers": [0],
               "explanation": "Il ou elle a vu.",
+              "id": "q9",
               "options": [
                 "Qu a-t-il fait ? Il a vu",
                 "Où ? Demain",
                 "Combien ? Trois",
                 "Pourquoi ? Demain"
               ],
-              "correctAnswers": [0]
+              "question": "εἶδε (eide) répond en français à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Compétence raconter hier :",
+              "correctAnswers": [0],
               "explanation": "Situer la veille en grec simple.",
+              "id": "q10",
               "options": [
                 "situer la veille",
                 "tous les cas",
                 "latin",
                 "oublier aoriste"
               ],
-              "correctAnswers": [0]
+              "question": "Compétence raconter hier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Mini-récit d hier peut contenir :",
+              "correctAnswers": [0, 1],
               "explanation": "χθés et aoriste.",
+              "id": "q1",
               "options": [
                 "χθés (chthés)",
                 "verbe aoriste",
                 "αὔριον (aúrion) pour hier",
                 "futur pour hier"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Mini-récit d hier peut contenir :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Raconter hier au gymnase :",
+              "correctAnswers": [0],
               "explanation": "χθés + lieu.",
+              "id": "q2",
               "options": [
                 "χθés + lieu",
                 "futur seul",
                 "présent pour hier",
                 "ἀεί sans date"
               ],
-              "correctAnswers": [0]
+              "question": "Raconter hier au gymnase :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "εἶδε (eide) incompatible pour hier avec :",
+              "correctAnswers": [2],
               "explanation": "αὔριον pour un fait d hier.",
+              "id": "q3",
               "options": [
                 "χθés (chthés)",
                 "ἐχθés (echthés)",
                 "αὔριον (aúrion) pour hier",
                 "sans adverbe"
               ],
-              "correctAnswers": [2]
+              "question": "εἶδε (eide) incompatible pour hier avec :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Place de χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "En tête ou près du verbe.",
+              "id": "q4",
               "options": [
                 "tête ou près verbe",
                 "jamais avec verbe",
                 "latin",
                 "après point sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "Place de χθés (chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ἐχθές (echthés) :",
+              "correctAnswers": [0],
               "explanation": "Signifie aussi hier.",
+              "id": "q5",
               "options": ["aussi hier", "jamais", "ici", "verbe"],
-              "correctAnswers": [0]
+              "question": "Ἐχθές (echthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Aoriste sans χθés reste :",
+              "correctAnswers": [0],
               "explanation": "Passé accompli.",
+              "id": "q6",
               "options": ["passé accompli", "futur", "adverbe", "préposition"],
-              "correctAnswers": [0]
+              "question": "Aoriste sans χθés reste :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Χθès εἶδον τὴν σελήνην (chthès eidon tên selênên) :",
+              "correctAnswers": [0],
               "explanation": "J ai vu la lune hier.",
+              "id": "q7",
               "options": ["lune hier", "soleil demain", "lune parle", "mer"],
-              "correctAnswers": [0]
+              "question": "Χθès εἶδον τὴν σελήνην (chthès eidon tên selênên) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Vérifier le passé : chercher",
+              "correctAnswers": [0],
               "explanation": "Aoriste, pas présent seul pour hier.",
+              "id": "q8",
               "options": [
                 "aoriste pas présent seul",
                 "noms seuls",
                 "futur",
                 "chiffres romains"
               ],
-              "correctAnswers": [0]
+              "question": "Vérifier le passé : chercher",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Χθès ὁ πατὴρ εἶδε τὸν ἀγῶνα (chthès ho patêr eide ton agôna) :",
+              "correctAnswers": [1],
               "explanation": "Père a vu la compétition hier.",
+              "id": "q9",
               "options": [
                 "demain",
                 "compétition hier",
                 "sans compétition",
                 "futur"
               ],
-              "correctAnswers": [1]
+              "question": "Χθès ὁ πατὴρ εἶδε τὸν ἀγῶνα (chthès ho patêr eide ton agôna) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "χθès ἔπαιξεν (chthès épaike) :",
+              "correctAnswers": [0],
               "explanation": "Il ou elle a joué hier.",
+              "id": "q10",
               "options": ["joué hier", "joue demain", "jouez", "ne joue pas"],
-              "correctAnswers": [0]
+              "question": "χθès ἔπαιξεν (chthès épaike) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Associations χθés + verbe cohérentes :",
+              "correctAnswers": [0, 1],
               "explanation": "Aoristes avec χθés.",
+              "id": "q1",
               "options": [
                 "χθès ἔδραμε (chthès édrame)",
                 "χθès εἶπε (chthès eîpe)",
                 "χθès τρέχω présent",
                 "αὔριον εἶδε pour hier"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Associations χθés + verbe cohérentes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Bilan u1 : mot-clé hier",
+              "correctAnswers": [0],
               "explanation": "χθés (chthés).",
+              "id": "q2",
               "options": [
                 "χθés (chthés)",
                 "ἀεί (aeí)",
                 "πολύ (polú)",
                 "μικρός (mikrós)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan u1 : mot-clé hier",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Bilan u1 : aoriste voir",
+              "correctAnswers": [0],
               "explanation": "εἶδε (eide).",
+              "id": "q3",
               "options": [
                 "εἶδε (eide)",
                 "ὁρῶ (horô) pour hier passé",
                 "ὄψομαι (ópsomai)",
                 "βλέπεις (blépeis) pour hier"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan u1 : aoriste voir",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Après u1 l élève sait :",
+              "correctAnswers": [0],
               "explanation": "Relier χθés et aoriste.",
+              "id": "q4",
               "options": [
                 "relier χθés et aoriste",
                 "tout aoriste strong",
                 "ignorer adverbes",
                 "sans grec"
               ],
-              "correctAnswers": [0]
+              "question": "Après u1 l élève sait :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "χθès … τότε (chthès … tote) : τότε marque",
+              "correctAnswers": [0],
               "explanation": "Un instant dans le récit d hier.",
+              "id": "q5",
               "options": ["instant du récit", "demain", "jamais", "un nom"],
-              "correctAnswers": [0]
+              "question": "χθès … τότε (chthès … tote) : τότε marque",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "εἶδε (eide) : thème rappelle",
+              "correctAnswers": [0],
               "explanation": "Voir.",
+              "id": "q6",
               "options": ["voir", "courir seul", "sans sens", "demain"],
-              "correctAnswers": [0]
+              "question": "εἶδε (eide) : thème rappelle",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Test sur χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "Sens de χθés.",
+              "id": "q7",
               "options": [
                 "Que veut dire χθés ?",
                 "Capitale France ?",
                 "Nb lettres grec ?",
                 "Futur latin ?"
               ],
-              "correctAnswers": [0]
+              "question": "Test sur χθés (chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "χθès ἔλυσα (chthès élusa) :",
+              "correctAnswers": [0],
               "explanation": "Action hier à l aoriste.",
+              "id": "q8",
               "options": [
                 "agi hier aoriste",
                 "libère demain",
                 "présent",
                 "impossible"
               ],
-              "correctAnswers": [0]
+              "question": "χθès ἔλυσα (chthès élusa) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Hier vs ensuite en grec :",
+              "correctAnswers": [0],
               "explanation": "χθés veille ; ἔπειτα suite.",
+              "id": "q9",
               "options": [
                 "χθés veille ; ἔπειτα suite",
                 "identiques",
                 "τότε = hier",
                 "ἔπειτα = demain"
               ],
-              "correctAnswers": [0]
+              "question": "Hier vs ensuite en grec :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Duo central u1 :",
+              "correctAnswers": [0],
               "explanation": "χθés et aoriste simple.",
+              "id": "q10",
               "options": [
                 "χθés et aoriste simple",
                 "futur infinitif",
                 "latin grec",
                 "sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Duo central u1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Raconter hier"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Marqueurs de temps",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sens de τότε (tote) et ἔπειτα (epeita) :",
+              "correctAnswers": [0, 1],
               "explanation": "τότε = alors ; ἔπειτα = ensuite.",
+              "id": "q1",
               "options": [
                 "τότε alors",
                 "ἔπειτα ensuite",
                 "τότε hier",
                 "ἔπειτα jamais"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Sens de τότε (tote) et ἔπειτα (epeita) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "τότε (tote) sert à :",
+              "correctAnswers": [0],
               "explanation": "Situer un moment du récit.",
+              "id": "q2",
               "options": ["moment du récit", "couleur", "refus", "compter"],
-              "correctAnswers": [0]
+              "question": "τότε (tote) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) introduit :",
+              "correctAnswers": [0],
               "explanation": "L étape suivante.",
+              "id": "q3",
               "options": [
                 "étape suivante",
                 "début du monde",
                 "uniquement hier",
                 "question"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) introduit :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Transcription τότε (tote) :",
+              "correctAnswers": [0],
               "explanation": "tote.",
+              "id": "q4",
               "options": ["tote", "epeita", "chthés", "sémeron"],
-              "correctAnswers": [0]
+              "question": "Transcription τότε (tote) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Transcription ἔπειτα (epeita) :",
+              "correctAnswers": [0],
               "explanation": "epeita.",
+              "id": "q5",
               "options": ["epeita", "tote", "aúrion", "nun"],
-              "correctAnswers": [0]
+              "question": "Transcription ἔπειτα (epeita) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ne signifie pas ensuite :",
+              "correctAnswers": [1],
               "explanation": "τότε = alors.",
+              "id": "q6",
               "options": [
                 "ἔπειτα (epeita)",
                 "τότε (tote)",
                 "μετὰ ταῦτα parfois",
                 "ἔπειτα enchaînement"
               ],
-              "correctAnswers": [1]
+              "question": "Ne signifie pas ensuite :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "… ἔπειτα (epeita) … enchaîne :",
+              "correctAnswers": [0],
               "explanation": "La deuxième action.",
+              "id": "q7",
               "options": [
                 "2e action",
                 "annule 1re",
                 "futur seul",
                 "sans sujet"
               ],
-              "correctAnswers": [0]
+              "question": "… ἔπειτα (epeita) … enchaîne :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "τότε (tote) + aoriste :",
+              "correctAnswers": [0],
               "explanation": "Fait accompli à ce moment.",
+              "id": "q8",
               "options": ["fait ce moment", "demain", "habitude", "interdit"],
-              "correctAnswers": [0]
+              "question": "τότε (tote) + aoriste :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "χθés (chthés) vs τότε (tote) :",
+              "correctAnswers": [0],
               "explanation": "Veille vs alors dans le récit.",
+              "id": "q9",
               "options": [
                 "veille vs alors",
                 "identiques",
                 "τότε demain",
                 "χθés ensuite"
               ],
-              "correctAnswers": [0]
+              "question": "χθés (chthés) vs τότε (tote) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Τότε εἶδε (tote eide) :",
+              "correctAnswers": [0],
               "explanation": "Alors il ou elle a vu.",
+              "id": "q10",
               "options": [
                 "Alors a vu",
                 "Ensuite mange",
                 "Hier courons",
                 "Demain partent"
               ],
-              "correctAnswers": [0]
+              "question": "Τότε εἶδε (tote eide) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Ordonner un récit passé :",
+              "correctAnswers": [0, 1],
               "explanation": "τότε et ἔπειτα.",
+              "id": "q1",
               "options": [
                 "τότε (tote)",
                 "ἔπειτα (epeita)",
                 "χθés pour ensuite",
                 "νῦν pour ensuite passé"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Ordonner un récit passé :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ἔπειτα ἦλθεν (epeita êlthen) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite il ou elle est venu(e).",
+              "id": "q2",
               "options": [
                 "Ensuite venu(e)",
                 "Hier seul",
                 "Demain",
                 "Alors début"
               ],
-              "correctAnswers": [0]
+              "question": "Ἔπειτα ἦλθεν (epeita êlthen) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ordre logique petit récit :",
+              "correctAnswers": [0],
               "explanation": "Fait 1 — marqueur — fait 2.",
+              "id": "q3",
               "options": [
                 "fait1-marqueur-fait2",
                 "futur-présent-rien",
                 "τότε remplace verbe",
                 "ἔπειτα sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre logique petit récit :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) proche de :",
+              "correctAnswers": [0],
               "explanation": "Puis, ensuite.",
+              "id": "q4",
               "options": ["puis ensuite", "hier", "jamais", "ici"],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) proche de :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "τότε (tote) proche de :",
+              "correctAnswers": [0],
               "explanation": "Alors, à ce moment-là.",
+              "id": "q5",
               "options": [
                 "alors ce moment",
                 "demain matin",
                 "sous table",
                 "trois fois"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) proche de :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Après χθès εἶδε, τότε (tote) sert à :",
+              "correctAnswers": [0],
               "explanation": "Préciser un instant du récit d hier.",
+              "id": "q6",
               "options": [
                 "instant du récit",
                 "futur",
                 "effacer vue",
                 "interdire ἔπειτα"
               ],
-              "correctAnswers": [0]
+              "question": "Après χθès εἶδε, τότε (tote) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) + aoriste :",
+              "correctAnswers": [0],
               "explanation": "Nouveau fait accompli.",
+              "id": "q7",
               "options": [
                 "passé accompli",
                 "présent seul",
                 "futur seul",
                 "sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) + aoriste :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Adverbe de succession :",
+              "correctAnswers": [0],
               "explanation": "ἔπειτα (epeita).",
+              "id": "q8",
               "options": [
                 "ἔπειτα (epeita)",
                 "ὁ (ho)",
                 "ἐν (en) seul",
                 "καί sans temps"
               ],
-              "correctAnswers": [0]
+              "question": "Adverbe de succession :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "τότε (tote) ne remplace pas :",
+              "correctAnswers": [0],
               "explanation": "Le verbe conjugué.",
+              "id": "q9",
               "options": [
                 "verbe conjugué",
                 "lieu parfois",
                 "nom",
                 "ponctuation FR"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) ne remplace pas :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Enchaînement cohérent :",
+              "correctAnswers": [0],
               "explanation": "Τότε εἶπε, ἔπειτα ἀπῆλθε.",
+              "id": "q10",
               "options": [
                 "Τότε εἶπε· ἔπειτα ἀπῆλθε (tote eîpe, epeita apêlthe)",
                 "Ἔπειτα αὔριον pour hier",
                 "Τότε τρέχω pour passé",
                 "Χθés = ἔπειτα"
               ],
-              "correctAnswers": [0]
+              "question": "Enchaînement cohérent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "χθés (chthés) et τότε (tote) ensemble :",
+              "correctAnswers": [0, 1],
               "explanation": "Jour veille + instant du récit.",
+              "id": "q1",
               "options": [
                 "χθés donne la veille",
                 "τότε un instant du récit",
                 "τότε = demain",
                 "χθés = ensuite"
               ],
-              "correctAnswers": [0, 1]
+              "question": "χθés (chthés) et τότε (tote) ensemble :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Χθès ἦλθον. Ἔπειτα εἶδον. (chthès êlthon. epeita eidon.) :",
+              "correctAnswers": [0],
               "explanation": "Hier venu, ensuite vu.",
+              "id": "q2",
               "options": [
                 "venu puis vu",
                 "demain",
                 "alors sans suite",
                 "présent"
               ],
-              "correctAnswers": [0]
+              "question": "Χθès ἦλθον. Ἔπειτα εἶδον. (chthès êlthon. epeita eidon.) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) se place :",
+              "correctAnswers": [0],
               "explanation": "Avant le verbe suivant.",
+              "id": "q3",
               "options": [
                 "avant verbe suivant",
                 "dans un nom",
                 "en latin",
                 "sans verbe après"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) se place :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "τότε (tote) répond à :",
+              "correctAnswers": [0],
               "explanation": "Quand dans l histoire ?",
+              "id": "q4",
               "options": [
                 "Quand dans l histoire ?",
                 "Combien ?",
                 "Où Athènes seule ?",
                 "Pourquoi demain ?"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) répond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) répond à :",
+              "correctAnswers": [0],
               "explanation": "Et après ?",
+              "id": "q5",
               "options": [
                 "Et après ?",
                 "Quelle couleur ?",
                 "Qui est Zeus ?",
                 "Quel siècle ?"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) répond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "εἶδε (eide) + τότε (tote) : la vue",
+              "correctAnswers": [0],
               "explanation": "À ce moment du récit.",
+              "id": "q6",
               "options": [
                 "ce moment récit",
                 "dans mille ans",
                 "sans sujet",
                 "avant voir"
               ],
-              "correctAnswers": [0]
+              "question": "εἶδε (eide) + τότε (tote) : la vue",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "τότε / ἔπειτα servent à :",
+              "correctAnswers": [0],
               "explanation": "Organiser le temps du récit.",
+              "id": "q7",
               "options": [
                 "organiser temps récit",
                 "déclinaison",
                 "alphabet",
                 "lettres"
               ],
-              "correctAnswers": [0]
+              "question": "τότε / ἔπειτα servent à :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ἔπειτα ≠ τότε car :",
+              "correctAnswers": [0],
               "explanation": "Ensuite vs alors.",
+              "id": "q8",
               "options": [
                 "ensuite vs alors",
                 "synonymes",
                 "τότε hier",
                 "ἔπειτα demain"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα ≠ τότε car :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "En 5e avec marqueurs on évite :",
+              "correctAnswers": [0],
               "explanation": "Paradigme complet de tous les aoristes.",
+              "id": "q9",
               "options": [
                 "paradigme tous aoristes",
                 "adverbes simples",
                 "εἶδε (eide)",
                 "petites phrases"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e avec marqueurs on évite :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "χθès … τότε (chthès … tote) : τότε renvoie",
+              "correctAnswers": [0],
               "explanation": "À un instant du récit d hier.",
+              "id": "q10",
               "options": [
                 "instant récit hier",
                 "demain",
                 "règle latine",
                 "rien"
               ],
-              "correctAnswers": [0]
+              "question": "χθès … τότε (chthès … tote) : τότε renvoie",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux marqueurs de suite du récit :",
+              "correctAnswers": [0, 1],
               "explanation": "τότε instant ; ἔπειτα enchaîne.",
+              "id": "q1",
               "options": [
                 "τότε (tote)",
                 "ἔπειτα (epeita)",
                 "μή (mê) comme ensuite",
                 "αὔριον (aúrion) comme alors"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux marqueurs de suite du récit :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Récit : χθés puis τότε puis ἔπειτα",
+              "correctAnswers": [0],
               "explanation": "Veille, instant, suite.",
+              "id": "q2",
               "options": [
                 "veille-instant-suite",
                 "demain-futur",
                 "présent seul",
                 "sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Récit : χθés puis τότε puis ἔπειτα",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Τότε ἔφαγε (tote éphage) :",
+              "correctAnswers": [0],
               "explanation": "Alors il ou elle a mangé.",
+              "id": "q3",
               "options": [
                 "Alors a mangé",
                 "Ensuite demain",
                 "Hier maintenant",
                 "mange toujours"
               ],
-              "correctAnswers": [0]
+              "question": "Τότε ἔφαγε (tote éphage) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ἔπειτα εἶδε (epeita eide) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite il ou elle a vu.",
+              "id": "q4",
               "options": [
                 "Ensuite a vu",
                 "Alors hier seul",
                 "Demain voir",
                 "Présent"
               ],
-              "correctAnswers": [0]
+              "question": "Ἔπειτα εἶδε (epeita eide) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "τότε (tote) avec χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "Hier à un moment précis.",
+              "id": "q5",
               "options": [
                 "hier moment précis",
                 "demain",
                 "jamais",
                 "sans passé"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) avec χθés (chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Marqueur qui n est pas alors :",
+              "correctAnswers": [1],
               "explanation": "ἔπειτα = ensuite.",
+              "id": "q6",
               "options": [
                 "τότε (tote)",
                 "ἔπειτα (epeita)",
                 "τότε dans récit",
                 "τότε + aoriste"
               ],
-              "correctAnswers": [1]
+              "question": "Marqueur qui n est pas alors :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "χθès ἔμεινα, τότε ἔγραψα, ἔπειτα ἀπῆλθον :",
+              "correctAnswers": [0],
               "explanation": "Resté, écrit, parti.",
+              "id": "q7",
               "options": ["resté-écrit-parti", "futur", "un verbe", "demain"],
-              "correctAnswers": [0]
+              "question": "χθès ἔμεινα, τότε ἔγραψα, ἔπειτα ἀπῆλθον :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ἔπειτα après τότε :",
+              "correctAnswers": [0],
               "explanation": "Suite après alors.",
+              "id": "q8",
               "options": [
                 "suite après alors",
                 "annule τότε",
                 "remplace χθés",
                 "interdit aoriste"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα après τότε :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Question sur τότε (tote) :",
+              "correctAnswers": [0],
               "explanation": "Que signifie τότε ?",
+              "id": "q9",
               "options": [
                 "Que signifie τότε (tote) ?",
                 "Voyelles grec ?",
                 "Capitale Rome ?",
                 "Futur FR ?"
               ],
-              "correctAnswers": [0]
+              "question": "Question sur τότε (tote) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "τότε (tote) et εἶδε (eide) :",
+              "correctAnswers": [0],
               "explanation": "Alors, vue au passé.",
+              "id": "q10",
               "options": [
                 "Alors vue passée",
                 "Demain voir",
                 "Présent seul",
                 "sans action"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) et εἶδε (eide) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux traductions correctes :",
+              "correctAnswers": [0, 1],
               "explanation": "τότε alors ; ἔπειτα ensuite.",
+              "id": "q1",
               "options": [
                 "τότε = alors",
                 "ἔπειτα = ensuite",
                 "τότε = hier",
                 "ἔπειτα = demain"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux traductions correctes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "χθès … ἔπειτα (chthès … epeita) :",
+              "correctAnswers": [0],
               "explanation": "Hier puis suite.",
+              "id": "q2",
               "options": [
                 "hier puis suite",
                 "demain puis hier",
                 "sans ordre",
                 "présent"
               ],
-              "correctAnswers": [0]
+              "question": "χθès … ἔπειτα (chthès … epeita) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Erreur fréquente u2 :",
+              "correctAnswers": [0],
               "explanation": "Confondre alors et ensuite.",
+              "id": "q3",
               "options": [
                 "confondre alors et ensuite",
                 "utiliser aoriste",
                 "mettre sujet",
                 "lire grec"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur fréquente u2 :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Τότε ὁ ἥρως εἶδε (tote ho hêrôs eide) :",
+              "correctAnswers": [0],
               "explanation": "Alors le héros a vu.",
+              "id": "q4",
               "options": [
                 "Alors héros vu",
                 "Ensuite demain",
                 "Héros présent",
                 "sans héros"
               ],
-              "correctAnswers": [0]
+              "question": "Τότε ὁ ἥρως εἶδε (tote ho hêrôs eide) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) en tête indique :",
+              "correctAnswers": [0],
               "explanation": "Action suivante.",
+              "id": "q5",
               "options": [
                 "action suivante",
                 "fin monde",
                 "question",
                 "couleur"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) en tête indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "τότε (tote) renvoie à :",
+              "correctAnswers": [0],
               "explanation": "Moment déjà évoqué.",
+              "id": "q6",
               "options": [
                 "moment évoqué",
                 "année prochaine",
                 "math",
                 "alphabet"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) renvoie à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Modèle trois temps :",
+              "correctAnswers": [0],
               "explanation": "Χθès ἦλθε. Τότε εἶπε. Ἔπειτα ἀπῆλθε.",
+              "id": "q7",
               "options": [
                 "Χθès ἦλθε. Τότε εἶπε. Ἔπειτα ἀπῆλθε.",
                 "futur seul",
                 "un verbe",
                 "demain"
               ],
-              "correctAnswers": [0]
+              "question": "Modèle trois temps :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Alors en grec ici :",
+              "correctAnswers": [0],
               "explanation": "τότε (tote).",
+              "id": "q8",
               "options": [
                 "τότε (tote)",
                 "χθés (chthés)",
                 "αὔριον (aúrion)",
                 "νῦν (nun)"
               ],
-              "correctAnswers": [0]
+              "question": "Alors en grec ici :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ensuite en grec ici :",
+              "correctAnswers": [0],
               "explanation": "ἔπειτα (epeita).",
+              "id": "q9",
               "options": [
                 "ἔπειτα (epeita)",
                 "τότε (tote)",
                 "σήμερον (sémeron)",
                 "ἀεί (aeí)"
               ],
-              "correctAnswers": [0]
+              "question": "Ensuite en grec ici :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueurs u2 + εἶδε (eide) :",
+              "correctAnswers": [0],
               "explanation": "Récit passé structuré.",
+              "id": "q10",
               "options": [
                 "récit structuré",
                 "présent habituel",
                 "futur seul",
                 "sans temps"
               ],
-              "correctAnswers": [0]
+              "question": "Marqueurs u2 + εἶδε (eide) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux adverbes qui structurent la suite :",
+              "correctAnswers": [0, 1],
               "explanation": "τότε (tote) et ἔπειτα (epeita).",
+              "id": "q1",
               "options": [
                 "τότε (tote)",
                 "ἔπειτα (epeita)",
                 "χθés = ensuite",
                 "νῦν = ensuite passé"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux adverbes qui structurent la suite :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Τότε εἶδε· ἔπειτα ἔφυγε (tote eide, epeita éphuge) :",
+              "correctAnswers": [0],
               "explanation": "Alors vu, ensuite fui.",
+              "id": "q2",
               "options": [
                 "Alors vu puis fui",
                 "Hier seul",
                 "Demain",
                 "Présent"
               ],
-              "correctAnswers": [0]
+              "question": "Τότε εἶδε· ἔπειτα ἔφυγε (tote eide, epeita éphuge) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "τότε (tote) dans un récit long :",
+              "correctAnswers": [0],
               "explanation": "Repère un instant.",
+              "id": "q3",
               "options": [
                 "repère instant",
                 "remplace sujet",
                 "futur",
                 "couleur"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) dans un récit long :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) après une action :",
+              "correctAnswers": [0],
               "explanation": "Ouvre la nouvelle action.",
+              "id": "q4",
               "options": [
                 "nouvelle action",
                 "efface récit",
                 "demain obligé",
                 "sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) après une action :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ordre χθés — τότε — ἔπειτα :",
+              "correctAnswers": [0],
               "explanation": "Date, alors, ensuite.",
+              "id": "q5",
               "options": [
                 "date-alors-ensuite",
                 "suite-date-alors",
                 "alors seul",
                 "ἔπειτα = χθés"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre χθés — τότε — ἔπειτα :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "τότε ≠ χθés car :",
+              "correctAnswers": [0],
               "explanation": "Alors vs veille.",
+              "id": "q6",
               "options": [
                 "alors vs veille",
                 "identiques",
                 "τότε demain",
                 "χθés ensuite"
               ],
-              "correctAnswers": [0]
+              "question": "τότε ≠ χθés car :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἔπειτα ἔμαθον (epeita emathon) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite j ai ou nous avons appris.",
+              "id": "q7",
               "options": ["Ensuite appris", "Alors hier", "Demain", "Présent"],
-              "correctAnswers": [0]
+              "question": "Ἔπειτα ἔμαθον (epeita emathon) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Récit école avec τότε (tote) :",
+              "correctAnswers": [0],
               "explanation": "Τότε ἐν τῷ διδασκαλείῳ (tote en tô didaskaleíô).",
+              "id": "q8",
               "options": [
                 "Τότε ἐν τῷ διδασκαλείῳ (tote en tô didaskaleíô)",
                 "Ἔπειτα χθés",
                 "Αὔριον τότε",
                 "Νῦν ἔπειτα"
               ],
-              "correctAnswers": [0]
+              "question": "Récit école avec τότε (tote) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Εἶδε. Ἔπειτα ἦλθε. (eide. epeita êlthe.) :",
+              "correctAnswers": [0],
               "explanation": "Vu puis venu.",
+              "id": "q9",
               "options": [
                 "vu puis venu",
                 "τότε αὔριον",
                 "χθés = ἔπειτα",
                 "présent"
               ],
-              "correctAnswers": [0]
+              "question": "Εἶδε. Ἔπειτα ἦλθε. (eide. epeita êlthe.) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif u2 :",
+              "correctAnswers": [0],
               "explanation": "Enchaîner les moments du récit.",
+              "id": "q10",
               "options": [
                 "enchaîner moments",
                 "paradigme complet",
                 "sans adverbes",
                 "latin"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif u2 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux rôles dans un récit χθès + marqueurs :",
+              "correctAnswers": [0, 1],
               "explanation": "χθés cadre ; τότε marque un instant (pas ἔπειτα ici).",
+              "id": "q1",
               "options": [
                 "χθés (chthés) cadre le jour",
                 "τότε (tote) marque un instant",
                 "αὔριον (aúrion) marque alors",
                 "νῦν (nun) marque ensuite au passé"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux rôles dans un récit χθès + marqueurs :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ἔπειτα οἱ φίλοι ἦλθον (epeita hoi phíloi êlthon) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite les amis sont venus.",
+              "id": "q2",
               "options": [
                 "Ensuite amis venus",
                 "Alors seul",
                 "Hier demain",
                 "Présent"
               ],
-              "correctAnswers": [0]
+              "question": "Ἔπειτα οἱ φίλοι ἦλθον (epeita hoi phíloi êlthon) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "τότε (tote) sans χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "Alors dans un récit quelconque.",
+              "id": "q3",
               "options": [
                 "alors dans récit",
                 "obligatoirement hier",
                 "demain",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) sans χθés (chthés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "τότε (tote) + εἶπε (eîpe) :",
+              "correctAnswers": [0],
               "explanation": "Alors il ou elle a dit.",
+              "id": "q4",
               "options": ["Alors a dit", "Ensuite a dit", "Demain", "Silence"],
-              "correctAnswers": [0]
+              "question": "τότε (tote) + εἶπε (eîpe) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Après action 1, marqueur pour action 2 :",
+              "correctAnswers": [0],
               "explanation": "ἔπειτα (epeita).",
+              "id": "q5",
               "options": [
                 "ἔπειτα (epeita)",
                 "χθés seul",
                 "νῦν passé",
                 "μή (mê)"
               ],
-              "correctAnswers": [0]
+              "question": "Après action 1, marqueur pour action 2 :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Première lettre de τότε (tote) :",
+              "correctAnswers": [0],
               "explanation": "Tau (τ).",
+              "id": "q6",
               "options": ["τ (tau)", "χ (chi)", "ἔ (epsilon)", "ν (nu)"],
-              "correctAnswers": [0]
+              "question": "Première lettre de τότε (tote) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Première lettre de ἔπειτα (epeita) :",
+              "correctAnswers": [0],
               "explanation": "Epsilon (ε).",
+              "id": "q7",
               "options": ["ε (epsilon)", "τ (tau)", "χ (chi)", "ν (nu)"],
-              "correctAnswers": [0]
+              "question": "Première lettre de ἔπειτα (epeita) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "χθès τότε εἶδε ἔπειτα ἔφαγε (chthès tote eide epeita éphage) :",
+              "correctAnswers": [0],
               "explanation": "Hier alors vu ensuite mangé.",
+              "id": "q8",
               "options": [
                 "hier-alors-vu-mangé",
                 "demain-futur",
                 "présent",
                 "sans ordre"
               ],
-              "correctAnswers": [0]
+              "question": "χθès τότε εἶδε ἔπειτα ἔφαγε (chthès tote eide epeita éphage) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "τότε (tote) répond plutôt à :",
+              "correctAnswers": [0],
               "explanation": "Instant du récit, pas calendrier seul.",
+              "id": "q9",
               "options": [
                 "instant du récit",
                 "calendrier latin",
                 "couleur",
                 "nombre"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) répond plutôt à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) vs χθés (chthés) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite vs veille.",
+              "id": "q10",
               "options": [
                 "ensuite vs veille",
                 "identiques",
                 "τότε = veille",
                 "ἔπειτα = veille"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) vs χθés (chthés) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux paires adverbe-sens justes :",
+              "correctAnswers": [0, 1],
               "explanation": "χθés-hier ; τότε-alors (ἔπειτα ensuite est vrai mais non demandé ici).",
+              "id": "q1",
               "options": [
                 "χθés — hier",
                 "τότε — alors",
                 "ἔπειτα — hier",
                 "τότε — demain"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux paires adverbe-sens justes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ἔπειτα ἔδραμε (epeita édrame) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite il ou elle a couru.",
+              "id": "q2",
               "options": ["Ensuite a couru", "Alors hier", "Demain", "Présent"],
-              "correctAnswers": [0]
+              "question": "Ἔπειτα ἔδραμε (epeita édrame) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Τότε ἤκουσα (tote êkousa) :",
+              "correctAnswers": [0],
               "explanation": "Alors j ai entendu.",
+              "id": "q3",
               "options": [
                 "Alors j ai entendu",
                 "Ensuite demain",
                 "Hier seul",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Τότε ἤκουσα (tote êkousa) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Dans un récit, τότε (tote) précède souvent :",
+              "correctAnswers": [0],
               "explanation": "Le verbe du moment alors.",
+              "id": "q4",
               "options": ["verbe du moment", "uniquement nom", "futur", "rien"],
-              "correctAnswers": [0]
+              "question": "Dans un récit, τότε (tote) précède souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dans un récit, ἔπειτα (epeita) précède :",
+              "correctAnswers": [0],
               "explanation": "Le verbe de l action suivante.",
+              "id": "q5",
               "options": [
                 "verbe action suivante",
                 "date calendaire",
                 "couleur",
                 "nombre"
               ],
-              "correctAnswers": [0]
+              "question": "Dans un récit, ἔπειτα (epeita) précède :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "χθés (chthés), τότε (tote), ἔπειτα (epeita) : rôles",
+              "correctAnswers": [0],
               "explanation": "Veille, alors, ensuite.",
+              "id": "q6",
               "options": [
                 "veille-alors-ensuite",
                 "ensuite-alors-veille",
                 "demain-présent-futur",
                 "tous synonymes"
               ],
-              "correctAnswers": [0]
+              "question": "χθés (chthés), τότε (tote), ἔπειτα (epeita) : rôles",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Τότε εἶδε τὸν δρόμον (tote eide ton drómon) :",
+              "correctAnswers": [0],
               "explanation": "Alors il ou elle a vu la route.",
+              "id": "q7",
               "options": [
                 "Alors a vu la route",
                 "Ensuite demain",
                 "Route parle",
                 "Présent"
               ],
-              "correctAnswers": [0]
+              "question": "Τότε εἶδε τὸν δρόμον (tote eide ton drómon) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ἔπειτα εὗρον (epeita heûron) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite j ai ou ils ont trouvé.",
+              "id": "q8",
               "options": [
                 "Ensuite trouvé",
                 "Alors hier",
                 "Demain",
                 "Impossible"
               ],
-              "correctAnswers": [0]
+              "question": "Ἔπειτα εὗρον (epeita heûron) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Marqueur pour Et après en grec :",
+              "correctAnswers": [0],
               "explanation": "ἔπειτα (epeita).",
+              "id": "q9",
               "options": [
                 "ἔπειτα (epeita)",
                 "τότε (tote)",
                 "χθés (chthés)",
                 "αὔριον (aúrion)"
               ],
-              "correctAnswers": [0]
+              "question": "Marqueur pour Et après en grec :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueur pour A ce moment en grec :",
+              "correctAnswers": [0],
               "explanation": "τότε (tote).",
+              "id": "q10",
               "options": [
                 "τότε (tote)",
                 "ἔπειτα (epeita)",
                 "χθés (chthés)",
                 "νῦν (nun) pour passé"
               ],
-              "correctAnswers": [0]
+              "question": "Marqueur pour A ce moment en grec :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux marqueurs de chronologie interne :",
+              "correctAnswers": [0, 1],
               "explanation": "τότε et ἔπειτα ordonnent le récit.",
+              "id": "q1",
               "options": [
                 "τότε (tote)",
                 "ἔπειτα (epeita)",
                 "χθés (chthés) pour ensuite",
                 "σήμερον (sémeron) pour ensuite"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux marqueurs de chronologie interne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Phrase modèle u2 :",
+              "correctAnswers": [0],
               "explanation": "Χθès ἦλθον· τότε εἶπον· ἔπειτα ἀπῆλθον.",
+              "id": "q2",
               "options": [
                 "Χθès ἦλθον· τότε εἶπον· ἔπειτα ἀπῆλθον.",
                 "Αὔριον τότε ἔπειτα",
                 "Νῦν χθés τότε",
                 "Présent seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle u2 :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "τότε (tote) avec εἶδε (eide) sans χθés :",
+              "correctAnswers": [0],
               "explanation": "Alors a vu (moment du récit).",
+              "id": "q3",
               "options": [
                 "Alors a vu",
                 "Hier obligatoire",
                 "Demain",
                 "Présent"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) avec εἶδε (eide) sans χθés :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) avec aoriste ἦλθε (êlthe) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite est venu(e).",
+              "id": "q4",
               "options": [
                 "Ensuite venu(e)",
                 "Alors demain",
                 "χθés ensuite",
                 "Futur"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) avec aoriste ἦλθε (êlthe) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel adverbe enchaîne deux faits passés ?",
+              "correctAnswers": [0],
               "explanation": "ἔπειτα (epeita).",
+              "id": "q5",
               "options": [
                 "ἔπειτα (epeita)",
                 "τότε (tote) seul pour suite",
                 "χθés (chthés)",
                 "μή (mê)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel adverbe enchaîne deux faits passés ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel adverbe pointe l instant raconté ?",
+              "correctAnswers": [0],
               "explanation": "τότε (tote).",
+              "id": "q6",
               "options": [
                 "τότε (tote)",
                 "ἔπειτα (epeita)",
                 "αὔριον (aúrion)",
                 "ἀεί (aeí)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel adverbe pointe l instant raconté ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Récit voyage : τότε (tote) ἐν τῇ ὁδῷ (en tê hodô) :",
+              "correctAnswers": [0],
               "explanation": "Alors sur la route.",
+              "id": "q7",
               "options": [
                 "Alors sur la route",
                 "Ensuite demain",
                 "Hier seul",
                 "Sans lieu"
               ],
-              "correctAnswers": [0]
+              "question": "Récit voyage : τότε (tote) ἐν τῇ ὁδῷ (en tê hodô) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Récit voyage : ἔπειτα (epeita) εἰς τὴν πόλιν (eis tên polin) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite vers la ville.",
+              "id": "q8",
               "options": [
                 "Ensuite vers la ville",
                 "Alors hier",
                 "Demain",
                 "Présent"
               ],
-              "correctAnswers": [0]
+              "question": "Récit voyage : ἔπειτα (epeita) εἰς τὴν πόλιν (eis tên polin) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Bilan partiel u2 : τότε =",
+              "correctAnswers": [0],
               "explanation": "Alors.",
+              "id": "q9",
               "options": ["alors", "hier", "demain", "jamais"],
-              "correctAnswers": [0]
+              "question": "Bilan partiel u2 : τότε =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bilan partiel u2 : ἔπειτα =",
+              "correctAnswers": [0],
               "explanation": "Ensuite.",
+              "id": "q10",
               "options": ["ensuite", "alors", "hier", "maintenant"],
-              "correctAnswers": [0]
+              "question": "Bilan partiel u2 : ἔπειτα =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux affirmations vraies sur les marqueurs u2 :",
+              "correctAnswers": [0, 1],
               "explanation": "τότε = alors ; ἔπειτα = ensuite dans le récit.",
+              "id": "q1",
               "options": [
                 "τότε (tote) situe un instant",
                 "ἔπειτα (epeita) enchaîne",
                 "τότε signifie hier",
                 "ἔπειτα signifie demain"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux affirmations vraies sur les marqueurs u2 :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Chapitre 05 u2 : mots-clés",
+              "correctAnswers": [0],
               "explanation": "τότε (tote) et ἔπειτα (epeita).",
+              "id": "q2",
               "options": [
                 "τότε (tote) et ἔπειτα (epeita)",
                 "αὔριον (aúrion) seul",
                 "μή (mê) seul",
                 "latin"
               ],
-              "correctAnswers": [0]
+              "question": "Chapitre 05 u2 : mots-clés",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Enchaînement final :",
+              "correctAnswers": [0],
               "explanation": "χθés, τότε, ἔπειτα avec aoristes.",
+              "id": "q3",
               "options": [
                 "χθés + τότε + ἔπειτα + aoristes",
                 "présent seul",
                 "futur seul",
                 "sans adverbes"
               ],
-              "correctAnswers": [0]
+              "question": "Enchaînement final :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Τότε εἶδε· ἔπειτα ἔγραψε (tote eide, epeita égrapse) :",
+              "correctAnswers": [0],
               "explanation": "Alors vu, ensuite écrit.",
+              "id": "q4",
               "options": [
                 "Alors vu ensuite écrit",
                 "Demain",
                 "Présent",
                 "Sans action"
               ],
-              "correctAnswers": [0]
+              "question": "Τότε εἶδε· ἔπειτα ἔγραψε (tote eide, epeita égrapse) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Après u2 l élève sait :",
+              "correctAnswers": [0],
               "explanation": "Ordonner un récit avec τότε et ἔπειτα.",
+              "id": "q5",
               "options": [
                 "ordonner récit avec τότε et ἔπειτα",
                 "paradigme aoriste complet",
                 "ignorer χθés",
                 "sans grec"
               ],
-              "correctAnswers": [0]
+              "question": "Après u2 l élève sait :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "τότε (tote) et χθés (chthés) dans une phrase :",
+              "correctAnswers": [0],
               "explanation": "χθés date ; τότε précise un moment.",
+              "id": "q6",
               "options": [
                 "χθés date ; τότε moment",
                 "identiques",
                 "τότε = veille",
                 "χθés = ensuite"
               ],
-              "correctAnswers": [0]
+              "question": "τότε (tote) et χθés (chthés) dans une phrase :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ἔπειτα (epeita) et aoriste εἶδε (eide) :",
+              "correctAnswers": [0],
               "explanation": "Ensuite il ou elle a vu.",
+              "id": "q7",
               "options": [
                 "Ensuite a vu",
                 "Alors demain",
                 "Hier seul",
                 "Présent"
               ],
-              "correctAnswers": [0]
+              "question": "ἔπειτα (epeita) et aoriste εἶδε (eide) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Test final : sens ἔπειτα (epeita)",
+              "correctAnswers": [0],
               "explanation": "Ensuite.",
+              "id": "q8",
               "options": ["ensuite", "alors", "hier", "demain"],
-              "correctAnswers": [0]
+              "question": "Test final : sens ἔπειτα (epeita)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Test final : sens τότε (tote)",
+              "correctAnswers": [0],
               "explanation": "Alors.",
+              "id": "q9",
               "options": ["alors", "ensuite", "hier", "demain"],
-              "correctAnswers": [0]
+              "question": "Test final : sens τότε (tote)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre 05 complet : duo u1 + duo u2",
+              "correctAnswers": [0],
               "explanation": "χθés/aoriste et τότε/ἔπειτα.",
+              "id": "q10",
               "options": [
                 "χθés+aoriste ; τότε+ἔπειτα",
                 "futur seul",
                 "latin",
                 "sans marqueurs"
               ],
-              "correctAnswers": [0]
+              "question": "Chapitre 05 complet : duo u1 + duo u2",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Marqueurs de temps"
     }
-  ]
+  ],
+  "year": "5e"
 }

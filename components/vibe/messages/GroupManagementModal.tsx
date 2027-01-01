@@ -114,7 +114,7 @@ export const GroupManagementModal: React.FC<GroupManagementModalProps> = ({
           />
           {groupIsAdmin && (
             <button
-              className="text-[11px] font-semibold text-sky-600 vibe-dark:text-sky-400 hover:underline disabled:opacity-40 flex items-center gap-1"
+              className="text-[11px] font-semibold text-zinc-600 vibe-dark:text-zinc-400 hover:underline disabled:opacity-40 flex items-center gap-1"
               disabled={groupAvatarUploading}
               onClick={() => groupAvatarInputRef.current?.click()}
               type="button"
@@ -196,7 +196,7 @@ export const GroupManagementModal: React.FC<GroupManagementModalProps> = ({
                   String(mm.user_id) !== String(currentUserId) && (
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
-                        className="text-sky-600 vibe-dark:text-sky-400 hover:underline text-[10px] font-semibold"
+                        className="text-zinc-600 vibe-dark:text-zinc-400 hover:underline text-[10px] font-semibold"
                         onClick={() => onTransferAdmin(mm.user_id)}
                         title="Transférer le rôle d'administrateur"
                         type="button"

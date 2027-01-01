@@ -2,8 +2,7 @@ import type * as readline from "node:readline/promises";
 import { generateMaintenanceAccessCode } from "../lib/maintenance/maintenance-bypass.ts";
 import {
   clearMaintenanceCache,
-  parseMaintenanceRecord,
-  syncMaintenanceToEdgeConfig,
+  syncEffectiveMaintenanceFromDb,
 } from "../lib/maintenance/maintenance-service.ts";
 
 export { generateMaintenanceAccessCode };
@@ -88,7 +87,7 @@ export async function initMaintenanceTable(sql: SqlClient): Promise<void> {
     `;
   } catch (error: any) {
     console.error(
-      "❌ Note lors de l'initialisation de MaintenanceWindow :",
+      "[ERREUR] Note lors de l'initialisation de MaintenanceWindow :",
       error?.message || error
     );
   }
@@ -174,15 +173,15 @@ function badgeMaintenanceStatus(
 ): string {
   const now = new Date();
   if (!isActive) {
-    return `${c.dim}🔴 Interrompue${c.reset}`;
+    return `${c.dim}Interrompue${c.reset}`;
   }
   if (now.getTime() < startAt.getTime()) {
-    return `${c.brightYellow}⏳ Planifiée${c.reset}`;
+    return `${c.brightYellow}Planifiée${c.reset}`;
   }
   if (now.getTime() >= startAt.getTime() && now.getTime() < endAt.getTime()) {
-    return `${c.bgRed}${c.brightWhite} 🚨 EN COURS ${c.reset}`;
+    return `${c.bgRed}${c.brightWhite} EN COURS ${c.reset}`;
   }
-  return `${c.brightGreen}🏁 Terminée${c.reset}`;
+  return `${c.brightGreen}Terminée${c.reset}`;
 }
 
 export async function handleStartMaintenanceNow(
@@ -190,7 +189,7 @@ export async function handleStartMaintenanceNow(
   rl: readline.Interface
 ) {
   console.log(
-    `\n${c.bold}🚀 LANCER UNE PÉRIODE DE MAINTENANCE IMMÉDIATE${c.reset}`
+    `\n${c.bold}LANCER UNE PÉRIODE DE MAINTENANCE IMMÉDIATE${c.reset}`
   );
   console.log(
     `${c.dim}(Le site sera verrouillé pour TOUS les utilisateurs dès validation)${c.reset}\n`
@@ -199,11 +198,11 @@ export async function handleStartMaintenanceNow(
   // 1. Nom
   const nameInput = (
     await rl.question(
-      ` 🏷️  Nom de la maintenance (défaut: "Mise à niveau mAI v2.5") : `
+      ` Nom de la maintenance (défaut: "Mise à niveau mAI v2.5") : `
     )
   ).trim();
   if (isBackOrCancel(nameInput)) {
-    console.log(`\n${c.dim}↩️  Opération annulée.${c.reset}`);
+    console.log(`\n${c.dim}Opération annulée.${c.reset}`);
     return;
   }
   const name = nameInput || "Mise à niveau mAI v2.5";
@@ -211,11 +210,11 @@ export async function handleStartMaintenanceNow(
   // 2. Description
   const descInput = (
     await rl.question(
-      ` 📝 Description détaillée (facultatif, ex: "Mise à niveau de l'infrastructure...") : `
+      ` Description détaillée (facultatif, ex: "Mise à niveau de l'infrastructure...") : `
     )
   ).trim();
   if (isBackOrCancel(descInput)) {
-    console.log(`\n${c.dim}↩️  Opération annulée.${c.reset}`);
+    console.log(`\n${c.dim}Opération annulée.${c.reset}`);
     return;
   }
   const description =
@@ -223,7 +222,7 @@ export async function handleStartMaintenanceNow(
     "Nos serveurs font actuellement l'objet d'une opération de maintenance planifiée afin d'améliorer la fiabilité, la sécurité et les performances de vos services mAI.";
 
   // 3. Durée estimée / Heure de retour
-  console.log("\n⏱️  Choisissez la durée estimée de la maintenance :");
+  console.log("\nChoisissez la durée estimée de la maintenance :");
   console.log("  [1] 15 minutes");
   console.log("  [2] 30 minutes (défaut)");
   console.log("  [3] 1 heure");
@@ -232,10 +231,10 @@ export async function handleStartMaintenanceNow(
   console.log("  [6] Heure précise (ex: 14:30 ou 2026-11-15 16:00)");
 
   const choiceDur = (
-    await rl.question(" 👉 Votre choix [1-6] (défaut: 2 - 30m) : ")
+    await rl.question(" Votre choix [1-6] (défaut: 2 - 30m) : ")
   ).trim();
   if (isBackOrCancel(choiceDur)) {
-    console.log(`\n${c.dim}↩️  Opération annulée.${c.reset}`);
+    console.log(`\n${c.dim}Opération annulée.${c.reset}`);
     return;
   }
 
@@ -253,17 +252,17 @@ export async function handleStartMaintenanceNow(
   } else if (choiceDur === "6") {
     const rawTime = (
       await rl.question(
-        ` ⏰ Entrez l'heure ou la date de fin (ex: "15:30", "+45m", "2026-11-15 16:00") : `
+        ` Entrez l'heure ou la date de fin (ex: "15:30", "+45m", "2026-11-15 16:00") : `
       )
     ).trim();
     if (isBackOrCancel(rawTime)) {
-      console.log(`\n${c.dim}↩️  Opération annulée.${c.reset}`);
+      console.log(`\n${c.dim}Opération annulée.${c.reset}`);
       return;
     }
     const parsed = parseDateTimeInput(rawTime, startDate);
     if (!parsed || parsed.getTime() <= startDate.getTime()) {
       console.log(
-        ` ${c.red}✖️  Date/heure de fin invalide ou déjà écoulée.${c.reset}`
+        ` ${c.red}[ERREUR] Date/heure de fin invalide ou déjà écoulée.${c.reset}`
       );
       return;
     }
@@ -274,11 +273,11 @@ export async function handleStartMaintenanceNow(
   const suggestedCode = generateMaintenanceAccessCode();
   const codeInput = (
     await rl.question(
-      `\n 🔑 Code d'accès / bypass (défaut: "${suggestedCode}") : `
+      `\n Code d'accès / bypass (défaut: "${suggestedCode}") : `
     )
   ).trim();
   if (isBackOrCancel(codeInput)) {
-    console.log(`\n${c.dim}↩️  Opération annulée.${c.reset}`);
+    console.log(`\n${c.dim}Opération annulée.${c.reset}`);
     return;
   }
   // Pas de `toUpperCase` : les codes sont des chaînes base64url sensibles à
@@ -288,7 +287,7 @@ export async function handleStartMaintenanceNow(
 
   // Confirmation
   console.log(
-    `\n${c.bgYellow}${c.bold} ⚠️  RÉCAPITULATIF DU VERROUILLAGE SYSTÈME : ${c.reset}`
+    `\n${c.bgYellow}${c.bold} [ATTENTION] RÉCAPITULATIF DU VERROUILLAGE SYSTÈME : ${c.reset}`
   );
   console.log(`  • Nom           : ${c.bold}${name}${c.reset}`);
   console.log(`  • Description   : ${description}`);
@@ -308,12 +307,12 @@ export async function handleStartMaintenanceNow(
 
   const confirm = (
     await rl.question(
-      "\n❓ Confirmer le lancement IMMÉDIAT de cette maintenance ? (o/N) : "
+      "\nConfirmer le lancement IMMÉDIAT de cette maintenance ? (o/N) : "
     )
   ).trim();
 
   if (!isYes(confirm)) {
-    console.log(`\n${c.dim}↩️  Lancement de la maintenance annulé.${c.reset}`);
+    console.log(`\n${c.dim}Lancement de la maintenance annulé.${c.reset}`);
     return;
   }
 
@@ -325,19 +324,19 @@ export async function handleStartMaintenanceNow(
     `) as unknown as any[];
 
     clearMaintenanceCache();
-    await syncMaintenanceToEdgeConfig(parseMaintenanceRecord(rows[0]));
+    await syncEffectiveMaintenanceFromDb(sql);
     console.log(
-      ` ${c.brightGreen}✅ Fenêtre active ID : ${rows[0]?.id}${c.reset}`
+      ` ${c.brightGreen}[OK] Fenêtre active ID : ${rows[0]?.id}${c.reset}`
     );
     console.log(
-      ` ${c.brightGreen}🔑 Code d'accès (Bypass) : ${c.bold}${accessCode}${c.reset}`
+      ` ${c.brightGreen}Code d'accès (Bypass) : ${c.bold}${accessCode}${c.reset}`
     );
     console.log(
       ` ${c.dim}Les utilisateurs sont redirigés vers /maintenance. Le code ci-dessus permet de déverrouiller l'accès.${c.reset}\n`
     );
   } catch (error: any) {
     console.error(
-      "❌ Erreur lors du lancement de la maintenance :",
+      "[ERREUR] Erreur lors du lancement de la maintenance :",
       error?.message || error
     );
   }
@@ -348,52 +347,52 @@ export async function handleScheduleMaintenance(
   rl: readline.Interface
 ) {
   console.log(
-    `\n${c.bold}📅 PLANIFIER UNE PÉRIODE DE MAINTENANCE DIFFÉRÉE${c.reset}`
+    `\n${c.bold}PLANIFIER UNE PÉRIODE DE MAINTENANCE DIFFÉRÉE${c.reset}`
   );
-  console.log(`${c.dim}(💡 Tapez 'r' à tout moment pour annuler)${c.reset}\n`);
+  console.log(`${c.dim}(Tapez 'r' à tout moment pour annuler)${c.reset}\n`);
 
-  const nameInput = (await rl.question(" 🏷️  Nom de la maintenance : ")).trim();
+  const nameInput = (await rl.question(" Nom de la maintenance : ")).trim();
   if (!nameInput || isBackOrCancel(nameInput)) {
-    console.log(`\n${c.dim}↩️  Planification annulée.${c.reset}`);
+    console.log(`\n${c.dim}Planification annulée.${c.reset}`);
     return;
   }
 
-  const descInput = (await rl.question(" 📝 Description détaillée : ")).trim();
+  const descInput = (await rl.question(" Description détaillée : ")).trim();
   if (isBackOrCancel(descInput)) {
-    console.log(`\n${c.dim}↩️  Planification annulée.${c.reset}`);
+    console.log(`\n${c.dim}Planification annulée.${c.reset}`);
     return;
   }
 
   const startInput = (
     await rl.question(
-      ` ⏰ Date & Heure de DÉBUT (ex: "18:00", "2026-11-16 23:00", "+2h") : `
+      ` Date & Heure de DÉBUT (ex: "18:00", "2026-11-16 23:00", "+2h") : `
     )
   ).trim();
   if (!startInput || isBackOrCancel(startInput)) {
-    console.log(`\n${c.dim}↩️  Planification annulée.${c.reset}`);
+    console.log(`\n${c.dim}Planification annulée.${c.reset}`);
     return;
   }
 
   const startDate = parseDateTimeInput(startInput);
   if (!startDate) {
-    console.log(` ${c.red}✖️  Date de début invalide.${c.reset}`);
+    console.log(` ${c.red}[ERREUR] Date de début invalide.${c.reset}`);
     return;
   }
 
   const endInput = (
     await rl.question(
-      ` 🏁 Date & Heure de FIN (ex: "20:00", "2026-11-17 01:00", "+3h") : `
+      ` Date & Heure de FIN (ex: "20:00", "2026-11-17 01:00", "+3h") : `
     )
   ).trim();
   if (!endInput || isBackOrCancel(endInput)) {
-    console.log(`\n${c.dim}↩️  Planification annulée.${c.reset}`);
+    console.log(`\n${c.dim}Planification annulée.${c.reset}`);
     return;
   }
 
   const endDate = parseDateTimeInput(endInput, startDate);
   if (!endDate || endDate.getTime() <= startDate.getTime()) {
     console.log(
-      ` ${c.red}✖️  Date de fin invalide ou antérieure au début.${c.reset}`
+      ` ${c.red}[ERREUR] Date de fin invalide ou antérieure au début.${c.reset}`
     );
     return;
   }
@@ -401,16 +400,16 @@ export async function handleScheduleMaintenance(
   const suggestedCode = generateMaintenanceAccessCode();
   const codePrompt = (
     await rl.question(
-      `\n 🔑 Code d'accès / bypass (défaut: "${suggestedCode}") : `
+      `\n Code d'accès / bypass (défaut: "${suggestedCode}") : `
     )
   ).trim();
   if (isBackOrCancel(codePrompt)) {
-    console.log(`\n${c.dim}↩️  Planification annulée.${c.reset}`);
+    console.log(`\n${c.dim}Planification annulée.${c.reset}`);
     return;
   }
   const accessCode = codePrompt?.trim() || suggestedCode;
 
-  console.log(`\n${c.bold}📋 RÉCAPITULATIF DE LA PLANIFICATION :${c.reset}`);
+  console.log(`\n${c.bold}RÉCAPITULATIF DE LA PLANIFICATION :${c.reset}`);
   console.log(`  • Nom           : ${nameInput}`);
   console.log(`  • Description   : ${descInput || "(par défaut)"}`);
   console.log(`  • Début prévu   : ${startDate.toLocaleString("fr-FR")}`);
@@ -422,32 +421,32 @@ export async function handleScheduleMaintenance(
 
   const confirm = (
     await rl.question(
-      `\n❓ Confirmer l'enregistrement de cette planification ? (o/N) : `
+      `\nConfirmer l'enregistrement de cette planification ? (o/N) : `
     )
   ).trim();
 
   if (!isYes(confirm)) {
-    console.log(`\n${c.dim}↩️  Planification annulée.${c.reset}`);
+    console.log(`\n${c.dim}Planification annulée.${c.reset}`);
     return;
   }
 
   try {
-    const rows = (await sql`
+    await sql`
       INSERT INTO "MaintenanceWindow" ("name", "description", "startAt", "endAt", "isActive", "accessCode")
       VALUES (${nameInput}, ${descInput || "Maintenance planifiée"}, ${startDate.toISOString()}, ${endDate.toISOString()}, true, ${accessCode})
       RETURNING *;
-    `) as unknown as any[];
+    `;
     clearMaintenanceCache();
-    await syncMaintenanceToEdgeConfig(parseMaintenanceRecord(rows[0]));
+    await syncEffectiveMaintenanceFromDb(sql);
     console.log(
-      `\n${c.brightGreen}✅ Période de maintenance planifiée avec succès ! 📅${c.reset}`
+      `\n${c.brightGreen}[OK] Période de maintenance planifiée avec succès ! ${c.reset}`
     );
     console.log(
-      ` ${c.brightGreen}🔑 Code d'accès (Bypass) : ${c.bold}${accessCode}${c.reset}\n`
+      ` ${c.brightGreen}Code d'accès (Bypass) : ${c.bold}${accessCode}${c.reset}\n`
     );
   } catch (error: any) {
     console.error(
-      "❌ Erreur lors de la planification :",
+      "[ERREUR] Erreur lors de la planification :",
       error?.message || error
     );
   }
@@ -455,7 +454,7 @@ export async function handleScheduleMaintenance(
 
 export async function handleListMaintenances(sql: SqlClient) {
   console.log(
-    `\n${c.bold}📋 HISTORIQUE DES PÉRIODES DE MAINTENANCE mAI${c.reset}`
+    `\n${c.bold}HISTORIQUE DES PÉRIODES DE MAINTENANCE mAI${c.reset}`
   );
 
   try {
@@ -468,7 +467,7 @@ export async function handleListMaintenances(sql: SqlClient) {
 
     if (!rows || rows.length === 0) {
       console.log(
-        `\n ${c.dim}ℹ️  Aucune période de maintenance enregistrée.${c.reset}\n`
+        `\n ${c.dim}[INFO] Aucune période de maintenance enregistrée.${c.reset}\n`
       );
       return;
     }
@@ -515,7 +514,7 @@ export async function handleListMaintenances(sql: SqlClient) {
     console.log(`${"═".repeat(128)}\n`);
   } catch (error: any) {
     console.error(
-      "❌ Erreur lors de la récupération des maintenances :",
+      "[ERREUR] Erreur lors de la récupération des maintenances :",
       error?.message || error
     );
   }
@@ -526,7 +525,7 @@ export async function handleStopMaintenance(
   rl: readline.Interface
 ) {
   console.log(
-    `\n${c.bold}🛑 ARRÊTER IMMÉDIATEMENT LA MAINTENANCE EN COURS${c.reset}`
+    `\n${c.bold}ARRÊTER IMMÉDIATEMENT LA MAINTENANCE EN COURS${c.reset}`
   );
 
   try {
@@ -539,25 +538,25 @@ export async function handleStopMaintenance(
 
     if (!rows || rows.length === 0) {
       console.log(
-        `\n ${c.brightGreen}🟢 Aucune maintenance n'est active actuellement. Le site est opérationnel.${c.reset}\n`
+        `\n ${c.brightGreen}Aucune maintenance n'est active actuellement. Le site est opérationnel.${c.reset}\n`
       );
       return;
     }
 
     const current = rows[0];
     console.log(
-      `\n⚠️  Maintenance active détectée : ${c.bold}${current.name}${c.reset} (prévue jusqu'à ${new Date(current.endAt).toLocaleTimeString("fr-FR")})`
+      `\n[ATTENTION] Maintenance active détectée : ${c.bold}${current.name}${c.reset} (prévue jusqu'à ${new Date(current.endAt).toLocaleTimeString("fr-FR")})`
     );
 
     const confirm = (
       await rl.question(
-        `\n❓ Confirmer l'ARRÊT IMMÉDIAT de la maintenance et la réouverture du site ? (o/N) : `
+        `\nConfirmer l'ARRÊT IMMÉDIAT de la maintenance et la réouverture du site ? (o/N) : `
       )
     ).trim();
 
     if (!isYes(confirm)) {
       console.log(
-        `\n${c.dim}↩️  Action annulée. Le site reste en maintenance.${c.reset}\n`
+        `\n${c.dim}Action annulée. Le site reste en maintenance.${c.reset}\n`
       );
       return;
     }
@@ -569,10 +568,10 @@ export async function handleStopMaintenance(
     `;
 
     clearMaintenanceCache();
-    await syncMaintenanceToEdgeConfig(null);
+    await syncEffectiveMaintenanceFromDb(sql);
   } catch (error: any) {
     console.error(
-      "❌ Erreur lors de l'arrêt de la maintenance :",
+      "[ERREUR] Erreur lors de l'arrêt de la maintenance :",
       error?.message || error
     );
   }
@@ -582,7 +581,7 @@ export async function handleExtendOrEditMaintenance(
   sql: SqlClient,
   rl: readline.Interface
 ) {
-  console.log(`\n${c.bold}⏱️  PROLONGER OU MODIFIER UNE MAINTENANCE${c.reset}`);
+  console.log(`\n${c.bold}PROLONGER OU MODIFIER UNE MAINTENANCE${c.reset}`);
 
   try {
     const rows = (await sql`
@@ -594,7 +593,7 @@ export async function handleExtendOrEditMaintenance(
 
     if (!rows || rows.length === 0) {
       console.log(
-        `\n ${c.dim}ℹ️  Aucune maintenance active ou planifiée à modifier.${c.reset}\n`
+        `\n ${c.dim}[INFO] Aucune maintenance active ou planifiée à modifier.${c.reset}\n`
       );
       return;
     }
@@ -602,27 +601,27 @@ export async function handleExtendOrEditMaintenance(
     const current = rows[0];
     const isRunning = new Date(current.startAt).getTime() <= Date.now();
     console.log(
-      `\n${isRunning ? "🚨 Maintenance en cours" : "⏳ Maintenance planifiée"} : ${c.bold}${current.name}${c.reset}`
+      `\n${isRunning ? "Maintenance en cours" : "Maintenance planifiée"} : ${c.bold}${current.name}${c.reset}`
     );
     console.log(
       ` Fin actuelle : ${new Date(current.endAt).toLocaleString("fr-FR")}`
     );
     console.log(
-      ` 🔑 Code d'accès actuel : ${current.accessCode ? `${c.brightGreen}${c.bold}${current.accessCode}${c.reset}` : `${c.dim}(aucun)${c.reset}`}`
+      ` Code d'accès actuel : ${current.accessCode ? `${c.brightGreen}${c.bold}${current.accessCode}${c.reset}` : `${c.dim}(aucun)${c.reset}`}`
     );
 
     console.log("\nQue souhaitez-vous faire ?");
-    console.log("  [1] ➕ Prolonger de 15 minutes");
-    console.log("  [2] ➕ Prolonger de 30 minutes");
-    console.log("  [3] ➕ Prolonger de 1 heure");
-    console.log("  [4] ✏️  Définir une nouvelle date/heure de fin");
-    console.log("  [5] 📝 Modifier le nom ou la description");
-    console.log("  [6] 🔑 Modifier ou régénérer le code d'accès");
-    console.log("  [0] ↩️  Annuler");
+    console.log("  [1] + Prolonger de 15 minutes");
+    console.log("  [2] + Prolonger de 30 minutes");
+    console.log("  [3] + Prolonger de 1 heure");
+    console.log("  [4] Définir une nouvelle date/heure de fin");
+    console.log("  [5] Modifier le nom ou la description");
+    console.log("  [6] Modifier ou régénérer le code d'accès");
+    console.log("  [0] Annuler");
 
-    const choice = (await rl.question(" 👉 Votre choix [0-6] : ")).trim();
+    const choice = (await rl.question(" Votre choix [0-6] : ")).trim();
     if (choice === "0" || isBackOrCancel(choice)) {
-      console.log(`\n${c.dim}↩️  Modification annulée.${c.reset}`);
+      console.log(`\n${c.dim}Modification annulée.${c.reset}`);
       return;
     }
 
@@ -639,24 +638,22 @@ export async function handleExtendOrEditMaintenance(
       newEnd = new Date(newEnd.getTime() + 60 * 60 * 1000);
     } else if (choice === "4") {
       const endIn = (
-        await rl.question(
-          " ⏰ Nouvelle heure de fin (ex: '16:30' ou '+45m') : "
-        )
+        await rl.question(" Nouvelle heure de fin (ex: '16:30' ou '+45m') : ")
       ).trim();
       const parsed = parseDateTimeInput(endIn, new Date());
       if (!parsed) {
-        console.log(` ${c.red}✖️  Heure invalide.${c.reset}`);
+        console.log(` ${c.red}[ERREUR] Heure invalide.${c.reset}`);
         return;
       }
       newEnd = parsed;
     } else if (choice === "5") {
       const nameIn = (
-        await rl.question(" 🏷️  Nouveau nom (laisser vide pour conserver) : ")
+        await rl.question(" Nouveau nom (laisser vide pour conserver) : ")
       ).trim();
       if (nameIn) newName = nameIn;
       const descIn = (
         await rl.question(
-          " 📝 Nouvelle description (laisser vide pour conserver) : "
+          " Nouvelle description (laisser vide pour conserver) : "
         )
       ).trim();
       if (descIn) newDesc = descIn;
@@ -664,13 +661,13 @@ export async function handleExtendOrEditMaintenance(
       const suggested = generateMaintenanceAccessCode();
       const codeIn = (
         await rl.question(
-          ` 🔑 Nouveau code d'accès (défaut: "${suggested}", actuel: "${current.accessCode || "aucun"}") : `
+          ` Nouveau code d'accès (défaut: "${suggested}", actuel: "${current.accessCode || "aucun"}") : `
         )
       ).trim();
       newAccessCode = codeIn?.trim() || suggested;
     }
 
-    const updatedRows = (await sql`
+    await sql`
       UPDATE "MaintenanceWindow"
       SET "endAt" = ${newEnd.toISOString()},
           "name" = ${newName},
@@ -679,13 +676,13 @@ export async function handleExtendOrEditMaintenance(
           "updatedAt" = NOW()
       WHERE "id" = ${current.id}
       RETURNING *;
-    `) as unknown as any[];
+    `;
 
     clearMaintenanceCache();
-    await syncMaintenanceToEdgeConfig(parseMaintenanceRecord(updatedRows[0]));
+    await syncEffectiveMaintenanceFromDb(sql);
 
     console.log(
-      `\n${c.brightGreen}✅ Maintenance mise à jour avec succès !${c.reset}`
+      `\n${c.brightGreen}[OK] Maintenance mise à jour avec succès !${c.reset}`
     );
     console.log(`  • Nouvelle fin  : ${newEnd.toLocaleString("fr-FR")}`);
     console.log(
@@ -693,7 +690,7 @@ export async function handleExtendOrEditMaintenance(
     );
   } catch (error: any) {
     console.error(
-      "❌ Erreur lors de la modification :",
+      "[ERREUR] Erreur lors de la modification :",
       error?.message || error
     );
   }
@@ -703,15 +700,13 @@ export async function handleDeleteMaintenance(
   sql: SqlClient,
   rl: readline.Interface
 ) {
-  console.log(`\n${c.bold}🗑️  SUPPRIMER UNE PÉRIODE DE MAINTENANCE${c.reset}`);
+  console.log(`\n${c.bold}SUPPRIMER UNE PÉRIODE DE MAINTENANCE${c.reset}`);
   const search = (
-    await rl.question(
-      " 🔍 Entrez l'ID (ou les premiers caractères de l'UUID) : "
-    )
+    await rl.question(" Entrez l'ID (ou les premiers caractères de l'UUID) : ")
   ).trim();
 
   if (!search || isBackOrCancel(search)) {
-    console.log(`\n${c.dim}↩️  Suppression annulée.${c.reset}`);
+    console.log(`\n${c.dim}Suppression annulée.${c.reset}`);
     return;
   }
 
@@ -725,7 +720,7 @@ export async function handleDeleteMaintenance(
 
     if (!rows || rows.length === 0) {
       console.log(
-        ` ${c.red}✖️  Aucune maintenance trouvée pour « ${search} ».${c.reset}`
+        ` ${c.red}[ERREUR] Aucune maintenance trouvée pour « ${search} ».${c.reset}`
       );
       return;
     }
@@ -733,21 +728,21 @@ export async function handleDeleteMaintenance(
     const item = rows[0];
     const confirm = (
       await rl.question(
-        ` ⚠️  Supprimer définitivement "${item.name}" (${item.id}) ? (o/N) : `
+        ` [ATTENTION] Supprimer définitivement "${item.name}" (${item.id}) ? (o/N) : `
       )
     ).trim();
 
     if (isYes(confirm)) {
       await sql`DELETE FROM "MaintenanceWindow" WHERE "id" = ${item.id};`;
       clearMaintenanceCache();
-      await syncMaintenanceToEdgeConfig(null);
-      console.log(`\n${c.brightGreen}🗑️  Maintenance supprimée.${c.reset}\n`);
+      await syncEffectiveMaintenanceFromDb(sql);
+      console.log(`\n${c.brightGreen}Maintenance supprimée.${c.reset}\n`);
     } else {
-      console.log(`\n${c.dim}↩️  Suppression annulée.${c.reset}`);
+      console.log(`\n${c.dim}Suppression annulée.${c.reset}`);
     }
   } catch (error: any) {
     console.error(
-      "❌ Erreur lors de la suppression :",
+      "[ERREUR] Erreur lors de la suppression :",
       error?.message || error
     );
   }
@@ -769,36 +764,36 @@ export async function runMaintenanceManager(
     });
 
   console.log("\n=======================================================");
-  console.log(" 🛠️  GESTIONNAIRE DES PÉRIODES DE MAINTENANCE mAI");
+  console.log(" GESTIONNAIRE DES PÉRIODES DE MAINTENANCE mAI");
   console.log("=======================================================");
 
   let running = true;
   while (running) {
     console.log(`\n${c.bold}--- MENU MAINTENANCE & VERROUILLAGE ---${c.reset}`);
     console.log(
-      "  [1] 🚀 Lancer une maintenance IMMÉDIATEMENT       (raccourci: 'now' ou '1')"
+      "  [1] Lancer une maintenance IMMÉDIATEMENT       (raccourci: 'now' ou '1')"
     );
     console.log(
-      "  [2] 📅 Planifier une maintenance différée          (raccourci: 'plan' ou '2')"
+      "  [2] Planifier une maintenance différée          (raccourci: 'plan' ou '2')"
     );
     console.log(
-      "  [3] 📋 Consulter les maintenances et l'historique  (raccourci: 'l' ou '3')"
+      "  [3] Consulter les maintenances et l'historique  (raccourci: 'l' ou '3')"
     );
     console.log(
-      "  [4] 🛑 Arrêter IMMÉDIATEMENT la maintenance        (raccourci: 'stop' ou '4')"
+      "  [4] Arrêter IMMÉDIATEMENT la maintenance        (raccourci: 'stop' ou '4')"
     );
     console.log(
-      "  [5] ⏱️  Prolonger ou modifier une maintenance      (raccourci: 'm' ou '5')"
+      "  [5] Prolonger ou modifier une maintenance      (raccourci: 'm' ou '5')"
     );
     console.log(
-      "  [6] 🗑️  Supprimer une maintenance de l'historique   (raccourci: 'd' ou '6')"
+      "  [6] Supprimer une maintenance de l'historique   (raccourci: 'd' ou '6')"
     );
     console.log(
-      "  [0] ↩️  Retour au menu principal                   (raccourci: 'r', 'q', 'exit')"
+      "  [0] Retour au menu principal                   (raccourci: 'r', 'q', 'exit')"
     );
 
     const rawChoice = (
-      await rl.question(`\n ${c.brightYellow}👉 Votre choix [0-6] : ${c.reset}`)
+      await rl.question(`\n ${c.brightYellow}Votre choix [0-6] : ${c.reset}`)
     ).trim();
     const choice = rawChoice.toLowerCase();
 
@@ -816,9 +811,9 @@ export async function runMaintenanceManager(
       await handleDeleteMaintenance(sql, rl);
     } else if (choice === "0" || isBackOrCancel(choice)) {
       running = false;
-      console.log(`\n${c.dim}↩️  Retour au menu principal.${c.reset}`);
+      console.log(`\n${c.dim}Retour au menu principal.${c.reset}`);
     } else {
-      console.log(` ${c.red}⚠️  Option invalide.${c.reset}`);
+      console.log(` ${c.red}[ATTENTION] Option invalide.${c.reset}`);
     }
   }
 

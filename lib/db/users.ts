@@ -31,8 +31,14 @@ const TIER_CACHE_MAX_ENTRIES = 10_000; // garde-fou mémoire par instance
 const TIER_INVALIDATION_PREFIX = "tier:invalidated:";
 const TIER_INVALIDATION_TTL_SECONDS = Math.ceil(TIER_CACHE_TTL_MS / 1000) + 5;
 
+const UUID_KEY_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function cacheKey(userId: string): string {
-  return userId.trim().toLowerCase();
+  const trimmed = userId.trim();
+  // BUG-52 : ne normaliser la casse que pour les UUID afin d'éviter toute
+  // collision entre identifiants texte sensibles à la casse.
+  return UUID_KEY_RE.test(trimmed) ? trimmed.toLowerCase() : trimmed;
 }
 
 async function publishTierInvalidationInRedis(key: string): Promise<void> {
@@ -209,6 +215,7 @@ export async function getPersistedTier(params: {
     return { ok: true, tier: cached.tier };
   }
 
+  const readStartedAt = Date.now();
   let row: TierRow | null;
   try {
     row = await queryPersistedTier(userId);
@@ -232,13 +239,18 @@ export async function getPersistedTier(params: {
     return { ok: false, reason: "invalid" };
   }
 
+  // BUG-52 : ne pas re-cacher un tier lu avant une invalidation concurrente.
+  if (await isTierCacheInvalidatedInRedis(key, readStartedAt)) {
+    return { ok: true, tier };
+  }
+
   if (tierCache.size >= TIER_CACHE_MAX_ENTRIES) {
     tierCache.clear();
   }
-  const cachedAt = Date.now();
+  const cachedAt = readStartedAt;
   tierCache.set(key, {
     cachedAt,
-    expiresAt: cachedAt + TIER_CACHE_TTL_MS,
+    expiresAt: Date.now() + TIER_CACHE_TTL_MS,
     tier,
   });
   return { ok: true, tier };

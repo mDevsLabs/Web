@@ -1,2033 +1,2054 @@
 {
+  "flashcards": [
+    {
+      "answer": "il / la",
+      "hint": "« il » et « la » sont singuliers ; « i » et « le » sont pluriels.",
+      "id": "6e-italien-04-fc-1",
+      "question": "Quels articles définis sont au singulier ?"
+    },
+    {
+      "answer": "i / le",
+      "hint": "I = masc. plur. ; le = fém. plur.",
+      "id": "6e-italien-04-fc-2",
+      "question": "Quels articles définis sont au pluriel ?"
+    },
+    {
+      "answer": "un / una",
+      "hint": "Un et una sont indéfinis ; il et la sont définis.",
+      "id": "6e-italien-04-fc-3",
+      "question": "Quels mots sont des articles indéfinis ?"
+    },
+    {
+      "answer": "una / un",
+      "hint": "Un et una sont indéfinis.",
+      "id": "6e-italien-04-fc-4",
+      "question": "Quels articles peuvent traduire « une » ou « un » ?"
+    }
+  ],
   "id": "6e-italien-04",
-  "year": "6e",
-  "subject": "italien",
-  "title": "La grammaire de l'italien",
   "order": 4,
+  "subject": "italien",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Accords et articles » et « Phrases simples »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Accords et articles",
+      "Unité 2 — Phrases simples",
+      "« il » et « la » sont singuliers ; « i » et « le » sont pluriels.",
+      "I = masc. plur. ; le = fém. plur.",
+      "Un et una sont indéfinis ; il et la sont définis."
+    ],
+    "summary": "Synthèse de Italien (6e) sur « La grammaire de l'italien » : Accords et articles et Phrases simples.",
+    "title": "La grammaire de l'italien"
+  },
+  "title": "La grammaire de l'italien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Accords et articles",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Les articles définis il et la",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels articles définis sont au singulier ?",
-              "options": ["il", "la", "i", "le"],
               "correctAnswers": [0, 1],
-              "explanation": "« il » et « la » sont singuliers ; « i » et « le » sont pluriels."
+              "explanation": "« il » et « la » sont singuliers ; « i » et « le » sont pluriels.",
+              "id": "q1",
+              "options": ["il", "la", "i", "le"],
+              "question": "Quels articles définis sont au singulier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« le livre » en italien :",
-              "options": ["il libro", "la libro", "un libro", "i libro"],
               "correctAnswers": [0],
-              "explanation": "Libro est masculin : il libro."
+              "explanation": "Libro est masculin : il libro.",
+              "id": "q2",
+              "options": ["il libro", "la libro", "un libro", "i libro"],
+              "question": "« le livre » en italien :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Casa est féminin : la casa.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« la maison » en italien :",
               "options": ["il casa", "la casa", "una casa", "le casa"],
-              "correctAnswers": [1],
-              "explanation": "Casa est féminin : la casa."
+              "question": "« la maison » en italien :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tavolo est masculin singulier : il.",
               "id": "q4",
-              "type": "single_choice",
+              "options": ["la", "il", "le", "una"],
               "question": "Article devant tavolo (masculin) :",
-              "options": ["la", "il", "le", "una"],
-              "correctAnswers": [1],
-              "explanation": "Tavolo est masculin singulier : il."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Penna est féminin singulier : la.",
               "id": "q5",
-              "type": "single_choice",
+              "options": ["il", "i", "la", "un"],
               "question": "Article devant penna (féminin) :",
-              "options": ["il", "i", "la", "un"],
-              "correctAnswers": [2],
-              "explanation": "Penna est féminin singulier : la."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Gatto est masculin : il gatto.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "___ gatto (le chat) :",
               "options": ["la", "il", "le", "una"],
-              "correctAnswers": [1],
-              "explanation": "Gatto est masculin : il gatto."
+              "question": "___ gatto (le chat) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "___ scuola (l'école) :",
-              "options": ["il", "i", "la", "un"],
               "correctAnswers": [2],
-              "explanation": "Scuola est féminin : la scuola."
+              "explanation": "Scuola est féminin : la scuola.",
+              "id": "q7",
+              "options": ["il", "i", "la", "un"],
+              "question": "___ scuola (l'école) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Porta est féminin : la porta.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Traduction de « la porte » :",
               "options": ["il porta", "la porta", "un porta", "i porta"],
-              "correctAnswers": [1],
-              "explanation": "Porta est féminin : la porta."
+              "question": "Traduction de « la porte » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Il = article défini masculin singulier.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« il » correspond surtout au français :",
               "options": ["une", "le (masc. sing.)", "les (fém.)", "des"],
-              "correctAnswers": [1],
-              "explanation": "Il = article défini masculin singulier."
+              "question": "« il » correspond surtout au français :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Ragazzo est masculin : il ragazzo.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
               "options": [
                 "la ragazzo",
                 "il ragazza",
                 "il ragazzo",
-                "la ragazzo"
+                "le ragazzo"
               ],
-              "correctAnswers": [2],
-              "explanation": "Ragazzo est masculin : il ragazzo."
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les articles définis il et la"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Les articles définis i et le",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels articles définis sont au pluriel ?",
-              "options": ["i", "le", "il", "la"],
               "correctAnswers": [0, 1],
-              "explanation": "I = masc. plur. ; le = fém. plur."
+              "explanation": "I = masc. plur. ; le = fém. plur.",
+              "id": "q1",
+              "options": ["i", "le", "il", "la"],
+              "question": "Quels articles définis sont au pluriel ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Libri : masculin pluriel → i libri.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« les livres » :",
               "options": ["il libri", "i libri", "le libri", "la libri"],
-              "correctAnswers": [1],
-              "explanation": "Libri : masculin pluriel → i libri."
+              "question": "« les livres » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Case : féminin pluriel → le case.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« les maisons » :",
               "options": ["i case", "il case", "le case", "la case"],
-              "correctAnswers": [2],
-              "explanation": "Case : féminin pluriel → le case."
+              "question": "« les maisons » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Devant ragazze (filles) :",
-              "options": ["il", "i", "la", "le"],
               "correctAnswers": [3],
-              "explanation": "Ragazze : fém. plur. → le ragazze."
+              "explanation": "Ragazze : fém. plur. → le ragazze.",
+              "id": "q4",
+              "options": ["il", "i", "la", "le"],
+              "question": "Devant ragazze (filles) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Devant ragazzi (garçons) :",
-              "options": ["i", "le", "la", "il"],
               "correctAnswers": [0],
-              "explanation": "Ragazzi : masc. plur. → i ragazzi."
+              "explanation": "Ragazzi : masc. plur. → i ragazzi.",
+              "id": "q5",
+              "options": ["i", "le", "la", "il"],
+              "question": "Devant ragazzi (garçons) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Masculin pluriel : i gatti.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Pluriel de il gatto :",
               "options": ["le gatti", "i gatti", "il gatti", "la gatti"],
-              "correctAnswers": [1],
-              "explanation": "Masculin pluriel : i gatti."
+              "question": "Pluriel de il gatto :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Féminin pluriel : le penne.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Pluriel de la penna :",
               "options": ["i penne", "il penne", "le penne", "la penne"],
-              "correctAnswers": [2],
-              "explanation": "Féminin pluriel : le penne."
+              "question": "Pluriel de la penna :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Studenti : masc. plur. → i studenti.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "___ studenti (élèves masc.) :",
               "options": ["le", "i", "il", "la"],
-              "correctAnswers": [1],
-              "explanation": "Studenti : masc. plur. → i studenti."
+              "question": "___ studenti (élèves masc.) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Le = défini féminin pluriel.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« le » s'emploie avec :",
               "options": ["masc. sing.", "fém. plur.", "masc. plur.", "verbe"],
-              "correctAnswers": [1],
-              "explanation": "Le = défini féminin pluriel."
+              "question": "« le » s'emploie avec :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
-              "options": ["i ragazza", "le ragazzo", "i ragazzi", "le ragazzo"],
               "correctAnswers": [2],
-              "explanation": "I ragazzi est correct."
+              "explanation": "I ragazzi est correct.",
+              "id": "q10",
+              "options": ["i ragazza", "le ragazzo", "i ragazzi", "il ragazzi"],
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les articles définis i et le"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "L'article indéfini un",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des articles indéfinis ?",
-              "options": ["un", "una", "il", "la"],
               "correctAnswers": [0, 1],
-              "explanation": "Un et una sont indéfinis ; il et la sont définis."
+              "explanation": "Un et una sont indéfinis ; il et la sont définis.",
+              "id": "q1",
+              "options": ["un", "una", "il", "la"],
+              "question": "Quels mots sont des articles indéfinis ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "un libro signifie :",
-              "options": ["le livre", "un livre", "les livres", "la livre"],
               "correctAnswers": [1],
-              "explanation": "Un + nom masc. = un livre."
+              "explanation": "Un + nom masc. = un livre.",
+              "id": "q2",
+              "options": ["le livre", "un livre", "les livres", "la livre"],
+              "question": "un libro signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Ragazzo : un ragazzo.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« un garçon » :",
               "options": [
                 "una ragazzo",
                 "un ragazzo",
                 "il ragazzo",
                 "un ragazza"
               ],
-              "correctAnswers": [1],
-              "explanation": "Ragazzo : un ragazzo."
+              "question": "« un garçon » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Un tavolo.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Indéfini devant tavolo :",
               "options": ["una", "un", "il", "le"],
-              "correctAnswers": [1],
-              "explanation": "Un tavolo."
+              "question": "Indéfini devant tavolo :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Un chat.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "un gatto signifie :",
               "options": ["le chat", "les chats", "un chat", "une chatte"],
-              "correctAnswers": [2],
-              "explanation": "Un chat."
+              "question": "un gatto signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Amico est masc. : un amico.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Forme incorrecte :",
               "options": ["un amico", "un cane", "una amico", "un quaderno"],
-              "correctAnswers": [2],
-              "explanation": "Amico est masc. : un amico."
+              "question": "Forme incorrecte :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "___ zaino (un sac) :",
-              "options": ["una", "un", "la", "i"],
               "correctAnswers": [1],
-              "explanation": "Zaino masc. : un zaino."
+              "explanation": "Zaino masc. : un zaino.",
+              "id": "q7",
+              "options": ["una", "un", "la", "i"],
+              "question": "___ zaino (un sac) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il = le ; un = un.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "il libro vs un libro :",
               "options": [
                 "défini / indéfini",
                 "pluriel / singulier",
                 "fém. / masc.",
                 "présent / futur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il = le ; un = un."
+              "question": "il libro vs un libro :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Professore est masculin singulier.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "un professore : le nom est",
               "options": [
                 "fém. plur.",
                 "masc. sing.",
                 "fém. sing.",
                 "masc. plur."
               ],
-              "correctAnswers": [1],
-              "explanation": "Professore est masculin singulier."
+              "question": "un professore : le nom est",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« un crayon » (matita) :",
-              "options": ["un matita", "una matita", "un matite", "il matita"],
               "correctAnswers": [1],
-              "explanation": "Matita est fém. : una matita."
+              "explanation": "Matita est fém. : una matita.",
+              "id": "q10",
+              "options": ["un matita", "una matita", "un matite", "il matita"],
+              "question": "« un crayon » (matita) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'article indéfini un"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "L'article indéfini una",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels articles peuvent traduire « une » ou « un » ?",
-              "options": ["una", "un", "i", "le"],
               "correctAnswers": [0, 1],
-              "explanation": "Un et una sont indéfinis."
+              "explanation": "Un et una sont indéfinis.",
+              "id": "q1",
+              "options": ["una", "un", "i", "le"],
+              "question": "Quels articles peuvent traduire « une » ou « un » ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Une maison.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "una casa signifie :",
               "options": [
                 "la maison",
                 "une maison",
                 "les maisons",
                 "un maison"
               ],
-              "correctAnswers": [1],
-              "explanation": "Une maison."
+              "question": "una casa signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Una ragazza.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« une fille » :",
               "options": [
                 "un ragazza",
                 "una ragazza",
                 "il ragazza",
                 "una ragazzo"
               ],
-              "correctAnswers": [1],
-              "explanation": "Una ragazza."
+              "question": "« une fille » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Una penna.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Devant penna :",
               "options": ["un", "una", "il", "i"],
-              "correctAnswers": [1],
-              "explanation": "Una penna."
+              "question": "Devant penna :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Une école.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "una scuola signifie :",
               "options": ["l'école", "des écoles", "une école", "les écoles"],
-              "correctAnswers": [2],
-              "explanation": "Une école."
+              "question": "una scuola signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Una ragazza accorde bien.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
               "options": ["una libro", "un libro", "una ragazza", "un ragazza"],
-              "correctAnswers": [2],
-              "explanation": "Una ragazza accorde bien."
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "___ amica (une amie) :",
-              "options": ["un", "una", "il", "le"],
               "correctAnswers": [1],
-              "explanation": "Una amica."
+              "explanation": "Una amica.",
+              "id": "q7",
+              "options": ["un", "una", "il", "le"],
+              "question": "___ amica (une amie) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "On ne dit pas una devant :",
-              "options": ["ragazza", "casa", "ragazzo", "mela"],
               "correctAnswers": [2],
-              "explanation": "Ragazzo : un ragazzo."
+              "explanation": "Ragazzo : un ragazzo.",
+              "id": "q8",
+              "options": ["ragazza", "casa", "ragazzo", "mela"],
+              "question": "On ne dit pas una devant :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Défini vs indéfini.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "la penna / una penna :",
               "options": [
                 "le stylo / un stylo",
                 "un stylo / le stylo",
                 "les stylos / des stylos",
                 "stylo / crayon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Défini vs indéfini."
+              "question": "la penna / una penna :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "una mela : le nom est",
-              "options": ["masculin", "féminin", "pluriel", "verbe"],
               "correctAnswers": [1],
-              "explanation": "Una → féminin singulier."
+              "explanation": "Una → féminin singulier.",
+              "id": "q10",
+              "options": ["masculin", "féminin", "pluriel", "verbe"],
+              "question": "una mela : le nom est",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'article indéfini una"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Masculin et féminin singulier",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Noms masculins usuels :",
-              "options": ["libro", "ragazzo", "casa", "penna"],
               "correctAnswers": [0, 1],
-              "explanation": "Libro et ragazzo sont masc. ; casa et penna fém."
+              "explanation": "Libro et ragazzo sont masc. ; casa et penna fém.",
+              "id": "q1",
+              "options": ["libro", "ragazzo", "casa", "penna"],
+              "question": "Noms masculins usuels :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Beaucoup de noms en -a sont féminins.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ragazza en -a est souvent :",
               "options": ["masculin", "féminin", "pluriel", "verbe"],
-              "correctAnswers": [1],
-              "explanation": "Beaucoup de noms en -a sont féminins."
+              "question": "Ragazza en -a est souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Il ragazzo.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« il » avec :",
               "options": ["ragazza", "casa", "ragazzo", "penna"],
-              "correctAnswers": [2],
-              "explanation": "Il ragazzo."
+              "question": "« il » avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "La scuola.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« la » avec :",
               "options": ["libro", "tavolo", "scuola", "zaino"],
-              "correctAnswers": [2],
-              "explanation": "La scuola."
+              "question": "« la » avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Il quaderno.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Couple correct :",
               "options": ["il casa", "la gatto", "il quaderno", "la amico"],
-              "correctAnswers": [2],
-              "explanation": "Il quaderno."
+              "question": "Couple correct :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Amica.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Amie (fém.) :",
               "options": ["amico", "amica", "amici", "amiche"],
-              "correctAnswers": [1],
-              "explanation": "Amica."
+              "question": "Amie (fém.) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La mela.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Mela (pomme) :",
               "options": ["il mela", "la mela", "i mela", "un mela"],
-              "correctAnswers": [1],
-              "explanation": "La mela."
+              "question": "Mela (pomme) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Il cane.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Cane (chien) :",
               "options": ["la cane", "una cane", "il cane", "le cane"],
-              "correctAnswers": [2],
-              "explanation": "Il cane."
+              "question": "Cane (chien) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Il ragazzo, pas la ragazzo.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Erreur :",
               "options": ["la ragazza", "il ragazzo", "la ragazzo", "il libro"],
-              "correctAnswers": [2],
-              "explanation": "Il ragazzo, pas la ragazzo."
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour un / una on regarde :",
-              "options": ["couleur", "genre du nom", "longueur", "heure"],
               "correctAnswers": [1],
-              "explanation": "Genre grammatical."
+              "explanation": "Genre grammatical.",
+              "id": "q10",
+              "options": ["couleur", "genre du nom", "longueur", "heure"],
+              "question": "Pour un / una on regarde :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Masculin et féminin singulier"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Masculin et féminin pluriel",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pluriels corrects :",
-              "options": ["i libri", "le ragazze", "il case", "la ragazzi"],
               "correctAnswers": [0, 1],
-              "explanation": "I libri et le ragazze."
+              "explanation": "I libri et le ragazze.",
+              "id": "q1",
+              "options": ["i libri", "le ragazze", "il case", "la ragazzi"],
+              "question": "Pluriels corrects :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Le ragazze.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Pluriel de ragazza :",
               "options": [
                 "i ragazza",
                 "le ragazze",
                 "il ragazze",
                 "le ragazza"
               ],
-              "correctAnswers": [1],
-              "explanation": "Le ragazze."
+              "question": "Pluriel de ragazza :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Pluriel de ragazzo :",
-              "options": ["i ragazzi", "le ragazzi", "il ragazzi", "i ragazza"],
               "correctAnswers": [0],
-              "explanation": "I ragazzi."
+              "explanation": "I ragazzi.",
+              "id": "q3",
+              "options": ["i ragazzi", "le ragazzi", "il ragazzi", "i ragazza"],
+              "question": "Pluriel de ragazzo :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Le case.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pluriel de casa :",
               "options": ["i case", "le case", "la case", "il case"],
-              "correctAnswers": [1],
-              "explanation": "Le case."
+              "question": "Pluriel de casa :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "I libri.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pluriel de libro :",
               "options": ["le libri", "i libri", "il libri", "la libri"],
-              "correctAnswers": [1],
-              "explanation": "I libri."
+              "question": "Pluriel de libro :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Pluriel défini.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "le penne signifie :",
               "options": ["le stylo", "les stylos", "un stylo", "la stylo"],
-              "correctAnswers": [1],
-              "explanation": "Pluriel défini."
+              "question": "le penne signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "I et le marquent le pluriel.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Après i ou le, le nom est :",
               "options": ["singulier", "pluriel", "infinitif", "adjectif"],
-              "correctAnswers": [1],
-              "explanation": "I et le marquent le pluriel."
+              "question": "Après i ou le, le nom est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "On dit le amiche, pas il amiche.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Forme fausse :",
               "options": ["i gatti", "il amiche", "le amiche", "i cani"],
-              "correctAnswers": [1],
-              "explanation": "On dit le amiche, pas il amiche."
+              "question": "Forme fausse :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "I zaini = sacs masc. plur.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "i zaini : zaini est",
               "options": ["fém. sing.", "masc. plur.", "fém. plur.", "verbe"],
-              "correctAnswers": [1],
-              "explanation": "I zaini = sacs masc. plur."
+              "question": "i zaini : zaini est",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "le ragazze =",
-              "options": ["la fille", "les filles", "un garçon", "les garçons"],
               "correctAnswers": [1],
-              "explanation": "Pluriel féminin."
+              "explanation": "Pluriel féminin.",
+              "id": "q10",
+              "options": ["la fille", "les filles", "un garçon", "les garçons"],
+              "question": "le ragazze =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Masculin et féminin pluriel"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Choisir le bon article défini",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Articles définis en italien (niveau 6e) :",
-              "options": ["il", "la", "un", "sono"],
               "correctAnswers": [0, 1],
-              "explanation": "Il et la sont définis ; un est indéfini ; sono est un verbe."
+              "explanation": "Il et la sont définis ; un est indéfini ; sono est un verbe.",
+              "id": "q1",
+              "options": ["il", "la", "un", "sono"],
+              "question": "Articles définis en italien (niveau 6e) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Quaderno masc. : il.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "___ quaderno",
               "options": ["la", "il", "le", "una"],
-              "correctAnswers": [1],
-              "explanation": "Quaderno masc. : il."
+              "question": "___ quaderno",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Finestra fém. : la.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "___ finestra",
               "options": ["il", "i", "la", "un"],
-              "correctAnswers": [2],
-              "explanation": "Finestra fém. : la."
+              "question": "___ finestra",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Occhiali masc. plur. : i.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "___ occhiali (lunettes, plur.)",
               "options": ["il", "la", "i", "le"],
-              "correctAnswers": [2],
-              "explanation": "Occhiali masc. plur. : i."
+              "question": "___ occhiali (lunettes, plur.)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Mele fém. plur. : le.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "___ mele (pommes)",
               "options": ["il", "i", "le", "la"],
-              "correctAnswers": [2],
-              "explanation": "Mele fém. plur. : le."
+              "question": "___ mele (pommes)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "I gatti.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le chat (plur.) :",
               "options": ["il gatti", "i gatti", "le gatti", "la gatti"],
-              "correctAnswers": [1],
-              "explanation": "I gatti."
+              "question": "Le chat (plur.) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Il amico.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L'ami (masc.) :",
               "options": ["la amico", "il amico", "un amico", "le amico"],
-              "correctAnswers": [1],
-              "explanation": "Il amico."
+              "question": "L'ami (masc.) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Le porte.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La porte (plur.) :",
               "options": ["i porte", "le porte", "il porte", "la porte"],
-              "correctAnswers": [1],
-              "explanation": "Le porte."
+              "question": "La porte (plur.) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quel groupe est correct ?",
-              "options": ["il tavolo", "i tavolo", "la tavolo", "un tavolo"],
               "correctAnswers": [0],
-              "explanation": "Il tavolo : masculin singulier avec article défini."
+              "explanation": "Il tavolo : masculin singulier avec article défini.",
+              "id": "q9",
+              "options": ["il tavolo", "i tavolo", "la tavolo", "un tavolo"],
+              "question": "Quel groupe est correct ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "___ bici (vélo, fém.)",
-              "options": ["il", "la", "i", "un"],
               "correctAnswers": [1],
-              "explanation": "La bici."
+              "explanation": "La bici.",
+              "id": "q10",
+              "options": ["il", "la", "i", "un"],
+              "question": "___ bici (vélo, fém.)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Choisir le bon article défini"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Choisir le bon article indéfini",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Indéfini + nom singulier :",
-              "options": ["un libro", "una mela", "i libri", "le mele"],
               "correctAnswers": [0, 1],
-              "explanation": "Un libro et una mela ; i/le sont pluriels définis."
+              "explanation": "Un libro et una mela ; i/le sont pluriels définis.",
+              "id": "q1",
+              "options": ["un libro", "una mela", "i libri", "le mele"],
+              "question": "Indéfini + nom singulier :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Una penna.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un stylo (penna) :",
               "options": ["un penna", "una penna", "il penna", "le penna"],
-              "correctAnswers": [1],
-              "explanation": "Una penna."
+              "question": "Un stylo (penna) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Un cane.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un chien :",
               "options": ["una cane", "un cane", "la cane", "i cane"],
-              "correctAnswers": [1],
-              "explanation": "Un cane."
+              "question": "Un chien :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une table :",
-              "options": ["un tavolo", "una tavolo", "il tavolo", "le tavolo"],
               "correctAnswers": [0],
-              "explanation": "Tavolo masc. : un tavolo."
+              "explanation": "Tavolo masc. : un tavolo.",
+              "id": "q4",
+              "options": ["un tavolo", "una tavolo", "il tavolo", "le tavolo"],
+              "question": "Une table :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Sedia fém. : una sedia.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Une chaise (sedia) :",
               "options": ["un sedia", "una sedia", "il sedia", "i sedia"],
-              "correctAnswers": [1],
-              "explanation": "Sedia fém. : una sedia."
+              "question": "Une chaise (sedia) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Casa fém. : una casa.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Faux :",
               "options": ["un gatto", "una casa", "un casa", "una ragazza"],
-              "correctAnswers": [2],
-              "explanation": "Casa fém. : una casa."
+              "question": "Faux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Un uomo.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "___ uomo (un homme)",
               "options": ["una", "un", "la", "le"],
-              "correctAnswers": [1],
-              "explanation": "Un uomo."
+              "question": "___ uomo (un homme)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Una donna.",
               "id": "q8",
-              "type": "single_choice",
+              "options": ["un", "una", "il", "i"],
               "question": "___ donna (une femme)",
-              "options": ["un", "una", "il", "i"],
-              "correctAnswers": [1],
-              "explanation": "Una donna."
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Indéfini ≠ défini :",
-              "options": ["un = il", "una = la", "un ≠ il", "i = un"],
               "correctAnswers": [2],
-              "explanation": "Indéfini vs défini."
+              "explanation": "Indéfini vs défini.",
+              "id": "q9",
+              "options": ["un = il", "una = la", "un ≠ il", "i = un"],
+              "question": "Indéfini ≠ défini :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "___ ora (une heure)",
-              "options": ["un", "una", "il", "i"],
               "correctAnswers": [1],
-              "explanation": "Ora fém. : una ora."
+              "explanation": "Ora fém. : una ora.",
+              "id": "q10",
+              "options": ["un", "una", "il", "i"],
+              "question": "___ ora (une heure)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Choisir le bon article indéfini"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Accorder avec le nom",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Il ragazzo et la ragazza seulement.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Accords corrects :",
               "options": [
                 "il ragazzo",
                 "la ragazza",
                 "il ragazza",
                 "la ragazzo"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Il ragazzo et la ragazza seulement."
+              "question": "Accords corrects :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Completa : ___ ragazze",
-              "options": ["il", "i", "le", "un"],
               "correctAnswers": [2],
-              "explanation": "Le ragazze."
+              "explanation": "Le ragazze.",
+              "id": "q2",
+              "options": ["il", "i", "le", "un"],
+              "question": "Completa : ___ ragazze",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "I ragazzi.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Completa : ___ ragazzi",
               "options": ["le", "i", "la", "una"],
-              "correctAnswers": [1],
-              "explanation": "I ragazzi."
+              "question": "Completa : ___ ragazzi",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Il libro.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Completa : ___ libro",
               "options": ["la", "il", "le", "una"],
-              "correctAnswers": [1],
-              "explanation": "Il libro."
+              "question": "Completa : ___ libro",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Un ragazzo.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Completa : un ___",
               "options": ["ragazza", "ragazzo", "ragazze", "ragazzi"],
-              "correctAnswers": [1],
-              "explanation": "Un ragazzo."
+              "question": "Completa : un ___",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Una ragazza.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Completa : una ___",
               "options": ["ragazzo", "ragazza", "libro", "tavolo"],
-              "correctAnswers": [1],
-              "explanation": "Una ragazza."
+              "question": "Completa : una ___",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Un melo serait un pommier ; une pomme = una mela.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Erreur :",
               "options": ["la mela", "un melo", "una mela", "il melo"],
-              "correctAnswers": [1],
-              "explanation": "Un melo serait un pommier ; une pomme = una mela."
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "I libri, i gatti… pluriel masc.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "i + nom en -i signifie souvent :",
               "options": [
                 "singulier",
                 "pluriel masculin",
                 "féminin",
                 "verbe essere"
               ],
-              "correctAnswers": [1],
-              "explanation": "I libri, i gatti… pluriel masc."
+              "question": "i + nom en -i signifie souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Le ragazze, le penne.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "le + nom en -e (fém.) :",
               "options": [
                 "singulier",
                 "pluriel féminin",
                 "masculin",
                 "indéfini"
               ],
-              "correctAnswers": [1],
-              "explanation": "Le ragazze, le penne."
+              "question": "le + nom en -e (fém.) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Il quaderno.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Bon couple :",
               "options": [
                 "una libro",
                 "un ragazza",
                 "il quaderno",
                 "la quaderno"
               ],
-              "correctAnswers": [2],
-              "explanation": "Il quaderno."
+              "question": "Bon couple :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Accorder avec le nom"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision des articles",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Articles définis pluriels :",
-              "options": ["i", "le", "un", "una"],
               "correctAnswers": [0, 1],
-              "explanation": "I et le ; un/una indéfinis singuliers."
+              "explanation": "I et le ; un/una indéfinis singuliers.",
+              "id": "q1",
+              "options": ["i", "le", "un", "una"],
+              "question": "Articles définis pluriels :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Il, la, i, le.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Tous les articles définis :",
               "options": ["un, una", "il, la, i, le", "sono, sei", "il, un"],
-              "correctAnswers": [1],
-              "explanation": "Il, la, i, le."
+              "question": "Tous les articles définis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Un et una.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Tous les indéfinis (6e) :",
               "options": ["il et la", "un et una", "i et le", "sono et sei"],
-              "correctAnswers": [1],
-              "explanation": "Un et una."
+              "question": "Tous les indéfinis (6e) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "i libri =",
-              "options": ["le livre", "un livre", "les livres", "la livre"],
               "correctAnswers": [2],
-              "explanation": "Défini masc. plur."
+              "explanation": "Défini masc. plur.",
+              "id": "q4",
+              "options": ["le livre", "un livre", "les livres", "la livre"],
+              "question": "i libri =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Indéfini fém.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "una casa =",
               "options": [
                 "la maison",
                 "une maison",
                 "les maisons",
                 "le maison"
               ],
-              "correctAnswers": [1],
-              "explanation": "Indéfini fém."
+              "question": "una casa =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Défini fém.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "la scuola =",
               "options": ["une école", "l'école", "des écoles", "un école"],
-              "correctAnswers": [1],
-              "explanation": "Défini fém."
+              "question": "la scuola =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Le ragazze.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
               "options": [
                 "le ragazzo",
                 "i ragazza",
                 "le ragazze",
                 "il ragazze"
               ],
-              "correctAnswers": [2],
-              "explanation": "Le ragazze."
-            },
-            {
-              "id": "q8",
-              "type": "single_choice",
               "question": "Phrase correcte :",
-              "options": ["un amica", "una amico", "un amico", "una amici"],
+              "type": "single_choice"
+            },
+            {
               "correctAnswers": [2],
-              "explanation": "Un amico."
+              "explanation": "Un amico.",
+              "id": "q8",
+              "options": ["un amica", "una amico", "un amico", "una amici"],
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "il + la servent au :",
-              "options": ["pluriel", "singulier", "passé", "futur"],
               "correctAnswers": [1],
-              "explanation": "Articles singuliers définis."
+              "explanation": "Articles singuliers définis.",
+              "id": "q9",
+              "options": ["pluriel", "singulier", "passé", "futur"],
+              "question": "il + la servent au :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Défini (il/la/i/le) ou indéfini (un/una).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Avant un nom, l'article indique :",
               "options": [
                 "seulement la couleur",
                 "défini ou indéfini",
                 "l'heure",
                 "le verbe"
               ],
-              "correctAnswers": [1],
-              "explanation": "Défini (il/la/i/le) ou indéfini (un/una)."
+              "question": "Avant un nom, l'article indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision des articles"
         }
-      ]
+      ],
+      "title": "Accords et articles"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Phrases simples",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Le verbe essere : sono",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« sono » peut signifier :",
-              "options": ["je suis", "ils sont", "tu es", "nous sommes"],
               "correctAnswers": [0, 1],
-              "explanation": "Sono = io sono (je suis) ou loro sono (ils sont) au présent."
+              "explanation": "Sono = io sono (je suis) ou loro sono (ils sont) au présent.",
+              "id": "q1",
+              "options": ["je suis", "ils sont", "tu es", "nous sommes"],
+              "question": "« sono » peut signifier :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Je suis → sono.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Io ___ italiano.",
               "options": ["sei", "sono", "il", "una"],
-              "correctAnswers": [1],
-              "explanation": "Je suis → sono."
+              "question": "Io ___ italiano.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Ils sont → sono.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Loro ___ studenti.",
               "options": ["sei", "sono", "il", "la"],
-              "correctAnswers": [1],
-              "explanation": "Ils sont → sono."
+              "question": "Loro ___ studenti.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Io sono + un studente (masc.).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Traduction : « Je suis un élève »",
               "options": [
                 "Io sono uno studente",
                 "Io sei uno studente",
                 "Io sono una studente",
                 "Io il studente"
               ],
-              "correctAnswers": [0],
-              "explanation": "Io sono + un studente (masc.)."
+              "question": "Traduction : « Je suis un élève »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Verbe être : essere.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« sono » est la forme de :",
               "options": ["essere (je/ils)", "avere", "parler", "manger"],
-              "correctAnswers": [0],
-              "explanation": "Verbe être : essere."
+              "question": "« sono » est la forme de :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Noi ___ amici → aussi avec sono ? Non, noi siamo. Ici : Loro ___ felici.",
-              "options": ["sei", "sono", "un", "la"],
               "correctAnswers": [1],
-              "explanation": "Loro sono = ils sont."
+              "explanation": "Loro sono = ils sont.",
+              "id": "q6",
+              "options": ["sei", "sono", "un", "la"],
+              "question": "Noi ___ amici → aussi avec sono ? Non, noi siamo. Ici : Loro ___ felici.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Io ___ Maria.",
-              "options": ["sono", "sei", "il", "i"],
               "correctAnswers": [0],
-              "explanation": "Je suis Maria."
+              "explanation": "Je suis Maria.",
+              "id": "q7",
+              "options": ["sono", "sei", "il", "i"],
+              "question": "Io ___ Maria.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Io sono contento.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Sens de « Sono contento » (garçon) :",
               "options": [
                 "Tu es content",
                 "Je suis content",
                 "Il est content",
                 "Ils sont contents"
               ],
-              "correctAnswers": [1],
-              "explanation": "Io sono contento."
+              "question": "Sens de « Sono contento » (garçon) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Je → sono ; tu → sei.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Opposite de « sei » pour « je » :",
               "options": ["il", "sono", "la", "un"],
-              "correctAnswers": [1],
-              "explanation": "Je → sono ; tu → sei."
+              "question": "Opposite de « sei » pour « je » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Io sono Marco.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
               "options": [
                 "Io sei Marco",
                 "Io sono Marco",
                 "Io il Marco",
                 "Io una Marco"
               ],
-              "correctAnswers": [1],
-              "explanation": "Io sono Marco."
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le verbe essere : sono"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Le verbe essere : sei",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« sei » correspond à :",
-              "options": ["tu es", "vous êtes (fam.)", "je suis", "il est"],
               "correctAnswers": [0, 1],
-              "explanation": "Sei = tu es (2e pers. sing.). Vous êtes familier peut se traduire aussi par sei en contexte tutoiement."
+              "explanation": "Sei = tu es (2e pers. sing.). Vous êtes familier peut se traduire aussi par sei en contexte tutoiement.",
+              "id": "q1",
+              "options": ["tu es", "vous êtes (fam.)", "je suis", "il est"],
+              "question": "« sei » correspond à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Tu ___ Luca.",
-              "options": ["sono", "sei", "il", "i"],
               "correctAnswers": [1],
-              "explanation": "Tu es → sei."
+              "explanation": "Tu es → sei.",
+              "id": "q2",
+              "options": ["sono", "sei", "il", "i"],
+              "question": "Tu ___ Luca.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tu sei italiano (tu es italien).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Traduction : « Tu es italien »",
               "options": [
                 "Tu sei italiano",
                 "Tu sono italiano",
                 "Tu il italiano",
                 "Tu una italiano"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tu sei italiano (tu es italien)."
+              "question": "Traduction : « Tu es italien »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pronom avec sei :",
-              "options": ["io", "tu", "lui", "loro"],
               "correctAnswers": [1],
-              "explanation": "Tu + sei."
+              "explanation": "Tu + sei.",
+              "id": "q4",
+              "options": ["io", "tu", "lui", "loro"],
+              "question": "Pronom avec sei :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Sei + complément : Sei studente ?",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Sei ___ ? (Tu es… ?)",
               "options": [
                 "ragazzo",
                 "ragazza",
                 "correct avec adjectif/nom",
                 "verbe fini"
               ],
-              "correctAnswers": [2],
-              "explanation": "Sei + complément : Sei studente ?"
+              "question": "Sei ___ ? (Tu es… ?)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tu sei una ragazza.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Tu es une fille » :",
               "options": [
                 "Tu sei una ragazza",
                 "Tu sono una ragazza",
                 "Tu il ragazza",
                 "Tu i ragazza"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tu sei una ragazza."
+              "question": "« Tu es une fille » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Tu prend sei, pas sono.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Erreur :",
               "options": [
                 "Tu sei alto",
                 "Tu sei alta",
                 "Tu sono alto",
                 "Tu sei Marco"
               ],
-              "correctAnswers": [2],
-              "explanation": "Tu prend sei, pas sono."
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tu es contente (fille).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Sei contenta →",
               "options": [
                 "Je suis contente",
                 "Tu es contente",
                 "Il est content",
                 "Ils sont contents"
               ],
-              "correctAnswers": [1],
-              "explanation": "Tu es contente (fille)."
+              "question": "Sei contenta →",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Alternance je suis / tu es.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Io sono / Tu ___",
               "options": ["sono", "sei", "il", "la"],
-              "correctAnswers": [1],
-              "explanation": "Alternance je suis / tu es."
+              "question": "Io sono / Tu ___",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Question : ___ italiano?",
-              "options": ["Sono", "Sei", "Il", "Una"],
               "correctAnswers": [1],
-              "explanation": "Sei italiano ? = Tu es italien ?"
+              "explanation": "Sei italiano ? = Tu es italien ?",
+              "id": "q10",
+              "options": ["Sono", "Sei", "Il", "Una"],
+              "question": "Question : ___ italiano?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le verbe essere : sei"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Il est et elle est",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour « il est » / « elle est » on utilise :",
-              "options": ["lui è", "lei è", "io sono", "tu sei"],
               "correctAnswers": [0, 1],
-              "explanation": "Lui è / lei è (niveau 6e : il est / elle est)."
+              "explanation": "Lui è / lei è (niveau 6e : il est / elle est).",
+              "id": "q1",
+              "options": ["lui è", "lei è", "io sono", "tu sei"],
+              "question": "Pour « il est » / « elle est » on utilise :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Il est → è (3e pers.).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Lui ___ un ragazzo.",
               "options": ["sono", "sei", "è", "il"],
-              "correctAnswers": [2],
-              "explanation": "Il est → è (3e pers.)."
+              "question": "Lui ___ un ragazzo.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Lei ___ una ragazza.",
-              "options": ["è", "sei", "sono", "una"],
               "correctAnswers": [0],
-              "explanation": "Elle est → è."
+              "explanation": "Elle est → è.",
+              "id": "q3",
+              "options": ["è", "sei", "sono", "una"],
+              "question": "Lei ___ una ragazza.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Il ___ Marco.",
-              "options": ["sono", "sei", "è", "un"],
               "correctAnswers": [2],
-              "explanation": "Il est Marco."
+              "explanation": "Il est Marco.",
+              "id": "q4",
+              "options": ["sono", "sei", "è", "un"],
+              "question": "Il ___ Marco.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Lei ___ professessa.",
-              "options": ["il", "è", "sono", "i"],
               "correctAnswers": [1],
-              "explanation": "Elle est professeur (f.)."
+              "explanation": "Elle est professeur (f.).",
+              "id": "q5",
+              "options": ["il", "è", "sono", "i"],
+              "question": "Lei ___ professessa.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lui è alto.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Traduction : « Il est grand »",
               "options": [
                 "Lui è alto",
                 "Lui sono alto",
                 "Lui sei alto",
                 "Il alto"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lui è alto."
+              "question": "Traduction : « Il est grand »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "La ragazza è… 3e pers.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« La ragazza è italiana » : sujet +",
               "options": ["sono", "sei", "è", "un"],
-              "correctAnswers": [2],
-              "explanation": "La ragazza è… 3e pers."
+              "question": "« La ragazza è italiana » : sujet +",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Il ragazzo è studente.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Il ragazzo ___ studente.",
               "options": ["sono", "sei", "è", "la"],
-              "correctAnswers": [2],
-              "explanation": "Il ragazzo è studente."
+              "question": "Il ragazzo ___ studente.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Lei è, pas sono.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Faux :",
               "options": [
                 "Lei è Anna",
                 "Lui è Paolo",
                 "Lei sono Anna",
                 "Il gatto è piccolo"
               ],
-              "correctAnswers": [2],
-              "explanation": "Lei è, pas sono."
+              "question": "Faux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "3e personne singulier de essere.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "È =",
               "options": [
                 "suis/es/sommes",
                 "est (il/elle)",
                 "article",
                 "pluriel"
               ],
-              "correctAnswers": [1],
-              "explanation": "3e personne singulier de essere."
+              "question": "È =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Il est et elle est"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Tu es",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes de « tu es » en italien :",
-              "options": ["tu sei", "sei (sans tu)", "io sono", "loro sono"],
               "correctAnswers": [0, 1],
-              "explanation": "Tu sei ou sei seul en question."
+              "explanation": "Tu sei ou sei seul en question.",
+              "id": "q1",
+              "options": ["tu sei", "sei (sans tu)", "io sono", "loro sono"],
+              "question": "Formes de « tu es » en italien :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complete : Tu ___ di Roma?",
-              "options": ["sono", "sei", "è", "il"],
               "correctAnswers": [1],
-              "explanation": "Tu sei di Roma ?"
+              "explanation": "Tu sei di Roma ?",
+              "id": "q2",
+              "options": ["sono", "sei", "è", "il"],
+              "question": "Complete : Tu ___ di Roma?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tu sei di Parigi.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Tu es de Paris » :",
               "options": [
                 "Tu sei di Parigi",
                 "Tu sono di Parigi",
                 "Tu il Parigi",
                 "Tu una Parigi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tu sei di Parigi."
+              "question": "« Tu es de Paris » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tu es fatigué (m.).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Sei stanco =",
               "options": [
                 "Je suis fatigué",
                 "Tu es fatigué",
                 "Il est fatigué",
                 "Ils sont fatigués"
               ],
-              "correctAnswers": [1],
-              "explanation": "Tu es fatigué (m.)."
+              "question": "Sei stanco =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tu sei un amico.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Amico : Tu ___ un amico.",
               "options": ["sono", "sei", "è", "un"],
-              "correctAnswers": [1],
-              "explanation": "Tu sei un amico."
+              "question": "Amico : Tu ___ un amico.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Amica : Tu ___ un'amica.",
-              "options": ["sei", "sono", "il", "i"],
               "correctAnswers": [0],
-              "explanation": "Tu sei un'amica."
+              "explanation": "Tu sei un'amica.",
+              "id": "q6",
+              "options": ["sei", "sono", "il", "i"],
+              "question": "Amica : Tu ___ un'amica.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Oui, tu es élève → Sì, sei studente (on garde tu).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse : Sì, ___ studente.",
               "options": ["sono", "sei", "io sono", "tu sei"],
-              "correctAnswers": [1],
-              "explanation": "Oui, tu es élève → Sì, sei studente (on garde tu)."
+              "question": "Réponse : Sì, ___ studente.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Sei nuovo ? Nouveau ?",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Question polie 6e : ___ nuovo?",
               "options": ["Sono", "Sei", "È", "Il"],
-              "correctAnswers": [1],
-              "explanation": "Sei nuovo ? Nouveau ?"
+              "question": "Question polie 6e : ___ nuovo?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tu sei una ragazza / un ragazzo.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Tu sei + un/una :",
               "options": [
                 "toujours pluriel",
                 "accord avec nom",
                 "pas de nom",
                 "seulement il"
               ],
-              "correctAnswers": [1],
-              "explanation": "Tu sei una ragazza / un ragazzo."
+              "question": "Tu sei + un/una :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tu sei Luca.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Correct :",
               "options": [
                 "Tu sono Luca",
                 "Tu sei Luca",
                 "Tu il Luca",
                 "Tu una Luca"
               ],
-              "correctAnswers": [1],
-              "explanation": "Tu sei Luca."
+              "question": "Correct :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tu es"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Je suis et tu es",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Paires correctes :",
-              "options": ["io sono", "tu sei", "io sei", "tu sono"],
               "correctAnswers": [0, 1],
-              "explanation": "Io sono et tu sei."
+              "explanation": "Io sono et tu sei.",
+              "id": "q1",
+              "options": ["io sono", "tu sei", "io sei", "tu sono"],
+              "question": "Paires correctes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Io ___ ; Tu ___",
-              "options": ["sono / sei", "sei / sono", "il / la", "un / una"],
               "correctAnswers": [0],
-              "explanation": "Io sono, tu sei."
+              "explanation": "Io sono, tu sei.",
+              "id": "q2",
+              "options": ["sono / sei", "sei / sono", "il / la", "un / una"],
+              "question": "Io ___ ; Tu ___",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dialogue : — Io sono Anna. — Ciao! Tu ___ ?",
-              "options": ["sono", "sei", "è", "il"],
               "correctAnswers": [1],
-              "explanation": "Et toi tu es ? → Tu sei ?"
+              "explanation": "Et toi tu es ? → Tu sei ?",
+              "id": "q3",
+              "options": ["sono", "sei", "è", "il"],
+              "question": "Dialogue : — Io sono Anna. — Ciao! Tu ___ ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Io sono una studentessa.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Je suis élève (f.) :",
               "options": [
                 "Io sono una studentessa",
                 "Io sei una studentessa",
                 "Io il studentessa",
                 "Io un studentessa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Io sono una studentessa."
+              "question": "Je suis élève (f.) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tu sei uno studente.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Tu es élève (m.) :",
               "options": [
                 "Tu sono uno studente",
                 "Tu sei uno studente",
                 "Tu il studente",
                 "Tu la studente"
               ],
-              "correctAnswers": [1],
-              "explanation": "Tu sei uno studente."
+              "question": "Tu es élève (m.) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Io sono Giulia.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Io sono + nom propre :",
               "options": [
                 "Io sono Giulia",
                 "Io sei Giulia",
                 "Io il Giulia",
                 "Io una Giulia"
               ],
-              "correctAnswers": [0],
-              "explanation": "Io sono Giulia."
+              "question": "Io sono + nom propre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Io prend sono.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "On ne dit pas :",
               "options": [
                 "Io sono triste",
                 "Tu sei felice",
                 "Io sei triste",
                 "Tu sei triste"
               ],
-              "correctAnswers": [2],
-              "explanation": "Io prend sono."
+              "question": "On ne dit pas :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Sono et sei sont :",
-              "options": ["articles", "présent de essere", "passé", "futur"],
               "correctAnswers": [1],
-              "explanation": "Présent de l'indicatif."
+              "explanation": "Présent de l'indicatif.",
+              "id": "q8",
+              "options": ["articles", "présent de essere", "passé", "futur"],
+              "question": "Sono et sei sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Italiano/italiana selon le locuteur.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Io sono italiano / Tu sei italiana : accord",
               "options": [
                 "adjectif avec sujet",
                 "adjectif avec article",
                 "pas d'accord",
                 "pluriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Italiano/italiana selon le locuteur."
+              "question": "Io sono italiano / Tu sei italiana : accord",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Io sono… Tu sei…",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Mini-dialogue correct :",
               "options": [
                 "Io sei… Tu sono…",
                 "Io sono… Tu sei…",
                 "Il sono… La sei…",
                 "Un sono… Una sei…"
               ],
-              "correctAnswers": [1],
-              "explanation": "Io sono… Tu sei…"
+              "question": "Mini-dialogue correct :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Je suis et tu es"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Phrases avec un e una",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Un ragazzo / una ragazza.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases correctes :",
               "options": [
                 "Io sono un ragazzo",
                 "Io sono una ragazza",
                 "Io sono un ragazza",
                 "Io sono una ragazzo"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Un ragazzo / una ragazza."
+              "question": "Phrases correctes :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "È un gatto.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "C'est un chat :",
               "options": [
                 "È un gatto",
                 "È una gatto",
                 "È il gatto",
                 "Sono un gatto"
               ],
-              "correctAnswers": [0],
-              "explanation": "È un gatto."
+              "question": "C'est un chat :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "È una casa.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "C'est une maison :",
               "options": [
                 "È un casa",
                 "È una casa",
                 "È il casa",
                 "Sei una casa"
               ],
-              "correctAnswers": [1],
-              "explanation": "È una casa."
+              "question": "C'est une maison :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Una amica.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Tu sei ___ amica.",
               "options": ["un", "una", "il", "i"],
-              "correctAnswers": [1],
-              "explanation": "Una amica."
+              "question": "Tu sei ___ amica.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Un studente.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Io sono ___ studente.",
               "options": ["una", "un", "le", "la"],
-              "correctAnswers": [1],
-              "explanation": "Un studente."
+              "question": "Io sono ___ studente.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "È un libro.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Traduction : « C'est un livre »",
               "options": [
                 "È un libro",
                 "È una libro",
                 "È il libro",
                 "Sono un libro"
               ],
-              "correctAnswers": [0],
-              "explanation": "È un libro."
+              "question": "Traduction : « C'est un livre »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "È una scuola.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Traduction : « C'est une école »",
               "options": [
                 "È un scuola",
                 "È una scuola",
                 "È la scuola",
                 "Sei una scuola"
               ],
-              "correctAnswers": [1],
-              "explanation": "È una scuola."
+              "question": "Traduction : « C'est une école »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Erreur :",
-              "options": ["una penna", "un libro", "un ragazza", "una mela"],
               "correctAnswers": [2],
-              "explanation": "Una ragazza."
+              "explanation": "Una ragazza.",
+              "id": "q8",
+              "options": ["una penna", "un libro", "un ragazza", "una mela"],
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Article indéfini féminin.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Dans « Io sono una ragazza », una indique :",
               "options": ["pluriel", "une (indéfini fém.)", "le", "tu es"],
-              "correctAnswers": [1],
-              "explanation": "Article indéfini féminin."
+              "question": "Dans « Io sono una ragazza », una indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase : Lui è ___ dottore.",
-              "options": ["una", "un", "le", "la"],
               "correctAnswers": [1],
-              "explanation": "Un dottore."
+              "explanation": "Un dottore.",
+              "id": "q10",
+              "options": ["una", "un", "le", "la"],
+              "question": "Phrase : Lui è ___ dottore.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases avec un e una"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Phrases avec il e la",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Avec article défini :",
-              "options": ["il libro", "la casa", "un libro", "il casa"],
               "correctAnswers": [0, 1],
-              "explanation": "Il libro et la casa ; il casa est faux."
+              "explanation": "Il libro et la casa ; il casa est faux.",
+              "id": "q1",
+              "options": ["il libro", "la casa", "un libro", "il casa"],
+              "question": "Avec article défini :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sul tavolo (sur la table) — il tavolo.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le livre est sur la table : Il libro è sul ___.",
               "options": ["tavolo", "tavola", "un tavolo", "sono"],
-              "correctAnswers": [0],
-              "explanation": "Sul tavolo (sur la table) — il tavolo."
+              "question": "Le livre est sur la table : Il libro è sul ___.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La casa è grande.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "La maison est grande : ___ casa è grande.",
               "options": ["il", "la", "un", "i"],
-              "correctAnswers": [1],
-              "explanation": "La casa è grande."
+              "question": "La maison est grande : ___ casa è grande.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La ragazza è…",
               "id": "q4",
-              "type": "single_choice",
+              "options": ["sono", "è", "sei", "il"],
               "question": "Il ragazzo è ; La ragazza ___",
-              "options": ["sono", "è", "sei", "il"],
-              "correctAnswers": [1],
-              "explanation": "La ragazza è…"
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il gatto è nero.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "___ gatto è nero.",
               "options": ["Il", "La", "Una", "Sei"],
-              "correctAnswers": [0],
-              "explanation": "Il gatto è nero."
+              "question": "___ gatto è nero.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La penna è blu.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "___ penna è blu.",
               "options": ["Il", "La", "Un", "I"],
-              "correctAnswers": [1],
-              "explanation": "La penna è blu."
+              "question": "___ penna è blu.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase : i ragazzi sono ; le ragazze ___",
-              "options": ["sono", "è", "sei", "il"],
               "correctAnswers": [0],
-              "explanation": "Le ragazze sono."
+              "explanation": "Le ragazze sono.",
+              "id": "q7",
+              "options": ["sono", "è", "sei", "il"],
+              "question": "Phrase : i ragazzi sono ; le ragazze ___",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Definit : « the » souvent =",
-              "options": ["un/una", "il/la/i/le", "sono/sei", "è seulement"],
               "correctAnswers": [1],
-              "explanation": "Articles définis."
+              "explanation": "Articles définis.",
+              "id": "q8",
+              "options": ["un/una", "il/la/i/le", "sono/sei", "è seulement"],
+              "question": "Definit : « the » souvent =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Il quaderno.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Faux :",
               "options": [
                 "il quaderno",
                 "la matita",
                 "la quaderno",
                 "la sedia"
               ],
-              "correctAnswers": [2],
-              "explanation": "Il quaderno."
+              "question": "Faux :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le chat (def.) est mignon : ___ gatto è carino.",
-              "options": ["La", "Il", "Una", "Sei"],
               "correctAnswers": [1],
-              "explanation": "Il gatto è carino."
+              "explanation": "Il gatto è carino.",
+              "id": "q10",
+              "options": ["La", "Il", "Una", "Sei"],
+              "question": "Le chat (def.) est mignon : ___ gatto è carino.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases avec il e la"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Petites phrases affirmatives",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Io sono / tu sei felice.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases affirmatives correctes :",
               "options": [
                 "Io sono felice",
                 "Tu sei felice",
                 "Io sei felice",
                 "Tu sono felice"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Io sono / tu sei felice."
+              "question": "Phrases affirmatives correctes :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Marco è italiano.",
               "id": "q2",
-              "type": "single_choice",
+              "options": ["sono", "sei", "è", "il"],
               "question": "Marco ___ italiano.",
-              "options": ["sono", "sei", "è", "il"],
-              "correctAnswers": [2],
-              "explanation": "Marco è italiano."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Loro sono amici.",
               "id": "q3",
-              "type": "single_choice",
+              "options": ["sono", "sei", "è", "un"],
               "question": "Noi siamo amici — en 6e on retient surtout : Loro ___ amici.",
-              "options": ["sono", "sei", "è", "un"],
-              "correctAnswers": [0],
-              "explanation": "Loro sono amici."
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La pizza ___ buona.",
-              "options": ["sono", "sei", "è", "un"],
               "correctAnswers": [2],
-              "explanation": "La pizza è buona."
+              "explanation": "La pizza è buona.",
+              "id": "q4",
+              "options": ["sono", "sei", "è", "un"],
+              "question": "La pizza ___ buona.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Io sono di Francia.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Io ___ di Francia.",
               "options": ["sono", "sei", "è", "il"],
-              "correctAnswers": [0],
-              "explanation": "Io sono di Francia."
+              "question": "Io ___ di Francia.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tu sei molto gentile.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Tu ___ molto gentile.",
               "options": ["sono", "sei", "è", "la"],
-              "correctAnswers": [1],
-              "explanation": "Tu sei molto gentile."
+              "question": "Tu ___ molto gentile.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Il cane ___ piccolo.",
-              "options": ["è", "sono", "sei", "una"],
               "correctAnswers": [0],
-              "explanation": "Il cane è piccolo."
+              "explanation": "Il cane è piccolo.",
+              "id": "q7",
+              "options": ["è", "sono", "sei", "una"],
+              "question": "Il cane ___ piccolo.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le ragazze ___ simpatiche.",
-              "options": ["è", "sono", "sei", "il"],
               "correctAnswers": [1],
-              "explanation": "Le ragazze sono simpatiche."
+              "explanation": "Le ragazze sono simpatiche.",
+              "id": "q8",
+              "options": ["è", "sono", "sei", "il"],
+              "question": "Le ragazze ___ simpatiche.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Phrase simple S + V + complément.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Structure sujet + verbe + :",
               "options": [
                 "seulement article",
                 "complément (adjectif/nom)",
                 "toujours passé",
                 "subjonctif"
               ],
-              "correctAnswers": [1],
-              "explanation": "Phrase simple S + V + complément."
+              "question": "Structure sujet + verbe + :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Io sono Marco.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Correct :",
               "options": [
                 "Io è Marco",
                 "Io sono Marco",
                 "Io sei Marco",
                 "Il sono Marco"
               ],
-              "correctAnswers": [1],
-              "explanation": "Io sono Marco."
+              "question": "Correct :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Petites phrases affirmatives"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Questions simples avec sei",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Sei italiano ? / Tu sei Luca ?",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Questions avec « sei » :",
               "options": [
                 "Sei italiano?",
                 "Tu sei Luca?",
                 "Sono italiano?",
                 "Il sei?"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Sei italiano ? / Tu sei Luca ?"
+              "question": "Questions avec « sei » :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sei italiano ?",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Tu es italien ? »",
               "options": [
                 "Sei italiano?",
                 "Sono italiano?",
                 "È italiano?",
                 "Il italiano?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sei italiano ?"
+              "question": "« Tu es italien ? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sei studente ?",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Tu es élève ? »",
               "options": [
                 "Sei studente?",
                 "Sono studente?",
                 "È studente?",
                 "Un studente?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sei studente ?"
+              "question": "« Tu es élève ? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Oui je suis → Sì, io sono (souvent Sì, sono).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Réponse : Sì, ___.",
               "options": ["sono", "sei", "è", "il"],
-              "correctAnswers": [0],
-              "explanation": "Oui je suis → Sì, io sono (souvent Sì, sono)."
+              "question": "Réponse : Sì, ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Réponse négative 6e : No, ___ francese.",
-              "options": ["sono", "non sono", "sei", "il"],
               "correctAnswers": [1],
-              "explanation": "Non sono francese (je ne suis pas)."
+              "explanation": "Non sono francese (je ne suis pas).",
+              "id": "q5",
+              "options": ["sono", "non sono", "sei", "il"],
+              "question": "Réponse négative 6e : No, ___ francese.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sei contento ?",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Sei ___ ? (content, m.)",
               "options": [
                 "contento",
                 "contenta",
                 "il contento",
                 "una contento"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sei contento ?"
+              "question": "Sei ___ ? (content, m.)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Tu sei di Roma ? (di + ville).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Tu sei di ___ ? (ville)",
               "options": ["il Roma", "Roma", "un Roma", "la Roma"],
-              "correctAnswers": [1],
-              "explanation": "Tu sei di Roma ? (di + ville)."
+              "question": "Tu sei di ___ ? (ville)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Intonation : statement → question en italien souvent",
-              "options": ["même mots + ?", "subjonctif", "passé", "pluriel"],
               "correctAnswers": [0],
-              "explanation": "Sei Marco ? avec intonation/point d'interrogation."
+              "explanation": "Sei Marco ? avec intonation/point d'interrogation.",
+              "id": "q8",
+              "options": ["même mots + ?", "subjonctif", "passé", "pluriel"],
+              "question": "Intonation : statement → question en italien souvent",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Es-tu… ? » familier :",
-              "options": ["Sono…?", "Sei…?", "È…?", "Il…?"],
               "correctAnswers": [1],
-              "explanation": "Sei… ?"
+              "explanation": "Sei… ?",
+              "id": "q9",
+              "options": ["Sono…?", "Sei…?", "È…?", "Il…?"],
+              "question": "« Es-tu… ? » familier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Sei amico ?",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Question correcte :",
               "options": [
                 "Tu sono amico?",
                 "Sei amico?",
                 "Il sei amico?",
                 "Un sei amico?"
               ],
-              "correctAnswers": [1],
-              "explanation": "Sei amico ?"
+              "question": "Question correcte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Questions simples avec sei"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision des phrases",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes de essere (6e) :",
-              "options": ["sono", "sei", "è", "subjunctif"],
               "correctAnswers": [0, 1],
-              "explanation": "Sono, sei, è au présent ; pas de subjonctif ici."
+              "explanation": "Sono, sei, è au présent ; pas de subjonctif ici.",
+              "id": "q1",
+              "options": ["sono", "sei", "è", "subjunctif"],
+              "question": "Formes de essere (6e) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Io sono, tu sei, lui è.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Io ___ ; Tu ___ ; Lui ___",
               "options": [
                 "sono / sei / è",
                 "sei / sono / è",
                 "sono / sono / sei",
                 "il / la / un"
               ],
-              "correctAnswers": [0],
-              "explanation": "Io sono, tu sei, lui è."
+              "question": "Io ___ ; Tu ___ ; Lui ___",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Il ragazzo è alto.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase avec il :",
               "options": [
                 "Il ragazzo sono alto",
                 "Il ragazzo è alto",
                 "Il ragazzo sei alto",
                 "La ragazzo è alto"
               ],
-              "correctAnswers": [1],
-              "explanation": "Il ragazzo è alto."
+              "question": "Phrase avec il :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La ragazza è simpatica.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase avec la :",
               "options": [
                 "La ragazza è simpatica",
                 "La ragazza sono simpatica",
                 "Il ragazza è simpatica",
                 "La ragazza sei simpatica"
               ],
-              "correctAnswers": [0],
-              "explanation": "La ragazza è simpatica."
+              "question": "Phrase avec la :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Una ragazza.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "un/una dans : Io sono ___ ragazza.",
               "options": ["un", "una", "il", "i"],
-              "correctAnswers": [1],
-              "explanation": "Una ragazza."
+              "question": "un/una dans : Io sono ___ ragazza.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "I libri sono nuovi.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "i/le : ___ libri sono nuovi.",
               "options": ["Il", "I", "La", "Un"],
-              "correctAnswers": [1],
-              "explanation": "I libri sono nuovi."
+              "question": "i/le : ___ libri sono nuovi.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Pluriel : sono.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le case ___ vecchie.",
               "options": ["è", "sono", "sei", "il"],
-              "correctAnswers": [1],
-              "explanation": "Pluriel : sono."
+              "question": "Le case ___ vecchie.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Sei Marco ? (tu es).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Question : ___ Marco?",
               "options": ["Sono", "Sei", "È", "Il"],
-              "correctAnswers": [1],
-              "explanation": "Sei Marco ? (tu es)."
+              "question": "Question : ___ Marco?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Io sono una studentessa.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Affirmation : Io ___ una studentessa.",
               "options": ["sei", "sono", "è", "una"],
-              "correctAnswers": [1],
-              "explanation": "Io sono una studentessa."
+              "question": "Affirmation : Io ___ una studentessa.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Loro sono i ragazzi est correct. Les autres accords sont faux.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Quelle phrase est correcte ?",
               "options": [
                 "Tu sono il ragazzo",
                 "Io sei la ragazza",
                 "Loro sono i ragazzi",
                 "Le ragazze è"
               ],
-              "correctAnswers": [2],
-              "explanation": "Loro sono i ragazzi est correct. Les autres accords sont faux."
+              "question": "Quelle phrase est correcte ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision des phrases"
         }
-      ]
+      ],
+      "title": "Phrases simples"
     }
-  ]
+  ],
+  "year": "6e"
 }

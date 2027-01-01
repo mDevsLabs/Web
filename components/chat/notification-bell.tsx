@@ -80,10 +80,16 @@ function NotificationIcon({ type }: { type: string }) {
       return <Megaphone className="size-4" />;
     case "project_created":
       return <Folder className="size-4" />;
+    case "project_invited":
+      return <UserPlus className="size-4 text-info" />;
     case "project_member_joined":
       return <UserPlus className="size-4" />;
     case "planning_task_completed":
+    case "may_task_completed":
       return <CalendarClock className="size-4 text-success" />;
+    case "planning_task_failed":
+    case "may_task_failed":
+      return <AlertTriangle className="size-4 text-destructive" />;
     case "quota_warning":
       return <AlertTriangle className="size-4 text-warning" />;
     // Types Agent : 6 lignes plutôt qu'un repli sur la cloche, sinon les

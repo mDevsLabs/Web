@@ -1,13 +1,14 @@
 import "server-only";
 
 import bcrypt from "bcryptjs";
-import { checkPasswordPolicy } from "@/auth-password-policy";
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
 import {
   generateVerificationCode,
   verifyVerificationCode,
 } from "@/lib/auth/verification";
+import { revokeAllCliSessionsAfterAccountChange } from "@/lib/code/cli-session-service";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { sendVerificationEmail } from "@/lib/site/email";
 import { trySignRefreshedToken } from "./session";
@@ -45,7 +46,8 @@ export async function updateUserProfile(params: {
 }): Promise<AuthActionResult> {
   await dbReady();
   const sql = getRawClient();
-  if (!sql) return { error: "Base de données indisponible.", success: false };
+  if (!sql)
+    return { error: "Service momentanément indisponible.", success: false };
 
   const {
     username,
@@ -58,34 +60,60 @@ export async function updateUserProfile(params: {
     auto_logout_minutes: autoLogoutMinutes,
   } = params.body;
 
-  if (!currentPassword) {
-    return {
-      error:
-        "Le mot de passe actuel est obligatoire pour modifier vos informations.",
-      success: false,
-    };
+  type ProfileUserRow = {
+    email: string | null;
+    password_hash: string | null;
+    pg_current_valid?: boolean | null;
+    username: string | null;
+  };
+  let currentUser: ProfileUserRow[];
+  try {
+    currentUser = await sql<ProfileUserRow[]>`
+      SELECT email, password_hash, username,
+             CASE
+               WHEN password_hash IS NOT NULL
+                 AND ${Boolean(currentPassword)}::boolean
+                 AND password_hash LIKE '$2a$%'
+               THEN password_hash = crypt(${currentPassword ?? ""}, password_hash)
+               ELSE NULL
+             END AS pg_current_valid
+      FROM users WHERE id::text = ${params.userId}::text LIMIT 1
+    `;
+  } catch (err) {
+    const code =
+      (err as { code?: string; cause?: { code?: string } })?.code ??
+      (err as { cause?: { code?: string } })?.cause?.code;
+    if (code !== "42883") {
+      throw err;
+    }
+    currentUser = await sql<ProfileUserRow[]>`
+      SELECT email, password_hash, username FROM users WHERE id::text = ${params.userId}::text LIMIT 1
+    `;
   }
-
-  const currentUser = await sql<
-    {
-      email: string | null;
-      password_hash: string | null;
-      username: string | null;
-    }[]
-  >`
-    SELECT email, password_hash, username FROM users WHERE id::text = ${params.userId}::text LIMIT 1
-  `;
   if (currentUser.length === 0) {
     return { error: "Utilisateur introuvable.", success: false };
   }
 
-  // Un compte sans mot de passe local (hash NULL) faisait planter bcrypt.
-  const storedHash = currentUser[0].password_hash;
-  const passMatch = storedHash
-    ? await bcrypt.compare(currentPassword, storedHash)
-    : false;
-  if (!passMatch) {
-    return { error: "Le mot de passe actuel est incorrect.", success: false };
+  // Un compte créé via OAuth peut ne pas avoir de mot de passe local (`NULL`).
+  // Tant qu'il n'en possède pas, la session stricte (`requireSensitiveUser`)
+  // autorise la mise à jour du profil et la création d'un premier mot de passe.
+  // Dès qu'un hash existe, le mot de passe actuel redevient obligatoire.
+  const storedHash = currentUser[0].password_hash?.trim() || null;
+  if (storedHash) {
+    if (!currentPassword) {
+      return {
+        error:
+          "Le mot de passe actuel est obligatoire pour modifier vos informations.",
+        success: false,
+      };
+    }
+    const passMatch =
+      typeof currentUser[0].pg_current_valid === "boolean"
+        ? currentUser[0].pg_current_valid
+        : await bcrypt.compare(currentPassword, storedHash);
+    if (!passMatch) {
+      return { error: "Le mot de passe actuel est incorrect.", success: false };
+    }
   }
 
   // Valeurs validées, écrites en une seule fois en fin de fonction.
@@ -180,7 +208,19 @@ export async function updateUserProfile(params: {
         success: false,
       };
     }
-    newHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+    // Hachage bcrypt déporté sur PostgreSQL (`pgcrypto`) avec repli bcryptjs.
+    try {
+      const pgHashRows = await sql<{ hash: string | null }[]>`
+        SELECT crypt(${password}, gen_salt('bf', ${BCRYPT_ROUNDS})) AS hash
+      `;
+      const pgHash = pgHashRows[0]?.hash;
+      newHash =
+        typeof pgHash === "string" && pgHash.startsWith("$2")
+          ? pgHash
+          : await bcrypt.hash(password, BCRYPT_ROUNDS);
+    } catch {
+      newHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+    }
   }
 
   // Toutes les validations sont passées : l'écriture ci-dessous est unique et
@@ -234,6 +274,7 @@ export async function updateUserProfile(params: {
   let refreshedToken: string | undefined;
   if (newHash || usernameChanged) {
     const nextVersion = await bumpAccountTokenVersion(params.userId);
+    await revokeAllCliSessionsAfterAccountChange(params.userId);
     if (nextVersion !== null) {
       const refreshed = await sql<
         {
@@ -307,7 +348,7 @@ export async function confirmUserEmailChange(params: {
   await dbReady();
   const sql = getRawClient();
   if (!sql) {
-    return { error: "Base de données indisponible.", success: false };
+    return { error: "Service momentanément indisponible.", success: false };
   }
 
   const cleanEmail = params.email.trim().toLowerCase();
@@ -369,6 +410,7 @@ export async function confirmUserEmailChange(params: {
   // publie la révocation Redis) puis on rend un jeton neuf au seul porteur
   // courant, qui reste connecté.
   const nextVersion = await bumpAccountTokenVersion(params.userId);
+  await revokeAllCliSessionsAfterAccountChange(params.userId);
   let refreshedToken: string | undefined;
   if (nextVersion !== null) {
     const rows = await sql<

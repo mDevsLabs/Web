@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/mai-ui",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -397,7 +397,6 @@
     "@kobalte/core": "catalog:",
     "@mdevs/icons": "workspace:*",
     "@mdevs/mai-util": "workspace:*",
-    "@mdevs/ui": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@pierre/highlights": "catalog:",
     "@solid-primitives/event-listener": "catalog:",
@@ -406,7 +405,6 @@
     "katex": "0.19.1",
     "knobs": "npm:@kitlangton/knobs@0.4.0-next.22",
     "marked": "catalog:",
-    "solid-list": "catalog:",
     "solid-sonner": "catalog:"
   },
   "peerDependencies": {

@@ -17,6 +17,7 @@ import {
   GlobeIcon,
   HomeIcon,
   ImageIcon,
+  LayersIcon,
   LightbulbIcon,
   ListChecksIcon,
   ListIcon,
@@ -33,9 +34,19 @@ import {
   XIcon,
   ZapIcon,
 } from "@mdevs/icons";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { BotGlyph } from "@/components/agents/bot-avatar";
+import {
+  CommandPopoverShell,
+  HighlightMatch,
+} from "@/components/chat/command-popover-shell";
+import {
+  resolveSlashCommandGroup,
+  SLASH_GROUP_LABELS,
+  SLASH_GROUP_ORDER,
+  type SlashGroupId,
+} from "@/lib/chat/slash-command-groups";
 import { AGENT_EXCLUDED_SLASH_ACTIONS } from "@/lib/chat/slash-command-outcomes";
 import type { SlashCommand } from "@/lib/chat/slash-commands-types";
 import type { CustomCommand } from "@/lib/db/schema";
@@ -67,6 +78,14 @@ export const slashCommands: SlashCommand[] = [
     name: "clear",
   },
   {
+    action: "compact",
+    aliases: ["compacter"],
+    description:
+      "Compacter le contexte de la conversation (conserve vos messages visibles)",
+    icon: <LayersIcon className="size-3.5" />,
+    name: "compact",
+  },
+  {
     action: "rename",
     description: "Renommer la conversation en cours",
     icon: <PenLineIcon className="size-3.5" />,
@@ -80,11 +99,10 @@ export const slashCommands: SlashCommand[] = [
   },
   {
     action: "bots",
-    // `agents`, `agent` et `ia-agents` restent des alias : ils étaient les
-    // déclencheurs de l'ancienne entrée, et les faire disparaître casserait les
-    // habitudes prises sans rien gagner — le menu n'affiche que `name`.
-    aliases: ["bot", "agents", "agent", "ia-agents"],
-    description: "Ouvrir le menu de choix des bots",
+    // `agents`, `agent`, `modeles-agents` et `ia-agents` restent des alias pour
+    // conserver les habitudes prises.
+    aliases: ["bot", "agents", "agent", "ia-agents", "modeles-agents"],
+    description: "Ouvrir le menu de choix des modèles d'agents",
     icon: <BotGlyph className="size-3.5" />,
     name: "bots",
   },
@@ -125,14 +143,15 @@ export const slashCommands: SlashCommand[] = [
     action: "tasks",
     aliases: ["taches", "plan", "todo"],
     description:
-      "Plan de tâches : Agent concevra un plan et une liste de tâches avant d'agir (one-shot)",
+      "Plan de tâches : Agent concevra un plan et une liste de tâches avant d'agir (une seule fois)",
     icon: <ListChecksIcon className="size-3.5" />,
     name: "taches",
   },
   {
     action: "tool-image",
     aliases: ["image", "images", "generate"],
-    description: "Activer génération d'image (one-shot, fortement recommandé)",
+    description:
+      "Activer génération d'image (une seule fois, fortement recommandé)",
     icon: <ImageIcon className="size-3.5" />,
     name: "image",
   },
@@ -140,42 +159,42 @@ export const slashCommands: SlashCommand[] = [
     action: "tool-audio",
     aliases: ["audio", "son", "voice", "speech", "tts", "voix"],
     description:
-      "Activer génération audio & voix (one-shot, fortement recommandé)",
+      "Activer génération audio & voix (une seule fois, fortement recommandé)",
     icon: <Volume2Icon className="size-3.5" />,
     name: "audio",
   },
   {
     action: "tool-web",
     aliases: ["web", "recherche-web", "search-web"],
-    description: "Activer recherche Web en temps réel (one-shot)",
+    description: "Activer recherche Web en temps réel (une seule fois)",
     icon: <GlobeIcon className="size-3.5" />,
     name: "web",
   },
   {
     action: "tool-code",
     aliases: ["code", "execute", "run"],
-    description: "Activer exécution de code Pyodide (one-shot)",
+    description: "Activer exécution de code Pyodide (une seule fois)",
     icon: <Code2Icon className="size-3.5" />,
     name: "code",
   },
   {
     action: "tool-weather",
     aliases: ["weather", "meteo"],
-    description: "Activer outil météo (one-shot)",
+    description: "Activer outil météo (une seule fois)",
     icon: <CloudSunIcon className="size-3.5" />,
     name: "weather",
   },
   {
     action: "tool-doc",
     aliases: ["doc", "document"],
-    description: "Activer création/édition de documents (one-shot)",
+    description: "Activer création/édition de documents (une seule fois)",
     icon: <FileTextIcon className="size-3.5" />,
     name: "doc",
   },
   {
     action: "tool-suggest",
     aliases: ["suggest", "suggestion"],
-    description: "Activer suggestions d'amélioration (one-shot)",
+    description: "Activer suggestions d'amélioration (une seule fois)",
     icon: <LightbulbIcon className="size-3.5" />,
     name: "suggest",
   },
@@ -191,14 +210,14 @@ export const slashCommands: SlashCommand[] = [
     action: "tool-time",
     aliases: ["time", "date", "heure", "horloge", "fuseau", "timezone"],
     description:
-      "Activer date/heure, fuseaux horaires, calculs sur dates (one-shot)",
+      "Activer date/heure, fuseaux horaires, calculs sur dates (une seule fois)",
     icon: <CalendarIcon className="size-3.5" />,
     name: "time",
   },
   {
     action: "tool-note",
     aliases: ["note", "memo", "mémo"],
-    description: "Activer création de note téléchargeable (one-shot)",
+    description: "Activer création de note téléchargeable (une seule fois)",
     icon: <NotebookIcon className="size-3.5" />,
     name: "note",
   },
@@ -219,7 +238,8 @@ export const slashCommands: SlashCommand[] = [
   {
     action: "tool-chart",
     aliases: ["chart", "graphique", "diagramme", "plot"],
-    description: "Activer le générateur de graphiques interactifs (one-shot)",
+    description:
+      "Activer le générateur de graphiques interactifs (une seule fois)",
     icon: <BarChart3Icon className="size-3.5" />,
     name: "chart",
   },
@@ -227,14 +247,14 @@ export const slashCommands: SlashCommand[] = [
     action: "tool-memory",
     aliases: ["memory", "memoire", "souvenir"],
     description:
-      "Activer l'outil de gestion de la mémoire utilisateur (one-shot)",
+      "Activer l'outil de gestion de la mémoire utilisateur (une seule fois)",
     icon: <BrainIcon className="size-3.5" />,
     name: "memory",
   },
   {
     action: "tool-qr",
     aliases: ["qr", "qrcode"],
-    description: "Activer le générateur de QR Code (one-shot)",
+    description: "Activer le générateur de QR Code (une seule fois)",
     icon: <QrCodeIcon className="size-3.5" />,
     name: "qr",
   },
@@ -262,7 +282,7 @@ export const slashCommands: SlashCommand[] = [
   },
   {
     action: "theme",
-    description: "Toggle dark/light mode",
+    description: "Basculer entre le thème clair et le thème sombre",
     icon: <PaletteIcon className="size-3.5" />,
     name: "theme",
   },
@@ -296,6 +316,7 @@ function SlashCommandMenuItem({
   id,
   index,
   onSelect,
+  query,
   selectedIndex,
   supportsTools = true,
 }: {
@@ -303,6 +324,7 @@ function SlashCommandMenuItem({
   id?: string;
   index: number;
   onSelect: (command: SlashCommand) => void;
+  query: string;
   selectedIndex: number;
   supportsTools?: boolean;
 }) {
@@ -312,7 +334,7 @@ function SlashCommandMenuItem({
   const handleClick = useCallback(() => {
     if (isDisabled) {
       toast.warning(
-        "Ce modèle ne prend pas en charge les outils (tools). Cette commande est indisponible pour ce modèle."
+        "Ce modèle ne prend pas en charge les outils. Cette commande est indisponible pour ce modèle."
       );
       return;
     }
@@ -345,16 +367,20 @@ function SlashCommandMenuItem({
       role="option"
       type="button"
     >
-      <div className="flex size-6 shrink-0 items-center justify-center text-muted-foreground/60">
+      <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/40 bg-background text-muted-foreground">
         {cmd.icon}
       </div>
-      <span className="font-mono text-[13px] text-foreground">/{cmd.name}</span>
-      <span className="text-[12px] text-muted-foreground/50">
-        {cmd.description}
-      </span>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate font-mono text-[13px] font-medium text-foreground">
+          /<HighlightMatch query={query} text={cmd.name} />
+        </span>
+        <span className="truncate text-[11px] text-muted-foreground">
+          <HighlightMatch query={query} text={cmd.description} />
+        </span>
+      </div>
       {isDisabled ? (
         <span className="ml-auto text-[9px] bg-destructive/10 text-destructive font-semibold px-1.5 py-0.2 rounded">
-          Sans tools
+          Sans outils
         </span>
       ) : cmd.action === "custom" ? (
         <span className="ml-auto text-[9px] bg-primary/10 text-primary font-semibold px-1.5 py-0.5 rounded shrink-0">
@@ -469,7 +495,37 @@ export function SlashCommandMenu({
   customCommands = [],
 }: SlashCommandMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
-  const filtered = getFilteredSlashCommands(query, context, customCommands);
+  const [activeGroup, setActiveGroup] = useState<SlashGroupId>("all");
+  const allFiltered = useMemo(
+    () => getFilteredSlashCommands(query, context, customCommands),
+    [query, context, customCommands]
+  );
+
+  const tabs = useMemo(() => {
+    const counts = new Map<SlashGroupId, number>();
+    for (const cmd of allFiltered) {
+      const g = resolveSlashCommandGroup(cmd.action);
+      counts.set(g, (counts.get(g) ?? 0) + 1);
+    }
+    return [
+      { count: allFiltered.length, id: "all", label: SLASH_GROUP_LABELS.all },
+      ...SLASH_GROUP_ORDER.filter((g) => (counts.get(g) ?? 0) > 0).map((g) => ({
+        count: counts.get(g) ?? 0,
+        id: g,
+        label: SLASH_GROUP_LABELS[g],
+      })),
+    ];
+  }, [allFiltered]);
+
+  const filtered = useMemo(
+    () =>
+      activeGroup === "all"
+        ? allFiltered
+        : allFiltered.filter(
+            (cmd) => resolveSlashCommandGroup(cmd.action) === activeGroup
+          ),
+    [allFiltered, activeGroup]
+  );
 
   const selectedOptionId = filtered[selectedIndex]
     ? `${id}-option-${selectedIndex}`
@@ -485,37 +541,33 @@ export function SlashCommandMenu({
     }
   }, [selectedOptionId]);
 
-  if (filtered.length === 0) {
+  if (allFiltered.length === 0) {
     return null;
   }
 
   return (
-    <div
-      aria-label="Commandes slash"
-      className="absolute bottom-full left-0 right-0 z-50 mb-3 overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-zinc-900 text-foreground shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
+    <CommandPopoverShell
+      activeTab={activeGroup}
+      ariaLabel="Commandes slash"
+      countLabel={`${filtered.length} commande${filtered.length > 1 ? "s" : ""}`}
       id={id}
-      ref={menuRef}
-      role="listbox"
+      onTabChange={(tabId) => setActiveGroup(tabId as SlashGroupId)}
+      shellRef={menuRef}
+      tabs={tabs}
+      title="Commandes (/)"
     >
-      <div className="px-4 py-2.5 bg-muted/40 border-b border-border/40 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
-        <span>Commandes (/)</span>
-        <span className="text-[10px] normal-case tracking-normal font-normal text-muted-foreground/70">
-          {filtered.length} commande(s)
-        </span>
-      </div>
-      <div className="max-h-64 overflow-y-auto pb-1 no-scrollbar">
-        {filtered.map((cmd, index) => (
-          <SlashCommandMenuItem
-            cmd={cmd}
-            id={`${id}-option-${index}`}
-            index={index}
-            key={`${cmd.action}-${cmd.name}`}
-            onSelect={onSelect}
-            selectedIndex={selectedIndex}
-            supportsTools={supportsTools}
-          />
-        ))}
-      </div>
-    </div>
+      {filtered.map((cmd, index) => (
+        <SlashCommandMenuItem
+          cmd={cmd}
+          id={`${id}-option-${index}`}
+          index={index}
+          key={`${cmd.action}-${cmd.name}`}
+          onSelect={onSelect}
+          query={query}
+          selectedIndex={selectedIndex}
+          supportsTools={supportsTools}
+        />
+      ))}
+    </CommandPopoverShell>
   );
 }

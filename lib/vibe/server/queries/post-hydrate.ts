@@ -230,8 +230,10 @@ export async function attachPollsAndCollabs(
   posts: any[],
   currentUserId: number | null
 ): Promise<void> {
-  await attachPolls(posts, currentUserId).catch(() => {});
-  await attachCollaborators(posts).catch(() => {});
+  await Promise.all([
+    attachPolls(posts, currentUserId).catch(() => {}),
+    attachCollaborators(posts).catch(() => {}),
+  ]);
 }
 
 export async function attachBookRefs(

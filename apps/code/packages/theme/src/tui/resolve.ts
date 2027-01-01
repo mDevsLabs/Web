@@ -1,4 +1,5 @@
 import { RGBA } from "@opentui/core"
+import { isRgbaLike } from "./rgba.js"
 import { Schema } from "effect"
 import { expandTheme, mergeTheme } from "./expand.js"
 import { ActionState, ActionVariant, HueStep, SurfaceName, ThemeDefinition, ThemeDocument } from "./schema.js"
@@ -242,7 +243,7 @@ function createResolver(source: Record<string, unknown>) {
   const cache = new Map<string, RGBA>()
 
   function resolve(value: unknown, path: string, stack: string[] = []): unknown {
-    if (value instanceof RGBA) return value
+    if (isRgbaLike(value)) return value
     if (typeof value === "string") return resolveColor(value, path, stack)
     if (typeof value === "number") return value
     if (!isRecord(value)) throw new Error(`Invalid theme value at "${path}"`)
@@ -260,7 +261,7 @@ function createResolver(source: Record<string, unknown>) {
     if (hit) return hit
     if (stack.includes(target)) throw new Error(`Circular theme reference: ${[...stack, target].join(" -> ")}`)
     const result = resolve(readColor(source, target), target, [...stack, target])
-    if (!(result instanceof RGBA)) throw new Error(`Theme reference "${value}" at "${path}" is not a color`)
+    if (!isRgbaLike(result)) throw new Error(`Theme reference "${value}" at "${path}" is not a color`)
     cache.set(target, result)
     return result
   }
@@ -295,5 +296,5 @@ function isHex(value: string) {
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value) && !(value instanceof RGBA)
+  return typeof value === "object" && value !== null && !Array.isArray(value) && !isRgbaLike(value)
 }

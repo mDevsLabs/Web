@@ -52,13 +52,13 @@ export const AppearanceSettingsSection: React.FC<
               <span>Apparence & Thème</span>
             </div>
             <span className="text-[10px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded-full uppercase">
-              Par défaut : Clair
+              Synchronisé mAI
             </span>
           </div>
 
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Choisissez l’affichage qui vous convient le mieux. Le thème clair
-            est défini par défaut, ou optez pour le thème système ou sombre.
+            Vibe suit automatiquement le thème de mAI Web. Toute modification
+            ici s&apos;applique à l&apos;ensemble de votre espace mAI.
           </p>
 
           <div className="grid grid-cols-3 gap-2.5">

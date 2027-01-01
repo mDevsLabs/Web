@@ -235,7 +235,7 @@ export function TerminalPane(props: {
       }
       if (message.type !== "attached") return
       if (message.inputProtocol !== 1) {
-        setFailure("Persistent terminal server is out of date; restart mAI Code")
+        setFailure("Persistent terminal server is out of date; restart mAICLI")
         next.close()
         return
       }
@@ -247,7 +247,7 @@ export function TerminalPane(props: {
       if (disposed) return
       const focused = terminal?.focused
       terminal = undefined
-      setFailure("Terminal connection failed")
+      setFailure("Échec de la connexion au terminal")
       if (focused) props.onDisconnect?.()
     })
     next.addEventListener("close", () => {

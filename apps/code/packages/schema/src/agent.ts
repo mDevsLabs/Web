@@ -53,11 +53,20 @@ export const Info = Schema.Struct({
           request: { settings: {}, headers: {}, body: {} },
           mode: "primary",
           hidden: false,
+          // Sécurité : une action qui modifie le disque ou exécute un
+          // programme n'est JAMAIS autorisée par défaut. Le `* ask` est placé
+          // en premier pour que les `allow` ciblés qui suivent gagnent
+          // (`findLast`), sans jamais rouvrir shell/edit/external_directory.
           permissions: [
-            { action: "*", resource: "*", effect: "allow" },
+            { action: "*", resource: "*", effect: "ask" },
+            { action: "read", resource: "*", effect: "allow" },
             { action: "read", resource: "*.env", effect: "ask" },
             { action: "read", resource: "*.env.*", effect: "ask" },
             { action: "read", resource: "*.env.example", effect: "allow" },
+            { action: "glob", resource: "*", effect: "allow" },
+            { action: "grep", resource: "*", effect: "allow" },
+            { action: "webfetch", resource: "*", effect: "allow" },
+            { action: "websearch", resource: "*", effect: "allow" },
           ],
         }) satisfies Info,
     })),

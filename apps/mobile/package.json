@@ -1,11 +1,11 @@
 {
   "name": "@mdevs/mobile",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "description": "mAI Mobile – WebView Capacitor pour https://mai-officiel.vercel.app (Android/iOS non signés)",
   "private": true,
-  "packageManager": "pnpm@10.32.1",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
-    "node": ">=24"
+    "node": "^24.22.3"
   },
   "scripts": {
     "dev": "cap sync && node scripts/sync-native.mjs",
@@ -15,20 +15,21 @@
     "sync": "cap sync && node scripts/sync-native.mjs",
     "add:android": "cap add android && cap sync android && node scripts/sync-native.mjs",
     "add:ios": "cap add ios && cap sync ios && node scripts/sync-native.mjs",
-    "build:android": "cap sync android && node scripts/sync-native.mjs && cd android && ./gradlew assembleDebug --no-daemon",
-    "build:android:release": "cap sync android && node scripts/sync-native.mjs && cd android && ./gradlew assembleRelease --no-daemon -Pandroid.injected.signing.store.file=\"\" -Pandroid.injected.signing.store.password=\"\" -Pandroid.injected.signing.key.alias=\"\" -Pandroid.injected.signing.key.password=\"\"",
-    "build:ios": "cap sync ios && node scripts/sync-native.mjs && sh -c 'if [ -d ios/App/App.xcworkspace ]; then T=\"-workspace ios/App/App.xcworkspace\"; else T=\"-project ios/App/App.xcodeproj\"; fi; xcodebuild archive $T -scheme App -configuration Release -archivePath ios/App/build/App.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=\"\" CODE_SIGNING_INJECT_BASE_ENTITLEMENTS=NO'"
+    "build:android": "echo 'ATTENTION: build DEBUG non signé (debuggable=true)' && cap sync android && node scripts/sync-native.mjs && cd android && ./gradlew assembleDebug --no-daemon",
+    "build:android:release": "cap sync android && node scripts/sync-native.mjs && node -e \"const req=['ANDROID_KEYSTORE_PATH','ANDROID_KEYSTORE_PASSWORD','ANDROID_KEY_ALIAS','ANDROID_KEY_PASSWORD']; const miss=req.filter(k=>!process.env[k]); if(miss.length && process.env.MAI_ALLOW_UNSIGNED!=='1'){console.error('Signature Android requise (secrets manquants: '+miss.join(', ')+'). Exportez MAI_ALLOW_UNSIGNED=1 pour un build explicitement NON SIGNÉ.'); process.exit(1);} if(miss.length){console.warn('ATTENTION: APK/AAB release produit NON SIGNÉ.');}\" && cd android && ./gradlew assembleRelease --no-daemon",
+    "build:ios": "node -e \"if(!process.env.APPLE_TEAM_ID && process.env.MAI_ALLOW_UNSIGNED!=='1'){console.error('Signature iOS requise (APPLE_TEAM_ID manquant). Exportez MAI_ALLOW_UNSIGNED=1 pour un archive explicitement NON SIGNÉ.'); process.exit(1);}\" && cap sync ios && node scripts/sync-native.mjs && sh -c 'if [ -d ios/App/App.xcworkspace ]; then T=\"-workspace ios/App/App.xcworkspace\"; else T=\"-project ios/App/App.xcodeproj\"; fi; xcodebuild archive $T -scheme App -configuration Release -archivePath ios/App/build/App.xcarchive'"
   },
   "dependencies": {
-    "@capacitor/android": "^9.2.0",
-    "@capacitor/core": "^9.2.0",
-    "@capacitor/ios": "^9.2.0",
-    "@capacitor/splash-screen": "^9.0.2",
-    "@capacitor/status-bar": "^9.0.2"
+    "@capacitor/android": "catalog:",
+    "@capacitor/core": "catalog:",
+    "@capacitor/ios": "catalog:",
+    "@capacitor/push-notifications": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0",
-    "@types/node": "^26.6.12",
+    "@capacitor/cli": "catalog:",
+    "@types/node": "catalog:",
     "typescript": "~7.0.2"
   }
 }

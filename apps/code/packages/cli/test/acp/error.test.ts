@@ -33,7 +33,7 @@ describe("acp error boundary over the wire", () => {
       })
       const unavailable = {
         code: -32603,
-        message: "Internal error: Le serveur mAI Code est indisponible",
+        message: "Internal error: Le serveur mAICLI est indisponible",
         data: { errorName: "ServerUnavailable" },
       }
 

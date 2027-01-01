@@ -82,20 +82,44 @@ export function PwaHost() {
     window.addEventListener("appinstalled", onAppInstalled);
 
     if ("serviceWorker" in navigator) {
-      const register = () => {
-        const html = document.documentElement;
-        if (html.dataset.veille === "true") {
-          return;
-        }
-        navigator.serviceWorker
-          .register("/sw.js", { scope: "/", updateViaCache: "none" })
-          .catch(() => undefined);
-      };
+      if (process.env.NODE_ENV === "production") {
+        const register = () => {
+          const html = document.documentElement;
+          if (html.dataset.veille === "true") {
+            return;
+          }
+          navigator.serviceWorker
+            .register("/sw.js", { scope: "/", updateViaCache: "none" })
+            .catch(() => undefined);
+        };
 
-      if (document.readyState === "complete") {
-        register();
+        if (document.readyState === "complete") {
+          register();
+        } else {
+          window.addEventListener("load", register, { once: true });
+        }
       } else {
-        window.addEventListener("load", register, { once: true });
+        // En développement, ne jamais enregistrer le SW : un cache-first sur
+        // `/_next/static/` sert des chunks Turbopack périmés dont les fabriques
+        // de modules (`data:<hash>` des Server Actions) n'existent plus.
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((registrations) =>
+            Promise.all(registrations.map((reg) => reg.unregister()))
+          )
+          .catch(() => undefined);
+        if ("caches" in window) {
+          caches
+            .keys()
+            .then((keys) =>
+              Promise.all(
+                keys
+                  .filter((key) => key.startsWith("mai-static-"))
+                  .map((key) => caches.delete(key))
+              )
+            )
+            .catch(() => undefined);
+        }
       }
     }
 

@@ -30,10 +30,13 @@ export function AgentDeleteDialog({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Supprimer ce bot ?</AlertDialogTitle>
+          <AlertDialogTitle>
+            Supprimer ce modèle d&apos;agent ?
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            Êtes-vous sûr de vouloir supprimer définitivement le bot "
-            {agentToDelete?.name}" ? Cette action est irréversible.
+            Êtes-vous sûr de vouloir supprimer définitivement le modèle
+            d&apos;agent "{agentToDelete?.name}" ? Cette action est
+            irréversible.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

@@ -23,6 +23,11 @@ import {
   VIBE_NOTIFICATION_DEFAULTS,
   type VibeNotificationPreferences,
 } from "@/lib/notifications/vibe-preferences";
+import {
+  dispatchNotificationPermissionChanged,
+  NOTIFICATION_PERMISSION_EVENT,
+  requestBrowserNotificationPermission,
+} from "@/lib/notifications/web-push-client";
 import { fetcher } from "@/lib/utils";
 import { ApiService } from "@/lib/vibe/services/api";
 
@@ -67,6 +72,7 @@ type MaiNotificationPreferences = {
   mcpCreated: boolean;
   news: boolean;
   planningTaskCompleted: boolean;
+  planningTaskFailed: boolean;
   projectCreated: boolean;
   quotaWarning: boolean;
 };
@@ -81,6 +87,7 @@ const MAI_DEFAULTS: MaiNotificationPreferences = {
   mcpCreated: true,
   news: true,
   planningTaskCompleted: true,
+  planningTaskFailed: true,
   projectCreated: true,
   quotaWarning: true,
 };
@@ -170,6 +177,7 @@ export function NotificationsTab() {
       mcpCreated: lu("mcpCreated", true),
       news: lu("news", true),
       planningTaskCompleted: lu("planningTaskCompleted", true),
+      planningTaskFailed: lu("planningTaskFailed", true),
       projectCreated: lu("projectCreated", true),
       quotaWarning: lu("quotaWarning", true),
     });
@@ -192,53 +200,57 @@ export function NotificationsTab() {
   }, [vibeSettingsData]);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && "Notification" in window) {
-      setBrowserPerm(Notification.permission);
-    } else {
-      setBrowserPerm("unsupported");
-    }
-  }, []);
-
-  useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      !("Notification" in window) ||
-      !navigator.permissions?.query
-    ) {
+    if (typeof window === "undefined") {
       return;
     }
-    let permStatus: PermissionStatus | null = null;
-    const syncPerm = () => setBrowserPerm(Notification.permission);
-    navigator.permissions
-      .query({ name: "notifications" as PermissionName })
-      .then((p) => {
-        permStatus = p;
-        syncPerm();
-        p.addEventListener("change", syncPerm);
-      })
-      .catch(() => {});
-    const onFocus = () => {
+    const syncPerm = () => {
       if ("Notification" in window) {
         setBrowserPerm(Notification.permission);
+      } else {
+        setBrowserPerm("unsupported");
       }
     };
-    window.addEventListener("focus", onFocus);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        syncPerm();
+      }
+    };
+    syncPerm();
+
+    let permStatus: PermissionStatus | null = null;
+    if (navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: "notifications" as PermissionName })
+        .then((p) => {
+          permStatus = p;
+          syncPerm();
+          p.addEventListener("change", syncPerm);
+        })
+        .catch(() => {});
+    }
+
+    window.addEventListener("focus", syncPerm);
+    window.addEventListener(NOTIFICATION_PERMISSION_EVENT, syncPerm);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       permStatus?.removeEventListener("change", syncPerm);
-      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("focus", syncPerm);
+      window.removeEventListener(NOTIFICATION_PERMISSION_EVENT, syncPerm);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
   const handleRequestNotificationPermission = useCallback(async () => {
     if (typeof window === "undefined" || !("Notification" in window)) {
       toast.error(
-        "Les notifications ne sont pas supportées par ce navigateur."
+        "Les notifications ne sont pas prises en charge par ce navigateur."
       );
       return;
     }
     try {
-      const perm = await Notification.requestPermission();
+      const perm = await requestBrowserNotificationPermission();
       setBrowserPerm(perm);
+      dispatchNotificationPermissionChanged();
       if (perm === "granted") {
         toast.success("Permission accordée ! Vous recevrez les notifications.");
         if (!notifEnabled) {
@@ -379,7 +391,7 @@ export function NotificationsTab() {
                     ? "Les notifications sont bloquées. Autorisez-les dans les réglages de votre navigateur."
                     : browserPerm === "unsupported"
                       ? "Ce navigateur ne prend pas en charge les notifications système."
-                      : "Autorisez les notifications pour les recevoir sur cet appareil."}
+                      : "Autorisez les notifications pour les recevoir."}
                 </span>
               </div>
               <button
@@ -516,9 +528,14 @@ export function NotificationsTab() {
               label: "Actualités mAI",
             },
             {
-              desc: "Lorsqu'une tâche de planification automatique se termine avec succès",
+              desc: "Lorsqu'une tâche planifiée mAI ou May se termine avec succès",
               key: "planningTaskCompleted" as const,
-              label: "Tâche planifiée terminée",
+              label: "Tâches planifiées réussies",
+            },
+            {
+              desc: "Lorsqu'une tâche planifiée mAI ou May échoue ou ne peut pas s'exécuter",
+              key: "planningTaskFailed" as const,
+              label: "Échecs de tâches planifiées",
             },
             {
               desc: "Alerte en cas d'atteinte de 90% ou 100% de votre quota mAI",

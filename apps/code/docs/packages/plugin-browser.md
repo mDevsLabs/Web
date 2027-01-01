@@ -41,4 +41,4 @@ bun run pack
 
 ## Voir aussi
 
-- [`gui-plugins.md`](gui-plugins.md), [`plugin.md`](plugin.md)
+- [`plugin.md`](plugin.md)

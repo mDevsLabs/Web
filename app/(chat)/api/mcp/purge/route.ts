@@ -1,3 +1,4 @@
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { getMaiUser } from "@/lib/auth/session";
 import { purgeMcpLogs } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
@@ -13,7 +14,16 @@ export async function POST(request: Request) {
     return new ChatbotError("unauthorized:chat").toResponse();
   }
   const userId = user.id || user.email;
-  const json = await request.json().catch(() => ({}));
+  const bodyResult = await readBoundedJsonBody<{
+    olderThanDays?: unknown;
+    retentionDays?: unknown;
+  }>(request, BODY_LIMITS.SIMPLE_ACTION, {
+    fallbackOnInvalidJson: {},
+  });
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const json = bodyResult.data;
   const raw = json.retentionDays ?? json.olderThanDays ?? 0;
   // `Number("abc")` vaut NaN, et `NaN <= 0` est false : le clamp laissait donc
   // passer NaN jusqu'au paramètre de requête. On refuse tout ce qui n'est pas

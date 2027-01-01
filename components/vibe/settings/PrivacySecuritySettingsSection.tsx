@@ -6,6 +6,9 @@
  */
 
 import { ShieldIcon as Shield } from "@mdevs/icons";
+import { Badge } from "@mdevs/ui/primitives/badge";
+import { Select } from "@mdevs/ui/primitives/select";
+import { Switch } from "@mdevs/ui/primitives/switch";
 import Link from "next/link";
 import type React from "react";
 import useSWR from "swr";
@@ -77,7 +80,7 @@ export const PrivacySecuritySettingsSection: React.FC<
   const totpDescription = totpStatus?.verified
     ? "La double authentification TOTP est activée sur votre compte mAI."
     : totpStatus?.vaultConfigured === false
-      ? "La 2FA TOTP est indisponible tant que le coffre de secrets n'est pas configuré."
+      ? "La 2FA TOTP est momentanément indisponible."
       : "La 2FA TOTP n'est pas encore activée. Vous pouvez la configurer dans les réglages Sécurité mAI.";
 
   return (
@@ -98,15 +101,16 @@ export const PrivacySecuritySettingsSection: React.FC<
               <span className="font-semibold text-white text-xs">
                 Double authentification (2FA TOTP)
               </span>
-              <span
+              <Badge
                 className={
                   totpStatus?.verified
                     ? "text-[10px] bg-white text-black px-2 py-0.5 rounded-full font-bold"
                     : "text-[10px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full font-bold"
                 }
+                tone={totpStatus?.verified ? "success" : "neutral"}
               >
                 {totpLabel}
-              </span>
+              </Badge>
             </div>
             <p className="text-zinc-500 text-[11px] mt-0.5">
               {totpDescription}{" "}
@@ -124,50 +128,43 @@ export const PrivacySecuritySettingsSection: React.FC<
           <label className="text-zinc-400 font-mono uppercase text-[11px]">
             Qui peut vous envoyer des messages privés (DM)
           </label>
-          <select
+          <Select
             className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
             onChange={(e) => setAllowDms(e.target.value as any)}
+            options={[
+              { label: "Tout le monde", value: "everyone" },
+              { label: "Mes abonnements uniquement", value: "following" },
+              { label: "Personne (DMs désactivés)", value: "nobody" },
+            ]}
             value={allowDms}
-          >
-            <option value="everyone">Tout le monde</option>
-            <option value="following">Mes abonnements uniquement</option>
-            <option value="nobody">Personne (DMs désactivés)</option>
-          </select>
+          />
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-900">
-          <div>
-            <span className="font-semibold text-white">
-              Traduction automatique des messages
-            </span>
-            <p className="text-zinc-500 text-[11px]">
-              Traduit automatiquement les messages privés reçus dans la langue
-              choisie.
-            </p>
-          </div>
-          <input
+        <div className="space-y-1 pt-2 border-t border-zinc-900">
+          <Switch
             checked={dmAutoTranslate}
-            className="w-4 h-4 accent-white cursor-pointer shrink-0"
-            onChange={(e) => setDmAutoTranslate(e.target.checked)}
-            type="checkbox"
+            label="Traduction automatique des messages"
+            onCheckedChange={setDmAutoTranslate}
           />
+          <p className="text-zinc-500 text-[11px] pl-11">
+            Traduit automatiquement les messages privés reçus dans la langue
+            choisie.
+          </p>
         </div>
         {dmAutoTranslate && (
           <div className="space-y-1.5">
             <label className="text-zinc-400 font-mono uppercase text-[11px]">
               Langue de la traduction automatique
             </label>
-            <select
+            <Select
               className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
               onChange={(e) => setDmTranslateLang(e.target.value)}
+              options={TRANSLATION_LANGUAGES.map((l) => ({
+                label: l.label,
+                value: l.code,
+              }))}
               value={dmTranslateLang}
-            >
-              {TRANSLATION_LANGUAGES.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.label}
-                </option>
-              ))}
-            </select>
+            />
           </div>
         )}
 
@@ -175,54 +172,43 @@ export const PrivacySecuritySettingsSection: React.FC<
           <label className="text-zinc-400 font-mono uppercase text-[11px]">
             Qui peut vous mentionner (@pseudo)
           </label>
-          <select
+          <Select
             className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
             onChange={(e) => setAllowMentions(e.target.value as any)}
+            options={[
+              { label: "Tout le monde", value: "everyone" },
+              { label: "Mes abonnements uniquement", value: "following" },
+              { label: "Personne", value: "nobody" },
+            ]}
             value={allowMentions}
-          >
-            <option value="everyone">Tout le monde</option>
-            <option value="following">Mes abonnements uniquement</option>
-            <option value="nobody">Personne</option>
-          </select>
-        </div>
-
-        {/* Co-auteurs : auto-acceptation des co-signatures (sans invitation) */}
-        <div className="flex items-center justify-between pt-2 border-t border-zinc-900">
-          <div>
-            <span className="font-semibold text-white">
-              Co-auteurs sans invitation
-            </span>
-            <p className="text-zinc-500 text-[11px]">
-              Quand quelqu'un vous désigne co-auteur d'une publication, la
-              co-signature est acceptée automatiquement (simple notification,
-              aucune validation).
-            </p>
-          </div>
-          <input
-            checked={collabAutoAccept}
-            className="w-4 h-4 accent-white cursor-pointer"
-            onChange={(e) => setCollabAutoAccept(e.target.checked)}
-            type="checkbox"
           />
         </div>
 
+        {/* Co-auteurs : auto-acceptation des co-signatures (sans invitation) */}
+        <div className="space-y-1 pt-2 border-t border-zinc-900">
+          <Switch
+            checked={collabAutoAccept}
+            label="Co-auteurs sans invitation"
+            onCheckedChange={setCollabAutoAccept}
+          />
+          <p className="text-zinc-500 text-[11px] pl-11">
+            Quand quelqu&apos;un vous désigne co-auteur d&apos;une publication,
+            la co-signature est acceptée automatiquement (simple notification,
+            aucune validation).
+          </p>
+        </div>
+
         {canHideVerifiedBadge && (
-          <div className="flex items-center justify-between pt-2 border-t border-zinc-900">
-            <div>
-              <span className="font-semibold text-white">
-                Masquer la coche bleue
-              </span>
-              <p className="text-zinc-500 text-[11px]">
-                Retire le badge vérifié de votre profil public, même avec un
-                abonnement Plus, Pro ou Max.
-              </p>
-            </div>
-            <input
+          <div className="space-y-1 pt-2 border-t border-zinc-900">
+            <Switch
               checked={hideVerifiedBadge}
-              className="w-4 h-4 accent-white cursor-pointer"
-              onChange={(e) => setHideVerifiedBadge(e.target.checked)}
-              type="checkbox"
+              label="Masquer la coche bleue"
+              onCheckedChange={setHideVerifiedBadge}
             />
+            <p className="text-zinc-500 text-[11px] pl-11">
+              Retire le badge vérifié de votre profil public, même avec un
+              abonnement Plus, Pro ou Max.
+            </p>
           </div>
         )}
       </div>

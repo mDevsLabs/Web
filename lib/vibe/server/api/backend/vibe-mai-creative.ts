@@ -1,17 +1,13 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-mai-creative.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — OUTILS CRÉATIFS & ANALYTIQUES (vibe-mai-creative.ts)
  * ============================================================================
  *
- * Module séparé de `vibe-mai-fleet.ts` pour une raison prosaïque : Val Town
+ * Module séparé de `vibe-mai-fleet.ts` par découpage modulaire historique (l'ancienne contrainte
  * impose une limite de taille de fichier, et la flotte approchait déjà de
  * ses 2000 lignes. Les outils d'écriture et d'analyse y vivent désormais,
  * mais la flotte reste le point d'entrée unique : elle délègue.

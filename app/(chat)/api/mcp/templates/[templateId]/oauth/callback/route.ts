@@ -2,12 +2,14 @@ import { type NextRequest, NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { tierMeetsMinimum } from "@/lib/auth/plan";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   createMcpServer,
   getMcpServerByTemplateId,
   getUserMcpPrefs,
   updateMcpServer,
 } from "@/lib/db/queries";
+import { isUniqueViolationError } from "@/lib/errors";
 import { internalUrl } from "@/lib/integrations/redirect";
 import { mcpServerToConfig } from "@/lib/mcp/chat-tools";
 import { fetchMcpTools } from "@/lib/mcp/client";
@@ -76,15 +78,6 @@ function rejectForbidden(request: NextRequest, message: string): NextResponse {
   return response;
 }
 
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: unknown }).code === "23505"
-  );
-}
-
 /**
  * Callback OAuth 2.0 + PKCE pour les modèles MCP autorisés (`linear`, `sentry`).
  *
@@ -132,7 +125,16 @@ export async function GET(
     });
   }
 
-  if (!tierMeetsMinimum(auth.user.tier, template.minTier)) {
+  const tierResult = await resolveEffectiveUserTier(auth.user);
+  if (!tierResult.ok) {
+    return failRedirect(
+      request,
+      `/tools/mcp/${template.id}`,
+      "Impossible de vérifier votre forfait pour le moment."
+    );
+  }
+
+  if (!tierMeetsMinimum(tierResult.tier, template.minTier)) {
     return failRedirect(
       request,
       `/tools/mcp/${template.id}`,
@@ -144,7 +146,7 @@ export async function GET(
     return failRedirect(
       request,
       `/tools/mcp/${template.id}`,
-      "Le coffre de secrets MCP_ENCRYPTION_KEY n'est pas configuré sur cette instance."
+      "La connexion sécurisée est momentanément indisponible."
     );
   }
 
@@ -196,7 +198,7 @@ export async function GET(
       return failRedirect(
         request,
         returnPath,
-        "Configuration OAuth incomplète sur cette instance."
+        "Configuration OAuth incomplète."
       );
     }
     throw error;
@@ -272,7 +274,7 @@ export async function GET(
           userId: canonicalUserId,
         });
       } catch (error) {
-        if (isUniqueViolation(error)) {
+        if (isUniqueViolationError(error)) {
           server = await getMcpServerByTemplateId({
             templateId: template.id,
             userId: canonicalUserId,

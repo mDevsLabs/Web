@@ -11,10 +11,12 @@ import { resolveConfigPath } from "../mcp/add"
 import {
   fetchMaiPlugins,
   looksLikeNpmOrLocalPluginSpec,
+  notifyRunningMaiServerReload,
   requireMaiCliSession,
   resolveMaiPluginCatalogMatch,
   resolveMaiUserPluginMatch,
   resolveOptionalMaiCliSession,
+  syncAfterMaiCliMutation,
   unwrapMaiApi,
 } from "../auth/mai-extensions"
 
@@ -31,6 +33,7 @@ export default Runtime.handler(
         yield* Effect.promise(() => uninstallMaiPlugin(session.token, builtin.id, "builtin")).pipe(
           Effect.flatMap((res) => unwrapMaiApi(res, session)),
         )
+        yield* syncAfterMaiCliMutation(session.token)
         process.stdout.write(`Plugin mAI Web « ${builtin.name} » supprimé de votre compte.${EOL}`)
         return
       }
@@ -39,6 +42,7 @@ export default Runtime.handler(
         yield* Effect.promise(() => uninstallMaiPlugin(session.token, user.id, "user")).pipe(
           Effect.flatMap((res) => unwrapMaiApi(res, session)),
         )
+        yield* syncAfterMaiCliMutation(session.token)
         process.stdout.write(`Plugin personnel « ${user.name} » supprimé de votre compte.${EOL}`)
         return
       }
@@ -60,6 +64,7 @@ export default Runtime.handler(
       (file) => file !== undefined,
     )
     if (removed.length) {
+      yield* notifyRunningMaiServerReload()
       process.stdout.write(`Plugin « ${input.package} » supprimé de ${removed.join(", ")}${EOL}`)
       return
     }
@@ -76,6 +81,7 @@ export default Runtime.handler(
           yield* Effect.promise(() => uninstallMaiPlugin(sessionCtx.session.token, builtin.id, "builtin")).pipe(
             Effect.flatMap((res) => unwrapMaiApi(res, sessionCtx.session)),
           )
+          yield* syncAfterMaiCliMutation(sessionCtx.session.token)
           process.stdout.write(`Plugin mAI Web « ${builtin.name} » supprimé de votre compte.${EOL}`)
           return
         }
@@ -84,6 +90,7 @@ export default Runtime.handler(
           yield* Effect.promise(() => uninstallMaiPlugin(sessionCtx.session.token, user.id, "user")).pipe(
             Effect.flatMap((res) => unwrapMaiApi(res, sessionCtx.session)),
           )
+          yield* syncAfterMaiCliMutation(sessionCtx.session.token)
           process.stdout.write(`Plugin personnel « ${user.name} » supprimé de votre compte.${EOL}`)
           return
         }

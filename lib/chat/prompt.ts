@@ -93,6 +93,10 @@ export async function buildPromptAddendum(
       label: "CONTEXTE DU PROJET",
     },
     {
+      body: ctx.projectPagesPromptBlock ?? null,
+      label: "PAGES DU PROJET",
+    },
+    {
       body: ctx.projectFilesPromptBlock,
       label: "FICHIERS DU PROJET",
     },

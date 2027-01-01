@@ -14,6 +14,7 @@
  */
 
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { createRequire } from "node:module";
 import path from "node:path";
 import process from "node:process";
@@ -92,10 +93,19 @@ export function runDevServer(rawArgs = []) {
   const nextBin = require.resolve("next/dist/bin/next");
   const { boundHost, forwardedArgs } = resolveDevLaunch(rawArgs);
 
+  // Secret JWT éphémère partagé entre tous les workers Next.js (proxy, RSC,
+  // Server Actions, routes API) en développement local lorsque `MAI_JWT_SECRET`
+  // et `JWT_SECRET` ne sont pas définis dans `.env.local`. Ignoré dès que l'une
+  // de ces variables existe, et strictement interdit hors `NODE_ENV=development`.
+  const devEphemeralJwtSecret =
+    process.env.MAI_DEV_EPHEMERAL_JWT_SECRET?.trim() ||
+    randomBytes(32).toString("hex");
+
   const child = spawn(process.execPath, [nextBin, "dev", ...forwardedArgs], {
     env: {
       ...process.env,
       MAI_DEV_BIND_HOST: boundHost,
+      MAI_DEV_EPHEMERAL_JWT_SECRET: devEphemeralJwtSecret,
     },
     stdio: "inherit",
   });

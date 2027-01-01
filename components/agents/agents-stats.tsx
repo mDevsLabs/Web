@@ -64,7 +64,9 @@ export function AgentsStats() {
   if (error || !data) {
     return (
       <div className="py-12 text-center text-muted-foreground text-sm flex flex-col items-center gap-3">
-        <span>Impossible de charger les statistiques des bots.</span>
+        <span>
+          Impossible de charger les statistiques des modèles d&apos;agents.
+        </span>
         <button
           className="text-primary hover:underline text-xs font-semibold"
           onClick={() => mutate()}
@@ -305,7 +307,9 @@ export function AgentsStats() {
               <div className="flex items-center justify-between p-2 rounded-xl bg-muted/20 border border-border/30">
                 <div className="flex items-center gap-2">
                   <span className="size-2.5 rounded-full bg-chart-1" />
-                  <span className="text-muted-foreground">Avec bot</span>
+                  <span className="text-muted-foreground">
+                    Avec modèle d&apos;agent
+                  </span>
                 </div>
                 <span className="font-semibold text-foreground font-mono">
                   {totalAgentChats}
@@ -349,7 +353,9 @@ export function AgentsStats() {
             <table className="w-full text-left text-xs">
               <thead className="bg-muted/30 text-muted-foreground border-b border-border/30">
                 <tr>
-                  <th className="py-3 px-4 font-semibold">Bot</th>
+                  <th className="py-3 px-4 font-semibold">
+                    Modèle d&apos;agent
+                  </th>
                   <th className="py-3 px-4 font-semibold">Modèle IA</th>
                   <th className="py-3 px-4 font-semibold text-center">
                     Discussions

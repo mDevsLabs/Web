@@ -3,16 +3,10 @@
  * API VIBE — BACKEND LOCAL (app/(chat)/api/vibe/[...path]/route.ts)
  * ============================================================================
  *
- * CE QUI A CHANGÉ
+ * ARCHITECTURE
  *
- * Cette route relayait `https://mai.val.run` (backend Val Town). Ce backend
- * est arrêté : chaque requête Vibe partait donc se perdre et revenait en 500
- * (`/v1/feed`, `/v1/settings`, `/v1/models`, `/v1/mai/tools`,
- * `/v1/stories/tray`, `/v1/realtime/stream`, `/v1/mai/history/new`…).
- *
- * Elle sert désormais l'app Hono locale (`lib/vibe/server/api/local-app.ts`),
- * dans le même processus : zéro réseau sortant, même base Neon, même code
- * métier qu'avant (copie fidèle des modules, cf. `backend/`).
+ * Cette route sert l'app Hono locale (`lib/vibe/server/api/local-app.ts`),
+ * dans le même processus : zéro réseau sortant, même base Neon (`backend/`).
  *
  * L'IDENTITÉ
  *
@@ -27,11 +21,10 @@
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { logError } from "@/lib/api/error-response";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { vibeBackend } from "@/lib/vibe/server/api/local-app";
 import { mintLocalVibeToken } from "@/lib/vibe/server/api/local-auth";
 import { decideVibeRelayPath } from "@/lib/vibe/server/relay-policy";
-
-export const maxDuration = 300;
 
 /**
  * Pas de `runtime` ni de `dynamic` ici : ces configs de segment sont refusées
@@ -51,7 +44,10 @@ const ALLOWED_METHODS = new Set(["DELETE", "GET", "PATCH", "POST", "PUT"]);
  * routeur. Elle reste au-dessus du plafond média le plus élevé (1 Go n'est
  * de toute façon jamais atteignable dans une requête Vercel).
  */
-const MAX_BODY_BYTES = 64 * 1024 * 1024;
+import { BODY_LIMITS } from "@/lib/api/bounded-body";
+
+const MAX_MEDIA_BODY_BYTES = 64 * 1024 * 1024;
+const MAX_JSON_BODY_BYTES = BODY_LIMITS.IMPORT_OR_WEBHOOK;
 
 /** En-têtes du client qui ne doivent pas être recopiés vers l'app locale. */
 const DROP_HEADERS = new Set([
@@ -135,6 +131,12 @@ async function handle(
     );
   }
 
+  // Protection CSRF sur toutes les mutations Vibe authentifiées par cookie.
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
+
   const { path } = await context.params;
   // Décision sur le chemin BRUT : Next décode `params.path`, donc `%2F` y
   // serait déjà redevenu `/` et la garde serait franchie avant d'être lue.
@@ -182,12 +184,12 @@ async function handle(
 
   const contentType = request.headers.get("content-type");
   const isMultipart = contentType?.includes("multipart/form-data") ?? false;
+  const maxBodyBytes = isMultipart ? MAX_MEDIA_BODY_BYTES : MAX_JSON_BODY_BYTES;
 
   let body: BodyInit | undefined;
   if (method !== "GET" && method !== "HEAD") {
-    // Lecture bornée, y compris pour le multipart : `request.formData()`
-    // bufferise sans limite et ne rendrait la main qu'une fois tout lu.
-    const read = await readBoundedBody(request, MAX_BODY_BYTES);
+    // SEC-38 : plafond par famille (JSON borné à 2 Mo, multipart média à 64 Mo).
+    const read = await readBoundedBody(request, maxBodyBytes);
     if (!read.ok) {
       return NextResponse.json(
         {
@@ -228,6 +230,7 @@ async function handle(
         body,
         headers,
         method,
+        signal: request.signal,
       })
     );
   } catch (error) {
@@ -260,9 +263,10 @@ async function handle(
     });
   }
 
+  const upstreamCacheControl = response.headers.get("cache-control");
   return new Response(response.body, {
     headers: {
-      "Cache-Control": "no-store",
+      "Cache-Control": upstreamCacheControl || "no-store",
       "Content-Type":
         response.headers.get("content-type") ??
         "application/json; charset=utf-8",

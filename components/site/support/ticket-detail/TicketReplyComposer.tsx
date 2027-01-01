@@ -3,9 +3,13 @@
 import {
   BotIcon as Bot,
   LightbulbIcon as Lightbulb,
-  Loader2Icon as Loader2,
   SendIcon as Send,
 } from "@mdevs/icons";
+import { Alert } from "@mdevs/ui/primitives/alert";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Checkbox } from "@mdevs/ui/primitives/checkbox";
+import { Select } from "@mdevs/ui/primitives/select";
+import { Textarea } from "@mdevs/ui/primitives/textarea";
 import type { SupportTicketStatus } from "@/app/(chat)/site/actions/support-utils";
 import { getAllowedStatusTransitions } from "@/app/(chat)/site/actions/support-utils";
 import { TicketDetailAttachmentPicker } from "@/components/site/support/ticket-detail/TicketDetailAttachmentPicker";
@@ -47,8 +51,7 @@ export function TicketReplyComposer({
     <div className="space-y-4 rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-8">
       <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
-          <Send aria-hidden="true" className="h-4 w-4 text-purple-600" />{" "}
-          Répondre
+          <Send aria-hidden="true" className="h-4 w-4 text-zinc-900" /> Répondre
         </h3>
         <div className="flex items-center gap-2 text-xs">
           <span className="hidden font-medium text-slate-500 sm:inline">
@@ -57,51 +60,48 @@ export function TicketReplyComposer({
           <label className="sr-only" htmlFor="ticket-reply-status">
             Statut du ticket après réponse
           </label>
-          <select
-            className="cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 outline-none focus:border-purple-500"
+          <Select
+            className="cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 outline-none focus:border-zinc-700"
             id="ticket-reply-status"
             onChange={(event) =>
               onSelectedStatusChange(
                 event.target.value as SupportTicketStatus | ""
               )
             }
-            value={selectedStatus}
-          >
-            {ALL_STATUSES.map((status) => {
+            options={ALL_STATUSES.map((status) => {
               const isAllowed = getAllowedStatusTransitions(
                 ticket.status
               ).includes(status.value);
               const disabled = !isAllowed;
-              return (
-                <option
-                  disabled={disabled}
-                  key={status.value}
-                  style={disabled ? { color: "#94a3b8" } : undefined}
-                  value={status.value}
-                >
-                  {status.label} {disabled ? "— indisponible (fermé)" : ""}
-                </option>
-              );
+              return {
+                disabled,
+                label: `${status.label}${disabled ? " — indisponible (fermé)" : ""}`,
+                value: status.value,
+              };
             })}
-          </select>
+            value={selectedStatus}
+          />
         </div>
       </div>
 
       {isTerminal &&
       selectedStatus !== "reopened" &&
       selectedStatus !== ticket.status ? (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+        <Alert
+          className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800"
+          tone="warning"
+        >
           Ce ticket est fermé/résolu. Seule l&apos;option{" "}
           <strong>Réouvert</strong> est disponible (autres options grisées).
-        </div>
+        </Alert>
       ) : null}
 
       <form className="space-y-4" onSubmit={onSubmit}>
         <label className="sr-only" htmlFor="ticket-reply-text">
           Votre réponse
         </label>
-        <textarea
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-900 outline-none placeholder:text-slate-400 focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-500/10"
+        <Textarea
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-900 outline-none placeholder:text-slate-400 focus:border-zinc-700 focus:bg-white focus:ring-4 focus:ring-zinc-700/10"
           id="ticket-reply-text"
           onChange={(event) => onReplyTextChange(event.target.value)}
           onKeyDown={(event) => {
@@ -129,23 +129,24 @@ export function TicketReplyComposer({
         />
 
         {isAdmin ? (
-          <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3">
-            <input
+          <div className="space-y-1.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+            <Checkbox
               checked={isAiGenerated}
-              className="mt-0.5 h-4 w-4 rounded border-amber-300 text-purple-600 focus:ring-purple-500"
-              onChange={(event) => onAiGeneratedChange(event.target.checked)}
-              type="checkbox"
+              id="ticket-ai-generated"
+              label="Contenu créé par IA"
+              onCheckedChange={(checked) =>
+                onAiGeneratedChange(checked === true)
+              }
             />
-            <span className="text-xs leading-relaxed text-amber-900">
-              <strong className="flex items-center gap-1">
-                <Bot aria-hidden="true" className="h-3.5 w-3.5" /> Contenu créé
-                par IA
-              </strong>
-              Cochez si ce message a été généré avec l&apos;assistance de
-              l&apos;IA. Un badge sera affiché à l&apos;utilisateur indiquant
-              que le contenu est peut-être créé par IA.
-            </span>
-          </label>
+            <p className="flex items-start gap-1 pl-6 leading-relaxed">
+              <Bot aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>
+                Cochez si ce message a été généré avec l&apos;assistance de
+                l&apos;IA. Un badge sera affiché à l&apos;utilisateur indiquant
+                que le contenu est peut-être créé par IA.
+              </span>
+            </p>
+          </div>
         ) : null}
 
         <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
@@ -160,29 +161,26 @@ export function TicketReplyComposer({
             pour envoyer. Purge auto après 365j d&apos;inactivité (fichiers Z1
             inclus).
           </p>
-          <button
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-purple-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-500 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+          <Button
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-900 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
             disabled={
-              submitting ||
               uploading ||
               (!replyText.trim() &&
                 pendingAttachments.length === 0 &&
                 selectedStatus === ticket.status)
             }
+            loading={submitting}
             type="submit"
           >
             {submitting ? (
-              <>
-                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />{" "}
-                Envoi…
-              </>
+              "Envoi…"
             ) : (
               <>
                 <Send aria-hidden="true" className="h-4 w-4" /> Envoyer la
                 réponse
               </>
             )}
-          </button>
+          </Button>
         </div>
       </form>
     </div>

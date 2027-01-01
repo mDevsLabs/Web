@@ -278,13 +278,12 @@ export const make = Effect.fn("BrowserConnection.make")(function* (
                 if (BrowserMachine.isConnectionDisposed(machine.state))
                   return Effect.fail(call.error("unavailable", "Browser is unavailable.", {}))
                 const attempt = BrowserMachine.selectNextAttempt(machine.state)
-                const policy =
-                  streamEnabled && tunnelHost
-                    ? EgressPolicy.makePolicy({
-                        reservedLocalPorts: tunnelHost.reservedLocalPorts,
-                        pinStore: tunnelHost.pinStore ?? fallbackPinStore,
-                      })
-                    : undefined
+                // SEC-16 : politique egress anti-SSRF toujours active indépendamment du flag de transport streaming.
+                const policy = EgressPolicy.makePolicy({
+                  allowPrivateLan: false,
+                  reservedLocalPorts: tunnelHost?.reservedLocalPorts,
+                  pinStore: tunnelHost?.pinStore ?? fallbackPinStore,
+                })
                 const attachment: Attachment = {
                   sessionID: input.sessionID,
                   connectionID: input.connectionID,

@@ -1,8 +1,10 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { saveConnectorOAuthTransaction } from "@/lib/connectors/oauth-engine";
 import { isProductionEnvironment } from "@/lib/constants";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
+import { createPkcePair } from "@/lib/mcp/oauth/shared";
 import {
   callbackUriFor,
   issueOauthNonce,
@@ -49,15 +51,16 @@ export async function GET(
       message: "La configuration OAuth du plugin est incomplète.",
     });
   }
-  if (!plugin.hasSecret) {
-    return errorResponse("invalid_request", {
-      message: "Le secret client du plugin est absent.",
-    });
-  }
   if (!isEncryptionConfigured()) {
     return errorResponse("service_unavailable", {
-      message:
-        "Le coffre de secrets n'est pas configuré sur cette instance : MCP_ENCRYPTION_KEY doit être posée sur le serveur.",
+      message: "La connexion sécurisée est momentanément indisponible.",
+    });
+  }
+  const usePkce =
+    request.nextUrl.searchParams.get("pkce") === "1" || !plugin.hasSecret;
+  if (!(plugin.hasSecret || usePkce)) {
+    return errorResponse("invalid_request", {
+      message: "Le secret client du plugin est absent (ou activez PKCE).",
     });
   }
   // L'URI de retour ne dépend jamais du `Host` reçu : soit une origine
@@ -89,6 +92,25 @@ export async function GET(
         "Le magasin de states OAuth est indisponible. Réessayez la connexion dans quelques instants.",
     });
   }
+  const requestedAlias = (request.nextUrl.searchParams.get("alias") ?? "")
+    .trim()
+    .slice(0, 48);
+  const pkce = usePkce ? createPkcePair() : null;
+  if (pkce || requestedAlias) {
+    const saved = await saveConnectorOAuthTransaction({
+      codeVerifier: pkce?.codeVerifier,
+      nonce,
+      provider: `userplugin:${plugin.id}`,
+      requestedAlias: requestedAlias || null,
+      requestedServices: [],
+      userId: auth.userId,
+    });
+    if (!saved && pkce) {
+      return errorResponse("service_unavailable", {
+        message: "Impossible d'initialiser la transaction PKCE.",
+      });
+    }
+  }
   const state = sealState({
     i: plugin.id,
     n: nonce,
@@ -100,6 +122,12 @@ export async function GET(
   let authorize: URL;
   try {
     authorize = new URL(plugin.authorizeUrl);
+    if (authorize.protocol !== "https:" || !authorize.hostname) {
+      return errorResponse("invalid_request", {
+        message:
+          "URL d'autorisation invalide : le protocole HTTPS est obligatoire.",
+      });
+    }
   } catch {
     return errorResponse("invalid_request", {
       message: "URL d'autorisation invalide.",
@@ -109,6 +137,13 @@ export async function GET(
   authorize.searchParams.set("redirect_uri", redirectUri);
   authorize.searchParams.set("response_type", "code");
   authorize.searchParams.set("state", state);
+  if (pkce) {
+    authorize.searchParams.set("code_challenge", pkce.codeChallenge);
+    authorize.searchParams.set(
+      "code_challenge_method",
+      pkce.codeChallengeMethod
+    );
+  }
   if (plugin.scopes) {
     authorize.searchParams.set("scope", plugin.scopes);
   }

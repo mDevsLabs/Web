@@ -19,7 +19,7 @@ export async function GET() {
     return Response.json({
       ...stats,
       // null = forfait Max, quota d'agents illimité.
-      agentLimit: getTierAgentLimit(user.tier),
+      agentLimit: getTierAgentLimit(guard.tier),
     });
   } catch (err) {
     logError("Erreur récupération stats agents", err);

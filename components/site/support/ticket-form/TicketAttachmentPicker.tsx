@@ -37,26 +37,17 @@ export function TicketAttachmentPicker({
         </span>
       </div>
       <div
-        className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-white p-5 text-center transition-all hover:border-purple-300 hover:bg-purple-50/30"
+        className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-white p-5 text-center transition-all hover:border-zinc-300 hover:bg-zinc-50/30"
         onDragLeave={(event) =>
-          event.currentTarget.classList.remove(
-            "border-purple-400",
-            "bg-purple-50"
-          )
+          event.currentTarget.classList.remove("border-zinc-500", "bg-zinc-50")
         }
         onDragOver={(event) => {
           event.preventDefault();
-          event.currentTarget.classList.add(
-            "border-purple-400",
-            "bg-purple-50"
-          );
+          event.currentTarget.classList.add("border-zinc-500", "bg-zinc-50");
         }}
         onDrop={(event) => {
           event.preventDefault();
-          event.currentTarget.classList.remove(
-            "border-purple-400",
-            "bg-purple-50"
-          );
+          event.currentTarget.classList.remove("border-zinc-500", "bg-zinc-50");
           void onFilesSelected(event.dataTransfer.files);
         }}
       >
@@ -69,7 +60,7 @@ export function TicketAttachmentPicker({
           ref={fileInputRef}
           type="file"
         />
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100 text-purple-600">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900">
           <ImageIcon aria-hidden="true" className="h-5 w-5" />
         </div>
         <div>
@@ -79,7 +70,7 @@ export function TicketAttachmentPicker({
           <p className="text-xs text-slate-500">ou</p>
         </div>
         <button
-          className="flex cursor-pointer items-center gap-2 rounded-xl bg-purple-600 px-5 py-2 text-xs font-bold text-white hover:bg-purple-500 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex cursor-pointer items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2 text-xs font-bold text-white hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40"
           disabled={
             uploading ||
             attachments.length >=
@@ -103,7 +94,7 @@ export function TicketAttachmentPicker({
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {attachments.map((attachment) => (
             <div
-              className="flex items-center gap-2 rounded-xl border border-purple-200 bg-white p-2"
+              className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white p-2"
               key={attachment.id}
             >
               {attachment.mime_type.startsWith("image/") ? (

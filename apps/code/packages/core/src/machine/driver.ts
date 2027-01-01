@@ -1,317 +1,85 @@
-import { Machine, Refusal, type Transport } from "@mdevs/mai-schema/machine"
 import { CrossSpawnSpawner } from "@mdevs/mai-util/cross-spawn-spawner"
-import { posix, win32 } from "node:path"
-import { Cause, Deferred, Duration, Effect, PlatformError, Queue, Redacted, Schema, Sink, Stream, Struct } from "effect"
+import {
+  Cause,
+  Deferred,
+  type Duration,
+  Effect,
+  PlatformError,
+  Queue,
+  type Redacted,
+  Schema,
+  Sink,
+  Stream,
+} from "effect"
 import type { Scope } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import type { ChildProcessHandle } from "effect/process/ChildProcessSpawner"
 import { Environment } from "../environment/index.js"
 import { Failed, isValidReadRange, NotFound, WrongKind, type DirEntry, type FileInfo } from "../environment/files.js"
 import { Frames } from "./frames.js"
+import { Mux } from "./mux.js"
+import { createBulkOps } from "./driver/bulk.js"
 import {
-  ListResult,
-  ProcessID,
-  ReadResult,
-  Signal,
-  StatResult,
-  Version,
-  WORKER_VERSION,
-  type FileCall,
-  type FromWorker,
-  type Hello,
-  type PeerCall,
-  type PeerLink,
-  type ToWorker,
-  type UpdateMode,
-} from "./wire.js"
+  BULK_THRESHOLD,
+  type Call,
+  type ConnectOptions,
+  type Connection,
+  DRAIN_GRACE,
+  type Interface,
+  InvalidVersion,
+  type Link,
+  LostReason,
+  MAX_STDIN_CHUNK_SIZE,
+  NotSent,
+  Offline,
+  PeerFailed,
+  type PeerRequest,
+  type Process,
+  ProcessLost,
+  type ProcessQueues,
+  Refusal,
+  type RpcReply,
+  START_GRACE,
+  type Status,
+  UPDATE_DEADLINE,
+  Unknown,
+  UpdateFailed,
+  type UpdateOptions,
+  UpdateResult,
+  UpdateTimeout,
+  Watched,
+  WatchedSet,
+  allowsRefusal,
+  atLeast,
+  describeRefusal,
+  disconnected,
+  matchesReply,
+  reveal,
+  rules,
+  utf8,
+} from "./driver/types.js"
+import { ProcessID, Signal, Version, WORKER_VERSION, type FromWorker, type Hello, type ToWorker } from "./wire.js"
 
-/** How long a start whose connection was lost waits for the worker to come back before it is reported unknown. */
-const START_GRACE = "15 seconds"
-/** How long a replaced same-instance link keeps draining in-flight RPC replies before failing them. */
-const DRAIN_GRACE = "5 seconds"
-/** How long an update waits for the worker's first answer. */
-const UPDATE_DEADLINE = "30 seconds"
-/** The worker refuses a stdin write larger than 64 KiB. */
-const MAX_STDIN_CHUNK_SIZE = 64 * 1024
-const utf8 = new TextEncoder()
-
-export { Refusal }
-
-export const describeRefusal = (refusal: Refusal) => {
-  switch (refusal.type) {
-    case "protocol-mismatch":
-      return `worker speaks protocol ${refusal.worker}, this server needs ${refusal.server}; ${
-        refusal.worker < refusal.server ? "update mai-worker on that machine" : "update mAI Code on this server"
-      }`
-    case "protocol-error":
-      return "worker sent a first message this server can't read; update mai-worker on that machine"
-  }
-}
-
-/** Why a machine has no connection to send on. */
-export const Offline = Schema.Union([
-  Schema.TaggedStruct("Disconnected", {}),
-  /** The worker's last connection was refused, and it has not connected since. */
-  Schema.TaggedStruct("Refused", { reason: Refusal }),
-])
-export type Offline = typeof Offline.Type
-
-const disconnected: Offline = { _tag: "Disconnected" }
-
-export class NotSent extends Schema.TaggedError<NotSent>()("Machine.NotSent", {
-  machine: Environment.ID,
-  offline: Offline,
-}) {
-  override get message() {
-    const message = `${this.machine} is offline, command not sent`
-    return this.offline._tag === "Refused" ? `${message}: ${describeRefusal(this.offline.reason)}` : message
-  }
-}
-
-export class Unknown extends Schema.TaggedError<Unknown>()("Machine.Unknown", { machine: Environment.ID }) {
-  override get message() {
-    return `Lost connection to ${this.machine}. The command may or may not have started.`
-  }
-}
-
-/** Why the worker can no longer give a process back. */
-export const LostReason = Schema.Union([
-  /** A new worker instance answered: every process the old one held is gone. */
-  Schema.TaggedStruct("Restarted", {}),
-  /** The same worker reconnected without listing the process. */
-  Schema.TaggedStruct("Missing", {}),
-  /** The worker refused to resume the process's output, for the reason it gave. */
-  Schema.TaggedStruct("Refused", { detail: Schema.String }),
-])
-export type LostReason = typeof LostReason.Type
-
-export class ProcessLost extends Schema.TaggedError<ProcessLost>()("Machine.ProcessLost", {
-  machine: Environment.ID,
-  reason: LostReason,
-}) {
-  override get message() {
-    switch (this.reason._tag) {
-      case "Restarted":
-        return `${this.machine}'s worker restarted, the process was lost`
-      case "Missing":
-        return `${this.machine}'s worker no longer has the process`
-      case "Refused":
-        return `${this.machine}'s worker refused to resume the process: ${this.reason.detail}`
-    }
-  }
-}
-
-/** A worker refused or could not finish a peer request. */
-export class PeerFailed extends Schema.TaggedError<PeerFailed>()("Machine.PeerFailed", {
-  machine: Environment.ID,
-  reason: Schema.String,
-}) {
-  override get message() {
-    return `${this.machine}: ${this.reason}`
-  }
-}
-
-/** A worker version that is not `major.minor.patch`. */
-export class InvalidVersion extends Schema.TaggedError<InvalidVersion>()("Machine.InvalidVersion", {
-  version: Schema.String,
-}) {
-  override get message() {
-    return `${JSON.stringify(this.version)} is not a worker version. Use major.minor.patch, such as ${WORKER_VERSION}.`
-  }
-}
-
-/** A worker refused an update for the `reason` it gave, or predates remote updates (`"unsupported"`). */
-export class UpdateFailed extends Schema.TaggedError<UpdateFailed>()("Machine.UpdateFailed", {
-  machine: Environment.ID,
-  reason: Schema.String,
-  detail: Schema.optionalKey(Schema.String),
-}) {
-  override get message() {
-    return `${this.machine}'s worker did not update: ${this.detail ?? this.reason}`
-  }
-}
-
-/** A worker gave no answer to an update in time. */
-export class UpdateTimeout extends Schema.TaggedError<UpdateTimeout>()("Machine.UpdateTimeout", {
-  machine: Environment.ID,
-}) {
-  override get message() {
-    return `${this.machine}'s worker did not answer the update within ${UPDATE_DEADLINE}.`
-  }
-}
-
-/** What a worker answered an update with: where the update is, and the work in progress it waits for. */
-export const UpdateResult = Schema.Struct(Struct.omit(Machine.UpdateResult.fields, ["machine"]))
-export type UpdateResult = typeof UpdateResult.Type
-
-export interface UpdateOptions {
-  /** The version to run; when absent, updates to `WORKER_VERSION` unless the worker already runs it or newer. */
-  readonly version?: string
-  /** `drain` when absent. */
-  readonly mode?: UpdateMode
-}
-
-/** The path rules, shell, and default path case-sensitivity of the machine that sent `hello`: Node names Windows `win32`. None is a POSIX `sh`. */
-export const rules = (hello: Partial<Pick<Hello, "os" | "shell">>) => ({
-  path: hello.os === "win32" ? win32 : posix,
-  shell: hello.shell ?? "sh",
-  caseInsensitive: hello.os === "darwin" || hello.os === "win32",
-})
-
-/** A peer request as the home asks for it, before it is given a `req`. */
-export type PeerRequest<M = PeerCall> = M extends unknown ? Omit<M, "req"> : never
-
-/** A machine's connection now: connected with its hello, or offline and why. */
-export type Status = Offline | { readonly _tag: "Connected"; readonly hello: Hello; readonly connection?: Transport }
-
-/** What a connection asks of the home serving it, beyond the messages it carries. */
-export interface ConnectOptions {
-  /** Peer links this home ended while the worker was away, closed on it as the connection is served. */
-  readonly closeLinks?: ReadonlyArray<PeerLink>
-  /** Told as the worker reports one of those links over. */
-  readonly linkClosed?: (link: PeerLink) => void
-}
-
-/** One connection from the worker, as the endpoint that accepted it hands it over. */
-export interface Connection {
-  readonly describe?: () => Transport
-  readonly hello: Hello
-  /**
-   * The worker key the link proved, base64url, when its handshake proved one. The home refuses the connection when its
-   * machine wears another key by the time it is served, since the worker behind this one no longer belongs to it. A
-   * link resumed from an older saved state carries none.
-   */
-  readonly key?: string
-  /** Queues the message and returns. A message queued on a connection that is lost is dropped. */
-  readonly send: (message: ToWorker) => void
-  /** The messages after `hello`. Ends when the connection is lost. */
-  readonly messages: Stream.Stream<Exclude<FromWorker, Hello>>
-  /**
-   * Told once when the connection is served, then on every change while it is current, whether the machine has work in
-   * flight on it: a process, a file call, stdin write, peer request or update not yet answered, or a peer link up. Work in
-   * flight lives in this home's memory alone, so an endpoint that can lose that memory with the connection still open
-   * (a hibernating Durable Object) must not resume the connection without it.
-   */
-  readonly busy?: (busy: boolean) => void
-}
-
-export interface Interface {
-  /**
-   * The machine's environment, the same handle for its whole life. Its path rules and shell are those of the newest
-   * hello, kept while the machine is offline; before any hello it is a POSIX machine running `sh`.
-   */
-  readonly environment: Environment.Interface
-  /**
-   * Serves one connection until it is lost. A newer connection replaces it for new calls at once; if the newer
-   * connection comes from the same worker instance while the previous link still has in-flight RPCs, the previous
-   * link stays draining for up to `DRAIN_GRACE` (5 seconds) so those replies can still land without affecting the
-   * newer connection. A restarted instance fails the previous link immediately. A connection arriving after `close`
-   * is not served.
-   */
-  readonly connect: (connection: Connection, options?: ConnectOptions) => Effect.Effect<void>
-  /**
-   * Loses the current connection and fails every process still tracked with `error`, so nothing waits on a worker that
-   * will not serve the machine again. The next connection serves it as usual.
-   */
-  readonly disconnect: (error: Error) => void
-  /**
-   * Ends the machine for good: `disconnect` and no connection after it is served, so nothing reattaches to an instance
-   * that will not be used again.
-   */
-  readonly close: (error: Error) => void
-  /** Records why a connection was refused, for `NotSent` to say until the next connection is served. */
-  readonly refuse: (reason: Refusal) => void
-  /** The hello of the connection being served, or `NotSent` saying why there is none. */
-  readonly connected: Effect.Effect<Hello, NotSent>
-  /** Whether file paths on this machine ignore case by default (`darwin` or `win32`), from its newest hello; `undefined` before any hello. */
-  readonly caseInsensitive: () => boolean | undefined
-  readonly status: () => Status
-  /** Sends one peer request on the current connection and waits for its answer. */
-  readonly peer: (request: PeerRequest) => Effect.Effect<void, PeerFailed | NotSent | Unknown>
-  /** The peer links that are up, as the current connection's hello and messages since report them. */
-  readonly links: () => ReadonlySet<PeerLink>
-  /**
-   * Asks the worker on the current connection to update itself, and waits for its first answer. Fails with
-   * `UpdateFailed` (`reason: "unsupported"`) without sending anything when the worker reports no version in its hello
-   * (pre-0.2.0). When `options.version` is absent and the worker already reports `WORKER_VERSION` or newer, returns
-   * `up-to-date` at once without sending an update. Progress after the first answer (draining, restarting) is only
-   * logged: a worker that restarts on the new version connects again with a new hello.
-   */
-  readonly update: (
-    options?: UpdateOptions,
-  ) => Effect.Effect<UpdateResult, InvalidVersion | UpdateFailed | UpdateTimeout | NotSent | Unknown>
-}
-
-type RpcReply = Extract<FromWorker, { type: "fs" | "stdin" | "peer" | "update" }>
-type UpdateReply = Extract<FromWorker, { type: "update" }>
-
-interface Pending {
-  readonly stdinProcess?: ProcessID
-  readonly deliver: (message: RpcReply) => boolean
-  readonly fail: (error: Unknown) => void
-}
-
-interface Link {
-  readonly describe: Connection["describe"]
-  readonly busy: Connection["busy"]
-  readonly hello: Hello
-  readonly send: Connection["send"]
-  /** Told as the worker reports a link over, for the home to forget what it asked it to close. */
-  readonly closed?: (link: PeerLink) => void
-  /** Completed once this link is no longer current (`"drain"` on same-instance replacement, `"lost"` otherwise). */
-  readonly detached: Deferred.Deferred<"lost" | "drain">
-  /** Completed once a draining link has no pending RPCs remaining. */
-  readonly drained: Deferred.Deferred<void>
-  readonly lost: Deferred.Deferred<void>
-  /** Requests sent on this connection and not yet answered (file calls, stdin writes, peer requests, updates). */
-  readonly pending: Map<number, Pending>
-  readonly links: Set<PeerLink>
-  /** What `busy` was last told, so it hears only of changes. */
-  told?: boolean
-}
-
-type OutputQueue = Queue.Queue<Uint8Array, PlatformError.PlatformError | Cause.Done>
-
-interface ProcessQueues {
-  readonly stdout: OutputQueue
-  readonly stderr: OutputQueue
-  readonly all: OutputQueue
-}
-
-interface Process {
-  readonly started: Deferred.Deferred<number, Error>
-  readonly output?: ProcessQueues
-  readonly exited: Deferred.Deferred<Extract<FromWorker, { type: "exit" }>, Error>
-  /** Bytes of output passed on so far, which is where an attach resumes. */
-  delivered: number
-  selectedView?: "merged" | "separate"
-}
-
-/** A file call as the files ask for it, before it is given a `req`. */
-type Call<M = FileCall> = M extends unknown ? Omit<M, "type" | "req"> : never
-
-/** Whether a worker's answer fits the call it answers, rather than another call's result decoded into it. */
-const matchesReply = (call: Call["call"], result: unknown) => {
-  switch (call) {
-    case "stat":
-      return Schema.is(StatResult)(result)
-    case "list":
-      return Schema.is(ListResult)(result)
-    case "read":
-      return Schema.is(ReadResult)(result)
-    case "write":
-    case "append":
-    case "remove":
-    case "mkdir":
-    case "move":
-      return result === null
-  }
-}
-
-/** The refusals each call's `Files` contract allows; every other kind is a failure the call has to report as `Failed`. */
-const allowsRefusal = (call: Call["call"], kind: "not_found" | "wrong_kind") => {
-  if (call === "stat" || call === "move") return kind === "not_found"
-  return call === "list" || call === "read"
+export {
+  InvalidVersion,
+  LostReason,
+  NotSent,
+  Offline,
+  PeerFailed,
+  ProcessLost,
+  Refusal,
+  Unknown,
+  UpdateFailed,
+  UpdateResult,
+  UpdateTimeout,
+  describeRefusal,
+  rules,
+  type ConnectOptions,
+  type Connection,
+  type Interface,
+  type PeerRequest,
+  type Status,
+  type UpdateOptions,
 }
 
 /** A machine reached through a worker that dials in: its environment, and where the worker's connections arrive. */
@@ -327,7 +95,12 @@ export const make = (id: Environment.ID): Interface => {
   const report = () => {
     const current = link()
     if (!current?.busy) return
-    const busy = processes.size > 0 || current.pending.size > 0 || current.links.size > 0 || draining.size > 0
+    const busy =
+      processes.size > 0 ||
+      current.pending.size > 0 ||
+      current.links.size > 0 ||
+      draining.size > 0 ||
+      (current.mux?.openChannels() ?? 0) > 0
     if (current.told === busy) return
     current.told = busy
     current.busy(busy)
@@ -365,6 +138,7 @@ export const make = (id: Environment.ID): Interface => {
 
   const drainLink = (previous: Link) => {
     draining.add(previous)
+    previous.mux?.goAway(Mux.ResetCode.Superseded, "link superseded")
     // Detach `previous` from `state` before process reconciliation runs so `processes.delete` never reports `busy` on it.
     if (link() === previous) state = disconnected
     Deferred.doneUnsafe(previous.detached, Effect.succeed("drain"))
@@ -435,23 +209,27 @@ export const make = (id: Environment.ID): Interface => {
         if (previous) lose(previous)
         for (const old of [...draining]) lose(old)
       }
-      if (!restarted && previous) (previous.pending.size > 0 ? drainLink : lose)(previous)
+      if (!restarted && previous)
+        (previous.pending.size > 0 || (previous.mux?.openChannels() ?? 0) > 0 ? drainLink : lose)(previous)
       // Links this home ended while the worker was away are not links of this connection: they are left out before
       // anything counts them busy, and closed once the connection is served.
       const ended = new Set(options?.closeLinks ?? [])
+      const checkDrained = () => {
+        if (draining.has(current) && current.pending.size === 0 && (current.mux?.openChannels() ?? 0) === 0)
+          Deferred.doneUnsafe(current.drained, Effect.void)
+        report()
+      }
       const current: Link = {
         describe: connection.describe,
         busy: connection.busy,
         hello: connection.hello,
         send: connection.send,
+        mux: connection.mux,
         closed: options?.linkClosed,
         detached: Deferred.makeUnsafe(),
         drained: Deferred.makeUnsafe(),
         lost: Deferred.makeUnsafe(),
-        pending: new Watched(() => {
-          if (draining.has(current) && current.pending.size === 0) Deferred.doneUnsafe(current.drained, Effect.void)
-          report()
-        }),
+        pending: new Watched(checkDrained),
         links: new WatchedSet(
           report,
           (connection.hello.links ?? []).filter((stale) => !ended.has(stale)),
@@ -518,12 +296,18 @@ export const make = (id: Environment.ID): Interface => {
           ),
         ),
       )
+      const unwatchMux = current.mux?.onChannelsChange(checkDrained)
       return connection.messages.pipe(
         Stream.interruptWhen(stop),
         Stream.runForEach((message) =>
           message.type === "update" ? updated(current, message) : Effect.sync(() => receive(current, message)),
         ),
-        Effect.ensuring(Effect.sync(() => lose(current))),
+        Effect.ensuring(
+          Effect.sync(() => {
+            unwatchMux?.()
+            lose(current)
+          }),
+        ),
       )
     })
 
@@ -539,7 +323,7 @@ export const make = (id: Environment.ID): Interface => {
   }
 
   // The first answer to an update settles its request; what follows with the same `req`, or with none, is progress.
-  const updated = (current: Link, message: UpdateReply) =>
+  const updated = (current: Link, message: Extract<FromWorker, { type: "update" }>) =>
     Effect.suspend(() => {
       const active = link() === current
       if (!active && !draining.has(current)) return Effect.void
@@ -552,7 +336,7 @@ export const make = (id: Environment.ID): Interface => {
       return Effect.logInfo(`${id}'s worker update is ${message.state ?? "under way"}`)
     })
 
-  const receive = (current: Link, message: Exclude<FromWorker, Hello | UpdateReply>) => {
+  const receive = (current: Link, message: Exclude<FromWorker, Hello | { type: "update" }>) => {
     const active = link() === current
     if (!active && !draining.has(current)) return
     if (message.type === "stdin" || message.type === "fs" || message.type === "peer") {
@@ -920,11 +704,12 @@ export const make = (id: Environment.ID): Interface => {
       if (request.call === "read" && request.range !== undefined && !isValidReadRange(request.range)) {
         return Effect.fail(new Failed({ path, cause: new Error("Invalid read range") }))
       }
-      if (fsBytes(req + 1, request) > Frames.MAX_MESSAGE) {
+      const maxMessage = current.mux ? Mux.MAX_CONTROL_MESSAGE : Frames.MAX_MESSAGE
+      if (fsBytes(req + 1, request) > maxMessage) {
         return Effect.fail(
           new Failed({
             path,
-            cause: new Error(`File ${request.call} exceeds maximum message size (${Frames.MAX_MESSAGE} bytes)`),
+            cause: new Error(`File ${request.call} exceeds maximum message size (${maxMessage} bytes)`),
           }),
         )
       }
@@ -1020,6 +805,7 @@ export const make = (id: Environment.ID): Interface => {
     )
 
   const caseInsensitive = () => (reported ? rules(reported).caseInsensitive : undefined)
+  const { bulkReadAll, bulkWriteStream, muxStream, muxWriteStream } = createBulkOps({ link, notSent })
 
   return {
     connect,
@@ -1038,9 +824,6 @@ export const make = (id: Environment.ID): Interface => {
       const connection = state.link.describe?.()
       return { _tag: "Connected", hello: state.link.hello, ...(connection ? { connection } : {}) }
     },
-    // Its driver runs only argv, cwd and env, under the shell the worker names: `sh -c` when it names none, which is
-    // the contract every worker can meet. The path rules and shell are read on each use, so a handle taken before the
-    // worker first connected follows the machine it turns out to be.
     environment: {
       ...Environment.make(
         id,
@@ -1051,9 +834,36 @@ export const make = (id: Environment.ID): Interface => {
             stat: (path) => call<FileInfo, NotFound>(path, { call: "stat", path }),
             list: (path) => call<ReadonlyArray<DirEntry>, NotFound | WrongKind>(path, { call: "list", path }),
             read: (path, range) =>
-              call<{ info: FileInfo; bytes: Uint8Array }, NotFound | WrongKind>(path, { call: "read", path, range }),
-            write: (path, bytes) => call<void>(path, { call: "write", path, bytes }),
-            append: (path, bytes) => call<void>(path, { call: "append", path, bytes }),
+              Effect.suspend(() => {
+                const current = link()
+                if (current?.mux && (range === undefined || range.length > BULK_THRESHOLD))
+                  return bulkReadAll(current, current.mux, path, range)
+                return call<{ info: FileInfo; bytes: Uint8Array }, NotFound | WrongKind>(path, {
+                  call: "read",
+                  path,
+                  range,
+                })
+              }),
+            write: (path, bytes) =>
+              Effect.suspend(() => {
+                const current = link()
+                if (current?.mux && bytes.byteLength > BULK_THRESHOLD)
+                  return bulkWriteStream(current.mux, path, "write", Stream.succeed(bytes))
+                return call<void>(path, { call: "write", path, bytes })
+              }),
+            append: (path, bytes) =>
+              Effect.suspend(() => {
+                const current = link()
+                if (current?.mux && bytes.byteLength > BULK_THRESHOLD)
+                  return bulkWriteStream(current.mux, path, "append", Stream.succeed(bytes))
+                return call<void>(path, { call: "append", path, bytes })
+              }),
+            get stream() {
+              return link()?.mux ? muxStream : undefined
+            },
+            get writeStream() {
+              return link()?.mux ? muxWriteStream : undefined
+            },
             remove: (path) => call<void>(path, { call: "remove", path }),
             mkdir: (path) => call<void>(path, { call: "mkdir", path }),
             move: (from, to) => call<void, NotFound>(from, { call: "move", from, to }),
@@ -1075,70 +885,5 @@ export const make = (id: Environment.ID): Interface => {
     },
   }
 }
-
-/** A Map that calls `changed` after each change to what it holds. */
-class Watched<K, V> extends Map<K, V> {
-  constructor(private readonly changed: () => void) {
-    super()
-  }
-  override set(key: K, value: V) {
-    super.set(key, value)
-    this.changed()
-    return this
-  }
-  override delete(key: K) {
-    const deleted = super.delete(key)
-    if (deleted) this.changed()
-    return deleted
-  }
-  override clear() {
-    super.clear()
-    this.changed()
-  }
-}
-
-/** A Set that calls `changed` after each change to what it holds. */
-class WatchedSet<T> extends Set<T> {
-  constructor(
-    private readonly changed: () => void,
-    values: Iterable<T> = [],
-  ) {
-    // Not `super(values)`, which would call `add` before `changed` is set.
-    super()
-    for (const value of values) super.add(value)
-  }
-  override add(value: T) {
-    super.add(value)
-    this.changed()
-    return this
-  }
-  override delete(value: T) {
-    const deleted = super.delete(value)
-    if (deleted) this.changed()
-    return deleted
-  }
-  override clear() {
-    super.clear()
-    this.changed()
-  }
-}
-
-const parseVersion = (version: string) => {
-  if (!Schema.is(Version)(version)) return undefined
-  const parts = version.split(".").map(Number)
-  return parts.every(Number.isSafeInteger) ? (parts as [number, number, number]) : undefined
-}
-
-const atLeast = (version: string, minimum: string) => {
-  const left = parseVersion(version)
-  const right = parseVersion(minimum)
-  if (!left || !right) return false
-  if (left[0] !== right[0]) return left[0] > right[0]
-  if (left[1] !== right[1]) return left[1] > right[1]
-  return left[2] >= right[2]
-}
-
-const reveal = (value: string | Redacted.Redacted<string>) =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value
 
 export * as MachineDriver from "./driver.js"

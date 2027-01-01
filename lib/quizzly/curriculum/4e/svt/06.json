@@ -1,0 +1,2779 @@
+{
+  "flashcards": [
+    {
+      "answer": "L'inspiration fait entrer l'air dans les poumons quand la cage thoracique s'élargit ; l'expiration le fait ressortir quand elle se relâche.",
+      "hint": "Le diaphragme s'abaisse pour inspirer et se relâche pour expirer.",
+      "id": "4e-svt-06-fc-1",
+      "question": "Quelle différence entre inspiration et expiration ?"
+    },
+    {
+      "answer": "Les alvéoles pulmonaires, petites poches d'air aux parois fines entourées de capillaires sanguins.",
+      "hint": "C'est là que le dioxygène passe dans le sang et que le dioxyde de carbone en sort.",
+      "id": "4e-svt-06-fc-2",
+      "question": "Où se font les échanges gazeux entre l'air et le sang ?"
+    },
+    {
+      "answer": "Elles ne sont pas digérées, mais elles stimulent le transit intestinal et aident à la sensation de satiété.",
+      "hint": "On les trouve dans les légumes, les fruits et les céréales complètes.",
+      "id": "4e-svt-06-fc-3",
+      "question": "Pourquoi les fibres alimentaires sont-elles utiles ?"
+    },
+    {
+      "answer": "Le dioxygène, qu'elle fixe dans les poumons puis libère près des cellules qui en ont besoin.",
+      "hint": "Un atome de fer au centre de cette protéine permet la fixation temporaire.",
+      "id": "4e-svt-06-fc-4",
+      "question": "Que transporte principalement l'hémoglobine des globules rouges ?"
+    }
+  ],
+  "id": "4e-svt-06",
+  "order": 6,
+  "subject": "svt",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre l'air expiré avec un air sans dioxygène, ou croire que les lipides sont inutiles alors qu'ils sont une réserve d'énergie nécessaire en quantité adaptée."
+    ],
+    "keyPoints": [
+      "Les aliments apportent glucides, protéines, lipides, eau, sels minéraux et vitamines ; aucun aliment seul ne couvre tous les besoins, d'où l'intérêt de varier les repas.",
+      "Les glucides (amidon, glucose, glycogène) et les lipides stockent l'énergie, les lipides étant les plus concentrés (environ 9 kcal/g contre 4 pour glucides et protéines) ; les protéines construisent et réparent les tissus.",
+      "Sur une étiquette, on compare les valeurs pour 100 g, on tient compte de la portion réellement mangée, de l'ordre décroissant des ingrédients, des dates et des allergènes mis en évidence.",
+      "L'inspiration et l'expiration renouvellent l'air grâce au diaphragme et à la cage thoracique ; l'air suit le trajet nez, pharynx, larynx, trachée, bronches et bronchioles jusqu'aux alvéoles, où le dioxygène passe dans le sang et le dioxyde de carbone en sort.",
+      "Dans les mitochondries, glucose et dioxygène produisent dioxyde de carbone, eau et énergie utile ; fréquence et amplitude respiratoires augmentent à l'effort, l'air expiré est moins riche en dioxygène et plus chargé en dioxyde de carbone et en vapeur d'eau."
+    ],
+    "summary": "Synthèse de SVT (4e) sur « Nutrition et énergie » : Aliments et Respiration.",
+    "title": "Nutrition et énergie"
+  },
+  "title": "Nutrition et énergie",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Les aliments apportent des nutriments de familles différentes : glucides et protéines peuvent donc être fournis au même repas, chacun ayant des rôles propres dans l'organisme.",
+              "id": "q1",
+              "options": [
+                "Des glucides, que ses cellules utiliseront pour libérer de l'énergie",
+                "Des protéines, utiles notamment pour fabriquer des tissus",
+                "De la chaleur seule, sans aucune matière chimique venant des aliments",
+                "Uniquement de l'air dissous, sans nutriment solide ni liquide"
+              ],
+              "question": "Pour couvrir ses besoins au cours d'un repas varié, un élève peut recevoir simultanément :",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le pain apporte surtout des glucides, le yaourt des protéines et de l'eau, la pomme de l'eau, des glucides et des vitamines : l'assiette couvre donc plusieurs familles de nutriments.",
+              "id": "q2",
+              "options": [
+                "De l'eau pure seulement, sans énergie ni matière utile",
+                "Glucides, protéines et eau",
+                "Des fibres uniquement, sans aucun glucide ni protéine",
+                "Seulement des sels minéraux, sans nutriments énergétiques"
+              ],
+              "question": "Avant un cours de mathématiques, Noah choisit pain, yaourt et pomme. Qu'apporte surtout ce petit-déjeuner ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les nutriments sont les constituants utiles des aliments, absorbés notamment au niveau de l'intestin, puis transportés et utilisés par les cellules.",
+              "id": "q3",
+              "options": [
+                "Une substance absorbée et utilisée",
+                "Un aliment complet avant toute digestion",
+                "Une substance fabriquée uniquement par les muscles",
+                "Un déchet éliminé sans jamais entrer dans le sang"
+              ],
+              "question": "Qu'est-ce qu'un nutriment, au sens précis utilisé en SVT ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le pain et le riz sont des aliments complexes ; le glucose en est un nutriment simple, directement utilisable par les cellules après digestion et absorption.",
+              "id": "q4",
+              "options": [
+                "Le pain complet servi au déjeuner",
+                "L'assiette de riz présentée à la cantine",
+                "Le sandwich préparé par la boulangerie",
+                "Le glucose issu de l'amidon du pain"
+              ],
+              "question": "En classe, Lina distingue un aliment et un nutriment. Lequel de ces exemples est un nutriment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'eau n'apporte aucune calorie, mais elle est le milieu de transport des nutriments et permet de nombreuses réactions dans les cellules.",
+              "id": "q5",
+              "options": [
+                "Le glucose",
+                "L'eau",
+                "L'huile d'olive",
+                "Le beurre fondu"
+              ],
+              "question": "Quel constituant, présent dans les aliments et les boissons, est indispensable bien qu'il ne fournisse pas d'énergie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'amidon est découpé en glucose pendant la digestion ; ce sucre simple traverse la paroi intestinale et passe dans le sang.",
+              "id": "q6",
+              "options": [
+                "Le glucose",
+                "L'amidon intact",
+                "La cellulose intacte",
+                "Le cholestérol alimentaire"
+              ],
+              "question": "Après un repas de pâtes, quel nutriment simple augmente d'abord dans le sang grâce à la digestion de l'amidon ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les aliments ont des compositions différentes ; varier les repas permet d'apporter glucides, protéines, lipides, eau, minéraux et vitamines en proportions convenables.",
+              "id": "q7",
+              "options": [
+                "Aucun aliment seul ne couvre tous les besoins",
+                "Parce que la digestion cesse au bout de quelques jours",
+                "Parce que tous les aliments ont exactement la même composition",
+                "Parce que le corps refuse les plats servis deux fois"
+              ],
+              "question": "Pourquoi conseille-t-on de manger des aliments variés plutôt que le même plat chaque jour ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les bonbons apportent surtout des sucres rapides ; ils ne suffisent ni à construire les tissus, ni à fournir l'ensemble des vitamines et des minéraux nécessaires.",
+              "id": "q8",
+              "options": [
+                "Un excès de protéines dans les muscles",
+                "Des carences, faute de protéines, de vitamines et de minéraux suffisants",
+                "Une absence totale de besoins en énergie",
+                "Une digestion qui produit soudain de l'eau pure"
+              ],
+              "question": "Un collégien ne mange que des bonbons pendant une semaine. Quel risque majeur apparaît en premier ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Végétaux comme les légumineuses et produits animaux comme la viande contiennent des protéines, bien qu'en proportions différentes.",
+              "id": "q9",
+              "options": [
+                "Du glucose uniquement",
+                "Des protéines",
+                "De l'eau sans aucun nutriment",
+                "Seulement des fibres"
+              ],
+              "question": "Un plat de lentilles et un morceau de viande peuvent tous deux apporter à l'organisme :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les pâtes fournissent des glucides, le poisson des protéines et des lipides, les haricots verts de l'eau, des fibres, des minéraux et des vitamines.",
+              "id": "q10",
+              "options": [
+                "Un bol de riz blanc et un verre d'eau",
+                "Pâtes, poisson, haricots verts et eau",
+                "Une part de gâteau sec seulement",
+                "De la soupe claire sans légumes ni féculent"
+              ],
+              "question": "À la cantine, quel plateau apporte le plus de familles de nutriments différentes ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Repérer les nutriments dans un repas"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "L'amidon des céréales est un glucide complexe de réserve des végétaux, tandis que le glucose, sucre simple, circule dans le sang pour alimenter les cellules.",
+              "id": "q1",
+              "options": [
+                "Les pâtes et le pain sont riches en amidon, un glucide de réserve des végétaux",
+                "Le beurre est le principal aliment glucidique de réserve chez les plantes",
+                "Le glucose est un sucre simple que le sang transporte jusqu'aux cellules",
+                "Les glucides contiennent toujours beaucoup de protéines"
+              ],
+              "question": "Quelles affirmations décrivent correctement des glucides et leurs sources ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La pomme de terre stocke de l'amidon dans son tubercule, organe souterrain de réserve qui servira à la croissance d'un nouveau pied.",
+              "id": "q2",
+              "options": [
+                "Dans les pétales de la fleur",
+                "Dans le tubercule, l'amidon y est stocké",
+                "Dans l'air qui entoure les feuilles",
+                "Dans l'eau de pluie absorbée"
+              ],
+              "question": "Dans un placard, Fatou cherche la réserve de glucides de la plante de pomme de terre. Où se trouve surtout cette réserve ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Avec le dioxygène, le glucose permet la respiration cellulaire, qui libère l'énergie nécessaire aux activités des cellules, dont la contraction musculaire.",
+              "id": "q3",
+              "options": [
+                "Il fabrique directement de nouvelles fibres musculaires",
+                "Il remplace l'eau dans le sang",
+                "Il sert avec le dioxygène à libérer de l'énergie",
+                "Il construit les os sans aucun autre nutriment"
+              ],
+              "question": "Pourquoi le glucose présent dans le sang est-il précieux pour une cellule musculaire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les animaux stockent le glucose sous forme de glycogène, principalement dans le foie et dans les muscles, où il peut être remobilisé au besoin.",
+              "id": "q4",
+              "options": [
+                "Foie et muscles, en glycogène",
+                "Dans l'air des poumons",
+                "Exclusivement dans les dents",
+                "Dans le plasma sous forme d'amidon"
+              ],
+              "question": "Chez les animaux, où le glucose en excès est-il surtout stocké sous forme de réserve ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Manger des féculents avant un effort long permet de remplir les réserves de glycogène, carburant mobilisable pendant la course.",
+              "id": "q5",
+              "options": [
+                "Rendre la digestion de la course plus lente et plus pénible",
+                "Supprimer tout besoin de boisson pendant la course",
+                "Constituer des réserves de glycogène avant l'effort",
+                "Transformer toute l'énergie en chaleur immédiate"
+              ],
+              "question": "Le repas de veille d'une course longue est souvent riche en pâtes. Quel est l'intérêt de ce choix ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le lactose est formé de sucres simples liés entre eux : c'est donc un glucide, présent naturellement dans le lait.",
+              "id": "q6",
+              "options": [
+                "Aux lipides",
+                "Aux protéines",
+                "Aux sels minéraux",
+                "Aux glucides"
+              ],
+              "question": "Le lactose, le sucre du lait, appartient à quelle grande famille de nutriments ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'eau iodée colore l'amidon en bleu-noir ; ce test simple permet donc de mettre en évidence cet amidon dans la pomme de terre crue.",
+              "id": "q7",
+              "options": [
+                "La présence de vitamine C",
+                "La présence de calcium",
+                "La présence de protéines",
+                "La présence d'amidon"
+              ],
+              "question": "En travaux pratiques, une goutte d'eau iodée sur de la pomme de terre donne une teinte bleu-noir. Que révèle ce test ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les fibres végétales sont des glucides complexes que nos enzymes ne découpent pas ; elles stimulent le transit intestinal et nourrissent certaines bactéries du côlon.",
+              "id": "q8",
+              "options": [
+                "Ce sont des protéines absorbées comme le glucose",
+                "Des glucides non digérés facilitant le transit",
+                "Ce sont des lipides liquides stockés dans le foie",
+                "Ce sont des vitamines hydrosolubles"
+              ],
+              "question": "Les fibres des légumes traversent en grande partie le tube digestif. De quelle nature sont-elles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Ces boissons chargent l'organisme en sucres rapides, favorisent les caries et peuvent contribuer à un excès d'énergie, sans apporter protéines, vitamines ni fibres en quantité suffisante.",
+              "id": "q9",
+              "options": [
+                "Elles ne contiennent jamais la moindre énergie",
+                "Elles remplacent avantageusement l'eau pour s'hydrater",
+                "Elles apportent beaucoup de sucre rapide sans les autres nutriments nécessaires",
+                "Elles fournissent toutes les protéines du jour"
+              ],
+              "question": "Pourquoi les boissons très sucrées, consommées souvent entre les repas, sont-elles déconseillées ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La chair du fruit contient des fibres végétales absentes d'une boisson sucrée, ce qui ralentit aussi l'arrivée du sucre dans le sang.",
+              "id": "q10",
+              "options": [
+                "Le soda, grâce à ses bulles de dioxyde de carbone",
+                "Le fruit entier, grâce à sa chair végétale",
+                "Ni l'un ni l'autre, ils sont identiques",
+                "Le soda, car il contient davantage de vitamine C"
+              ],
+              "question": "Sara compare un verre de soda et un fruit entier. Lequel apporte des fibres en plus du sucre ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Glucides : stocker et utiliser le sucre"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Les protéines construisent les tissus et, sous forme d'enzymes, rendent possibles de nombreuses réactions chimiques, notamment pendant la digestion.",
+              "id": "q1",
+              "options": [
+                "Elles constituent la principale réserve d'eau des cellules",
+                "Elles servent à fabriquer et à renouveler les tissus du corps",
+                "Elles remplacent les vitamines dans toutes leurs fonctions",
+                "Certaines protéines sont des enzymes qui accélèrent les réactions digestives"
+              ],
+              "question": "Quelles propositions décrivent bien le rôle des protéines dans l'organisme ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les protéines fournissent les acides aminés nécessaires pour reconstruire les fibres musculaires et réparer les tissus sollicités pendant l'exercice.",
+              "id": "q2",
+              "options": [
+                "Les protéines",
+                "Les fibres végétales",
+                "L'eau gazeuse",
+                "Les sucres de bonbon seulement"
+              ],
+              "question": "Après une séance de sport, les muscles abîmés par l'effort ont besoin de se réparer. Quel nutriment est alors particulièrement utile ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les protéines sont des chaînes d'acides aminés ; lors de la digestion, ces chaînes sont découpées et les acides aminés sont absorbés.",
+              "id": "q3",
+              "options": [
+                "De glucides simples",
+                "D'acides aminés",
+                "De sels minéraux",
+                "De gouttelettes d'huile"
+              ],
+              "question": "De quoi les protéines sont-elles faites, comme les briques d'un mur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les légumineuses sont riches en protéines mais pauvres en certains acides aminés que les céréales apportent davantage : les associer améliore l'équilibre du repas.",
+              "id": "q4",
+              "options": [
+                "Le riz transforme les lentilles en vitamines",
+                "Les lentilles ne contiennent aucun nutriment utile",
+                "Le mélange supprime le besoin de boire",
+                "Elles se complètent en protéines"
+              ],
+              "question": "Un menu associe souvent lentilles ou pois chiches à du riz. Pourquoi cette association est-elle intéressante ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La croissance exige de construire de nouvelles cellules et de nouveaux tissus, ce qui augmente les besoins en protéines par rapport à la taille de l'enfant.",
+              "id": "q5",
+              "options": [
+                "Ses muscles ne se réparent jamais",
+                "Il n'utilise pas de glucose",
+                "Il fabrique sans cesse des tissus",
+                "Ses cellules ont cessé de se renouveler"
+              ],
+              "question": "Un enfant en pleine croissance a proportionnellement plus de besoins en protéines qu'un adulte peu actif. Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les lentilles apportent des protéines végétales et le riz complète certains acides aminés, avec des légumes qui ajoutent vitamines et fibres.",
+              "id": "q6",
+              "options": [
+                "Un bol de laitue et d'eau claire",
+                "Un verre de jus de fruit seul",
+                "Lentilles, riz et légumes",
+                "Des bonbons et un soda"
+              ],
+              "question": "Inès mange peu de viande et de poisson. Quel repas végétarien peut néanmoins lui apporter des protéines ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les enzymes sont des protéines spécialisées qui accélèrent les réactions de découpage des aliments pendant la digestion.",
+              "id": "q7",
+              "options": [
+                "Des protéines",
+                "Des glucides complexes",
+                "Des lipides neutres",
+                "Des minéraux dissous"
+              ],
+              "question": "La salive aide à découper l'amidon grâce à une enzyme. Que sont chimiquement ces enzymes digestives ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'organisme ne stocke pas les protéines en réserve durable : l'excès d'acides aminés est dégradé, son énergie peut être utilisée et les déchets sont éliminés.",
+              "id": "q8",
+              "options": [
+                "Elles sont stockées intactes dans les os pour toute la vie",
+                "Elles se transforment automatiquement en eau pure",
+                "Leur excès sert d'énergie ou est éliminé",
+                "Elles disparaissent sans laisser le moindre déchet"
+              ],
+              "question": "Si un repas apporte beaucoup plus de protéines que nécessaire, que deviennent-elles surtout ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le collagène est une protéine fibreuse qui entre dans la composition de nombreux tissus de soutien, comme la peau et les tendons.",
+              "id": "q9",
+              "options": [
+                "Aux glucides",
+                "Aux lipides",
+                "Aux protéines",
+                "Aux vitamines"
+              ],
+              "question": "Le collagène rend la peau et les tendons résistants. À quelle famille de nutriments appartient-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les protéines fournissent la matière des nouveaux tissus, tandis que la vitamine C participe à la fabrication du collagène nécessaire à la cicatrisation.",
+              "id": "q10",
+              "options": [
+                "Sucre rapide et soda seul",
+                "Protéines et vitamine C",
+                "Eau gazeuse et bonbons",
+                "Fibres et huile de friture"
+              ],
+              "question": "Après une petite coupure, la cicatrisation demande de nouveaux tissus. Quel duo de nutriments aide particulièrement ce travail ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Protéines : construire et réparer"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Les lipides stockent beaucoup d'énergie, protègent et isolent le corps ; ils sont donc nécessaires, à condition de ne pas en consommer en excès permanent.",
+              "id": "q1",
+              "options": [
+                "Ils participent à l'isolation thermique et à la protection de certains organes",
+                "Ils sont toujours inutiles et doivent être totalement supprimés de l'alimentation",
+                "Ils forment une réserve d'énergie très concentrée dans l'organisme",
+                "Ils se dissolvent facilement et en grande quantité dans l'eau"
+              ],
+              "question": "Quelles affirmations sur les lipides sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Huile et beurre sont des sources concentrées de lipides, alors que confiture, miel et féculents apportent surtout des glucides.",
+              "id": "q2",
+              "options": [
+                "Huile et beurre",
+                "Confiture et miel",
+                "Riz blanc et pâtes sèches",
+                "Eau et salade verte"
+              ],
+              "question": "Dans une cuisine, Yassine cherche des aliments riches en lipides pour une vinaigrette et une tartine. Que choisit-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Lors de la digestion, les lipides sont découpés en acides gras et en glycérol, leurs constituants élémentaires ensuite absorbés.",
+              "id": "q3",
+              "options": [
+                "Les vitamines du lait",
+                "Les fibres des légumes",
+                "Les pigments des fruits",
+                "Les briques des graisses"
+              ],
+              "question": "Les lipides sont constitués notamment d'acides gras et de glycérol. Que sont ces constituants ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "À masse égale, les lipides stockent plus du double d'énergie que les glucides, ce qui explique leur rôle de réserve efficace.",
+              "id": "q4",
+              "options": [
+                "Les glucides fournissent deux fois plus d'énergie que les lipides",
+                "Un gramme de lipides ne contient aucune énergie",
+                "Les protéines sont les plus concentrées des trois",
+                "Les lipides sont une réserve d'énergie plus concentrée"
+              ],
+              "question": "Environ 9 kilocalories sont contenues dans un gramme de lipides, contre environ 4 dans un gramme de glucides. Que montre cette comparaison ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les lipides membranaires organisent la membrane cellulaire, qui contrôle les échanges entre la cellule et son milieu.",
+              "id": "q5",
+              "options": [
+                "Une barrière souple autour de la cellule",
+                "Ils produisent directement toute l'énergie de la cellule",
+                "Ils transportent le dioxygène dans le sang",
+                "Ils donnent la couleur aux cheveux"
+              ],
+              "question": "La membrane qui entoure chaque cellule contient des lipides particuliers. Quel rôle jouent-ils là ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Ces poissons apportent des acides gras essentiels, notamment des oméga-3, que l'organisme ne peut pas fabriquer seul en quantité suffisante.",
+              "id": "q6",
+              "options": [
+                "Uniquement du sucre rapide",
+                "Des fibres végétales abondantes",
+                "Aucun nutriment énergétique",
+                "Des lipides particuliers utiles au cœur et au cerveau"
+              ],
+              "question": "Les poissons gras comme le maquereau ou le thon sont conseillés régulièrement. Que contiennent-ils d'intéressant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un apport lipidique durablement supérieur aux dépenses favorise le stockage et, avec d'autres facteurs, augmente les risques cardiovasculaires.",
+              "id": "q7",
+              "options": [
+                "Une carence immédiate en vitamine C",
+                "Une absence totale d'énergie disponible",
+                "Une croissance des cheveux sans limite",
+                "Un stockage excessif et des risques cardiaques"
+              ],
+              "question": "Manger très souvent fritures et graisses saturées, sans bouger, favorise à long terme :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pendant l'hibernation, l'ours mobilise ses réserves de lipides pour obtenir l'énergie nécessaire sans manger.",
+              "id": "q8",
+              "options": [
+                "Puiser dans ses graisses pendant l'hiver",
+                "À respirer plus facilement sous l'eau",
+                "À fabriquer ses griffes au printemps",
+                "À remplacer entièrement sa nourriture par de l'air"
+              ],
+              "question": "Avant l'hiver, un ours accumule une épaisse couche de graisse. À quoi lui sert cette réserve ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'huile est presque uniquement composée de lipides, très concentrés en énergie : quelques cuillères apportent donc déjà de nombreuses kilocalories.",
+              "id": "q9",
+              "options": [
+                "Parce que l'huile contient surtout de l'eau sucrée",
+                "Parce que la salade transforme l'huile en protéines",
+                "Parce que l'huile ne contient aucun nutriment",
+                "Parce que l'énergie des lipides est concentrée"
+              ],
+              "question": "Pourquoi une petite quantité d'huile suffit-elle à donner beaucoup d'énergie à une salade ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les frites absorbent l'huile de friture et sont donc nettement plus riches en lipides que le riz, les fruits ou un yaourt nature.",
+              "id": "q10",
+              "options": [
+                "Du riz nature cuit à l'eau",
+                "Une salade de fruits frais",
+                "Des frites pleines d'huile",
+                "Un yaourt nature sans sucre"
+              ],
+              "question": "En comparant deux plats, lequel est généralement le plus riche en lipides à portion égale ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lipides : énergie concentrée et protection"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Calcium et fer ont des rôles précis dans les tissus et le sang ; les minéraux doivent venir de l'alimentation, car le corps ne les fabrique pas.",
+              "id": "q1",
+              "options": [
+                "Les minéraux sont fabriqués en grande quantité par le foie",
+                "Le fer entre dans la composition de l'hémoglobine des globules rouges",
+                "Les vitamines fournissent autant d'énergie que les lipides",
+                "Le calcium participe à la solidité des os et des dents"
+              ],
+              "question": "Quelles propositions sur les minéraux sont correctes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le corps d'un adolescent est composé aux deux tiers environ d'eau, ce qui explique l'importance d'une hydratation régulière.",
+              "id": "q2",
+              "options": [
+                "Environ 5 % seulement",
+                "Environ 20 % seulement",
+                "Presque 95 % du corps",
+                "Environ 60 à 65 %"
+              ],
+              "question": "Chez un adolescent, l'eau représente environ quelle part de la masse du corps ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La soif et une urine foncée et réduite signalent une perte d'eau à compenser en buvant, surtout après un effort et par temps chaud.",
+              "id": "q3",
+              "options": [
+                "Un excès d'eau à éliminer urgemment",
+                "Un manque de fibres alimentaires",
+                "Une absence de dioxygène",
+                "Un besoin d'eau à compenser"
+              ],
+              "question": "Après une course sous la chaleur, Hugo a très soif et son urine est foncée et peu abondante. Que signale surtout son corps ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Produits laitiers et certains végétaux comme les brocolis apportent du calcium, indispensable à la solidité des os et des dents en croissance.",
+              "id": "q4",
+              "options": [
+                "Des bonbons au sucre",
+                "Un yaourt ou du fromage",
+                "Du soda pétillant",
+                "De l'huile de tournesol"
+              ],
+              "question": "Pour ses os en croissance, Chloé cherche des aliments riches en calcium. Que peut-elle choisir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le fer des végétaux est mieux absorbé lorsqu'un aliment riche en vitamine C est consommé au même repas.",
+              "id": "q5",
+              "options": [
+                "Le jus transforme les lentilles en viande",
+                "La vitamine C aide l'absorption du fer",
+                "La vitamine C détruit le fer des légumes",
+                "Le fer devient inutile en présence de fruits"
+              ],
+              "question": "Un repas de lentilles est associé à un verre de jus d'orange. Pourquoi ce mariage est-il judicieux pour le fer végétal ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'iode, présent en petite quantité dans le sel iodé et certains aliments marins, est indispensable à la glande thyroïde.",
+              "id": "q6",
+              "options": ["Le plomb", "L'iode", "Le mercure", "Le cuivre pur"],
+              "question": "Quel minéral, apporté notamment par le sel iodé, est nécessaire au fonctionnement de la thyroïde ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les agrumes, les kiwis et les poivrons sont riches en vitamine C, qui participe aux défenses de l'organisme et à la cicatrisation.",
+              "id": "q7",
+              "options": [
+                "La vitamine D uniquement",
+                "La vitamine K seule",
+                "La vitamine C",
+                "La vitamine B12 seule"
+              ],
+              "question": "En hiver, Emma évite les rhumes à répétition et mange kiwis et agrumes. Quelle vitamine cherche-t-elle surtout ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Poissons gras, œufs et produits laitiers enrichis apportent de la vitamine D, complémentaire de celle que la peau fabrique sous le soleil.",
+              "id": "q8",
+              "options": [
+                "Les bonbons au sucre",
+                "L'eau pétillante",
+                "Les frites salées",
+                "Les poissons gras et certains produits laitiers enrichis"
+              ],
+              "question": "La vitamine D se fabrique aussi dans la peau sous l'effet du soleil. Quel autre apport alimentaire la complète ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'eau hydrate sans apporter de sucre ni de calories superflues ; les boissons sucrées peuvent rester occasionnelles.",
+              "id": "q9",
+              "options": [
+                "L'eau",
+                "Le soda très sucré",
+                "Le sirop concentré",
+                "Le jus de fruit en grande quantité"
+              ],
+              "question": "Au quotidien, quelle boisson est la meilleure pour s'hydrater durablement entre les repas ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Boire de l'eau reconstitue le volume perdu, et le repas suivant apporte les minéraux et les nutriments éliminés pendant l'effort.",
+              "id": "q10",
+              "options": [
+                "Uniquement du soda très sucré",
+                "Eau et aliments variés",
+                "Rien du tout avant le lendemain",
+                "Seulement des bonbons secs"
+              ],
+              "question": "Pendant un match, un joueur perd eau et sels minéraux par la sueur. Que doit-il donc boire et manger ensuite ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Eau, minéraux et vitamines au quotidien"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Les besoins dépendent de la personne et de son activité, et l'énergie des aliments entretient aussi les fonctions vitales comme la respiration et le cœur.",
+              "id": "q1",
+              "options": [
+                "Tous les adolescents ont exactement le même besoin quotidien",
+                "L'énergie alimentaire ne sert jamais aux fonctions vitales",
+                "Les besoins énergétiques varient avec l'âge, la taille et l'activité physique",
+                "La kilocalorie sert à exprimer l'énergie fournie par les aliments"
+              ],
+              "question": "Quelles affirmations sur l'énergie alimentaire sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Ce repère ne vaut que pour un adulte de référence ; la taille, la croissance et le niveau d'activité font varier le besoin de chaque adolescent.",
+              "id": "q2",
+              "options": [
+                "Parce que les adolescents n'ont besoin d'aucune énergie",
+                "Parce que 2 000 kcal est la dose maximale pour un nourrisson",
+                "Parce que l'énergie des aliments ne se mesure pas en kilocalories",
+                "Chacun a des besoins selon son corps et son activité"
+              ],
+              "question": "Une étiquette indique souvent 2 000 kcal par jour pour un adulte. Pourquoi ce chiffre ne convient-il pas à tous les collégiens ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des glucides en quantité suffisante la veille permettent de stocker du glycogène et d'aborder l'effort avec des réserves pleines.",
+              "id": "q3",
+              "options": [
+                "À supprimer la respiration pendant le match",
+                "À remplacer entièrement la boisson du lendemain",
+                "Remplir ses réserves d'énergie",
+                "À transformer ses muscles en graisse"
+              ],
+              "question": "La veille d'un tournoi sportif, un joueur mange un grand plat de pâtes et dort tôt. À quoi sert surtout ce repas ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Il suffit de diviser 840 par 4,2 : on obtient environ 200 kcal, ce qui correspond aussi à 200 000 petites calories.",
+              "id": "q4",
+              "options": [
+                "Environ 840 kcal",
+                "Environ 80 kcal",
+                "Environ 3 500 kcal",
+                "Environ 200 kcal"
+              ],
+              "question": "Une barre de céréales affiche 840 kJ sur son emballage. À environ combien de kilocalories cela correspond-il, sachant que 1 kcal vaut environ 4,2 kJ ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Croissance, renouvellement des tissus et activité quotidienne s'ajoutent aux dépenses vitales, ce qui élève le besoin énergétique de l'enfant.",
+              "id": "q5",
+              "options": [
+                "Il respire sans utiliser de dioxygène",
+                "Ses cellules sont entièrement arrêtées la nuit",
+                "Il n'a aucun besoin de protéines",
+                "Il construit de nouveaux tissus en plus de faire fonctionner son corps"
+              ],
+              "question": "Pourquoi un enfant de douze ans en croissance dépense-t-il, proportionnellement, plus d'énergie qu'un adulte sédentaire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un excès d'énergie durable se retrouve principalement dans les réserves de graisses, ce qui peut à terme nuire à la santé.",
+              "id": "q6",
+              "options": [
+                "Il l'élimine entièrement dans l'air expiré",
+                "Il le transforme immédiatement en os supplémentaires",
+                "Il le stocke surtout sous forme de graisses",
+                "Il le perd par les cheveux uniquement"
+              ],
+              "question": "Si, semaine après semaine, les apports dépassent nettement les dépenses sans activité suffisante, que fait le corps de l'excès ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Respiration, circulation, activité du cerveau et maintien de la température consomment de l'énergie même lorsque le corps est immobile.",
+              "id": "q7",
+              "options": [
+                "Fabriquer des aliments dans l'estomac",
+                "Voir sans utiliser les yeux",
+                "Déplacer les os sans aucun muscle",
+                "Cœur, respiration et température"
+              ],
+              "question": "Même au repos complet, allongé sans bouger, le corps dépense de l'énergie. Pour quelles tâches indispensables ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La course mobilise de grands muscles pendant toute l'heure et demande donc beaucoup plus d'énergie que la position assise tranquille.",
+              "id": "q8",
+              "options": [
+                "Les deux activités dépensent exactement pareil",
+                "Rester assise, car le cerveau consomme tout",
+                "La course à pied, aux muscles très actifs",
+                "Regarder un écran allume les muscles comme un moteur"
+              ],
+              "question": "En comparant une heure assise devant un écran et une heure de course à pied, quelle activité dépense le plus d'énergie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La friture charge les chips de lipides, très concentrés en énergie, alors que la carotte est riche en eau et en fibres peu caloriques.",
+              "id": "q9",
+              "options": [
+                "Les chips absorbent l'huile de friture",
+                "La carotte contient surtout du plastique végétal",
+                "Les chips sont faites uniquement d'eau salée",
+                "La carotte ne contient aucun nutriment"
+              ],
+              "question": "À portion égale, des chips sont bien plus caloriques qu'une carotte. Quelle est la raison principale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'effort prolongé accroît fortement les dépenses : les apports doivent suivre, avec des aliments variés et une hydratation régulière.",
+              "id": "q10",
+              "options": [
+                "En mangeant exactement comme une personne alitée",
+                "En supprimant les glucides pendant l'entraînement",
+                "Augmenter des repas variés et adaptés",
+                "En ne buvant que lors des compétitions"
+              ],
+              "question": "Un rameur qui s'entraîne deux heures par jour a un besoin énergétique élevé. Comment doit-il ajuster son alimentation ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Énergie alimentaire : lire les besoins"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "La portion et la date aident à consommer la bonne quantité au bon moment ; les informations décoratives n'apportent rien sur la valeur du produit.",
+              "id": "q1",
+              "options": [
+                "La quantité par portion, qui permet de savoir ce que l'on consomme vraiment",
+                "La date limite ou la durabilité minimale du produit",
+                "La couleur préférée du fabricant de l'emballage",
+                "Le nom de l'animal de compagnie du producteur"
+              ],
+              "question": "Quelles informations utiles trouve-t-on sur une étiquette alimentaire ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'ordre décroissant des masses permet de repérer ce qui compose surtout l'aliment, par exemple le sucre en tête de liste dans de nombreuses boissons.",
+              "id": "q2",
+              "options": [
+                "L'ingrédient le plus abondant",
+                "C'est l'ingrédient le plus savoureux",
+                "C'est l'ingrédient ajouté en dernier",
+                "C'est toujours le plus sain du produit"
+              ],
+              "question": "Sur un paquet, les ingrédients sont listés du plus au moins abondant. Que signifie donc la première place dans la liste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Comparer les valeurs pour 100 g neutralise les différences de pot et désigne clairement le yaourt le moins sucré.",
+              "id": "q3",
+              "options": [
+                "Celui qui affiche 12 g pour 100 g",
+                "Celui qui affiche 6 g pour 100 g",
+                "Les deux sont identiques",
+                "On ne peut jamais comparer deux yaourts"
+              ],
+              "question": "Deux yaourts affichent respectivement 6 g et 12 g de sucres pour 100 g. Lequel est le moins sucré à quantité égale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Il faut multiplier la valeur d'une portion par le nombre de portions réellement mangées : 210 × 4 = 840 kcal pour la tablette entière.",
+              "id": "q4",
+              "options": [
+                "Environ 210 kcal seulement",
+                "Environ 840 kcal",
+                "Environ 52 kcal",
+                "On ne peut rien calculer"
+              ],
+              "question": "Une tablette annonce 210 kcal par portion, mais le paquet entier contient quatre portions. Que consomme-t-on si on mange toute la tablette ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les allergènes principaux sont mis en évidence pour que les personnes concernées évitent un aliment susceptible de provoquer une réaction grave.",
+              "id": "q5",
+              "options": [
+                "À indiquer que le biscuit est le plus cher",
+                "À signaler que le goût est renforcé",
+                "À montrer que l'emballage est recyclable",
+                "Alerter les personnes allergiques à l'arachide"
+              ],
+              "question": "Sur l'emballage d'un biscuit, le mot arachide est écrit en gras dans les ingrédients. À quoi sert cette mise en évidence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La DLC marque la limite pour un produit très périssable, alors que la DDM indique la date jusqu'à laquelle le goût et les qualités sont garantis.",
+              "id": "q6",
+              "options": [
+                "Elles signifient exactement la même chose",
+                "La seconde est toujours plus importante",
+                "La première concerne un produit périssable à ne plus consommer après la date",
+                "Aucune des deux dates n'a d'utilité"
+              ],
+              "question": "Quelle différence peut-on faire entre une date limite de consommation et une date de durabilité minimale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "« Sans sucres ajoutés » signifie qu'on n'en a pas mis dans la recette, mais les légumes eux-mêmes contiennent naturellement de petits glucides.",
+              "id": "q7",
+              "options": [
+                "Non, sans sucres ajoutés signifie zéro sucre total",
+                "Oui seulement si la soupe est salée",
+                "Non, les légumes ne contiennent jamais de sucre",
+                "Oui, ce sont des sucres naturels des légumes"
+              ],
+              "question": "Une soupe porte la mention « sans sucres ajoutés ». Peut-elle contenir naturellement du sucre venant des légumes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Si la portion réellement mangée vaut la moitié de la portion de référence, les apports sont aussi réduits de moitié.",
+              "id": "q8",
+              "options": [
+                "Elle consomme toujours la même chose",
+                "Les valeurs par portion deviennent fausses",
+                "Elle ne consomme rien du tout",
+                "La moitié des apports affichés"
+              ],
+              "question": "Léa divise par deux les valeurs « par portion » parce qu'elle ne mange que la moitié du paquet. Que doit-elle retenir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les matières grasses correspondent aux lipides ; un fromage gras en contient donc une proportion élevée.",
+              "id": "q9",
+              "options": [
+                "Des lipides",
+                "Des glucides rapides",
+                "Des fibres végétales",
+                "De l'eau pure"
+              ],
+              "question": "Sur une étiquette, la ligne « matières grasses » d'un fromage est élevée. De quelle famille ce fromage est-il surtout riche ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour 200 ml, les quantités doublent : 22 g contre 10 g, soit une différence de 12 g de sucre entre les deux verres.",
+              "id": "q10",
+              "options": [
+                "Les deux verres contiennent la même chose",
+                "5 g de sucre en plus pour le moins sucré",
+                "On ne peut pas comparer sans la marque",
+                "12 g de sucre de plus avec le jus le plus sucré"
+              ],
+              "question": "Deux jus de fruits indiquent 11 g et 5 g de sucre pour 100 ml. Pour un verre de 200 ml, quelle différence cela fait-il ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Étiquettes : comparer sans se tromper"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Légumes, féculent, aliment protéique et eau composent un repas équilibré ; les excès de frites et de soda ne couvrent pas les autres besoins.",
+              "id": "q1",
+              "options": [
+                "Une large part de légumes, un féculent et une source de protéines",
+                "Uniquement des frites et un soda en grande quantité",
+                "De l'eau comme boisson principale du repas",
+                "Un repas sauté chaque jour pour perdre de l'énergie inutile"
+              ],
+              "question": "Quels choix construisent une assiette équilibrée pour un collégien ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Ce repère donne la place principale aux légumes, complétés par un féculent énergétique et une part protéique suffisante.",
+              "id": "q2",
+              "options": [
+                "Environ la moitié de légumes, un quart de féculent et un quart de protéines",
+                "Toute l'assiette remplie de frites seulement",
+                "La moitié de soda et la moitié de bonbons",
+                "Uniquement de la viande, sans aucun légume"
+              ],
+              "question": "Sacha se sert une assiette de cantine. Quel repère visuel simple correspond à une assiette équilibrée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une portion modérée de fromage apporte calcium et protéines tout en limitant l'apport de lipides et de sel.",
+              "id": "q3",
+              "options": [
+                "À remplacer toute la boisson du repas",
+                "Apporter du calcium sans excès de graisses",
+                "À fournir tous les glucides de la journée",
+                "À supprimer le besoin de légumes"
+              ],
+              "question": "Un cube de fromage de 30 grammes accompagne souvent le repas du soir. À quoi sert ce repère de portion ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Enfant et adulte sportif n'ont ni la même croissance, ni la même masse, ni les mêmes dépenses : leurs portions doivent être adaptées à chacun.",
+              "id": "q4",
+              "options": [
+                "Parce qu'un enfant ne dépense jamais d'énergie",
+                "Sa croissance et son activité propres",
+                "Parce que les portions n'ont aucune importance",
+                "Parce que les adultes et les enfants ont le même corps"
+              ],
+              "question": "Pourquoi la taille des portions d'un enfant n'est-elle pas une simple copie réduite de celle d'un adulte sportif ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un morceau de sucre pèse environ 4 grammes ; 25 grammes représentent donc environ six morceaux dissous dans le verre.",
+              "id": "q5",
+              "options": [
+                "Environ six morceaux de sucre",
+                "Environ deux morceaux seulement",
+                "Aucun morceau, le soda est sans sucre",
+                "Environ trente morceaux"
+              ],
+              "question": "Un verre de soda de 25 cl contient environ 25 grammes de sucre. De quoi s'agit-il en morceaux ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Banane et yaourt fournissent une énergie disponible sans digestion trop lourde juste avant l'effort.",
+              "id": "q6",
+              "options": [
+                "Une banane et un yaourt, glucides et protéines légers",
+                "Des frites grasses et un soda très sucré",
+                "Rien du tout, l'estomac doit être vide toute la journée",
+                "Uniquement des bonbons et du cola"
+              ],
+              "question": "Avant un entraînement du soir, quel encas est le plus adapté une heure avant l'effort ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Respiration, circulation, croissance et réparations continuent pendant la nuit : un dîner équilibré reste donc nécessaire.",
+              "id": "q7",
+              "options": [
+                "Parce que l'énergie se fabrique sans aucun aliment",
+                "Parce que le sommeil demande de grosses provisions de graisse",
+                "Son corps continue de respirer, de grandir et de se réparer",
+                "Parce que les muscles travaillent uniquement la nuit"
+              ],
+              "question": "Le soir, même sans avoir bougé, un adolescent doit encore manger pour couvrir ses besoins. Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les pâtes sèches gonflent en absorbant l'eau de cuisson, sans changer de nature glucidique ; la portion cuite pèse donc plus lourd.",
+              "id": "q8",
+              "options": [
+                "Elles ont fabriqué de l'air dans la casserole",
+                "Elles ont absorbé de l'eau pendant la cuisson",
+                "Elles ont perdu tous leurs glucides",
+                "Elles se sont transformées en protéines"
+              ],
+              "question": "Après cuisson, 100 grammes de pâtes sèches donnent environ 250 grammes de pâtes cuites. Que s'est-il passé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Légumes, féculent complet, viande et eau associent fibres, glucides, protéines et hydratation pour un repas complet.",
+              "id": "q9",
+              "options": [
+                "Frites, nuggets frits et soda XXL",
+                "Légumes, riz complet, poulet et eau",
+                "Bonbons, chips et jus sucré",
+                "Uniquement un verre de jus"
+              ],
+              "question": "À la cantine, quel plateau choisit un élève qui veut un repas équilibré et rassasiant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pomme et fromage apportent fibres, vitamine C, calcium et protéines, alors que les chips sont surtout un concentré de lipides et de sel.",
+              "id": "q10",
+              "options": [
+                "Les chips seules, car elles contiennent des légumes",
+                "La pomme et le fromage",
+                "Les deux goûters se valent exactement",
+                "Les chips, car elles apportent toutes les vitamines"
+              ],
+              "question": "Entre un paquet de chips et une pomme avec un morceau de fromage, quel goûter est le plus équilibré ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Ration et portions : ajuster son assiette"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "La diversité et la cuisine maison aident à équilibrer les apports ; les régimes monotones ou les poudres ne remplacent pas une vraie alimentation variée.",
+              "id": "q1",
+              "options": [
+                "Manger le même plat en très grande quantité chaque jour",
+                "Alterner les aliments au fil des jours pour couvrir tous les besoins",
+                "Remplacer tous les repas par des compléments en poudre",
+                "Privilégier souvent les produits peu transformés et faits maison"
+              ],
+              "question": "Quelles idées favorisent une alimentation saine et variée ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le riz blanc seul est pauvre en protéines complètes, en vitamines et en minéraux : la monotonie finit par créer des carences.",
+              "id": "q2",
+              "options": [
+                "Un excès de fibres alimentaires",
+                "Trop de calcium venant des légumes",
+                "Des vitamines, des minéraux et des protéines en quantité suffisante",
+                "Une surcharge de vitamine C"
+              ],
+              "question": "Un élève ne mange que du riz blanc pendant plusieurs jours. Que risque-t-il surtout de manquer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des couleurs variées signalent souvent des compositions différentes ; multiplier les végétaux multiplie aussi les apports en vitamines et en minéraux.",
+              "id": "q3",
+              "options": [
+                "Chaque fruit ou légume a ses vitamines et minéraux",
+                "Parce que la couleur remplace la quantité de nourriture",
+                "Parce que le corps fabrique tous les nutriments par la vue",
+                "Parce que les aliments colorés ne contiennent jamais de sucre"
+              ],
+              "question": "Les fruits et légumes de couleurs différentes apportent des nutriments variés. Pourquoi multiplier les couleurs dans l'assiette ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Récoltés à maturité et consommés rapidement, les légumes de saison conservent mieux goût, vitamines et fibres.",
+              "id": "q4",
+              "options": [
+                "Des légumes qui poussent sans eau ni soleil",
+                "Des aliments qui ne pourrissent jamais",
+                "Des produits fraîchement récoltés, souvent plus savoureux et nourrissants",
+                "Des produits sans aucun nutriment"
+              ],
+              "question": "Choisir des légumes de saison produits près de chez soi présente plusieurs avantages. Lequel est le plus direct pour l'assiette ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Chaque culture combine céréales, légumes et produits locaux à sa manière, ce qui illustre la richesse des façons de se nourrir.",
+              "id": "q5",
+              "options": [
+                "Qu'une seule recette convient à tout le monde",
+                "Que les cultures assemblent les aliments de façons variées et équilibrées",
+                "Que la cuisine n'apporte aucun nutriment",
+                "Que les traditions sont identiques partout"
+              ],
+              "question": "Le couscous, les crêpes ou les nouilles racontent des traditions différentes. Que montre cette diversité culinaire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Non digérées, les fibres stimulent les mouvements de l'intestin et aident à se sentir rassasié sans excès d'énergie.",
+              "id": "q6",
+              "options": [
+                "Fournir directement toute l'énergie des muscles",
+                "Remplacer l'eau dans l'organisme",
+                "Transit intestinal et satiété",
+                "Fabriquer les os à la place du calcium"
+              ],
+              "question": "Les fibres des légumes, des légumineuses et des céréales complètes servent surtout à :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Proposer régulièrement un aliment, sans forcer, permet souvent à l'enfant de s'y habituer et d'élargir ses goûts.",
+              "id": "q7",
+              "options": [
+                "Que les enfants naissent avec tous les goûts futurs",
+                "Que les goûts s'éduquent aussi par une exposition répétée",
+                "Que le refus initial est définitif",
+                "Que la nourriture ne joue aucun rôle dans les préférences"
+              ],
+              "question": "Un enfant refuse d'abord un nouveau légume, puis l'accepte après plusieurs présentations calmes. Que montre cet exemple ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Légumineuses et œufs fournissent des protéines de qualité à petit prix, surtout associés à des céréales et des légumes de saison.",
+              "id": "q8",
+              "options": [
+                "Viande de première qualité chaque jour",
+                "Lentilles, pois chiches ou œufs",
+                "Compléments alimentaires coûteux en poudre",
+                "Bonbons et sodas en promotion"
+              ],
+              "question": "Pour un budget serré, quel choix apporte des protéines bon marché et nourrissantes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Consommés chaque jour en grande quantité, ces produits déséquilibrent le repas et favorisent surpoids et maladies liées à l'excès de sel et de sucre.",
+              "id": "q9",
+              "options": [
+                "Parce qu'ils ne contiennent absolument aucun nutriment",
+                "Parce que leur goût est toujours désagréable",
+                "Parce qu'ils empêchent de respirer normalement",
+                "Dépasser les besoins en sel, sucre et énergie"
+              ],
+              "question": "Les produits très transformés, riches en sel, sucre et graisses, peuvent rester occasionnels. Pourquoi les limiter au quotidien ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Noter ce que l'on mange facilite le repérage des manques et des excès, puis des ajustements simples et concrets.",
+              "id": "q10",
+              "options": [
+                "Ce qui manque ou revient trop souvent",
+                "Le nombre exact de respirations par jour",
+                "La taille future de ses os",
+                "La quantité d'air inspiré chaque nuit"
+              ],
+              "question": "Tenir un journal alimentaire de trois jours permet à un élève de repérer surtout :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Varier son alimentation au fil des jours"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Hygiène, froid et cuisson suffisante ralentissent ou détruisent les microbes ; laisser un plat à l'air ou goûter un produit périmé expose à des intoxications.",
+              "id": "q1",
+              "options": [
+                "Cuire à cœur les viandes, en particulier la volaille",
+                "Goûter un aliment périmé pour vérifier s'il est encore bon",
+                "Se laver les mains avant de préparer un plat et garder le froid au réfrigérateur",
+                "Laisser un plat cuisiné une nuit entière à température ambiante"
+              ],
+              "question": "Quelles précautions limitent le développement des microbes sur les aliments ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Après la DLC d'un produit périssable, il peut contenir des microbes invisibles : le goûter expose à une intoxication alimentaire.",
+              "id": "q2",
+              "options": [
+                "Le jeter sans le goûter",
+                "Le chauffer pour enlever la date",
+                "Le renifler pour décider seul",
+                "Le donner à un animal domestique"
+              ],
+              "question": "Une date limite de consommation est dépassée pour un yaourt ouvert. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sans rupture de la chaîne du froid, les microbes se multiplient lentement ; dès le retour à la maison, l'aliment doit rejoindre le réfrigérateur.",
+              "id": "q3",
+              "options": [
+                "Éviter le réchauffement qui fait proliférer les microbes",
+                "Le refroidissement complet pendant le transport",
+                "La cuisson immédiate à la maison",
+                "Le lavage des mains avant le repas"
+              ],
+              "question": "La chaîne du froid consiste à garder un aliment frais entre le marché et la maison. Que cherche-t-elle à éviter ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un rinçage à l'eau claire enlève terre, poussières et résidus présents à la surface des fruits et légumes.",
+              "id": "q4",
+              "options": [
+                "La frotter contre un vêtement poussiéreux",
+                "La laisser une heure au soleil",
+                "La couper avec un couteau sale",
+                "La rincer à l'eau claire"
+              ],
+              "question": "Avant de croquer une pomme mal lavée au verger, quel geste simple faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La cuisson vapeur limite le passage des vitamines dans l'eau et garde davantage la saveur et la couleur des légumes.",
+              "id": "q5",
+              "options": [
+                "Transformer les légumes en protéines animales",
+                "Supprimer toute trace de fibres",
+                "Cuire sans jamais utiliser d'énergie",
+                "Mieux conserver leurs vitamines à la cuisson vapeur"
+              ],
+              "question": "Cuire les légumes à la vapeur plutôt que longtemps dans l'eau bouillante permet surtout de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les jus de volaille crue peuvent contaminer les aliments consommés crus ; séparer les planches et les laver limite ce risque.",
+              "id": "q6",
+              "options": [
+                "Parce que le bois attire la salade",
+                "Parce que le poulet cru colore la salade en vert",
+                "Éviter les microbes du poulet cru",
+                "Parce que les planches ne peuvent jamais être lavées"
+              ],
+              "question": "Pourquoi utilise-t-on une planche différente pour le poulet cru et pour la salade ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Au réfrigérateur et bien protégés, les restes se consomment en deux ou trois jours pour limiter les risques microbiens.",
+              "id": "q7",
+              "options": [
+                "Plusieurs semaines à température ambiante",
+                "Deux à trois jours au frais, bien couverts",
+                "Toute l'année dans une boîte fermée",
+                "Jusqu'à ce qu'ils changent de couleur"
+              ],
+              "question": "Les restes d'un plat maison doivent être placés au frais rapidement. Combien de temps les garde-t-on en principe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La congélation ralentit l'activité des microbes sans les détruire tous : après décongélation, l'aliment doit être consommé rapidement.",
+              "id": "q8",
+              "options": [
+                "Oui, le froid stérilise complètement les aliments",
+                "Oui, tous les microbes meurent instantanément",
+                "Non, le froid ralentit surtout les microbes",
+                "Non, le congélateur cuit les aliments"
+              ],
+              "question": "Mettre un plat au congélateur à -18 °C arrête-t-il définitivement les microbes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'ouverture expose le jus à l'air et aux microbes : la durée courte indiquée sur l'emballage doit donc être respectée.",
+              "id": "q9",
+              "options": [
+                "Que le jus reste bon trois mois après ouverture",
+                "Que la bouteille vide vaut trois euros",
+                "À boire dans les trois jours suivant l'ouverture",
+                "Que le jus se transforme en sirop au bout de trois jours"
+              ],
+              "question": "Un jus ouvert porte la mention « à consommer sous trois jours ». Que signifie cette indication ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Glace et blocs réfrigérants maintiennent le froid et ralentissent les microbes, contrairement à la chaleur du sable ou du soleil.",
+              "id": "q10",
+              "options": [
+                "Glace ou blocs réfrigérants fermés",
+                "De serviettes en papier humides",
+                "De pierre chauffée au soleil",
+                "De sable chaud de la plage"
+              ],
+              "question": "Lors d'un pique-nique en été, que faut-il garnir la glacière pour garder les boissons fraîches sans danger ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Conserver et préparer les aliments"
+        }
+      ],
+      "title": "Aliments"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Inspiration et expiration alternent : le thorax s'élargit pour faire entrer l'air, puis se relâche pour le laisser ressortir.",
+              "id": "q1",
+              "options": [
+                "L'inspiration fait diminuer le volume de la poitrine",
+                "À l'expiration, les muscles respiratoires se relâchent et l'air ressort",
+                "L'air expiré contient plus de dioxygène que l'air inspiré",
+                "À l'inspiration, la cage thoracique s'élargit et l'air entre dans les poumons"
+              ],
+              "question": "Quelles affirmations décrivent correctement le va-et-vient de l'air au repos ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un cycle respiratoire complet comprend une inspiration suivie d'une expiration, et ce cycle se répète sans cesse au repos.",
+              "id": "q2",
+              "options": [
+                "Inspirer seulement, sans jamais expirer",
+                "Expirer seulement, sans inspirer",
+                "Inspirer puis expirer une fois",
+                "Retenir son souffle une minute entière"
+              ],
+              "question": "Au repos, que signifie respirer une fois ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Au repos, un adolescent respire environ 12 à 20 fois par minute ; 16 respirations par minute sont donc normales dans cette situation.",
+              "id": "q3",
+              "options": [
+                "Non, au repos on ne respire qu'une fois par minute",
+                "Non, il faudrait dépasser les 60 respirations",
+                "Oui, c'est un rythme de repos ordinaire",
+                "Oui seulement pendant une course rapide"
+              ],
+              "question": "Un collégien compte 16 respirations en une minute, assis tranquillement. Ce rythme est-il plausible au repos ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'expiration de repos ne demande guère d'effort musculaire : le relâchement suffit à chasser l'air des poumons élastiques.",
+              "id": "q4",
+              "options": [
+                "Actif, les muscles poussent violemment l'air dehors",
+                "Passif : les muscles se relâchent",
+                "Bloqué, l'air reste dans la gorge",
+                "Inutile, le corps ne rejette alors rien"
+              ],
+              "question": "Au repos, l'expiration est surtout un mouvement :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'accumulation de dioxyde de carbone dans le sang déclenche le besoin urgent de respirer, ce qui force à reprendre son souffle.",
+              "id": "q5",
+              "options": [
+                "Le dioxyde de carbone s'accumule et stimule le centre respiratoire",
+                "Le dioxygène inspiré devient de l'azote",
+                "L'air ressort tout seul par les oreilles",
+                "Les poumons se remplissent d'eau"
+              ],
+              "question": "Quand on retient volontairement sa respiration, le besoin de respirer augmente surtout parce que :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les fosses nasales préparent l'air inspiré en le filtrant et en l'humidifiant, ce qui protège davantage les voies respiratoires.",
+              "id": "q6",
+              "options": [
+                "Le nez fabrique le dioxygène de l'air",
+                "La bouche détruit toutes les vitamines inspirées",
+                "Le nez filtre, réchauffe et humidifie l'air avant son arrivée aux poumons",
+                "Le nez remplace entièrement les poumons"
+              ],
+              "question": "Pourquoi vaut-il mieux respirer par le nez au repos plutôt que par la bouche ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un soupir est une inspiration ample suivie d'une expiration lente, qui relance les échanges après l'effort.",
+              "id": "q7",
+              "options": [
+                "Il expulse tout l'air des poumons pour toujours",
+                "Il remplace vingt respirations ordinaires",
+                "Il fabrique du dioxygène dans la gorge",
+                "Une inspiration ample, puis une expiration lente"
+              ],
+              "question": "Après un effort, un soupir profond semble soulager la respiration. Que fait surtout ce soupir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Assise et concentrée sur sa lecture, Nina dépense peu d'énergie : sa respiration lente et régulière suffit largement à ses cellules.",
+              "id": "q8",
+              "options": [
+                "Un rythme adapté au faible effort",
+                "Une absence totale de respiration",
+                "Une respiration réservée à la course uniquement",
+                "Un arrêt des échanges gazeux dans les poumons"
+              ],
+              "question": "En lecture silencieuse, la respiration de Nina devient calme et régulière. Que décrit cette situation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le soulèvement de la cage thoracique accompagne chaque inspiration et constitue le signe visible le plus simple du va-et-vient de l'air.",
+              "id": "q9",
+              "options": [
+                "En regardant sa poitrine se soulever",
+                "En écoutant son estomac digérer",
+                "En regardant ses cheveux bouger",
+                "En comptant le battement de ses cils"
+              ],
+              "question": "Comment perçoit-on le plus simplement le mouvement respiratoire chez un camarade au repos ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pendant l'inspiration, l'air entre par le nez ou la bouche, descend dans la trachée et gagne les bronches puis les poumons.",
+              "id": "q10",
+              "options": [
+                "De l'extérieur vers les poumons",
+                "Des poumons vers l'extérieur",
+                "Il reste immobile dans la gorge",
+                "Il circule dans l'œsophage"
+              ],
+              "question": "Dans un schéma, une flèche entre marque « inspiration ». Dans quel sens circule alors l'air dans la trachée ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inspiration, expiration : le va-et-vient de l'air"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "L'air suit un trajet ordonné des fosses nasales vers les bronchioles, en passant par le pharynx, le larynx et la trachée.",
+              "id": "q1",
+              "options": [
+                "L'œsophage conduit directement l'air jusqu'aux alvéoles",
+                "Les poumons envoient l'air inspiré vers la bouche",
+                "Fosses nasales, pharynx, larynx, trachée puis bronches",
+                "Les bronchioles conduisent ensuite l'air jusqu'aux alvéoles"
+              ],
+              "question": "Dans quel ordre l'air inspiré traverse-t-il principalement les voies respiratoires ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les anneaux cartilagineux de la trachée empêchent le conduit de s'écraser et laissent l'air circuler librement.",
+              "id": "q2",
+              "options": [
+                "Elle est remplie de muscles osseux analogues aux côtes",
+                "Elle ne contient jamais le moindre air",
+                "Elle se ferme dès que l'on avale",
+                "Ses anneaux de cartilage la maintiennent ouverte"
+              ],
+              "question": "La trachée reste toujours ouverte malgré les mouvements du cou. Quelle est la raison de cette rigidité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La trachée se partage en une bronche pour le poumon droit et une bronche pour le poumon gauche.",
+              "id": "q3",
+              "options": [
+                "Les deux œsophages",
+                "Les vaisseaux sanguins pulmonaires",
+                "Les cordes vocales",
+                "Les bronches vers chaque poumon"
+              ],
+              "question": "Au niveau de la poitrine, la trachée se divise en deux conduits principaux. Que sont-ils ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les bronchioles prolongent les bronches et conduisent l'air jusqu'aux groupes d'alvéoles où se font les échanges.",
+              "id": "q4",
+              "options": [
+                "Les capillaires sanguins",
+                "Les villosités intestinales",
+                "Les bronchioles",
+                "Les cordes vocales"
+              ],
+              "question": "Les plus petites branches des bronches, très fines, s'appellent :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En passant entre les cordes vocales du larynx, l'air expiré les fait vibrer et produit la voix.",
+              "id": "q5",
+              "options": [
+                "Les cordes vocales",
+                "Les anneaux de la trachée",
+                "Les alvéoles pulmonaires",
+                "Les narines"
+              ],
+              "question": "Quand nous parlons, l'air fait vibrer une structure du larynx. Laquelle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La bouche communique avec le pharynx, carrefour de l'air et des aliments : avaler en parlant peut donc envoyer un aliment vers la trachée.",
+              "id": "q6",
+              "options": [
+                "La digestion de l'air dans l'estomac",
+                "La fabrication du sang dans la gorge",
+                "L'arrivée directe des aliments dans les poumons",
+                "Une fausse route vers la trachée"
+              ],
+              "question": "Le pharynx est un carrefour où passent l'air et les aliments. Quel risque ce voisinage crée-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le mucus piège les particules inhalées et les cils les remontent vers la gorge pour les éliminer ou les avaler.",
+              "id": "q7",
+              "options": [
+                "Piéger poussières et microbes",
+                "Fabriquer le dioxygène de l'air",
+                "Digérer les aliments avalés",
+                "Transporter le sang vers les poumons"
+              ],
+              "question": "Les cils et le mucus des voies respiratoires servent surtout à :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'éternuement expulse brusquement poussières et microbes irritant les fosses nasales, protégeant ainsi les poumons.",
+              "id": "q8",
+              "options": [
+                "À expulser les particules irritantes des voies respiratoires",
+                "À inspirer plus d'énergie solaire",
+                "À remplacer une respiration complète",
+                "À faire entrer l'air dans l'estomac"
+              ],
+              "question": "Un éternuement chasse violemment de l'air par le nez. À quoi sert surtout ce réflexe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des bronchioles rétrécies laissent passer moins d'air : la respiration devient difficile et sifflante, comme dans une crise d'asthme.",
+              "id": "q9",
+              "options": [
+                "Le passage de l'air vers les alvéoles",
+                "Le passage des aliments dans l'œsophage",
+                "La circulation du sang dans les artères",
+                "La fabrication des globules rouges"
+              ],
+              "question": "Dans l'asthme, les bronches se resserrent et la respiration devient sifflante. Que gêne ce resserrement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le trajet correct conduit l'air du nez jusqu'aux alvéoles en passant par le pharynx, la trachée, les bronches et les bronchioles.",
+              "id": "q10",
+              "options": [
+                "Nez, trachée, bronche, bronchiole, alvéole",
+                "Alvéole, bronche, nez et estomac",
+                "Bouche, œsophage, estomac et poumon",
+                "Trachée, larynx, nez et sang"
+              ],
+              "question": "Léa suit du doigt le trajet d'une bouffée d'air sur un schéma. Quelle séquence est la bonne ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Des fosses nasales aux bronchioles"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Parois fines, surface immense et capillaires collés à la paroi permettent aux gaz de passer rapidement entre l'air des alvéoles et le sang.",
+              "id": "q1",
+              "options": [
+                "Leurs parois sont très fines et leur surface totale est immense",
+                "Elles sont entourées de capillaires sanguins très proches",
+                "Leur paroi épaisse ralentit longuement le passage des gaz",
+                "L'air et le sang se mélangent librement dans la même cavité"
+              ],
+              "question": "Quelles propriétés des alvéoles facilitent les échanges gazeux ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les alvéoles sont les minuscules sacs aériens où le dioxygène de l'air passe dans le sang et où le dioxyde de carbone fait le chemin inverse.",
+              "id": "q2",
+              "options": [
+                "Les bronchioles",
+                "Les alvéoles",
+                "Les villosités",
+                "Les cordes vocales"
+              ],
+              "question": "Chaque poumon contient des millions de petites poches d'air. Comment s'appellent-elles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le dioxygène diffuse de l'air alvéolaire, où il est abondant, vers le sang qui en est pauvre, à travers les parois fines.",
+              "id": "q3",
+              "options": [
+                "Il reste définitivement piégé dans l'alvéole",
+                "Il se change en vapeur d'eau",
+                "Il repart aussitôt par le nez",
+                "Il passe dans le sang des capillaires"
+              ],
+              "question": "Dans une alvéole, que devient le dioxygène de l'air inspiré ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le dioxyde de carbone du sang diffuse vers l'air des alvéoles, puis il est chassé hors des poumons lors de l'expiration.",
+              "id": "q4",
+              "options": [
+                "Il passe dans l'air des alvéoles",
+                "Il se dissout dans les parois des bronches",
+                "Il se transforme en dioxygène dans l'alvéole",
+                "Il reste dans le muscle qui l'a produit"
+              ],
+              "question": "Simultanément, que se passe-t-il pour le dioxyde de carbone produit par les cellules ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'hémoglobine contenue dans les globules rouges fixe le dioxygène dans les poumons et le libère ensuite près des cellules.",
+              "id": "q5",
+              "options": [
+                "Les fibres des bronchioles",
+                "L'hémoglobine des globules rouges",
+                "L'eau des alvéoles",
+                "Le mucus des fosses nasales"
+              ],
+              "question": "Arrivé dans le sang au niveau des alvéoles, le dioxygène se fixe surtout sur :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La diffusion fait passer chaque gaz de la zone où il est le plus concentré vers celle où il l'est le moins, sans dépense d'énergie.",
+              "id": "q6",
+              "options": [
+                "Parce que les gaz diffusent des zones les plus concentrées vers les moins concentrées",
+                "Parce que le sang aspire activement chaque molécule",
+                "Parce que les alvéoles pompent le sang directement",
+                "Parce que la gravité pousse les gaz vers le bas"
+              ],
+              "question": "Pourquoi le passage des gaz suit-il le sens du sang pauvre en dioxygène vers l'alvéole riche ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La destruction des cloisons alvéolaires réduit la surface de contact air-sang : l'organisme reçoit alors moins de dioxygène.",
+              "id": "q7",
+              "options": [
+                "Elle augmente, et la respiration devient plus facile",
+                "Elle reste exactement inchangée",
+                "Elle diminue et les échanges sont moins efficaces",
+                "Les alvéoles se transforment en bronches"
+              ],
+              "question": "Dans l'emphysème, les parois de nombreuses alvéoles sont détruites. Que devient la surface d'échange ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le cœur, situé plutôt à gauche, laisse moins de place au poumon gauche, qui est donc légèrement plus petit que le droit.",
+              "id": "q8",
+              "options": [
+                "Le poumon gauche ne reçoit jamais d'air",
+                "Le cœur occupe la place à gauche",
+                "Les bronches gauches sont fermées chez l'adulte",
+                "Il y a moins d'alvéoles à gauche par principe"
+              ],
+              "question": "Le poumon gauche est un peu plus petit que le poumon droit. Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La ventilation renouvelle l'air des alvéoles, tandis que les échanges gazeux désignent le passage du dioxygène et du dioxyde de carbone entre air et sang.",
+              "id": "q9",
+              "options": [
+                "Le transport du sang par le cœur",
+                "La digestion des aliments dans l'estomac",
+                "Le renouvellement de l'air dans les poumons par inspiration et expiration",
+                "La fabrication des globules rouges"
+              ],
+              "question": "En SVT, on distingue la ventilation pulmonaire et les échanges gazeux. Que désigne la ventilation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Par convention, le bleu représente le sang veineux, pauvre en dioxygène, qui vient se charger en oxygène dans les poumons.",
+              "id": "q10",
+              "options": [
+                "Un sang entièrement vide de cellules",
+                "Un sang pauvre en dioxygène",
+                "Un sang qui ne circule plus du tout",
+                "Un sang devenu de l'air"
+              ],
+              "question": "Sur un schéma, le sang qui arrive aux alvéoles est dessiné en bleu. Que signifie cette couleur ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Alvéoles pulmonaires : le passage des gaz"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le diaphragme est un muscle en coupole : sa contraction l'abaisse pour inspirer, son relâchement le remonte pour expirer.",
+              "id": "q1",
+              "options": [
+                "Quand il se contracte, il s'abaisse et favorise l'inspiration",
+                "C'est un os de la cage thoracique",
+                "Quand il se relâche, il remonte et favorise l'expiration",
+                "À l'inspiration, il remonte vers les poumons pour expulser l'air"
+              ],
+              "question": "Quelles affirmations sur le diaphragme sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Ce muscle en dôme se trouve juste sous les poumons ; ses mouvements font varier le volume de la cage thoracique.",
+              "id": "q2",
+              "options": [
+                "Au-dessus du larynx, dans la gorge",
+                "À l'intérieur des alvéoles",
+                "Derrière le cœur, dans le dos",
+                "Sous les poumons, au-dessus de l'abdomen"
+              ],
+              "question": "Le diaphragme forme une coupole séparant la poitrine de l'abdomen. Où se situe-t-il exactement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les muscles intercostaux soulèvent les côtes à l'inspiration, ce qui augmente le volume de la cage thoracique et fait entrer l'air.",
+              "id": "q3",
+              "options": [
+                "Ils les rabattent vers le bas et l'intérieur",
+                "Ils les immobilisent complètement",
+                "Ils les transforment en cartilage",
+                "Elles soulèvent les côtes"
+              ],
+              "question": "À l'inspiration profonde, les muscles entre les côtes se contractent aussi. Que font-ils des côtes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Tirer la membrane vers le bas agrandit le volume sous les poumons : l'air entre dans le ballon, exactement comme dans une inspiration.",
+              "id": "q4",
+              "options": [
+                "Il se dégonfle complètement",
+                "Il se remplit d'eau",
+                "Rien ne se passe du tout",
+                "Il se gonfle d'air à l'inspiration"
+              ],
+              "question": "Sur un modèle en cloche, on tire vers le bas une membrane représentant le diaphragme. Que voit-on alors dans le ballon-poumon ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Chaque contraction brusque du diaphragme fait entrer un peu d'air en bloquant la glotte, ce qui produit le « hic » du hoquet.",
+              "id": "q5",
+              "options": [
+                "Un ronflement de digestion",
+                "Un petit « hic »",
+                "Un sifflement des bronches",
+                "Le bruit du cœur qui cogne"
+              ],
+              "question": "Le hoquet est une contraction involontaire et répétée du diaphragme. Quel bruit produit-il en fermant brièvement la gorge ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La toux chasse violemment l'air inspiré pour expulser mucus et particules qui encombrent les voies respiratoires.",
+              "id": "q6",
+              "options": [
+                "En retenant l'air indéfiniment dans les poumons",
+                "En inspirant par les oreilles",
+                "En bloquant tous les muscles du ventre",
+                "Une expiration brusque et forcée"
+              ],
+              "question": "Pendant un effort violent, la toux aide à dégager les voies respiratoires. Comment se déclenche-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Ces muscles accessoires amplifient les mouvements de la poitrine quand les besoins en dioxygène deviennent élevés pendant l'effort.",
+              "id": "q7",
+              "options": [
+                "Pour ralentir la respiration au repos",
+                "Augmenter l'air respiré à chaque cycle",
+                "Pour remplacer complètement les poumons",
+                "Pour digérer plus vite le repas"
+              ],
+              "question": "Lors d'un sprint, des muscles du cou et de l'abdomen aident en plus le diaphragme. Pourquoi ce renfort ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'abaissement du diaphragme agrandit la cage thoracique ; la pression y baisse et l'air extérieur y entre : c'est l'inspiration.",
+              "id": "q8",
+              "options": [
+                "Il diminue, ce qui chasse l'air",
+                "Il reste fixe dans tous les cas",
+                "Il se remplit de sang",
+                "Il augmente et fait entrer l'air"
+              ],
+              "question": "Quand le diaphragme se contracte, son dôme s'aplatit vers le bas. Que devient alors le volume de la cage thoracique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En s'abaissant, le diaphragme repousse les viscères abdominaux : le ventre avance donc légèrement à l'inspiration.",
+              "id": "q9",
+              "options": [
+                "Les muscles des mollets",
+                "Le diaphragme, qui pousse les organes de l'abdomen vers l'avant",
+                "Le muscle cardiaque seul",
+                "Les cordes vocales"
+              ],
+              "question": "En position assise, on peut sentir son ventre avancer à chaque inspiration. Quel muscle explique ce mouvement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Après l'effort, respirer vite et fort permet de rétablir les réserves d'oxygène et d'éliminer le dioxyde de carbone accumulé.",
+              "id": "q10",
+              "options": [
+                "À retenir tout l'air possible dans la gorge",
+                "À arrêter entièrement la ventilation",
+                "À transformer l'air en nourriture",
+                "Compenser le dioxygène manquant"
+              ],
+              "question": "Après une longue course, la respiration reste rapide quelques minutes. Que cherche alors le corps ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Diaphragme et cage thoracique en mouvement"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Pendant l'effort, les muscles consomment plus de dioxygène et produisent plus de dioxyde de carbone : la respiration s'accélère et s'amplifie.",
+              "id": "q1",
+              "options": [
+                "La respiration ralentit pour économiser l'air",
+                "La fréquence et l'amplitude des respirations augmentent",
+                "Le dioxyde de carbone diminue durablement pendant l'effort",
+                "Les muscles en activité consomment davantage de dioxygène"
+              ],
+              "question": "Quelles adaptations respiratoires accompagnent un effort intense ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'effort musculaire accroît les besoins en dioxygène et la production de dioxyde de carbone : la respiration s'accélère pour y répondre.",
+              "id": "q2",
+              "options": [
+                "La fréquence diminue après les sauts",
+                "Elle augmente nettement après l'effort",
+                "La fréquence reste exactement identique",
+                "On ne peut plus respirer après les sauts"
+              ],
+              "question": "En classe, les élèves comptent leurs respirations au repos puis après une minute de sauts. Que constate-t-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pendant la récupération, la respiration et le cœur ralentissent peu à peu jusqu'à revenir à leurs valeurs de repos.",
+              "id": "q3",
+              "options": [
+                "L'inspiration forcée",
+                "L'apnée maximale",
+                "La phase de récupération",
+                "La fermentation musculaire"
+              ],
+              "question": "Après l'effort, la respiration retrouve progressivement son rythme de repos. Comment appelle-t-on cette phase ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le chant demande de doser l'air expiré pour soutenir les notes : inspirations amples et expiration contrôlée sont donc essentielles.",
+              "id": "q4",
+              "options": [
+                "Inspirations amples, expiration lente",
+                "Une rétention d'air la plus longue possible",
+                "Des respirations minuscules et très rapides",
+                "L'arrêt complet de la ventilation entre les phrases"
+              ],
+              "question": "Un chanteur en représentation contrôle sa respiration pour tenir de longues phrases. Que doit-il surtout maîtriser ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le dioxyde de carbone accumulé stimule fortement le centre respiratoire : le souffle devient alors court et l'essoufflement apparaît.",
+              "id": "q5",
+              "options": [
+                "Un excès de dioxygène dans le sang",
+                "La disparition de l'air dans les bronches",
+                "L'accumulation de dioxyde de carbone et le manque de dioxygène",
+                "Un remplissage complet de l'estomac"
+              ],
+              "question": "En fin d'effort intense, le souffle devient court et pénible. Quel signal déclenche surtout cet essoufflement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "À forte intensité, les besoins en air augmentent tant que la respiration buccale complète celle du nez pour fournir suffisamment de dioxygène.",
+              "id": "q6",
+              "options": [
+                "Parce que le débit d'air nécessaire dépasse celui que le nez peut fournir",
+                "Parce que le nez se ferme définitivement à l'effort",
+                "Parce que la bouche fabrique du dioxygène pur",
+                "Parce que les narines se contractent au repos"
+              ],
+              "question": "Pendant une course, respirer par la bouche devient fréquent. Pourquoi le nez ne suffit-il plus ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'entraînement améliore l'efficacité du cœur et des échanges : après l'effort, le rythme respiratoire redevient normal plus rapidement.",
+              "id": "q7",
+              "options": [
+                "Elle est plus rapide, le souffle retrouvant vite son rythme de repos",
+                "Elle disparaît complètement après chaque séance",
+                "Le cœur cesse de battre après l'effort",
+                "Les poumons n'ont plus besoin d'air"
+              ],
+              "question": "Un entraînement régulier d'endurance améliore la respiration à l'effort. Que devient surtout alors la récupération ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Cœur rapide et respiration accélérée travaillent ensemble : plus de dioxygène arrive aux muscles et plus de dioxyde de carbone est évacué.",
+              "id": "q8",
+              "options": [
+                "Le cœur pompe directement l'air dans les poumons",
+                "La respiration remplace entièrement la circulation",
+                "Le sang doit apporter plus de dioxygène aux muscles et en évacuer davantage",
+                "Les pulsations fabriquent le dioxygène"
+              ],
+              "question": "Juste après un sprint, les pulsations et la respiration sont élevées. Quel lien unit ces deux accélérations ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'air froid et sec irrite les voies respiratoires ; le nez le réchauffe mieux et une intensité adaptée limite l'inconfort.",
+              "id": "q9",
+              "options": [
+                "Respirer par le nez et adapter l'intensité à la température extérieure",
+                "Courir la bouche grande ouverte en criant",
+                "Retenir sa respiration pendant tout le parcours",
+                "Inspirer uniquement par les oreilles"
+              ],
+              "question": "Courir par grand froid secoue parfois la gorge et fait tousser. Que peut-on faire pour limiter ce désagrément ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Passer du repos à la marche puis à la course multiplie les besoins en dioxygène : la fréquence respiratoire suit donc cette progression.",
+              "id": "q10",
+              "options": [
+                "La fréquence ne dépend jamais de l'activité",
+                "La fréquence diminue quand on court",
+                "Elle croît avec l'intensité de l'effort",
+                "Les trois mesures sont forcément fausses"
+              ],
+              "question": "Trois mesures sont relevées : 14 respirations par minute assis, 22 en marchant vite et 38 en courant. Que montre cette série ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Respirer plus vite pendant l'effort"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "L'hémoglobine des globules rouges transporte le dioxygène, tandis que le dioxyde de carbone voyage sous plusieurs formes, dont une partie dissoute dans le plasma.",
+              "id": "q1",
+              "options": [
+                "Une partie du dioxyde de carbone voyage sous forme dissoute dans le plasma",
+                "Toutes les artères contiennent un sang riche en dioxygène",
+                "Les globules rouges transportent le dioxygène grâce à l'hémoglobine",
+                "Les globules blancs sont les principaux transporteurs de dioxygène"
+              ],
+              "question": "Quelles affirmations sur le transport des gaz par le sang sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'artère pulmonaire conduit le sang veineux, pauvre en dioxygène, du cœur vers les alvéoles des poumons pour son rechargement.",
+              "id": "q2",
+              "options": [
+                "L'aorte",
+                "L'artère pulmonaire",
+                "La veine cave inférieure vers le foie",
+                "Une bronche de la trachée"
+              ],
+              "question": "Le sang qui arrive aux poumons depuis les organes est pauvre en dioxygène. Quel vaisseau l'y conduit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La majeure partie du dioxyde de carbone est convertie en ions bicarbonates dans le plasma, ce qui permet un transport efficace vers les poumons.",
+              "id": "q3",
+              "options": [
+                "Uniquement dissous dans l'air des poumons",
+                "Exclusivement fixé aux fibres musculaires",
+                "Sous forme de sucre dans les globules blancs",
+                "Surtout en bicarbonates dans le plasma"
+              ],
+              "question": "Sous quelle forme le dioxyde de carbone voyage-t-il surtout dans le sang ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Au centre de l'hémoglobine, un atome de fer fixe temporairement une molécule de dioxygène dans les poumons puis la libère près des cellules.",
+              "id": "q4",
+              "options": [
+                "Le calcium",
+                "Le sodium pur",
+                "Le carbone du sucre",
+                "Le fer"
+              ],
+              "question": "L'hémoglobine doit sa capacité à fixer le dioxygène à un élément chimique. Lequel ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le monoxyde de carbone prend la place du dioxygène sur l'hémoglobine et prive les cellules d'oxygène, même si la respiration continue normalement.",
+              "id": "q5",
+              "options": [
+                "Transforme l'air en eau dans les poumons",
+                "Fait gonfler les globules rouges jusqu'à les briser",
+                "Empêche toute inspiration par la bouche",
+                "Se fixe sur l'hémoglobine à la place du dioxygène"
+              ],
+              "question": "Le monoxyde de carbone d'un chauffage défectueux est dangereux parce qu'il :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Avec moins d'hémoglobine, le sang transporte moins de dioxygène : l'essoufflement apparaît alors rapidement dès le moindre effort.",
+              "id": "q6",
+              "options": [
+                "Un essoufflement rapide à l'effort",
+                "Une respiration plus lente et plus calme qu'au repos",
+                "Une absence totale de besoin d'air",
+                "Des poumons remplis de sang"
+              ],
+              "question": "Quel symptôme observe-t-on souvent chez elle à l'effort ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les veines pulmonaires ramènent au cœur le sang fraîchement chargé en dioxygène dans les alvéoles, avant son envoi vers tout l'organisme.",
+              "id": "q7",
+              "options": [
+                "Veines pulmonaires",
+                "L'artère pulmonaire",
+                "La veine jugulaire",
+                "Les bronches droites"
+              ],
+              "question": "Après les poumons, quel vaisseau ramène le sang riche en dioxygène vers le cœur avant sa distribution ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "À l'altitude, respiration accélérée et production accrue de globules rouges compensent partiellement la raréfaction du dioxygène.",
+              "id": "q8",
+              "options": [
+                "En cessant de produire du dioxyde de carbone",
+                "En transformant l'azote en dioxygène",
+                "En supprimant la respiration buccale",
+                "En respirant plus vite et en fabriquant davantage de globules rouges"
+              ],
+              "question": "En haute montagne, l'air est plus pauvre en dioxygène. Comment l'organisme s'adapte-t-il partiellement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le dioxygène diffuse du sang concentré vers les cellules qui en manquent, et le dioxyde de carbone suit le chemin inverse selon le même principe.",
+              "id": "q9",
+              "options": [
+                "La contraction directe des globules rouges",
+                "La pression de l'estomac sur les capillaires",
+                "Les différences de concentration",
+                "La lumière qui entre dans les vaisseaux"
+              ],
+              "question": "Près d'un muscle en contraction, le sang libère son dioxygène et récupère du dioxyde de carbone. Quel est le moteur de ces échanges ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "En accélérant, le cœur envoie davantage de sang oxygéné par minute aux muscles, répondant ainsi à leur besoin accru en dioxygène.",
+              "id": "q10",
+              "options": [
+                "Pour ralentir la circulation et économiser le sang",
+                "Pour fabriquer davantage d'air dans les poumons",
+                "Pour digérer le repas plus rapidement",
+                "Distribuer vite le dioxygène aux muscles"
+              ],
+              "question": "Pourquoi le cœur doit-il accélérer son rythme pendant un effort soutenu ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Le sang transporte les gaz respiratoires"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Dans les mitochondries, glucose et dioxygène réagissent pour produire dioxyde de carbone, eau et l'énergie dont les cellules ont besoin.",
+              "id": "q1",
+              "options": [
+                "Elle se déroule uniquement dans les poumons, jamais dans les muscles",
+                "Cette réaction se déroule surtout dans les mitochondries des cellules",
+                "La respiration cellulaire fabrique du glucose à partir de dioxyde de carbone",
+                "Glucose + dioxygène donnent dioxyde de carbone, eau et énergie utilisable"
+              ],
+              "question": "Quelle équation résume correctement la respiration cellulaire ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La respiration cellulaire oxyde le glucose grâce au dioxygène livré par le sang, libérant l'énergie nécessaire à la contraction musculaire.",
+              "id": "q2",
+              "options": [
+                "De l'azote avec de l'eau",
+                "Du glucose avec du dioxygène",
+                "Des fibres avec du calcium",
+                "Du dioxyde de carbone avec du sel"
+              ],
+              "question": "Un coureur voit ses muscles se contracter grâce à l'énergie libérée par la respiration cellulaire. Que brûle principalement cette réaction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sans dioxygène, la levure fermente le glucose et rejette du dioxyde de carbone : ce processus fait gonfler la pâte du pain.",
+              "id": "q3",
+              "options": [
+                "La fermentation",
+                "La photosynthèse",
+                "La ventilation pulmonaire",
+                "La digestion gastrique"
+              ],
+              "question": "La levure de boulanger gonfle la pâte en produisant du dioxyde de carbone sans dioxygène. Comment s'appelle ce mode de production d'énergie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Après la digestion, le glucose passe dans le sang qui le distribue à toutes les cellules, muscles compris, où il sera oxydé.",
+              "id": "q4",
+              "options": [
+                "L'air directement inspiré dans le muscle",
+                "Les sécrétions des glandes salivaires",
+                "Le sang, après absorption intestinale",
+                "La transpiration de la peau"
+              ],
+              "question": "Le glucose utilisé par les cellules musculaires arrive jusqu'à elles grâce à :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Charge par l'hémoglobine dans les poumons, le dioxygène voyage dans le sang jusqu'aux cellules qui en ont besoin pour respirer.",
+              "id": "q5",
+              "options": [
+                "Il reste stocké définitivement dans les bronches",
+                "Il se transforme en glucose dans les poumons",
+                "Il sert uniquement à fabriquer de la voix",
+                "Transporté par le sang aux cellules"
+              ],
+              "question": "Le dioxygène inspiré dans les poumons n'est pas utilisé sur place par les alvéoles en priorité. Que devient-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Même au repos, chaque cellule utilise le dioxygène pour produire l'énergie indispensable à son fonctionnement quotidien.",
+              "id": "q6",
+              "options": [
+                "Digérer un repas à la place de l'estomac",
+                "Produire l'énergie nécessaire à son entretien et à ses échanges",
+                "Se contracter comme un muscle de course",
+                "Fabriquer de la salive digestive"
+              ],
+              "question": "Une cellule de peau au repos consomme tout de même du dioxygène. Pour quoi faire principalement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'activité constante des neurones exige un apport régulier de glucose et de dioxygène, dont le cerveau consomme une part notable.",
+              "id": "q7",
+              "options": [
+                "Il respire directement l'air extérieur",
+                "Il fabrique le sang des artères",
+                "Son activité permanente demande une production d'énergie continue",
+                "Il digère le glucose à la place du foie"
+              ],
+              "question": "Le cerveau, petit en masse, consomme une part importante du dioxygène du corps. Pourquoi est-il si gourmand ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'équation en mots associe glucose et dioxygène pour obtenir dioxyde de carbone, eau et énergie utilisable par la cellule.",
+              "id": "q8",
+              "options": [
+                "Dihydrogène, sans aucune énergie",
+                "Azote, avec stockage de graisse",
+                "Dioxygène, avec libération d'énergie",
+                "Carbone pur, avec production de sucre"
+              ],
+              "question": "En mots, la respiration cellulaire s'écrit : glucose et … donnent dioxyde de carbone et eau. Quel mot complète l'équation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Faute de dioxygène, les muscles fermentent partiellement le glucose en acide lactique, dont l'accumulation participe à la fatigue.",
+              "id": "q9",
+              "options": [
+                "Du dioxygène supplémentaire",
+                "De nouvelles fibres musculaires",
+                "De l'acide lactique",
+                "De la vitamine C en abondance"
+              ],
+              "question": "Après un effort très intense, les muscles peuvent fonctionner un court moment sans assez de dioxygène. Que produisent-ils alors en plus ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Toutes les cellules vivantes respirent dans leurs mitochondries ; les plantes ajoutent la photosynthèse dans leurs chloroplastes pendant le jour.",
+              "id": "q10",
+              "options": [
+                "Uniquement dans ses feuilles au soleil",
+                "Dans les racines uniquement la nuit",
+                "Dans les mitochondries de ses cellules, comme chez l'animal",
+                "Elle ne respire jamais, elle photosynthétise seulement"
+              ],
+              "question": "Une plante verte respire aussi, jour et nuit, comme les animaux. Où se déroule sa respiration cellulaire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Respiration cellulaire : produire de l'énergie utile"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "L'air expiré s'est appauvri en dioxygène et enrichi en dioxyde de carbone et en vapeur d'eau au contact des alvéoles et des voies respiratoires.",
+              "id": "q1",
+              "options": [
+                "Il contient beaucoup plus d'azote qu'à l'inspiration",
+                "Il ne contient plus aucune molécule de dioxygène",
+                "Il contient davantage de dioxyde de carbone et de vapeur d'eau",
+                "Il contient moins de dioxygène qu'à l'inspiration"
+              ],
+              "question": "Quelles différences majeures distinguent l'air expiré de l'air inspiré ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'air que nous respirons contient environ 78 % d'azote, 21 % de dioxygène et seulement de très faibles parts d'autres gaz.",
+              "id": "q2",
+              "options": [
+                "50 % de dioxygène et 50 % de dioxyde de carbone",
+                "21 % d'azote et 78 % de dioxygène",
+                "78 % d'azote et 21 % de dioxygène",
+                "Surtout de la vapeur d'eau chaude"
+              ],
+              "question": "L'air sec inspiré est composé surtout de…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Ces chiffres montrent le bilan des échanges alvéolaires : une partie du dioxygène est passée dans le sang et du dioxyde de carbone a été rejeté.",
+              "id": "q3",
+              "options": [
+                "Le corps a fabriqué de l'azote dans les poumons",
+                "Le corps a prélevé une partie du dioxygène et rejeté du dioxyde de carbone",
+                "L'air expiré est identique à l'air inspiré",
+                "Le dioxygène a disparu complètement"
+              ],
+              "question": "Après passage dans les poumons, l'air expiré contient environ 16 % de dioxygène et 4 % de dioxyde de carbone. Que montre cette comparaison ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'air expiré est chargé de vapeur d'eau ; au contact de l'air froid extérieur, cette vapeur se condense en fines gouttelettes visibles.",
+              "id": "q4",
+              "options": [
+                "De la vapeur d'eau de l'air expiré, qui se condense dans l'air froid",
+                "Du dioxygène qui devient visible au froid",
+                "Des poumons qui produisent de la fumée",
+                "De l'azote qui se transforme en neige"
+              ],
+              "question": "Par temps froid, on voit sa buée en expirant devant soi. D'où vient cette petite vapeur visible ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'eau de chaux se trouble en présence de dioxyde de carbone : souffler dedans la rend laiteuse grâce au CO2 de l'air expiré.",
+              "id": "q5",
+              "options": [
+                "Le dioxygène pur",
+                "L'azote de l'air",
+                "Le dioxyde de carbone",
+                "La vapeur d'eau seule"
+              ],
+              "question": "En classe, on souffle dans de l'eau de chaux limpide qui se trouble. Quel gaz ce test met-il en évidence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'azote traverse les voies respiratoires presque sans changement : ni consommé par les cellules, ni produit par elles.",
+              "id": "q6",
+              "options": [
+                "L'organisme ne l'utilise presque pas",
+                "Parce qu'il est entièrement absorbé par les poumons",
+                "Parce qu'il se transforme en dioxygène dans le sang",
+                "Parce qu'il disparaît à chaque expiration"
+              ],
+              "question": "L'azote représente les trois quarts de l'air inspiré, mais il est peu échangé. Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La flamme consomme le dioxygène de l'air sous la cloche ; faute de ce comburant, elle finit par s'éteindre.",
+              "id": "q7",
+              "options": [
+                "De la vapeur d'eau",
+                "Du dioxygène consommé par la flamme",
+                "De l'azote en totalité",
+                "Du dioxyde de carbone"
+              ],
+              "question": "Une bougie placée sous une cloche s'éteint au bout d'un moment. Que manque-t-il alors dans l'air confiné ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "À l'effort, la ventilation augmente et l'air expiré, chaud et humide, condense davantage de vapeur d'eau sur le miroir froid.",
+              "id": "q8",
+              "options": [
+                "L'air expiré est plus chargé en vapeur d'eau et en dioxyde de carbone",
+                "L'air expiré contient plus de dioxygène",
+                "Le miroir fabrique de l'eau lui-même",
+                "La buée vient uniquement de la sueur"
+              ],
+              "question": "Après un effort, souffler sur un miroir le couvre davantage de buée qu'au repos. Quelle différence se traduit ainsi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Comme tout être vivant, la plante respire dans ses mitochondries en consommant du dioxygène, en plus de photosynthétiser le jour.",
+              "id": "q9",
+              "options": [
+                "Elles consomment du dioxygène dans leurs mitochondries, jour et nuit",
+                "Elles ne respirent que pendant la nuit noire",
+                "Elles fabriquent tout l'azote de l'atmosphère",
+                "Elles n'utilisent jamais de dioxygène"
+              ],
+              "question": "Les plantes vertes rejettent du dioxygène le jour grâce à la photosynthèse. Que respirent-elles aussi en permanence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les échanges alvéolaires sont équilibrés : le dioxygène qui passe dans le sang correspond approximativement au dioxyde de carbone qui en sort.",
+              "id": "q10",
+              "options": [
+                "Les deux gaz disparaissent en même quantité",
+                "Le dioxygène prélevé par le sang est remplacé, en échange, par du dioxyde de carbone rejeté",
+                "L'azote se transforme en dioxygène",
+                "La vapeur d'eau remplace les deux gaz"
+              ],
+              "question": "Sur un diagramme, la barre « dioxygène » baisse entre air inspiré et air expiré, tandis que celle du dioxyde de carbone monte. Quelle égalité de bilan ces deux mouvements expriment-ils ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Air inspiré, air expiré : comparer les compositions"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le volume courant est le petit volume échangé à chaque cycle de repos, et le spiromètre permet de le mesurer ainsi que d'autres volumes.",
+              "id": "q1",
+              "options": [
+                "Le volume courant est le volume d'air échangé à chaque respiration au repos",
+                "Un spiromètre sert à mesurer les volumes d'air respirés",
+                "Chaque inspiration vide entièrement les poumons de tout leur air",
+                "L'expiration fait toujours sortir la totalité de l'air des poumons"
+              ],
+              "question": "Quelles propositions définissent correctement des mesures respiratoires ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le volume courant, d'environ 0,5 litre au repos, est le volume d'air normalement échangé à chaque cycle respiratoire.",
+              "id": "q2",
+              "options": [
+                "La capacité vitale totale",
+                "Le volume résiduel pulmonaire",
+                "La réserve expiratoire maximale",
+                "Le volume courant"
+              ],
+              "question": "Au repos, un adolescent inspire environ un demi-litre d'air à chaque respiration. Comment appelle-t-on ce volume ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Compter pendant une demi-minute puis doubler le nombre donne le nombre de respirations par minute, avec moins d'erreur qu'un seul cycle.",
+              "id": "q3",
+              "options": [
+                "Il additionne les deux moitiés de minute",
+                "Il divise par trente directement",
+                "Il arrête de respirer pour vérifier",
+                "Il multiplie le résultat par deux pour obtenir le rythme par minute"
+              ],
+              "question": "Pour mesurer une fréquence respiratoire sans se tromper, un élève compte les mouvements pendant 30 secondes. Que fait-il ensuite ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Au repos, un adolescent respire en général entre 12 et 20 fois par minute : 14 par minute est donc un rythme ordinaire et satisfaisant.",
+              "id": "q4",
+              "options": [
+                "C'est une fréquence de repos normale pour un adolescent",
+                "C'est le signe d'un essoufflement grave",
+                "C'est le maximum possible en courant",
+                "C'est impossible, on respire moins d'une fois par minute"
+              ],
+              "question": "Les mesures de Léo sont de 14 respirations par minute au repos, assis en classe. Que conclure de ce chiffre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un litre vaut un décimètre cube : il correspond au volume d'un cube dont chaque côté mesure 10 centimètres.",
+              "id": "q5",
+              "options": [
+                "Un cube de 1 centimètre de côté",
+                "Un cube de 1 mètre de côté",
+                "Un cube mesurant 10 cm de côté",
+                "Une cuillère à soupe pleine"
+              ],
+              "question": "Un litre d'air occupe en réalité le volume d'…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La capacité vitale est le plus grand volume d'air mobilisable entre une expiration forcée et une inspiration maximale.",
+              "id": "q6",
+              "options": [
+                "Le volume courant de repos",
+                "L'espace mort des voies respiratoires",
+                "La capacité vitale",
+                "Le volume résiduel qui reste toujours"
+              ],
+              "question": "À l'inspiration profonde maximale, on peut faire entrer bien plus qu'un volume courant. Que nomme-t-on ce volume maximal inspiré après une expiration forcée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Il suffit de multiplier fréquence et volume courant : 15 × 0,5 = 7,5 litres d'air ventilés chaque minute au repos.",
+              "id": "q7",
+              "options": [
+                "Environ 0,5 litre seulement",
+                "Environ 15 litres exactement",
+                "Environ 50 litres par minute",
+                "Environ 7,5 litres par minute"
+              ],
+              "question": "Un élève respire 15 fois par minute avec un volume courant d'environ 0,5 litre. Quel volume d'air ventile-t-il chaque minute au repos ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le volume résiduel maintient les alvéoles partiellement ouvertes et permet des échanges gazeux continus entre les respirations.",
+              "id": "q8",
+              "options": [
+                "Parce que l'inspiration suivante est déjà commencée",
+                "Les poumons ne se vident jamais complètement, une réserve d'air y demeure",
+                "Parce que la trachée se ferme hermétiquement",
+                "Parce que les alvéoles contiennent du sang"
+              ],
+              "question": "Même après une expiration forcée maximale, il reste toujours un peu d'air dans les poumons. Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La pente du tracé correspond au débit d'air : plus la ventilation est forte à l'effort, plus la courbe du spiromètre grimpe rapidement.",
+              "id": "q9",
+              "options": [
+                "Une absence totale de respiration",
+                "Un remplissage du sang dans les poumons",
+                "Un débit d'air lié à la ventilation",
+                "Une digestion plus rapide du repas"
+              ],
+              "question": "Sur le tracé d'un spiromètre, la courbe monte nettement plus vite pendant un effort. Que traduit cette pente ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Parler et rire changent la ventilation : pour une mesure fiable, il faut respirer calmement sans converser pendant le comptage.",
+              "id": "q10",
+              "options": [
+                "Parler modifie le rythme respiratoire",
+                "Parce que la parole vide les poumons définitivement",
+                "Parce que compter les respirations les arrête",
+                "Parce que rire augmente le dioxygène inspiré"
+              ],
+              "question": "En mesurant sa fréquence, Sami parle et rit pendant le comptage. Pourquoi ses résultats sont-ils faussés ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Volume d'air et mesures respiratoires"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Fuir le tabac et les fumées, et renouveler l'air des pièces, protège les voies respiratoires des irritations et des polluants.",
+              "id": "q1",
+              "options": [
+                "Éviter le tabac et les fumées irritantes pour les voies respiratoires",
+                "Respirer longuement près d'un pot d'échappement pour s'entraîner",
+                "Aérer régulièrement les pièces fermées où l'on respire",
+                "Bloquer tous les éternuements en se pinçant fortement le nez"
+              ],
+              "question": "Quels gestes protègent au quotidien l'appareil respiratoire ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les goudrons de la fumée paralysent les cils qui nettoient les voies respiratoires : poussières et microbes s'y accumulent alors plus facilement.",
+              "id": "q2",
+              "options": [
+                "Elles les transforment en alvéoles supplémentaires",
+                "Elles paralysent les cils des bronches",
+                "Elles augmentent la fabrication de dioxygène",
+                "Elles remplacent le mucus protecteur"
+              ],
+              "question": "La fumée de cigarette contient des goudrons qui encrassent les bronches. Que font ces substances aux cils respiratoires ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Aérer renouvelle l'air, dilue le dioxyde de carbone accumulé et redonne de la vigilance aux occupants de la pièce.",
+              "id": "q3",
+              "options": [
+                "Respirer plus fort sans ouvrir",
+                "Ouvrir les fenêtres pour renouveler l'air",
+                "Éteindre les lumières seulement",
+                "Fermer encore davantage les portes"
+              ],
+              "question": "En classe fermée toute la journée, les élèves somnolent et l'air y devient lourd. Que faut-il faire en priorité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un masque antipoussières empêche les fines particules d'atteindre les bronches et les alvéoles pendant les travaux.",
+              "id": "q4",
+              "options": [
+                "Des lunettes de soleil seulement",
+                "Des gants épais de cuisine",
+                "Un casque antibruit isolé",
+                "Un masque contre les poussières"
+              ],
+              "question": "Dans un atelier poussiéreux, quel équipement protège le nez et les poumons de l'artisan ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Ces produits irritent les voies respiratoires : les utiliser avec ventilation et sans les inhaler directement limite l'exposition.",
+              "id": "q5",
+              "options": [
+                "Respirer le spray profondément pour se parfumer",
+                "Les pulvériser près du visage d'un camarade",
+                "Aérer la pièce et ne pas les respirer directement",
+                "Les utiliser en continu sans ventilation"
+              ],
+              "question": "Les aérosols et sprays utilisés en pièce fermée peuvent irriter la gorge. Que conseille-t-on après leur usage ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le monoxyde de carbone, inodore et invisible, se fixe sur l'hémoglobine et empêche le transport du dioxygène : il est donc extrêmement dangereux.",
+              "id": "q6",
+              "options": [
+                "Le dioxygène pur",
+                "Le monoxyde de carbone",
+                "L'azote de l'air",
+                "La vapeur d'eau chaude"
+              ],
+              "question": "Un appareil de chauffage mal ventilé dans une pièce fermée peut produire un gaz invisible et mortel. Lequel ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Activité régulière et absence de tabac préservent la souplesse des poumons et limitent l'irritation chronique des bronches.",
+              "id": "q7",
+              "options": [
+                "Supprimer tout besoin de respirer la nuit",
+                "Fabriquer des poumons supplémentaires",
+                "Maintenir une bonne ventilation et limiter l'encrassement des bronches",
+                "Respirer indéfiniment sans dioxygène"
+              ],
+              "question": "Faire du sport régulièrement et ne pas fumer sont deux atouts pour les poumons. Que permettent-ils surtout à long terme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Chez les personnes allergiques, le pollen déclenche une inflammation des voies respiratoires avec éternuements, écoulement nasal et toux.",
+              "id": "q8",
+              "options": [
+                "Le pollen se transforme en dioxygène",
+                "Les alvéoles se multiplient en une journée",
+                "Le nez cesse complètement de filtrer",
+                "Elles réagissent trop aux pollens"
+              ],
+              "question": "Au printemps, le pollen de graminées fait éternuer et tousser les personnes allergiques. Que se passe-t-il dans leurs voies respiratoires ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La ventilation chasse les vapeurs de solvants qui irritent nez, gorge et poumons, et renouvelle l'air de la pièce.",
+              "id": "q9",
+              "options": [
+                "Pour sécher la peinture uniquement dehors",
+                "Pour faire entrer davantage de poussière",
+                "Pour évacuer les vapeurs irritantes et respirer un air renouvelé",
+                "Pour refroidir uniquement les pots"
+              ],
+              "question": "En peignant une pièce avec une peinture solvantée, pourquoi ouvre-t-on les fenêtres pendant les travaux ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Respirer un air sain pendant un effort modéré illustre les conditions favorables au bon fonctionnement de l'appareil respiratoire.",
+              "id": "q10",
+              "options": [
+                "L'altitude supprime tout dioxyde de carbone de l'air",
+                "Un air peu pollué et un effort adapté entretiennent une ventilation saine",
+                "Les poumons se reposent en cessant de respirer",
+                "L'air pur remplace complètement la nourriture"
+              ],
+              "question": "Après une randonnée en montagne en air pur, la respiration redevient calme et profonde. Quel bénéfice général illustre ce moment ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Protéger son appareil respiratoire"
+        }
+      ],
+      "title": "Respiration"
+    }
+  ],
+  "year": "4e"
+}

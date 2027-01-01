@@ -32,54 +32,37 @@
  */
 
 import {
-  ArrowUpIcon as ArrowUp,
   BellRingIcon as BellRing,
   BoldIcon as Bold,
   BookOpenIcon as BookOpen,
-  CheckIcon as Check,
   ClockIcon as Clock,
-  DramaIcon as Drama,
-  ExpandIcon as Expand,
   FileTextIcon as FileText,
-  ImageIcon,
   ItalicIcon as Italic,
   Link2Icon as Link2,
   Loader2Icon as Loader2,
-  Maximize2Icon as Maximize2,
-  MicIcon as Mic,
-  MicOffIcon as MicOff,
   Minimize2Icon as Minimize2,
   PencilIcon as Pencil,
   PenLineIcon as PenLine,
   PinIcon as Pin,
-  PlusIcon as Plus,
-  QuoteIcon as Quote,
-  ScissorsIcon as Scissors,
   SparklesIcon as Sparkles,
   StrikethroughIcon as Strikethrough,
-  TypeIcon as Type,
   UnderlineIcon as Underline,
-  Wand2Icon as Wand2,
   XIcon as X,
-  ZapIcon as Zap,
 } from "@mdevs/icons";
-import { motion } from "framer-motion";
+import { useToast } from "@mdevs/ui/primitives/toast-provider";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
 import { ProfileAvatar } from "@/components/vibe/common/ProfileAvatar";
 import { htmlToPlainText } from "@/components/vibe/common/RichContent";
 import { ToolAutocomplete } from "@/components/vibe/layout/ToolAutocomplete";
-import {
-  MessageRichInput,
-  type MessageRichInputHandle,
-} from "@/components/vibe/messages/MessageRichInput";
+import { MessageComposerInputAndSend } from "@/components/vibe/messages/MessageComposerInput";
+import { MessageComposerPlusMenu } from "@/components/vibe/messages/MessageComposerPlusMenu";
+import type { MessageRichInputHandle } from "@/components/vibe/messages/MessageRichInput";
 import {
   addQuickReply,
   QUICK_REPLIES_MAX,
   type QuickReply,
   readQuickReplies,
-  removeQuickReply,
   writeQuickReplies,
 } from "@/lib/vibe/services/quickReplies";
 import type { DirectMessage, VibeBookPost } from "@/lib/vibe/types/vibe";
@@ -164,38 +147,6 @@ export interface MessageComposerProps {
   toolQuery: string | null;
 }
 
-const PRESET_OPTIONS: {
-  key: "shorten" | "extend" | "tone" | "improve" | "custom";
-  label: string;
-  icon: React.ReactNode;
-}[] = [
-  {
-    icon: <Scissors className="w-3.5 h-3.5" />,
-    key: "shorten",
-    label: "Réduire",
-  },
-  {
-    icon: <Expand className="w-3.5 h-3.5" />,
-    key: "extend",
-    label: "Allonger",
-  },
-  {
-    icon: <Drama className="w-3.5 h-3.5" />,
-    key: "tone",
-    label: "Changer le ton",
-  },
-  {
-    icon: <Wand2 className="w-3.5 h-3.5" />,
-    key: "improve",
-    label: "Améliorer",
-  },
-  {
-    icon: <PenLine className="w-3.5 h-3.5" />,
-    key: "custom",
-    label: "Personnalisé…",
-  },
-];
-
 export const MessageComposer: React.FC<MessageComposerProps> = ({
   activePartnerBlocked,
   editingMessage,
@@ -265,6 +216,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
    * information autant que le contenu : on écrit rarement un message vide.
    */
   const [focused, setFocused] = useState(false);
+  const { notify } = useToast();
   /** Épinglage manuel de la barre de mise en forme (bouton « Aa »). */
   const [formattingPinned, setFormattingPinned] = useState(false);
   /** Mode rédaction : le composeur occupe l'écran. */
@@ -316,9 +268,10 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
       return;
     }
     if (quickReplies.length >= QUICK_REPLIES_MAX) {
-      toast.warning(
-        `Limite de ${QUICK_REPLIES_MAX} réponses rapides atteinte. Supprimez-en une.`
-      );
+      notify({
+        title: `Limite de ${QUICK_REPLIES_MAX} réponses rapides atteinte. Supprimez-en une.`,
+        tone: "warning",
+      });
       return;
     }
     const next = addQuickReply(quickReplies, {
@@ -326,8 +279,8 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
       text: messagePlain,
     });
     persistQuickReplies(next);
-    toast.success("Réponse rapide enregistrée.");
-  }, [messagePlain, persistQuickReplies, quickReplies, richInputRef]);
+    notify({ title: "Réponse rapide enregistrée.", tone: "success" });
+  }, [messagePlain, notify, persistQuickReplies, quickReplies, richInputRef]);
 
   const recallLastMessage = useCallback(() => {
     if (!lastSentText?.trim()) {
@@ -358,7 +311,10 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
       {attachedMediaList.length > 0 && (
         <div className="vibe-chat-bottom-bar p-3 border-t flex items-center gap-2 overflow-x-auto">
           {attachedMediaList.map((media, idx) => (
-            <div className="relative group shrink-0" key={idx}>
+            <div
+              className="relative group shrink-0"
+              key={media.url || `media-${idx}`}
+            >
               {media.type === "video" ? (
                 <video
                   className="w-16 h-16 object-cover rounded-xl border border-zinc-200 vibe-dark:border-zinc-800"
@@ -818,283 +774,52 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
 
           <div className={focusMode ? "flex items-center gap-2" : "contents"}>
             {/* Bouton + avec menu déroulant */}
-            <div className="relative shrink-0">
-              <button
-                className={`vibe-chat-plus-btn w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                  plusMenuOpen ? "rotate-45 shadow-md" : ""
-                }`}
-                onClick={onTogglePlusMenu}
-                title="Ajouter des médias, une réponse rapide ou une option mAI"
-                type="button"
-              >
-                <Plus className="w-5 h-5 transition-transform" />
-              </button>
-
-              {plusMenuOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-40"
-                    onClick={onClosePlusMenu}
-                  />
-                  <div className="absolute bottom-full left-0 mb-2.5 z-50 w-72 max-h-[70vh] overflow-y-auto rounded-3xl vibe-menu p-2 shadow-2xl animate-fadeIn space-y-1">
-                    <button
-                      className="vibe-chat-menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs transition-colors text-left"
-                      disabled={isUploading}
-                      onClick={() => {
-                        onClosePlusMenu();
-                        fileInputRef.current?.click();
-                      }}
-                      type="button"
-                    >
-                      <div className="vibe-chat-modal-card p-2 rounded-xl shrink-0">
-                        <ImageIcon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-zinc-900 vibe-dark:text-white">
-                          Importer photos & vidéos
-                        </p>
-                        <p className="text-[10px] text-zinc-500">
-                          Jusqu'à {mediaLimitLabel} de médias au total
-                        </p>
-                      </div>
-                    </button>
-
-                    {/* Réponses rapides : rédaction en un clic */}
-                    <div className="border-t border-zinc-200 vibe-dark:border-zinc-800 my-1" />
-                    <div className="px-3 pt-1 pb-1 text-[10px] uppercase font-bold tracking-wider text-zinc-500 flex items-center gap-1.5">
-                      <Zap className="w-3 h-3 text-zinc-700 vibe-dark:text-white" />
-                      <span>Réponses rapides</span>
-                      <span className="ml-auto font-mono text-[9px] normal-case">
-                        {quickReplies.length}/{QUICK_REPLIES_MAX}
-                      </span>
-                    </div>
-                    {quickReplies.length === 0 ? (
-                      <p className="px-3 pb-1 text-[10px] text-zinc-500">
-                        Aucune réponse enregistrée.
-                      </p>
-                    ) : (
-                      quickReplies.map((reply) => (
-                        <div
-                          className="flex items-center gap-1 rounded-xl pr-1"
-                          key={reply.id}
-                        >
-                          <button
-                            className="vibe-chat-menu-item flex-1 min-w-0 flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs text-left"
-                            onClick={() => insertQuickReply(reply)}
-                            title={reply.text}
-                            type="button"
-                          >
-                            <Quote className="w-3 h-3 shrink-0 text-zinc-500" />
-                            <span className="truncate">{reply.label}</span>
-                          </button>
-                          <button
-                            className="p-1 rounded-lg text-zinc-400 hover:text-red-500 shrink-0"
-                            onClick={() =>
-                              persistQuickReplies(
-                                removeQuickReply(quickReplies, reply.id)
-                              )
-                            }
-                            title="Supprimer cette réponse rapide"
-                            type="button"
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        </div>
-                      ))
-                    )}
-                    <button
-                      className="vibe-chat-menu-item w-full flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs text-left disabled:opacity-40"
-                      disabled={!messagePlain.trim()}
-                      onClick={saveCurrentAsQuickReply}
-                      title="Enregistrer le texte en cours comme réponse rapide"
-                      type="button"
-                    >
-                      <Plus className="w-3 h-3 text-zinc-500" />
-                      Enregistrer ce texte
-                    </button>
-
-                    <div className="border-t border-zinc-200 vibe-dark:border-zinc-800 my-1" />
-
-                    {/* Presets mAI */}
-                    <div className="px-3 pt-1 pb-1 text-[10px] uppercase font-bold tracking-wider text-zinc-500 flex items-center gap-1.5">
-                      <Sparkles className="w-3 h-3 text-zinc-700 vibe-dark:text-white" />
-                      <span>Assistant mAI</span>
-                    </div>
-                    {PRESET_OPTIONS.map((opt) => (
-                      <button
-                        className="vibe-chat-menu-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors text-left disabled:opacity-40 disabled:hover:bg-transparent"
-                        disabled={!messagePlain.trim() && opt.key !== "custom"}
-                        key={opt.key}
-                        onClick={() => {
-                          onClosePlusMenu();
-                          onGenerateSuggestion(opt.key);
-                        }}
-                        type="button"
-                      >
-                        <span className="text-zinc-500 vibe-dark:text-zinc-400">
-                          {opt.icon}
-                        </span>
-                        <span>{opt.label}</span>
-                      </button>
-                    ))}
-
-                    <div className="border-t border-zinc-200 vibe-dark:border-zinc-800 my-1" />
-
-                    {/* Actions occasionnelles : programmation, Livre, rédaction */}
-                    <button
-                      className="vibe-chat-menu-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left"
-                      onClick={() => {
-                        onClosePlusMenu();
-                        onToggleSchedule();
-                      }}
-                      type="button"
-                    >
-                      <Clock className="w-3.5 h-3.5 text-zinc-500" />
-                      Programmer l'envoi
-                    </button>
-                    {isBookConv && (
-                      <button
-                        className="vibe-chat-menu-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left"
-                        onClick={() => {
-                          onClosePlusMenu();
-                          onOpenBookPostPicker();
-                        }}
-                        type="button"
-                      >
-                        <BookOpen className="w-3.5 h-3.5 text-zinc-500" />
-                        Joindre une Vibe du Livre
-                      </button>
-                    )}
-                    <button
-                      className="vibe-chat-menu-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left"
-                      onClick={() => {
-                        onClosePlusMenu();
-                        setFocusMode(true);
-                      }}
-                      type="button"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5 text-zinc-500" />
-                      Mode rédaction (plein écran)
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
+            <MessageComposerPlusMenu
+              fileInputRef={fileInputRef}
+              isBookConv={isBookConv}
+              isUploading={isUploading}
+              mediaLimitLabel={mediaLimitLabel}
+              messagePlain={messagePlain}
+              onClosePlusMenu={onClosePlusMenu}
+              onEnterFocusMode={() => setFocusMode(true)}
+              onGenerateSuggestion={onGenerateSuggestion}
+              onInsertQuickReply={insertQuickReply}
+              onOpenBookPostPicker={onOpenBookPostPicker}
+              onPersistQuickReplies={persistQuickReplies}
+              onSaveCurrentAsQuickReply={saveCurrentAsQuickReply}
+              onTogglePlusMenu={onTogglePlusMenu}
+              onToggleSchedule={onToggleSchedule}
+              plusMenuOpen={plusMenuOpen}
+              quickReplies={quickReplies}
+            />
 
             {/* Bulle de saisie : pastille compacte, mise en forme optionnelle */}
-            <div
-              className={`vibe-chat-input-pill flex-1 flex items-end px-3 py-1.5 min-w-0 ${
-                focusMode ? "items-start" : ""
-              }`}
-            >
-              {!editingMessage && (
-                <button
-                  aria-pressed={formattingPinned}
-                  className={`p-1.5 rounded-full transition-colors shrink-0 ${
-                    formattingPinned
-                      ? "text-black vibe-dark:text-white bg-black/10 vibe-dark:bg-white/10"
-                      : "vibe-chat-icon-btn"
-                  }`}
-                  onClick={() => setFormattingPinned((value) => !value)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  title={
-                    formattingPinned
-                      ? "Masquer la mise en forme"
-                      : "Afficher la mise en forme"
-                  }
-                  type="button"
-                >
-                  <Type className="w-3.5 h-3.5" />
-                </button>
-              )}
-
-              <MessageRichInput
-                className={`flex-1 min-w-0 py-1 text-xs overflow-y-auto whitespace-pre-wrap break-words ${
-                  focusMode ? "max-h-none text-sm leading-relaxed" : "max-h-32"
-                }`}
-                disabled={activePartnerBlocked}
-                maxChars={messageCharLimit}
-                onChange={onRichInputChange}
-                onEmptyArrowUp={recallLastMessage}
-                onEnterSend={() => {
-                  if (!activePartnerBlocked && !isSending) onSendMessage();
-                }}
-                onUserInput={onUserInput}
-                placeholder={
-                  isListening
-                    ? "Parlez, dictée en cours..."
-                    : editingMessage
-                      ? "Modifier votre message..."
-                      : "Écrire un message..."
-                }
-                ref={richInputRef}
-              />
-
-              {isSupported && (
-                <button
-                  className={`p-1.5 rounded-full transition-colors ml-1.5 shrink-0 ${
-                    isListening
-                      ? "bg-red-500 text-white animate-pulse"
-                      : "vibe-chat-icon-btn"
-                  }`}
-                  onClick={isListening ? onStopListening : onStartListening}
-                  title={
-                    isListening ? "Arrêter la dictée" : "Dicter le message"
-                  }
-                  type="button"
-                >
-                  {isListening ? (
-                    <MicOff className="w-4 h-4" />
-                  ) : (
-                    <Mic className="w-4 h-4" />
-                  )}
-                </button>
-              )}
-            </div>
+            <MessageComposerInputAndSend
+              activePartnerBlocked={activePartnerBlocked}
+              animationsEnabled={animationsEnabled}
+              attachedMediaCount={attachedMediaList.length}
+              editingMessage={editingMessage}
+              focusMode={focusMode}
+              formattingPinned={formattingPinned}
+              isListening={isListening}
+              isSending={isSending}
+              isSupported={isSupported}
+              justSent={justSent}
+              messageCharLimit={messageCharLimit}
+              messagePlain={messagePlain}
+              onRichInputChange={onRichInputChange}
+              onSendMessage={onSendMessage}
+              onStartListening={onStartListening}
+              onStopListening={onStopListening}
+              onToggleFormatting={() => setFormattingPinned((value) => !value)}
+              onUserInput={onUserInput}
+              overLimit={overLimit}
+              recallLastMessage={recallLastMessage}
+              richInputRef={richInputRef}
+              words={words}
+            />
           </div>
-
-          {/* Bouton d'envoi */}
-          <motion.button
-            className={`vibe-chat-send-btn w-10 h-10 rounded-full flex items-center justify-center transition-all disabled:opacity-40 shrink-0 shadow cursor-pointer ${
-              justSent ? "just-sent animate-pop" : ""
-            } ${focusMode ? "self-end" : ""}`}
-            disabled={
-              activePartnerBlocked ||
-              (!messagePlain.trim() && attachedMediaList.length === 0) ||
-              isSending ||
-              overLimit
-            }
-            title={
-              editingMessage
-                ? "Enregistrer la modification"
-                : "Envoyer le message"
-            }
-            transition={{ damping: 22, stiffness: 500, type: "spring" }}
-            type="submit"
-            whileTap={animationsEnabled ? { scale: 0.85 } : undefined}
-          >
-            {isSending ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : justSent ? (
-              <Check className="w-5 h-5 stroke-[2.5]" />
-            ) : (
-              <ArrowUp className="w-5 h-5 stroke-[2.5]" />
-            )}
-          </motion.button>
         </div>
-
-        {/* Ligne d'aide du mode rédaction : ce que l'on gagne à y être. */}
-        {focusMode && (
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500">
-            <span className="font-mono">
-              {messagePlain.length}/{messageCharLimit.toLocaleString("fr-FR")}{" "}
-              caractères
-            </span>
-            <span>
-              {words} mot{words > 1 ? "s" : ""}
-            </span>
-          </div>
-        )}
       </form>
     </>
   );

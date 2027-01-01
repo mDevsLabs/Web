@@ -1,8 +1,8 @@
 import "server-only";
 
 /**
- * Usage d'images d'un compte, pour la section « Génération d'images » de
- * `/site/account`.
+ * Usage d'images d'un compte, pour l'ancienne section « Génération d'images »
+ * du site.
  *
  * POURQUOI CETTE SOURCE
  *

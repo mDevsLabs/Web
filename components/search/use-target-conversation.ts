@@ -330,7 +330,7 @@ export function useTargetConversation({
       )
       .join("\n\n");
 
-    const prefilled = `Je consultais cette ressource sur mAI Search :\n**${targetConversation.target.title}** (${targetConversation.target.url})\n\nVoici notre échange dessus :\n${conversationSummary}\n\nPeux-tu m'en dire plus et m'aider à aller plus loin ?`;
+    const prefilled = `Je consultais cette ressource sur Search :\n**${targetConversation.target.title}** (${targetConversation.target.url})\n\nVoici notre échange dessus :\n${conversationSummary}\n\nPeux-tu m'en dire plus et m'aider à aller plus loin ?`;
 
     try {
       sessionStorage.setItem("mai_pending_chat_prompt", prefilled);

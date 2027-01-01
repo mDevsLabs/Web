@@ -168,7 +168,7 @@ export function ImagePromptControls({
             className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-2"
             id={`${baseId}-aspect-label`}
           >
-            Format & Dimensions
+            Format et dimensions
           </span>
           <fieldset
             aria-labelledby={`${baseId}-aspect-label`}

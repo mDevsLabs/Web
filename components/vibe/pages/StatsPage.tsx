@@ -214,7 +214,7 @@ export function StatsPage(_props: {
     : [];
 
   return (
-    <div className="flex-1 w-full min-h-screen bg-black text-white sm:border-r sm:border-zinc-800">
+    <div className="flex-1 w-full min-h-dvh bg-black text-white sm:border-r sm:border-zinc-800">
       <header className="sticky top-0 z-20 backdrop-blur-md bg-black/80 border-b border-zinc-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
           <BarChart2 className="w-5 h-5 shrink-0" />
@@ -699,7 +699,7 @@ export function StatsPage(_props: {
                     data-tour="stats-top"
                   >
                     <h2 className="text-sm font-bold flex items-center gap-1.5">
-                      <Bookmark className="w-4 h-4" /> Top publication
+                      <Bookmark className="w-4 h-4" /> Meilleure publication
                     </h2>
                     <RichContent
                       className="line-clamp-3 text-xs sm:text-sm"

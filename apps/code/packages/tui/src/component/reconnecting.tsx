@@ -28,9 +28,9 @@ export function Reconnecting(props: { managed?: boolean }) {
         paddingRight={2}
         gap={1}
       >
-        <Spinner color={theme.text.base}>{props.managed ? "Restarting service…" : "Connection lost…"}</Spinner>
+        <Spinner color={theme.text.base}>{props.managed ? "Redémarrage du service…" : "Connexion perdue…"}</Spinner>
         <text fg={theme.text.muted}>
-          {props.managed ? "Your session will resume automatically." : "Reconnecting to the server automatically."}
+          {props.managed ? "Votre session va reprendre automatiquement." : "Reconnexion automatique au serveur."}
         </text>
       </box>
     </box>

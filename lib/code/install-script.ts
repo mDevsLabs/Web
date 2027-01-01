@@ -1,5 +1,5 @@
 /**
- * Générateur du script d'installation cURL officiel de mAI CLI et mAI Code.
+ * Générateur du script d'installation cURL officiel de mAICLI.
  *
  * Servi publiquement sur `/install.sh` (`curl -fsSL https://mai-officiel.vercel.app/install.sh | bash`).
  * Chaque artefact téléchargé depuis GitHub Releases (`mDevsLabs/Web`) est vérifié par empreinte
@@ -14,7 +14,7 @@ export const INSTALL_SCRIPT_SH = String.raw`#!/usr/bin/env bash
 set -euo pipefail
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Installeur officiel mAI CLI & mAI Code — https://mai-officiel.vercel.app
+# Installeur officiel mAICLI — https://mai-officiel.vercel.app
 # Usage :
 #   curl -fsSL https://mai-officiel.vercel.app/install.sh | bash
 #   curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop
@@ -75,10 +75,9 @@ trap cleanup EXIT INT TERM
 print_banner() {
   printf "\n"
   printf "  %s╭──────────────────────────────────────────────────────────────╮%s\n" "@DOLLAR@{C_DIM}@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
-  printf "  %s│%s  %smAI%s %sCode & CLI%s   %s·  Assistant de développement et codage%s    %s│%s\n" \
+  printf "  %s│%s  %smAICLI%s            %s·  Assistant de développement IA et CLI%s    %s│%s\n" \
     "@DOLLAR@{C_DIM}@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" \
     "@DOLLAR@{C_BOLD}@DOLLAR@{C_PURPLE}" "@DOLLAR@{C_RESET}" \
-    "@DOLLAR@{C_BOLD}@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" \
     "@DOLLAR@{C_GRAY}" "@DOLLAR@{C_RESET}" \
     "@DOLLAR@{C_DIM}@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
   printf "  %s│%s  %s%s%s                             %s│%s\n" \
@@ -124,8 +123,8 @@ usage() {
   printf "  curl -fsSL %s/install.sh | bash -s -- [options]\n\n" "@DOLLAR@{MAI_SITE_URL}"
   printf "%sOptions :%s\n" "@DOLLAR@{C_BOLD}" "@DOLLAR@{C_RESET}"
   printf "  %s--cli%s              Installer le binaire en ligne de commande « mai » (par défaut)\n" "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
-  printf "  %s--desktop%s          Installer l'application bureau mAI Code (DMG macOS / AppImage Linux / EXE Windows)\n" "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
-  printf "  %s--all%s              Installer mAI CLI et l'application bureau mAI Code\n" "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
+  printf "  %s--desktop%s          Installer l'application bureau mAICLI (DMG macOS / AppImage Linux / EXE Windows)\n" "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
+  printf "  %s--all%s              Installer mAICLI (CLI « mai » + application bureau)\n" "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
   printf "  %s-v, --version V%s    Installer une version précise (ex. 0.9.7)\n" "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
   printf "  %s-b, --binary PATH%s  Installer un binaire/archive local déjà téléchargé\n" "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
   printf "  %s--no-modify-path%s   Ne pas modifier ~/.zshrc, ~/.bashrc ou config.fish\n" "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
@@ -229,12 +228,22 @@ download_file() {
   local url="$1"
   local dest="$2"
   local label="$3"
+  # SEC-24 : validation stricte URL (https + hôtes officiels, pas d'injection d'options).
+  if [[ "$url" != https://* || "$url" == -* ]]; then
+    fail "URL refusée par sécurité : @DOLLAR@{url}"
+  fi
+  local host
+  host="$(printf "%s" "$url" | sed -E 's|^https://([^/:?#]+).*|\1|' | tr '[:upper:]' '[:lower:]')"
+  case "$host" in
+    api.github.com|github.com|objects.githubusercontent.com|release-assets.githubusercontent.com) ;;
+    *) fail "Hôte de téléchargement non autorisé : @DOLLAR@{host}" ;;
+  esac
   if [[ "@DOLLAR@{IS_TTY}" -eq 1 ]]; then
     info "Téléchargement de @DOLLAR@{label}…"
-    curl -fL --retry 3 --retry-delay 2 --progress-bar -o "@DOLLAR@{dest}" "@DOLLAR@{url}" \
+    curl --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 262144000 -fL --retry 3 --retry-delay 2 --progress-bar -o "@DOLLAR@{dest}" -- "@DOLLAR@{url}" \
       || fail "Impossible de télécharger @DOLLAR@{label}" "URL : @DOLLAR@{url}"
   else
-    curl -fsSL --retry 3 --retry-delay 2 -o "@DOLLAR@{dest}" "@DOLLAR@{url}" \
+    curl --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 262144000 -fsSL --retry 3 --retry-delay 2 -o "@DOLLAR@{dest}" -- "@DOLLAR@{url}" \
       || fail "Impossible de télécharger @DOLLAR@{label}" "URL : @DOLLAR@{url}"
   fi
 }
@@ -379,11 +388,11 @@ resolve_desktop_asset() {
   local release_json="$1"
   local -a candidates=()
   case "@DOLLAR@{OS_NAME}-@DOLLAR@{ARCH_NAME}" in
-    darwin-arm64) candidates=("mai-code-desktop-mac-arm64.dmg" "mai-code-desktop-darwin-arm64.dmg" "mai-code-desktop-mac-arm64.zip") ;;
-    darwin-x64)   candidates=("mai-code-desktop-mac-x64.dmg" "mai-code-desktop-darwin-x64.dmg") ;;
-    linux-x64)    candidates=("mai-code-desktop-linux-x64.AppImage" "mai-code-desktop-linux-x86_64.AppImage") ;;
-    windows-x64)  candidates=("mai-code-desktop-win-x64.exe" "mai-code-desktop-windows-x64.exe") ;;
-    *) fail "Application bureau mAI Code non disponible via script pour @DOLLAR@{OS_NAME}/@DOLLAR@{ARCH_NAME}." \
+    darwin-arm64) candidates=("maicli-desktop-mac-arm64.dmg" "maicli-desktop-darwin-arm64.dmg" "maicli-desktop-mac-arm64.zip" "mai-code-desktop-mac-arm64.dmg" "mai-code-desktop-darwin-arm64.dmg" "mai-code-desktop-mac-arm64.zip") ;;
+    darwin-x64)   candidates=("maicli-desktop-mac-x64.dmg" "maicli-desktop-darwin-x64.dmg" "mai-code-desktop-mac-x64.dmg" "mai-code-desktop-darwin-x64.dmg") ;;
+    linux-x64)    candidates=("maicli-desktop-linux-x64.AppImage" "maicli-desktop-linux-x86_64.AppImage" "mai-code-desktop-linux-x64.AppImage" "mai-code-desktop-linux-x86_64.AppImage") ;;
+    windows-x64)  candidates=("maicli-desktop-win-x64.exe" "maicli-desktop-windows-x64.exe" "mai-code-desktop-win-x64.exe" "mai-code-desktop-windows-x64.exe") ;;
+    *) fail "Application bureau mAICLI non disponible via script pour @DOLLAR@{OS_NAME}/@DOLLAR@{ARCH_NAME}." \
          "Téléchargez manuellement depuis @DOLLAR@{MAI_SITE_URL}/site/downloads" ;;
   esac
 
@@ -396,7 +405,7 @@ resolve_desktop_asset() {
     fi
   done
 
-  fail "Paquet mAI Code Desktop introuvable dans cette release pour @DOLLAR@{OS_NAME}/@DOLLAR@{ARCH_NAME}." \
+  fail "Paquet mAICLI Desktop introuvable dans cette release pour @DOLLAR@{OS_NAME}/@DOLLAR@{ARCH_NAME}." \
     "Téléchargez manuellement depuis @DOLLAR@{MAI_SITE_URL}/site/downloads"
 }
 
@@ -410,12 +419,16 @@ add_to_path() {
     return 0
   fi
 
+  # SEC-24 : refuser tout métacaractère shell dans MAI_INSTALL_DIR avant écriture dans le profil shell.
+  if [[ "@DOLLAR@{MAI_INSTALL_DIR}" =~ [\"\'\`\$\;\|\&\<\>\\] ]]; then
+    fail "MAI_INSTALL_DIR contient des caractères interdits : @DOLLAR@{MAI_INSTALL_DIR}"
+  fi
   local shell_name config_file path_line
   shell_name="$(basename "@DOLLAR@{SHELL:-bash}")"
   if [[ "@DOLLAR@{MAI_INSTALL_DIR}" == "$HOME/.mai/bin" ]]; then
     path_line='export PATH="$HOME/.mai/bin:$PATH"'
   else
-    path_line="export PATH=\"@DOLLAR@{MAI_INSTALL_DIR}:\$PATH\""
+    path_line="export PATH='@DOLLAR@{MAI_INSTALL_DIR}':\"\$PATH\""
   fi
 
   case "@DOLLAR@{shell_name}" in
@@ -505,6 +518,14 @@ install_cli() {
     [[ -n "@DOLLAR@{bin_found}" && -f "@DOLLAR@{bin_found}" ]] || fail "Binaire « @DOLLAR@{bin_name} » absent de l'archive @DOLLAR@{asset_name}."
   fi
 
+  if [[ -x "@DOLLAR@{target_bin}" ]]; then
+    local existing_ver
+    existing_ver="$("@DOLLAR@{target_bin}" --version 2>/dev/null | head -n1 || true)"
+    if [[ -n "@DOLLAR@{existing_ver}" ]]; then
+      info "Mise à jour sur place de @DOLLAR@{existing_ver}"
+    fi
+  fi
+
   local staged="@DOLLAR@{target_bin}.tmp.$$"
   cp "@DOLLAR@{bin_found}" "@DOLLAR@{staged}"
   chmod +x "@DOLLAR@{staged}"
@@ -542,17 +563,26 @@ install_desktop() {
         mkdir -p "@DOLLAR@{mount_point}"
         hdiutil attach "@DOLLAR@{installer_path}" -nobrowse -quiet -mountpoint "@DOLLAR@{mount_point}" \
           || fail "Impossible de monter l'image disque @DOLLAR@{asset_name}."
-        local app_src app_dest="/Applications/mAI Code.app"
+        local app_src app_dest="/Applications/mAICLI.app" legacy_dest="/Applications/mAI Code.app"
         app_src="$(find "@DOLLAR@{mount_point}" -maxdepth 2 -name "*.app" | head -n1)"
         if [[ -n "@DOLLAR@{app_src}" ]]; then
           if [[ ! -w "/Applications" ]]; then
-            app_dest="$HOME/Applications/mAI Code.app"
+            app_dest="$HOME/Applications/mAICLI.app"
+            legacy_dest="$HOME/Applications/mAI Code.app"
             mkdir -p "$HOME/Applications"
           fi
-          rm -rf "@DOLLAR@{app_dest}"
+          if [[ -e "@DOLLAR@{app_dest}" && "@DOLLAR@{ASSUME_YES}" -ne 1 ]]; then
+            printf "Remplacer @DOLLAR@{app_dest} ? (o/N) "
+            read -r confirm_replace
+            case "$confirm_replace" in
+              o|O|oui|OUI|y|Y) ;;
+              *) hdiutil detach "@DOLLAR@{mount_point}" -quiet || true; fail "Remplacement annulé par l'utilisateur." ;;
+            esac
+          fi
+          rm -rf "@DOLLAR@{app_dest}" "@DOLLAR@{legacy_dest}"
           cp -R "@DOLLAR@{app_src}" "@DOLLAR@{app_dest}"
           hdiutil detach "@DOLLAR@{mount_point}" -quiet || true
-          ok "Application mAI Code installée dans @DOLLAR@{app_dest}"
+          ok "Application mAICLI installée dans @DOLLAR@{app_dest}"
         else
           hdiutil detach "@DOLLAR@{mount_point}" -quiet || true
           fail "Aucun bundle .app trouvé dans @DOLLAR@{asset_name}."
@@ -563,16 +593,34 @@ install_desktop() {
           zip_dest="$HOME/Applications"
           mkdir -p "@DOLLAR@{zip_dest}"
         fi
-        unzip -oq "@DOLLAR@{installer_path}" -d "@DOLLAR@{zip_dest}"
-        ok "Application mAI Code extraite dans @DOLLAR@{zip_dest}"
+        # SEC-27 : extraction dans un temporaire vérifié avant déplacement.
+        local zip_stage="@DOLLAR@{TMP_DIR}/desktop-zip"
+        mkdir -p "@DOLLAR@{zip_stage}"
+        unzip -oq "@DOLLAR@{installer_path}" -d "@DOLLAR@{zip_stage}"
+        local app_bundle
+        app_bundle="$(find "@DOLLAR@{zip_stage}" -maxdepth 2 -name "*.app" | head -n1)"
+        [[ -n "@DOLLAR@{app_bundle}" ]] || fail "Aucun bundle .app trouvé dans @DOLLAR@{asset_name}."
+        local final_app="@DOLLAR@{zip_dest}/$(basename "@DOLLAR@{app_bundle}")"
+        if [[ -e "@DOLLAR@{final_app}" && "@DOLLAR@{ASSUME_YES}" -ne 1 ]]; then
+          printf "Remplacer @DOLLAR@{final_app} ? (o/N) "
+          read -r confirm_replace
+          case "$confirm_replace" in
+            o|O|oui|OUI|y|Y) ;;
+            *) fail "Remplacement annulé par l'utilisateur." ;;
+          esac
+        fi
+        rm -rf "@DOLLAR@{final_app}"
+        mv "@DOLLAR@{app_bundle}" "@DOLLAR@{final_app}"
+        ok "Application mAICLI installée dans @DOLLAR@{final_app}"
       fi
       ;;
     linux)
       mkdir -p "@DOLLAR@{MAI_DESKTOP_DIR}"
-      local desktop_bin="@DOLLAR@{MAI_DESKTOP_DIR}/mai-code"
+      local desktop_bin="@DOLLAR@{MAI_DESKTOP_DIR}/maicli"
       cp "@DOLLAR@{installer_path}" "@DOLLAR@{desktop_bin}"
       chmod +x "@DOLLAR@{desktop_bin}"
-      ok "mAI Code AppImage installé dans @DOLLAR@{desktop_bin}"
+      ln -sf "@DOLLAR@{desktop_bin}" "@DOLLAR@{MAI_DESKTOP_DIR}/mai-code" 2>/dev/null || true
+      ok "mAICLI AppImage installé dans @DOLLAR@{desktop_bin}"
       if [[ ":@DOLLAR@{PATH}:" != *":@DOLLAR@{MAI_DESKTOP_DIR}:"* ]]; then
         info "Ajoutez @DOLLAR@{MAI_DESKTOP_DIR} à votre PATH ou lancez : @DOLLAR@{desktop_bin}"
       fi
@@ -583,7 +631,7 @@ install_desktop() {
       local win_target="@DOLLAR@{downloads_dir}/@DOLLAR@{asset_name}"
       cp "@DOLLAR@{installer_path}" "@DOLLAR@{win_target}"
       ok "Installateur enregistré dans @DOLLAR@{win_target}"
-      info "Exécutez cet installateur pour finaliser l'installation de mAI Code Desktop."
+      info "Exécutez cet installateur pour finaliser l'installation de mAICLI Desktop."
       ;;
   esac
 }
@@ -642,13 +690,13 @@ main() {
   fi
 
   if [[ "@DOLLAR@{TARGET_DESKTOP}" -eq 1 ]]; then
-    step "@DOLLAR@{current_step}" "@DOLLAR@{total_steps}" "Installation de mAI Code (Bureau)"
+    step "@DOLLAR@{current_step}" "@DOLLAR@{total_steps}" "Installation de mAICLI (Bureau)"
     install_desktop "@DOLLAR@{release_json}" "@DOLLAR@{manifest_json}"
   fi
 
   printf "\n"
   printf "  %s╭──────────────────────────────────────────────────────────────╮%s\n" "@DOLLAR@{C_GREEN}" "@DOLLAR@{C_RESET}"
-  printf "  %s│%s  %s✓ mAI Code prêt à l'emploi !%s                                %s│%s\n" \
+  printf "  %s│%s  %s✓ mAICLI prêt à l'emploi !%s                                %s│%s\n" \
     "@DOLLAR@{C_GREEN}" "@DOLLAR@{C_RESET}" "@DOLLAR@{C_BOLD}@DOLLAR@{C_GREEN}" "@DOLLAR@{C_RESET}" "@DOLLAR@{C_GREEN}" "@DOLLAR@{C_RESET}"
   printf "  %s╰──────────────────────────────────────────────────────────────╯%s\n" "@DOLLAR@{C_GREEN}" "@DOLLAR@{C_RESET}"
   printf "\n"
@@ -659,12 +707,12 @@ main() {
         "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" "@DOLLAR@{C_DIM}" "@DOLLAR@{MAI_INSTALL_DIR}" "@DOLLAR@{C_RESET}"
       printf "    %s2.%s Connectez votre compte mAI :           %smai login%s\n" \
         "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" "@DOLLAR@{C_BOLD}" "@DOLLAR@{C_RESET}"
-      printf "    %s3.%s Lancez mAI Code dans un projet :       %smai%s\n\n" \
+      printf "    %s3.%s Lancez mAICLI dans un projet :         %smai%s\n\n" \
         "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" "@DOLLAR@{C_BOLD}" "@DOLLAR@{C_RESET}"
     else
       printf "    %s1.%s Connectez votre compte mAI :           %smai login%s\n" \
         "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" "@DOLLAR@{C_BOLD}" "@DOLLAR@{C_RESET}"
-      printf "    %s2.%s Lancez mAI Code dans un projet :       %smai%s\n\n" \
+      printf "    %s2.%s Lancez mAICLI dans un projet :         %smai%s\n\n" \
         "@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" "@DOLLAR@{C_BOLD}" "@DOLLAR@{C_RESET}"
     fi
   fi

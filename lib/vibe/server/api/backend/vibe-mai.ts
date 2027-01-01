@@ -1,14 +1,11 @@
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-mai.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce module est désormais entièrement vérifié par TypeScript.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — mAI CHAT & QUOTAS (vibe-mai.ts)
  * Point d'entrée : orchestration des routes mAI + réexports du socle partagé.
- * Le module est scindé (limite de taille Val Town) en :
+ * Le module est scindé par responsabilité métier en :
  *  - vibe-mai-core.ts           socle partagé (tables, helpers, détection, formatage)
  *  - vibe-mai-chat.ts           chat mAI + réponse /mai en commentaire
  *  - vibe-mai-conversations.ts  historique et CRUD des conversations
@@ -34,7 +31,6 @@ export function registerVibeMAIRoutes(
   app: Hono,
   registerMulti: RegisterMultiFn
 ) {
-  ensureMAIConversations();
   registerVibeMAIChatRoutes(app, registerMulti);
   registerVibeMAIConversationRoutes(app, registerMulti);
   registerVibeMAIExecuteRoutes(app, registerMulti);

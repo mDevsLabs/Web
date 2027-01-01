@@ -1,5 +1,6 @@
 import { createMemo } from "solid-js"
 import { useRenderer } from "@opentui/solid"
+import type { DialogContext } from "../../ui/dialog"
 import { useData } from "../../context/data"
 import { DialogSelect } from "../../ui/dialog-select"
 import { useClipboard } from "../../context/clipboard"
@@ -18,6 +19,24 @@ export function DialogMessage(props: { messageID: string; sessionID: string }) {
   const renderer = useRenderer()
   const restorePrompt = usePromptRestore()
   const message = createMemo(() => data.session.message.get(props.sessionID, props.messageID))
+  const pendingFiles = () => {
+    const current = data.session.get(props.sessionID)?.revert
+    return Boolean(current?.snapshot && current.files?.length)
+  }
+
+  function revert(dialog: DialogContext, files?: false) {
+    const value = message()
+    const { sessionID, messageID } = props
+    // Le compositeur ne change qu’une fois le rétablissement mis en attente.
+    void (async () => {
+      const restored = value?.type === "user" ? await restorePrompt(value) : undefined
+      await client.api.session.revert.stage(
+        files === false ? { sessionID, messageID, files: false } : { sessionID, messageID },
+      )
+      if (restored) appendToSessionPrompt(sessionID, restored, renderer.widthMethod)
+    })().catch((error) => toast.show({ message: errorMessage(error), variant: "error", duration: 5000 }))
+    dialog.clear()
+  }
 
   return (
     <DialogSelect
@@ -35,16 +54,20 @@ export function DialogMessage(props: { messageID: string; sessionID: string }) {
           title: "Rétablir",
           value: "session.revert",
           description: "annuler les messages et modifications de fichiers",
+          onSelect: (dialog) => revert(dialog),
+        },
+        {
+          title: "Rétablir (conserver les fichiers)",
+          value: "session.revert.keep-files",
+          description: pendingFiles() ? "rétablissement de fichiers en attente" : "annuler les messages uniquement",
           onSelect: (dialog) => {
-            const value = message()
-            const { sessionID, messageID } = props
-            // The composer changes only once the revert is staged, so a failed revert leaves the draft alone.
-            void (async () => {
-              const restored = value?.type === "user" ? await restorePrompt(value) : undefined
-              await client.api.session.revert.stage({ sessionID, messageID })
-              if (restored) appendToSessionPrompt(sessionID, restored, renderer.widthMethod)
-            })().catch((error) => toast.show({ message: errorMessage(error), variant: "error", duration: 5000 }))
+            if (!pendingFiles()) return revert(dialog, false)
             dialog.clear()
+            toast.show({
+              variant: "warning",
+              message:
+                "Remplacer le rétablissement en attente restaurerait des fichiers. Envoyez un message ou lancez /redo d’abord.",
+            })
           },
         },
         {

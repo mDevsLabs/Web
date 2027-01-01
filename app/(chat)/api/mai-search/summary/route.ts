@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { streamText } from "ai";
-import { formatModelName, resolveModelMaxOutput } from "@/lib/ai/models";
+import { getInternalModelId } from "@/lib/ai/internal-models";
+import { resolveModelMaxOutput } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { createReasoningDetailsSink } from "@/lib/ai/reasoning-details";
@@ -10,12 +11,13 @@ import {
   resolveReasoningProviderOptions,
 } from "@/lib/ai/registry";
 import { webSearch } from "@/lib/ai/tools/web-search";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
@@ -23,10 +25,7 @@ import { recordTokenUsage } from "@/lib/db/queries/chats";
 import { updateSearchQuerySummary } from "@/lib/db/queries/search-history";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { redactMcpError } from "@/lib/mcp/redaction";
-import {
-  extractSummarySearchResults,
-  resolveSummaryModelId,
-} from "@/lib/search/summary-config";
+import { extractSummarySearchResults } from "@/lib/search/summary-config";
 import {
   blocsCompteSynthese,
   promptSyntheseAvecCompte,
@@ -35,7 +34,6 @@ import {
   collectSummarySources,
   createThinkSplitter,
   encodeSummaryEvent,
-  MAI_SEARCH_SUMMARY_MODEL_ID,
   mergeSummarySources,
   type SummarySource,
   selectSummarySources,
@@ -45,8 +43,6 @@ import {
   UNTRUSTED_SYSTEM_NOTICE,
   wrapUntrustedContent,
 } from "@/lib/security/untrusted-content";
-
-export const maxDuration = 300;
 
 const EMPTY_SUMMARY =
   "Les résultats ne contiennent aucune source à synthétiser.";
@@ -78,6 +74,10 @@ export type SummaryMessage = {
 };
 
 export async function POST(request: Request) {
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOff = false;
   try {
     // S-03 : toute synthèse (et outil webSearch sous-jacent) exige une session
     // vérifiée et un contrôle de quota/débit avant tout appel modèle ou outil.
@@ -109,17 +109,29 @@ export async function POST(request: Request) {
     }
     const effectiveTier = tierResult.tier;
 
-    const quotaResponse = await enforceWeeklyTokenQuota({
+    const quotaCheck = await reserveWeeklyTokenQuota({
+      reserveTokens: 1024,
       resetAt: session.user.resetAt,
       tier: effectiveTier,
       tokensUsedHint: session.user.tokensUsed,
       userId: session.userId,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    quotaReservation = quotaCheck;
+    if (quotaCheck.response) {
+      return quotaCheck.response;
     }
 
-    const body = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody<Record<string, unknown>>(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data as Record<string, any>;
     const query = typeof body.query === "string" ? body.query.trim() : "";
     const searchId =
       typeof body.searchId === "string" ? body.searchId : undefined;
@@ -155,13 +167,7 @@ export async function POST(request: Request) {
       fetchUserModels({ tier: effectiveTier }).catch(() => []),
     ]);
 
-    const requestedSummaryModelId =
-      preferences?.searchSummaryModel?.trim() || MAI_SEARCH_SUMMARY_MODEL_ID;
-    const modelId = resolveSummaryModelId({
-      catalogue,
-      preferredModelId: preferences?.searchSummaryModel ?? null,
-      tier: effectiveTier,
-    });
+    const modelId = await getInternalModelId("search_default");
     const matchedCatalogModel = catalogue.find(
       (candidate) =>
         candidate.id === modelId ||
@@ -246,7 +252,7 @@ export async function POST(request: Request) {
                   ? "la prépublication arXiv"
                   : "le site web";
 
-      systemPrompt = `Tu es mAI Search Assistant, l'intelligence artificielle conversationnelle d'exploration et d'analyse documentaire.
+      systemPrompt = `Tu es Search Assistant, l'intelligence artificielle conversationnelle d'exploration et d'analyse documentaire.
 Tu accompagnes l'utilisateur au sujet d'une ressource (${typeLabel}) fournie dans le message utilisateur.
 
 ${UNTRUSTED_SYSTEM_NOTICE}
@@ -293,7 +299,7 @@ Consignes de réponse et d'outils :
         })
         .join("\n\n");
 
-      systemPrompt = `Tu es le moteur d'intelligence mAI Search.
+      systemPrompt = `Tu es le moteur d'intelligence Search.
 Ton rôle est de fournir un résumé clair, objectif et sourcé à partir des extraits fournis.
 Langue : Français.
 ${lengthInstruction}
@@ -337,16 +343,20 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
               model: modelId,
               outputTokens,
               reasoningTokens,
+              reservedTokens: quotaReservation?.reservedTokens,
               totalTokens,
               userEmail: session.user?.email,
               userId: session.userId,
             });
+            quotaReservation?.markCommitted();
           } catch (dbErr) {
             console.warn(
               "[mAI-Search-Summary] Erreur d'enregistrement local du token usage:",
               dbErr
             );
           }
+        } else {
+          await quotaReservation?.release();
         }
 
         // La synthèse et la réflexion sont écrites après la lecture du flux :
@@ -375,14 +385,25 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
 
     // Flux SSE : les sources précèdent le texte, puis un second événement
     // `sources` ajoute celles découvertes par les appels `webSearch` du tour.
+    const streamAbort = new AbortController();
+    const onRequestAbort = () => streamAbort.abort();
+    request.signal.addEventListener("abort", onRequestAbort, { once: true });
+    streamOptions.abortSignal = streamAbort.signal;
+
     const encoder = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
+      cancel() {
+        streamAbort.abort();
+      },
       async start(controller) {
         const send = (event: Parameters<typeof encodeSummaryEvent>[0]) => {
+          if (streamAbort.signal.aborted) {
+            return;
+          }
           try {
             controller.enqueue(encoder.encode(encodeSummaryEvent(event)));
           } catch {
-            // Client parti : ne pas interrompre le comptage d'usage.
+            streamAbort.abort();
           }
         };
         send({ sources: initialSources, type: "sources" });
@@ -424,6 +445,9 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
         };
         try {
           for await (const part of result.fullStream) {
+            if (streamAbort.signal.aborted) {
+              break;
+            }
             if (part.type === "reasoning-delta" && part.text) {
               if (!sinkSawReasoning) {
                 noterReflexion(part.text);
@@ -431,6 +455,10 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
             } else if (part.type === "text-delta" && part.text) {
               emitPieces(splitter.push(part.text));
             }
+          }
+          if (streamAbort.signal.aborted) {
+            await quotaReservation?.release();
+            return;
           }
           emitPieces(splitter.flush());
           const answer = stripThinkTags(answerText);
@@ -458,6 +486,10 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
           send({ sources: finalSources, type: "sources" });
           send({ type: "done" });
         } catch (streamError) {
+          await quotaReservation?.release();
+          if (streamAbort.signal.aborted) {
+            return;
+          }
           const requestId = randomUUID();
           console.error(
             `[mAI-Search-Summary] requestId=${requestId} Erreur de flux:`,
@@ -468,24 +500,29 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
             type: "error",
           });
         } finally {
-          controller.close();
+          request.signal.removeEventListener("abort", onRequestAbort);
+          await quotaReservation?.release();
+          try {
+            controller.close();
+          } catch {
+            // Flux déjà fermé côté client.
+          }
         }
       },
     });
 
+    quotaHandedOff = true;
     return new Response(stream, {
       headers: {
         "Cache-Control": "no-cache, no-transform",
         Connection: "keep-alive",
         "Content-Type": "text/event-stream; charset=utf-8",
-        "X-Model-Id": modelId,
-        "X-Model-Name": formatModelName(modelId).name,
-        ...(modelId === requestedSummaryModelId
-          ? {}
-          : { "X-Model-Substituted": "1" }),
       },
     });
   } catch (error: unknown) {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
     const requestId = randomUUID();
     console.error(
       `[mAI-Search-Summary] requestId=${requestId} Erreur:`,
@@ -498,5 +535,9 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
       },
       { status: 500 }
     );
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
   }
 }

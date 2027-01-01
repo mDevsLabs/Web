@@ -128,7 +128,7 @@ function executionFailed(id: string, sessionID = "session"): MaiCodeEvent {
 
 const formNotification: AttentionNotifyOptions = {
   title: "Input requested",
-  message: "Input needs response",
+  message: "Réponse attendue",
   notification: { when: "blurred" },
   sound: { name: "question", when: "always" },
 }
@@ -283,13 +283,13 @@ describe("internal notifications TUI plugin", () => {
     expect(harness.notifications).toEqual([
       {
         title: "Demo session",
-        message: "Session done",
+        message: "Session terminée",
         notification: { when: "blurred" },
         sound: { name: "done", when: "always" },
       },
       {
         title: "Demo session",
-        message: "Session done",
+        message: "Session terminée",
         notification: { when: "blurred" },
         sound: { name: "done", when: "always" },
       },
@@ -311,13 +311,13 @@ describe("internal notifications TUI plugin", () => {
     expect(harness.notifications).toEqual([
       {
         title: "Questions",
-        message: "Input needs response",
+        message: "Réponse attendue",
         notification: false,
         sound: { name: "question", when: "always" },
       },
       {
         title: "Subagent session",
-        message: "Session done",
+        message: "Session terminée",
         notification: false,
         sound: { name: "subagent_done", when: "always" },
       },
@@ -343,7 +343,7 @@ describe("internal notifications TUI plugin", () => {
     expect(harness.notifications).toEqual([
       {
         title: "Demo session",
-        message: "Session done",
+        message: "Session terminée",
         notification: { when: "blurred" },
         sound: { name: "done", when: "always" },
       },

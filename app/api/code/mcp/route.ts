@@ -1,8 +1,6 @@
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { handleCodeMcpGatewayPost } from "@/lib/code/mcp-gateway";
 
-export const maxDuration = 60;
-
 /** Point d'entrée par défaut pointant vers la passerelle des plugins Web. */
 export async function POST(request: Request) {
   const auth = await requireCodeBearerUser(request);

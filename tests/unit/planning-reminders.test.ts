@@ -25,20 +25,19 @@ import {
 const MERCREDI = new Date(2026, 2, 11, 10, 0, 0, 0); // 11 mars 2026, 10:00
 
 describe("parseNaturalDate", () => {
-  it("comprend les durées relatives", () => {
+  it("comprend les durées relatives en heures et jours, et refuse les minutes", () => {
     const parsed = parseNaturalDate("dans 2 heures", MERCREDI);
     expect(parsed?.at.getTime()).toBe(MERCREDI.getTime() + 2 * 3_600_000);
-    expect(parseNaturalDate("dans 20 minutes", MERCREDI)?.at.getMinutes()).toBe(
-      20
-    );
+    expect(parseNaturalDate("dans 20 minutes", MERCREDI)).toBeNull();
     expect(parseNaturalDate("dans 3 jours", MERCREDI)?.at.getDate()).toBe(14);
   });
 
-  it("comprend « demain » avec une heure", () => {
-    const parsed = parseNaturalDate("demain 9h30", MERCREDI);
+  it("comprend « demain » à heure pleine et refuse les minutes", () => {
+    const parsed = parseNaturalDate("demain 9h", MERCREDI);
     expect(parsed?.at.getDate()).toBe(12);
     expect(parsed?.at.getHours()).toBe(9);
-    expect(parsed?.at.getMinutes()).toBe(30);
+    expect(parsed?.at.getMinutes()).toBe(0);
+    expect(parseNaturalDate("demain 9h30", MERCREDI)).toBeNull();
   });
 
   it("comprend un jour de la semaine et l'avance à la semaine suivante", () => {

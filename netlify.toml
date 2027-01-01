@@ -1,0 +1,54 @@
+# Configuration Netlify : build Next.js 16, scan de secrets et plafond mémoire.
+#
+# Pourquoi déclarer `[build]` (`command` et `publish = ".next"`) :
+# sans cible explicite, un réglage d'interface erroné publie un répertoire
+# statique sans serveur Next.js (HTTP 404 sur `/`, même symptôme qu'un
+# déploiement Cloudflare Pages sans Worker) ou contourne les générateurs de
+# manifestes et de feuilles CSS (`vibe.css`, `site.css`, manifestes Site,
+# Quizzly et Music). Netlify détecte automatiquement Next.js 16 sur `.next`
+# et active son Next.js Runtime v5 (App Router, `proxy.ts`, API Routes,
+# Server Actions). Ce fichier est ignoré par Vercel (`vercel.json` reste
+# intact).
+#
+# Pourquoi `SECRETS_SCAN_OMIT_KEYS` uniquement sur des métadonnées non secrètes :
+# - Les régions (`S3_REGION*`, `Z1_REGION*`), noms de buckets (`S3_BUCKET*`,
+#   `Z1_BUCKET*`), endpoints (`S3_ENDPOINT*`, `Z1_ENDPOINT*`) et URLs publiques
+#   (`S3_PUBLIC_URL*`, `Z1_PUBLIC_URL*`) ne sont pas des secrets (les URLs
+#   publiques sont d'ailleurs exposées au navigateur via `next.config.ts`) mais
+#   leurs valeurs par défaut dans `lib/images/storage.ts`,
+#   `lib/vibe/server/api/backend/storage/helpers.ts` et `tests/unit/**`
+#   déclenchent des faux positifs.
+# - `PGDATABASE` / `POSTGRES_DATABASE` et `PGUSER` / `POSTGRES_USER` portent des
+#   noms génériques qui correspondent aux fixtures de tests unitaires.
+# Le scan global (`SECRETS_SCAN_ENABLED`) reste actif sur TOUS les vrais secrets
+# (`*_SECRET*`, `*_KEY*`, `*PASSWORD*`, `DATABASE_URL*`, `POSTGRES_URL*`, etc.).
+#
+# Pourquoi borner le tas Go, Node et les travailleurs de compilation sur
+# Netlify : lors de `next build`, Turbopack (Rust) et TypeScript 7 (`tsc` Go)
+# tournent dans le même conteneur mémoire sans swap. Sans ces plafonds,
+# l'écriture du cache disque Turbopack et les vérificateurs Go parallèles
+# déclenchent un OOM silencieux (`exit code: 2`) pendant « Running TypeScript ».
+[build]
+  command = "pnpm run build"
+  publish = ".next"
+
+[build.environment]
+  NEXT_PUBLIC_DEPLOY_TARGET = "netlify"
+  SECRETS_SCAN_OMIT_KEYS = "MAI_DEPLOY_ENV,PGDATABASE,POSTGRES_DATABASE,PGUSER,POSTGRES_USER,S3_REGION,S3_REGION_1,S3_REGION_2,S3_REGION_3,S3_REGION_4,S3_REGION_5,S3_REGION_6,S3_REGION_7,S3_REGION_8,S3_REGION_9,S3_REGION_10,S3_REGION1,S3_REGION2,S3_REGION3,S3_REGION4,S3_REGION5,S3_REGION6,S3_REGION7,S3_REGION8,S3_REGION9,S3_REGION10,Z1_REGION,Z1_REGION_1,Z1_REGION_2,Z1_REGION_3,Z1_REGION_4,Z1_REGION_5,Z1_REGION_6,Z1_REGION_7,Z1_REGION_8,Z1_REGION_9,Z1_REGION_10,Z1_REGION1,Z1_REGION2,Z1_REGION3,Z1_REGION4,Z1_REGION5,Z1_REGION6,Z1_REGION7,Z1_REGION8,Z1_REGION9,Z1_REGION10,S3_BUCKET,S3_BUCKET_1,S3_BUCKET_2,S3_BUCKET_3,S3_BUCKET_4,S3_BUCKET_5,S3_BUCKET_6,S3_BUCKET_7,S3_BUCKET_8,S3_BUCKET_9,S3_BUCKET_10,S3_BUCKET1,S3_BUCKET2,S3_BUCKET3,S3_BUCKET4,S3_BUCKET5,S3_BUCKET6,S3_BUCKET7,S3_BUCKET8,S3_BUCKET9,S3_BUCKET10,Z1_BUCKET,Z1_BUCKET_1,Z1_BUCKET_2,Z1_BUCKET_3,Z1_BUCKET_4,Z1_BUCKET_5,Z1_BUCKET_6,Z1_BUCKET_7,Z1_BUCKET_8,Z1_BUCKET_9,Z1_BUCKET_10,Z1_BUCKET1,Z1_BUCKET2,Z1_BUCKET3,Z1_BUCKET4,Z1_BUCKET5,Z1_BUCKET6,Z1_BUCKET7,Z1_BUCKET8,Z1_BUCKET9,Z1_BUCKET10,S3_ENDPOINT,S3_ENDPOINT_1,S3_ENDPOINT_2,S3_ENDPOINT_3,S3_ENDPOINT_4,S3_ENDPOINT_5,S3_ENDPOINT_6,S3_ENDPOINT_7,S3_ENDPOINT_8,S3_ENDPOINT_9,S3_ENDPOINT_10,S3_ENDPOINT1,S3_ENDPOINT2,S3_ENDPOINT3,S3_ENDPOINT4,S3_ENDPOINT5,S3_ENDPOINT6,S3_ENDPOINT7,S3_ENDPOINT8,S3_ENDPOINT9,S3_ENDPOINT10,Z1_ENDPOINT,Z1_ENDPOINT_1,Z1_ENDPOINT_2,Z1_ENDPOINT_3,Z1_ENDPOINT_4,Z1_ENDPOINT_5,Z1_ENDPOINT_6,Z1_ENDPOINT_7,Z1_ENDPOINT_8,Z1_ENDPOINT_9,Z1_ENDPOINT_10,Z1_ENDPOINT1,Z1_ENDPOINT2,Z1_ENDPOINT3,Z1_ENDPOINT4,Z1_ENDPOINT5,Z1_ENDPOINT6,Z1_ENDPOINT7,Z1_ENDPOINT8,Z1_ENDPOINT9,Z1_ENDPOINT10,S3_PUBLIC_URL,S3_PUBLIC_URL_1,S3_PUBLIC_URL_2,S3_PUBLIC_URL_3,S3_PUBLIC_URL_4,S3_PUBLIC_URL_5,S3_PUBLIC_URL_6,S3_PUBLIC_URL_7,S3_PUBLIC_URL_8,S3_PUBLIC_URL_9,S3_PUBLIC_URL_10,S3_PUBLIC_URL1,S3_PUBLIC_URL2,S3_PUBLIC_URL3,S3_PUBLIC_URL4,S3_PUBLIC_URL5,S3_PUBLIC_URL6,S3_PUBLIC_URL7,S3_PUBLIC_URL8,S3_PUBLIC_URL9,S3_PUBLIC_URL10,Z1_PUBLIC_URL,Z1_PUBLIC_URL_1,Z1_PUBLIC_URL_2,Z1_PUBLIC_URL_3,Z1_PUBLIC_URL_4,Z1_PUBLIC_URL_5,Z1_PUBLIC_URL_6,Z1_PUBLIC_URL_7,Z1_PUBLIC_URL_8,Z1_PUBLIC_URL_9,Z1_PUBLIC_URL_10,Z1_PUBLIC_URL1,Z1_PUBLIC_URL2,Z1_PUBLIC_URL3,Z1_PUBLIC_URL4,Z1_PUBLIC_URL5,Z1_PUBLIC_URL6,Z1_PUBLIC_URL7,Z1_PUBLIC_URL8,Z1_PUBLIC_URL9,Z1_PUBLIC_URL10"
+  MAI_DISABLE_BUILD_CACHE = "1"
+  MAI_BUILD_WORKERS = "2"
+  NODE_OPTIONS = "--max-old-space-size=4096"
+  GOMEMLIMIT = "1536MiB"
+  GOGC = "50"
+  GOMAXPROCS = "1"
+
+# Les variables build-only de Netlify (`CONTEXT`, `BRANCH`, `DEPLOY_URL`) ne
+# sont pas toujours réinjectées dans `process.env` des Functions au runtime :
+# déclarer explicitement `MAI_DEPLOY_ENV = "preview"` par contexte garantit
+# la détection preview au runtime (rate-limit mémoire borné, OAuth preview,
+# bypass de maintenance et connexion aux comptes) sans jamais affecter la prod.
+[context.deploy-preview.environment]
+  MAI_DEPLOY_ENV = "preview"
+
+[context.branch-deploy.environment]
+  MAI_DEPLOY_ENV = "preview"

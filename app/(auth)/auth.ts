@@ -20,8 +20,8 @@ export async function auth() {
   };
 }
 
-export const GET = async () => new Response("Not used", { status: 404 });
-export const POST = async () => new Response("Not used", { status: 404 });
+export const GET = async () => new Response("Non utilisé", { status: 404 });
+export const POST = async () => new Response("Non utilisé", { status: 404 });
 
 export const handlers = { GET, POST };
 export const signIn = async () => {};

@@ -1,15 +1,13 @@
-# mAI Code V2 Promise Plugin API
+# API Promise des plugins mAI Code V2
 
-The Promise plugin API at `@mdevs/mai-plugin` is the async/await equivalent of `@mdevs/mai-plugin/effect`. It grants plugins the same two in-process capabilities:
+L'API Promise des plugins, dans `@mdevs/mai-plugin`, est l'équivalent async/await de `@mdevs/mai-plugin/effect`. Elle accorde aux plugins les deux mêmes capacités au sein du processus :
 
-- `hook` installs behavior at an mAI Code extension point.
-- `reload` reruns every transform hook for a stateful domain.
+- `hook` installe un comportement à un point d'extension de mAI Code.
+- `reload` relance tous les hooks de transformation d'un domaine à état.
 
-The Promise API uses Promises instead of Effects for setup, runtime hook
-callbacks, hook registration, `reload`, and `Registration.dispose`. Transform
-editor callbacks remain synchronous.
+L'API Promise utilise des Promises au lieu d'Effects pour l'initialisation, les rappels des hooks d'exécution, l'enregistrement des hooks, `reload` et `Registration.dispose`. Les rappels des éditeurs de transformation restent synchrones.
 
-## Defining A Plugin
+## Définir un plugin
 
 ```ts
 import { Plugin } from "@mdevs/mai-plugin"
@@ -26,9 +24,7 @@ export default Plugin.define({
 })
 ```
 
-Plugin setup registers hooks imperatively through each domain's `hook` method.
-It may return a synchronous or asynchronous cleanup function. mAI Code awaits
-the cleanup when the plugin is unloaded or replaced:
+L'initialisation du plugin enregistre les hooks de façon impérative avec la méthode `hook` de chaque domaine. Elle peut renvoyer une fonction de nettoyage synchrone ou asynchrone. mAI Code attend ce nettoyage quand le plugin est déchargé ou remplacé :
 
 ```ts
 setup: async (ctx) => {
@@ -37,19 +33,18 @@ setup: async (ctx) => {
 }
 ```
 
-Configuration supplied for the plugin is available as `ctx.options`.
+La configuration fournie au plugin est disponible dans `ctx.options`.
 
-A registration may be removed early through `dispose`:
+Un enregistrement peut être retiré de façon anticipée avec `dispose` :
 
 ```ts
 const registration = await ctx.model.transform(applyModelPolicy)
 await registration.dispose()
 ```
 
-## Transform Hooks
+## Hooks de transformation
 
-Transform hooks contribute to stateful domains. The editor is synchronous,
-so load asynchronous data before registering a transform or reloading its domain:
+Les hooks de transformation contribuent aux domaines à état. L'éditeur est synchrone : chargez les données asynchrones avant d'enregistrer une transformation ou de recharger son domaine.
 
 ```ts
 const description = await loadReviewerDescription()
@@ -62,7 +57,7 @@ await ctx.agent.transform((agent) => {
 })
 ```
 
-Available transform hooks are namespaced by domain:
+Les hooks de transformation disponibles sont rangés par domaine :
 
 ```ts
 ctx.agent.transform
@@ -78,9 +73,7 @@ ctx.vcs.transform
 ctx.websearch.transform
 ```
 
-Provider transforms contribute provider settings and immutable model definitions. After provider availability is resolved,
-model transforms edit the complete active-provider candidate collection in order. Use `ctx.model.transform` for runtime
-model restrictions; `editor.provider.get()` reads source templates even when their provider is inactive.
+Les transformations de fournisseurs apportent les réglages des fournisseurs et des définitions de modèles immuables. Une fois la disponibilité des fournisseurs établie, les transformations de modèles modifient dans l'ordre l'ensemble des candidats des fournisseurs actifs. Utilisez `ctx.model.transform` pour les restrictions de modèles à l'exécution ; `editor.provider.get()` lit les gabarits sources même lorsque leur fournisseur est inactif.
 
 ```ts
 await ctx.model.transform((editor) => {
@@ -93,9 +86,9 @@ await ctx.model.transform((editor) => {
 })
 ```
 
-## Runtime Hooks
+## Hooks d'exécution
 
-Runtime hooks intercept live operations:
+Les hooks d'exécution interceptent les opérations en cours :
 
 ```ts
 await ctx.aisdk.hook("sdk", async (event) => {
@@ -110,7 +103,7 @@ await ctx.aisdk.hook("language", (event) => {
 })
 ```
 
-Session context is mutable immediately before provider dispatch:
+Le contexte de session est modifiable juste avant l'envoi au fournisseur :
 
 ```ts
 await ctx.session.hook("context", (event) => {
@@ -123,16 +116,9 @@ await ctx.session.hook("retry", (event) => {
 })
 ```
 
-When a Session finishes model work with no pending input, the `experimental.idle` hook runs just before it goes idle.
-It is experimental: its name and shape may still change. It does not run after interruption, failure, or control-only
-work such as a manual compaction. Input the hook admits runs in the same execution instead of the Session going idle,
-so a plugin that always admits input must bound its own loop.
+Quand une session termine le travail du modèle sans entrée en attente, le hook `experimental.idle` s'exécute juste avant qu'elle devienne inactive. Il est expérimental : son nom et sa forme peuvent encore changer. Il ne s'exécute pas après une interruption, un échec ou un travail de pur contrôle comme un compactage manuel. Une entrée admise par le hook s'exécute dans la même exécution au lieu de laisser la session devenir inactive : un plugin qui admet toujours une entrée doit donc borner sa propre boucle.
 
-`event.background` lists background shells and subagents still running for the Session or its descendants. When one of
-the Session's own shells or subagents finishes, its notice wakes the Session and the hook runs again, so a plugin that
-waits for that work can return. Work a descendant owns, such as a shell a subagent left running, wakes that
-descendant instead, so it is listed for information only. Notices admitted with `resume: false`, such as those
-recovered after a restart, wait for the next wake instead:
+`event.background` liste les shells d'arrière-plan et les sous-agents encore en cours pour la session ou ses descendants. Quand l'un des shells ou sous-agents propres à la session se termine, sa notification réveille la session et le hook s'exécute de nouveau : un plugin qui attend ce travail peut donc rendre la main. Un travail possédé par un descendant, comme un shell laissé en cours par un sous-agent, réveille ce descendant : il n'est listé qu'à titre d'information. Les notifications admises avec `resume: false`, comme celles récupérées après un redémarrage, attendent le réveil suivant :
 
 ```ts
 await ctx.session.hook("experimental.idle", async (event) => {
@@ -141,12 +127,9 @@ await ctx.session.hook("experimental.idle", async (event) => {
 })
 ```
 
-A continuation runs inside the same execution, so a loop that is still going when the server restarts is resumed by
-restart recovery and the hook keeps running. Persist your own state if the loop should come back paused. A hook that
-fails, fails the execution like any other session hook, so handle errors from slow or remote work such as a judge model
-call.
+Une continuation s'exécute au sein de la même exécution : une boucle encore active au redémarrage du serveur est donc reprise par la récupération au redémarrage, et le hook continue de s'exécuter. Conservez votre propre état si la boucle doit revenir en pause. Un hook qui échoue fait échouer l'exécution comme tout autre hook de session : gérez donc les erreurs des travaux lents ou distants, comme l'appel à un modèle juge.
 
-Promise tools use complete executable tool values with async executors:
+Les outils Promise utilisent des valeurs d'outil complètes et exécutables, avec des exécuteurs asynchrones :
 
 ```ts
 import { Schema } from "effect"
@@ -163,9 +146,9 @@ await ctx.tool.transform((tools) => {
 })
 ```
 
-## Reloading A Domain
+## Recharger un domaine
 
-When data captured by a transform changes, reload the affected domain:
+Quand les données capturées par une transformation changent, rechargez le domaine concerné :
 
 ```ts
 const source = { providers: await loadProviders() }
@@ -178,11 +161,9 @@ source.providers = await loadProviders()
 await ctx.provider.reload()
 ```
 
-`loadProviders()` returns entries shaped as `{ info: Provider.Info, models: readonly Model.Info[] }`. Provider reloads
-also invalidate the active model result, so every model transform runs again with the refreshed definitions. Model
-callbacks edit raw overrides; provider defaults are merged once when the result is committed.
+`loadProviders()` renvoie des entrées de la forme `{ info: Provider.Info, models: readonly Model.Info[] }`. Le rechargement des fournisseurs invalide aussi le résultat des modèles actifs : toutes les transformations de modèles s'exécutent de nouveau avec les définitions actualisées. Les rappels de modèles modifient les surcharges brutes ; les valeurs par défaut des fournisseurs sont fusionnées une seule fois, à la validation du résultat.
 
-Available reload operations are:
+Les opérations de rechargement disponibles sont :
 
 ```ts
 ctx.agent.reload()

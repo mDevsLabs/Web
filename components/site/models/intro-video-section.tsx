@@ -27,7 +27,7 @@ export function IntroVideoSection({
       id="presentation"
     >
       <h2 className="text-2xl font-black text-slate-900 mb-2 pb-4 border-b border-black/10 flex items-center gap-2">
-        <MonitorPlay className="w-5 h-5 text-blue-600" />
+        <MonitorPlay className="w-5 h-5 text-zinc-900" />
         Présentation
       </h2>
       <p className="text-slate-600 text-sm mt-4 mb-6">
@@ -49,7 +49,7 @@ export function IntroVideoSection({
 
       <p className="mt-4 text-sm">
         <a
-          className="text-blue-600 hover:text-blue-800 underline font-medium transition-colors"
+          className="text-zinc-900 hover:text-zinc-900 underline font-medium transition-colors"
           href={`https://www.youtube.com/watch?v=${videoId}`}
           rel="noopener noreferrer"
           target="_blank"

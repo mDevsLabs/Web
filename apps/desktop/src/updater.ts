@@ -155,17 +155,21 @@ export function resolveRequestedChannel(
   if (channel === "pr") return "pr";
   if (channel === "beta") return "beta";
   if (channel === "stable") return "stable";
-  const lower = version.toLowerCase();
-  if (lower.includes("pr")) return "pr";
-  if (lower.includes("beta")) return "beta";
+  // BUG-63 : détection par segment de préversion exact (1.0.0-preview n'est
+  // pas un canal `pr`, seul `-pr.` / `-pr1` / `-pr` correspond).
+  const dashIdx = version.indexOf("-");
+  const prerelease = dashIdx >= 0 ? version.slice(dashIdx + 1).toLowerCase() : "";
+  const segments = prerelease.split(/[.-]/).filter(Boolean);
+  if (segments.some((seg) => /^pr\d*$/.test(seg))) return "pr";
+  if (segments.some((seg) => /^beta\d*$/.test(seg))) return "beta";
   return "stable";
 }
 
-// Exclure les anciens installateurs Coder et les paquets dédiés mAI Code
+// Exclure les anciens installateurs Coder et les paquets dédiés mAICLI
 // publiés sur la même release GitHub.
 function isOtherAppInstaller(name: string): boolean {
   const lower = name.toLowerCase();
-  return lower.includes("coder") || lower.includes("mai-code");
+  return lower.includes("coder") || lower.includes("mai-code") || lower.includes("maicli");
 }
 
 export function selectAssetForCurrentPlatform(
@@ -219,19 +223,51 @@ export function selectAssetForCurrentPlatform(
   }
 
   if (platform === "linux") {
+    const isArmAsset = (name: string) => {
+      const lower = name.toLowerCase();
+      return lower.includes("arm64") || lower.includes("aarch64");
+    };
+    const isX64Asset = (name: string) => {
+      const lower = name.toLowerCase();
+      return (
+        lower.includes("x86_64") ||
+        lower.includes("amd64") ||
+        lower.includes("x64")
+      );
+    };
+    const filterByArch = (list: ReleaseAsset[]) => {
+      const exact = list.filter((a) =>
+        arch === "arm64"
+          ? isArmAsset(a.name)
+          : isX64Asset(a.name)
+      );
+      if (exact.length > 0) return exact;
+      // Repli sur un asset sans architecture explicite (anciennes releases)
+      // sans jamais croiser x64 et arm64.
+      return list.filter(
+        (a) => !isArmAsset(a.name) && !isX64Asset(a.name)
+      );
+    };
+
     // Linux : AppImage en priorité, sinon deb ou rpm
-    const appImages = assets.filter(
-      (a) => a.name.endsWith(".AppImage") && !isOtherAppInstaller(a.name)
+    const appImages = filterByArch(
+      assets.filter(
+        (a) => a.name.endsWith(".AppImage") && !isOtherAppInstaller(a.name)
+      )
     );
     if (appImages.length > 0) return appImages[0];
 
-    const debs = assets.filter(
-      (a) => a.name.endsWith(".deb") && !isOtherAppInstaller(a.name)
+    const debs = filterByArch(
+      assets.filter(
+        (a) => a.name.endsWith(".deb") && !isOtherAppInstaller(a.name)
+      )
     );
     if (debs.length > 0) return debs[0];
 
-    const rpms = assets.filter(
-      (a) => a.name.endsWith(".rpm") && !isOtherAppInstaller(a.name)
+    const rpms = filterByArch(
+      assets.filter(
+        (a) => a.name.endsWith(".rpm") && !isOtherAppInstaller(a.name)
+      )
     );
     return rpms[0] ?? null;
   }
@@ -296,6 +332,68 @@ export function selectUpdateCandidate(
 
 /** Nom du manifeste d'intégrité publié avec chaque release. */
 export const INSTALLER_MANIFEST_NAME = "installer-manifest.json";
+/** Signature détachée Ed25519 du manifeste (C-09). */
+export const INSTALLER_MANIFEST_SIG_NAME = "installer-manifest.json.sig";
+
+/**
+ * Clé publique Ed25519 épinglée dans le code (SEC-20 / SEC-21 / Q3).
+ *
+ * IMPORTANT : ne jamais lire cette clé depuis une variable d'environnement.
+ * Mathias doit générer la paire Ed25519 hors dépôt, conserver la clé privée
+ * dans le secret CI `MAI_MANIFEST_PRIVATE_KEY_PEM` et coller la clé publique
+ * SPKI PEM ci-dessous. Tant qu'elle reste vide, la vérification échoue fermée.
+ */
+export const PINNED_MANIFEST_PUBLIC_KEY_PEM = "";
+
+/**
+ * Clé publique Ed25519 épinglée (format PEM SPKI) obligatoire pour vérifier la
+ * signature détachée de `installer-manifest.json` (SEC-20 / SEC-21).
+ * Rejette toute clé absente, malformée ou d'un algorithme autre qu'Ed25519.
+ */
+export function resolvePinnedManifestPublicKey(): string | null {
+  const raw = PINNED_MANIFEST_PUBLIC_KEY_PEM.trim();
+  if (!raw || !raw.includes("BEGIN PUBLIC KEY")) return null;
+  try {
+    const keyObject = crypto.createPublicKey({
+      format: "pem",
+      key: raw,
+      type: "spki",
+    });
+    if (keyObject.asymmetricKeyType !== "ed25519") return null;
+    return raw;
+  } catch {
+    return null;
+  }
+}
+
+const ED25519_SIGNATURE_B64_RE = /^[A-Za-z0-9+/]{86}==$/;
+
+export function verifyInstallerManifestSignature(
+  manifestText: string,
+  signatureBase64: string,
+  publicKeyPem: string
+): boolean {
+  try {
+    const normalizedSig = signatureBase64.replace(/\s+/g, "");
+    if (!ED25519_SIGNATURE_B64_RE.test(normalizedSig)) return false;
+    const signature = Buffer.from(normalizedSig, "base64");
+    if (signature.length !== 64) return false;
+    const keyObject = crypto.createPublicKey({
+      format: "pem",
+      key: publicKeyPem.trim(),
+      type: "spki",
+    });
+    if (keyObject.asymmetricKeyType !== "ed25519") return false;
+    return crypto.verify(
+      null,
+      Buffer.from(manifestText, "utf8"),
+      keyObject,
+      signature
+    );
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Hôtes autorisés pour un téléchargement d'installateur : les releases GitHub
@@ -382,13 +480,36 @@ export interface PendingUpdate {
 
 const pendingUpdates = new Map<string, PendingUpdate>();
 let managedInstallerPath: string | null = null;
+const CHECK_FETCH_TIMEOUT_MS = 15_000;
+const DOWNLOAD_INACTIVITY_TIMEOUT_MS = 30_000;
+let checkInFlightPromise: Promise<UpdateCheckResult> | null = null;
+let downloadInFlight = false;
+let activeDownloadController: AbortController | null = null;
+
+/**
+ * Permet d'annuler le téléchargement en cours depuis le Main / À propos (BUG-35).
+ */
+export function cancelActiveUpdateDownload(): void {
+  activeDownloadController?.abort();
+  activeDownloadController = null;
+}
 
 /**
  * Enregistre la mise à jour à télécharger et renvoie un identifiant opaque :
- * le renderer ne reçoit ni l'URL, ni le hash, et ne peut demander que la
- * cible choisie par le Main.
+ * conserve l'identifiant existant si la cible est identique afin qu'un poll de
+ * fond n'invalide pas le bouton « Installer » ouvert dans À propos (BUG-35).
  */
 export function registerPendingUpdate(pending: PendingUpdate): string {
+  for (const [existingId, existing] of pendingUpdates.entries()) {
+    if (
+      existing.url === pending.url &&
+      existing.sha256 === pending.sha256 &&
+      existing.size === pending.size &&
+      existing.fileName === pending.fileName
+    ) {
+      return existingId;
+    }
+  }
   pendingUpdates.clear();
   const updateId = crypto.randomUUID();
   pendingUpdates.set(updateId, pending);
@@ -409,6 +530,17 @@ export function isManagedInstallerPath(filePath: string): boolean {
 }
 
 export async function checkForUpdates(): Promise<UpdateCheckResult> {
+  // BUG-35 : garde d'in-flight pour mutualiser les vérifications concurrentes.
+  if (checkInFlightPromise) {
+    return checkInFlightPromise;
+  }
+  checkInFlightPromise = runCheckForUpdates().finally(() => {
+    checkInFlightPromise = null;
+  });
+  return checkInFlightPromise;
+}
+
+async function runCheckForUpdates(): Promise<UpdateCheckResult> {
   const currentVersion = app.getVersion();
   const channel = resolveRequestedChannel(
     process.env.MAI_DESKTOP_CHANNEL,
@@ -421,6 +553,7 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
         Accept: "application/vnd.github.v3+json",
         "User-Agent": "mAI-Desktop",
       },
+      signal: AbortSignal.timeout(CHECK_FETCH_TIMEOUT_MS),
     });
 
     if (!response.ok) {
@@ -482,20 +615,78 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
       };
     }
 
+    let manifestText: string;
     let manifest: Map<string, InstallerManifestEntry>;
     try {
       const manifestResponse = await fetch(manifestAsset.browser_download_url, {
         headers: { "User-Agent": "mAI-Desktop" },
+        signal: AbortSignal.timeout(CHECK_FETCH_TIMEOUT_MS),
       });
       if (!manifestResponse.ok) {
         throw new Error(`HTTP ${manifestResponse.status}`);
       }
-      manifest = parseInstallerManifest(await manifestResponse.text());
+      manifestText = await manifestResponse.text();
+      manifest = parseInstallerManifest(manifestText);
     } catch {
       return {
         hasUpdate: false,
         currentVersion,
         error: "Release non vérifiable : manifeste d'intégrité illisible.",
+      };
+    }
+
+    // C-09 : exiger systématiquement une clé publique Ed25519 valide ET la
+    // signature détachée du manifeste (échec fermé si la clé ou le .sig manque).
+    const pinnedManifestKey = resolvePinnedManifestPublicKey();
+    if (!pinnedManifestKey) {
+      return {
+        hasUpdate: false,
+        currentVersion,
+        error:
+          "Release non vérifiable : clé publique de signature du manifeste absente ou invalide.",
+      };
+    }
+    const sigAsset = (release.assets || []).find(
+      (a) => a.name === INSTALLER_MANIFEST_SIG_NAME
+    );
+    if (!sigAsset || !isAllowedInstallerUrl(sigAsset.browser_download_url)) {
+      return {
+        hasUpdate: false,
+        currentVersion,
+        error:
+          "Release non vérifiable : signature du manifeste d'intégrité absente.",
+      };
+    }
+    let sigText: string;
+    try {
+      const sigResponse = await fetch(sigAsset.browser_download_url, {
+        headers: { "User-Agent": "mAI-Desktop" },
+        signal: AbortSignal.timeout(CHECK_FETCH_TIMEOUT_MS),
+      });
+      if (!sigResponse.ok) {
+        throw new Error(`HTTP ${sigResponse.status}`);
+      }
+      sigText = await sigResponse.text();
+    } catch {
+      return {
+        hasUpdate: false,
+        currentVersion,
+        error:
+          "Release non vérifiable : signature du manifeste d'intégrité illisible.",
+      };
+    }
+    if (
+      !verifyInstallerManifestSignature(
+        manifestText,
+        sigText,
+        pinnedManifestKey
+      )
+    ) {
+      return {
+        hasUpdate: false,
+        currentVersion,
+        error:
+          "Release non vérifiable : signature du manifeste d'intégrité invalide.",
       };
     }
 
@@ -555,6 +746,13 @@ export async function downloadAndInstallUpdate(
   target: PendingUpdate,
   onProgress: (percent: number, received: number, total: number) => void
 ): Promise<{ success: boolean; filePath?: string; error?: string }> {
+  // BUG-63 : empêche deux téléchargements concurrents vers le même finalPath.
+  if (downloadInFlight) {
+    return {
+      success: false,
+      error: "Un téléchargement de mise à jour est déjà en cours.",
+    };
+  }
   // Garde-fous d'entrée : la cible vient du Main, mais aucune étape n'est
   // censée pouvoir fabriquer une URL ou un nom de fichier arbitraire.
   if (!isAllowedInstallerUrl(target.url)) {
@@ -571,21 +769,51 @@ export async function downloadAndInstallUpdate(
     return { success: false, error: "Manifeste d'intégrité invalide." };
   }
 
-  // Le fichier partiel et le flux restent sous surveillance jusqu'au bout :
-  // une coupure réseau en cours de transfert ne doit laisser ni descripteur
-  // ouvert ni installateur tronqué dans « Téléchargements ».
-  let targetPath: string | null = null;
-  let fileStream: ReturnType<typeof fs.createWriteStream> | null = null;
+  // C-22 : téléchargement dans un répertoire privé dédié (0o700), fichier
+  // temporaire aléatoire ouvert en exclusif/no-follow (O_EXCL | O_NOFOLLOW),
+  // contrôle fstat puis renommage atomique avant ouverture.
+  downloadInFlight = true;
+  const controller = new AbortController();
+  activeDownloadController = controller;
+  let tempPath: string | null = null;
+  let finalPath: string | null = null;
+  let fileHandle: fs.promises.FileHandle | null = null;
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
   let keepFile = false;
 
   try {
-    const downloadsDir = app.getPath("downloads");
-    targetPath = path.join(downloadsDir, path.basename(target.fileName));
-
-    const response = await fetch(target.url, {
-      headers: { "User-Agent": "mAI-Desktop" },
+    const privateUpdatesDir = path.join(app.getPath("userData"), "updates");
+    await fs.promises.mkdir(privateUpdatesDir, {
+      mode: 0o700,
+      recursive: true,
     });
+    const dirStat = await fs.promises.lstat(privateUpdatesDir);
+    if (!dirStat.isDirectory() || dirStat.isSymbolicLink()) {
+      return {
+        success: false,
+        error: "Répertoire temporaire de mise à jour invalide.",
+      };
+    }
+    const safeBaseName = path.basename(target.fileName);
+    tempPath = path.join(
+      privateUpdatesDir,
+      `.tmp-${crypto.randomUUID()}-${safeBaseName}`
+    );
+    finalPath = path.join(privateUpdatesDir, safeBaseName);
+
+    const connectTimer = setTimeout(
+      () => controller.abort(new Error("Délai de connexion dépassé.")),
+      CHECK_FETCH_TIMEOUT_MS
+    );
+    let response: Response;
+    try {
+      response = await fetch(target.url, {
+        headers: { "User-Agent": "mAI-Desktop" },
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(connectTimer);
+    }
 
     if (!response.ok) {
       return {
@@ -605,54 +833,61 @@ export async function downloadAndInstallUpdate(
       };
     }
 
-    fileStream = fs.createWriteStream(targetPath);
-    const stream = fileStream;
-    // L'écouteur est posé AVANT le premier octet : une erreur du flux fichier
-    // (disque plein, descripteur invalide) ne devient jamais une exception non
-    // gérée, et `end` n'attend pas un « drain » qui ne viendra jamais.
-    const streamState: { error: Error | null } = { error: null };
-    stream.on("error", (error: Error) => {
-      streamState.error = error;
-    });
+    const openFlags =
+      fs.constants.O_WRONLY |
+      fs.constants.O_CREAT |
+      fs.constants.O_EXCL |
+      (fs.constants.O_NOFOLLOW ?? 0);
+    fileHandle = await fs.promises.open(tempPath, openFlags, 0o600);
+    const activeHandle = fileHandle;
 
     const hasher = crypto.createHash("sha256");
     let received = 0;
     reader = body.getReader();
 
     const writeChunk = async (chunk: Buffer) => {
-      if (streamState.error) {
-        throw streamState.error;
-      }
-      // `write` renvoie false quand le tampon est plein : attendre « drain »
-      // évite de gonfler la mémoire du processus principal sur un gros
-      // installateur.
-      if (!stream.write(chunk)) {
-        await new Promise<void>((resolve, reject) => {
-          const detach = () => {
-            stream.off("drain", onDrain);
-            stream.off("error", onError);
-          };
-          const onDrain = () => {
-            detach();
-            resolve();
-          };
-          const onError = (error: Error) => {
-            detach();
-            reject(error);
-          };
-          stream.on("drain", onDrain);
-          stream.on("error", onError);
-        });
+      let offset = 0;
+      while (offset < chunk.length) {
+        const { bytesWritten } = await activeHandle.write(
+          chunk,
+          offset,
+          chunk.length - offset
+        );
+        if (bytesWritten <= 0) {
+          throw new Error("Écriture incomplète de l'installateur.");
+        }
+        offset += bytesWritten;
       }
     };
 
     while (true) {
-      const { done, value } = await reader.read();
+      let idleTimer: ReturnType<typeof setTimeout> | undefined;
+      const chunkResult = await Promise.race([
+        reader.read(),
+        new Promise<never>((_, reject) => {
+          idleTimer = setTimeout(() => {
+            controller.abort(new Error("Téléchargement inactif."));
+            reject(new Error("Téléchargement interrompu : délai d'inactivité dépassé."));
+          }, DOWNLOAD_INACTIVITY_TIMEOUT_MS);
+        }),
+      ]).finally(() => {
+        if (idleTimer) clearTimeout(idleTimer);
+      });
+      const { done, value } = chunkResult;
       if (done) break;
 
       if (value) {
         const chunk = Buffer.from(value);
         received += chunk.length;
+        if (received > target.size) {
+          // BUG-63 : couper explicitement la connexion réseau sur retour anticipé.
+          await reader.cancel().catch(() => undefined);
+          return {
+            success: false,
+            error:
+              "La taille de l'installateur dépasse celle déclarée dans le manifeste.",
+          };
+        }
         hasher.update(chunk);
         await writeChunk(chunk);
         const percent =
@@ -663,32 +898,15 @@ export async function downloadAndInstallUpdate(
       }
     }
 
-    if (streamState.error) {
-      throw streamState.error;
-    }
+    // Contrôle fstat + intégrité AVANT tout renommage ou ouverture.
+    const stat = await activeHandle.stat();
+    await activeHandle.close();
+    fileHandle = null;
 
-    // Attendre « close » (et non « finish ») : le descripteur est alors
-    // libéré, ce qui permet de vérifier puis d'ouvrir le fichier sans
-    // partage conflictuel sous Windows.
-    await new Promise<void>((resolve, reject) => {
-      const onClose = () => {
-        stream.off("error", onError);
-        resolve();
-      };
-      const onError = (error: Error) => {
-        stream.off("close", onClose);
-        reject(error);
-      };
-      stream.once("close", onClose);
-      stream.once("error", onError);
-      stream.end();
-    });
-
-    // Contrôle d'intégrité AVANT toute ouverture : taille et SHA-256 doivent
-    // correspondre au manifeste de la release. Un fichier écarté est supprimé
-    // par le `finally`.
     const digest = hasher.digest("hex");
     if (
+      !stat.isFile() ||
+      stat.size !== target.size ||
       received !== target.size ||
       digest.toLowerCase() !== target.sha256.toLowerCase()
     ) {
@@ -699,19 +917,27 @@ export async function downloadAndInstallUpdate(
       };
     }
 
+    // Retirer tout symlink préexistant à la cible finale avant renommage atomique.
+    const existingFinal = await fs.promises.lstat(finalPath).catch(() => null);
+    if (existingFinal?.isSymbolicLink()) {
+      await fs.promises.unlink(finalPath);
+    }
+    await fs.promises.rename(tempPath, finalPath);
+    tempPath = null;
+
     // Rendre exécutable sur Linux
     if (process.platform === "linux") {
       try {
-        fs.chmodSync(targetPath, 0o755);
+        fs.chmodSync(finalPath, 0o755);
       } catch {}
     }
 
     keepFile = true;
-    managedInstallerPath = targetPath;
+    managedInstallerPath = finalPath;
 
     // Le retour de shell.openPath n'est JAMAIS ignoré : une erreur d'ouverture
     // est un échec, pas un succès silencieux.
-    const openError = await shell.openPath(targetPath);
+    const openError = await shell.openPath(finalPath);
     if (openError) {
       return {
         success: false,
@@ -719,7 +945,7 @@ export async function downloadAndInstallUpdate(
       };
     }
 
-    return { success: true, filePath: targetPath };
+    return { success: true, filePath: finalPath };
   } catch (err) {
     // Couper la lecture réseau : sans cela la réponse continue d'être
     // consommée alors que plus personne ne l'écrit sur disque.
@@ -733,22 +959,18 @@ export async function downloadAndInstallUpdate(
       error: `Erreur pendant le téléchargement : ${String(err)}`,
     };
   } finally {
-    // Fermer le descripteur puis effacer tout fichier partiel : aucun
-    // installateur corrompu ne reste dans « Téléchargements ».
-    if (fileStream && !fileStream.closed) {
-      // Attendre « close » avant d'effacer : sur Windows, supprimer un fichier
-      // dont le descripteur est encore ouvert échoue silencieusement.
-      await new Promise<void>((resolve) => {
-        if (fileStream?.closed) {
-          resolve();
-          return;
-        }
-        fileStream?.once("close", () => resolve());
-        fileStream?.destroy();
-      });
+    downloadInFlight = false;
+    if (activeDownloadController === controller) {
+      activeDownloadController = null;
     }
-    if (!keepFile && targetPath) {
-      await fs.promises.rm(targetPath, { force: true }).catch(() => undefined);
+    if (fileHandle) {
+      await fileHandle.close().catch(() => undefined);
+    }
+    if (tempPath) {
+      await fs.promises.rm(tempPath, { force: true }).catch(() => undefined);
+    }
+    if (!keepFile && finalPath) {
+      await fs.promises.rm(finalPath, { force: true }).catch(() => undefined);
     }
   }
 }

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+      name="viewport"
+    >
+    <meta content="#09090b" name="theme-color">
+    <title>mAI — Connexion impossible</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #09090b;
+        color: #f4f4f5;
+        font-family: system-ui, -apple-system, sans-serif;
+        text-align: center;
+      }
+      .card {
+        max-width: 340px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+      }
+      h1 { font-size: 18px; font-weight: 600; }
+      p { font-size: 14px; line-height: 1.5; color: #a1a1aa; }
+      button {
+        min-height: 44px;
+        padding: 0 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: #fafafa;
+        color: #09090b;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="alert">
+      <h1>Connexion impossible</h1>
+      <p>
+        mAI ne parvient pas à joindre le serveur. Vérifiez votre connexion
+        Internet puis réessayez.
+      </p>
+      <button id="retry" type="button">Réessayer</button>
+    </main>
+    <script>
+      "use strict";
+      const TARGET = "https://mai-officiel.vercel.app";
+      const retry = () => {
+        window.location.replace(`${TARGET}/?_retry=${Date.now()}`);
+      };
+      document.getElementById("retry")?.addEventListener("click", retry);
+      window.addEventListener("online", retry);
+    </script>
+  </body>
+</html>

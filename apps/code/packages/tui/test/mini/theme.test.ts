@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test"
 import path from "node:path"
 import { RGBA, type CliRenderer, type TerminalColors } from "@opentui/core"
+import { isRgba } from "../../src/theme/color"
 import { createTestRenderer } from "@opentui/core/testing"
 import { resolveThemeDocument, selectTheme, type ResolvedTheme } from "@mdevs/mai-theme/tui"
 import {
@@ -90,8 +91,8 @@ function renderer(
 }
 
 function rgba(color: unknown) {
-  expect(color).toBeInstanceOf(RGBA)
-  if (!(color instanceof RGBA)) throw new Error("expected RGBA")
+  expect(isRgba(color)).toBe(true)
+  if (!isRgba(color)) throw new Error("expected RGBA")
   return color
 }
 

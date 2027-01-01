@@ -98,7 +98,6 @@ test.each([70])(
       await server.stop()
     }
   },
-  15000,
 )
 
 test.each(["first", "second"])(

@@ -73,7 +73,22 @@ describe("Cron — fail-closed par défaut", () => {
   });
 
   it("accepte le bypass explicite sur loopback uniquement", () => {
-    const env = { ...LOCAL, ALLOW_LOCAL_CRON_BYPASS: "true" };
+    const envWithoutBind = { ...LOCAL, ALLOW_LOCAL_CRON_BYPASS: "true" };
+    expect(
+      authorizeCronRequest(
+        request("http://localhost:3000/api/cron/agent"),
+        envWithoutBind
+      )
+    ).toEqual({
+      ok: false,
+      reason: "bypass_refused",
+    });
+
+    const env = {
+      ...LOCAL,
+      ALLOW_LOCAL_CRON_BYPASS: "true",
+      MAI_DEV_BIND_HOST: "127.0.0.1",
+    };
     for (const url of [
       "http://localhost:3000/api/cron/agent",
       "http://127.0.0.1:3000/api/cron/agent",

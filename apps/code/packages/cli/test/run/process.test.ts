@@ -85,7 +85,8 @@ function spawnRun(
   })
 }
 
-test.concurrent("run sends the message as typed with regular file attachments", async () => {
+// Séquentiel pour éviter qu'une grappe de démarrages CLI à froid ne sature la mémoire et le CPU sous --parallel=2.
+test("run sends the message as typed with regular file attachments", async () => {
   await using directory = await tmpdir()
   const file = path.join(directory.path, "context.txt")
   const link = path.join(directory.path, "linked.txt")
@@ -113,7 +114,7 @@ test.concurrent("run sends the message as typed with regular file attachments", 
   }
 }, 30_000)
 
-const posix = process.platform === "win32" ? test.skip : test.concurrent
+const posix = process.platform === "win32" ? test.skip : test
 
 // Windows has no POSIX FIFO filesystem nodes.
 posix(

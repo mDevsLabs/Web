@@ -199,8 +199,10 @@ export function CloudFilePickerDialog({
                   </div>
 
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-muted/70 text-muted-foreground shrink-0">
-                    {file.original_name.split(".").pop()?.toUpperCase() ||
-                      "FICHIER"}
+                    {(file.original_name ?? "")
+                      .split(".")
+                      .pop()
+                      ?.toUpperCase() || "FICHIER"}
                   </span>
                 </div>
               );

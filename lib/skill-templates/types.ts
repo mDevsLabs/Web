@@ -24,7 +24,7 @@ export type SkillTemplateManifest = {
   author: string;
   category: string;
   tags: string[];
-  /** Icône lucide-react (même mécanique que les plugins). */
+  /** Icône `@mdevs/icons` (même mécanique que les plugins). */
   icon: { type: "lucide"; name: string };
   /** Couleur d'accent (hex) utilisée par les cartes de skills. */
   color: string;

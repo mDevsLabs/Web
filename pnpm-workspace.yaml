@@ -7,9 +7,33 @@ packages:
 # tests/unit/node-version-pin.test.ts). pnpm le télécharge s'il manque.
 useNodeVersion: 24.22.3
 
+# Convention de versionnement par périmètre (CFG-21) :
+# - `catalog:` + versions exactes dans `apps/code` et les paquets publiés
+#   (`@mdevs/*`) afin d'éviter toute dérive amont ou publication non reproductible.
+# - plages `^` tolérées à la racine applicative Web (`package.json`), figées par
+#   le lockfile unique `pnpm-lock.yaml`.
+#
+# Divergences assumées et conditions de convergence :
+# - TypeScript (CFG-06) : racine/apps Web en `~7.0.2` ; `apps/code` conserve
+#   `typescript` 6.0.2 (contrainte upstream / plugin `@effect/language-service`)
+#   et `@typescript/native` 7.1.2 (compilateur Go natif utilisé par le fork).
+#   Sortie : converger vers TS 7 unique quand l'écosystème upstream le supporte.
+# - Drizzle (CFG-07) : Web (PostgreSQL) en `0.45.x` / `0.31.x` ; `apps/code`
+#   (SQLite local) en `1.0.0-rc.5`. Sortie : converger après la 1.0 stable (Q7).
+# - Vite (CFG-09) : `apps/code` reste en `7.3.8` (`vite-plugin-solid` / fork) ;
+#   `apps/vibe` utilise `^8.4.6` (pair requis par `@vitejs/plugin-react@^6.4.0`).
+# - `@tsconfig/node22` : conservé tant que `http-recorder` et `cli` déclarent
+#   `engines.node: ">=22"` (`Promise.withResolvers`) et que `@tsconfig/node24`
+#   n'est pas installé dans le lockfile hors-ligne.
+# - `@types/bun` 1.4.5 dépend directement de `bun-types` 1.4.4 dans le lockfile :
+#   l'override `bun-types: "1.4.4"` dans `package.json` reste aligné sur ce couple.
+
 catalog:
-  "@anomaly/tear": "0.1.0"
-  "@anomaly/tear-browser": "0.1.0"
+  "@anomaly/tear": "0.3.1"
+  "@capacitor/android": "^9.2.1"
+  "@capacitor/cli": "^9.2.1"
+  "@capacitor/core": "^9.2.1"
+  "@capacitor/ios": "^9.2.1"
   "@effect/platform-node": "4.2.1"
   "@effect/platform-node-shared": "4.2.1"
   "@effect/sql-sqlite-bun": "4.2.1"
@@ -18,54 +42,38 @@ catalog:
   "@types/bun": "1.4.5"
   "@hona/strobe": "0.44.1"
   "@types/cross-spawn": "6.0.6"
-  "@octokit/rest": "22.0.0"
   "@opentui/core": "0.9.17"
   "@opentui/keymap": "0.9.17"
   "@opentui/solid": "0.9.17"
-  "@tanstack/solid-virtual": "3.13.37"
   "@standard-schema/spec": "1.1.0"
   "@kobalte/core": "0.13.13"
-  "@corvu/drawer": "0.2.4"
-  "@types/luxon": "3.7.1"
   "@types/node": "24.12.2"
-  "@types/semver": "7.7.1"
-  "@tsconfig/node22": "22.0.7"
+  "@tsconfig/node22": "22.0.8"
   "@tsconfig/bun": "1.0.12"
-  "@cloudflare/workers-types": "4.20251008.0"
   "@pierre/diffs": "1.7.3"
   "@pierre/highlights": "0.7.0"
   "@solid-primitives/event-listener": "2.4.6"
-  "@solid-primitives/media": "2.3.6"
   "@solid-primitives/resize-observer": "2.2.0"
-  "@solid-primitives/storage": "4.4.0"
-  "@tailwindcss/vite": "4.1.11"
+  "@tailwindcss/vite": "^4.3.5"
   diff: "8.0.4"
-  dompurify: "3.4.17"
   drizzle-kit: "1.0.0-rc.5-ab785fc"
   drizzle-orm: "1.0.0-rc.5-169397b"
   effect: "4.2.1"
+  electron: "45.8.2"
   fast-check: "4.11.0"
   cross-spawn: "7.1.2"
-  hono: "4.13.13"
   fuzzysort: "3.1.0"
   get-east-asian-width: "1.7.0"
-  luxon: "3.6.1"
-  marked: "18.4.1"
-  "marked-shiki": "1.2.1"
-  "@playwright/test": "1.65.2"
-  semver: "7.7.4"
+  marked: "18.4.2"
   typescript: "npm:@typescript/typescript6@6.0.2"
-  "@typescript/native": "npm:typescript@7.1.0-beta"
+  "@typescript/native": "npm:typescript@7.1.2"
   zod: "4.6.7"
   remeda: "2.62.4"
-  shiki: "4.4.3"
-  "solid-list": "0.3.0"
   "string-width": "7.2.0"
   tailwindcss: "4.3.5"
   vite: "7.3.8"
+  ws: "8.23.4"
   "@solidjs/meta": "0.29.4"
-  "@solidjs/router": "1.0.0"
-  "@solidjs/start": "2.1.0"
   "solid-js": "1.9.17"
   "solid-sonner": "0.3.1"
   "vite-plugin-solid": "2.11.17"

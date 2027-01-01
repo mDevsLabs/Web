@@ -1,7 +1,13 @@
 "use client";
 
 import { Loader2Icon, MicIcon, MicOffIcon } from "@mdevs/icons";
-import { type RefObject, useCallback, useRef, useState } from "react";
+import {
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
@@ -30,9 +36,49 @@ export function VoiceRecorderButton({
 }: VoiceRecorderButtonProps) {
   const speechBaseRef = useRef<string>("");
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const startingRef = useRef(false);
+  const mountedRef = useRef(true);
   const mediaChunksRef = useRef<Blob[]>([]);
   const [isRecordingServer, setIsRecordingServer] = useState(false);
   const [isTranscribingServer, setIsTranscribingServer] = useState(false);
+  // BUG-57a : capacité détectée en effet afin que SSR et premier rendu client
+  // soient identiques (évite le mismatch d'hydratation sur opacity-40).
+  const [canUseMediaRecorder, setCanUseMediaRecorder] = useState(false);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    setCanUseMediaRecorder(
+      typeof window !== "undefined" &&
+        "MediaRecorder" in window &&
+        Boolean(navigator.mediaDevices?.getUserMedia)
+    );
+    return () => {
+      // BUG-19 : coupe immédiatement le micro et le recorder au démontage.
+      mountedRef.current = false;
+      startingRef.current = false;
+      const recorder = mediaRecorderRef.current;
+      mediaRecorderRef.current = null;
+      if (recorder) {
+        recorder.onstop = null;
+        recorder.ondataavailable = null;
+        try {
+          if (recorder.state !== "inactive") {
+            recorder.stop();
+          }
+        } catch {
+          // Déjà arrêté
+        }
+      }
+      const activeStream = mediaStreamRef.current;
+      mediaStreamRef.current = null;
+      if (activeStream) {
+        for (const track of activeStream.getTracks()) {
+          track.stop();
+        }
+      }
+    };
+  }, []);
 
   // Langue de dictée choisie dans les paramètres. Elle n'est lue qu'au montage
   // puis à chaque démarrage de la dictée : changer le réglage ne doit pas
@@ -81,27 +127,34 @@ export function VoiceRecorderButton({
     language: dictationLanguage,
   });
 
-  const canUseMediaRecorder =
-    typeof window !== "undefined" &&
-    "MediaRecorder" in window &&
-    Boolean(navigator.mediaDevices?.getUserMedia);
-
   // Repli serveur (ex. Firefox où Web Speech est absent) : enregistre via
   // MediaRecorder puis envoie à POST /api/audio/transcriptions.
   const toggleServerRecording = useCallback(async () => {
-    if (isRecordingServer) {
+    if (isRecordingServer || mediaRecorderRef.current) {
       mediaRecorderRef.current?.stop();
       setIsRecordingServer(false);
       return;
     }
 
-    if (!canUseMediaRecorder) {
-      toast.error("Enregistrement audio non supporté par ce navigateur.");
+    // BUG-19 : garde synchrone pendant l'attente de getUserMedia (évite le double flux).
+    if (startingRef.current) {
       return;
     }
 
+    if (!canUseMediaRecorder) {
+      toast.error("Enregistrement audio non pris en charge par ce navigateur.");
+      return;
+    }
+
+    startingRef.current = true;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mountedRef.current) {
+        for (const track of stream.getTracks()) {
+          track.stop();
+        }
+        return;
+      }
       const mimeType = MediaRecorder.isTypeSupported("audio/webm")
         ? "audio/webm"
         : MediaRecorder.isTypeSupported("audio/ogg")
@@ -113,6 +166,7 @@ export function VoiceRecorderButton({
 
       speechBaseRef.current = input;
       mediaChunksRef.current = [];
+      mediaStreamRef.current = stream;
       mediaRecorderRef.current = recorder;
 
       recorder.ondataavailable = (ev) => {
@@ -122,12 +176,19 @@ export function VoiceRecorderButton({
       };
 
       recorder.onstop = async () => {
+        mediaRecorderRef.current = null;
+        mediaStreamRef.current = null;
         for (const track of stream.getTracks()) {
           track.stop();
+        }
+        if (!mountedRef.current) {
+          mediaChunksRef.current = [];
+          return;
         }
         const blob = new Blob(mediaChunksRef.current, {
           type: recorder.mimeType || "audio/webm",
         });
+        mediaChunksRef.current = [];
         if (blob.size === 0) {
           return;
         }
@@ -150,10 +211,19 @@ export function VoiceRecorderButton({
             message?: string;
             texte?: string;
           };
+          if (!mountedRef.current) {
+            return;
+          }
           if (!res.ok) {
+            // Repli automatique sur la reconnaissance vocale du navigateur si disponible.
+            if (isSpeechSupported) {
+              toast.info("Bascule automatique sur la dictée du navigateur.");
+              toggleListening();
+              return;
+            }
             toast.error(
               json.message ||
-                "Transcription serveur indisponible (configuration absente)."
+                "La transcription audio est momentanément indisponible."
             );
             return;
           }
@@ -163,16 +233,35 @@ export function VoiceRecorderButton({
             toast.info("Aucune parole détectée.");
           }
         } catch {
+          if (!mountedRef.current) {
+            return;
+          }
+          if (isSpeechSupported) {
+            toast.info("Bascule automatique sur la dictée du navigateur.");
+            toggleListening();
+            return;
+          }
           toast.error("Impossible de transcrire l'enregistrement audio.");
         } finally {
-          setIsTranscribingServer(false);
+          if (mountedRef.current) {
+            setIsTranscribingServer(false);
+          }
         }
       };
 
       recorder.start();
       setIsRecordingServer(true);
     } catch {
-      toast.error("Accès au microphone refusé ou indisponible.");
+      for (const track of mediaStreamRef.current?.getTracks() ?? []) {
+        track.stop();
+      }
+      mediaStreamRef.current = null;
+      mediaRecorderRef.current = null;
+      if (mountedRef.current) {
+        toast.error("Accès au microphone refusé ou indisponible.");
+      }
+    } finally {
+      startingRef.current = false;
     }
   }, [
     canUseMediaRecorder,
@@ -180,24 +269,32 @@ export function VoiceRecorderButton({
     handleSpeechTranscript,
     input,
     isRecordingServer,
+    isSpeechSupported,
+    toggleListening,
   ]);
 
   const handleMicClick = useCallback(() => {
     if (isTranscribingServer) {
       return;
     }
-    if (!isSpeechSupported) {
+    if (isListening) {
+      toggleListening();
+      return;
+    }
+    // Priorité au modèle serveur (`fish-audio/transcribe-2-pro:free`), avec
+    // repli automatique vers la reconnaissance vocale du navigateur si indisponible.
+    if (canUseMediaRecorder) {
       void toggleServerRecording();
       return;
     }
-    if (!isListening) {
-      // La base est le texte présent au démarrage. `trimEnd` au moment de la
-      // jonction évite un second espace si l'utilisateur a déjà tapé une
-      // espace avant de dicter.
-      speechBaseRef.current = input;
+    if (!isSpeechSupported) {
+      toast.error("Enregistrement audio non pris en charge par ce navigateur.");
+      return;
     }
+    speechBaseRef.current = input;
     toggleListening();
   }, [
+    canUseMediaRecorder,
     isListening,
     isSpeechSupported,
     isTranscribingServer,
@@ -229,7 +326,7 @@ export function VoiceRecorderButton({
               ? dictationLanguage === AUTO_DICTATION_LANGUAGE
                 ? "Dictée vocale (langue du navigateur)"
                 : "Dictée vocale"
-              : "Dictée vocale (transcription serveur)"
+              : "Dictée vocale (transcription audio)"
       }
       type="button"
       variant="ghost"

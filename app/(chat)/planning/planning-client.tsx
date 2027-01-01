@@ -79,9 +79,14 @@ export function PlanningClient({
   const [isTriggeringDue, setIsTriggeringDue] = useState(false);
   const [briefingBusy, setBriefingBusy] = useState(false);
   const [briefingHour, setBriefingHour] = useState(8);
+  const [nowMs, setNowMs] = useState<number | null>(null);
   const isVisible = usePageVisible();
   const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
   const canPoll = isVisible && !isIdle;
+
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
 
   const {
     data: schedules,
@@ -122,8 +127,9 @@ export function PlanningClient({
 
   const dueItems = (schedules || []).filter(
     (item) =>
+      nowMs !== null &&
       item.status === "pending" &&
-      new Date(item.scheduledAt).getTime() <= Date.now()
+      new Date(item.scheduledAt).getTime() <= nowMs
   );
 
   const activeBriefing = (pendingSchedules || []).find((item) =>
@@ -283,6 +289,7 @@ export function PlanningClient({
 
   const RECURRENCE_LABELS: Record<string, string> = {
     daily: "Quotidien",
+    hourly: "Toutes les heures",
     monthly: "Mensuel",
     weekly: "Hebdomadaire",
   };
@@ -433,7 +440,7 @@ export function PlanningClient({
             </p>
             <p className="text-muted-foreground mt-0.5">
               Compose chaque matin une Page unique regroupant vos tâches du
-              jour, vos veilles mAI Search, votre mémoire et vos quêtes Quizzly.
+              jour, vos veilles Search, votre mémoire et vos quêtes Quizzly.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -556,7 +563,8 @@ export function PlanningClient({
         ) : (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {filteredList.map((item) => {
-              const isDue = new Date(item.scheduledAt).getTime() <= Date.now();
+              const isDue =
+                nowMs !== null && new Date(item.scheduledAt).getTime() <= nowMs;
               const isExec = executingId === item.id;
               const agentLabel = getAgentName(item.agentId);
 
@@ -706,7 +714,7 @@ export function PlanningClient({
                       </div>
                       {Array.isArray(item.cloudFileUrls) &&
                         (item.cloudFileUrls as string[]).length > 0 && (
-                          <span className="flex items-center gap-1 rounded-md bg-blue-500/10 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                          <span className="flex items-center gap-1 rounded-md bg-info/10 px-2 py-0.5 text-[11px] font-medium text-info">
                             <CloudIcon className="size-3" />
                             <span>
                               {(item.cloudFileUrls as string[]).length}{" "}

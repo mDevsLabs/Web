@@ -11,7 +11,14 @@ import "server-only";
  */
 
 export type CronTickName =
-  "agent" | "notifications" | "planning" | "quizzly" | "vibe";
+  | "agent"
+  | "connectors-sync"
+  | "mai-search-alerts"
+  | "may"
+  | "notifications"
+  | "planning"
+  | "quizzly"
+  | "vibe";
 
 type CronHandler = (request: Request) => Promise<Response>;
 
@@ -30,38 +37,61 @@ const MINUTE = 60_000;
 export const CRON_TICKS: readonly CronTickDefinition[] = [
   {
     budgetMs: 285_000,
-    intervalMs: 5 * MINUTE,
+    intervalMs: 60 * MINUTE,
     load: async () => (await import("@/app/api/cron/agent/route")).POST,
     method: "POST",
     name: "agent",
   },
   {
     budgetMs: 290_000,
-    intervalMs: 5 * MINUTE,
+    intervalMs: 60 * MINUTE,
     load: async () => (await import("@/app/api/cron/planning/route")).POST,
     method: "POST",
     name: "planning",
   },
   {
     budgetMs: 60_000,
-    intervalMs: 10 * MINUTE,
+    intervalMs: 60 * MINUTE,
     load: async () => (await import("@/app/api/cron/vibe/route")).GET,
     method: "GET",
     name: "vibe",
   },
   {
     budgetMs: 120_000,
-    intervalMs: 10 * MINUTE,
+    intervalMs: 60 * MINUTE,
     load: async () => (await import("@/app/api/cron/notifications/route")).POST,
     method: "POST",
     name: "notifications",
   },
   {
     budgetMs: 60_000,
-    intervalMs: 10 * MINUTE,
+    intervalMs: 60 * MINUTE,
     load: async () => (await import("@/app/api/cron/quizzly/route")).POST,
     method: "POST",
     name: "quizzly",
+  },
+  {
+    budgetMs: 120_000,
+    intervalMs: 60 * MINUTE,
+    load: async () => (await import("@/app/api/cron/may/route")).POST,
+    method: "POST",
+    name: "may",
+  },
+  {
+    budgetMs: 120_000,
+    intervalMs: 60 * MINUTE,
+    load: async () =>
+      (await import("@/app/api/cron/mai-search-alerts/route")).POST,
+    method: "POST",
+    name: "mai-search-alerts",
+  },
+  {
+    budgetMs: 100_000,
+    intervalMs: 60 * MINUTE,
+    load: async () =>
+      (await import("@/app/api/cron/connectors-sync/route")).POST,
+    method: "POST",
+    name: "connectors-sync",
   },
 ];
 

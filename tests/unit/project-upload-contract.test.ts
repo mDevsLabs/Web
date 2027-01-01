@@ -57,13 +57,16 @@ describe("Contrat d'upload de fichier projet", () => {
 
   it("le gestionnaire backend renvoie bien file.id et file.url (contrat)", () => {
     const source = fs.readFileSync(
-      path.join(process.cwd(), "storage.ts"),
+      path.join(process.cwd(), "lib/vibe/server/api/backend/storage/routes.ts"),
       "utf8"
     );
-    // La forme produite par handleCloudUpload : `file: inserted[0]` avec les
-    // colonnes `id` et `url`, et non des champs aplatis à la racine.
-    expect(source).toContain("file: inserted[0],");
-    expect(source).toContain("RETURNING id, filename, original_name, url");
+    // La forme produite par handleCloudUpload : `{ file: { ...storedRow, url } }`
+    // avec les colonnes `id` et `url`, et non des champs aplatis à la racine.
+    expect(source).toContain("const storedRow = inserted[0];");
+    expect(source).toContain("...storedRow,");
+    expect(source).toContain(
+      "RETURNING id, filename, original_name, url, size_bytes, mime_type, uploaded_at"
+    );
   });
 
   it("la route projet consomme le contrat au lieu de lire uploadData.url", () => {

@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import type { ApiErrorCode } from "@/lib/api/error-codes";
 import { getClientIp as resolveClientIp } from "@/lib/net/client-ip";
 import { checkAuthRateLimit } from "@/lib/ratelimit";
+import { isVercelRuntime } from "@/lib/runtime/platform";
 
 export async function getClientIp(): Promise<string> {
   const headerStore = await headers();
@@ -26,18 +27,21 @@ export async function guardAuthAction(params: {
     | "resend_code";
   identifier?: string;
 }): Promise<AuthGuardFailure | null> {
-  // 1. Vérification BotID — bloquant uniquement si le bot est détecté.
-  // Une erreur d'infra (hors Vercel, dev local) laisse passer mais est loggée.
-  try {
-    const verification = await checkBotId();
-    if (verification.isBot) {
-      return { code: "bot_detected" };
+  // 1. Vérification BotID — active uniquement sur Vercel (bloquant si bot
+  // détecté). Hors Vercel (ex. Cloudflare Workers, dev local), court-circuit
+  // immédiat pour éviter latence CPU et faux refus.
+  if (isVercelRuntime()) {
+    try {
+      const verification = await checkBotId();
+      if (verification.isBot) {
+        return { code: "bot_detected" };
+      }
+    } catch (error) {
+      console.warn(
+        "[auth-guard] Vérification BotID indisponible, requête autorisée:",
+        error instanceof Error ? error.message : error
+      );
     }
-  } catch (error) {
-    console.warn(
-      "[auth-guard] Vérification BotID indisponible, requête autorisée:",
-      error instanceof Error ? error.message : error
-    );
   }
 
   // 2. Rate limiting uniforme (Redis, repli mémoire)

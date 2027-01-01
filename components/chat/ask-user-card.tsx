@@ -1,8 +1,9 @@
 "use client";
 
-import { CheckCircle2Icon, HelpCircleIcon, SendIcon } from "@mdevs/icons";
+import { CheckCircle2Icon, HelpCircleIcon } from "@mdevs/icons";
 import { useState } from "react";
 import { toast } from "sonner";
+import { AiSendIcon } from "@/components/common/ai-action-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useActiveChat } from "@/hooks/use-active-chat";
@@ -351,7 +352,7 @@ export function AskUserCard({
       ) : (
         <div className="border-t border-border/40 bg-muted/20 px-4 py-3 text-right sm:px-5">
           <Button className="gap-2 shadow-xs" onClick={handleSubmit} size="sm">
-            <SendIcon className="size-3.5" />
+            <AiSendIcon className="size-3.5" />
             <span>Valider et envoyer mes réponses</span>
           </Button>
         </div>

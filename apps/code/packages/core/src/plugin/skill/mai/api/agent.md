@@ -4,13 +4,13 @@
 
 Retrieve currently registered agents.
 
-Returns: `{ location: Location.PublicRef; data: Agent.Info[] }`
+Renvoie : `{ location: Location.PublicRef; data: Agent.Info[] }`
 
 ## GET /api/agent/{agentID}
 
 Retrieve a single currently registered agent.
 
-Returns: `{ location: Location.PublicRef; data: Agent.Info }`
+Renvoie : `{ location: Location.PublicRef; data: Agent.Info }`
 
 ## Types
 

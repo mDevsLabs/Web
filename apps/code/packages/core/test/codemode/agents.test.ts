@@ -139,16 +139,16 @@ describe("agent(), agent.start() and llm() arguments", () => {
   }
 
   test("an empty prompt, unknown option or bad schema fails with what to change", async () => {
-    expect(await failure(`await agent("x")`)).toContain("not available in this session")
-    expect(await failure(`await agent("")`)).toContain("non-empty prompt")
+    expect(await failure(`await agent("x")`)).toContain("pas disponibles dans cette session")
+    expect(await failure(`await agent("")`)).toContain("prompt non vide")
     expect(await failure(`await agent("x", { shema: {} })`)).toContain(
-      "valid options: agent, model, label, schema, retries",
+      "options valides : agent, model, label, schema, retries",
     )
     const startInvalid = await failure(`await agent.start({ unknown: true })`)
-    expect(startInvalid).toContain("agent.start() options are invalid")
-    expect(startInvalid).toContain("valid options: agent, model, label")
-    expect(await failure(`await llm("x", { schema: "string" })`)).toContain("schema must be a JSON Schema object")
-    expect(await failure(`await llm("x", { effort: "low" })`)).toContain("valid options:")
+    expect(startInvalid).toContain("agent.start() : options invalides")
+    expect(startInvalid).toContain("options valides : agent, model, label")
+    expect(await failure(`await llm("x", { schema: "string" })`)).toContain("doit être un objet JSON Schema")
+    expect(await failure(`await llm("x", { effort: "low" })`)).toContain("options valides :")
   })
 
   test("exposes agent.start on agent and removes the separate agents global", async () => {
@@ -175,10 +175,10 @@ describe("agent(), agent.start() and llm() arguments", () => {
       if (result.ok) throw new Error("expected failure")
       return result.error.message
     }
-    expect(await checkFail(`await w.ask("")`)).toContain("non-empty prompt")
-    expect(await checkFail(`await w.ask("x", { bogus: 1 })`)).toContain("valid options: schema, retries")
-    expect(await checkFail(`await w.ask("x", { retries: 4 })`)).toContain("valid options: schema, retries")
-    expect(await checkFail(`await w.ask("x", { schema: "bad" })`)).toContain("schema must be a JSON Schema object")
+    expect(await checkFail(`await w.ask("")`)).toContain("prompt non vide")
+    expect(await checkFail(`await w.ask("x", { bogus: 1 })`)).toContain("options valides : schema, retries")
+    expect(await checkFail(`await w.ask("x", { retries: 4 })`)).toContain("options valides : schema, retries")
+    expect(await checkFail(`await w.ask("x", { schema: "bad" })`)).toContain("doit être un objet JSON Schema")
   })
 })
 
@@ -313,10 +313,10 @@ await llm("x", { model: "openai/gpt-5#high" })`,
     expect(result).toMatchObject({
       ok: true,
       value: [
-        "agent() was not started: an earlier call hit a limit (rate limited).",
-        "agent() was not started: an earlier call hit a limit (rate limited).",
-        "agent() was not started: an earlier call hit a limit (rate limited).",
-        "llm() was not started: an earlier call hit a limit (rate limited).",
+        "agent() n'a pas démarré : un appel précédent a atteint une limite (rate limited).",
+        "agent() n'a pas démarré : un appel précédent a atteint une limite (rate limited).",
+        "agent() n'a pas démarré : un appel précédent a atteint une limite (rate limited).",
+        "llm() n'a pas démarré : un appel précédent a atteint une limite (rate limited).",
       ],
     })
   })
@@ -413,7 +413,7 @@ describe("instructions", () => {
     const full = await Effect.runPromise(CodeModeAgents.instructions(true, true)[0]!.read)
     const llmOnly = await Effect.runPromise(CodeModeAgents.instructions(true, false)[0]!.read)
     expect(typeof full === "string" && full).toContain("agent.start(")
-    expect(typeof full === "string" && full).toContain("Handles close automatically when `execute` returns")
+    expect(typeof full === "string" && full).toContain("A worker belongs to the script that started it")
     expect(typeof llmOnly === "string" && llmOnly).toContain("llm(")
     expect(typeof llmOnly === "string" && llmOnly).not.toContain("agent.start(")
     expect(typeof llmOnly === "string" && llmOnly).not.toContain("await agent(")

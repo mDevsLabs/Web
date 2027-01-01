@@ -2,6 +2,7 @@
 
 import {
   BrainIcon,
+  ClockIcon,
   EyeIcon,
   InfoIcon,
   SlidersIcon,
@@ -69,10 +70,16 @@ import {
   stripModelNameParentheses,
 } from "@/lib/ai/models";
 import {
+  formatPromoEndDateFr,
+  formatPromoRemainingFr,
+  formatPromoRemainingShortFr,
+} from "@/lib/ai/promo-models-shared";
+import {
   REASONING_LEVEL_DESCRIPTIONS,
   REASONING_LEVEL_LABELS,
   type ReasoningLevel,
 } from "@/lib/ai/registry/reasoning";
+import { apiEndpoints } from "@/lib/client/api-endpoints";
 import { cn } from "@/lib/utils";
 
 export {
@@ -94,6 +101,10 @@ const ENDPOINTS: Record<ModelSelectorSource, string> = MODEL_CATALOG_ENDPOINTS;
 type ModelSelectorCompactProps = {
   selectedModelId: string;
   onModelChange?: (modelId: string) => void;
+  /** Niveau de réflexion actif dans la session courante (prioritaire sur `user_preferences`). */
+  reasoningLevel?: ReasoningLevel | null;
+  /** Notifié immédiatement lorsque l'utilisateur choisit un effort dans le sélecteur. */
+  onReasoningLevelChange?: (level: ReasoningLevel) => void;
   source?: ModelSelectorSource;
   models?: SharedModel[];
   fallbackModels?: SharedModel[];
@@ -118,6 +129,10 @@ type ModelSelectorCompactProps = {
   disabled?: boolean;
   /** Identifiant HTML du déclencheur pour associer un <label htmlFor>. */
   id?: string;
+  /** Classes additionnelles appliquées au bouton déclencheur. */
+  triggerClassName?: string;
+  /** Classes additionnelles appliquées au popover (ex. `dark` dans Vibe). */
+  popoverClassName?: string;
 };
 
 const DEFAULT_EMPTY_LABEL = "Par défaut / Automatique";
@@ -185,6 +200,11 @@ function ModelDetailsPanel({
             <span className="font-semibold text-foreground text-[13px] leading-tight">
               {model.name}
             </span>
+            {model.promo ? (
+              <span className="text-[10px] bg-warning/10 text-warning border border-warning/20 font-semibold px-1.5 py-0.5 rounded">
+                {model.promo.badgeLabel || "Promo"}
+              </span>
+            ) : null}
             {model.isFree ? (
               <span className="text-[10px] bg-success/10 text-success font-semibold px-1.5 py-0.5 rounded">
                 Gratuit
@@ -197,6 +217,23 @@ function ModelDetailsPanel({
           </span>
         </div>
       </div>
+
+      {model.promo ? (
+        <div className="surface-muted flex items-start gap-2 rounded-lg px-2.5 py-2 text-[11px]">
+          <ClockIcon className="size-3.5 shrink-0 text-warning mt-0.5" />
+          <div className="flex flex-col gap-0.5 min-w-0">
+            <span className="font-medium text-foreground">
+              Offre temporaire · {formatPromoRemainingFr(model.promo.expiresAt)}
+            </span>
+            {formatPromoEndDateFr(model.promo.expiresAt) ? (
+              <span className="text-[10px] text-muted-foreground">
+                Disponible jusqu&apos;au{" "}
+                {formatPromoEndDateFr(model.promo.expiresAt)}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       {model.description ? (
         <ModelSelectorDescription className="text-[11px] leading-relaxed text-muted-foreground">
@@ -346,6 +383,19 @@ function SharedModelSelectorOption({
         <ModelSelectorLogo className="mr-2" provider={logoProvider} />
         <div className="flex items-center gap-1.5 min-w-0 pr-2">
           <ModelSelectorName>{model.name}</ModelSelectorName>
+          {model.promo ? (
+            <span
+              className="inline-flex items-center gap-1 text-[10px] bg-warning/10 text-warning border border-warning/20 font-semibold px-1.5 py-0.5 rounded shrink-0"
+              title={`Offre temporaire — ${formatPromoRemainingFr(model.promo.expiresAt)}`}
+            >
+              <span>{model.promo.badgeLabel || "Promo"}</span>
+              {formatPromoRemainingShortFr(model.promo.expiresAt) ? (
+                <span className="opacity-80">
+                  · {formatPromoRemainingShortFr(model.promo.expiresAt)}
+                </span>
+              ) : null}
+            </span>
+          ) : null}
           {model.isFree ? (
             <span className="text-[10px] bg-success/10 text-success font-semibold px-1.5 py-0.5 rounded shrink-0">
               Gratuit
@@ -391,6 +441,8 @@ function SharedModelSelectorOption({
 function PureModelSelectorCompact({
   selectedModelId,
   onModelChange,
+  reasoningLevel: reasoningLevelProp,
+  onReasoningLevelChange,
   source = "chat",
   models: modelsProp,
   fallbackModels,
@@ -406,6 +458,8 @@ function PureModelSelectorCompact({
   onEmptySelect,
   disabled,
   id,
+  triggerClassName,
+  popoverClassName,
 }: ModelSelectorCompactProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -421,8 +475,11 @@ function PureModelSelectorCompact({
     { dedupingInterval: 60_000, revalidateOnFocus: false }
   );
 
+  const { mutate: mutateCatalog } = useSWRConfig();
+
   const handleSelectReasoningLevel = useCallback(
     async (level: ReasoningLevel) => {
+      onReasoningLevelChange?.(level);
       try {
         const response = await fetch("/api/user/preferences", {
           body: JSON.stringify({ reasoningLevel: level }),
@@ -431,12 +488,13 @@ function PureModelSelectorCompact({
         });
         if (!response.ok) throw new Error("refus serveur");
         mutateUserPrefs({ ...userPrefs, reasoningLevel: level }, false);
+        void mutateCatalog(apiEndpoints.agentSettings());
         toast.success(`Effort de réflexion : ${REASONING_LEVEL_LABELS[level]}`);
       } catch {
         toast.error("Impossible d'enregistrer l'effort de réflexion");
       }
     },
-    [userPrefs, mutateUserPrefs]
+    [mutateCatalog, mutateUserPrefs, onReasoningLevelChange, userPrefs]
   );
 
   useEffect(() => {
@@ -450,7 +508,11 @@ function PureModelSelectorCompact({
     }
   }, []);
 
-  const { data: modelsData } = useSWR(
+  const {
+    data: modelsData,
+    error: modelsError,
+    isLoading: isModelsLoading,
+  } = useSWR(
     modelsProp ? null : modelCatalogKey(ENDPOINTS[source]),
     (url: string) => fetch(url).then((r) => r.json()),
     {
@@ -473,7 +535,6 @@ function PureModelSelectorCompact({
    * même backend filtré par le tier, un catalogue périmé d'un côté l'est
    * forcément de l'autre.
    */
-  const { mutate: mutateCatalog } = useSWRConfig();
   const handleModelChange = useCallback(
     (modelId: string) => {
       onModelChange?.(modelId);
@@ -518,22 +579,36 @@ function PureModelSelectorCompact({
   const matchedModel = isLegacyBatchSelection
     ? undefined
     : models.find((m) => m.id === selectedModelId);
+  const catalogPending =
+    !modelsProp &&
+    !modelsError &&
+    isModelsLoading &&
+    !activeModelsData?.models &&
+    !activeModelsData?.data;
   const isResolvingModel = Boolean(
-    selectedModelId && !isLegacyBatchSelection && !matchedModel
+    selectedModelId &&
+      !isLegacyBatchSelection &&
+      !matchedModel &&
+      catalogPending
   );
 
   const selectedModel =
     matchedModel ??
-    ((!selectedModelId || isLegacyBatchSelection) && fallbackToFirst
+    ((!selectedModelId || isLegacyBatchSelection || !isResolvingModel) &&
+    fallbackToFirst
       ? (models.find((m) => m.id === DEFAULT_CHAT_MODEL) ?? models[0])
       : undefined);
   const provider = selectedModel ? resolveProviderKey(selectedModel) : null;
   const isEmptySelection = allowEmpty && !selectedModelId;
+  const unresolvedFallbackLabel = selectedModelId
+    ? stripModelNameParentheses(selectedModelId.split("/").pop() || placeholder)
+    : placeholder;
   const triggerLabel = isEmptySelection
     ? emptyLabel
     : isResolvingModel
       ? "Chargement..."
-      : selectedModel?.name || placeholder;
+      : selectedModel?.name ||
+        (allowEmpty && !matchedModel ? emptyLabel : unresolvedFallbackLabel);
 
   // Filtrage intelligent insensible aux accents et à la casse
   const filteredModels = useMemo(() => {
@@ -560,13 +635,20 @@ function PureModelSelectorCompact({
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
+      const promoBadge = m.promo
+        ? `${m.promo.badgeLabel || "promo"} promo temporaire`
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+        : "";
 
       return (
         name.includes(q) ||
         id.includes(q) ||
         desc.includes(q) ||
         provKey.includes(q) ||
-        provName.includes(q)
+        provName.includes(q) ||
+        promoBadge.includes(q)
       );
     });
   }, [models, search]);
@@ -590,7 +672,10 @@ function PureModelSelectorCompact({
       <ModelSelectorTrigger asChild>
         {variant === "compact" ? (
           <Button
-            className="h-11 max-w-[min(220px,calc(100vw-9rem))] justify-between gap-1.5 rounded-lg px-2 text-[12px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer touch-manipulation sm:h-7 sm:max-w-[220px]"
+            className={cn(
+              "h-11 max-w-[min(220px,calc(100vw-9rem))] justify-between gap-1.5 rounded-lg px-2 text-[12px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer touch-manipulation sm:h-7 sm:max-w-[220px]",
+              triggerClassName
+            )}
             data-testid="model-selector"
             disabled={disabled}
             id={id}
@@ -607,7 +692,10 @@ function PureModelSelectorCompact({
           </Button>
         ) : (
           <Button
-            className="h-9 w-full justify-between gap-2 rounded-lg border border-border/60 bg-background px-3 text-[13px] font-normal text-foreground hover:bg-muted/50 cursor-pointer"
+            className={cn(
+              "h-9 w-full justify-between gap-2 rounded-lg border border-border/60 bg-background px-3 text-[13px] font-normal text-foreground hover:bg-muted/50 cursor-pointer",
+              triggerClassName
+            )}
             data-testid="model-selector"
             disabled={disabled}
             id={id}
@@ -628,7 +716,10 @@ function PureModelSelectorCompact({
       </ModelSelectorTrigger>
       <ModelSelectorContent
         align={variant === "compact" ? "end" : "start"}
-        className="model-selector-popover w-auto max-w-[calc(100vw-1rem)] overflow-hidden p-0"
+        className={cn(
+          "model-selector-popover w-auto max-w-[calc(100vw-1rem)] overflow-hidden p-0",
+          popoverClassName
+        )}
         collisionPadding={12}
         commandDefaultValue={selectedModel?.id}
         shouldFilter={false}
@@ -695,7 +786,7 @@ function PureModelSelectorCompact({
                         currentReasoningLevel={displayedReasoningLevel(
                           model,
                           capabilities?.[model.id],
-                          userPrefs?.reasoningLevel
+                          reasoningLevelProp ?? userPrefs?.reasoningLevel
                         )}
                         focusInputAfterSelect={focusInputAfterSelect}
                         isMobileExpanded={mobileExpandedModelId === model.id}
@@ -728,7 +819,7 @@ function PureModelSelectorCompact({
                 currentReasoningLevel={displayedReasoningLevel(
                   activeModel,
                   capabilities?.[activeModel.id],
-                  userPrefs?.reasoningLevel
+                  reasoningLevelProp ?? userPrefs?.reasoningLevel
                 )}
                 model={activeModel}
                 onSelectReasoningLevel={handleSelectReasoningLevel}

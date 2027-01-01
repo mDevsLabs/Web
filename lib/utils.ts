@@ -81,25 +81,39 @@ export async function fetchWithErrorHandlers(
 }
 
 export function generateUUID(): string {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0;
-    const v = c === 'x' ? r : (r & 0x3) | 0x8;
-    return v.toString(16);
-  });
+  // BUG-79 : utiliser CSPRNG (`crypto.randomUUID` / `crypto.getRandomValues`)
+  // plutôt que `Math.random()`.
+  const cryptoObj = globalThis.crypto;
+  if (cryptoObj && typeof cryptoObj.randomUUID === "function") {
+    return cryptoObj.randomUUID();
+  }
+  if (cryptoObj && typeof cryptoObj.getRandomValues === "function") {
+    const bytes = new Uint8Array(16);
+    cryptoObj.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(
+      ""
+    );
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+  throw new Error("Générateur cryptographique indisponible.");
 }
 
 export function getDocumentTimestampByIndex(
   documents: Document[],
   index: number,
 ) {
-  if (!documents) { return new Date(); }
-  if (index > documents.length) { return new Date(); }
+  if (!documents || index < 0 || index >= documents.length) { return new Date(); }
+  const doc = documents[index];
+  if (!doc) { return new Date(); }
 
-  return documents[index].createdAt;
+  return doc.createdAt;
 }
 
 export function sanitizeText(text: string) {
-  return text.replace('<has_function_call>', '');
+  // BUG-80 : retirer toutes les occurrences, pas seulement la première.
+  return text.replaceAll("<has_function_call>", "");
 }
 
 export function convertToUIMessages(messages: DBMessage[]): ChatMessage[] {

@@ -1,7 +1,7 @@
 import { createData } from "@mdevs/mai-client/solid"
-import { withMediaRefs, type LocationRef } from "@mdevs/mai-client"
+import { withMediaRefs, type LocationRef, type SessionInfo } from "@mdevs/mai-client"
 import type { Plugin } from "@mdevs/mai-plugin/tui"
-import { createEffect, on } from "solid-js"
+import { createEffect, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createSimpleContext } from "./helper"
 import { useClient } from "./client"
@@ -39,6 +39,15 @@ export const {
         { defer: true },
       ),
     )
+    // /btw is experimental. Keep its parent links separate from ordinary Session.Info.
+    // Create/list already tell us the parent. A direct link to a fork needs one lookup.
+    const [sides, setSides] = createStore<Record<string, string | null | undefined>>({})
+    onCleanup(
+      client.event.on("session.forked", (event) => {
+        setSides(event.data.sessionID, event.metadata?.sideThread === true ? event.data.parentID : null)
+      }),
+    )
+    onCleanup(client.event.on("session.deleted", (event) => setSides(event.data.sessionID, undefined)))
     data satisfies Plugin.Context["data"]
     const [generatingTitles, setGeneratingTitles] = createStore<Record<string, boolean | undefined>>({})
     return {
@@ -52,6 +61,16 @@ export const {
       },
       session: {
         ...data.session,
+        sideParent: (id: string) => sides[id] ?? undefined,
+        async syncSideParent(sessionID: string) {
+          if (!data.session.get(sessionID)?.fork || sides[sessionID] !== undefined) return
+          const metadata = await client.api.experimental.session.side.metadata({ sessionID })
+          setSides(sessionID, metadata?.mainSessionID ?? null)
+        },
+        rememberSide(parent: string, thread: SessionInfo) {
+          setSides(thread.id, parent)
+          data.session.remember(thread)
+        },
         title: {
           pending: (sessionID: string) => generatingTitles[sessionID] === true,
           async generate(sessionID: string) {

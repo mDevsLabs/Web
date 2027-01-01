@@ -8,8 +8,13 @@
  */
 
 import { AlertTriangleIcon as AlertTriangle } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives/button";
+import { ConfirmDialog as MdevsConfirmDialog } from "@mdevs/ui/primitives/confirm-dialog";
+import { Dialog } from "@mdevs/ui/primitives/dialog";
+import { Input } from "@mdevs/ui/primitives/input";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useVibePortalContainer } from "@/components/vibe/common/portal-container";
 
 export interface ConfirmDialogInput {
   initialValue?: string;
@@ -43,6 +48,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 }) => {
   const [value, setValue] = useState(input?.initialValue || "");
   const inputRef = useRef<HTMLInputElement>(null);
+  const portalContainer = useVibePortalContainer();
 
   useEffect(() => {
     if (open) setValue(input?.initialValue || "");
@@ -52,83 +58,86 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     if (open && input) setTimeout(() => inputRef.current?.focus(), 30);
   }, [open, input]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCancel();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, onCancel]);
+  if (!input) {
+    return (
+      <MdevsConfirmDialog
+        cancelLabel={cancelLabel}
+        className="w-full max-w-sm vibe-chat-modal-content rounded-3xl p-5 text-zinc-900 vibe-dark:text-white"
+        confirmLabel={confirmLabel}
+        container={portalContainer}
+        description={message || ""}
+        onConfirm={() => onConfirm(undefined)}
+        onOpenChange={(next) => {
+          if (!next) onCancel();
+        }}
+        open={open}
+        title={title}
+        tone={tone === "danger" ? "destructive" : "default"}
+      />
+    );
+  }
 
-  if (!open) return null;
-
-  const disabled = Boolean(input) && !value.trim();
+  const disabled = !value.trim();
 
   return (
-    <div
-      className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn"
-      onClick={onCancel}
-    >
-      <div
-        className="w-full max-w-sm vibe-chat-modal-content rounded-3xl p-5 space-y-3 animate-scaleUp text-zinc-900 vibe-dark:text-white"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center gap-2">
-          {tone === "danger" && (
-            <AlertTriangle className="w-4 h-4 text-red-500 shrink-0" />
-          )}
-          <h3 className="text-sm font-bold">{title}</h3>
-        </div>
-        {message && (
-          <p className="text-[11px] text-zinc-600 vibe-dark:text-zinc-400 leading-relaxed">
-            {message}
-          </p>
-        )}
-        {input && (
-          <input
-            className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
-            maxLength={input.maxLength}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                if (!disabled) onConfirm(value);
-              }
-              if (e.key === "Escape") {
-                e.preventDefault();
-                onCancel();
-              }
-            }}
-            placeholder={input.placeholder}
-            ref={inputRef}
-            type={input.type || "text"}
-            value={value}
-          />
-        )}
+    <Dialog
+      className="w-full max-w-sm vibe-chat-modal-content rounded-3xl p-5 text-zinc-900 vibe-dark:text-white"
+      container={portalContainer}
+      description={message}
+      footer={
         <div className="flex justify-end gap-2">
-          <button
+          <Button
             className="vibe-chat-modal-btn py-2 px-4 text-[11px] font-semibold"
             onClick={onCancel}
-            type="button"
+            size="sm"
+            variant="ghost"
           >
             {cancelLabel}
-          </button>
-          <button
+          </Button>
+          <Button
             className="vibe-chat-accent-btn py-2 px-4 text-[11px] font-bold disabled:opacity-40"
             disabled={disabled}
-            onClick={() => onConfirm(input ? value : undefined)}
+            onClick={() => onConfirm(value)}
+            size="sm"
             style={{
               backgroundColor:
                 tone === "danger" ? "#ef4444" : "var(--vibe-accent, #ffffff)",
             }}
-            type="button"
           >
             {confirmLabel}
-          </button>
+          </Button>
         </div>
+      }
+      onOpenChange={(next) => {
+        if (!next) onCancel();
+      }}
+      open={open}
+      title={title}
+    >
+      <div className="space-y-3">
+        {tone === "danger" && (
+          <div className="flex items-center gap-1.5 text-[11px] text-red-500">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+            <span>Action sensible</span>
+          </div>
+        )}
+        <Input
+          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
+          maxLength={input.maxLength}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (!disabled) onConfirm(value);
+            }
+          }}
+          placeholder={input.placeholder}
+          ref={inputRef}
+          type={input.type || "text"}
+          value={value}
+        />
       </div>
-    </div>
+    </Dialog>
   );
 };
 

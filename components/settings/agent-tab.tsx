@@ -13,10 +13,12 @@ import {
   HistoryIcon,
   HomeIcon,
   Loader2Icon,
+  MonitorIcon,
   ShieldCheckIcon,
   SparklesIcon,
   WrenchIcon,
 } from "@mdevs/icons";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { AgentActivityPanel } from "@/components/agent/agent-activity-panel";
 import { AgentScheduleHistoryPanel } from "@/components/agent/agent-schedule-history-panel";
@@ -24,6 +26,7 @@ import { AgentChannelNotice } from "@/components/agent/alpha-badge";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { OptionSelector } from "@/components/settings/option-selector";
 import { useAgentSettings } from "@/hooks/use-agent-settings";
+import { useMayDisplayName } from "@/hooks/use-may-display-name";
 import { useProjects } from "@/hooks/use-projects";
 import { resolveReasoningOptions } from "@/lib/agent/reasoning-options";
 import { AGENT_FAMILY_LABELS } from "@/lib/agent/tools/selector/families";
@@ -103,6 +106,7 @@ function Section({
 }
 
 export function AgentTab() {
+  const assistantName = useMayDisplayName();
   const { data, isLoading, update } = useAgentSettings();
   const { projects } = useProjects();
 
@@ -242,8 +246,8 @@ export function AgentTab() {
           )
         ) : (
           <p className="rounded-xl border border-border/50 bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-            Le réglage de la réflexion est désactivé côté serveur pour
-            l'instant. Aucun effort n'est transmis au modèle.
+            Le réglage de la réflexion est indisponible pour le moment. Aucun
+            effort n'est transmis au modèle.
           </p>
         )}
       </Section>
@@ -533,7 +537,7 @@ export function AgentTab() {
       </Section>
 
       <Section
-        description="Ce que votre compte peut réellement utiliser. Une pastille verte signale une fonction active, une pastille grise une fonction indisponible — pour votre forfait, ou parce qu'elle est éteinte côté serveur. Ces pastilles sont une lecture, pas un réglage : pour choisir ce qu'Agent peut employer, utilisez « Outils » ci-dessus."
+        description="Ce que votre compte peut réellement utiliser. Une pastille verte signale une fonction active, une pastille grise une fonction indisponible pour votre forfait ou pour le moment. Ces pastilles sont une lecture, pas un réglage : pour choisir ce qu'Agent peut employer, utilisez « Outils » ci-dessus."
         icon={SparklesIcon}
         title="Disponibilité"
       >
@@ -565,6 +569,19 @@ export function AgentTab() {
           ))}
         </div>
         <AgentChannelNotice className="pt-1" />
+        <div className="surface-muted mt-2 flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
+          <span className="inline-flex items-center gap-2 text-muted-foreground">
+            <MonitorIcon className="size-3.5 text-foreground" />
+            Machine virtuelle partagée ({assistantName}, Agent et Plan) : 1 Go /
+            7 jours.
+          </span>
+          <Link
+            className="font-medium text-foreground underline underline-offset-2"
+            href="/settings?tab=computer"
+          >
+            Gérer la machine virtuelle
+          </Link>
+        </div>
       </Section>
 
       {flags["agent.activity"] || flags["agent.scheduleHistory"] ? (

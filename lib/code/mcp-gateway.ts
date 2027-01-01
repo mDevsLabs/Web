@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Tool } from "ai";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   getMcpServerById,
   getUserMcpPrefs,
@@ -11,6 +12,7 @@ import {
 import { getPluginInstallationsByUserId } from "@/lib/db/queries/planning";
 import { createIntegrationSecretResolver } from "@/lib/integrations/tokens";
 import { mcpServerToConfig } from "@/lib/mcp/chat-tools";
+import { isTrustedMcpServer } from "@/lib/mcp/classifier";
 import {
   callMcpTool,
   fetchMcpTools,
@@ -28,12 +30,34 @@ import {
   mergeMcpSecrets,
 } from "@/lib/mcp/secrets-config";
 import type { McpServerConfig, McpToolDefinition } from "@/lib/mcp/types";
+import { resolvePluginId } from "@/lib/plugins/core/catalog";
 import { createPluginTools } from "@/lib/plugins/core/server";
 import { customPluginChatTools } from "@/lib/plugins/core/user-plugin-tools";
 
 const PLUGIN_TARGET_PREFIX = "plugin-";
 const SERVER_TARGET_PREFIX = "server-";
-const DEFAULT_PROTOCOL_VERSION = "2025-03-26";
+export type CodeGatewayMode = "agent" | "plan";
+
+export function parseCodeGatewayMode(
+  raw: string | null | undefined
+): CodeGatewayMode {
+  return raw?.trim().toLowerCase() === "plan" ? "plan" : "agent";
+}
+
+function isMcpToolAllowedInPlan(
+  tool: McpToolDefinition,
+  config: McpServerConfig
+): boolean {
+  return (
+    isTrustedMcpServer({
+      id: config.id,
+      transport: config.transport,
+      url: config.url,
+    }) &&
+    tool.annotations?.readOnlyHint === true &&
+    tool.annotations?.destructiveHint !== true
+  );
+}
 const EMPTY_OBJECT_SCHEMA = {
   additionalProperties: true,
   properties: {},
@@ -151,21 +175,36 @@ function formatToolCallResult(raw: unknown): {
   return base;
 }
 
+const DEFAULT_PROTOCOL_VERSION = "2025-03-26";
+
 async function resolvePluginToolsForUser(
   userId: string,
-  pluginId?: string
+  pluginId?: string,
+  mode: CodeGatewayMode = "agent"
 ): Promise<Record<string, Tool>> {
+  const targetCanonicalId = pluginId ? resolvePluginId(pluginId) : undefined;
   const installations = await getPluginInstallationsByUserId({ userId });
-  const enabledPluginIds = installations
-    .filter((row) => row.isEnabled && (!pluginId || row.pluginId === pluginId))
-    .map((row) => row.pluginId);
+  const enabledPluginIds = [
+    ...new Set(
+      installations
+        .filter(
+          (row) =>
+            row.isEnabled &&
+            (!targetCanonicalId ||
+              resolvePluginId(row.pluginId) === targetCanonicalId)
+        )
+        .map((row) => resolvePluginId(row.pluginId))
+    ),
+  ];
 
   const secretResolver = createIntegrationSecretResolver({ userId });
   const builtinTools =
     enabledPluginIds.length > 0
       ? createPluginTools(
           {
-            channel: "agent",
+            // En mode Plan, le canal `chat` impose la lecture seule sur tous
+            // les plugins natifs (aucun outil `effect: "write"` instancié).
+            channel: mode === "plan" ? "chat" : "agent",
             secretResolver,
             userId,
           },
@@ -197,9 +236,10 @@ async function resolvePluginToolsForUser(
 
 async function listPluginMcpTools(
   userId: string,
-  pluginId?: string
+  pluginId?: string,
+  mode: CodeGatewayMode = "agent"
 ): Promise<McpListedTool[]> {
-  const tools = await resolvePluginToolsForUser(userId, pluginId);
+  const tools = await resolvePluginToolsForUser(userId, pluginId, mode);
   return Object.entries(tools)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, item]) => ({
@@ -214,15 +254,24 @@ async function listPluginMcpTools(
 
 async function callPluginMcpTool(params: {
   args: Record<string, unknown>;
+  mode?: CodeGatewayMode;
   name: string;
   pluginId?: string;
   signal?: AbortSignal;
   userId: string;
 }) {
-  const tools = await resolvePluginToolsForUser(params.userId, params.pluginId);
+  const tools = await resolvePluginToolsForUser(
+    params.userId,
+    params.pluginId,
+    params.mode ?? "agent"
+  );
   const selected = tools[params.name];
   if (!selected || typeof selected.execute !== "function") {
-    throw new Error(`Outil plugin introuvable ou non activé : ${params.name}`);
+    throw new Error(
+      params.mode === "plan"
+        ? `Outil refusé en mode Plan (lecture seule) : ${params.name}`
+        : `Outil plugin introuvable ou non activé : ${params.name}`
+    );
   }
   const output = await selected.execute(params.args as never, {
     abortSignal: params.signal ?? new AbortController().signal,
@@ -306,10 +355,15 @@ async function resolveUserMcpServerRuntime(params: {
 
 function toListedMcpTools(
   rawTools: McpToolDefinition[],
-  config: McpServerConfig
+  config: McpServerConfig,
+  mode: CodeGatewayMode = "agent"
 ): McpListedTool[] {
   return rawTools
-    .filter((tool) => isToolEnabled(config, tool.name))
+    .filter(
+      (tool) =>
+        isToolEnabled(config, tool.name) &&
+        (mode !== "plan" || isMcpToolAllowedInPlan(tool, config))
+    )
     .map((tool) => ({
       description: tool.description,
       inputSchema: toJsonSchema(tool.inputSchema),
@@ -318,13 +372,14 @@ function toListedMcpTools(
 }
 
 async function listUserMcpTools(params: {
+  mode?: CodeGatewayMode;
   serverId: string;
   userId: string;
 }): Promise<McpListedTool[]> {
   const config = await resolveUserMcpServerRuntime(params);
   try {
     const tools = await fetchMcpTools(config);
-    return toListedMcpTools(tools, config);
+    return toListedMcpTools(tools, config, params.mode ?? "agent");
   } catch (error) {
     // Repli sur le cache DB uniquement si le serveur vient de tomber passagèrement
     // et possède un instantané d'outils exploitable.
@@ -451,11 +506,12 @@ function parseSingleTarget(target: string): ParsedGatewayTarget | null {
 
 async function handleJsonRpcMessage(params: {
   message: JsonRpcRequest;
+  mode: CodeGatewayMode;
   signal?: AbortSignal;
   target: ParsedGatewayTarget;
   userId: string;
 }): Promise<Response> {
-  const { message, target, userId } = params;
+  const { message, mode, target, userId } = params;
   const id: JsonRpcId =
     typeof message.id === "string" || typeof message.id === "number"
       ? message.id
@@ -514,10 +570,14 @@ async function handleJsonRpcMessage(params: {
     try {
       const tools =
         target.kind === "plugins"
-          ? await listPluginMcpTools(userId)
+          ? await listPluginMcpTools(userId, undefined, mode)
           : target.kind === "plugin"
-            ? await listPluginMcpTools(userId, target.pluginId)
-            : await listUserMcpTools({ serverId: target.serverId, userId });
+            ? await listPluginMcpTools(userId, target.pluginId, mode)
+            : await listUserMcpTools({
+                mode,
+                serverId: target.serverId,
+                userId,
+              });
       return jsonRpcResult(id, { tools });
     } catch (error) {
       return jsonRpcError(
@@ -543,10 +603,30 @@ async function handleJsonRpcMessage(params: {
     }
 
     try {
+      if (mode === "plan" && target.kind === "server") {
+        const allowedTools = await listUserMcpTools({
+          mode: "plan",
+          serverId: target.serverId,
+          userId,
+        });
+        if (!allowedTools.some((t) => t.name === toolName)) {
+          return jsonRpcResult(id, {
+            content: [
+              {
+                text: `Outil MCP "${toolName}" refusé en mode Plan (lecture seule stricte).`,
+                type: "text",
+              },
+            ],
+            isError: true,
+          });
+        }
+      }
+
       const result =
         target.kind === "plugins"
           ? await callPluginMcpTool({
               args,
+              mode,
               name: toolName,
               signal: params.signal,
               userId,
@@ -554,6 +634,7 @@ async function handleJsonRpcMessage(params: {
           : target.kind === "plugin"
             ? await callPluginMcpTool({
                 args,
+                mode,
                 name: toolName,
                 pluginId: target.pluginId,
                 signal: params.signal,
@@ -577,7 +658,7 @@ async function handleJsonRpcMessage(params: {
   return jsonRpcError(
     id,
     -32_601,
-    `Méthode MCP non supportée : ${message.method}`
+    `Méthode MCP non prise en charge : ${message.method}`
   );
 }
 
@@ -596,12 +677,24 @@ export async function handleCodeMcpGatewayPost(params: {
     return Response.json({ error: "Cible MCP inconnue." }, { status: 404 });
   }
 
-  let body: unknown;
-  try {
-    body = await params.request.json();
-  } catch {
-    return jsonRpcError(null, -32_700, "Corps JSON invalide.", 400);
+  // SEC-35 : lecture JSON bornée avant matérialisation (anti-DoS).
+  const bodyResult = await readBoundedJsonBody(
+    params.request,
+    BODY_LIMITS.IMPORT_OR_WEBHOOK
+  );
+  if (!bodyResult.ok) {
+    return jsonRpcError(
+      null,
+      -32_700,
+      "Corps JSON invalide ou trop volumineux.",
+      bodyResult.response.status
+    );
   }
+  const body: unknown = bodyResult.data;
+
+  const mode = parseCodeGatewayMode(
+    new URL(params.request.url).searchParams.get("mode")
+  );
 
   if (Array.isArray(body)) {
     const responses = await Promise.all(
@@ -615,6 +708,7 @@ export async function handleCodeMcpGatewayPost(params: {
         }
         const res = await handleJsonRpcMessage({
           message: item as JsonRpcRequest,
+          mode,
           signal: params.request.signal,
           target: parsedTarget,
           userId: params.userId,
@@ -638,6 +732,7 @@ export async function handleCodeMcpGatewayPost(params: {
 
   return handleJsonRpcMessage({
     message: body as JsonRpcRequest,
+    mode,
     signal: params.request.signal,
     target: parsedTarget,
     userId: params.userId,

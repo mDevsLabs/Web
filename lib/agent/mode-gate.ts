@@ -16,10 +16,17 @@ import { type AgentMode, isAgentMode } from "@/lib/agent/channel";
 export type ChatExperience =
   | { status: "chat" }
   | { status: "agent" }
+  | { status: "plan" }
+  | { status: "may" }
   | { reason: "disabled" | "plan"; status: "blocked" };
 
 export type ChatExperienceInput = {
   agentEnabled: boolean;
+  /** Conservé pour compatibilité des appelants : sur Web comme sur Desktop,
+   *  le forfait Free n'a droit qu'au mode Chat (Agent, Plan et May bloqués). */
+  isDesktop?: boolean;
+  /** Feature flag May pour le compte courant (null = non encore chargé). */
+  mayEnabled?: boolean | null;
   mode: string;
   /** tier connu uniquement s'il est chargé ; `null` = chargement / échec. */
   tier: string | null;
@@ -36,11 +43,7 @@ export function isTierKnownFree(tier: string | null | undefined): boolean {
 export function resolveChatExperience(
   input: ChatExperienceInput
 ): ChatExperience {
-  const { agentEnabled, mode, tier } = input;
-
-  if (!agentEnabled) {
-    return { reason: "disabled", status: "blocked" };
-  }
+  const { agentEnabled, mayEnabled = null, mode, tier } = input;
 
   // Mode demandé par l'utilisateur, borné aux valeurs connues. Un stockage
   // corrompu retombe sur « chat » sans jamais lever.
@@ -50,12 +53,32 @@ export function resolveChatExperience(
     return { status: "chat" };
   }
 
-  // mode === "agent" : autorisé tant que le tier n'est pas CONNU comme free.
-  // Un tier inconnu (chargement, échec réseau, valeur exotique) laisse passer :
-  // le serveur tranche à la requête.
+  // Mode May : réservé aux forfaits payants Plus/Pro/Max sur toutes les
+  // plateformes (aucune exception Desktop Free) et protégé par feature flag.
+  if (requestedMode === "may") {
+    if (isTierKnownFree(tier)) {
+      return { reason: "plan", status: "blocked" };
+    }
+    if (mayEnabled === false) {
+      return { reason: "disabled", status: "blocked" };
+    }
+    return { status: "may" };
+  }
+
+  if (!agentEnabled) {
+    return { reason: "disabled", status: "blocked" };
+  }
+
+  // Le forfait Free n'a droit qu'au mode Chat : Agent et Plan exigent Plus,
+  // Pro ou Max sur toutes les surfaces (Web et Desktop).
   if (isTierKnownFree(tier)) {
     return { reason: "plan", status: "blocked" };
   }
+
+  if (requestedMode === "plan") {
+    return { status: "plan" };
+  }
+
   return { status: "agent" };
 }
 

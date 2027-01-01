@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>mAI — Panneau d'Administration</title>
+    <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --bg-muted: #fafafa;
+      --surface: #ffffff;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #09090b;
+      --ink-muted: #52525b;
+      --ink-subtle: #71717a;
+      --accent: #09090b;
+      --accent-ink: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #dc2626;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans:
+        Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg-muted);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition:
+        background 0.15s ease,
+        opacity 0.15s ease;
+    }
+    button:hover {
+      background: var(--bg-muted);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    button.primary:hover {
+      opacity: 0.88;
+      background: var(--accent);
+    }
+    button.danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .card + .card {
+      margin-top: 16px;
+    }
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+    }
+    .stat-value {
+      margin-top: 6px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .stat-meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+    }
+    code,
+    .mono {
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--ink);
+    }
+    .badge.ok {
+      color: var(--success);
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+    }
+    .badge.warn {
+      color: var(--warning);
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+    .badge.err {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    input,
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    input:focus,
+    select:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+    .notice {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .notice.show {
+      display: block;
+    }
+    .notice.ok {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+      color: var(--success);
+    }
+    .notice.err {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: var(--danger);
+    }
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <span class="brand-mark">mAI</span>
+          <div>
+            <h1>Administration mAI</h1>
+            <p class="subtitle">
+              Console locale Noir &amp; Blanc · 127.0.0.1 · bun admin
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" type="button">Actualiser</button>
+          <button class="danger" id="quitBtn" type="button">
+            Fermer le serveur
+          </button>
+        </div>
+      </header>
+
+      <div class="notice" id="statusNotice" role="status"></div>
+
+      <nav aria-label="Sections d'administration" class="tabs">
+        <button
+          aria-selected="true"
+          class="tab-btn"
+          data-tab="overview"
+          type="button"
+        >
+          Vue d'ensemble
+        </button>
+        <button
+          aria-selected="false"
+          class="tab-btn"
+          data-tab="codes"
+          type="button"
+        >
+          Codes d'abonnement
+        </button>
+        <button
+          aria-selected="false"
+          class="tab-btn"
+          data-tab="quotas"
+          type="button"
+        >
+          Quotas
+        </button>
+        <button
+          aria-selected="false"
+          class="tab-btn"
+          data-tab="maintenance"
+          type="button"
+        >
+          Maintenance
+        </button>
+      </nav>
+
+      <section class="panel active" id="panel-overview">
+        <div class="grid" id="metricsGrid"></div>
+        <div class="card">
+          <h2 class="section-title">Répartition des comptes par forfait</h2>
+          <p class="section-desc">
+            Données lues directement depuis PostgreSQL Neon.
+          </p>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Forfait</th>
+                  <th>Comptes</th>
+                  <th>Bloqués</th>
+                </tr>
+              </thead>
+              <tbody id="tiersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-codes">
+        <div class="card">
+          <h2 class="section-title">Générer un code d'abonnement</h2>
+          <p class="section-desc">
+            Utilisable dans la section « Moyen de paiement : Code » de la page
+            Pricing.
+          </p>
+          <form id="createCodeForm">
+            <div class="form-row">
+              <div>
+                <label for="codeTier">Forfait</label>
+                <select id="codeTier" name="tier">
+                  <option value="Plus">Plus (4,99 € / 5,49 $)</option>
+                  <option selected value="Pro">Pro (14,99 € / 15,99 $)</option>
+                  <option value="Max">Max (29,99 € / 31,99 $)</option>
+                </select>
+              </div>
+              <div>
+                <label for="codeCustom">Code personnalisé (optionnel)</label>
+                <input
+                  id="codeCustom"
+                  maxlength="50"
+                  name="code"
+                  placeholder="Auto (MAI-PRO-...)"
+                >
+              </div>
+              <div>
+                <label for="codeMaxUses">Utilisations max (0 = illimité)</label>
+                <input
+                  id="codeMaxUses"
+                  min="0"
+                  name="maxUses"
+                  type="number"
+                  value="1"
+                >
+              </div>
+              <div>
+                <button class="primary" type="submit">Créer le code</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Derniers codes enregistrés</h2>
+          <p class="section-desc">Codes d'activation et état courant.</p>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Forfait</th>
+                  <th>Usages</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="codesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-quotas">
+        <div class="card">
+          <h2 class="section-title">Réinitialisation manuelle des quotas</h2>
+          <p class="section-desc">
+            Déclenche la remise à zéro des compteurs sans notification e-mail
+            forcée.
+          </p>
+          <div class="header-actions">
+            <button data-reset="api" type="button">
+              Réinitialiser Quotas API
+            </button>
+            <button data-reset="mai" type="button">
+              Réinitialiser Tokens mAI
+            </button>
+            <button data-reset="images" type="button">
+              Réinitialiser Images
+            </button>
+            <button data-reset="audio" type="button">
+              Réinitialiser Audio
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-maintenance">
+        <div class="card">
+          <h2 class="section-title">Fenêtres de maintenance</h2>
+          <p class="section-desc">
+            État des opérations enregistrées dans MaintenanceWindow.
+          </p>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Début</th>
+                  <th>Fin</th>
+                  <th>Statut</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="maintenanceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2027 mAI — Administration Plateforme</span>
+        <span class="mono" id="versionTag">v—</span>
+      </footer>
+    </div>
+
+    <script>
+    "use strict";
+    const ADMIN_TOKEN = "__ADMIN_TOKEN__";
+
+    function showNotice(message, kind = "ok") {
+      const el = document.getElementById("statusNotice");
+      el.textContent = message;
+      el.className = `notice show ${kind}`;
+    }
+
+    async function api(path, options = {}) {
+      const headers = new Headers(options.headers || {});
+      headers.set("X-Admin-Token", ADMIN_TOKEN);
+      if (options.body) headers.set("Content-Type", "application/json");
+      const res = await fetch(path, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) {
+        throw new Error(data.error || `Erreur requête ${res.status}`);
+      }
+      return data;
+    }
+
+    function cell(text, className) {
+      const td = document.createElement("td");
+      td.textContent = text;
+      if (className) td.className = className;
+      return td;
+    }
+
+    function badge(text, variant = "") {
+      const span = document.createElement("span");
+      span.className = `badge ${variant}`;
+      span.textContent = text;
+      return span;
+    }
+
+    function renderOverview(data) {
+      const grid = document.getElementById("metricsGrid");
+      grid.replaceChildren();
+      const cards = [
+        {
+          label: "Utilisateurs",
+          value: String(data.stats.totalUsers),
+          meta: `${data.stats.blockedUsers} bloqué(s)`,
+        },
+        {
+          label: "Codes actifs",
+          value: String(data.stats.activeCodes),
+          meta: `${data.codes.length} récent(s)`,
+        },
+        {
+          label: "Modèles catalogue",
+          value: String(data.stats.modelsCount),
+          meta: "OpenRouter / CometAPI",
+        },
+        {
+          label: "Maintenances actives",
+          value: String(data.stats.activeMaintenance),
+          meta: "Fenêtres planifiées/actives",
+        },
+      ];
+      for (const item of cards) {
+        const div = document.createElement("div");
+        div.className = "card";
+        const l = document.createElement("div");
+        l.className = "stat-label";
+        l.textContent = item.label;
+        const v = document.createElement("div");
+        v.className = "stat-value";
+        v.textContent = item.value;
+        const m = document.createElement("div");
+        m.className = "stat-meta";
+        m.textContent = item.meta;
+        div.append(l, v, m);
+        grid.appendChild(div);
+      }
+
+      const tiersBody = document.getElementById("tiersBody");
+      tiersBody.replaceChildren();
+      for (const row of data.tiers) {
+        const tr = document.createElement("tr");
+        tr.append(
+          cell(row.tier || "Free"),
+          cell(String(row.count)),
+          cell(String(row.blocked || 0))
+        );
+        tiersBody.appendChild(tr);
+      }
+
+      const codesBody = document.getElementById("codesBody");
+      codesBody.replaceChildren();
+      for (const codeRow of data.codes) {
+        const tr = document.createElement("tr");
+        const uses =
+          Number(codeRow.max_uses) > 0
+            ? `${codeRow.uses_count} / ${codeRow.max_uses}`
+            : `${codeRow.uses_count} / ∞`;
+        const statusTd = document.createElement("td");
+        statusTd.appendChild(
+          badge(
+            codeRow.is_active ? "Actif" : "Inactif",
+            codeRow.is_active ? "ok" : ""
+          )
+        );
+        tr.append(
+          cell(codeRow.code, "mono"),
+          cell(codeRow.tier),
+          cell(uses),
+          statusTd
+        );
+        codesBody.appendChild(tr);
+      }
+
+      const maintBody = document.getElementById("maintenanceBody");
+      maintBody.replaceChildren();
+      for (const m of data.maintenances) {
+        const tr = document.createElement("tr");
+        const statusTd = document.createElement("td");
+        statusTd.appendChild(
+          badge(m.isActive ? "Active" : "Terminée", m.isActive ? "warn" : "")
+        );
+        const actionTd = document.createElement("td");
+        if (m.isActive) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = "Arrêter";
+          btn.addEventListener("click", async () => {
+            try {
+              await api("/api/maintenance/stop", {
+                method: "POST",
+                body: JSON.stringify({ id: m.id }),
+              });
+              showNotice("Maintenance arrêtée.");
+              await refresh();
+            } catch (err) {
+              showNotice(err.message, "err");
+            }
+          });
+          actionTd.appendChild(btn);
+        }
+        tr.append(
+          cell(m.name),
+          cell(new Date(m.startAt).toLocaleString("fr-FR")),
+          cell(new Date(m.endAt).toLocaleString("fr-FR")),
+          statusTd,
+          actionTd
+        );
+        maintBody.appendChild(tr);
+      }
+
+      document.getElementById("versionTag").textContent =
+        `v${data.appVersion || "1.0.0"}`;
+    }
+
+    async function refresh() {
+      try {
+        const data = await api("/api/overview");
+        renderOverview(data);
+      } catch (err) {
+        showNotice(err.message, "err");
+      }
+    }
+
+    for (const btn of document.querySelectorAll(".tab-btn")) {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        for (const b of document.querySelectorAll(".tab-btn")) {
+          b.setAttribute("aria-selected", String(b === btn));
+        }
+        for (const p of document.querySelectorAll(".panel")) {
+          p.classList.toggle("active", p.id === `panel-${target}`);
+        }
+      });
+    }
+
+    document
+      .getElementById("createCodeForm")
+      .addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          const tier = document.getElementById("codeTier").value;
+          const code = document.getElementById("codeCustom").value.trim();
+          const maxUses = Number(
+            document.getElementById("codeMaxUses").value || "1"
+          );
+          const res = await api("/api/codes/create", {
+            method: "POST",
+            body: JSON.stringify({ tier, code: code || undefined, maxUses }),
+          });
+          document.getElementById("codeCustom").value = "";
+          showNotice(`Code créé : ${res.code} (${res.tier})`);
+          await refresh();
+        } catch (err) {
+          showNotice(err.message, "err");
+        }
+      });
+
+    for (const btn of document.querySelectorAll("[data-reset]")) {
+      btn.addEventListener("click", async () => {
+        const kind = btn.dataset.reset;
+        if (!confirm(`Confirmer la réinitialisation du quota : ${kind} ?`))
+          return;
+        try {
+          await api("/api/quotas/reset", {
+            method: "POST",
+            body: JSON.stringify({ kind }),
+          });
+          showNotice(`Quota ${kind} réinitialisé.`);
+        } catch (err) {
+          showNotice(err.message, "err");
+        }
+      });
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", refresh);
+    document.getElementById("quitBtn").addEventListener("click", async () => {
+      try {
+        await api("/api/quit", { method: "POST", body: "{}" });
+        showNotice("Serveur arrêté. Vous pouvez fermer cet onglet.");
+      } catch (err) {
+        showNotice(err.message, "err");
+      }
+    });
+
+    refresh();
+    </script>
+  </body>
+</html>

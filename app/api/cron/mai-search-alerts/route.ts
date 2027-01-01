@@ -4,7 +4,8 @@ import { planifierReveil } from "@/lib/cron/schedule";
 import { getRawClient } from "@/lib/db/queries/connection";
 import { createNotification } from "@/lib/db/queries/notifications";
 import {
-  listDueSearchAlerts,
+  claimDueSearchAlerts,
+  deferSearchAlert,
   pauseSearchAlertWithReason,
   recordSearchAlertRun,
 } from "@/lib/db/queries/search-alerts";
@@ -17,8 +18,6 @@ import {
 import type { MaiSearchSourceKey } from "@/lib/search/sources";
 import { executeMaiSearch } from "@/lib/search/you-client";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
-
-export const maxDuration = 120;
 
 /**
  * Exécution événementielle des veilles mAI Search échues (réveil QStash
@@ -35,12 +34,13 @@ export async function POST(request: Request) {
   }
 
   const now = new Date();
-  const dueAlerts = await listDueSearchAlerts(now, 20);
+  const dueAlerts = await claimDueSearchAlerts(now, 20);
   const sql = getRawClient();
 
   let executed = 0;
   let notified = 0;
   let paused = 0;
+  let deferred = 0;
 
   for (const alert of dueAlerts) {
     let tier = "free";
@@ -50,8 +50,26 @@ export async function POST(request: Request) {
           SELECT tier FROM users WHERE id::text = ${alert.userId}::text LIMIT 1
         `;
         tier = rows[0]?.tier ?? "free";
-      } catch {
-        tier = "free";
+      } catch (tierErr) {
+        console.warn(
+          "[cron/mai-search-alerts] Lecture forfait indisponible, veille différée:",
+          alert.id,
+          tierErr instanceof Error ? tierErr.message : tierErr
+        );
+        const retryAt = new Date(now.getTime() + 15 * 60 * 1000);
+        await deferSearchAlert({
+          id: alert.id,
+          nextRunAt: retryAt,
+          reason: "Vérification du forfait temporairement indisponible.",
+        });
+        await planifierReveil({
+          deduplicationId: `mai-search-alert-retry-${alert.id}-${retryAt.getTime()}`,
+          echeance: retryAt,
+          payload: { alertId: alert.id },
+          route: "/api/cron/mai-search-alerts",
+        });
+        deferred += 1;
+        continue;
       }
     }
 
@@ -60,20 +78,38 @@ export async function POST(request: Request) {
       userId: alert.userId,
     });
     if (quotaBlocked) {
-      await pauseSearchAlertWithReason({
-        id: alert.id,
-        reason: "Quota hebdomadaire atteint : veille mise en pause.",
-      });
-      await createNotification({
-        body: `Votre veille « ${alert.query} » a été mise en pause car votre quota hebdomadaire est atteint.`,
-        link: "/search",
-        origin: "mai",
-        sourceId: `search-alert-paused:${alert.id}:${alertDayKey(now, alert.timezone)}`,
-        title: "Veille mAI Search mise en pause",
-        type: "quota_warning",
-        userId: alert.userId,
-      });
-      paused += 1;
+      // BUG-10 : distinguer le vrai dépassement de quota (429 → pause) d'une
+      // indisponibilité DB (503 → différer sans pauser ni notifier à tort).
+      if (quotaBlocked.status === 429) {
+        await pauseSearchAlertWithReason({
+          id: alert.id,
+          reason: "Quota hebdomadaire atteint : veille mise en pause.",
+        });
+        await createNotification({
+          body: `Votre veille « ${alert.query} » a été mise en pause car votre quota hebdomadaire est atteint.`,
+          link: "/search",
+          origin: "mai",
+          sourceId: `search-alert-paused:${alert.id}:${alertDayKey(now, alert.timezone)}`,
+          title: "Veille Search mise en pause",
+          type: "quota_warning",
+          userId: alert.userId,
+        });
+        paused += 1;
+      } else {
+        const retryAt = new Date(now.getTime() + 15 * 60 * 1000);
+        await deferSearchAlert({
+          id: alert.id,
+          nextRunAt: retryAt,
+          reason: "Service de quota temporairement indisponible.",
+        });
+        await planifierReveil({
+          deduplicationId: `mai-search-alert-retry-${alert.id}-${retryAt.getTime()}`,
+          echeance: retryAt,
+          payload: { alertId: alert.id },
+          route: "/api/cron/mai-search-alerts",
+        });
+        deferred += 1;
+      }
       continue;
     }
 
@@ -142,8 +178,29 @@ export async function POST(request: Request) {
       });
       executed += 1;
     } catch (error) {
+      // Backoff sur échec de recherche (BUG-10) : évite de réessayer à chaque tick.
+      const backoffAt = new Date(now.getTime() + 60 * 60 * 1000);
+      await deferSearchAlert({
+        id: alert.id,
+        nextRunAt: backoffAt,
+        reason:
+          "Échec temporaire de la recherche, nouvelle tentative planifiée.",
+      });
+      await planifierReveil({
+        deduplicationId: `mai-search-alert-backoff-${alert.id}-${backoffAt.getTime()}`,
+        echeance: backoffAt,
+        payload: { alertId: alert.id },
+        route: "/api/cron/mai-search-alerts",
+      }).catch((wakeErr) => {
+        console.warn(
+          "[cron/mai-search-alerts] Replanification backoff échouée:",
+          alert.id,
+          wakeErr instanceof Error ? wakeErr.message : wakeErr
+        );
+      });
+      deferred += 1;
       console.warn(
-        "[cron/mai-search-alerts] Échec exécution veille",
+        "[cron/mai-search-alerts] Échec exécution veille (replanifiée +60 min)",
         alert.id,
         error instanceof Error ? error.name : "unknown"
       );
@@ -151,6 +208,7 @@ export async function POST(request: Request) {
   }
 
   return Response.json({
+    deferred,
     due: dueAlerts.length,
     executed,
     notified,

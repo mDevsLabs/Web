@@ -7,7 +7,7 @@
  *
  * Règle produit :
  * - Toute défaillance serveur, réseau, base de données ou fournisseur IA amont
- *   affiche le message unique « Nos serveurs rencontrent des difficultés ».
+ *   affiche le message unique « Le service rencontre momentanément des difficultés ».
  * - Les erreurs métier actionnables par l'utilisateur (quota atteint, forfait
  *   requis, pièce jointe non prise en charge, validation de saisie, session
  *   expirée) conservent leur message explicite.
@@ -16,7 +16,7 @@
 import { ChatbotError } from "@/lib/errors";
 
 export const MAI_SERVER_DIFFICULTIES_MESSAGE =
-  "Nos serveurs rencontrent des difficultés";
+  "Le service rencontre momentanément des difficultés";
 
 export const MODEL_SATURATED_MESSAGE =
   "Ce modèle gratuit est saturé, réessayez ou changez de modèle.";
@@ -97,7 +97,7 @@ const PRESERVED_BUSINESS_CODES = new Set([
 ]);
 
 const TECHNICAL_OR_GENERIC_PATTERNS: readonly RegExp[] = [
-  /nos serveurs rencontrent des difficult/i,
+  /nos serveurs rencontrent des difficult|le service rencontre momentanément des difficult/i,
   /failed to fetch|networkerror|load failed|fetch failed|econnrefused|etimedout|socket hang up/i,
   /\babort(?:ed|error)?\b|terminated/i,
   /openrouter|cometapi|instabox|ai_apicallerror|ai_typevalidationerror|type validation failed|jsonparseerror/i,
@@ -194,7 +194,7 @@ export function formatStreamProviderError(error?: unknown): string {
  * mAI dans Vibe, Coach dans Quizzly) :
  * - préserve les messages métier actionnables ;
  * - unifie toutes les pannes techniques/serveur/fournisseur sur
- *   « Nos serveurs rencontrent des difficultés ».
+ *   « Le service rencontre momentanément des difficultés ».
  */
 export function formatUserFacingAiError(error: unknown): string {
   const rawMessage = extractRawMessage(error);

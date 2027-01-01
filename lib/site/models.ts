@@ -1,22 +1,42 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
+import { getSiteContentManifest } from "./content-manifest";
 import { maiModelsList } from "./mai-models";
 import { type ModelInfo, modelsData } from "./models-data";
 
 export type { ModelInfo };
 export { modelsData };
 
-// À la racine Next.js, les fiches modèles vivent dans `apps/site/docs/`.
+// À la racine Next.js, les fiches modèles vivent dans `lib/content/site/`.
 // Le repli relatif au module évite au traceur Next d'embarquer `./docs/` racine.
-const rootSiteDocsDirectory = path.join(process.cwd(), "apps", "site", "docs");
-const docsDirectory = fs.existsSync(rootSiteDocsDirectory)
-  ? rootSiteDocsDirectory
-  : path.resolve(import.meta.dirname, "../../apps/site/docs");
+const docsDirectory = path.join(process.cwd(), "lib", "content", "site");
+
+// Cache mémoire de processus : les fiches modèles sont figées au build et ne
+// changent pas entre deux requêtes (évite `fs.readFileSync` répétés sur Fluid CPU).
+const readmeCache = new Map<string, string>();
+let cachedModels: ModelInfo[] | null = null;
+const cachedModelsById = new Map<string, ModelInfo>();
 
 function readReadme(modelId: string): string {
-  const readmePath = path.join(docsDirectory, modelId, "README.md");
-  if (!fs.existsSync(readmePath)) return "";
-  return fs.readFileSync(readmePath, "utf8");
+  const cached = readmeCache.get(modelId);
+  if (cached !== undefined) return cached;
+  const manifest = getSiteContentManifest();
+  if (manifest && modelId in manifest.modelReadmes) {
+    const precompiled = manifest.modelReadmes[modelId] ?? "";
+    readmeCache.set(modelId, precompiled);
+    return precompiled;
+  }
+  try {
+    const readmePath = path.join(docsDirectory, modelId, "README.md");
+    const content = fs.existsSync(readmePath)
+      ? fs.readFileSync(readmePath, "utf8")
+      : "";
+    readmeCache.set(modelId, content);
+    return content;
+  } catch {
+    readmeCache.set(modelId, "");
+    return "";
+  }
 }
 
 /**
@@ -32,20 +52,30 @@ function resolveHuggingFaceTag(model: ModelInfo): string | undefined {
 }
 
 export function getModels(): ModelInfo[] {
-  return modelsData.map((model) => ({
-    ...model,
-    huggingFaceTag: resolveHuggingFaceTag(model),
-    readmeContent: readReadme(model.id),
-  }));
+  if (cachedModels) return cachedModels;
+  cachedModels = modelsData.map((model) => {
+    const resolved: ModelInfo = {
+      ...model,
+      huggingFaceTag: resolveHuggingFaceTag(model),
+      readmeContent: readReadme(model.id),
+    };
+    cachedModelsById.set(model.id, resolved);
+    return resolved;
+  });
+  return cachedModels;
 }
 
 export function getModelById(id: string): ModelInfo | null {
+  const cached = cachedModelsById.get(id);
+  if (cached) return cached;
   const model = modelsData.find((m) => m.id === id);
   if (!model) return null;
 
-  return {
+  const resolved: ModelInfo = {
     ...model,
     huggingFaceTag: resolveHuggingFaceTag(model),
     readmeContent: readReadme(model.id),
   };
+  cachedModelsById.set(id, resolved);
+  return resolved;
 }

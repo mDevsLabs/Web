@@ -1,5 +1,5 @@
 /**
- * Alias de compatibilité public maintenu pour `GET /api/models/images`.
- * Documenté dans `docs/1-web/BACKEND_API.md` et vérifié par test de contrat.
+ * Alias de compatibilité public maintenu pour `GET /api/models/images`
+ * (protection proxy vérifiée par `tests/unit/models-public-contract.test.ts`).
  */
 export { GET } from "../images/route";

@@ -15,12 +15,14 @@ import {
   PuzzleIcon,
   SearchIcon,
   SparklesIcon,
+  UsersIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import useSWR from "swr";
 import { BotGlyph } from "@/components/agents/bot-avatar";
 import { ProjectIcon } from "@/components/chat/project-icon";
 import { SearchDialog } from "@/components/chat/search-dialog";
@@ -57,12 +59,14 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useActiveChat } from "@/hooks/use-active-chat";
+import { useAgentMode } from "@/hooks/use-agent-mode";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { useProjects } from "@/hooks/use-projects";
 import { appKeyFromPath } from "@/lib/apps/catalog";
 import type { MaiUser } from "@/lib/auth/session";
 import { pagePath } from "@/lib/client/api-endpoints";
-import { cn } from "@/lib/utils";
+import type { PageListResponse } from "@/lib/pages/types";
+import { cn, fetcher } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
 function SidebarProjects() {
@@ -73,9 +77,9 @@ function SidebarProjects() {
     return (
       <SidebarGroup className="py-1 group-data-[collapsible=icon]:hidden">
         <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-          <span>Dossiers</span>
+          <span>Projets</span>
           <Link
-            aria-label="Gérer les dossiers"
+            aria-label="Gérer les projets"
             className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
             href="/projects"
           >
@@ -94,9 +98,9 @@ function SidebarProjects() {
     return (
       <SidebarGroup className="py-1 group-data-[collapsible=icon]:hidden">
         <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-          <span>Dossiers</span>
+          <span>Projets</span>
           <Link
-            aria-label="Gérer les dossiers"
+            aria-label="Gérer les projets"
             className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
             href="/projects"
           >
@@ -109,9 +113,9 @@ function SidebarProjects() {
   return (
     <SidebarGroup className="py-1 group-data-[collapsible=icon]:hidden">
       <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-        <span>Dossiers</span>
+        <span>Projets</span>
         <Link
-          aria-label="Gérer les dossiers"
+          aria-label="Gérer les projets"
           className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
           href="/projects"
         >
@@ -120,23 +124,94 @@ function SidebarProjects() {
       </div>
       <SidebarGroupContent>
         <SidebarMenu>
-          {projects.map((p) => (
+          {projects.map((p) => {
+            const totalItems = (p.chatCount ?? 0) + (p.pageCount ?? 0);
+            const isShared = (p.memberCount ?? 1) > 1 || p.role !== "owner";
+            return (
+              <SidebarMenuItem key={p.id}>
+                <SidebarMenuButton
+                  asChild
+                  className="h-7 rounded-lg text-[13px] text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                  tooltip={`${p.name} (${p.chatCount ?? 0} discussions, ${p.pageCount ?? 0} pages)`}
+                >
+                  <Link href={`/projects/${p.id}`}>
+                    <ProjectIcon
+                      className="size-3.5 shrink-0"
+                      name={p.icon}
+                      style={{ color: p.color }}
+                    />
+                    <span className="truncate">{p.name}</span>
+                    {isShared ? (
+                      <UsersIcon className="size-3 shrink-0 text-muted-foreground/70" />
+                    ) : null}
+                    <span className="ml-auto text-[11px] text-muted-foreground">
+                      {totalItems}
+                    </span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            );
+          })}
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              className="h-7 rounded-lg text-[12px] text-muted-foreground hover:text-foreground"
+            >
+              <Link
+                className="flex items-center gap-1.5 justify-between"
+                href="/projects"
+              >
+                <span>Tous les projets &amp; pages</span>
+                <ArrowRightIcon className="size-3" />
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  );
+}
+
+function SidebarStandalonePages() {
+  const { data } = useSWR<PageListResponse>(
+    "/api/pages?projectId=none",
+    fetcher,
+    {
+      dedupingInterval: 30_000,
+      revalidateOnFocus: false,
+    }
+  );
+  const pages = (data?.pages ?? []).slice(0, 5);
+
+  if (pages.length === 0) {
+    return null;
+  }
+
+  return (
+    <SidebarGroup className="py-1 group-data-[collapsible=icon]:hidden">
+      <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <span>Pages hors projet</span>
+        <Link
+          aria-label="Nouvelle page"
+          className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+          href="/projects?tab=pages&newPage=1"
+          title="Nouvelle Page (Ctrl+Shift+G)"
+        >
+          <PlusIcon className="size-3.5" />
+        </Link>
+      </div>
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {pages.map((p) => (
             <SidebarMenuItem key={p.id}>
               <SidebarMenuButton
                 asChild
                 className="h-7 rounded-lg text-[13px] text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-                tooltip={`${p.name} (${p.chatCount ?? 0})`}
+                tooltip={p.title}
               >
-                <Link href={`/projects/${p.id}`}>
-                  <ProjectIcon
-                    className="size-3.5 shrink-0"
-                    name={p.icon}
-                    style={{ color: p.color }}
-                  />
-                  <span className="truncate">{p.name}</span>
-                  <span className="ml-auto text-[11px] text-muted-foreground">
-                    {p.chatCount ?? 0}
-                  </span>
+                <Link href={`/pages/${p.id}`}>
+                  <FileTextIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                  <span className="truncate">{p.title}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -147,10 +222,10 @@ function SidebarProjects() {
               className="h-7 rounded-lg text-[12px] text-muted-foreground hover:text-foreground"
             >
               <Link
-                className="flex items-center gap-1.5 justify-between"
-                href="/projects"
+                className="flex items-center justify-between gap-1.5"
+                href="/projects?tab=pages"
               >
-                <span>Tous les dossiers</span>
+                <span>Toutes les pages</span>
                 <ArrowRightIcon className="size-3" />
               </Link>
             </SidebarMenuButton>
@@ -259,7 +334,7 @@ export function AppSidebar({
   const pathname = usePathname();
   const { setOpenMobile, toggleSidebar } = useSidebar();
 
-  const { isDesktop, launchMaiCode, openCli } = useIsDesktopApp();
+  const { isDesktop } = useIsDesktopApp();
   type NavMenuKey = "plus";
   const [openMenu, setOpenMenu] = useState<NavMenuKey | null>(null);
 
@@ -287,6 +362,7 @@ export function AppSidebar({
   const _isLibraryActive = pathname?.startsWith("/library");
 
   const { resetChat } = useActiveChat();
+  const { setMode } = useAgentMode();
 
   const handleNavClick = useCallback(() => {
     setOpenMobile(false);
@@ -308,9 +384,10 @@ export function AppSidebar({
 
   const _handleGoHome = useCallback(() => {
     handleNavClick();
+    setMode("chat");
     resetChat();
     router.push("/");
-  }, [handleNavClick, resetChat, router]);
+  }, [handleNavClick, resetChat, router, setMode]);
 
   // Sélecteur d'application du logo (mAI / Site / Vibe / Code). Seule
   // l'application courante est cochée : le réglage « Menu favori » décide de
@@ -353,70 +430,24 @@ export function AppSidebar({
         return;
       }
 
-      if (path === "/coder#cli") {
-        if (!isDesktop) {
-          toast.error(
-            "mAI CLI nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder."
-          );
-          return;
-        }
-        void openCli().then((result) => {
-          if (!result.success)
-            toast.error(result.error || "Impossible de lancer mAI CLI");
-        });
-        return;
-      }
-
-      if (path === "/coder") {
-        if (!isDesktop) {
-          toast.error(
-            "mAI Code nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
-            {
-              action: {
-                label: "Télécharger",
-                onClick: () =>
-                  window.open(
-                    "https://github.com/mDevsLabs/Web/releases/latest",
-                    "_blank"
-                  ),
-              },
-              duration: 5000,
-            }
-          );
-          return;
-        }
-        // mAI Code : redirection vers son espace, avec déclenchement de la fenêtre native si disponible
-        void launchMaiCode().then((result) => {
-          if (!result.success)
-            toast.error(result.error || "Impossible de lancer mAI Code");
-        });
-        router.push("/coder");
-        return;
-      }
       if (path !== "/") {
         router.push(path);
         return;
       }
       // Retour à mAI (Web classique) : purge du brouillon et de la conversation active
+      setMode("chat");
       resetChat();
       router.push("/");
     },
-    [
-      handleNavClick,
-      isDesktop,
-      isUserLoggedIn,
-      launchMaiCode,
-      openCli,
-      resetChat,
-      router,
-    ]
+    [handleNavClick, isUserLoggedIn, resetChat, router, setMode]
   );
 
   const handleNewChat = useCallback(() => {
     handleNavClick();
+    setMode("chat");
     resetChat();
     router.push("/");
-  }, [handleNavClick, resetChat, router]);
+  }, [handleNavClick, resetChat, router, setMode]);
 
   // La page de recherche est un ÉCRAN, pas une modale : on referme la barre
   // mobile puis on navigue. La modale de recherche rapide (⌘K, `/search`,
@@ -429,10 +460,9 @@ export function AppSidebar({
 
   // La navigation du site remplace cette barre, mais tous les hooks doivent
   // rester appelés lors des allers-retours entre le chat et /site.
-  // Blackline occupe tout l'écran : le jeu possède sa propre barre et son
-  // logo ouvre le sélecteur d'applications, donc aucune largeur n'est
-  // réservée ici.
-  if (pathname?.startsWith("/site") || pathname?.startsWith("/blackline")) {
+  // Sur /may, aucune barre latérale de conversations : interface messages
+  // uniquement, avec accès recherche, épingles et paramètres dans l'en-tête.
+  if (pathname?.startsWith("/site") || pathname?.startsWith("/may")) {
     return null;
   }
 
@@ -561,19 +591,23 @@ export function AppSidebar({
                     className="h-8 rounded-lg border border-sidebar-border text-[13px] text-sidebar-foreground/80 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                     data-onboarding="new-chat"
                     onClick={handleNewChat}
-                    tooltip="Nouvelle discussion"
+                    tooltip="Nouvelle discussion (Ctrl+Shift+N)"
                   >
                     <PenSquareIcon className="size-4" />
                     <span className="font-medium">Nouvelle discussion</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 1. Projets : avant la Bibliothèque (ordre produit validé). */}
+                {/* 1. Projets & Pages (fusionnés) : avant la Bibliothèque. */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-                    tooltip="Projets"
+                    isActive={Boolean(
+                      pathname?.startsWith("/projects") ||
+                        pathname?.startsWith("/pages")
+                    )}
+                    tooltip="Projets & Pages (Ctrl+Shift+P)"
                   >
                     <Link
                       data-onboarding="nav-projects"
@@ -581,24 +615,7 @@ export function AppSidebar({
                       onClick={handleNavClick}
                     >
                       <FolderKanbanIcon className="size-4" />
-                      <span>Projets</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-
-                <SidebarMenuItem>
-                  <SidebarMenuButton
-                    asChild
-                    className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-                    tooltip="Pages"
-                  >
-                    <Link
-                      data-onboarding="nav-pages"
-                      href="/pages"
-                      onClick={handleNavClick}
-                    >
-                      <FileTextIcon className="size-4" />
-                      <span>Pages</span>
+                      <span>Projets &amp; Pages</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -609,7 +626,7 @@ export function AppSidebar({
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-                    tooltip="Bibliothèque"
+                    tooltip="Bibliothèque (Ctrl+Shift+L)"
                   >
                     <Link
                       data-onboarding="nav-library"
@@ -622,13 +639,13 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 4. Recherche web : mAI Search (moteur de recherche You.com & résumé IA) */}
+                {/* 4. mAI Search (moteur de recherche web & résumé IA) */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                     isActive={isSearchActive}
-                    tooltip="Recherche web (mAI Search)"
+                    tooltip="Recherche (Ctrl+Shift+S)"
                   >
                     <Link
                       data-onboarding="nav-search"
@@ -636,7 +653,7 @@ export function AppSidebar({
                       onClick={handleNavClick}
                     >
                       <SearchIcon className="size-4" />
-                      <span>Recherche web</span>
+                      <span>Recherche</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -662,20 +679,17 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 5. Bots : ouverts à tous les forfaits, bornés par quota
-                    (8 en Free, `getTierAgentLimit`). L'entrée n'est donc plus
-                    verrouillée : ce qui limite un Free est un nombre de bots,
-                    pas un cadenas. La clé de montée en niveau « agents » reste
-                    technique et n'est plus déclenchée ici. */}
+                {/* 5. Modèles d'Agents : ouverts à tous les forfaits, bornés par quota
+                    (8 en Free, `getTierAgentLimit`). */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-                    tooltip="Bots IA"
+                    tooltip="Modèles d'Agents"
                   >
                     <Link href="/agents" onClick={handleNavClick}>
                       <BotGlyph className="size-4" />
-                      <span>Bots</span>
+                      <span>Modèles d&apos;Agents</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -689,16 +703,16 @@ export function AppSidebar({
                       isToolsActive &&
                         "bg-sidebar-accent font-semibold text-sidebar-foreground"
                     )}
-                    tooltip="Applications (Plugins, MCP & Skills)"
+                    tooltip="Outils (Plugins, MCP et Skills)"
                   >
                     <Link
-                      aria-label="Applications (Plugins, MCP & Skills)"
+                      aria-label="Outils (Plugins, MCP et Skills)"
                       data-onboarding="nav-tools"
                       href="/tools"
                       onClick={handleNavClick}
                     >
                       <PuzzleIcon className="size-4" />
-                      <span>Applications</span>
+                      <span>Outils</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -771,7 +785,12 @@ export function AppSidebar({
             </SidebarGroupContent>
           </SidebarGroup>
 
-          {user ? <SidebarProjects /> : null}
+          {user ? (
+            <>
+              <SidebarProjects />
+              <SidebarStandalonePages />
+            </>
+          ) : null}
 
           <SidebarHistory
             hasDeadSession={hasDeadSession}

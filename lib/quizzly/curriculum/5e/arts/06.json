@@ -1,2488 +1,2549 @@
 {
+  "flashcards": [
+    {
+      "answer": "Personnages ou objets / Action ou émotion",
+      "hint": "On voit des sujets et souvent une action ou une émotion.",
+      "id": "5e-arts-06-fc-1",
+      "question": "Sur une affiche, que repère-t-on vite ?"
+    },
+    {
+      "answer": "Ciel visible / Arbres ou horizon",
+      "hint": "Ciel, végétation ou horizon urbain indiquent l'extérieur.",
+      "id": "5e-arts-06-fc-2",
+      "question": "Quels indices situent une scène dehors ?"
+    },
+    {
+      "answer": "Couleur du ciel / Ombres portées",
+      "hint": "Lumière du soleil et ombres longues suggèrent le moment.",
+      "id": "5e-arts-06-fc-3",
+      "question": "Quels éléments aident à deviner l'heure du jour ?"
+    },
+    {
+      "answer": "Gouttes ou nuages / Parapluie ou flaques",
+      "hint": "Gouttes, nuages ou parapluies sont des indices météo.",
+      "id": "5e-arts-06-fc-4",
+      "question": "Quels signes montrent la pluie dans une image ?"
+    }
+  ],
   "id": "5e-arts-06",
-  "year": "5e",
-  "subject": "arts",
-  "title": "Le récit visuel",
   "order": 6,
+  "subject": "arts",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « Lire une image » et « Raconter en images »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire une image",
+      "Unité 2 — Raconter en images",
+      "On voit des sujets et souvent une action ou une émotion.",
+      "Ciel, végétation ou horizon urbain indiquent l'extérieur.",
+      "Lumière du soleil et ombres longues suggèrent le moment."
+    ],
+    "summary": "Synthèse de Arts (5e) sur « Le récit visuel » : Lire une image et Raconter en images.",
+    "title": "Le récit visuel"
+  },
+  "title": "Le récit visuel",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire une image",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sur une affiche, que repère-t-on vite ?",
+              "correctAnswers": [0, 1],
               "explanation": "On voit des sujets et souvent une action ou une émotion.",
+              "id": "q1",
               "options": [
                 "Personnages ou objets",
                 "Action ou émotion",
                 "Numéro de série",
                 "Épaisseur du verre"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Sur une affiche, que repère-t-on vite ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le premier plan, c'est :",
+              "correctAnswers": [1],
               "explanation": "C'est la partie qui semble la plus proche.",
+              "id": "q2",
               "options": [
                 "Le fond lointain",
                 "Le plus proche du spectateur",
                 "Uniquement le ciel",
                 "La signature"
               ],
-              "correctAnswers": [1]
+              "question": "Le premier plan, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "L'arrière-plan sert à :",
+              "correctAnswers": [1],
               "explanation": "Il donne le lieu et le contexte.",
+              "id": "q3",
               "options": [
                 "Effacer l'histoire",
                 "Situer la scène",
                 "Supprimer les visages",
                 "Changer le format"
               ],
-              "correctAnswers": [1]
+              "question": "L'arrière-plan sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un sourire suggère plutôt :",
+              "correctAnswers": [1],
               "explanation": "Le visage exprime des sentiments.",
+              "id": "q4",
               "options": ["La colère", "La joie", "La peur", "Le silence"],
-              "correctAnswers": [1]
+              "question": "Un sourire suggère plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Une flèche montre surtout :",
+              "correctAnswers": [1],
               "explanation": "Elle oriente le regard ou le mouvement.",
+              "id": "q5",
               "options": ["Une odeur", "Une direction", "Un goût", "Un prix"],
-              "correctAnswers": [1]
+              "question": "Une flèche montre surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Lire une image commence par :",
+              "correctAnswers": [1],
               "explanation": "Observer ce qui est montré.",
+              "id": "q6",
               "options": [
                 "Compter les lettres",
                 "Regarder ce qui est montré",
                 "Mesurer la page",
                 "Citer l'auteur"
               ],
-              "correctAnswers": [1]
+              "question": "Lire une image commence par :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Deux regards croisés évoquent :",
+              "correctAnswers": [0],
               "explanation": "Un échange entre personnages.",
+              "id": "q7",
               "options": [
                 "Une interaction",
                 "Aucune scène",
                 "Un paysage vide",
                 "Un texte caché"
               ],
-              "correctAnswers": [0]
+              "question": "Deux regards croisés évoquent :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une image sombre peut créer :",
+              "correctAnswers": [0],
               "explanation": "Lumière et ombre modulent l'ambiance.",
+              "id": "q8",
               "options": [
                 "Une ambiance sérieuse",
                 "Zéro émotion",
                 "Uniquement du rire",
                 "Du bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Une image sombre peut créer :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le cadre :",
+              "correctAnswers": [0],
               "explanation": "Il limite la zone visible.",
+              "id": "q9",
               "options": [
                 "Délimite la vue",
                 "Ajoute du son",
                 "Traduit le texte",
                 "Efface les détails"
               ],
-              "correctAnswers": [0]
+              "question": "Le cadre :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Un détail utile :",
+              "correctAnswers": [0],
               "explanation": "Il aide à comprendre l'histoire.",
+              "id": "q10",
               "options": [
                 "Aide à comprendre",
                 "Est toujours caché",
                 "N'a jamais de sens",
                 "Remplace le titre"
               ],
-              "correctAnswers": [0]
+              "question": "Un détail utile :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels indices situent une scène dehors ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ciel, végétation ou horizon urbain indiquent l'extérieur.",
+              "id": "q1",
               "options": [
                 "Ciel visible",
                 "Arbres ou horizon",
                 "Plafond de métro",
                 "Moquette de bureau"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels indices situent une scène dehors ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Penché en avant, un corps montre :",
+              "correctAnswers": [0],
               "explanation": "La posture traduit l'énergie ou l'attention.",
+              "id": "q2",
               "options": [
                 "Mouvement ou attention",
                 "Sommeil",
                 "Statue",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Penché en avant, un corps montre :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Comparer deux images sert à :",
+              "correctAnswers": [0],
               "explanation": "On repère les changements.",
+              "id": "q3",
               "options": [
                 "Voir les différences",
                 "Effacer les couleurs",
                 "Supprimer les visages",
                 "Ignorer l'ordre"
               ],
-              "correctAnswers": [0]
+              "question": "Comparer deux images sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un objet en main peut :",
+              "correctAnswers": [0],
               "explanation": "Il participe à l'action.",
+              "id": "q4",
               "options": [
                 "Être clé pour l'action",
                 "Être sans importance",
                 "Cacher le récit",
                 "Remplacer le décor"
               ],
-              "correctAnswers": [0]
+              "question": "Un objet en main peut :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Sans mots, une image peut :",
+              "correctAnswers": [0],
               "explanation": "Gestes et lieux racontent.",
+              "id": "q5",
               "options": [
                 "Montrer une situation",
                 "Ne rien dire",
                 "Interdire l'émotion",
                 "Effacer le sujet"
               ],
-              "correctAnswers": [0]
+              "question": "Sans mots, une image peut :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Fort contraste clair/foncé :",
+              "correctAnswers": [0],
               "explanation": "Il met certains éléments en avant.",
+              "id": "q6",
               "options": [
                 "Accentue des éléments",
                 "Efface tout",
                 "Supprime l'histoire",
                 "Uniformise"
               ],
-              "correctAnswers": [0]
+              "question": "Fort contraste clair/foncé :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "En fuite, les jambes sont :",
+              "correctAnswers": [0],
               "explanation": "Le corps montre la vitesse.",
+              "id": "q7",
               "options": [
                 "En mouvement rapide",
                 "Immobiles",
                 "Absentes",
                 "Au plafond"
               ],
-              "correctAnswers": [0]
+              "question": "En fuite, les jambes sont :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Bulle de pensée =",
+              "correctAnswers": [0],
               "explanation": "Elle montre les idées du personnage.",
+              "id": "q8",
               "options": [
                 "Pensées du personnage",
                 "Bruit du vent",
                 "Température",
                 "Titre"
               ],
-              "correctAnswers": [0]
+              "question": "Bulle de pensée =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ordre de lecture des images :",
+              "correctAnswers": [0],
               "explanation": "Il suit la chronologie du récit.",
+              "id": "q9",
               "options": [
                 "Suit le temps de l'histoire",
                 "Change les couleurs",
                 "Efface les cases",
                 "Ignore l'action"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre de lecture des images :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Croix rouge = souvent",
+              "correctAnswers": [0],
               "explanation": "Symbole reconnu d'interdit ou danger.",
+              "id": "q10",
               "options": ["Interdit", "Neige", "Musique", "Victoire"],
-              "correctAnswers": [0]
+              "question": "Croix rouge = souvent",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments aident à deviner l'heure du jour ?",
+              "correctAnswers": [0, 1],
               "explanation": "Lumière du soleil et ombres longues suggèrent le moment.",
+              "id": "q1",
               "options": [
                 "Couleur du ciel",
                 "Ombres portées",
                 "Numéro de page",
                 "Type de papier"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels éléments aident à deviner l'heure du jour ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Personnages plus grands au premier plan :",
+              "correctAnswers": [0],
               "explanation": "La taille relative indique la proximité.",
+              "id": "q2",
               "options": [
                 "Semblent plus proches",
                 "Sont toujours des géants",
                 "Sont au fond",
                 "Disparaissent"
               ],
-              "correctAnswers": [0]
+              "question": "Personnages plus grands au premier plan :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Lignes de fuite convergent vers :",
+              "correctAnswers": [0],
               "explanation": "Elles donnent l'impression de profondeur.",
+              "id": "q3",
               "options": [
                 "Un point lointain",
                 "Le haut de page",
                 "Un texte",
                 "Un son"
               ],
-              "correctAnswers": [0]
+              "question": "Lignes de fuite convergent vers :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Mains sur les hanches :",
+              "correctAnswers": [0],
               "explanation": "Posture souvent liée à l'assurance ou l'attente.",
+              "id": "q4",
               "options": [
                 "Attitude affirmée",
                 "Sommeil",
                 "Peur extrême",
                 "Absence de corps"
               ],
-              "correctAnswers": [0]
+              "question": "Mains sur les hanches :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Couleurs chaudes (rouge, orange) :",
+              "correctAnswers": [0],
               "explanation": "Elles peuvent renforcer chaleur ou tension.",
+              "id": "q5",
               "options": [
                 "Ambiance énergique ou chaude",
                 "Froid glacial",
                 "Silence",
                 "Texte"
               ],
-              "correctAnswers": [0]
+              "question": "Couleurs chaudes (rouge, orange) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un animal dans l'image :",
+              "correctAnswers": [0],
               "explanation": "Il peut participer à l'action ou symboliser un trait.",
+              "id": "q6",
               "options": [
                 "Peut avoir un rôle",
                 "Est toujours décoratif",
                 "Efface le récit",
                 "Interdit lecture"
               ],
-              "correctAnswers": [0]
+              "question": "Un animal dans l'image :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Regard vers le bas :",
+              "correctAnswers": [0],
               "explanation": "Peut montrer tristesse, honte ou objet au sol.",
+              "id": "q7",
               "options": [
                 "Tristesse ou objet vu",
                 "Joie forcée",
                 "Ciel",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Regard vers le bas :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Image coupée au bord :",
+              "correctAnswers": [0],
               "explanation": "On devine une action qui continue hors cadre.",
+              "id": "q8",
               "options": [
                 "Action continue hors cadre",
                 "Erreur sans sens",
                 "Fin de l'histoire",
                 "Suppression du sujet"
               ],
-              "correctAnswers": [0]
+              "question": "Image coupée au bord :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Légende sous une photo :",
+              "correctAnswers": [0],
               "explanation": "Elle précise le sens ou le contexte.",
+              "id": "q9",
               "options": [
                 "Aide à comprendre",
                 "Remplace l'image",
                 "Efface les couleurs",
                 "Change le cadre"
               ],
-              "correctAnswers": [0]
+              "question": "Légende sous une photo :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Silhouette sombre sur fond clair :",
+              "correctAnswers": [0],
               "explanation": "Le contraste rend la forme lisible.",
+              "id": "q10",
               "options": [
                 "Forme bien visible",
                 "Image illisible",
                 "Texte obligatoire",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Silhouette sombre sur fond clair :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels signes montrent la pluie dans une image ?",
+              "correctAnswers": [0, 1],
               "explanation": "Gouttes, nuages ou parapluies sont des indices météo.",
+              "id": "q1",
               "options": [
                 "Gouttes ou nuages",
                 "Parapluie ou flaques",
                 "Musique notée",
                 "Index"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels signes montrent la pluie dans une image ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Personnage de dos :",
+              "correctAnswers": [0],
               "explanation": "On partage son point de vue ou sa direction.",
+              "id": "q2",
               "options": [
                 "On voit où il regarde",
                 "On voit toujours son visage",
                 "Il n'existe pas",
                 "Il remplace le texte"
               ],
-              "correctAnswers": [0]
+              "question": "Personnage de dos :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Gros plan sur un visage :",
+              "correctAnswers": [0],
               "explanation": "Il accentue l'émotion.",
+              "id": "q3",
               "options": [
                 "Met l'émotion en avant",
                 "Efface l'histoire",
                 "Montre toujours le paysage",
                 "Supprime les yeux"
               ],
-              "correctAnswers": [0]
+              "question": "Gros plan sur un visage :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Couleurs froides (bleu) :",
+              "correctAnswers": [0],
               "explanation": "Elles évoquent souvent calme ou mélancolie.",
+              "id": "q4",
               "options": [
                 "Calme ou mélancolie",
                 "Chaleur extrême",
                 "Bruit",
                 "Goût"
               ],
-              "correctAnswers": [0]
+              "question": "Couleurs froides (bleu) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Objet cassé au sol :",
+              "correctAnswers": [0],
               "explanation": "Peut indiquer un accident récent.",
+              "id": "q5",
               "options": [
                 "Accident ou tension",
                 "Victoire",
                 "Neige",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Objet cassé au sol :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Plusieurs personnages alignés :",
+              "correctAnswers": [0],
               "explanation": "Peut montrer une file, une équipe ou une attente.",
+              "id": "q6",
               "options": [
                 "Groupe ou attente",
                 "Paysage seul",
                 "Texte caché",
                 "Cadre absent"
               ],
-              "correctAnswers": [0]
+              "question": "Plusieurs personnages alignés :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lumière venant d'un côté :",
+              "correctAnswers": [0],
               "explanation": "Crée des ombres qui modelent les volumes.",
+              "id": "q7",
               "options": [
                 "Modelage par ombres",
                 "Efface les formes",
                 "Supprime le récit",
                 "Change la langue"
               ],
-              "correctAnswers": [0]
+              "question": "Lumière venant d'un côté :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Costume ou uniforme :",
+              "correctAnswers": [0],
               "explanation": "Indique parfois le métier ou l'époque.",
+              "id": "q8",
               "options": [
                 "Indice de rôle ou époque",
                 "Sans intérêt",
                 "Efface le visage",
                 "Interdit lecture"
               ],
-              "correctAnswers": [0]
+              "question": "Costume ou uniforme :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Point d'interrogation dans l'image :",
+              "correctAnswers": [0],
               "explanation": "Suggère surprise ou questionnement.",
+              "id": "q9",
               "options": [
                 "Surprise ou doute",
                 "Fin certaine",
                 "Silence total",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Point d'interrogation dans l'image :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Observer les mains :",
+              "correctAnswers": [0],
               "explanation": "Elles montrent ce que fait le personnage.",
+              "id": "q10",
               "options": [
                 "Montre l'action",
                 "Inutile",
                 "Efface l'émotion",
                 "Remplace le décor"
               ],
-              "correctAnswers": [0]
+              "question": "Observer les mains :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels indices montrent la nuit ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ciel sombre et sources de lumière artificielle indiquent la nuit.",
+              "id": "q1",
               "options": [
                 "Ciel foncé",
                 "Lampadaires ou fenêtres lumineuses",
                 "Index du livre",
                 "Marge blanche"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels indices montrent la nuit ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Flèches entre deux images :",
+              "correctAnswers": [0],
               "explanation": "Elles lient les étapes d'une suite.",
+              "id": "q2",
               "options": [
                 "Montrent la suite",
                 "Effacent les couleurs",
                 "Suppriment les visages",
                 "Changent le titre"
               ],
-              "correctAnswers": [0]
+              "question": "Flèches entre deux images :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Personnage petit dans grand paysage :",
+              "correctAnswers": [0],
               "explanation": "Insiste sur l'environnement ou la solitude.",
+              "id": "q3",
               "options": [
                 "Insiste sur le décor",
                 "Géant obligatoire",
                 "Texte seul",
                 "Cadre absent"
               ],
-              "correctAnswers": [0]
+              "question": "Personnage petit dans grand paysage :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Yeux fermés :",
+              "correctAnswers": [0],
               "explanation": "Peut indiquer sommeil, repos ou émotion intérieure.",
+              "id": "q4",
               "options": ["Sommeil ou émotion", "Course", "Fuite", "Parade"],
-              "correctAnswers": [0]
+              "question": "Yeux fermés :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Couleurs vives soudaines :",
+              "correctAnswers": [0],
               "explanation": "Attirent l'œil sur un moment important.",
+              "id": "q5",
               "options": [
                 "Moment important",
                 "Effacement",
                 "Silence",
                 "Page blanche"
               ],
-              "correctAnswers": [0]
+              "question": "Couleurs vives soudaines :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Porte ouverte :",
+              "correctAnswers": [0],
               "explanation": "Suggère entrée, sortie ou passage.",
+              "id": "q6",
               "options": [
                 "Passage possible",
                 "Mur sans sens",
                 "Fin du récit",
                 "Texte"
               ],
-              "correctAnswers": [0]
+              "question": "Porte ouverte :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ombre d'un personnage :",
+              "correctAnswers": [0],
               "explanation": "Confirme la lumière et la présence.",
+              "id": "q7",
               "options": [
                 "Confirme lumière et présence",
                 "Efface le sujet",
                 "Interdit lecture",
                 "Remplace l'action"
               ],
-              "correctAnswers": [0]
+              "question": "Ombre d'un personnage :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Image floue volontaire :",
+              "correctAnswers": [0],
               "explanation": "Peut traduire vitesse, rêve ou souvenir.",
+              "id": "q8",
               "options": [
                 "Vitesse ou rêve",
                 "Erreur sans sens",
                 "Texte obligatoire",
                 "Cadre carré"
               ],
-              "correctAnswers": [0]
+              "question": "Image floue volontaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Symbole cœur :",
+              "correctAnswers": [0],
               "explanation": "Évoque amour ou affection.",
+              "id": "q9",
               "options": ["Amour ou affection", "Pluie", "Route", "Bruit"],
-              "correctAnswers": [0]
+              "question": "Symbole cœur :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lire de gauche à droite en France :",
+              "correctAnswers": [0],
               "explanation": "Ordre habituel pour suivre une suite d'images.",
+              "id": "q10",
               "options": [
                 "Ordre habituel de lecture",
                 "Interdit",
                 "Aléatoire",
                 "Sans effet"
               ],
-              "correctAnswers": [0]
+              "question": "Lire de gauche à droite en France :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments montrent un conflit ?",
+              "correctAnswers": [0, 1],
               "explanation": "Gestes opposés ou visages en colère suggèrent un conflit.",
+              "id": "q1",
               "options": [
                 "Visages en colère",
                 "Gestes opposés",
                 "Page numérotée",
                 "Marge"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels éléments montrent un conflit ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Plan large :",
+              "correctAnswers": [0],
               "explanation": "Montre beaucoup de décor et la situation globale.",
+              "id": "q2",
               "options": [
                 "Situation globale",
                 "Uniquement un œil",
                 "Texte seul",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Plan large :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Personnage au centre :",
+              "correctAnswers": [0],
               "explanation": "Attire l'attention comme sujet principal.",
+              "id": "q3",
               "options": [
                 "Sujet principal",
                 "Toujours invisible",
                 "Décoration",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Personnage au centre :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Couleur dominante verte :",
+              "correctAnswers": [0],
               "explanation": "Évoque souvent nature ou calme.",
+              "id": "q4",
               "options": ["Nature ou calme", "Feu", "Neige", "Métal"],
-              "correctAnswers": [0]
+              "question": "Couleur dominante verte :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Horloge visible :",
+              "correctAnswers": [0],
               "explanation": "Rappelle le temps qui passe.",
+              "id": "q5",
               "options": ["Temps qui passe", "Musique", "Goût", "Parfum"],
-              "correctAnswers": [0]
+              "question": "Horloge visible :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Larmes sur un visage :",
+              "correctAnswers": [0],
               "explanation": "Signe de tristesse ou de soulagement.",
+              "id": "q6",
               "options": [
                 "Tristesse ou émotion forte",
                 "Joie seule",
                 "Neige",
                 "Route"
               ],
-              "correctAnswers": [0]
+              "question": "Larmes sur un visage :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Image en noir et blanc :",
+              "correctAnswers": [0],
               "explanation": "Peut marquer passé, souvenir ou style.",
+              "id": "q7",
               "options": [
                 "Passé ou style",
                 "Interdit couleur",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Image en noir et blanc :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Flèche circulaire :",
+              "correctAnswers": [0],
               "explanation": "Peut indiquer répétition ou retour.",
+              "id": "q8",
               "options": ["Répétition ou retour", "Fin", "Silence", "Neige"],
-              "correctAnswers": [0]
+              "question": "Flèche circulaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Objet au premier plan net, fond flou :",
+              "correctAnswers": [0],
               "explanation": "Isole le sujet important.",
+              "id": "q9",
               "options": [
                 "Isole le sujet",
                 "Efface l'histoire",
                 "Supprime le cadre",
                 "Change la langue"
               ],
-              "correctAnswers": [0]
+              "question": "Objet au premier plan net, fond flou :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Titre au-dessus d'une image :",
+              "correctAnswers": [0],
               "explanation": "Annonce le thème ou le moment.",
+              "id": "q10",
               "options": [
                 "Annonce le thème",
                 "Efface le dessin",
                 "Remplace les couleurs",
                 "Ajoute du son"
               ],
-              "correctAnswers": [0]
+              "question": "Titre au-dessus d'une image :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels indices montrent la joie ?",
+              "correctAnswers": [0, 1],
               "explanation": "Sourire et gestes ouverts traduisent souvent la joie.",
+              "id": "q1",
               "options": [
                 "Sourire",
                 "Bras levés ou saut",
                 "Numéro de chapitre",
                 "Reliure"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels indices montrent la joie ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Point de vue en hauteur :",
+              "correctAnswers": [0],
               "explanation": "On voit la scène comme depuis les airs.",
+              "id": "q2",
               "options": [
                 "Vue plongeante",
                 "Vue au ras du sol",
                 "Texte seul",
                 "Cadre absent"
               ],
-              "correctAnswers": [0]
+              "question": "Point de vue en hauteur :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Point de vue bas :",
+              "correctAnswers": [0],
               "explanation": "Personnages paraissent imposants.",
+              "id": "q3",
               "options": ["Contre-plongée", "Plongée", "Musique", "Index"],
-              "correctAnswers": [0]
+              "question": "Point de vue bas :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ligne diagonale dynamique :",
+              "correctAnswers": [0],
               "explanation": "Donne du mouvement à la composition.",
+              "id": "q4",
               "options": ["Mouvement", "Immobilité", "Silence", "Texte"],
-              "correctAnswers": [0]
+              "question": "Ligne diagonale dynamique :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Personnages de tailles différentes :",
+              "correctAnswers": [0],
               "explanation": "Peut montrer adulte et enfant ou proximité.",
+              "id": "q5",
               "options": [
                 "Relations ou proximité",
                 "Erreur",
                 "Effacement",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Personnages de tailles différentes :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Main devant la bouche :",
+              "correctAnswers": [0],
               "explanation": "Peut indiquer surprise ou secret.",
+              "id": "q6",
               "options": ["Surprise ou secret", "Sommeil", "Course", "Pluie"],
-              "correctAnswers": [0]
+              "question": "Main devant la bouche :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Couleur rouge dominante :",
+              "correctAnswers": [0],
               "explanation": "Peut signaler danger, passion ou chaleur.",
+              "id": "q7",
               "options": ["Danger ou intensité", "Froid", "Silence", "Index"],
-              "correctAnswers": [0]
+              "question": "Couleur rouge dominante :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Image sans visage visible :",
+              "correctAnswers": [0],
               "explanation": "On se concentre sur action ou objet.",
+              "id": "q8",
               "options": [
                 "Focus sur action",
                 "Impossible à lire",
                 "Texte obligatoire",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Image sans visage visible :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Éclair entre personnages :",
+              "correctAnswers": [0],
               "explanation": "L'espace vide peut montrer tension ou distance.",
+              "id": "q9",
               "options": [
                 "Distance ou tension",
                 "Amour certain",
                 "Neige",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Éclair entre personnages :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pictogramme universel :",
+              "correctAnswers": [0],
               "explanation": "Symbole compris sans mots.",
+              "id": "q10",
               "options": [
                 "Compris sans texte",
                 "Toujours privé",
                 "Illisible",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Pictogramme universel :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels signes évoquent la peur ?",
+              "correctAnswers": [0, 1],
               "explanation": "Yeux grands ouverts et recul du corps traduisent la peur.",
+              "id": "q1",
               "options": [
                 "Yeux grands ouverts",
                 "Corps reculant",
                 "Numéro ISBN",
                 "Reliure"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels signes évoquent la peur ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Suite de trois images :",
+              "correctAnswers": [0],
               "explanation": "Peut raconter début, milieu, fin.",
+              "id": "q2",
               "options": [
                 "Progression d'histoire",
                 "Une seule seconde",
                 "Texte seul",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Suite de trois images :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Flèche du temps :",
+              "correctAnswers": [0],
               "explanation": "Montre l'ordre des événements.",
+              "id": "q3",
               "options": ["Ordre chronologique", "Couleur", "Parfum", "Goût"],
-              "correctAnswers": [0]
+              "question": "Flèche du temps :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Décors identiques, personnage change :",
+              "correctAnswers": [0],
               "explanation": "Le temps passe dans le même lieu.",
+              "id": "q4",
               "options": [
                 "Temps qui passe",
                 "Changement de planète",
                 "Texte",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Décors identiques, personnage change :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Objet mis en évidence par halo :",
+              "correctAnswers": [0],
               "explanation": "Attire l'attention sur son importance.",
+              "id": "q5",
               "options": ["Importance", "Effacement", "Neige", "Route"],
-              "correctAnswers": [0]
+              "question": "Objet mis en évidence par halo :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Personnage hors cadre, main visible :",
+              "correctAnswers": [0],
               "explanation": "On devine sa présence par un détail.",
+              "id": "q6",
               "options": [
                 "Présence suggérée",
                 "Absence totale",
                 "Texte",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Personnage hors cadre, main visible :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Couleurs délavées :",
+              "correctAnswers": [0],
               "explanation": "Peuvent évoquer souvenir ou fatigue.",
+              "id": "q7",
               "options": [
                 "Souvenir ou fatigue",
                 "Joie extrême",
                 "Bruit",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Couleurs délavées :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Symbole éclair :",
+              "correctAnswers": [0],
               "explanation": "Souvent lié à énergie ou urgence.",
+              "id": "q8",
               "options": ["Énergie ou urgence", "Neige", "Calme", "Silence"],
-              "correctAnswers": [0]
+              "question": "Symbole éclair :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Lire une affiche de transport :",
+              "correctAnswers": [0],
               "explanation": "On repère destination et symboles.",
+              "id": "q9",
               "options": [
                 "Repérer infos utiles",
                 "Ignorer les pictos",
                 "Effacer le sens",
                 "Changer le cadre"
               ],
-              "correctAnswers": [0]
+              "question": "Lire une affiche de transport :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Image très chargée :",
+              "correctAnswers": [0],
               "explanation": "Demande de parcourir la scène avec méthode.",
+              "id": "q10",
               "options": [
                 "Observation organisée",
                 "Lecture impossible",
                 "Texte seul",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Image très chargée :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments situent une fête ?",
+              "correctAnswers": [0, 1],
               "explanation": "Guirlandes et groupes joyeux indiquent une célébration.",
+              "id": "q1",
               "options": [
                 "Guirlandes ou décor festif",
                 "Groupe souriant",
                 "Marge",
                 "ISBN"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels éléments situent une fête ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Perspective avec route qui rétrécit :",
+              "correctAnswers": [0],
               "explanation": "Donne l'illusion de profondeur.",
+              "id": "q2",
               "options": ["Profondeur", "Surface plate", "Texte", "Bruit"],
-              "correctAnswers": [0]
+              "question": "Perspective avec route qui rétrécit :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Personnage regardant hors cadre :",
+              "correctAnswers": [0],
               "explanation": "On veut savoir ce qu'il voit.",
+              "id": "q3",
               "options": [
                 "Crée curiosité",
                 "Efface l'histoire",
                 "Interdit lecture",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Personnage regardant hors cadre :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Couleurs complémentaires fortes :",
+              "correctAnswers": [0],
               "explanation": "Créent un contraste vivant.",
+              "id": "q4",
               "options": [
                 "Contraste vivant",
                 "Image grise",
                 "Silence",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Couleurs complémentaires fortes :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Trace de pas dans la neige :",
+              "correctAnswers": [0],
               "explanation": "Montre un passage récent.",
+              "id": "q5",
               "options": ["Passage récent", "Fin du récit", "Musique", "Goût"],
-              "correctAnswers": [0]
+              "question": "Trace de pas dans la neige :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Image miroir ou reflet :",
+              "correctAnswers": [0],
               "explanation": "Peut montrer double ou surprise.",
+              "id": "q6",
               "options": [
                 "Double ou surprise",
                 "Texte seul",
                 "Cadre absent",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Image miroir ou reflet :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Symbole pause (deux barres) :",
+              "correctAnswers": [0],
               "explanation": "Indique arrêt ou suspension.",
+              "id": "q7",
               "options": ["Pause ou arrêt", "Course", "Pluie", "Route"],
-              "correctAnswers": [0]
+              "question": "Symbole pause (deux barres) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Légende minimaliste :",
+              "correctAnswers": [0],
               "explanation": "Quelques mots orientent sans tout dire.",
+              "id": "q8",
               "options": [
                 "Oriente sans tout dire",
                 "Remplace l'image",
                 "Efface les couleurs",
                 "Ajoute du son"
               ],
-              "correctAnswers": [0]
+              "question": "Légende minimaliste :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Personnage plus petit que porte :",
+              "correctAnswers": [0],
               "explanation": "Rappelle échelle et lieu.",
+              "id": "q9",
               "options": ["Échelle réaliste", "Erreur", "Texte", "Neige"],
-              "correctAnswers": [0]
+              "question": "Personnage plus petit que porte :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Observer plusieurs fois la même image :",
+              "correctAnswers": [0],
               "explanation": "On découvre des détails au second regard.",
+              "id": "q10",
               "options": [
                 "Détails nouveaux",
                 "Impossible",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Observer plusieurs fois la même image :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour décrire une image, on peut citer :",
+              "correctAnswers": [0, 1],
               "explanation": "Sujet et action sont des bases de description.",
+              "id": "q1",
               "options": [
                 "Le sujet principal",
                 "Une action visible",
                 "Le prix de l'encre",
                 "La marque du stylo"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour décrire une image, on peut citer :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Image calme avec horizon loin :",
+              "correctAnswers": [0],
               "explanation": "Espace vide peut transmettre sérénité.",
+              "id": "q2",
               "options": ["Sérénité", "Panique", "Bruit", "Texte"],
-              "correctAnswers": [0]
+              "question": "Image calme avec horizon loin :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Symbole ampoule allumée :",
+              "correctAnswers": [0],
               "explanation": "Évoque une idée ou une solution.",
+              "id": "q3",
               "options": ["Idée", "Neige", "Route", "Pluie"],
-              "correctAnswers": [0]
+              "question": "Symbole ampoule allumée :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Personnages liés par la main :",
+              "correctAnswers": [0],
               "explanation": "Montre lien ou accompagnement.",
+              "id": "q4",
               "options": [
                 "Lien ou aide",
                 "Conflit certain",
                 "Texte",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Personnages liés par la main :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Couleur jaune dominante :",
+              "correctAnswers": [0],
               "explanation": "Peut suggérer lumière ou optimisme.",
+              "id": "q5",
               "options": ["Lumière ou optimisme", "Nuit", "Silence", "Index"],
-              "correctAnswers": [0]
+              "question": "Couleur jaune dominante :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Image avec grande zone vide :",
+              "correctAnswers": [0],
               "explanation": "Le vide guide le regard vers le sujet.",
+              "id": "q6",
               "options": [
                 "Guide le regard",
                 "Efface le récit",
                 "Interdit lecture",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Image avec grande zone vide :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Objet flèche verte :",
+              "correctAnswers": [0],
               "explanation": "Souvent associé à « avancer » ou « oui ».",
+              "id": "q7",
               "options": ["Continuer ou valider", "Stop", "Neige", "Bruit"],
-              "correctAnswers": [0]
+              "question": "Objet flèche verte :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Changement de saison entre images :",
+              "correctAnswers": [0],
               "explanation": "Feuilles, neige ou soleil marquent le temps.",
+              "id": "q8",
               "options": [
                 "Temps long qui passe",
                 "Une seconde",
                 "Texte",
                 "Parfum"
               ],
-              "correctAnswers": [0]
+              "question": "Changement de saison entre images :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Lire une image, étape finale :",
+              "correctAnswers": [0],
               "explanation": "On formule une interprétation raisonnée.",
+              "id": "q9",
               "options": [
                 "Interpréter avec indices",
                 "Ignorer les détails",
                 "Effacer le sujet",
                 "Changer le cadre"
               ],
-              "correctAnswers": [0]
+              "question": "Lire une image, étape finale :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Image et récit visuel :",
+              "correctAnswers": [0],
               "explanation": "L'image peut raconter sans être une BD complexe.",
+              "id": "q10",
               "options": [
                 "Raconte par indices visuels",
                 "Exige toujours un roman",
                 "Interdit émotion",
                 "Ignore l'ordre"
               ],
-              "correctAnswers": [0]
+              "question": "Image et récit visuel :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Lire une image"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Raconter en images",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour raconter en images, on peut utiliser :",
+              "correctAnswers": [0, 1],
               "explanation": "Suite d'images et point de vue construisent l'histoire.",
+              "id": "q1",
               "options": [
                 "Plusieurs images ordonnées",
                 "Un point de vue choisi",
                 "Uniquement du texte",
                 "Aucun personnage"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour raconter en images, on peut utiliser :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Première vignette d'une suite :",
+              "correctAnswers": [0],
               "explanation": "Elle lance la situation.",
+              "id": "q2",
               "options": [
                 "Situation de départ",
                 "Toujours la fin",
                 "Texte seul",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Première vignette d'une suite :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dernière vignette :",
+              "correctAnswers": [0],
               "explanation": "Elle conclut ou ouvre une question.",
+              "id": "q3",
               "options": [
                 "Conclusion ou cliffhanger",
                 "Toujours le milieu",
                 "Index",
                 "Marge"
               ],
-              "correctAnswers": [0]
+              "question": "Dernière vignette :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Storyboard sert à :",
+              "correctAnswers": [0],
               "explanation": "Planifier les plans avant réalisation.",
+              "id": "q4",
               "options": [
                 "Planifier le récit visuel",
                 "Effacer les couleurs",
                 "Supprimer l'histoire",
                 "Changer la langue"
               ],
-              "correctAnswers": [0]
+              "question": "Storyboard sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Changer de cadrage entre images :",
+              "correctAnswers": [0],
               "explanation": "Marque un temps fort ou un détail.",
+              "id": "q5",
               "options": [
                 "Marque un temps fort",
                 "Interdit le récit",
                 "Efface les visages",
                 "Supprime l'ordre"
               ],
-              "correctAnswers": [0]
+              "question": "Changer de cadrage entre images :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Silence visuel (image sans bulle) :",
+              "correctAnswers": [0],
               "explanation": "Peut accentuer émotion ou suspense.",
+              "id": "q6",
               "options": [
                 "Accentue émotion",
                 "Efface l'histoire",
                 "Interdit lecture",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Silence visuel (image sans bulle) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Répéter un motif visuel :",
+              "correctAnswers": [0],
               "explanation": "Crée un rythme ou un leitmotiv.",
+              "id": "q7",
               "options": [
                 "Crée un rythme",
                 "Supprime le sens",
                 "Texte seul",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Répéter un motif visuel :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Point de vue du personnage :",
+              "correctAnswers": [0],
               "explanation": "Le spectateur voit comme lui.",
+              "id": "q8",
               "options": [
                 "Vision subjective",
                 "Vue satellite",
                 "Texte",
                 "Parfum"
               ],
-              "correctAnswers": [0]
+              "question": "Point de vue du personnage :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ellipse entre deux images :",
+              "correctAnswers": [0],
               "explanation": "On devine ce qui s'est passé entre.",
+              "id": "q9",
               "options": [
                 "Temps sauté imaginé",
                 "Rien ne change",
                 "Texte obligatoire",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Ellipse entre deux images :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif raconter sans mots :",
+              "correctAnswers": [0],
               "explanation": "Gestes et enchaînement doivent être clairs.",
+              "id": "q10",
               "options": ["Clarté des actions", "Texte long", "Bruit", "Index"],
-              "correctAnswers": [0]
+              "question": "Objectif raconter sans mots :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour montrer le temps qui passe :",
+              "correctAnswers": [0, 1],
               "explanation": "Changer lumière ou position des personnages marque le temps.",
+              "id": "q1",
               "options": [
                 "Changer la lumière",
                 "Déplacer les personnages",
                 "Effacer le cadre",
                 "Supprimer les yeux"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour montrer le temps qui passe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Plan serré sur mains :",
+              "correctAnswers": [0],
               "explanation": "Met l'accent sur geste important.",
+              "id": "q2",
               "options": [
                 "Geste important",
                 "Paysage entier",
                 "Texte",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Plan serré sur mains :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Plan général :",
+              "correctAnswers": [0],
               "explanation": "Montre où se déroule l'action.",
+              "id": "q3",
               "options": ["Situe le lieu", "Uniquement un œil", "Son", "Goût"],
-              "correctAnswers": [0]
+              "question": "Plan général :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Flèche « puis » entre cases :",
+              "correctAnswers": [0],
               "explanation": "Indique l'ordre chronologique.",
+              "id": "q4",
               "options": [
                 "Ordre chronologique",
                 "Couleur",
                 "Parfum",
                 "Reliure"
               ],
-              "correctAnswers": [0]
+              "question": "Flèche « puis » entre cases :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Contraste avant/après :",
+              "correctAnswers": [0],
               "explanation": "Deux images opposées montrent le changement.",
+              "id": "q5",
               "options": [
                 "Montre transformation",
                 "Efface le récit",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Contraste avant/après :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Personnage qui entre par la gauche :",
+              "correctAnswers": [0],
               "explanation": "En lecture FR, arrive souvent dans la scène.",
+              "id": "q6",
               "options": [
                 "Entrée dans la scène",
                 "Sortie certaine",
                 "Neige",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Personnage qui entre par la gauche :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Sortie vers la droite :",
+              "correctAnswers": [0],
               "explanation": "Peut signifier départ ou fin d'étape.",
+              "id": "q7",
               "options": [
                 "Départ ou fin d'étape",
                 "Début obligatoire",
                 "Texte",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Sortie vers la droite :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ligne de mouvement derrière personnage :",
+              "correctAnswers": [0],
               "explanation": "Renforce vitesse ou direction.",
+              "id": "q8",
               "options": [
                 "Renforce vitesse",
                 "Efface l'action",
                 "Silence",
                 "Parfum"
               ],
-              "correctAnswers": [0]
+              "question": "Ligne de mouvement derrière personnage :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Changer taille du personnage :",
+              "correctAnswers": [0],
               "explanation": "Peut montrer rapprochement ou éloignement.",
+              "id": "q9",
               "options": ["Distance dans l'espace", "Erreur", "Texte", "Bruit"],
-              "correctAnswers": [0]
+              "question": "Changer taille du personnage :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Récit visuel clair :",
+              "correctAnswers": [0],
               "explanation": "Chaque image apporte une info nouvelle.",
+              "id": "q10",
               "options": [
                 "Info nouvelle par image",
                 "Répétition inutile",
                 "Texte long",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Récit visuel clair :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour créer du suspense :",
+              "correctAnswers": [0, 1],
               "explanation": "Cadrage serré et détail mystérieux retiennent l'attention.",
+              "id": "q1",
               "options": [
                 "Cadrage serré",
                 "Détail mystérieux",
                 "Page blanche seule",
                 "Index"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour créer du suspense :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Image avant révélation :",
+              "correctAnswers": [0],
               "explanation": "On cache partiellement l'information.",
+              "id": "q2",
               "options": [
                 "Information cachée",
                 "Tout est montré",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Image avant révélation :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Image de révélation :",
+              "correctAnswers": [0],
               "explanation": "Montre ce qui manquait.",
+              "id": "q3",
               "options": [
                 "Montre la réponse",
                 "Efface l'histoire",
                 "Neige",
                 "Route"
               ],
-              "correctAnswers": [0]
+              "question": "Image de révélation :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Rythme rapide :",
+              "correctAnswers": [0],
               "explanation": "Vignettes courtes et actions enchaînées.",
+              "id": "q4",
               "options": [
                 "Enchaînement serré",
                 "Une image par heure",
                 "Texte seul",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Rythme rapide :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Rythme lent :",
+              "correctAnswers": [0],
               "explanation": "Plans calmes et pauses visuelles.",
+              "id": "q5",
               "options": ["Plans calmes", "Actions sans fin", "Bruit", "Index"],
-              "correctAnswers": [0]
+              "question": "Rythme lent :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Point de vue extérieur :",
+              "correctAnswers": [0],
               "explanation": "On observe la scène comme spectateur.",
+              "id": "q6",
               "options": [
                 "Vue objective",
                 "Dans la tête du chat",
                 "Texte",
                 "Goût"
               ],
-              "correctAnswers": [0]
+              "question": "Point de vue extérieur :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Saut dans le temps (ellipse) :",
+              "correctAnswers": [0],
               "explanation": "Deux images distantes dans l'histoire.",
+              "id": "q7",
               "options": [
                 "Intervalle non montré",
                 "Même seconde",
                 "Musique",
                 "Marge"
               ],
-              "correctAnswers": [0]
+              "question": "Saut dans le temps (ellipse) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Montage parallèle :",
+              "correctAnswers": [0],
               "explanation": "Deux actions en même temps en alternance.",
+              "id": "q8",
               "options": [
                 "Actions simultanées",
                 "Une seule image",
                 "Texte",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Montage parallèle :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Climax visuel :",
+              "correctAnswers": [0],
               "explanation": "Moment le plus intense du récit.",
+              "id": "q9",
               "options": [
                 "Moment le plus fort",
                 "Début calme",
                 "Index",
                 "Reliure"
               ],
-              "correctAnswers": [0]
+              "question": "Climax visuel :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chute ou fin :",
+              "correctAnswers": [0],
               "explanation": "Dernière image résout ou surprend.",
+              "id": "q10",
               "options": [
                 "Résolution ou surprise",
                 "Toujours identique",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Chute ou fin :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour montrer un voyage :",
+              "correctAnswers": [0, 1],
               "explanation": "Paysages qui changent et déplacement du personnage.",
+              "id": "q1",
               "options": [
                 "Paysages différents",
                 "Personnage en marche",
                 "Marge",
                 "ISBN"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour montrer un voyage :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Carte dessinée dans la suite :",
+              "correctAnswers": [0],
               "explanation": "Aide à situer le parcours.",
+              "id": "q2",
               "options": [
                 "Situe le parcours",
                 "Efface l'histoire",
                 "Texte seul",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Carte dessinée dans la suite :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Icônes de lieu (maison, école) :",
+              "correctAnswers": [0],
               "explanation": "Repères rapides sans long texte.",
+              "id": "q3",
               "options": ["Repères rapides", "Illisibles", "Bruit", "Goût"],
-              "correctAnswers": [0]
+              "question": "Icônes de lieu (maison, école) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Fil conducteur visuel :",
+              "correctAnswers": [0],
               "explanation": "Objet ou couleur revient d'une image à l'autre.",
+              "id": "q4",
               "options": ["Élément qui revient", "Erreur", "Neige", "Index"],
-              "correctAnswers": [0]
+              "question": "Fil conducteur visuel :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Expression qui change peu à peu :",
+              "correctAnswers": [0],
               "explanation": "Montre évolution émotionnelle.",
+              "id": "q5",
               "options": [
                 "Évolution émotionnelle",
                 "Statue",
                 "Texte",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Expression qui change peu à peu :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Gros plan puis plan large :",
+              "correctAnswers": [0],
               "explanation": "Alternance detail / contexte.",
+              "id": "q6",
               "options": [
                 "Detail puis contexte",
                 "Toujours identique",
                 "Silence",
                 "Parfum"
               ],
-              "correctAnswers": [0]
+              "question": "Gros plan puis plan large :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Objet perdu puis retrouvé :",
+              "correctAnswers": [0],
               "explanation": "Intrigue simple en deux temps.",
+              "id": "q7",
               "options": [
                 "Intrigue en deux temps",
                 "Sans sens",
                 "Texte",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Objet perdu puis retrouvé :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Utiliser couleur récurrente :",
+              "correctAnswers": [0],
               "explanation": "Lie les scènes entre elles.",
+              "id": "q8",
               "options": [
                 "Lie les scènes",
                 "Efface le récit",
                 "Interdit lecture",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Utiliser couleur récurrente :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Case vide entre deux actions :",
+              "correctAnswers": [0],
               "explanation": "Pause ou temps qui passe.",
+              "id": "q9",
               "options": ["Pause ou ellipse", "Erreur", "Texte long", "Son"],
-              "correctAnswers": [0]
+              "question": "Case vide entre deux actions :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Storyboard en croquis :",
+              "correctAnswers": [0],
               "explanation": "Teste l'ordre avant version finale.",
+              "id": "q10",
               "options": [
                 "Teste l'ordre",
                 "Version finale obligatoire",
                 "Bruit",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Storyboard en croquis :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour montrer une émotion forte :",
+              "correctAnswers": [0, 1],
               "explanation": "Gros plan visage et couleurs intensifiées.",
+              "id": "q1",
               "options": [
                 "Gros plan visage",
                 "Couleurs intensifiées",
                 "Marge",
                 "Reliure"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour montrer une émotion forte :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ligne ondulée derrière objet :",
+              "correctAnswers": [0],
               "explanation": "Peut indiquer tremblement ou peur.",
+              "id": "q2",
               "options": ["Tremblement", "Neige", "Route", "Musique"],
-              "correctAnswers": [0]
+              "question": "Ligne ondulée derrière objet :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Étoiles autour de la tête :",
+              "correctAnswers": [0],
               "explanation": "Symbole cartoon de choc ou étourdissement.",
+              "id": "q3",
               "options": [
                 "Choc ou étourdissement",
                 "Pluie",
                 "Silence",
                 "Texte"
               ],
-              "correctAnswers": [0]
+              "question": "Étoiles autour de la tête :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Nuage gris au-dessus personnage :",
+              "correctAnswers": [0],
               "explanation": "Traduit tristesse ou mauvaise humeur.",
+              "id": "q4",
               "options": ["Tristesse", "Joie", "Bruit", "Goût"],
-              "correctAnswers": [0]
+              "question": "Nuage gris au-dessus personnage :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Cœur qui grossit :",
+              "correctAnswers": [0],
               "explanation": "Monte l'affection ou l'amour.",
+              "id": "q5",
               "options": ["Affection", "Colère", "Neige", "Index"],
-              "correctAnswers": [0]
+              "question": "Cœur qui grossit :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Vitesse = lignes horizontales :",
+              "correctAnswers": [0],
               "explanation": "Code visuel de déplacement rapide.",
+              "id": "q6",
               "options": [
                 "Déplacement rapide",
                 "Immobilité",
                 "Texte",
                 "Parfum"
               ],
-              "correctAnswers": [0]
+              "question": "Vitesse = lignes horizontales :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Personnage rétrécit visuellement :",
+              "correctAnswers": [0],
               "explanation": "Peut montrer honte ou peur.",
+              "id": "q7",
               "options": ["Honte ou peur", "Victoire", "Musique", "Marge"],
-              "correctAnswers": [0]
+              "question": "Personnage rétrécit visuellement :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Couleur qui envahit toute la case :",
+              "correctAnswers": [0],
               "explanation": "Traduit émotion dominante.",
+              "id": "q8",
               "options": [
                 "Émotion dominante",
                 "Effacement",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Couleur qui envahit toute la case :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Contraste joie/tristesse en deux images :",
+              "correctAnswers": [0],
               "explanation": "Récit par opposition.",
+              "id": "q9",
               "options": ["Opposition claire", "Sans sens", "Neige", "Route"],
-              "correctAnswers": [0]
+              "question": "Contraste joie/tristesse en deux images :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Code visuel universel :",
+              "correctAnswers": [0],
               "explanation": "Symboles compris par beaucoup de lecteurs.",
+              "id": "q10",
               "options": [
                 "Compris largement",
                 "Privé à une personne",
                 "Illisible",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Code visuel universel :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour un récit cohérent :",
+              "correctAnswers": [0, 1],
               "explanation": "Même personnage reconnaissable et ordre logique.",
+              "id": "q1",
               "options": [
                 "Personnage reconnaissable",
                 "Ordre logique",
                 "Texte aléatoire",
                 "Cases mélangées"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour un récit cohérent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Erreur de continuité :",
+              "correctAnswers": [0],
               "explanation": "Objet qui disparaît sans raison casse le récit.",
+              "id": "q2",
               "options": [
                 "Objet qui disparaît sans raison",
                 "Coherence",
                 "Texte",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur de continuité :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Costume constant :",
+              "correctAnswers": [0],
               "explanation": "Aide à suivre le même personnage.",
+              "id": "q3",
               "options": [
                 "Identifie le personnage",
                 "Change à chaque case sans raison",
                 "Efface l'histoire",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Costume constant :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Décors cohérents :",
+              "correctAnswers": [0],
               "explanation": "Le lieu reste reconnaissable.",
+              "id": "q4",
               "options": [
                 "Lieu reconnaissable",
                 "Planète différente chaque case",
                 "Texte seul",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Décors cohérents :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Direction du regard cohérente :",
+              "correctAnswers": [0],
               "explanation": "Les yeux indiquent où va l'action.",
+              "id": "q5",
               "options": ["Guide l'action", "Sans effet", "Index", "Reliure"],
-              "correctAnswers": [0]
+              "question": "Direction du regard cohérente :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Numéro discret des étapes :",
+              "correctAnswers": [0],
               "explanation": "Peut aider à lire l'ordre.",
+              "id": "q6",
               "options": [
                 "Aide à l'ordre",
                 "Efface le récit",
                 "Interdit image",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Numéro discret des étapes :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Flèche retour en arrière :",
+              "correctAnswers": [0],
               "explanation": "Flash-back ou souvenir.",
+              "id": "q7",
               "options": ["Retour dans le passé", "Fin", "Musique", "Goût"],
-              "correctAnswers": [0]
+              "question": "Flèche retour en arrière :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Même cadrage, action change :",
+              "correctAnswers": [0],
               "explanation": "Insiste sur transformation dans le lieu.",
+              "id": "q8",
               "options": [
                 "Transformation au même endroit",
                 "Changement de planète",
                 "Texte",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Même cadrage, action change :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Plan séquence imaginaire :",
+              "correctAnswers": [0],
               "explanation": "Enchaînement fluide sans coupure visible.",
+              "id": "q9",
               "options": ["Fluidité", "Chaos", "Neige", "Index"],
-              "correctAnswers": [0]
+              "question": "Plan séquence imaginaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Relecture du storyboard :",
+              "correctAnswers": [0],
               "explanation": "Vérifie si l'histoire se comprend.",
+              "id": "q10",
               "options": [
                 "Test de compréhension",
                 "Inutile",
                 "Texte seul",
                 "Parfum"
               ],
-              "correctAnswers": [0]
+              "question": "Relecture du storyboard :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour une histoire humoristique :",
+              "correctAnswers": [0, 1],
               "explanation": "Exagération des traits et situation comique.",
+              "id": "q1",
               "options": [
                 "Traits exagérés",
                 "Situation comique",
                 "Texte triste seul",
                 "Cases vides"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour une histoire humoristique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Chute visuelle :",
+              "correctAnswers": [0],
               "explanation": "Dernière image surprend ou fait rire.",
+              "id": "q2",
               "options": [
                 "Surprise ou rire",
                 "Toujours tragique",
                 "Texte",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Chute visuelle :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Gag en une image :",
+              "correctAnswers": [0],
               "explanation": "Contraste immédiat dans la case.",
+              "id": "q3",
               "options": [
                 "Contraste immédiat",
                 "Roman entier",
                 "Musique",
                 "Marge"
               ],
-              "correctAnswers": [0]
+              "question": "Gag en une image :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Répétition comique :",
+              "correctAnswers": [0],
               "explanation": "Même gag qui revient avec variation.",
+              "id": "q4",
               "options": [
                 "Variation d'un gag",
                 "Efface le sens",
                 "Neige",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Répétition comique :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Personnage immobile, décor fou :",
+              "correctAnswers": [0],
               "explanation": "Contraste pour l'humour.",
+              "id": "q5",
               "options": [
                 "Contraste humoristique",
                 "Sans effet",
                 "Texte",
                 "Goût"
               ],
-              "correctAnswers": [0]
+              "question": "Personnage immobile, décor fou :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Point de vue absurdement bas :",
+              "correctAnswers": [0],
               "explanation": "Montre scène de façon drôle.",
+              "id": "q6",
               "options": [
                 "Angle drôle",
                 "Toujours sérieux",
                 "Silence",
                 "Reliure"
               ],
-              "correctAnswers": [0]
+              "question": "Point de vue absurdement bas :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Objet trop grand pour la situation :",
+              "correctAnswers": [0],
               "explanation": "Exagération visuelle.",
+              "id": "q7",
               "options": ["Exagération", "Réalisme strict", "Bruit", "Parfum"],
-              "correctAnswers": [0]
+              "question": "Objet trop grand pour la situation :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Expression figée comique :",
+              "correctAnswers": [0],
               "explanation": "Visage qui ne change pas pendant chaos.",
+              "id": "q8",
               "options": [
                 "Visage figé vs chaos",
                 "Effacement",
                 "Texte seul",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Expression figée comique :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Onomatopée dessinée (BANG) :",
+              "correctAnswers": [0],
               "explanation": "Renforce l'action sans paragraphe.",
+              "id": "q9",
               "options": [
                 "Renforce l'action",
                 "Remplace toute image",
                 "Interdit lecture",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Onomatopée dessinée (BANG) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Humour visuel sans mots :",
+              "correctAnswers": [0],
               "explanation": "Doit se lire en quelques secondes.",
+              "id": "q10",
               "options": [
                 "Lecture rapide",
                 "Impossible",
                 "Texte long",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Humour visuel sans mots :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour raconter une quête :",
+              "correctAnswers": [0, 1],
               "explanation": "Objectif visible et obstacles successifs.",
+              "id": "q1",
               "options": [
                 "Objectif clair",
                 "Obstacles successifs",
                 "Page vide",
                 "ISBN"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour raconter une quête :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Carte au trésor :",
+              "correctAnswers": [0],
               "explanation": "Montre destination et chemin.",
+              "id": "q2",
               "options": [
                 "Destination et chemin",
                 "Efface l'histoire",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Carte au trésor :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Obstacle en image :",
+              "correctAnswers": [0],
               "explanation": "Mur, rivière ou porte fermée.",
+              "id": "q3",
               "options": [
                 "Barrière à franchir",
                 "Fin du récit",
                 "Musique",
                 "Goût"
               ],
-              "correctAnswers": [0]
+              "question": "Obstacle en image :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Allié qui apparaît :",
+              "correctAnswers": [0],
               "explanation": "Nouveau personnage aide le héros.",
+              "id": "q4",
               "options": ["Aide au héros", "Efface le but", "Neige", "Index"],
-              "correctAnswers": [0]
+              "question": "Allié qui apparaît :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Récompense finale montrée :",
+              "correctAnswers": [0],
               "explanation": "Objet ou scène de victoire.",
+              "id": "q5",
               "options": ["Victoire visible", "Début", "Texte", "Parfum"],
-              "correctAnswers": [0]
+              "question": "Récompense finale montrée :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Péripétie =",
+              "correctAnswers": [0],
               "explanation": "Événement qui complique le parcours.",
+              "id": "q6",
               "options": ["Complication", "Fin", "Silence", "Reliure"],
-              "correctAnswers": [0]
+              "question": "Péripétie =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Retour au point de départ :",
+              "correctAnswers": [0],
               "explanation": "Boucle narrative possible.",
+              "id": "q7",
               "options": ["Boucle", "Impossible", "Bruit", "Marge"],
-              "correctAnswers": [0]
+              "question": "Retour au point de départ :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Transformation du héros :",
+              "correctAnswers": [0],
               "explanation": "Visible en attitude ou apparence.",
+              "id": "q8",
               "options": ["Évolution visible", "Statue", "Texte", "Neige"],
-              "correctAnswers": [0]
+              "question": "Transformation du héros :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Plan final large :",
+              "correctAnswers": [0],
               "explanation": "Montre le monde après l'aventure.",
+              "id": "q9",
               "options": [
                 "Monde après l'aventure",
                 "Uniquement un œil",
                 "Musique",
                 "Goût"
               ],
-              "correctAnswers": [0]
+              "question": "Plan final large :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quête en images :",
+              "correctAnswers": [0],
               "explanation": "Enchaînement cause-effet clair.",
+              "id": "q10",
               "options": [
                 "Cause-effet clair",
                 "Aléatoire",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Quête en images :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour adapter un petit texte en images :",
+              "correctAnswers": [0, 1],
               "explanation": "Choisir moments clés et les ordonner.",
+              "id": "q1",
               "options": [
                 "Moments clés",
                 "Ordre chronologique",
                 "Tout effacer",
                 "Mélanger"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour adapter un petit texte en images :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une phrase = souvent",
+              "correctAnswers": [0],
               "explanation": "Une ou deux vignettes suffisent.",
+              "id": "q2",
               "options": [
                 "Une ou deux vignettes",
                 "Cent pages",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Une phrase = souvent",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dialogue réduit :",
+              "correctAnswers": [0],
               "explanation": "Bulles courtes ou gestes.",
+              "id": "q3",
               "options": [
                 "Bulles courtes",
                 "Roman dans bulle",
                 "Neige",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Dialogue réduit :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Narrateur hors image :",
+              "correctAnswers": [0],
               "explanation": "Légende sous la vignette.",
+              "id": "q4",
               "options": ["Légende", "Efface le dessin", "Musique", "Goût"],
-              "correctAnswers": [0]
+              "question": "Narrateur hors image :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Choisir l'instant décisif :",
+              "correctAnswers": [0],
               "explanation": "Image où l'action bascule.",
+              "id": "q5",
               "options": [
                 "Instant décisif",
                 "Instant banal",
                 "Texte",
                 "Parfum"
               ],
-              "correctAnswers": [0]
+              "question": "Choisir l'instant décisif :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Simplifier les personnages :",
+              "correctAnswers": [0],
               "explanation": "Silhouettes lisibles suffisent.",
+              "id": "q6",
               "options": [
                 "Silhouettes lisibles",
                 "Détails inutiles",
                 "Bruit",
                 "Reliure"
               ],
-              "correctAnswers": [0]
+              "question": "Simplifier les personnages :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Fond minimal :",
+              "correctAnswers": [0],
               "explanation": "Ne pas noyer l'action.",
+              "id": "q7",
               "options": [
                 "Action visible",
                 "Décor illisible",
                 "Texte seul",
                 "Neige"
               ],
-              "correctAnswers": [0]
+              "question": "Fond minimal :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Couleur limitée :",
+              "correctAnswers": [0],
               "explanation": "Peut unifier la suite.",
+              "id": "q8",
               "options": ["Unité visuelle", "Chaos", "Musique", "Marge"],
-              "correctAnswers": [0]
+              "question": "Couleur limitée :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Relecture par un camarade :",
+              "correctAnswers": [0],
               "explanation": "Test si l'histoire se comprend seule.",
+              "id": "q9",
               "options": ["Test de clarté", "Inutile", "Texte", "Bruit"],
-              "correctAnswers": [0]
+              "question": "Relecture par un camarade :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Adapter ≠ copier mot à mot :",
+              "correctAnswers": [0],
               "explanation": "Traduire en actions visibles.",
+              "id": "q10",
               "options": [
                 "Traduire en actions",
                 "Recopier le texte",
                 "Effacer images",
                 "Son"
               ],
-              "correctAnswers": [0]
+              "question": "Adapter ≠ copier mot à mot :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bilan raconter en images :",
+              "correctAnswers": [0, 1],
               "explanation": "Ordre et point de vue structurent le récit.",
+              "id": "q1",
               "options": [
                 "Ordre des vignettes",
                 "Point de vue choisi",
                 "Ignorer les gestes",
                 "Mélanger sans fin"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Bilan raconter en images :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Projet classe : suite de 4 images :",
+              "correctAnswers": [0],
               "explanation": "Début, développement, twist, fin possible.",
+              "id": "q2",
               "options": [
                 "Structure en étapes",
                 "Une seule image",
                 "Texte seul",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Projet classe : suite de 4 images :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Présenter son récit :",
+              "correctAnswers": [0],
               "explanation": "Expliquer choix de cadrage et ordre.",
+              "id": "q3",
               "options": [
                 "Expliquer choix visuels",
                 "Lire seulement l'index",
                 "Neige",
                 "Goût"
               ],
-              "correctAnswers": [0]
+              "question": "Présenter son récit :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Respecter le public 5e :",
+              "correctAnswers": [0],
               "explanation": "Histoire simple, lisible, sans violence graphique.",
+              "id": "q4",
               "options": [
                 "Simple et lisible",
                 "Analyse musée",
                 "Texte latin",
                 "Bruit"
               ],
-              "correctAnswers": [0]
+              "question": "Respecter le public 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Innovation dans storyboard :",
+              "correctAnswers": [0],
               "explanation": "Tester un angle ou un rythme original.",
+              "id": "q5",
               "options": [
                 "Angle ou rythme original",
                 "Copier sans réfléchir",
                 "Effacer ordre",
                 "Marge"
               ],
-              "correctAnswers": [0]
+              "question": "Innovation dans storyboard :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Collaborer à deux :",
+              "correctAnswers": [0],
               "explanation": "Partager storyboard et rôles de dessin.",
+              "id": "q6",
               "options": [
                 "Storyboard partagé",
                 "Travail sans échange",
                 "Texte seul",
                 "Parfum"
               ],
-              "correctAnswers": [0]
+              "question": "Collaborer à deux :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Auto-critique :",
+              "correctAnswers": [0],
               "explanation": "Vérifier ordre et clarté des émotions.",
+              "id": "q7",
               "options": [
                 "Ordre et émotions claires",
                 "Ignorer le récit",
                 "Neige",
                 "Index"
               ],
-              "correctAnswers": [0]
+              "question": "Auto-critique :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Export numérique :",
+              "correctAnswers": [0],
               "explanation": "Série d'images dans l'ordre.",
+              "id": "q8",
               "options": [
                 "Images ordonnées",
                 "Fichiers mélangés",
                 "Texte",
                 "Musique"
               ],
-              "correctAnswers": [0]
+              "question": "Export numérique :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Récit visuel et arts :",
+              "correctAnswers": [0],
               "explanation": "Art de choisir quoi montrer et quand.",
+              "id": "q9",
               "options": [
                 "Choisir quoi montrer",
                 "Uniquement copier",
                 "Interdit émotion",
                 "Ignore cadre"
               ],
-              "correctAnswers": [0]
+              "question": "Récit visuel et arts :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif du chapitre :",
+              "correctAnswers": [0],
               "explanation": "Lire et construire un petit récit visuel.",
+              "id": "q10",
               "options": [
                 "Lire et construire un récit",
                 "Analyser comme au lycée",
                 "Ignorer l'ordre",
                 "Texte seul"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif du chapitre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Raconter en images"
     }
-  ]
+  ],
+  "year": "5e"
 }

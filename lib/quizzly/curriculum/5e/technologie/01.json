@@ -1,2713 +1,2754 @@
 {
+  "flashcards": [
+    {
+      "answer": "Fer / Cuivre",
+      "hint": "Le fer et le cuivre sont des métaux ; le PVC est un plastique et le bois un matériau organique.",
+      "id": "5e-technologie-01-fc-1",
+      "question": "Quels matériaux appartiennent à la famille des métaux ?"
+    },
+    {
+      "answer": "Bouteille en PET / Film en PE",
+      "hint": "PET et PE sont des polymères ; l’acier est un métal et la tuile une céramique.",
+      "id": "5e-technologie-01-fc-2",
+      "question": "Quels exemples sont des plastiques ?"
+    },
+    {
+      "answer": "Chêne / Pin",
+      "hint": "Chêne et pin sont des essences de bois ; PP est plastique et l’acier un métal.",
+      "id": "5e-technologie-01-fc-3",
+      "question": "Quels matériaux sont d’origine végétale ?"
+    },
+    {
+      "answer": "Brique cuite / Carrelage",
+      "hint": "Brique et carrelage sont céramiques ; le verre est vitreux ; la fonte est métal.",
+      "id": "5e-technologie-01-fc-4",
+      "question": "Quels objets sont des céramiques ?"
+    }
+  ],
   "id": "5e-technologie-01",
-  "year": "5e",
-  "subject": "technologie",
-  "title": "Matériaux",
   "order": 1,
+  "subject": "technologie",
+  "summarySheet": {
+    "category": "numerique",
+    "commonMistakes": [
+      "Confondre les notions de « Familles de matériaux » et « Choix d'un matériau »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Familles de matériaux",
+      "Unité 2 — Choix d'un matériau",
+      "Le fer et le cuivre sont des métaux ; le PVC est un plastique et le bois un matériau organique.",
+      "PET et PE sont des polymères ; l’acier est un métal et la tuile une céramique.",
+      "Chêne et pin sont des essences de bois ; PP est plastique et l’acier un métal."
+    ],
+    "summary": "Synthèse de Technologie (5e) sur « Matériaux » : Familles de matériaux et Choix d'un matériau.",
+    "title": "Matériaux"
+  },
+  "title": "Matériaux",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Familles de matériaux",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Découvrir les métaux",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels matériaux appartiennent à la famille des métaux ?",
-              "options": ["Fer", "PVC", "Cuivre", "Bois"],
               "correctAnswers": [0, 2],
-              "explanation": "Le fer et le cuivre sont des métaux ; le PVC est un plastique et le bois un matériau organique."
+              "explanation": "Le fer et le cuivre sont des métaux ; le PVC est un plastique et le bois un matériau organique.",
+              "id": "q1",
+              "options": ["Fer", "PVC", "Cuivre", "Bois"],
+              "question": "Quels matériaux appartiennent à la famille des métaux ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les métaux conduisent bien la chaleur et peuvent paraître froids et parfois brillants.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment reconnaît-on souvent un métal à la main (hors peinture) ?",
               "options": [
                 "Surface froide et brillante possible",
                 "Odeur forte de résine",
                 "Texture spongieuse",
                 "Transparence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les métaux conduisent bien la chaleur et peuvent paraître froids et parfois brillants."
+              "question": "Comment reconnaît-on souvent un métal à la main (hors peinture) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le fer et l’acier servent à construire des structures et des pièces solides.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le fer est surtout utilisé pour…",
               "options": [
                 "Charpentes et pièces mécaniques",
                 "Vitres de fenêtre",
                 "Isolants thermiques",
                 "Emballages alimentaires souples"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le fer et l’acier servent à construire des structures et des pièces solides."
+              "question": "Le fer est surtout utilisé pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L’aluminium combine légèreté et bonne tenue face à la corrosion.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L’aluminium est apprécié en transport car il est…",
               "options": [
                 "Léger et résistant à la corrosion",
                 "Très cassant comme le verre",
                 "Un isolant électrique pur",
                 "Toujours magnétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "L’aluminium combine légèreté et bonne tenue face à la corrosion."
+              "question": "L’aluminium est apprécié en transport car il est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les métaux laissent passer le courant électrique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un métal est généralement…",
               "options": [
                 "Conducteur d’électricité",
                 "Isolant d’électricité",
                 "Un polymère",
                 "Une céramique poreuse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les métaux laissent passer le courant électrique."
+              "question": "Un métal est généralement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L’acier associe fer et carbone pour renforcer les propriétés.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "L’acier est principalement un alliage de…",
               "options": [
                 "Fer et carbone",
                 "Bois et colle",
                 "Silice et argile",
                 "Pétrole et gaz"
               ],
-              "correctAnswers": [0],
-              "explanation": "L’acier associe fer et carbone pour renforcer les propriétés."
+              "question": "L’acier est principalement un alliage de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le cuivre est un excellent conducteur électrique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le cuivre est choisi pour les fils électriques car…",
               "options": [
                 "Il conduit bien le courant",
                 "Il flotte sur l’eau",
                 "Il est opaque comme le bois",
                 "Il fond à température ambiante"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le cuivre est un excellent conducteur électrique."
+              "question": "Le cuivre est choisi pour les fils électriques car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le fer s’oxyde en présence d’eau et d’air, formant la rouille.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La rouille concerne surtout…",
               "options": [
                 "Le fer exposé à l’humidité",
                 "Le plastique PET",
                 "Le marbre poli",
                 "Le caoutchouc naturel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le fer s’oxyde en présence d’eau et d’air, formant la rouille."
+              "question": "La rouille concerne surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les métaux se recyclent en boucle sans perdre leurs qualités principales.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un objet en métal peut être recyclé…",
               "options": [
                 "Indéfiniment en fonderie",
                 "Une seule fois seulement",
                 "Jamais",
                 "Uniquement s’il est peint"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les métaux se recyclent en boucle sans perdre leurs qualités principales."
+              "question": "Un objet en métal peut être recyclé…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les métaux forment une grande famille de matériaux minéraux métalliques.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Dans une classe de matériaux au collège, les métaux sont…",
               "options": [
                 "Minéraux métalliques",
                 "Végétaux",
                 "Polymères",
                 "Céramiques vitreuses"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les métaux forment une grande famille de matériaux minéraux métalliques."
+              "question": "Dans une classe de matériaux au collège, les métaux sont…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Découvrir les métaux"
         },
         {
           "id": "q02",
-          "title": "Les plastiques (polymères)",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "PET et PE sont des polymères ; l’acier est un métal et la tuile une céramique.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels exemples sont des plastiques ?",
               "options": [
                 "Bouteille en PET",
                 "Clou en acier",
                 "Film en PE",
                 "Tuile en terre cuite"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "PET et PE sont des polymères ; l’acier est un métal et la tuile une céramique."
+              "question": "Quels exemples sont des plastiques ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Un plastique est un matériau dont la base est un polymère.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Les plastiques sont fabriqués à partir de…",
               "options": [
                 "Molécules longues appelées polymères",
                 "Grains de sable uniquement",
                 "Fibres de coton",
                 "Cristaux de sel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un plastique est un matériau dont la base est un polymère."
+              "question": "Les plastiques sont fabriqués à partir de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le PVC sert beaucoup à la plomberie et aux menuiseries.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le PVC est surtout utilisé pour…",
               "options": [
                 "Tuyaux et profilés",
                 "Lames de scie",
                 "Vitres",
                 "Ciment"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le PVC sert beaucoup à la plomberie et aux menuiseries."
+              "question": "Le PVC est surtout utilisé pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La plupart des plastiques ne laissent pas passer le courant.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un plastique est en général…",
               "options": [
                 "Isolant électrique",
                 "Conducteur comme le cuivre",
                 "Un métal léger",
                 "Une céramique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La plupart des plastiques ne laissent pas passer le courant."
+              "question": "Un plastique est en général…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ce pictogramme aide au tri des emballages plastiques.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le symbole ♻ sur une bouteille indique surtout…",
               "options": [
                 "Consignes de tri et recyclage",
                 "Danger d’explosion",
                 "Présence de métal",
                 "Interdiction de chauffer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ce pictogramme aide au tri des emballages plastiques."
+              "question": "Le symbole ♻ sur une bouteille indique surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Certains plastiques se ramollissent à chaud et prennent une forme.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un plastique thermoformable peut…",
               "options": [
                 "Être mis en forme à chaud",
                 "Devenir métal en refroidissant",
                 "Remplacer le béton armé",
                 "Ne jamais fondre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certains plastiques se ramollissent à chaud et prennent une forme."
+              "question": "Un plastique thermoformable peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il contient beaucoup d’air emprisonné, d’où sa légèreté et son isolation.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le polystyrène expansé (type isolant) est…",
               "options": [
                 "Très léger et isolant",
                 "Très dense comme l’acier",
                 "Un métal",
                 "Une céramique dure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il contient beaucoup d’air emprisonné, d’où sa légèreté et son isolation."
+              "question": "Le polystyrène expansé (type isolant) est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les plastiques ont en général une masse volumique plus faible que les métaux.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Comparé à l’acier, un plastique courant est souvent…",
               "options": [
                 "Plus léger",
                 "Plus lourd",
                 "Identique en masse volumique",
                 "Toujours magnétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les plastiques ont en général une masse volumique plus faible que les métaux."
+              "question": "Comparé à l’acier, un plastique courant est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les UV et la chaleur peuvent dégrader certains plastiques.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un défaut possible des plastiques en plein soleil est…",
               "options": [
                 "Jaunissement ou fragilisation",
                 "Rouille",
                 "Pourriture comme le bois humide",
                 "Fusion du verre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les UV et la chaleur peuvent dégrader certains plastiques."
+              "question": "Un défaut possible des plastiques en plein soleil est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ils sont d’origine chimique à base de chaînes de molécules.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Les plastiques appartiennent à la famille des…",
               "options": [
                 "Matériaux organiques (polymères)",
                 "Métaux ferreux",
                 "Céramiques",
                 "Roche brute non transformée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ils sont d’origine chimique à base de chaînes de molécules."
+              "question": "Les plastiques appartiennent à la famille des…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les plastiques (polymères)"
         },
         {
           "id": "q03",
-          "title": "Le bois et matériaux organiques",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels matériaux sont d’origine végétale ?",
-              "options": ["Chêne", "Polypropylène", "Pin", "Acier"],
               "correctAnswers": [0, 2],
-              "explanation": "Chêne et pin sont des essences de bois ; PP est plastique et l’acier un métal."
+              "explanation": "Chêne et pin sont des essences de bois ; PP est plastique et l’acier un métal.",
+              "id": "q1",
+              "options": ["Chêne", "Polypropylène", "Pin", "Acier"],
+              "question": "Quels matériaux sont d’origine végétale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La structure du bois repose sur cellulose et lignine.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le bois est principalement composé de…",
               "options": [
                 "Fibres de cellulose et lignine",
                 "Fil de cuivre",
                 "Grains de silice",
                 "Résine époxy seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "La structure du bois repose sur cellulose et lignine."
+              "question": "Le bois est principalement composé de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le bois isole modestement la chaleur et l’électricité.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un bois bien sec est en général…",
               "options": [
                 "Bon isolant thermique",
                 "Conducteur électrique",
                 "Transparent",
                 "Magnétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le bois isole modestement la chaleur et l’électricité."
+              "question": "Un bois bien sec est en général…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Des feuilles de bois sont collées avec des fibres croisées pour la rigidité.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le contreplaqué est obtenu en…",
               "options": [
                 "Collant des placages croisés",
                 "Fondant du fer",
                 "Cuit comme une brique",
                 "Extrudant du PVC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Des feuilles de bois sont collées avec des fibres croisées pour la rigidité."
+              "question": "Le contreplaqué est obtenu en…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le bois est moins dense que l’eau dans la plupart des cas.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le bois flotte sur l’eau car…",
               "options": [
                 "Sa masse volumique est inférieure à celle de l’eau",
                 "Il contient du fer",
                 "Il est métallique",
                 "Il est toujours plein de métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le bois est moins dense que l’eau dans la plupart des cas."
+              "question": "Le bois flotte sur l’eau car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L’humidité favorise champignons et insectes xylophages.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un risque du bois non protégé dehors est…",
               "options": [
                 "Pourriture et attaque d’insectes",
                 "Rouille",
                 "Fusion à 50 °C",
                 "Conductivité comme l’aluminium"
               ],
-              "correctAnswers": [0],
-              "explanation": "L’humidité favorise champignons et insectes xylophages."
+              "question": "Un risque du bois non protégé dehors est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "MDF signifie medium density fiberboard, fibres compressées.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le MDF est un panneau…",
               "options": [
                 "De fibres de bois agglomérées",
                 "De verre trempé",
                 "D’aluminium",
                 "De béton"
               ],
-              "correctAnswers": [0],
-              "explanation": "MDF signifie medium density fiberboard, fibres compressées."
+              "question": "Le MDF est un panneau…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les arbres repoussent, contrairement aux minerais épuisables.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le bois est classé comme matériau…",
               "options": [
                 "Renouvelable s’il vient de forêts gérées",
                 "Non renouvelable comme le pétrole brut seul",
                 "Métallique",
                 "Céramique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les arbres repoussent, contrairement aux minerais épuisables."
+              "question": "Le bois est classé comme matériau…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L’humidité et le fil du bois influencent le retrait et la warpage.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour limiter la déformation, on choisit du bois…",
               "options": [
                 "Bien séché et adapté à l’usage",
                 "Gorgé d’eau",
                 "Mélange avec acier fondu",
                 "Sans tenir compte du fil"
               ],
-              "correctAnswers": [0],
-              "explanation": "L’humidité et le fil du bois influencent le retrait et la warpage."
+              "question": "Pour limiter la déformation, on choisit du bois…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L’usinage enlève matière sous forme de copeaux.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Une lame de scie coupe le bois grâce à…",
               "options": [
                 "Des dents qui enlèvent des copeaux",
                 "La fusion du matériau",
                 "L’aimantation",
                 "La transparence"
               ],
-              "correctAnswers": [0],
-              "explanation": "L’usinage enlève matière sous forme de copeaux."
+              "question": "Une lame de scie coupe le bois grâce à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le bois et matériaux organiques"
         },
         {
           "id": "q04",
-          "title": "Céramiques et verres",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Brique et carrelage sont céramiques ; le verre est vitreux ; la fonte est métal.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels objets sont des céramiques ?",
               "options": [
                 "Brique cuite",
                 "Verre de fenêtre",
                 "Poêle en fonte",
                 "Carrelage"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Brique et carrelage sont céramiques ; le verre est vitreux ; la fonte est métal."
+              "question": "Quels objets sont des céramiques ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Argile ou poudres minérales sont cuites à haute température.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une céramique est obtenue en général par…",
               "options": [
                 "Cuisson d’une matière minérale",
                 "Polymerisation du pétrole seul",
                 "Galvanisation",
                 "Collage de feuilles de bois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Argile ou poudres minérales sont cuites à haute température."
+              "question": "Une céramique est obtenue en général par…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le verre résiste à la rayure mais casse facilement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le verre est…",
               "options": [
                 "Dur mais fragile aux chocs",
                 "Souple comme le caoutchouc",
                 "Magnétique",
                 "Conducteur comme le cuivre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le verre résiste à la rayure mais casse facilement."
+              "question": "Le verre est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La porcelaine sert à des objets durs et parfois décoratifs.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La porcelaine est utilisée pour…",
               "options": [
                 "Vaisselle et céramiques fines",
                 "Charpente métallique",
                 "Fil électrique",
                 "Pneus"
               ],
-              "correctAnswers": [0],
-              "explanation": "La porcelaine sert à des objets durs et parfois décoratifs."
+              "question": "La porcelaine est utilisée pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elles restent stables à chaud, d’où leur usage en cuisine.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Les céramiques supportent en général…",
               "options": [
                 "Des températures élevées",
                 "Uniquement le froid extrême sans cuisson",
                 "La rouille",
                 "L’étirement élastique important"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elles restent stables à chaud, d’où leur usage en cuisine."
+              "question": "Les céramiques supportent en général…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le béton mélange ciment, eau et granulats.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le béton (matériau du bâtiment) contient surtout…",
               "options": [
                 "Granulats, ciment et eau",
                 "Uniquement du plastique",
                 "Uniquement du bois",
                 "Fil de laine pure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le béton mélange ciment, eau et granulats."
+              "question": "Le béton (matériau du bâtiment) contient surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dureté élevée mais faible résistance aux chocs brusques.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Comparé au plastique, une céramique est souvent…",
               "options": [
                 "Plus dure et plus cassante",
                 "Plus souple",
                 "Plus légère que le polystyrène",
                 "Conductrice d’électricité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dureté élevée mais faible résistance aux chocs brusques."
+              "question": "Comparé au plastique, une céramique est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il convient aux sols humides mais reste fragile aux chocs.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le carrelage résiste bien à…",
               "options": [
                 "L’abrasion et l’eau",
                 "L’acide concentré sans limite",
                 "Les chocs de marteau répétés",
                 "La flexion comme une feuille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il convient aux sols humides mais reste fragile aux chocs."
+              "question": "Le carrelage résiste bien à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les déchets de verre retournent en fours pour nouveau verre.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le verre est recyclable…",
               "options": [
                 "En le refondant",
                 "En le compostant",
                 "En le fondant comme du bois",
                 "Uniquement une fois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les déchets de verre retournent en fours pour nouveau verre."
+              "question": "Le verre est recyclable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ce sont des matériaux minéraux transformés par forte chaleur.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Les céramiques appartiennent aux matériaux…",
               "options": [
                 "Minéraux non métalliques",
                 "Métalliques",
                 "Organiques végétaux",
                 "Polymères"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ce sont des matériaux minéraux transformés par forte chaleur."
+              "question": "Les céramiques appartiennent aux matériaux…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Céramiques et verres"
         },
         {
           "id": "q05",
-          "title": "Classer les familles",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le laiton est un métal et le nylon un plastique ; le verre et le chêne ne sont pas des métaux.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples matériau–famille sont corrects ?",
               "options": [
                 "Laiton : métal",
                 "Nylon : plastique",
                 "Verre : métal",
                 "Chêne : métal"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le laiton est un métal et le nylon un plastique ; le verre et le chêne ne sont pas des métaux."
+              "question": "Quels couples matériau–famille sont corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le laiton associe cuivre et zinc.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le laiton est un alliage de…",
               "options": [
                 "Cuivre et zinc",
                 "Fer et carbone uniquement",
                 "Silice et eau",
                 "Cellulose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le laiton associe cuivre et zinc."
+              "question": "Le laiton est un alliage de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le latex est extrait de certaines plantes.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le caoutchouc naturel provient du…",
               "options": [
                 "Latex d’arbres",
                 "Minerai de fer",
                 "Sable siliceux",
                 "Pétrole uniquement sans transformation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le latex est extrait de certaines plantes."
+              "question": "Le caoutchouc naturel provient du…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C’est un polymère synthétique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le polystyrène est un…",
               "options": ["Plastique", "Métal", "Bois", "Granit"],
-              "correctAnswers": [0],
-              "explanation": "C’est un polymère synthétique."
+              "question": "Le polystyrène est un…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fonte est un alliage ferreux.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "La fonte appartient à la famille des…",
               "options": ["Métaux", "Verres", "Tissus", "Céramiques cuites"],
-              "correctAnswers": [0],
-              "explanation": "La fonte est un alliage ferreux."
+              "question": "La fonte appartient à la famille des…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le carton repose sur des fibres végétales.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le papier carton est surtout…",
               "options": [
                 "Fibres de cellulose",
                 "Fil d’aluminium",
                 "Céramique",
                 "Acier inox"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le carton repose sur des fibres végétales."
+              "question": "Le papier carton est surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le zinc sert de barrière anticorrosion.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le zinc sur une toiture protège surtout contre…",
               "options": [
                 "La corrosion de l’acier sous-jacent",
                 "La transparence",
                 "La conductivité du bois",
                 "La fusion du verre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le zinc sert de barrière anticorrosion."
+              "question": "Le zinc sur une toiture protège surtout contre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fibres de bois et résine plastique forment un composite.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un composite bois–résine (type stratifié) combine…",
               "options": [
                 "Deux familles : organique et polymère",
                 "Deux métaux",
                 "Deux céramiques",
                 "Uniquement du verre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fibres de bois et résine plastique forment un composite."
+              "question": "Un composite bois–résine (type stratifié) combine…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bon rapport résistance/masse et corrosion limitée.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le titane est choisi en aéronautique car il est…",
               "options": [
                 "Léger et résistant",
                 "Très poreux comme l’éponge",
                 "Un isolant parfait",
                 "Toujours rouillé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bon rapport résistance/masse et corrosion limitée."
+              "question": "Le titane est choisi en aéronautique car il est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La famille guide le choix selon contraintes et fabrication.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Classer un matériau sert surtout à…",
               "options": [
                 "Prévoir ses propriétés et usages",
                 "Peindre sans préparation",
                 "Ignorer le recyclage",
                 "Confondre métal et plastique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La famille guide le choix selon contraintes et fabrication."
+              "question": "Classer un matériau sert surtout à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Classer les familles"
         },
         {
           "id": "q06",
-          "title": "Propriétés mécaniques",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Dureté et traction sont mécaniques ; couleur et odeur sont autres sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles propriétés décrivent le comportement mécanique ?",
               "options": [
                 "Dureté",
                 "Couleur",
                 "Résistance à la traction",
                 "Odeur"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Dureté et traction sont mécaniques ; couleur et odeur sont autres sens."
+              "question": "Quelles propriétés décrivent le comportement mécanique ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La ductilité permet étirement ou formage progressif.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un matériau ductile…",
               "options": [
                 "Se déforme sans casser net",
                 "Casse toujours sans déformation",
                 "Est toujours vitreux",
                 "Ne supporte aucune charge"
               ],
-              "correctAnswers": [0],
-              "explanation": "La ductilité permet étirement ou formage progressif."
+              "question": "Un matériau ductile…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Un matériau dur résiste aux entailles.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "La dureté mesure la résistance à…",
               "options": [
                 "La rayure ou l’empreinte",
                 "La lumière UV",
                 "La saveur",
                 "Le son"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un matériau dur résiste aux entailles."
+              "question": "La dureté mesure la résistance à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rigidité : faible déformation pour une force donnée.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L’acier est plus rigide que la mousse car…",
               "options": [
                 "Il se déforme moins sous charge",
                 "Il est toujours plus léger",
                 "Il est isolant",
                 "Il est transparent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rigidité : faible déformation pour une force donnée."
+              "question": "L’acier est plus rigide que la mousse car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il revient en forme tant qu’on ne dépasse pas la limite élastique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un ressort en acier utilise surtout…",
               "options": [
                 "L’élasticité dans certaines limites",
                 "La porosité du bois",
                 "La fragilité du verre",
                 "La rouille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il revient en forme tant qu’on ne dépasse pas la limite élastique."
+              "question": "Un ressort en acier utilise surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les fibres portent mieux la traction selon leur orientation.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le bois alongé dans le fil résiste surtout à…",
               "options": [
                 "La traction dans le sens des fibres",
                 "La compression transversale identique",
                 "La fusion",
                 "L’aimantation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les fibres portent mieux la traction selon leur orientation."
+              "question": "Le bois alongé dans le fil résiste surtout à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exemple typique : verre ou céramique sous choc.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un matériau fragile casse…",
               "options": [
                 "Sans grande déformation visible",
                 "Après grande déformation plastique",
                 "Uniquement à chaud",
                 "Jamais sous choc"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple typique : verre ou céramique sous choc."
+              "question": "Un matériau fragile casse…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Géométrie et matériau déterminent la capacité portante.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La résistance d’une poutre dépend aussi de…",
               "options": [
                 "Sa forme et son matériau",
                 "Sa couleur uniquement",
                 "Son odeur",
                 "Sa transparence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géométrie et matériau déterminent la capacité portante."
+              "question": "La résistance d’une poutre dépend aussi de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L’enlèvement de matière façonne la pièce.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Usiner un métal (tournage, fraisage) enlève…",
               "options": [
                 "Des copeaux de matière",
                 "Uniquement de la peinture",
                 "De l’air emprisonné seulement",
                 "La magnétisation permanente"
               ],
-              "correctAnswers": [0],
-              "explanation": "L’enlèvement de matière façonne la pièce."
+              "question": "Usiner un métal (tournage, fraisage) enlève…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On mesure flèche ou charge avant rupture.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Un essai simple en classe peut comparer…",
               "options": [
                 "La flexion de lames de matériaux différents",
                 "La vitesse du vent",
                 "Le goût de l’eau",
                 "La luminosité des étoiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "On mesure flèche ou charge avant rupture."
+              "question": "Un essai simple en classe peut comparer…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Propriétés mécaniques"
         },
         {
           "id": "q07",
-          "title": "Propriétés physiques",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La conductivité thermique et la masse volumique caractérisent le comportement physique d’un matériau.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles propriétés sont physiques (hors mécanique pure) ?",
               "options": [
                 "Conductivité thermique",
                 "Masse volumique",
                 "Goût en cuisine",
                 "Transparence"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La conductivité thermique et la masse volumique caractérisent le comportement physique d’un matériau."
+              "question": "Quelles propriétés sont physiques (hors mécanique pure) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ρ = m/V, en kg/m³ par exemple.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La masse volumique compare…",
               "options": [
                 "Masse et volume d’un matériau",
                 "Couleur et brillance",
                 "Odeur et texture",
                 "Prix et marque"
               ],
-              "correctAnswers": [0],
-              "explanation": "ρ = m/V, en kg/m³ par exemple."
+              "question": "La masse volumique compare…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bonne conductivité thermique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un métal chauffe vite au feu car…",
               "options": [
                 "Il conduit bien la chaleur",
                 "Il est toujours isolant",
                 "Il est poreux",
                 "Il est transparent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bonne conductivité thermique."
+              "question": "Un métal chauffe vite au feu car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forte masse volumique implique masse importante.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le plomb est dense, donc une petite pièce est…",
               "options": [
                 "Lourde pour sa taille",
                 "Très légère",
                 "Toujours flottante",
                 "Gonflable"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forte masse volumique implique masse importante."
+              "question": "Le plomb est dense, donc une petite pièce est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Laine de verre, polystyrène, etc. ralentissent le flux thermique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un isolant thermique limite…",
               "options": [
                 "Les échanges de chaleur",
                 "La couleur visible",
                 "Le son uniquement",
                 "La masse de la Terre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Laine de verre, polystyrène, etc. ralentissent le flux thermique."
+              "question": "Un isolant thermique limite…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transparence optique dans le visible.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le verre transparent laisse passer…",
               "options": [
                 "La lumière visible",
                 "Le courant électrique facilement",
                 "Toujours les UV sans filtre",
                 "Uniquement le son"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transparence optique dans le visible."
+              "question": "Le verre transparent laisse passer…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rugosité et énergie de surface influencent l’écoulement.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L’eau glisse mal sur une surface très lisse en plastique car…",
               "options": [
                 "Faible adhérence et faible rugosité",
                 "Le plastique est magnétique",
                 "Le plastique devient métal",
                 "Le verre remplace l’eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rugosité et énergie de surface influencent l’écoulement."
+              "question": "L’eau glisse mal sur une surface très lisse en plastique car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opacité : pas de transmission lumineuse directe.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un matériau opaque…",
               "options": [
                 "Ne laisse pas voir à travers",
                 "Est toujours métallique",
                 "Est toujours liquide",
                 "Est toujours recyclé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opacité : pas de transmission lumineuse directe."
+              "question": "Un matériau opaque…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chauffer dilate en général les solides.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "La dilatation thermique fait…",
               "options": [
                 "Augmenter légèrement les dimensions à chaud",
                 "Disparaître la masse",
                 "Transformer le bois en fer",
                 "Geler l’eau dans le métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chauffer dilate en général les solides."
+              "question": "La dilatation thermique fait…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec volume, on calcule la masse volumique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Mesurer la masse d’un échantillon aide à estimer…",
               "options": [
                 "Sa densité avec le volume",
                 "Sa couleur exacte",
                 "Son âge géologique",
                 "Sa saveur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec volume, on calcule la masse volumique."
+              "question": "Mesurer la masse d’un échantillon aide à estimer…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Propriétés physiques"
         },
         {
           "id": "q08",
-          "title": "Conducteurs et isolants",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels matériaux conduisent bien l’électricité ?",
-              "options": ["Cuivre", "Caoutchouc sec", "Aluminium", "Bois sec"],
               "correctAnswers": [0, 2],
-              "explanation": "Cuivre et aluminium sont conducteurs ; caoutchouc et bois sec isolent en usage courant."
+              "explanation": "Cuivre et aluminium sont conducteurs ; caoutchouc et bois sec isolent en usage courant.",
+              "id": "q1",
+              "options": ["Cuivre", "Caoutchouc sec", "Aluminium", "Bois sec"],
+              "question": "Quels matériaux conduisent bien l’électricité ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le plastique empêche les contacts dangereux.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Les gaines de fil électrique sont en plastique pour…",
               "options": [
                 "Isoler et protéger",
                 "Augmenter le courant",
                 "Rendre le fil magnétique",
                 "Refroidir par convection seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le plastique empêche les contacts dangereux."
+              "question": "Les gaines de fil électrique sont en plastique pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les ions rendent l’eau conductrice.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "L’eau salée sur un appareil…",
               "options": [
                 "Augmente les risques de conduction",
                 "Isole parfaitement",
                 "Remplace le cuivre",
                 "Devient bois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les ions rendent l’eau conductrice."
+              "question": "L’eau salée sur un appareil…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Matériaux ferromagnétiques principalement.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un aimant attire surtout…",
               "options": [
                 "Fer et certains aciers",
                 "Tout plastique",
                 "Tout bois",
                 "Tout verre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Matériaux ferromagnétiques principalement."
+              "question": "Un aimant attire surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pas d’attraction magnétique notable.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "L’aluminium n’est pas ferromagnétique, donc…",
               "options": [
                 "Un aimant permanent ne l’attire pas",
                 "Il devient cuivre",
                 "Il flotte toujours",
                 "Il fond à 20 °C"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas d’attraction magnétique notable."
+              "question": "L’aluminium n’est pas ferromagnétique, donc…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les isolants techniques incluent céramiques et plastiques.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La céramique pure est en général…",
               "options": [
                 "Isolante électrique",
                 "Superconductrice à température ambiante",
                 "Métallique",
                 "Liquide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les isolants techniques incluent céramiques et plastiques."
+              "question": "La céramique pure est en général…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mauvais conducteur de chaleur et électricité.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Choisir un isolant pour une poignée de casserole, on prend…",
               "options": [
                 "Un plastique thermostable",
                 "Une tôle d’acier pleine",
                 "Un fil de cuivre",
                 "De l’eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mauvais conducteur de chaleur et électricité."
+              "question": "Choisir un isolant pour une poignée de casserole, on prend…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Boucle fermée nécessaire.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un circuit ouvert avec fil de cuivre et pile fonctionne si…",
               "options": [
                 "Le courant a un chemin fermé",
                 "Le bois remplace le fil",
                 "Le verre relie les bornes",
                 "Il n’y a aucun conducteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Boucle fermée nécessaire."
+              "question": "Un circuit ouvert avec fil de cuivre et pile fonctionne si…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Carbone graphitique conduit modérément.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le graphite (carbone) dans une mine…",
               "options": [
                 "Conducte un peu l’électricité",
                 "Est identique au PVC",
                 "Est un métal ferreux",
                 "Est toujours isolant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Carbone graphitique conduit modérément."
+              "question": "Le graphite (carbone) dans une mine…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper l’alimentation évite l’électrocution.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Sécurité : avant de toucher un fil, on vérifie…",
               "options": [
                 "Qu’il est hors tension",
                 "Sa couleur de peinture",
                 "Son odeur",
                 "Sa transparence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper l’alimentation évite l’électrocution."
+              "question": "Sécurité : avant de toucher un fil, on vérifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Conducteurs et isolants"
         },
         {
           "id": "q09",
-          "title": "Naturels, transformés et composites",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Granit et sable existent dans la nature ; résine et acier sont transformés industriellement.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels matériaux sont d’origine naturelle directe ?",
               "options": [
                 "Granit",
                 "Résine époxy synthétique",
                 "Sable",
                 "Acier raffiné"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Granit et sable existent dans la nature ; résine et acier sont transformés industriellement."
+              "question": "Quels matériaux sont d’origine naturelle directe ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exemple : fibres + matrice.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un composite associe…",
               "options": [
                 "Au moins deux matériaux aux rôles complémentaires",
                 "Un seul métal pur",
                 "Uniquement du verre",
                 "Uniquement de l’air"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple : fibres + matrice."
+              "question": "Un composite associe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fibres dans une résine forment un composite rigide.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "La fibre de verre dans une coque de bateau…",
               "options": [
                 "Renforce la résistance mécanique",
                 "Remplace l’eau",
                 "Devient bois",
                 "Isule toujours le son seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fibres dans une résine forment un composite rigide."
+              "question": "La fibre de verre dans une coque de bateau…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Armatures métalliques résistent à la traction.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le béton armé combine…",
               "options": [
                 "Béton (céramique/minéral) et acier",
                 "Bois et papier",
                 "Plastique seul",
                 "Air seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Armatures métalliques résistent à la traction."
+              "question": "Le béton armé combine…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Écorce d’arbre, isolant léger.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le liège est…",
               "options": [
                 "Un matériau végétal léger",
                 "Un métal",
                 "Une céramique cuite",
                 "Un plastique pétrolier obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Écorce d’arbre, isolant léger."
+              "question": "Le liège est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fibres minérales pour isolation thermique/acoustique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La laine de roche est…",
               "options": [
                 "Un isolant minéral",
                 "Un fil conducteur",
                 "Du bois compressé",
                 "Du verre liquide seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fibres minérales pour isolation thermique/acoustique."
+              "question": "La laine de roche est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Silice fondue et refroidie devient verre.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Transformer le sable permet d’obtenir…",
               "options": [
                 "Verre après fusion",
                 "Acier directement",
                 "Bois",
                 "Caoutchouc naturel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Silice fondue et refroidie devient verre."
+              "question": "Transformer le sable permet d’obtenir…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "PLA, certains plastiques et agro-matériaux.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un matériau biosourcé vient en partie de…",
               "options": [
                 "Biomasse renouvelable",
                 "Minerai uniquement",
                 "Aimant permanent",
                 "Vide"
               ],
-              "correctAnswers": [0],
-              "explanation": "PLA, certains plastiques et agro-matériaux."
+              "question": "Un matériau biosourcé vient en partie de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moins de coupes de bois nécessaires.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le papier recyclé réduit surtout…",
               "options": [
                 "La consommation de fibres vierges",
                 "La masse de la Lune",
                 "La conductivité du cuivre",
                 "La dureté du diamant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moins de coupes de bois nécessaires."
+              "question": "Le papier recyclé réduit surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Origine et transformation guident recyclage et choix.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Identifier l’origine d’un matériau aide à…",
               "options": [
                 "Évaluer impact et filières de fin de vie",
                 "Ignorer le tri",
                 "Mélanger métal et eau",
                 "Oublier la sécurité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Origine et transformation guident recyclage et choix."
+              "question": "Identifier l’origine d’un matériau aide à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Naturels, transformés et composites"
         },
         {
           "id": "q10",
-          "title": "Durabilité et recyclage",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "L’acier et le verre disposent de filières de collecte et de recyclage bien établies en France.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels matériaux se recyclent couramment en filière française ?",
               "options": [
                 "Acier",
                 "Verre",
                 "Mélange indéterminé non trié",
                 "Aluminium"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "L’acier et le verre disposent de filières de collecte et de recyclage bien établies en France."
+              "question": "Quels matériaux se recyclent couramment en filière française ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tri = matières réutilisables.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Trier les déchets sert à…",
               "options": [
                 "Alimenter des filières de recyclage",
                 "Augmenter le volume en décharge sans tri",
                 "Fondre le bois en métal",
                 "Mélanger plastiques incompatibles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tri = matières réutilisables."
+              "question": "Trier les déchets sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Récupération énergétique possible, pas substitution au tri.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Incinerer avec valorisation énergétique…",
               "options": [
                 "Récupère de la chaleur",
                 "Crée du bois",
                 "Remplace le tri",
                 "Supprime tout CO₂"
               ],
-              "correctAnswers": [0],
-              "explanation": "Récupération énergétique possible, pas substitution au tri."
+              "question": "Incinerer avec valorisation énergétique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sans tri, faible valorisation matière.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le plastique non trié finit souvent…",
               "options": [
                 "En enfouissement ou incinération",
                 "En cuivre pur",
                 "En verre automatiquement",
                 "En granit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sans tri, faible valorisation matière."
+              "question": "Le plastique non trié finit souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réemploi évite refonte complète.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Réemployer une bouteille en verre (consigne) est…",
               "options": [
                 "Préférable au recyclage massif quand possible",
                 "Interdit",
                 "Identique à brûler",
                 "Sans intérêt écologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réemploi évite refonte complète."
+              "question": "Réemployer une bouteille en verre (consigne) est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Choix matière + usage + maintenance.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La durabilité d’un objet dépend aussi…",
               "options": [
                 "Du matériau et de l’entretien",
                 "Uniquement de sa couleur",
                 "Du hasard",
                 "De la marque seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix matière + usage + maintenance."
+              "question": "La durabilité d’un objet dépend aussi…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Label de gestion durable des forêts.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un bois certifié FSC vise…",
               "options": [
                 "Une gestion forestière responsable",
                 "Zéro eau dans la forêt",
                 "Remplacer tous les plastiques",
                 "Interdire le métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Label de gestion durable des forêts."
+              "question": "Un bois certifié FSC vise…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Conception en tenant compte du cycle de vie.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "L’éco-conception consiste à…",
               "options": [
                 "Réduire impacts dès la conception",
                 "Peindre en vert",
                 "Augmenter le poids",
                 "Utiliser plus de matière sans raison"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conception en tenant compte du cycle de vie."
+              "question": "L’éco-conception consiste à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moins de nouveaux appareils nécessaires.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Allonger la vie d’un smartphone par réparation…",
               "options": [
                 "Limite l’extraction de matières",
                 "Empêche tout recyclage futur",
                 "Augmente toujours la consommation d’énergie du réseau",
                 "Remplace le tri"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moins de nouveaux appareils nécessaires."
+              "question": "Allonger la vie d’un smartphone par réparation…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cycle de vie complet du produit.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "En technologie, choisir un matériau durable, c’est aussi…",
               "options": [
                 "Penser fin de vie et recyclabilité",
                 "Ignorer la fonction",
                 "Choisir au hasard",
                 "Oublier la sécurité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cycle de vie complet du produit."
+              "question": "En technologie, choisir un matériau durable, c’est aussi…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Durabilité et recyclage"
         }
-      ]
+      ],
+      "title": "Familles de matériaux"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Choix d'un matériau",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Critères de choix",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "La fonction et les contraintes de sécurité orientent toujours le choix d’un matériau.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels critères guident le choix d’un matériau ?",
               "options": [
                 "Fonction de la pièce",
                 "Coût et disponibilité",
                 "Couleur des chaussures",
                 "Contraintes de sécurité"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "La fonction et les contraintes de sécurité orientent toujours le choix d’un matériau."
+              "question": "Quels critères guident le choix d’un matériau ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Support, isolation, esthétique, etc.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La fonction d’une pièce décrit…",
               "options": [
                 "Ce qu’elle doit faire dans l’objet",
                 "Sa couleur préférée",
                 "Le nom de l’usine",
                 "L’heure de fabrication"
               ],
-              "correctAnswers": [0],
-              "explanation": "Support, isolation, esthétique, etc."
+              "question": "La fonction d’une pièce décrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Apparence perçue par l’utilisateur.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un critère esthétique concerne…",
               "options": [
                 "Aspect, texture, couleur",
                 "Résistance seule",
                 "Masse volumique seule",
                 "Conductivité seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apparence perçue par l’utilisateur."
+              "question": "Un critère esthétique concerne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Délais, stocks, fournisseurs.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Disponibilité signifie…",
               "options": [
                 "Peut-on se procurer la matière facilement",
                 "Le matériau est invisible",
                 "Il ne coûte rien",
                 "Il ne se recycle pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Délais, stocks, fournisseurs."
+              "question": "Disponibilité signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Méthode structurée en technologie.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Avant fabrication, on compare plusieurs matériaux avec…",
               "options": [
                 "Un tableau de critères pondérés",
                 "Un tirage au sort",
                 "Uniquement le prix le plus bas",
                 "Aucune donnée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode structurée en technologie."
+              "question": "Avant fabrication, on compare plusieurs matériaux avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ex. alimentaire, enfants, feu.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La sécurité utilisateur impose parfois…",
               "options": [
                 "Matériaux non toxiques au contact",
                 "Matériaux toujours les plus lourds",
                 "Absence de fixation",
                 "Ignorer les normes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. alimentaire, enfants, feu."
+              "question": "La sécurité utilisateur impose parfois…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Document de référence du projet.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un cahier des charges liste…",
               "options": [
                 "Exigences que le produit doit respecter",
                 "Uniquement des blagues",
                 "Les planètes",
                 "Rien sur les matériaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Document de référence du projet."
+              "question": "Un cahier des charges liste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poids relatifs selon le projet.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Pondérer des critères signifie…",
               "options": [
                 "Donner plus ou moins d’importance à chacun",
                 "Les supprimer",
                 "Les mélanger au hasard",
                 "Ne garder qu’un critère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poids relatifs selon le projet."
+              "question": "Pondérer des critères signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Léger vs solide, cheap vs durable, etc.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le choix final doit respecter…",
               "options": [
                 "Compromis entre critères parfois contradictoires",
                 "Toujours le matériau le plus cher",
                 "Uniquement l’avis d’une personne",
                 "Aucune contrainte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Léger vs solide, cheap vs durable, etc."
+              "question": "Le choix final doit respecter…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Argumentation technique simple.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "En 5e, justifier un choix de matériau, c’est…",
               "options": [
                 "Relier propriétés et usage",
                 "Citer une marque publicitaire",
                 "Ignorer la fonction",
                 "Ne pas comparer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Argumentation technique simple."
+              "question": "En 5e, justifier un choix de matériau, c’est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Critères de choix"
         },
         {
           "id": "q02",
-          "title": "Matériau et fonction",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Métaux ou bois/plastique rigide conviennent ; verre fin fragile ; eau inadaptée.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour une poignée de porte intérieure, quels matériaux sont adaptés ?",
               "options": [
                 "Aluminium ou laiton",
                 "Verre non trempé fin",
                 "Bois ou plastique rigide",
                 "Eau"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Métaux ou bois/plastique rigide conviennent ; verre fin fragile ; eau inadaptée."
+              "question": "Pour une poignée de porte intérieure, quels matériaux sont adaptés ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plastique isolant autour du cuivre.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une gaine électrique doit surtout…",
               "options": [
                 "Isoler le conducteur",
                 "Conduire le courant",
                 "Être en fer pur exposé",
                 "Être mouillée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plastique isolant autour du cuivre."
+              "question": "Une gaine électrique doit surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rapport résistance/masse favorable.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un cadre de vélo léger privilégie…",
               "options": [
                 "Aluminium ou composite",
                 "Plomb massif",
                 "Béton",
                 "Verre non trempé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rapport résistance/masse favorable."
+              "question": "Un cadre de vélo léger privilégie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hygiène et résistance aux taches.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un plan de travail cuisine demande…",
               "options": [
                 "Surface dure, facile à nettoyer",
                 "Matériau qui pourrit vite",
                 "Métal rouillé non protégé",
                 "Papier non protégé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hygiène et résistance aux taches."
+              "question": "Un plan de travail cuisine demande…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Métal dur, usinable en filet.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Une vis de fixation est en acier car…",
               "options": [
                 "Bonne résistance mécanique et filetage",
                 "Transparente",
                 "Flottante",
                 "Isolante"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métal dur, usinable en filet."
+              "question": "Une vis de fixation est en acier car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transparence optique requise.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Une fenêtre laisse entrer la lumière avec…",
               "options": [
                 "Verre transparent",
                 "Acier opaque plein",
                 "Béton armé plein",
                 "Carton épais seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transparence optique requise."
+              "question": "Une fenêtre laisse entrer la lumière avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sécurité et normes jouets.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un jouet pour jeune enfant évite…",
               "options": [
                 "Petites pièces toxiques ou coupantes",
                 "Matériaux conformes aux normes",
                 "Coins arrondis possibles",
                 "Couleurs stables"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécurité et normes jouets."
+              "question": "Un jouet pour jeune enfant évite…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Absorption chocs et grip.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Une coque de téléphone protège avec…",
               "options": [
                 "Plastique ou silicone souple",
                 "Verre non protégé seul",
                 "Eau",
                 "Sable loose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Absorption chocs et grip."
+              "question": "Une coque de téléphone protège avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Innocuité sanitaire.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un réservoir d’eau potable utilise…",
               "options": [
                 "Matériaux alimentaires autorisés",
                 "Peinture plombée",
                 "Métal rouillé",
                 "Carton non étanche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Innocuité sanitaire."
+              "question": "Un réservoir d’eau potable utilise…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ex. verre pour une enceinte opaque seule.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Relier fonction et matériau évite…",
               "options": [
                 "Choisir un matériau inadapté",
                 "Toujours surdimensionner",
                 "Ignorer l’usager",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. verre pour une enceinte opaque seule."
+              "question": "Relier fonction et matériau évite…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Matériau et fonction"
         },
         {
           "id": "q03",
-          "title": "Résistance et solidité",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "L’acier et le béton armé sont couramment utilisés pour reprendre de lourdes charges en bâtiment.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels matériaux conviennent à une charge lourde en charpente ?",
               "options": [
                 "Acier",
                 "Bois massif dimensionné",
                 "Polystyrène seul",
                 "Béton armé"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "L’acier et le béton armé sont couramment utilisés pour reprendre de lourdes charges en bâtiment."
+              "question": "Quels matériaux conviennent à une charge lourde en charpente ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plus de matière = plus de résistance.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Augmenter la section d’une poutre en bois…",
               "options": [
                 "Augmente sa capacité portante",
                 "La rend toujours invisible",
                 "La transforme en plastique",
                 "Empêche toute flexion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plus de matière = plus de résistance."
+              "question": "Augmenter la section d’une poutre en bois…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Protection ou alliage résistant.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Pour résister à la corrosion marine, on choisit…",
               "options": [
                 "Inox ou aluminium traité",
                 "Fer nu",
                 "Carton",
                 "Papier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protection ou alliage résistant."
+              "question": "Pour résister à la corrosion marine, on choisit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Casse sous choc local.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un matériau trop fragile pour un marteau est…",
               "options": [
                 "Verre non trempé",
                 "Acier outillé",
                 "Chêne massif",
                 "Béton"
               ],
-              "correctAnswers": [0],
-              "explanation": "Casse sous choc local."
+              "question": "Un matériau trop fragile pour un marteau est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contraintes en surface renforcées.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Trempé le verre…",
               "options": [
                 "Améliore la résistance aux chocs",
                 "Le rend mou",
                 "Le transforme en métal",
                 "Le rend conducteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraintes en surface renforcées."
+              "question": "Trempé le verre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structures métalliques éprouvées.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un pont en acier utilise le métal car…",
               "options": [
                 "Haute résistance en traction et compression",
                 "Il est transparent",
                 "Il flotte",
                 "Il pourrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structures métalliques éprouvées."
+              "question": "Un pont en acier utilise le métal car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Optimisation forme/matière.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Renforcer par nervures en plastique…",
               "options": [
                 "Augmente rigidité sans trop de matière",
                 "Diminue toujours la solidité",
                 "Rend le plastique métallique",
                 "Empêche le moulage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Optimisation forme/matière."
+              "question": "Renforcer par nervures en plastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Limite d’endurance matériau.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Fatigue d’un ressort : on choisit un acier…",
               "options": [
                 "Adapté aux cycles répétés",
                 "Qui casse au premier cycle",
                 "Papier",
                 "Mousse seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Limite d’endurance matériau."
+              "question": "Fatigue d’un ressort : on choisit un acier…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Assemblage adapté à certaines charges.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Coller deux pièces avec une colle structurale…",
               "options": [
                 "Transmet des efforts selon la surface collée",
                 "Remplace toujours une soudure pour charges illimitées",
                 "Interdit tout assemblage",
                 "Ne sert jamais en technologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Assemblage adapté à certaines charges."
+              "question": "Coller deux pièces avec une colle structurale…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Essais en classe ou labo.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Tester une pièce prototype permet de…",
               "options": [
                 "Vérifier qu’elle tient la fonction",
                 "Ignorer les normes",
                 "Supprimer le cahier des charges",
                 "Ne jamais modifier le design"
               ],
-              "correctAnswers": [0],
-              "explanation": "Essais en classe ou labo."
+              "question": "Tester une pièce prototype permet de…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Résistance et solidité"
         },
         {
           "id": "q04",
-          "title": "Masse, transport et emballage",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Masse moindre et matériaux légers aident ; plomb alourdit ; béton inadapté avion.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réduire la masse d’un produit transporté favorise…",
               "options": [
                 "Moins de carburant consommé",
                 "Plomb dans la coque",
                 "Aluminium à la place d’acier là où possible",
                 "Béton pour coque d’avion"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Masse moindre et matériaux légers aident ; plomb alourdit ; béton inadapté avion."
+              "question": "Réduire la masse d’un produit transporté favorise…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Protection et logistique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le carton d’emballage est choisi car…",
               "options": [
                 "Léger, recyclable, amorti",
                 "Conducteur électrique",
                 "Magnétique",
                 "Toujours étanche long terme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protection et logistique."
+              "question": "Le carton d’emballage est choisi car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Filière boisson métal léger.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une canette boisson en aluminium est…",
               "options": [
                 "Légère et recyclable",
                 "Plus lourde qu’une enceinte en plomb",
                 "En verre",
                 "En béton"
               ],
-              "correctAnswers": [0],
-              "explanation": "Filière boisson métal léger."
+              "question": "Une canette boisson en aluminium est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Polystyrène expansé ou similaire.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Mousse de protection dans un colis…",
               "options": [
                 "Absorbe les chocs",
                 "Augmente la masse inutilement toujours",
                 "Remplace le produit",
                 "Est toujours en acier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Polystyrène expansé ou similaire."
+              "question": "Mousse de protection dans un colis…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Éco-conception matière.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Optimiser épaisseur d’une coque plastique…",
               "options": [
                 "Suffisante résistance avec minimum de matière",
                 "Toujours maximale",
                 "Nulle",
                 "Sans calcul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éco-conception matière."
+              "question": "Optimiser épaisseur d’une coque plastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Composite hautes performances.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Vélo course : cadre carbone vs acier, souvent carbone pour…",
               "options": [
                 "Légèreté et rigidité",
                 "Rouille accrue",
                 "Masse doublée",
                 "Transparence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Composite hautes performances."
+              "question": "Vélo course : cadre carbone vs acier, souvent carbone pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Usage logistique courant.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Palette bois vs plastique : le bois…",
               "options": [
                 "Est réparable et recyclable",
                 "Ne supporte aucune charge",
                 "Est toujours plus lourd que l’acier",
                 "Remplace le verre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usage logistique courant."
+              "question": "Palette bois vs plastique : le bois…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Conception mécanique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Centre de gravité bas dans un appareil…",
               "options": [
                 "Améliore stabilité transport",
                 "Empêche toute masse",
                 "Rend le plastique métallique",
                 "Supprime les chocs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conception mécanique."
+              "question": "Centre de gravité bas dans un appareil…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Allègement contrôlé.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Bouteille PET fine…",
               "options": [
                 "Réduit plastique si résistance OK",
                 "Casse toujours immédiatement",
                 "Est en fer",
                 "Est en céramique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Allègement contrôlé."
+              "question": "Bouteille PET fine…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transport et ergonomie.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Critère masse dans un tableau comparatif pèse surtout si…",
               "options": [
                 "L’objet est souvent déplacé",
                 "Il reste fixe enterré",
                 "Couleur unique",
                 "Marque connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transport et ergonomie."
+              "question": "Critère masse dans un tableau comparatif pèse surtout si…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Masse, transport et emballage"
         },
         {
           "id": "q05",
-          "title": "Coût et mise en œuvre",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Matière chère et usinage long coûtent ; couleur seule identique ne suffit pas.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels facteurs augmentent le coût d’une pièce ?",
               "options": [
                 "Matériau noble ou rare",
                 "Usinage complexe",
                 "Couleur identique",
                 "Finition exigeante"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Matière chère et usinage long coûtent ; couleur seule identique ne suffit pas."
+              "question": "Quels facteurs augmentent le coût d’une pièce ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Économies d’échelle.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le moulage plastique en série…",
               "options": [
                 "Amortit le coût unitaire",
                 "Est toujours plus cher qu’une pièce unique usinée",
                 "Impossible en technologie",
                 "Interdit le recyclage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économies d’échelle."
+              "question": "Le moulage plastique en série…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Outils, temps, matière.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Usiner de l’inox coûte souvent plus que…",
               "options": [
                 "Usiner certains plastiques",
                 "Couper du papier",
                 "Utiliser de l’air",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outils, temps, matière."
+              "question": "Usiner de l’inox coûte souvent plus que…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Circuit court possible.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Choisir un matériau local peut…",
               "options": [
                 "Réduire transport et délais",
                 "Augmenter toujours le prix",
                 "Interdire le design",
                 "Empêcher le tri"
               ],
-              "correctAnswers": [0],
-              "explanation": "Circuit court possible."
+              "question": "Choisir un matériau local peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pièces détachées.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Standardiser des vis communes…",
               "options": [
                 "Facilite réparation et stock",
                 "Empêche tout assemblage",
                 "Augmente toujours la masse",
                 "Remplace les normes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pièces détachées."
+              "question": "Standardiser des vis communes…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Essais à moindre coût.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Prototyper en MDF avant bois noble…",
               "options": [
                 "Limite le gaspillage",
                 "Oblige à jeter le produit final",
                 "Remplace la sécurité",
                 "Supprime le cahier des charges"
               ],
-              "correctAnswers": [0],
-              "explanation": "Essais à moindre coût."
+              "question": "Prototyper en MDF avant bois noble…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coût global produit.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Temps de fabrication compte car…",
               "options": [
                 "Main-d’œuvre et machine ont un coût",
                 "Il n’influence rien",
                 "Il remplace la matière",
                 "Il supprime les tests"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coût global produit."
+              "question": "Temps de fabrication compte car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Esthétique et protection.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Finition peinture vs brut…",
               "options": [
                 "Peinture ajoute étapes et coût",
                 "Peinture supprime toute protection",
                 "Brut toujours interdit",
                 "Identique en prix toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esthétique et protection."
+              "question": "Finition peinture vs brut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Approvisionnement réel.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Comparer deux devis matériaux inclut…",
               "options": [
                 "Prix, délai, quantité minimale",
                 "Uniquement la couleur",
                 "Astrologie",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Approvisionnement réel."
+              "question": "Comparer deux devis matériaux inclut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Minimum viable technique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Un compromis coût/qualité acceptable…",
               "options": [
                 "Respecte cahier des charges minimum",
                 "Ignore la sécurité",
                 "Choisit au hasard",
                 "Maximise toujours le luxe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Minimum viable technique."
+              "question": "Un compromis coût/qualité acceptable…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coût et mise en œuvre"
         },
         {
           "id": "q06",
-          "title": "Esthétique, toucher et finition",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels traitements modifient l’aspect du bois ?",
-              "options": ["Lasure", "Vernis", "Aimantation", "Teinture"],
               "correctAnswers": [0, 1],
-              "explanation": "Lasure et vernis protègent le bois tout en modifiant son aspect."
+              "explanation": "Lasure et vernis protègent le bois tout en modifiant son aspect.",
+              "id": "q1",
+              "options": ["Lasure", "Vernis", "Aimantation", "Teinture"],
+              "question": "Quels traitements modifient l’aspect du bois ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Finition surface métal.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Anodisation sur aluminium…",
               "options": [
                 "Crée couche protectrice et colorable",
                 "Transforme en bois",
                 "Rend transparent",
                 "Supprime la corrosion totalement partout"
               ],
-              "correctAnswers": [0],
-              "explanation": "Finition surface métal."
+              "question": "Anodisation sur aluminium…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Finition esthétique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Aspect mat du plastique…",
               "options": [
                 "Réduit reflets",
                 "Augmente toujours conductivité",
                 "Rend métallique",
                 "Empêche le moulage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Finition esthétique."
+              "question": "Aspect mat du plastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Surface lisse réfléchissante.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Polissage du verre…",
               "options": [
                 "Augmente brillance",
                 "Le rend mou",
                 "Le transforme en fer",
                 "Le rend opaque obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surface lisse réfléchissante."
+              "question": "Polissage du verre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Confort utilisateur.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Texture « soft touch » sur plastique…",
               "options": [
                 "Améliore prise en main",
                 "Rend coupant",
                 "Remplace le plastique",
                 "Interdit le nettoyage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Confort utilisateur."
+              "question": "Texture « soft touch » sur plastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Communication visuelle.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Choix couleur RAL en atelier…",
               "options": [
                 "Harmonise produit et marque",
                 "Détermine seule la résistance mécanique",
                 "Remplace le matériau",
                 "Supprime les normes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communication visuelle."
+              "question": "Choix couleur RAL en atelier…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Finition architecturale.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Brossage de l’inox…",
               "options": [
                 "Crée rayures décoratives uniformes",
                 "Perce le métal",
                 "Le fond",
                 "Le rend en bois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Finition architecturale."
+              "question": "Brossage de l’inox…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Décor collé sur support.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Aspect bois visible sur stratifié…",
               "options": [
                 "Feuille décorative",
                 "Métal fondu",
                 "Verre seul",
                 "Eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Décor collé sur support."
+              "question": "Aspect bois visible sur stratifié…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compromis fréquents en design.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Critère esthétique peut entrer en conflit avec…",
               "options": [
                 "Coût ou durabilité",
                 "Gravité terrestre",
                 "Rotation Terre",
                 "Saison"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compromis fréquents en design."
+              "question": "Critère esthétique peut entrer en conflit avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Validation sensorielle.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Maquette avec vrais matériaux…",
               "options": [
                 "Permet juger toucher et rendu",
                 "Remplace tous les tests mécaniques",
                 "Inutile en technologie",
                 "Interdit en 5e"
               ],
-              "correctAnswers": [0],
-              "explanation": "Validation sensorielle."
+              "question": "Maquette avec vrais matériaux…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Esthétique, toucher et finition"
         },
         {
           "id": "q07",
-          "title": "Environnement et impact",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Recyclé et réparable réduisent l’impact.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choix plus écologiques possibles ?",
               "options": [
                 "Matériau recyclé",
                 "Conception réparable",
                 "Jeter systématiquement",
                 "Surconsommation de matière"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Recyclé et réparable réduisent l’impact."
+              "question": "Choix plus écologiques possibles ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vision globale environnementale.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "ACV (analyse cycle de vie) examine…",
               "options": [
                 "Impacts de l’extraction à la fin de vie",
                 "Uniquement la couleur",
                 "Seulement le transport d’un jour",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vision globale environnementale."
+              "question": "ACV (analyse cycle de vie) examine…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Éco-conception.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Réduire épaisseur si résistance OK…",
               "options": [
                 "Limite matière extraite",
                 "Augmente déchets",
                 "Empêche recyclage",
                 "Oblige le plomb"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éco-conception."
+              "question": "Réduire épaisseur si résistance OK…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Conditions compost/industrialisation varient.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Biosourcé ne signifie pas…",
               "options": [
                 "Toujours compostable à domicile",
                 "Issu partiellement de biomasse",
                 "Parfois plastique PLA",
                 "Peut réduire pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conditions compost/industrialisation varient."
+              "question": "Biosourcé ne signifie pas…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Labels type européen ou sectoriels.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Écolabel sur un produit…",
               "options": [
                 "Indique critères environnementaux",
                 "Garantit prix bas",
                 "Remplace sécurité",
                 "Interdit le métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Labels type européen ou sectoriels."
+              "question": "Écolabel sur un produit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Anti-gaspillage.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Réparer plutôt que jeter…",
               "options": [
                 "Allonge durée de vie",
                 "Empêche tout impact",
                 "Supprime le tri",
                 "Interdit pièces détachées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Anti-gaspillage."
+              "question": "Réparer plutôt que jeter…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logistique globale.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Transport long d’un matériau rare…",
               "options": [
                 "Augmente empreinte carbone",
                 "La supprime",
                 "Rend le bois métallique",
                 "Remplace l’énergie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logistique globale."
+              "question": "Transport long d’un matériau rare…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tri et filière simplifiés.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Mono-matière facilite…",
               "options": [
                 "Le recyclage",
                 "Le mélange indéterminé",
                 "La rouille seule",
                 "La fusion du verre en bois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tri et filière simplifiés."
+              "question": "Mono-matière facilite…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Responsabilité conception.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Durable en technologie signifie aussi…",
               "options": [
                 "Penser ressources futures",
                 "Ignorer les usages",
                 "Maximiser déchets",
                 "Oublier l’usager"
               ],
-              "correctAnswers": [0],
-              "explanation": "Responsabilité conception."
+              "question": "Durable en technologie signifie aussi…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Arguments mesurables.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Justifier un choix écologique, on cite…",
               "options": [
                 "Moins de matière ou filière recyclée",
                 "Couleur à la mode",
                 "Marque sans preuve",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arguments mesurables."
+              "question": "Justifier un choix écologique, on cite…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Environnement et impact"
         },
         {
           "id": "q08",
-          "title": "Contact alimentaire et santé",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Inox et PP conformes ; plomb toxique ; carton mouillé inadapté.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Matériaux adaptés contact alimentaire (exemples courants) ?",
               "options": [
                 "Inox alimentaire",
                 "Polypropylène alimentaire",
                 "Plomb",
                 "Carton mouillé non revêtu"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Inox et PP conformes ; plomb toxique ; carton mouillé inadapté."
+              "question": "Matériaux adaptés contact alimentaire (exemples courants) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sécurité sanitaire emballages.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Migration de substances…",
               "options": [
                 "Doit respecter réglementation",
                 "Sans importance",
                 "Souhaitée",
                 "Remplace la cuisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécurité sanitaire emballages."
+              "question": "Migration de substances…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Choix matériau + entretien.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Bouteille réutilisable en Tritan ou verre…",
               "options": [
                 "Évite certaines molécules controversées si matériau certifié",
                 "Toujours en plomb",
                 "Toujours en fer rouillé",
                 "Sans nettoyage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix matériau + entretien."
+              "question": "Bouteille réutilisable en Tritan ou verre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Douceur surface antiadhésive.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Cuisson : ustensile bois…",
               "options": [
                 "Ne raye pas certaines poêles",
                 "Conducteur parfait",
                 "Fond à 100 °C",
                 "Magnétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Douceur surface antiadhésive."
+              "question": "Cuisson : ustensile bois…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Restrictions produits jeunesse.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Phtalates dans plastiques souples…",
               "options": [
                 "Réglementés pour jouets/enfants",
                 "Encouragés",
                 "Sans norme",
                 "Remplacent l’eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Restrictions produits jeunesse."
+              "question": "Phtalates dans plastiques souples…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "EPI en atelier.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Gants nitrile en techno labo…",
               "options": [
                 "Protège des produits chimiques légers",
                 "Remplacent ventilation",
                 "Inutiles",
                 "Conducteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "EPI en atelier."
+              "question": "Gants nitrile en techno labo…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hygiène et sécurité.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Poubelle tri sélectif en classe…",
               "options": [
                 "Évite mélange dangereux",
                 "Remplace les EPI",
                 "Supprime ventilation",
                 "Interdit plastique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hygiène et sécurité."
+              "question": "Poubelle tri sélectif en classe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Toxicité cumulée.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Peinture au plomb aujourd’hui…",
               "options": [
                 "Interdite ou très limitée",
                 "Obligatoire",
                 "Sur jouets",
                 "Dans l’eau potable"
               ],
-              "correctAnswers": [0],
-              "explanation": "Toxicité cumulée."
+              "question": "Peinture au plomb aujourd’hui…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Marquage matériaux alimentaires.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Symbole verre/couvert en plastique…",
               "options": [
                 "Contact alimentaire possible si certifié",
                 "Indique métal",
                 "Indique feu",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marquage matériaux alimentaires."
+              "question": "Symbole verre/couvert en plastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Principe de précaution appliqué.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Choisir matériau santé =",
               "options": [
                 "Respect normes + usage prévu",
                 "Ignorer l’usager",
                 "Maximiser odeurs",
                 "Utiliser plomb"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe de précaution appliqué."
+              "question": "Choisir matériau santé =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Contact alimentaire et santé"
         },
         {
           "id": "q09",
-          "title": "Fabrication et assemblage",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "L’usinage et le soudage sont des procédés courants de mise en forme et d’assemblage des métaux.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Procédés adaptés aux métaux ?",
               "options": [
                 "Usinage",
                 "Fonderie",
                 "Origami papier seul",
                 "Soudage"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "L’usinage et le soudage sont des procédés courants de mise en forme et d’assemblage des métaux."
+              "question": "Procédés adaptés aux métaux ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moulage sous pression.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Injection plastique…",
               "options": [
                 "Convient grandes séries",
                 "Usine le granit",
                 "Coupe le bois manuel seul",
                 "Soude l’inox"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moulage sous pression."
+              "question": "Injection plastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Usinage numérique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Découpe laser bois contreplaqué…",
               "options": [
                 "Précision et formes complexes",
                 "Fusion en verre",
                 "Galvanisation",
                 "Fonderie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usinage numérique."
+              "question": "Découpe laser bois contreplaqué…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Assemblage mécanique permanent.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Rivetage assemble…",
               "options": [
                 "Deux tôles par déformation",
                 "Uniquement du verre",
                 "Eau et sable",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Assemblage mécanique permanent."
+              "question": "Rivetage assemble…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Collage bois/bois.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Colle vinylique en boiserie…",
               "options": [
                 "Jointe porosité bois",
                 "Soude acier",
                 "Moud plastique",
                 "Remplace vis toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Collage bois/bois."
+              "question": "Colle vinylique en boiserie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mise en forme plastique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Thermoformage…",
               "options": [
                 "Chauffe plaque plastique et forme",
                 "Coupe métal au tour",
                 "Cuit brique",
                 "Tisse coton"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mise en forme plastique."
+              "question": "Thermoformage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Métal plus tendre que l’acier.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Filetage dans aluminium…",
               "options": [
                 "Nécessite attention à l’arrachement",
                 "Impossible",
                 "Identique au verre",
                 "Sans outil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métal plus tendre que l’acier."
+              "question": "Filetage dans aluminium…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ex. ne pas usiner du tissu.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Choisir matériau selon procédé…",
               "options": [
                 "Évite impossibilité de fabrication",
                 "Ignore le design",
                 "Supprime sécurité",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. ne pas usiner du tissu."
+              "question": "Choisir matériau selon procédé…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prototypage courant en collège.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Impression 3D filament PLA…",
               "options": [
                 "Prototype rapide",
                 "Pont métallique final",
                 "Coque sous-marine seule",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prototypage courant en collège."
+              "question": "Impression 3D filament PLA…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Précision dimensionnelle.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Tolérances d’usinage…",
               "options": [
                 "Influencent jeu des assemblages",
                 "Sans effet",
                 "Remplacent matériau",
                 "Interdisent le plastique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Précision dimensionnelle."
+              "question": "Tolérances d’usinage…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fabrication et assemblage"
         },
         {
           "id": "q10",
-          "title": "Études de cas",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Une gourde doit être sans danger pour la santé et ne pas fuir.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour une gourde réutilisable, critères pertinents ?",
               "options": [
                 "Innocuité alimentaire",
                 "Résistance chocs",
                 "Couleur du ciel",
                 "Étanchéité"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Une gourde doit être sans danger pour la santé et ne pas fuir."
+              "question": "Pour une gourde réutilisable, critères pertinents ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compromis masse/coût.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Coque vélo : plastique ABS vs carbone…",
               "options": [
                 "Carbone plus léger, ABS moins cher",
                 "ABS toujours plus léger",
                 "Carbone en papier",
                 "Identiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compromis masse/coût."
+              "question": "Coque vélo : plastique ABS vs carbone…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Essence traditionnelle.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Skateboard : plateau en bois d’érable car…",
               "options": [
                 "Bon rapport flexibilité/résistance",
                 "Transparent",
                 "Magnétique",
                 "Liquide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Essence traditionnelle."
+              "question": "Skateboard : plateau en bois d’érable car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Design et contraintes antennes.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Coque smartphone métal vs plastique…",
               "options": [
                 "Métal rigide et premium, plastique léger",
                 "Plastique toujours plus rigide",
                 "Métal transparent",
                 "Identique conductivité RF sans attention"
               ],
-              "correctAnswers": [0],
-              "explanation": "Design et contraintes antennes."
+              "question": "Coque smartphone métal vs plastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Usage extérieur portable.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Échelle aluminium jardin…",
               "options": [
                 "Légère et non rouillante",
                 "En béton",
                 "En papier",
                 "En eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usage extérieur portable."
+              "question": "Échelle aluminium jardin…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contact alimentaire chaud.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Louche cuisine inox…",
               "options": [
                 "Hygiénique et durable",
                 "En plomb",
                 "En mousse seule",
                 "Carton"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contact alimentaire chaud."
+              "question": "Louche cuisine inox…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intempéries et sécurité.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Jouet extérieur…",
               "options": [
                 "Plastique UV-stabilisé",
                 "Carton non protégé",
                 "Fer rouillé tranchant",
                 "Verre fin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intempéries et sécurité."
+              "question": "Jouet extérieur…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Acier ou aluminium usinés.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Rampe skate métal…",
               "options": [
                 "Surface glissante durable",
                 "Bois pourri non traité",
                 "Verre",
                 "Papier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acier ou aluminium usinés."
+              "question": "Rampe skate métal…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Choix esthétique et usage.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Étui crayons bois vs plastique…",
               "options": [
                 "Bois agréable, plastique coloré résistant",
                 "Bois toujours étanche",
                 "Plastique interdit",
                 "Identiques toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix esthétique et usage."
+              "question": "Étui crayons bois vs plastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Démarche complète de technologie 5e.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Synthèse : bon choix matériau…",
               "options": [
                 "Propriétés + usage + contraintes + impacts",
                 "Marque seule",
                 "Hasard",
                 "Couleur seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Démarche complète de technologie 5e."
+              "question": "Synthèse : bon choix matériau…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Études de cas"
         }
-      ]
+      ],
+      "title": "Choix d'un matériau"
     }
-  ]
+  ],
+  "year": "5e"
 }

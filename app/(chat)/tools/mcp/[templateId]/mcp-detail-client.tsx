@@ -304,7 +304,7 @@ export default function McpDetailClient({
           ],
         }));
       },
-      "Secret enregistré (chiffré côté serveur)."
+      "Secret enregistré."
     );
   };
 
@@ -662,8 +662,8 @@ export default function McpDetailClient({
           <div className="flex items-center justify-between gap-2">
             <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
               <ShieldCheckIcon className="size-3 text-success" />
-              Chiffré AES-256-GCM côté serveur. Jamais affiché, journalisé ni
-              renvoyé au modèle.
+              Vos secrets sont protégés. Ils ne sont jamais affichés,
+              journalisés ni renvoyés au modèle.
             </p>
             <Button
               className="h-8 text-xs"
@@ -723,8 +723,8 @@ export default function McpDetailClient({
             Transport {manifest.transport.toUpperCase()}
             {manifest.url
               ? " vers un point de terminaison distant"
-              : " via un process local"}{" "}
-            — les appels partent du serveur mAI, jamais du navigateur.
+              : " via une application locale"}
+            .
           </li>
         </ul>
       </section>

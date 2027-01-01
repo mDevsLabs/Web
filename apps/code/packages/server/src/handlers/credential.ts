@@ -74,7 +74,8 @@ export const CredentialHandler = HttpApiBuilder.group(Api, "server.credential", 
   }),
 )
 
-// Credential listings order each integration's selected credential last.
+// SEC-50 : ne jamais renvoyer les valeurs secrètes (clés API, access/refresh tokens OAuth)
+// dans `credential.list`. Seules les métadonnées et un indicateur de présence sont exposés.
 function entries(credentials: Credential.Info[]) {
   const selected = new Map(credentials.map((item) => [item.integrationID, item.id]))
   return credentials.map((item) => ({
@@ -82,6 +83,10 @@ function entries(credentials: Credential.Info[]) {
     integrationID: item.integrationID,
     label: item.label,
     active: selected.get(item.integrationID) === item.id,
-    value: item.value,
+    value: {
+      type: item.value.type,
+      configured: true,
+      ...(item.value.metadata ? { metadata: item.value.metadata } : {}),
+    } as unknown as Credential.Value,
   }))
 }

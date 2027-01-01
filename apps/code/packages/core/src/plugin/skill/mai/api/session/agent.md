@@ -4,8 +4,8 @@
 
 Change the agent the session uses from its next model call on.
 
-Body:
+Corps :
 
 - `agent: string`
 
-Returns: nothing
+Renvoie : rien

@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { planifierReveil } from "@/lib/cron/schedule";
 import { observeWakeScheduleResult } from "@/lib/cron/wake-observer";
 import {
@@ -11,6 +13,10 @@ import {
   getScheduledMessagesByUserId,
 } from "@/lib/db/queries";
 import { requireOwnedPlanningChat } from "@/lib/planning/chat-access";
+import {
+  HOURLY_ONLY_ERROR_MESSAGE,
+  isFullHourDate,
+} from "@/lib/planning/hourly-policy";
 import {
   isValidIANATimezone,
   type MonthlyPolicy,
@@ -32,11 +38,16 @@ const buildCreateSchema = (tier?: string | null) =>
     // l'exécuteur (le périmètre est désormais porté par `toolMode`).
     enabledTools: z.array(z.string()).default([]),
     hour: z.number().int().min(0).max(23).nullable().optional(),
-    minute: z.number().int().min(0).max(59).nullable().optional(),
+    minute: z
+      .literal(0, { message: HOURLY_ONLY_ERROR_MESSAGE })
+      .nullable()
+      .optional(),
     modelId: z.string().min(1).default(DEFAULT_CHAT_MODEL),
     monthlyPolicy: z.enum(["clamp", "report", "skip"]).optional(),
     prompt: z.string().min(1).max(5000),
-    recurrence: z.enum(["none", "daily", "weekly", "monthly"]).default("none"),
+    recurrence: z
+      .enum(["none", "hourly", "daily", "weekly", "monthly"])
+      .default("none"),
     scheduledAt: z.string().datetime(),
     temperature: z.number().min(0).max(2).nullable().optional(),
     // Récurrence calendaire (migration 0046) : vérité = heure murale dans le
@@ -84,8 +95,19 @@ export async function POST(request: Request) {
   const { user, userId } = session;
 
   try {
-    const json = await request.json();
-    const parsed = buildCreateSchema(user.tier).parse(json);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildCreateSchema(tierResult.tier).parse(json);
 
     if (parsed.chatId) {
       const access = await requireOwnedPlanningChat({
@@ -107,7 +129,9 @@ export async function POST(request: Request) {
         userId,
       });
       if (!ownedAgent) {
-        return errorResponse("not_found", { message: "Bot introuvable." });
+        return errorResponse("not_found", {
+          message: "Modèle d'agent introuvable.",
+        });
       }
     }
 
@@ -115,6 +139,12 @@ export async function POST(request: Request) {
     if (Number.isNaN(scheduledDate.getTime())) {
       return errorResponse("invalid_request", {
         message: "Date de planification invalide.",
+      });
+    }
+
+    if (!isFullHourDate(scheduledDate, parsed.timezone)) {
+      return errorResponse("invalid_request", {
+        message: HOURLY_ONLY_ERROR_MESSAGE,
       });
     }
 
@@ -148,7 +178,7 @@ export async function POST(request: Request) {
       dayOfMonth: parsed.dayOfMonth ?? null,
       enabledTools: parsed.enabledTools,
       hour: parsed.hour ?? null,
-      minute: parsed.minute ?? null,
+      minute: parsed.recurrence === "none" ? (parsed.minute ?? null) : 0,
       modelId: parsed.modelId,
       monthlyPolicy:
         (parsed.monthlyPolicy as MonthlyPolicy | undefined) ?? null,

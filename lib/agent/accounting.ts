@@ -31,6 +31,12 @@ export async function recordAgentUsage(params: {
   // est donc connu sans lecture (migration 0035) ; le projet, lui, vient du
   // contexte d'exécution.
   projectId?: string | null;
+  /** Jetons réservés atomiquement avant le run (C-19) à réconcilier. */
+  reservedTokens?: number;
+  weekStart?: string;
+  onReleaseReservation?: () => Promise<void>;
+  onReservationSettled?: () => void;
+  onReservationUnreconciled?: () => void;
 }): Promise<AgentUsageTotals> {
   const usage = params.usage ?? {};
   const inputTokens =
@@ -50,9 +56,14 @@ export async function recordAgentUsage(params: {
   });
 
   if (totalTokens <= 0) {
+    if (params.onReleaseReservation) {
+      await params.onReleaseReservation().catch(() => undefined);
+    }
     return { inputTokens, outputTokens, reasoningTokens, totalTokens };
   }
 
+  let persisted = false;
+  let debitFailed = false;
   await recordTokenUsage({
     chatId: params.chatId ?? null,
     // Attribution figée à l'écriture (migration 0035) : un run Agent ne peut
@@ -67,18 +78,42 @@ export async function recordAgentUsage(params: {
     model: params.model,
     outputTokens,
     reasoningTokens,
+    reservedTokens: params.reservedTokens,
     totalTokens,
     userEmail: params.userEmail,
     userId: params.userId,
-  }).catch((error: unknown) => {
-    console.warn(
-      JSON.stringify({
-        event: "agent_usage_persist_failed",
-        message: error instanceof Error ? error.message : "unknown",
-        userId: params.userId,
-      })
-    );
-  });
+    weekStart: params.weekStart,
+  })
+    .then((result) => {
+      if (result && result.ok === false) {
+        debitFailed = true;
+        params.onReservationUnreconciled?.();
+        console.warn(
+          JSON.stringify({
+            event: "agent_usage_persist_unreconciled",
+            queued: result.queued,
+            reason: result.reason,
+            userId: params.userId,
+          })
+        );
+        return;
+      }
+      persisted = true;
+    })
+    .catch((error: unknown) => {
+      debitFailed = true;
+      params.onReservationUnreconciled?.();
+      console.warn(
+        JSON.stringify({
+          event: "agent_usage_persist_failed",
+          message: error instanceof Error ? error.message : "unknown",
+          userId: params.userId,
+        })
+      );
+    });
+  if (persisted && !debitFailed) {
+    params.onReservationSettled?.();
+  }
 
   return { inputTokens, outputTokens, reasoningTokens, totalTokens };
 }

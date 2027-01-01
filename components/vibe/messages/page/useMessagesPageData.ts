@@ -99,7 +99,14 @@ export function useMessagesPageData(
       : null;
   }, [hydration, user]);
 
+  const conversationsSeqRef = useRef(0);
+  const messagesSeqRef = useRef(0);
+  const convSearchSeqRef = useRef(0);
+  const activePartnerIdRef = useRef<string | number | null>(activePartnerId);
+  activePartnerIdRef.current = activePartnerId;
+
   const fetchConversations = useCallback(async () => {
+    const seq = ++conversationsSeqRef.current;
     try {
       const seed = conversationsSeed();
       let res: { conversations: any[] };
@@ -110,9 +117,12 @@ export function useMessagesPageData(
       } else {
         res = await ApiService.getConversations();
       }
+      // BUG-23 : ignore une réponse de liste arrivée après une plus récente.
+      if (seq !== conversationsSeqRef.current) return;
+      const currentPartner = activePartnerIdRef.current;
       // Si une conversation est actuellement affichée, son compteur de non lu passe à 0
       const list = (res.conversations || []).map((c) =>
-        activePartnerId && String(c.partner_id) === String(activePartnerId)
+        currentPartner && String(c.partner_id) === String(currentPartner)
           ? { ...c, unread_count: 0 }
           : c
       );
@@ -120,19 +130,27 @@ export function useMessagesPageData(
     } catch {
       // Ignore
     } finally {
-      setIsLoading(false);
+      if (seq === conversationsSeqRef.current) {
+        setIsLoading(false);
+      }
     }
-  }, [activePartnerId, conversationsSeed, setIsLoading, setConversations]);
+  }, [conversationsSeed, setIsLoading, setConversations]);
 
   const fetchMessages = useCallback(
     async (partnerId: string | number) => {
+      const seq = ++messagesSeqRef.current;
       lastFetchPartnerRef.current = partnerId;
       try {
         // Invalider le cache pour forcer la lecture réelle et fraîche
         ApiService.invalidateCache(`/v1/dms/messages/${partnerId}`);
         const res = await ApiService.getMessages(partnerId);
-        // Une autre conversation a été demandée entre-temps : réponse obsolète
-        if (String(lastFetchPartnerRef.current) !== String(partnerId)) return;
+        // BUG-23 : garde de séquence ET de partenaire actif.
+        if (
+          seq !== messagesSeqRef.current ||
+          String(lastFetchPartnerRef.current) !== String(partnerId)
+        ) {
+          return;
+        }
         const msgs = res.messages || [];
         setMessages(msgs);
         // Une page pleine (50) laisse supposer qu'il reste de l'historique.
@@ -220,21 +238,32 @@ export function useMessagesPageData(
       setHasMoreMessages(false);
       return;
     }
+    const targetPartnerId = activePartnerId;
     loadingOlderRef.current = true;
     setIsLoadingOlder(true);
     const prevHeight = thread.scrollHeight;
     const prevTop = thread.scrollTop;
     try {
       const res = await ApiService.getMessages(
-        activePartnerId,
+        targetPartnerId,
         String(oldest.created_at)
       );
+      // BUG-23 : ignore les anciens messages si l'utilisateur a changé de fil.
+      if (String(activePartnerIdRef.current) !== String(targetPartnerId)) {
+        return;
+      }
       const older = res.messages || [];
       if (older.length === 0) {
         setHasMoreMessages(false);
         return;
       }
-      setMessages((prev) => [...older, ...prev]);
+      setMessages((prev) => {
+        const existingIds = new Set(prev.map((m) => String(m.id)));
+        const dedupedOlder = older.filter(
+          (m) => !existingIds.has(String(m.id))
+        );
+        return [...dedupedOlder, ...prev];
+      });
       // Préfixage : on rétablit la position après l'ajout du DOM.
       requestAnimationFrame(() => {
         const el = threadRef.current;
@@ -534,29 +563,50 @@ export function useMessagesPageData(
     setBookPickerQuery("");
   }, [activePartnerId]);
 
-  // Brouillon DM : sauvegarde différée 500 ms après la frappe
+  // Brouillon DM : sauvegarde différée 500 ms + flush au démontage (BUG-20)
+  const latestDmDraftRef = useRef<{
+    input: string;
+    partnerId: string | number;
+    plain: string;
+  } | null>(null);
   useEffect(() => {
-    if (!activePartnerId || editingMessage) return;
-    if (draftSaveTimer.current) clearTimeout(draftSaveTimer.current);
-    draftSaveTimer.current = setTimeout(() => {
+    if (!activePartnerId || editingMessage) {
+      latestDmDraftRef.current = null;
+      return;
+    }
+    const partnerId = activePartnerId;
+    latestDmDraftRef.current = {
+      input: messageInput,
+      partnerId,
+      plain: messagePlain,
+    };
+    const persistDraft = () => {
       try {
         if (messagePlain.trim()) {
-          localStorage.setItem(dmDraftKey(activePartnerId), messageInput);
+          localStorage.setItem(dmDraftKey(partnerId), messageInput);
           setDmDraftKeys((prev) =>
-            prev.includes(dmDraftKey(activePartnerId))
+            prev.includes(dmDraftKey(partnerId))
               ? prev
-              : [...prev, dmDraftKey(activePartnerId)]
+              : [...prev, dmDraftKey(partnerId)]
           );
         } else {
-          localStorage.removeItem(dmDraftKey(activePartnerId));
+          localStorage.removeItem(dmDraftKey(partnerId));
           setDmDraftKeys((prev) =>
-            prev.filter((k) => k !== dmDraftKey(activePartnerId))
+            prev.filter((k) => k !== dmDraftKey(partnerId))
           );
         }
-      } catch {}
-    }, 500);
+      } catch (err) {
+        console.warn("[vibe-dm] Sauvegarde brouillon impossible:", err);
+      }
+    };
+    if (draftSaveTimer.current) clearTimeout(draftSaveTimer.current);
+    draftSaveTimer.current = setTimeout(persistDraft, 500);
     return () => {
-      if (draftSaveTimer.current) clearTimeout(draftSaveTimer.current);
+      if (draftSaveTimer.current) {
+        clearTimeout(draftSaveTimer.current);
+        draftSaveTimer.current = null;
+      }
+      persistDraft();
     };
   }, [
     messageInput,
@@ -635,18 +685,25 @@ export function useMessagesPageData(
       setConvSearchApiResults([]);
       return;
     }
+    const reqSeq = ++convSearchSeqRef.current;
     const t = setTimeout(async () => {
       try {
         const res = await ApiService.searchDMMessages(activePartnerId, q);
+        if (reqSeq !== convSearchSeqRef.current) return;
         const known = new Set(messages.map((m) => String(m.id)));
         setConvSearchApiResults(
           (res.messages || []).filter((m) => !known.has(String(m.id)))
         );
       } catch {
-        setConvSearchApiResults([]);
+        if (reqSeq === convSearchSeqRef.current) {
+          setConvSearchApiResults([]);
+        }
       }
     }, 400);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      convSearchSeqRef.current += 1;
+    };
   }, [
     convSearchQuery,
     convSearchOpen,

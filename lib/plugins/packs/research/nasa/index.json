@@ -1,0 +1,33 @@
+{
+  "id": "nasa",
+  "name": "NASA Espace",
+  "version": "1.0.0",
+  "description": "Archives publiques de la NASA : médiathèque spatiale (images/vidéos) et actualités astronomiques.",
+  "author": "mAI",
+  "category": "research",
+  "tags": ["espace", "astronomie", "nasa", "planètes", "science"],
+  "icon": {
+    "type": "lucide",
+    "name": "Rocket"
+  },
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "writesUserData": false,
+    "requiresApproval": false
+  },
+  "tools": [
+    {
+      "id": "searchNasaLibrary",
+      "label": "Rechercher la médiathèque NASA",
+      "description": "Recherche photos, missions et archives publiques dans la bibliothèque NASA.",
+      "systemHint": "searchNasaLibrary (images, missions spatiales, planètes et archives publiques NASA)"
+    },
+    {
+      "id": "getNasaApod",
+      "label": "Image astronomique du jour",
+      "description": "Récupère l'image astronomique du jour (APOD) de la NASA et son explication.",
+      "systemHint": "getNasaApod (Astronomy Picture of the Day NASA, titre, date, explication et média)"
+    }
+  ]
+}

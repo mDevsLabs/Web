@@ -206,4 +206,99 @@ describe("Middleware & maintenance — zéro réveil Neon inutile", {
     const lastCall = fetchMock.mock.calls.at(-1);
     expect(String(lastCall?.[1]?.body)).toContain('"value":null');
   });
+
+  it("un code validé via /api/maintenance/bypass déverrouille proxy.ts même avec Instatus + PostgreSQL (et redirige /maintenance vers /)", async () => {
+    process.env.MAINTENANCE_BYPASS_SECRET = "test-maintenance-bypass-secret";
+    const now = Date.now();
+    const endIso = new Date(now + 10 * 24 * 60 * 60 * 1000).toISOString();
+    const startIso = new Date(now - 60_000).toISOString();
+
+    // Base PostgreSQL locale : porte le code d'accès et l'UUID canonique.
+    neonSqlMock.mockResolvedValue([
+      {
+        accessCode: "BYPASS-INSTATUS-1",
+        createdAt: startIso,
+        description: "Maintenance DB",
+        endAt: endIso,
+        id: "db-maint-uuid-42",
+        isActive: true,
+        name: "Mise à jour 1.0.0",
+        startAt: startIso,
+        updatedAt: startIso,
+      },
+    ]);
+    // Flux Instatus : renvoie un ID distinct `instatus:live-42`.
+    fetchMock.mockResolvedValue({
+      json: async () => ({
+        activeMaintenances: [
+          {
+            id: "live-42",
+            name: "Mise à jour 1.0.0",
+            start: startIso,
+            status: "INPROGRESS",
+          },
+        ],
+        page: { url: "https://mai.instatus.com/" },
+      }),
+      ok: true,
+    });
+
+    const { proxy } = await loadModules();
+    const bypassRoute = await import("@/app/api/maintenance/bypass/route");
+
+    const postRes = await bypassRoute.POST(
+      new Request(
+        "https://preview--mai-officiel.netlify.app/api/maintenance/bypass",
+        {
+          body: JSON.stringify({ code: "BYPASS-INSTATUS-1" }),
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+        }
+      )
+    );
+    expect(postRes.status).toBe(200);
+    expect(postRes.headers.get("cache-control")).toContain("no-store");
+    const postJson = (await postRes.json()) as {
+      bypass?: { endAt: string; maintenanceId: string; validatedAt: string };
+      success?: boolean;
+    };
+    expect(postJson.success).toBe(true);
+    expect(postJson.bypass?.maintenanceId).toBe("db-maint-uuid-42");
+
+    const setCookie = postRes.headers.get("set-cookie") ?? "";
+    const tokenMatch = /mai_maintenance_bypass=([^;]+)/.exec(setCookie);
+    expect(tokenMatch?.[1]).toBeTruthy();
+    const cookieHeader = `mai_maintenance_bypass=${tokenMatch?.[1]}`;
+
+    // Requête suivante sur une page protégée (proxy.ts lit PostgreSQL) :
+    // NE doit PAS rediriger vers /maintenance.
+    const siteRes = await proxy(
+      new NextRequest("https://preview--mai-officiel.netlify.app/site", {
+        headers: { cookie: cookieHeader },
+      })
+    );
+    expect(siteRes.status).toBe(200);
+
+    // Rechargement de /maintenance avec le cookie valide -> renvoie vers `/`.
+    const maintPageRes = await proxy(
+      new NextRequest("https://preview--mai-officiel.netlify.app/maintenance", {
+        headers: { cookie: cookieHeader },
+      })
+    );
+    expect(maintPageRes.status).toBe(307);
+    expect(maintPageRes.headers.get("location")).toBe(
+      "https://preview--mai-officiel.netlify.app/"
+    );
+
+    // GET /api/maintenance/bypass confirme l'état déverrouillé.
+    const statusRes = await bypassRoute.GET(
+      new NextRequest(
+        "https://preview--mai-officiel.netlify.app/api/maintenance/bypass",
+        { headers: { cookie: cookieHeader } }
+      )
+    );
+    expect(statusRes.status).toBe(200);
+    const statusJson = (await statusRes.json()) as { bypassed?: boolean };
+    expect(statusJson.bypassed).toBe(true);
+  });
 });

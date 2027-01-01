@@ -4,7 +4,7 @@
 
 Retrieve currently registered commands.
 
-Returns: `{ location: Location.PublicRef; data: Command.Info[] }`
+Renvoie : `{ location: Location.PublicRef; data: Command.Info[] }`
 
 ## Types
 

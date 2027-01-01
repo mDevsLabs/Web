@@ -17,7 +17,6 @@ export function OnboardingOverlay({
   onPrev,
   onSkip,
   onComplete,
-  onGoAccount,
   onGoModels,
 }: {
   open: boolean;
@@ -29,7 +28,6 @@ export function OnboardingOverlay({
   onPrev: () => void;
   onSkip: () => void;
   onComplete: () => void;
-  onGoAccount: () => void;
   onGoModels: () => void;
 }) {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -119,7 +117,6 @@ export function OnboardingOverlay({
                 context={context}
                 key={`${flow}-${step.id}`}
                 onComplete={onComplete}
-                onGoAccount={onGoAccount}
                 onGoModels={onGoModels}
                 onNext={onNext}
                 onPrev={onPrev}

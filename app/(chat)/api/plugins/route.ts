@@ -1,4 +1,6 @@
+import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -13,8 +15,10 @@ import {
 import {
   buildCatalogEntries,
   getPluginManifest,
+  indexInstallationsByCanonicalId,
 } from "@/lib/plugins/core/catalog";
 import { getCachedPluginManifests } from "@/lib/plugins/core/catalog-cache";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const installPluginSchema = z.object({
   pluginId: z.string().min(1).max(64),
@@ -32,7 +36,13 @@ export async function GET() {
       getPluginInstallationsByUserId({ userId }),
       getCachedPluginManifests(),
     ]);
-    const byId = new Map(installations.map((i) => [i.pluginId, i]));
+    const byId = indexInstallationsByCanonicalId(
+      installations.map((i) => ({
+        isEnabled: i.isEnabled,
+        pluginId: i.pluginId,
+        version: i.version,
+      }))
+    );
     const plugins = manifests.map((manifest) => {
       const installation = byId.get(manifest.id);
       return {
@@ -52,12 +62,17 @@ export async function GET() {
       }
     );
   } catch (error) {
+    unstable_rethrow(error);
     logError("GET /api/plugins", error);
     return errorResponse("internal_error");
   }
 }
 
 export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");
@@ -66,7 +81,14 @@ export async function POST(request: Request) {
 
   try {
     await enforceChatRateLimit(request, userId);
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = installPluginSchema.parse(json);
 
     const manifest = getPluginManifest(parsed.pluginId);

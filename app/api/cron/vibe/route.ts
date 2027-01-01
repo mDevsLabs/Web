@@ -5,7 +5,7 @@
  *
  * POURQUOI CETTE ROUTE
  *
- * Le backend Val Town publiait les posts planifiés arrivés à échéance PAR
+ * Le backend Vibe publiait les posts planifiés arrivés à échéance PAR
  * EFFET DE BORD dans ses GET (`publishDuePosts()`, `vibe-posts-core.ts:48`) :
  * une lecture qui écrit. Les lecteurs RSC de Vibe sont en lecture stricte
  * (règle de l'hôte § 6.2 des AGENTS) — l'échéance doit donc être portée par
@@ -28,8 +28,6 @@
 import { errorResponse } from "@/lib/api/error-response";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 import { vibeSql } from "@/lib/vibe/server/db";
-
-export const maxDuration = 60;
 
 async function isAuthorized(request: Request): Promise<boolean> {
   // Fail-closed dans tout environnement déployé (voir

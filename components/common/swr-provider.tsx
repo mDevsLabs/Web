@@ -1,5 +1,6 @@
 "use client";
 
+import "@/lib/security/zod-csp-init";
 import { SWRConfig } from "swr";
 
 /**
@@ -24,7 +25,8 @@ export function SWRProvider({ children }: { children: React.ReactNode }) {
         revalidateOnMount: true,
         dedupingInterval: 60_000,
         errorRetryInterval: 30_000,
-        shouldRetryOnError: true,
+        shouldRetryOnError: (error) =>
+          (error as { status?: number } | undefined)?.status !== 404,
       }}
     >
       {children}

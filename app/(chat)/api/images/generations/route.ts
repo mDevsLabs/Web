@@ -6,10 +6,12 @@ import {
   generateCometImage,
 } from "@/lib/ai/catalog/comet-image-client";
 import { resolveCometImageModelForRequest } from "@/lib/ai/catalog/media-models";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   confirmImageGenerationReservation,
   releaseImageGenerationReservation,
@@ -157,8 +159,6 @@ const imageRequestSchema = z.object({
   width: dimensionSchema,
 });
 
-export const maxDuration = 120;
-
 export async function POST(req: NextRequest) {
   try {
     // Session vérifiée obligatoire avant tout appel payé avec la clé plateforme.
@@ -178,9 +178,17 @@ export async function POST(req: NextRequest) {
       return limited;
     }
 
-    const parsed = imageRequestSchema.safeParse(
-      await req.json().catch(() => null)
+    const bodyResult = await readBoundedJsonBody(
+      req,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
     );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = imageRequestSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message:
@@ -226,10 +234,14 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
     // Réservation atomique et verrouillée du quota journalier AVANT l'appel
     // externe (BUG-001 & BUG-003) : protège contre la concurrence et empêche
     // tout contournement si l'écriture post-génération échoue.
-    const dailyLimit = getTierImageDailyLimit(user.tier || "Free");
+    const dailyLimit = getTierImageDailyLimit(tierResult.tier);
     const reservation = await reserveDailyImageQuota({
       dailyLimit,
       height,
@@ -254,7 +266,9 @@ export async function POST(req: NextRequest) {
       try {
         await releaseImageGenerationReservation({
           reservationId: reservation.reservationId,
+          usageDate: reservation.usageDate,
           userId,
+          userKeys: [user.id, user.email],
         });
         if (token) {
           invalidateSettingsCache(token);
@@ -335,19 +349,39 @@ export async function POST(req: NextRequest) {
     }
     const imageUrl = persisted.url;
 
-    // Confirmation de la réservation existante : même si cette mise à jour
-    // échoue, la ligne `pending` reste comptabilisée (aucun contournement).
+    // Confirmation de la réservation existante : `mai_daily_image_usage` a déjà
+    // comptabilisé l'unité sur le jour UTC de réservation. Même si la mise à
+    // jour de l'historique échoue ou ne touche aucune ligne après livraison,
+    // le quota reste compté et l'anomalie est journalisée (BUG-07).
     try {
-      await confirmImageGenerationReservation({
+      const confirmation = await confirmImageGenerationReservation({
         imageUrl,
         reservationId: reservation.reservationId,
         userId,
       });
+      if (!confirmation?.confirmed) {
+        logError(
+          "Image livrée mais confirmation d'historique introuvable (quota maintenu)",
+          {
+            reservationId: reservation.reservationId,
+            usageDate: reservation.usageDate,
+            userId,
+          }
+        );
+      }
       if (token) {
         invalidateSettingsCache(token);
       }
     } catch (dbErr) {
-      logError("Erreur confirmation réservation image en base", dbErr);
+      logError(
+        "Erreur confirmation réservation image en base après livraison (quota maintenu)",
+        {
+          error: dbErr instanceof Error ? dbErr.message : String(dbErr),
+          reservationId: reservation.reservationId,
+          usageDate: reservation.usageDate,
+          userId,
+        }
+      );
     }
 
     // Projection minimale : l'URL renvoyée est celle que la galerie

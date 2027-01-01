@@ -53,11 +53,11 @@ export function formatReportAsMarkdown(report: OptimizerReport): string {
   const p1Issues = allIssues.filter((i) => i.priority === "P1");
   const p2Issues = allIssues.filter((i) => i.priority === "P2");
 
-  let md = "# 📊 Rapport de Performance mAI Optimizer\n\n";
+  let md = "# Rapport de Performance mAI Optimizer\n\n";
   md += `**Date de génération** : ${report.timestamp}\n`;
   md += `**Score Global de Santé CPU & Cache** : **${score}/100**\n\n`;
 
-  md += "### 📈 Synthèse des Détections\n\n";
+  md += "### Synthèse des Détections\n\n";
   md += "| Priorité | Gravité | Nombre de Problèmes |\n";
   md += "| :--- | :--- | :--- |\n";
   md += `| **P0 (Critique)** | Bloquant / Surcoût immédiat | ${summary.p0Count} |\n`;
@@ -66,7 +66,7 @@ export function formatReportAsMarkdown(report: OptimizerReport): string {
   md += `| **Total** | | **${summary.totalIssues}** |\n\n`;
 
   if (p0Issues.length > 0) {
-    md += "## 🚨 Problèmes Critiques (P0)\n\n";
+    md += "## Problèmes Critiques (P0)\n\n";
     for (const issue of p0Issues) {
       md += `### [${issue.category.toUpperCase()}] ${issue.title}\n`;
       if (issue.file)
@@ -77,7 +77,7 @@ export function formatReportAsMarkdown(report: OptimizerReport): string {
   }
 
   if (p1Issues.length > 0) {
-    md += "## ⚠️ Avertissements Majeurs (P1)\n\n";
+    md += "## Avertissements Majeurs (P1)\n\n";
     for (const issue of p1Issues) {
       md += `### [${issue.category.toUpperCase()}] ${issue.title}\n`;
       if (issue.file)
@@ -88,7 +88,7 @@ export function formatReportAsMarkdown(report: OptimizerReport): string {
   }
 
   if (p2Issues.length > 0) {
-    md += "## 💡 Recommandations et Bonnes Pratiques (P2)\n\n";
+    md += "## Recommandations et Bonnes Pratiques (P2)\n\n";
     for (const issue of p2Issues) {
       md += `- **${issue.title}**${issue.file ? ` (\`${issue.file}\`)` : ""} : ${issue.recommendation}\n`;
     }
@@ -97,7 +97,7 @@ export function formatReportAsMarkdown(report: OptimizerReport): string {
 
   if (allIssues.length === 0) {
     md +=
-      "✨ **Félicitations ! Aucun problème de performance ou de régression détecté.**\n";
+      "**Félicitations ! Aucun problème de performance ou de régression détecté.**\n";
   }
 
   return md;

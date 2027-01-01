@@ -5,6 +5,7 @@ import { and, desc, eq, gt, inArray } from "drizzle-orm";
 import { readMaiJwtSecret } from "@/lib/auth/jwt-secret";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { notification, userNotificationPrefs } from "@/lib/db/schema";
+import { renderDigestEmailHtml } from "@/lib/email/templates";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { resolveCanonicalOrigin } from "@/lib/seo/canonical-origin";
 import { sendHtmlEmail } from "@/lib/site/email";
@@ -59,14 +60,6 @@ export function verifyDigestUnsubscribeToken(token: string): string | null {
     return null;
   }
   return timingSafeCompare(parts[1], expected) ? userId : null;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 export async function sendPendingEmailDigests(options?: {
@@ -154,27 +147,11 @@ export async function sendPendingEmailDigests(options?: {
       ? `${origin}/api/notifications/digest/unsubscribe?token=${encodeURIComponent(unsubToken)}`
       : `${origin}/settings?tab=notifications`;
 
-    const listHtml = uniqueItems
-      .map(
-        (item) =>
-          `<li style="margin-bottom:8px;"><strong>${escapeHtml(item.title)}</strong>${
-            item.body
-              ? `<br/><span style="color:#555;">${escapeHtml(item.body.slice(0, 140))}</span>`
-              : ""
-          }</li>`
-      )
-      .join("");
-
-    const html = `
-      <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:16px;">
-        <h2 style="font-size:18px;margin-bottom:12px;">Votre récapitulatif mAI (${uniqueItems.length} notification${uniqueItems.length > 1 ? "s" : ""})</h2>
-        <ul style="padding-left:18px;line-height:1.5;">${listHtml}</ul>
-        <p style="margin-top:20px;font-size:12px;color:#666;">
-          <a href="${origin}/">Ouvrir mAI</a> ·
-          <a href="${unsubUrl}">Se désinscrire du récapitulatif e-mail</a>
-        </p>
-      </div>
-    `;
+    const html = renderDigestEmailHtml({
+      appUrl: origin,
+      items: uniqueItems,
+      unsubUrl,
+    });
 
     try {
       await doSend(

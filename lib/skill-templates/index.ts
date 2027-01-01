@@ -137,24 +137,24 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
       category: "ops",
       color: "#f59e0b",
       description:
-        "Résumer les demandes Slack, rédiger les réponses et suivre le suivi.",
+        "Résumer les demandes Linear, rédiger les réponses et suivre le suivi.",
       icon: { name: "MessageSquare", type: "lucide" },
       id: "support-pilot",
       instructions:
-        "Tu es un responsable support. lis les derniers messages des canaux Slack via les outils MCP disponibles, identifie les demandes ouvertes, propose des réponses claires et empathiques, et rédige un résumé quotidien des tickets avec leur statut.",
-      mcpServerNames: ["Slack"],
+        "Tu es un responsable support. Lis les derniers tickets Linear via les outils MCP disponibles, identifie les demandes ouvertes, propose des réponses claires et empathiques, et rédige un résumé quotidien des tickets avec leur statut.",
+      mcpServerNames: ["Linear"],
       minTier: "plus",
-      name: "Pilote Support Slack",
+      name: "Pilote Support Linear",
       parameters: [
         {
-          description: "Canal Slack à surveiller",
-          name: "canal",
+          description: "Équipe ou file Linear à surveiller",
+          name: "equipe",
           required: false,
           type: "string",
         },
       ],
       pluginIds: [],
-      tags: ["Slack", "Support", "Communication"],
+      tags: ["Linear", "Support", "Communication"],
       tools: ["mcp", "createDocument"],
     },
   },
@@ -427,7 +427,7 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
           type: "string",
         },
       ],
-      pluginIds: ["openalex"],
+      pluginIds: ["recherche-scientifique"],
       tags: ["Recherche", "Académie", "OpenAlex", "Bibliographie"],
       tools: [
         "searchOpenAlexWorks",
@@ -480,7 +480,7 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
           type: "string",
         },
       ],
-      pluginIds: ["eurostat"],
+      pluginIds: ["statistiques"],
       tags: ["Europe", "Statistiques", "Eurostat", "Données"],
       tools: [
         "getEurostatData",
@@ -525,7 +525,7 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
           type: "string",
         },
       ],
-      pluginIds: ["gitlab-public"],
+      pluginIds: ["dev-opensource"],
       strictMcp: true,
       tags: ["Release", "GitLab", "DevOps", "Checklist"],
       tools: [
@@ -576,7 +576,7 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
           type: "string",
         },
       ],
-      pluginIds: ["wikidata"],
+      pluginIds: ["wikimedia"],
       strictMcp: true,
       tags: ["Curation", "Connaissances", "Wikidata", "Organisation"],
       tools: [

@@ -1,4 +1,5 @@
 import { RGBA } from "@opentui/core"
+import { isRgbaLike } from "./rgba.js"
 import { oklchToHex, rgbToOklch } from "./color.js"
 import type { BaseThemeDefinition, HueDefinition, Mode, ThemeDefinition, ThemeDocument } from "./index.js"
 import { HueStep } from "./schema.js"
@@ -353,7 +354,7 @@ export function resolveV1(theme: ThemeV1Json, mode: "dark" | "light"): Theme {
   const defs = theme.defs ?? {}
 
   function resolveColor(value: unknown, chain: string[] = []): RGBA {
-    if (value instanceof RGBA) return value
+    if (isRgbaLike(value)) return value
     if (typeof value === "string") {
       if (value === "transparent" || value === "none") return RGBA.fromInts(0, 0, 0, 0)
       if (value.startsWith("#")) return RGBA.fromHex(value)

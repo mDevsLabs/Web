@@ -7,7 +7,7 @@
 // AVANT de confier les octets à une bibliothèque d'extraction, et on refuse les
 // archives trop grosses, trop nombreuses ou déclarant des tailles zip64.
 //
-// Testé par tests/unit/zip-guard.test.ts (buffers synthétiques, aucun réseau).
+// Testé par tests/unit/ssrf-network.test.ts (buffers synthétiques, aucun réseau).
 
 export const ZIP_MAX_ENTRIES = 2000;
 export const ZIP_MAX_TOTAL_UNCOMPRESSED_BYTES = 200 * 1024 * 1024; // 200 Mo

@@ -35,9 +35,9 @@ export function TicketWizardProgress({
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${
                       isComplete
-                        ? "bg-emerald-100 text-emerald-700"
+                        ? "bg-zinc-100 text-zinc-800"
                         : isCurrent
-                          ? "bg-purple-600 text-white"
+                          ? "bg-zinc-900 text-white"
                           : "bg-slate-100 text-slate-400"
                     }`}
                   >
@@ -48,14 +48,14 @@ export function TicketWizardProgress({
                     )}
                   </span>
                   <span
-                    className={`hidden truncate text-[11px] font-bold sm:block ${isCurrent ? "text-purple-700" : "text-slate-500"}`}
+                    className={`hidden truncate text-[11px] font-bold sm:block ${isCurrent ? "text-zinc-800" : "text-slate-500"}`}
                   >
                     {wizardStep.title}
                   </span>
                 </span>
                 <span className="mt-2 block h-1 overflow-hidden rounded-full bg-slate-100">
                   <span
-                    className={`block h-full rounded-full ${isComplete ? "bg-emerald-400" : "bg-purple-500"}`}
+                    className={`block h-full rounded-full ${isComplete ? "bg-zinc-500" : "bg-zinc-700"}`}
                     style={{ width: isComplete || isCurrent ? "100%" : "0%" }}
                   />
                 </span>
@@ -69,7 +69,7 @@ export function TicketWizardProgress({
         className="mt-2 h-1 overflow-hidden rounded-full bg-slate-100"
       >
         <div
-          className="h-full rounded-full bg-purple-500 transition-all"
+          className="h-full rounded-full bg-zinc-700 transition-all"
           style={{ width: `${stepPercent}%` }}
         />
       </div>

@@ -1,37 +1,24 @@
 # @mdevs/mai-codemode
 
-This is our take on code mode: a lightweight, pure interpreter for a JavaScript-like language built around calling
-tools. The language itself is [psychoscript](https://github.com/anomalyco/psychoscript); see its interpreter support
-checklist for what is supported.
+Voici notre vision du Code Mode : un interpréteur léger et pur pour un langage proche de JavaScript, construit autour de l'appel d'outils. Le langage lui-même est [psychoscript](https://github.com/anomalyco/psychoscript) ; la liste de prise en charge de son interpréteur indique ce qui est pris en charge.
 
-Rather than trying to sandbox arbitrary JavaScript, CodeMode only runs the language features we implement. Programs
-cannot directly access the network, filesystem, processes, or application APIs. They can interact with the outside
-world only through tools provided by the host, which can also limit execution time, tool calls, output size, and data.
+Plutôt que d'essayer d'isoler du JavaScript arbitraire, CodeMode n'exécute que les fonctionnalités du langage que nous implémentons. Les programmes ne peuvent accéder directement ni au réseau, ni au système de fichiers, ni aux processus, ni aux API de l'application. Ils ne communiquent avec l'extérieur que par les outils fournis par l'hôte, qui peut aussi limiter la durée d'exécution, les appels d'outils, la taille de sortie et les données.
 
-The idea of code mode was originally introduced by Cloudflare. See
-[their post](https://blog.cloudflare.com/code-mode/) to learn more about the concept and their isolate-based approach.
+L'idée du Code Mode a été introduite par Cloudflare. Lisez [leur article](https://blog.cloudflare.com/code-mode/) pour découvrir le concept et leur approche fondée sur des isolats.
 
-## How it differs from JavaScript
+## Différences avec JavaScript
 
-- **Only supported APIs are available.** Programs can use the provided tools, supported JavaScript built-ins, and the
-  globals the host adds through extensions. Timers, `process`, filesystem access, packages, and `export` are
-  unavailable.
-- **Unfinished work is interrupted.** Tool calls and async functions start when called. When the program finishes,
-  anything still running is interrupted. Unhandled rejections from un-awaited promises are returned as warnings.
-- **REPL-style results.** Without an explicit `return`, the final top-level expression becomes the result. `undefined`
-  becomes `null`.
+- **Seules les API prises en charge sont disponibles.** Les programmes peuvent utiliser les outils fournis, les fonctions intégrées de JavaScript prises en charge et les globales que l'hôte ajoute par des extensions. Les minuteries, `process`, l'accès au système de fichiers, les paquets et `export` sont indisponibles.
+- **Le travail inachevé est interrompu.** Les appels d'outils et les fonctions asynchrones démarrent dès qu'on les appelle. Quand le programme se termine, tout ce qui tourne encore est interrompu. Les rejets non gérés de promesses non attendues sont renvoyés comme avertissements.
+- **Résultats à la manière d'une console interactive.** Sans `return` explicite, la dernière expression de premier niveau devient le résultat. `undefined` devient `null`.
 
-Unsupported syntax returns an `UnsupportedSyntax` diagnostic with a source location. Current gaps are tracked in
-psychoscript's interpreter support checklist.
+Une syntaxe non prise en charge renvoie un diagnostic `UnsupportedSyntax` avec l'emplacement dans le code. Les lacunes actuelles sont suivies dans la liste de prise en charge de l'interpréteur psychoscript.
 
-## Layout
+## Organisation
 
-The language (compiler, VM, runtime, standard library, snapshots, and the Effect driver) is the
-[`psychoscript`](https://www.npmjs.com/package/psychoscript) package. `src/codemode/` is Code Mode, built on it: tools
-and their schemas, the catalog and namespaces, search, scanTools, OpenAPI, hooks, maxToolCalls, CodeMode.make,
-and Extension.make.
+Le langage (compilateur, machine virtuelle, environnement d'exécution, bibliothèque standard, instantanés et pilote Effect) est le paquet [`psychoscript`](https://www.npmjs.com/package/psychoscript). `src/codemode/` est le Code Mode construit dessus : les outils et leurs schémas, le catalogue et les espaces de noms, la recherche, scanTools, OpenAPI, les hooks, maxToolCalls, CodeMode.make et Extension.make.
 
-## Quick Start
+## Démarrage rapide
 
 ```ts
 import { CodeMode, Namespace, Tool } from "@mdevs/mai-codemode"
@@ -56,23 +43,19 @@ const result = await Effect.runPromise(
 )
 ```
 
-`result` is always a [`CodeMode.Result`](#results).
+`result` est toujours un [`CodeMode.Result`](#résultats).
 
 ## API
 
 ### `Tool.make`
 
-`input` and `output` accept either an Effect Schema or a render-only JSON Schema document. Effect Schema input is
-decoded before `execute`; Effect Schema output is decoded and safely copied before the program sees it. JSON Schemas
-only shape the model-visible signature. Without `output`, the signature uses `Promise<void>`.
+`input` et `output` acceptent soit un schéma Effect, soit un document JSON Schema utilisé uniquement pour l'affichage. Une entrée en schéma Effect est décodée avant `execute` ; une sortie en schéma Effect est décodée et copiée de façon sûre avant que le programme la voie. Les JSON Schema ne font que façonner la signature visible par le modèle. Sans `output`, la signature utilise `Promise<void>`.
 
-Descriptions and schemas are model-visible contracts. Authorization belongs in `execute`.
+Les descriptions et les schémas sont des contrats visibles par le modèle. L'autorisation relève d'`execute`.
 
-Set `freeform: true` on a tool whose input is one required string field to let programs pass that string directly. For
-`{ patchText: string }`, the catalog shows `tools.patch(patchText: string)`, and `tools.patch("*** Begin Patch...")`
-delivers `{ patchText: "*** Begin Patch..." }` to validation, hooks and the executor. The object form still works.
+Définissez `freeform: true` sur un outil dont l'entrée est un unique champ texte obligatoire pour que les programmes puissent passer directement cette chaîne. Pour `{ patchText: string }`, le catalogue affiche `tools.patch(patchText: string)`, et `tools.patch("*** Begin Patch...")` transmet `{ patchText: "*** Begin Patch..." }` à la validation, aux hooks et à l'exécuteur. La forme objet fonctionne toujours.
 
-Nested records are the shorthand for ordinary namespaces. Use `Namespace.make` when a namespace needs a description:
+Les enregistrements imbriqués sont le raccourci pour les espaces de noms ordinaires. Utilisez `Namespace.make` quand un espace de noms a besoin d'une description :
 
 ```ts
 const runtime = CodeMode.make({
@@ -85,75 +68,56 @@ const runtime = CodeMode.make({
 })
 ```
 
-Namespace descriptions are optional and participate in search matching for every descendant tool. Names still come
-from record keys, so the wrapper does not repeat `orders`. Dots in keys create nested paths; other characters use
-bracket notation, such as `tools.context7["resolve-library-id"](...)`.
+Les descriptions d'espaces de noms sont facultatives et participent à la recherche pour tous les outils descendants. Les noms viennent toujours des clés des enregistrements : l'enveloppe ne répète donc pas `orders`. Les points dans les clés créent des chemins imbriqués ; les autres caractères utilisent la notation entre crochets, comme `tools.context7["resolve-library-id"](...)`.
 
-### `CodeMode.execute` and `CodeMode.make`
+### `CodeMode.execute` et `CodeMode.make`
 
-`CodeMode.execute({ ...options, code })` runs once. `CodeMode.make(options)` creates a reusable runtime:
+`CodeMode.execute({ ...options, code })` s'exécute une fois. `CodeMode.make(options)` crée un environnement réutilisable :
 
 ```ts
 const runtime = CodeMode.make({ tools, limits: { timeoutMs: 30_000 } })
 
-runtime.catalog() // structured tool descriptions
+runtime.catalog() // descriptions structurées des outils
 runtime.execute(source) // Effect<CodeMode.Result, never, ToolServices>
 ```
 
-The Effect environment is inferred from the supplied tools. `hooks` surround every call the program makes into the
-host: `tool.before`/`tool.after` receive `{ name, input, key }` with decoded input and the call's `<runId>:<callId>`
-idempotency key, and `extension.before`/`extension.after` receive `{ extension, name, args }`. An `after` hook also
-receives how the call ended (`success` with its value, `failure` with its error, or `interrupted`). A `before` hook
-runs before the call reaches the host, and a failing one denies it: the host function is never called, and the program
-catches the failure as a thrown error. A denied call fails the way the call itself would: a tool call or asynchronous
-global rejects its promise, and a synchronous global throws.
+L'environnement Effect est déduit des outils fournis. Les `hooks` entourent chaque appel du programme vers l'hôte : `tool.before` et `tool.after` reçoivent `{ name, input, key }`, avec l'entrée décodée et la clé d'idempotence `<runId>:<callId>` de l'appel ; `extension.before` et `extension.after` reçoivent `{ extension, name, args }`. Un hook `after` reçoit aussi l'issue de l'appel (`success` avec sa valeur, `failure` avec son erreur, ou `interrupted`). Un hook `before` s'exécute avant que l'appel atteigne l'hôte, et son échec le refuse : la fonction hôte n'est jamais appelée et le programme intercepte l'échec comme une erreur levée. Un appel refusé échoue comme l'appel lui-même : un appel d'outil ou une globale asynchrone rejette sa promesse, une globale synchrone lève une erreur.
 
-Tool arguments cross into the host the way extension arguments do, as copies (plain data, `Date`, `Map`, `Set`, `URL`,
-`Headers`, errors), and Code Mode then turns them into JSON next to the tool's schema: a `Date` is its ISO string, a
-`Set` its items, a `URLSearchParams` its query string, an `Error` `{ name, message, ...own fields }`, and `Map` and
-`RegExp` values `{}`. A `Uint8Array` asks to be encoded as text first. A program's own `toJSON` is not called, but its
-getters are: each runs once, before the host function does, and its value crosses as data; a property with only a setter
-is left out. A promise or function inside an argument fails the call: await it, or pass its data.
+Les arguments des outils passent vers l'hôte comme ceux des extensions, sous forme de copies (données simples, `Date`, `Map`, `Set`, `URL`, `Headers`, erreurs), puis le Code Mode les convertit en JSON au regard du schéma de l'outil : une `Date` devient sa chaîne ISO, un `Set` ses éléments, un `URLSearchParams` sa chaîne de requête, une `Error` `{ name, message, ...champs propres }`, et les valeurs `Map` et `RegExp` deviennent `{}`. Les extensions échangent les `ArrayBuffer` et les tableaux typés comme des copies du même type. Encodez les valeurs binaires en texte ou en valeurs simples avant de les passer à un outil. Le `toJSON` propre à un programme n'est pas appelé, mais ses accesseurs de lecture le sont : chacun s'exécute une fois, avant la fonction hôte, et sa valeur passe comme donnée ; une propriété qui n'a qu'un accesseur d'écriture est omise. Une promesse ou une fonction dans un argument fait échouer l'appel : attendez-la ou passez ses données.
 
-### Suspending and resuming a run
+### Suspendre et reprendre une exécution
 
-`CodeMode.make` returns a `CodeMode.Runtime`, which can also run a program step by step:
-`runtime.program(code, bindings?, { runId }?)` makes a `CodeMode.Program`, and nothing runs until `program.run()`. Every
-host call gets a stable key `<runId>:<callId>` (using a generated UUID when `runId` is omitted), saved in the snapshot
-and passed to tools as `execute(input, { key })` and to hooks as `call.key`. `run()` runs the program in the current
-fiber until it ends or is suspended, and gives a `CodeMode.Outcome`: a `Result`, or:
+`CodeMode.make` renvoie un `CodeMode.Runtime`, qui peut aussi exécuter un programme pas à pas : `runtime.program(code, bindings?, { runId }?)` crée un `CodeMode.Program`, et rien ne s'exécute avant `program.run()`. Chaque appel à l'hôte reçoit une clé stable `<runId>:<callId>` (avec un UUID généré si `runId` est omis), enregistrée dans l'instantané et transmise aux outils par `execute(input, { key })` et aux hooks par `call.key`. `run()` exécute le programme dans la fibre courante jusqu'à sa fin ou sa suspension, et donne un `CodeMode.Outcome` : un `Result`, ou :
 
 ```ts
 type Suspended = {
   ok: "suspended"
-  state: CodeMode.Snapshot // JSON; CodeMode.toBytes / CodeMode.fromBytes convert it
+  state: CodeMode.Snapshot // JSON ; CodeMode.toBytes / CodeMode.fromBytes le convertissent
 }
 
 const runtime = CodeMode.make({ tools })
 
-// inline
+// en ligne
 const outcome = yield * runtime.program(code).run()
 
-// in the background, suspended from another fiber
+// en arrière-plan, suspendu depuis une autre fibre
 const program = runtime.program(code, undefined, { runId: "run-1" })
 const fiber = yield * Effect.forkChild(program.run())
-const suspended = yield * program.suspend() // the same Suspended that run() returns
+const suspended = yield * program.suspend() // le même Suspended que celui renvoyé par run()
 const outcome = yield * Fiber.join(fiber)
 
-// later, in this process or another one built from the same version
+// plus tard, dans ce processus ou un autre construit à partir de la même version
 yield * runtime.resume(CodeMode.toBytes(suspended.state)).run()
 ```
 
-A program runs once: running it again is a defect, so make another with `runtime.program` or
-`runtime.resume`. `run()` owns the run's host calls: interrupting it interrupts the program and every call in progress
-(and cancels any started durable tool work).
+Un programme ne s'exécute qu'une fois : le relancer est un défaut, créez-en un autre avec `runtime.program` ou `runtime.resume`. `run()` possède les appels à l'hôte de l'exécution : l'interrompre interrompt le programme et tous les appels en cours (et annule tout travail d'outil durable démarré).
 
-#### Idempotent and durable tools, and safe suspension
+#### Outils idempotents et durables, et suspension sûre
 
-A tool's `execute` is either a plain function or wrapped with `Tool.idempotent` or `Tool.durable`:
+L'`execute` d'un outil est soit une fonction simple, soit enveloppé par `Tool.idempotent` ou `Tool.durable` :
 
 ```ts
-// plain (default): a suspend is refused while it runs
+// simple (par défaut) : la suspension est refusée pendant son exécution
 Tool.make({
   description: "...",
   input: ...,
@@ -161,7 +125,7 @@ Tool.make({
   execute: (input, { key }) => compute(input),
 })
 
-// idempotent: safe to run again; interrupted on suspend, rerun on resume with the same key
+// idempotent : peut être relancé sans risque ; interrompu à la suspension, relancé à la reprise avec la même clé
 Tool.make({
   description: "...",
   input: ...,
@@ -169,7 +133,7 @@ Tool.make({
   execute: Tool.idempotent((input, { key }) => Db.get(input.name)),
 })
 
-// durable: keeps running across a suspend, reconnected through its JSON data on resume
+// durable : continue pendant une suspension, rattaché par ses données JSON à la reprise
 Tool.make({
   description: "...",
   input: ...,
@@ -182,59 +146,31 @@ Tool.make({
 })
 ```
 
-- **Plain (`execute: (input, { key }) => ...`):** not durable. Suspend is refused while the call is running.
-- **`Tool.idempotent(execute)`:** idempotent/read-only work safe to run again. If a suspend lands while the call is
-  running, the VM detaches and interrupts it without firing `tool.after`, saves the call in the snapshot as queued, and
-  re-runs it on resume with the same `key` without double-counting it against `maxToolCalls`.
-- **`Tool.durable({ start, wait, cancel })`:** work that outlives a suspended run:
-  - `start(input, { key }) => Effect<Data /* Json */>` begins the work and returns JSON `data` (inferred into `wait`
-    and `cancel`);
-  - `wait(data, { key }) => Effect<Output>` connects to the running work and waits for its result;
-  - `cancel(data) => Effect<void>` stops the work when the run is interrupted for real or ends, never when it is
-    suspended.
+- **Simple (`execute: (input, { key }) => ...`) :** non durable. La suspension est refusée tant que l'appel est en cours.
+- **`Tool.idempotent(execute)` :** travail idempotent ou en lecture seule, relançable sans risque. Si une suspension survient pendant l'appel, la machine virtuelle le détache et l'interrompt sans déclencher `tool.after`, l'enregistre comme en file dans l'instantané et le relance à la reprise avec la même `key`, sans le compter deux fois dans `maxToolCalls`.
+- **`Tool.durable({ start, wait, cancel })` :** travail qui survit à une exécution suspendue :
+  - `start(input, { key }) => Effect<Data /* Json */>` lance le travail et renvoie des `data` JSON (dont le type est déduit dans `wait` et `cancel`) ;
+  - `wait(data, { key }) => Effect<Output>` se rattache au travail en cours et attend son résultat ;
+  - `cancel(data) => Effect<void>` arrête le travail quand l'exécution est réellement interrompue ou se termine, jamais lorsqu'elle est suspendue.
 
-  While `start` is running, the call blocks suspend. Once `start` returns its JSON data, the call is in the `started`
-  state with its data saved in the snapshot, and suspend is allowed. `wait` is not tied to the program's JavaScript
-  `await`: the VM calls `wait(data)` right after `start` returns, and calls `wait(data)` again for every `started` call
-  right when `resume` starts, whatever the program does with the call's promise (whether it `await`s it immediately,
-  passes it to `Promise.all`, chains `.then`, or keeps the unawaited promise in a variable and awaits it later).
+  Pendant `start`, l'appel bloque la suspension. Une fois les données JSON renvoyées, l'appel passe à l'état `started`, ses données sont enregistrées dans l'instantané et la suspension est autorisée. `wait` n'est pas lié à l'`await` JavaScript du programme : la machine virtuelle appelle `wait(data)` dès le retour de `start`, puis de nouveau pour chaque appel `started` au début de `resume`, quoi que le programme fasse de la promesse de l'appel (l'attendre immédiatement, la passer à `Promise.all`, chaîner `.then` ou la garder dans une variable pour l'attendre plus tard).
 
-`program.suspend(options?)` saves the run's state and stops it at once, and `run()` returns the same `Suspended`.
-Suspend is allowed only when every in-flight call is queued, idempotent (`Tool.idempotent`, or a `Host.fn` marked
-`{ type: "async", idempotent: true }`), or durable and in `started` (`Tool.durable` or `Host.durableFn`). When any
-other host call is in progress — a plain tool, a durable call still in `start`, `search`, or a plain extension call —
-`suspend` fails with a `CodeMode.SuspendError` naming each blocking call in `running` by
-its `key` and `path` (`tools.x.y`, `search`, `fetch`), and the run goes on untouched. Tool calls queued but not started
-don't block: they start on resume. Outcomes already waiting in the inbox are part of the state. A suspend after the run
-ended gives its result; one issued before `run()` has started waits for it to start (and for ever if it never runs).
+`program.suspend(options?)` enregistre l'état de l'exécution et l'arrête aussitôt, et `run()` renvoie le même `Suspended`. La suspension n'est autorisée que si chaque appel en cours est en file, idempotent (`Tool.idempotent`, ou un `Host.fn` marqué `{ type: "async", idempotent: true }`), ou durable et à l'état `started` (`Tool.durable` ou `Host.durableFn`). Si un autre appel à l'hôte est en cours (outil simple, appel durable encore dans `start`, `search` ou appel d'extension simple), `suspend` échoue avec une `CodeMode.SuspendError` qui nomme chaque appel bloquant dans `running` par sa `key` et son `path` (`tools.x.y`, `search`, `fetch`), et l'exécution continue sans être touchée. Les appels d'outils en file mais non démarrés ne bloquent pas : ils démarrent à la reprise. Les résultats déjà en attente dans la boîte de réception font partie de l'état. Une suspension après la fin de l'exécution donne son résultat ; une suspension demandée avant le démarrage de `run()` attend ce démarrage (indéfiniment s'il n'a jamais lieu).
 
-The suspend is immediate: the program shares the thread with the caller, so it is at a step boundary. Its checks, saving
-the state, and checking it against `options.maxBytes` all happen before anything about the run changes, so a state that
-can't be saved or is too large fails the suspend the same way.
+La suspension est immédiate : le programme partage le fil d'exécution avec l'appelant et se trouve donc à une frontière d'étape. Ses vérifications, l'enregistrement de l'état et son contrôle au regard d'`options.maxBytes` ont lieu avant toute modification de l'exécution : un état impossible à enregistrer ou trop volumineux fait donc échouer la suspension de la même façon.
 
-A resumed run keeps the limits it was saved with: `timeoutMs` counts active time across every resume, and `maxToolCalls`
-counts every admitted call of the run (Code Mode keeps them in the run's `metadata`, saved with the state). A state
-resumes only on the same build of psychoscript and with the same host globals (the same extension globals, with the
-same `snapshot` hooks). The state is checked when the resumed program runs: its `run()` fails with a
-`CodeMode.SnapshotError` when it can't be resumed here or is malformed. Built-ins are saved by name and only their
-changes are copied.
+Une exécution reprise conserve les limites avec lesquelles elle a été enregistrée : `timeoutMs` compte le temps actif sur toutes les reprises, et `maxToolCalls` chaque appel admis de l'exécution (le Code Mode les garde dans les `metadata` de l'exécution, enregistrées avec l'état). Un état ne se reprend qu'avec la même construction de psychoscript et les mêmes globales de l'hôte (les mêmes globales d'extensions, avec les mêmes hooks `snapshot`). L'état est vérifié à l'exécution du programme repris : son `run()` échoue avec une `CodeMode.SnapshotError` s'il ne peut pas être repris ici ou s'il est mal formé. Les fonctions intégrées sont enregistrées par leur nom et seules leurs modifications sont copiées.
 
 ### `Extension.make`
 
-Extensions are host functions a program calls directly as globals, such as `fetch`. Unlike tools they are not in the
-catalog, not counted against `maxToolCalls`, and not described to the model; the host decides what they mean.
+Les extensions sont des fonctions de l'hôte qu'un programme appelle directement comme des globales, par exemple `fetch`. Contrairement aux outils, elles ne figurent pas dans le catalogue, ne comptent pas dans `maxToolCalls` et ne sont pas décrites au modèle ; l'hôte décide de leur sens.
 
 ```ts
 const web = Extension.make({ name: "web", globals: { fetch: async (url: string) => globalThis.fetch(url) } })
 const runtime = CodeMode.make({ tools, extensions: [web] })
 ```
 
-A plain function is the shorthand for a synchronous `Host.fn`: it may return a value, a Promise, or an Effect. A
-synchronous global's Effect runs to completion before the call returns, so the host can offer blocking calls such as
-`fs.readFileSync`; an `async` function hands the program a promise. Use `Host.fn` for anything the shorthand cannot
-say: an asynchronous function that isn't declared `async`, an idempotent call that is safe to run again after a
-suspend, a function with snapshot hooks, or a constructible one. An Effect's requirements join the runtime's
-environment the same way a tool's do, so the host can provide per-execution services such as the calling session:
+Une fonction simple est le raccourci d'un `Host.fn` synchrone : elle peut renvoyer une valeur, une Promise ou un Effect. L'Effect d'une globale synchrone s'exécute entièrement avant le retour de l'appel, ce qui permet à l'hôte de proposer des appels bloquants comme `fs.readFileSync` ; une fonction `async` donne au programme une promesse. Utilisez `Host.fn` pour tout ce que le raccourci ne peut pas exprimer : une fonction asynchrone non déclarée `async`, un appel idempotent relançable après une suspension, une fonction avec des hooks d'instantané ou une fonction constructible. Les besoins d'un Effect rejoignent l'environnement comme ceux d'un outil, l'hôte peut donc fournir des services propres à chaque exécution, comme la session appelante :
 
 ```ts
 import { Extension, Host } from "@mdevs/mai-codemode"
@@ -245,8 +181,8 @@ const web = Extension.make({
     fetch: Host.fn(
       (args) =>
         Effect.gen(function* () {
-          const session = yield* Session
-          yield* session.authorize(args[0] as string)
+   const session = yield* Session
+   yield* session.authorize(args[0] as string)
           return yield* Effect.promise(() => globalThis.fetch(args[0] as string))
         }),
       { type: "async" },
@@ -257,25 +193,11 @@ const runtime = CodeMode.make({ extensions: [web] })
 const result = yield * runtime.execute(code).pipe(Effect.provideService(Session, session))
 ```
 
-`Host.fn` keeps the rest of psychoscript's options. `constructible: true` lets programs call the function with `new`,
-as they would a class such as `Bun.Glob`; `new` calls it the same way a plain call does, and the program gets what it
-returns. `takesFunctions: true` lets a function from a result cross back inside an argument, so
-`copy(dest, file(src))` can tell what it was given; without it, functions in arguments are left out, as in tool
-arguments. `{ type: "async", idempotent: true }` marks a call safe to rerun after a suspend, and `Host.durableFn`
-makes a call that outlives a suspended run, like `Tool.durable`: `start` begins the work and returns JSON `data`,
-`wait` reconnects to it (again after a resume), and `cancel` stops it when the run ends for real. `Host.namespace`
-lazily resolves host functions by path, like a tool namespace.
+`Host.fn` conserve les autres options de psychoscript. `constructible: true` permet d'appeler la fonction avec `new`, comme une classe telle que `Bun.Glob` ; `new` l'appelle comme un appel simple et le programme obtient ce qu'elle renvoie. `takesFunctions: true` permet à une fonction issue d'un résultat de repasser dans un argument, pour que `copy(dest, file(src))` sache ce qu'il a reçu ; sans cela, les fonctions des arguments sont omises, comme pour les outils. `{ type: "async", idempotent: true }` marque un appel relançable après une suspension, et `Host.durableFn` crée un appel qui survit à une exécution suspendue, comme `Tool.durable` : `start` lance le travail et renvoie des `data` JSON, `wait` s'y rattache (de nouveau après une reprise) et `cancel` l'arrête quand l'exécution se termine réellement. `Host.namespace` résout à la demande des fonctions hôtes par leur chemin, comme un espace de noms d'outils.
 
-Every value crossing in either direction is converted, never shared: arguments come in as copies (a program getter runs
-and crosses as its value; a setter-only property is left out), results go out as copies, and a function inside a result is callable the same way. Globals and
-the program's own functions never cross back: they are left out, as in tool arguments. A global that shadows a
-built-in or another extension throws at `CodeMode.make`.
+Toute valeur qui traverse dans un sens ou dans l'autre est convertie, jamais partagée : les arguments entrent sous forme de copies (un accesseur du programme s'exécute et passe comme sa valeur ; une propriété à accesseur d'écriture seul est omise), les résultats sortent sous forme de copies, et une fonction contenue dans un résultat s'appelle de la même façon. Les globales et les fonctions propres au programme ne repassent jamais : elles sont omises, comme dans les arguments d'outils. Une globale qui masque une fonction intégrée ou une autre extension provoque une erreur dans `CodeMode.make`.
 
-Functions inside a result have no data form, so a suspended run loses them by default: after a resume, calling one
-throws a `TypeError`. A host function can preserve them across suspend and resume with its own `snapshot` hooks.
-`encode` receives a value the function returned, as it returned it, and returns plain data (JSON values and
-`Uint8Array`s); on resume, `decode` receives that data once per value and returns a host value of the same shape,
-whose functions the restored program copies call from then on:
+Les fonctions contenues dans un résultat n'ont pas de forme en données : une exécution suspendue les perd par défaut, et les appeler après une reprise lève une `TypeError`. Une fonction hôte peut les préserver à travers la suspension avec ses propres hooks `snapshot`. `encode` reçoit la valeur renvoyée par la fonction, telle quelle, et renvoie des données simples (valeurs JSON et `Uint8Array`) ; à la reprise, `decode` reçoit ces données une fois par valeur et renvoie une valeur hôte de même forme, dont les fonctions sont ensuite appelées par les copies restaurées du programme :
 
 ```ts
 const web = Extension.make({
@@ -296,51 +218,39 @@ const web = Extension.make({
 })
 ```
 
-A suspend fails (and the run continues) when `encode` throws or returns non-plain data. A snapshot saved with a host
-function's hooks resumes only in a runtime whose globals of the same names also have `snapshot` hooks.
+Une suspension échoue (et l'exécution continue) quand `encode` lève une erreur ou renvoie des données qui ne sont pas simples. Un instantané enregistré avec les hooks d'une fonction hôte ne se reprend que dans un environnement dont les globales de mêmes noms ont aussi des hooks `snapshot`.
 
-A global can also be an object of functions, such as `fs`, or plain data such as `path.sep`. Every host function
-reachable from it is an entry point like a global, so calls fire the `extension` hooks with their path as the name
-(`fs.readFile`, `fs.promises.readFile`).
+Une globale peut aussi être un objet de fonctions, comme `fs`, ou une donnée simple comme `path.sep`. Chaque fonction hôte accessible depuis elle est un point d'entrée au même titre qu'une globale : les appels déclenchent les hooks `extension` avec leur chemin pour nom (`fs.readFile`, `fs.promises.readFile`).
 
-Programs load globals the way Node code loads modules. `import` and `require` take a global by its Node module name,
-with or without `node:`; `fs/promises`, `url`, `util`, and `buffer` resolve to the globals that provide them, and an
-extension can add its own names (`modules: { bun: "Bun" }` makes `import { file } from "bun"` load `Bun`). There are
-no packages, so anything else throws.
+Les programmes chargent les globales comme le code Node charge des modules. `import` et `require` désignent une globale par son nom de module Node, avec ou sans `node:` ; `fs/promises`, `url`, `util` et `buffer` pointent vers les globales qui les fournissent, et une extension peut ajouter ses propres noms (`modules: { bun: "Bun" }` fait que `import { file } from "bun"` charge `Bun`). Il n'y a pas de paquets : tout le reste lève une erreur.
 
 ```js
-import fs, { readFile } from "node:fs" // the `fs` global, if the host provides one
+import fs, { readFile } from "node:fs" // la globale `fs`, si l'hôte en fournit une
 import { URL } from "url"
 const crypto = require("crypto")
 const { default: same } = await import("fs")
 ```
 
-### OpenAPI tools
+### Outils OpenAPI
 
-`OpenAPI.fromSpec` converts an OpenAPI 3.x document into one tool per supported operation. Dotted `operationId` values
-create namespaces:
+`OpenAPI.fromSpec` convertit un document OpenAPI 3.x en un outil par opération prise en charge. Les `operationId` à points créent des espaces de noms :
 
 ```ts
 const api = OpenAPI.fromSpec({ spec, auth: { resolve } })
 const runtime = CodeMode.make({ tools: { mai: api.tools } })
 ```
 
-The synchronous result is `{ tools, skipped }`. Operations with unsupported parameter encodings, request bodies
-without JSON content, WebSocket or SSE semantics, or binary responses are reported in `skipped`.
+Le résultat synchrone est `{ tools, skipped }`. Les opérations dont l'encodage des paramètres n'est pas pris en charge, dont le corps de requête n'a pas de contenu JSON, qui relèvent de WebSocket ou SSE, ou qui renvoient du binaire sont signalées dans `skipped`.
 
-Authentication is resolved by the host and never shown to the model. Generated tools require `HttpClient.HttpClient`.
-Request signatures omit `readOnly` properties; response signatures omit `writeOnly` properties. These JSON Schemas
-shape model-visible signatures but do not filter runtime values: nested JSON body properties and decoded server
-responses pass through unchanged. See `src/codemode/openapi/types.ts` for option details.
+L'authentification est résolue par l'hôte et jamais montrée au modèle. Les outils générés exigent `HttpClient.HttpClient`. Les signatures de requête omettent les propriétés `readOnly` ; les signatures de réponse omettent les propriétés `writeOnly`. Ces JSON Schema façonnent les signatures visibles par le modèle mais ne filtrent pas les valeurs à l'exécution : les propriétés imbriquées des corps JSON et les réponses décodées du serveur passent inchangées. Les options sont détaillées dans `src/codemode/openapi/types.ts`.
 
-## The language layer
+## La couche langage
 
-Code Mode is built on [psychoscript](https://github.com/anomalyco/psychoscript), which runs programs over any host
-globals given through Host and Runtime.make. See its README for that API.
+Le Code Mode repose sur [psychoscript](https://github.com/anomalyco/psychoscript), qui exécute des programmes sur les globales hôtes fournies par Host et Runtime.make. Consultez son README pour cette API.
 
-## Results
+## Résultats
 
-Every execution returns:
+Chaque exécution renvoie :
 
 ```ts
 type Result =
@@ -361,52 +271,40 @@ type Result =
     }
 ```
 
-`value` is JSON-safe. `warnings` are non-fatal diagnostics, `logs` contain program console output, and `truncated`
-indicates that retained output was cut by `maxOutputBytes`. `toolCalls` retains admitted calls in order, including after
-failure.
+`value` est sûr pour le JSON. `warnings` contient des diagnostics non bloquants, `logs` la sortie console du programme, et `truncated` indique que la sortie conservée a été coupée par `maxOutputBytes`. `toolCalls` conserve les appels admis dans l'ordre, y compris après un échec.
 
-Diagnostic kinds:
+Types de diagnostics :
 
-| Kind                    | Meaning                                                                                        |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| `ParseError`            | Source is empty or cannot be parsed.                                                           |
-| `UnsupportedSyntax`     | Parsed JavaScript is outside the supported subset.                                             |
-| `UnknownTool`           | The program referenced an unavailable tool.                                                    |
-| `InvalidToolInput`      | Tool input failed schema decoding or safe-data copying.                                        |
-| `InvalidToolOutput`     | Tool output failed schema decoding or safe-data copying.                                       |
-| `InvalidDataValue`      | Program data violated the plain-data contract.                                                 |
-| `ToolCallLimitExceeded` | The program exceeded `maxToolCalls`.                                                           |
-| `TimeoutExceeded`       | Execution timed out; as a warning, background work was interrupted after the program returned. |
-| `ToolFailure`           | A tool refused or failed.                                                                      |
-| `ExecutionFailure`      | The program threw or another execution error occurred.                                         |
-| `Truncated`             | Warning only: additional warnings were omitted by `maxOutputBytes`.                            |
+| Type                    | Signification                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| `ParseError`            | Le code est vide ou ne peut pas être analysé.                                                 |
+| `UnsupportedSyntax`     | Le JavaScript analysé sort du sous-ensemble pris en charge.                                   |
+| `UnknownTool`           | Le programme a désigné un outil indisponible.                                                 |
+| `InvalidToolInput`      | L'entrée de l'outil a échoué au décodage par schéma ou à la copie sûre.                       |
+| `InvalidToolOutput`     | La sortie de l'outil a échoué au décodage par schéma ou à la copie sûre.                      |
+| `InvalidDataValue`      | Les données du programme ont violé le contrat des données simples.                            |
+| `ToolCallLimitExceeded` | Le programme a dépassé `maxToolCalls`.                                                        |
+| `TimeoutExceeded`       | Délai dépassé ; en avertissement, un travail d'arrière-plan a été interrompu après le retour. |
+| `ToolFailure`           | Un outil a refusé ou échoué.                                                                  |
+| `ExecutionFailure`      | Le programme a levé une erreur ou une autre erreur d'exécution est survenue.                  |
+| `Truncated`             | Avertissement seulement : d'autres avertissements ont été omis à cause de `maxOutputBytes`.   |
 
-Host failures and defects report their messages and underlying causes. Invalid outputs include the validation or
-copying error. Interruption propagates without becoming an error diagnostic.
+Les échecs et défauts de l'hôte rapportent leurs messages et leurs causes. Les sorties invalides incluent l'erreur de validation ou de copie. L'interruption se propage sans devenir un diagnostic d'erreur.
 
-## Discovery
+## Découverte
 
-`runtime.catalog()` returns structured descriptors — exact path, description, and generated TypeScript signature — for
-every visible tool. Hosts render their own model-facing instructions from these descriptors; `CodeMode.searchSignature`
-and `CodeMode.toolExpression(path)` supply the exact callable forms.
+`runtime.catalog()` renvoie pour chaque outil visible des descripteurs structurés : chemin exact, description et signature TypeScript générée. Les hôtes composent à partir d'eux leurs propres instructions destinées au modèle ; `CodeMode.searchSignature` et `CodeMode.toolExpression(path)` fournissent les formes exactes d'appel.
 
-The synchronous `search(...)` built-in is always available. It supports exact-path lookup, namespace-scoped search,
-empty-query browsing, and pagination, and returns callable paths with full signatures. Its result can be used directly,
-awaited, or chained with `then`, `catch`, and `finally`, so programs work whichever way they treat it. Search counts toward
-`maxToolCalls`. Search also matches descriptions from enclosing `Namespace` values. A plain string is the query:
-`search("issues")` is `search({ query: "issues" })`.
+La fonction intégrée synchrone `search(...)` est toujours disponible. Elle permet la recherche par chemin exact, la recherche limitée à un espace de noms, le parcours avec une requête vide et la pagination, et renvoie des chemins appelables avec leurs signatures complètes. Son résultat peut être utilisé directement, attendu ou chaîné avec `then`, `catch` et `finally` : les programmes fonctionnent quelle que soit la façon dont ils le traitent. La recherche compte dans `maxToolCalls`. Elle porte aussi sur les descriptions des `Namespace` englobants. Une simple chaîne est la requête : `search("issues")` équivaut à `search({ query: "issues" })`.
 
-## Execution Limits
+## Limites d'exécution
 
-| Limit            | Default   | Controls                        |
-| ---------------- | --------- | ------------------------------- |
-| `timeoutMs`      | unlimited | Total execution time.           |
-| `maxToolCalls`   | unlimited | Admitted tool calls.            |
-| `maxOutputBytes` | unlimited | Retained result value and logs. |
+| Limite           | Valeur par défaut | Porte sur                                        |
+| ---------------- | ----------------- | ------------------------------------------------ |
+| `timeoutMs`      | illimitée         | La durée totale d'exécution.                     |
+| `maxToolCalls`   | illimitée         | Les appels d'outils admis.                       |
+| `maxOutputBytes` | illimitée         | La valeur de résultat et les journaux conservés. |
 
-Execution limits have no default values.
+Les limites d'exécution n'ont aucune valeur par défaut.
 
-Invalid limit configuration throws `RangeError`. Warnings receive a separate budget equal to `maxOutputBytes`.
-Truncation does not fail execution; an oversized value becomes a string with an in-band marker. Timeouts interrupt
-tool calls and busy loops, while a result returned before cleanup times out remains successful with a
-`TimeoutExceeded` warning. Tool-call concurrency is unrestricted. Boundary data is limited to 32 nested levels.
+Une configuration de limite invalide lève une `RangeError`. Les avertissements disposent d'un budget distinct égal à `maxOutputBytes`. La troncature ne fait pas échouer l'exécution ; une valeur trop volumineuse devient une chaîne avec un marqueur intégré. Les délais interrompent les appels d'outils et les boucles actives, tandis qu'un résultat renvoyé avant l'expiration du nettoyage reste un succès, avec un avertissement `TimeoutExceeded`. La concurrence des appels d'outils n'est pas restreinte. Les données à la frontière sont limitées à 32 niveaux d'imbrication.

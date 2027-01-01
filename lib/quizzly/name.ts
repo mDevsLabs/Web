@@ -1,10 +1,8 @@
 /**
  * Nom affiché partagé.
  *
- * Quizzly, Vibe et l'indicatif Blackline lisent la même chaîne. Le
- * `@username` de connexion n'est pas ce nom : il reste unique et inchangé.
- * Blackline n'affiche que 18 caractères au-dessus du personnage, donc
- * l'indicatif est une coupe du nom, pas un second profil.
+ * Quizzly et Vibe lisent la même chaîne. Le `@username` de connexion n'est
+ * pas ce nom : il reste unique et inchangé.
  */
 
 export const NOM_AFFICHE_MIN = 2;

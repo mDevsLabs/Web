@@ -1,7 +1,18 @@
 import "server-only";
 
-import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gte,
+  inArray,
+  isNotNull,
+  lt,
+  sql,
+} from "drizzle-orm";
 import type { AgentMode } from "@/lib/agent/channel";
+import { sanitizeToolPayload } from "@/lib/agent/sanitize-tool-payload";
 import type {
   AgentAutonomy,
   AgentExecutionBudget,
@@ -239,6 +250,39 @@ export async function getAgentRunsByChatId({
   }
 }
 
+/**
+ * Clôture les runs bloqués en cours d'exécution dont la lease a expiré
+ * (crash serveur ou processus tué avant le `catch`/`finally`).
+ * Les statuts d'attente (`waiting_for_approval`, `waiting_for_user`) n'ont pas
+ * de lease active et ne sont jamais touchés.
+ */
+export async function expireStaleAgentRuns(
+  params: { chatId?: string; now?: Date } = {}
+): Promise<number> {
+  const db = await dbReady();
+  const now = params.now ?? new Date();
+  const rows = await db
+    .update(agentRun)
+    .set({
+      completedAt: now,
+      error: "L'exécution précédente a été interrompue avant sa clôture.",
+      executionLeaseUntil: null,
+      executionOwner: null,
+      status: "failed",
+      stopReason: "lease_expired",
+    })
+    .where(
+      and(
+        ...(params.chatId ? [eq(agentRun.chatId, params.chatId)] : []),
+        inArray(agentRun.status, ["queued", "running", "waiting_for_tool"]),
+        isNotNull(agentRun.executionLeaseUntil),
+        lt(agentRun.executionLeaseUntil, now)
+      )
+    )
+    .returning({ id: agentRun.id });
+  return rows.length;
+}
+
 // Utilisé à la reprise : au plus un run actif par conversation.
 export async function getActiveAgentRunByChatId({
   chatId,
@@ -246,6 +290,7 @@ export async function getActiveAgentRunByChatId({
   chatId: string;
 }): Promise<AgentRun | null> {
   try {
+    await expireStaleAgentRuns({ chatId }).catch(() => 0);
     const db = await dbReady();
     const [row] = await db
       .select()
@@ -602,7 +647,7 @@ export async function createToolExecution(params: {
       .values({
         attempt: params.attempt ?? 1,
         category: params.category,
-        input: params.input as never,
+        input: sanitizeToolPayload(params.input) as never,
         operationKey: params.operationKey ?? null,
         parentExecutionId: params.parentExecutionId ?? null,
 
@@ -659,9 +704,15 @@ export async function completeToolExecution({
       .set({
         ...(approvalStatus === undefined ? {} : { approvalStatus }),
         ...(durationMs === undefined ? {} : { durationMs }),
-        ...(error === undefined ? {} : { error }),
+        ...(error === undefined
+          ? {}
+          : {
+              error: error === null ? null : String(sanitizeToolPayload(error)),
+            }),
         ...(errorCategory === undefined ? {} : { errorCategory }),
-        ...(output === undefined ? {} : { output: output as never }),
+        ...(output === undefined
+          ? {}
+          : { output: sanitizeToolPayload(output) as never }),
         ...(retryable === undefined ? {} : { retryable }),
         completedAt: new Date(),
         status,

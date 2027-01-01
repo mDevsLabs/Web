@@ -31,6 +31,7 @@ import type {
 import { toolFailure } from "@/lib/agent/types";
 import {
   createApprovalRequest,
+  expireApprovalRequestById,
   getApprovalRequestByToolCall,
   renewApprovalRequest,
 } from "@/lib/db/agent-foundation-queries";
@@ -202,6 +203,20 @@ export function createAgentToolController(params: {
     }
 
     if (existing.status === "approved") {
+      // Une approbation a une durée de vie : un accord donné hier ne couvre
+      // pas une exécution d'aujourd'hui. On l'expire puis on redemande, au
+      // lieu de faire confiance au seul statut persisté.
+      const expiresAtMs = new Date(existing.expiresAt).getTime();
+      if (!Number.isFinite(expiresAtMs) || expiresAtMs <= Date.now()) {
+        await expireApprovalRequestById({ id: existing.id });
+        const renewed = await createPendingApproval({
+          input: vc.input,
+          paramsHash,
+          toolCallId: vc.toolCallId,
+          toolId: vc.toolId,
+        });
+        return { kind: "pending", requestId: renewed };
+      }
       // Les paramètres approuvés doivent être exactement ceux présentés.
       if (paramsHashOf(existing.params) !== paramsHash) {
         return {

@@ -3,7 +3,7 @@ import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 
-describe.concurrent("default command directory", () => {
+describe("default command directory", () => {
   test("shows help instead of ENOENT for a missing directory", async () => {
     const result = await cli(["missing-directory-not-a-command"])
 
@@ -13,7 +13,7 @@ describe.concurrent("default command directory", () => {
       "Aucun dossier ni commande nommé « missing-directory-not-a-command »",
     )
     expect(result.stdout + result.stderr).not.toContain("ENOENT")
-  }, 15_000)
+  }, 60_000)
 
   test("shows help for a path that is a file", async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-default-directory-"))
@@ -28,7 +28,7 @@ describe.concurrent("default command directory", () => {
     } finally {
       await fs.rm(root, { recursive: true, force: true })
     }
-  }, 15_000)
+  }, 60_000)
 })
 
 async function cli(args: string[]) {

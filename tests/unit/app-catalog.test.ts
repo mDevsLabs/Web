@@ -13,39 +13,33 @@ describe("catalogue des applications", () => {
   it("expose les applications dans l'ordre canonique", () => {
     expect(APP_ORDER.map((entry) => entry.key)).toEqual([
       "mai",
-      "site",
       "vibe",
-      "code",
-      "cli",
-      "blackline",
       "quizzly",
+      "music",
+      "site",
     ]);
   });
 
-  it("expose le menu des applications dans son ordre d'affichage avec Code et CLI", () => {
+  it("expose le menu des espaces principaux sans mAI Code ni mAI CLI", () => {
     expect(APP_MENU_ORDER.map((entry) => entry.entry.key)).toEqual([
       "mai",
-      "site",
       "vibe",
-      "code",
-      "cli",
-      "blackline",
       "quizzly",
+      "music",
     ]);
   });
 
-  it("reconnaît cli comme application à part entière", () => {
-    expect(normalizeAppKey("cli")).toBe("cli");
-    expect(normalizeAppKey("coder")).toBe("code");
+  it("retombe sur mai pour les anciennes clés retirées du catalogue", () => {
+    expect(normalizeAppKey("cli")).toBe("mai");
+    expect(normalizeAppKey("coder")).toBe("mai");
+    expect(normalizeAppKey("code")).toBe("mai");
+    expect(normalizeAppKey("blackline")).toBe("mai");
   });
 
   it("pointe chaque application vers sa route d'entrée", () => {
     expect(APP_CATALOG.mai.path).toBe("/");
     expect(APP_CATALOG.site.path).toBe("/site");
     expect(APP_CATALOG.vibe.path).toBe("/vibe");
-    expect(APP_CATALOG.code.path).toBe("/coder");
-    expect(APP_CATALOG.cli.path).toBe("/coder#cli");
-    expect(APP_CATALOG.blackline.path).toBe("/blackline");
     expect(APP_CATALOG.quizzly.path).toBe("/quizzly");
   });
 
@@ -59,11 +53,6 @@ describe("catalogue des applications", () => {
     expect(APP_CATALOG.vibe.description).toBe(
       "Votre plateforme de divertissement"
     );
-    expect(APP_CATALOG.code.description).toBe("L'outil de codage pour IA");
-    expect(APP_CATALOG.cli.description).toBe("Terminal CLI agentique mAI Code");
-    expect(APP_CATALOG.blackline.description).toBe(
-      "Détendez-vous en attendant votre agent !"
-    );
     expect(APP_CATALOG.quizzly.description).toBe(
       "Révisez le collège et le lycée, un quiz à la fois"
     );
@@ -72,15 +61,7 @@ describe("catalogue des applications", () => {
 
 describe("normalizeAppKey", () => {
   it("accepte les clés canoniques", () => {
-    for (const key of [
-      "mai",
-      "site",
-      "vibe",
-      "code",
-      "cli",
-      "blackline",
-      "quizzly",
-    ] as const) {
+    for (const key of ["mai", "site", "vibe", "quizzly"] as const) {
       expect(normalizeAppKey(key)).toBe(key);
     }
   });
@@ -111,8 +92,7 @@ describe("favoriteAppToPath", () => {
     expect(favoriteAppToPath("mai")).toBe("/");
     expect(favoriteAppToPath("site")).toBe("/site");
     expect(favoriteAppToPath("vibe")).toBe("/vibe");
-    expect(favoriteAppToPath("code")).toBe("/coder");
-    expect(favoriteAppToPath("blackline")).toBe("/blackline");
+    expect(favoriteAppToPath("code")).toBe("/");
     expect(favoriteAppToPath("quizzly")).toBe("/quizzly");
   });
 
@@ -127,8 +107,6 @@ describe("appKeyFromPath", () => {
     expect(appKeyFromPath("/site/account")).toBe("site");
     expect(appKeyFromPath("/vibe")).toBe("vibe");
     expect(appKeyFromPath("/vibe/u/pseudo")).toBe("vibe");
-    expect(appKeyFromPath("/coder")).toBe("code");
-    expect(appKeyFromPath("/blackline")).toBe("blackline");
     expect(appKeyFromPath("/quizzly")).toBe("quizzly");
     expect(appKeyFromPath("/quizzly/profil")).toBe("quizzly");
   });

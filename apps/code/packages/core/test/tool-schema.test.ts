@@ -6,7 +6,7 @@ import { Session } from "@mdevs/mai-schema/session"
 import { SessionMessage } from "@mdevs/mai-schema/session-message"
 import type { Info } from "@mdevs/mai-schema/tool"
 import { Tool } from "../src/tool"
-import { definition, execute } from "../src/tool/runtime"
+import { decode, definition, execute } from "../src/tool/runtime"
 import { noToolCalls } from "./lib/tool"
 
 const context = {
@@ -151,6 +151,33 @@ test("empty input normalization leaves nested empty structs unchanged", () => {
     required: ["value"],
     additionalProperties: false,
   })
+})
+
+// Strict providers such as LM Studio reject tool parameters without `properties`.
+test("open Effect inputs without fields still describe properties", () => {
+  const tool: Info = {
+    name: "open",
+    description: "Open input",
+    // The browser plugin's `tabs.list` shape: no fields, and a rest record that rejects unknown keys.
+    input: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(
+        Schema.String.check(Schema.makeFilter((key: string) => key.length > 0)),
+        Schema.Unknown.check(Schema.makeFilter(() => "Not a parameter")),
+      ),
+    ]),
+    execute: () => Effect.succeed({ content: "unused" }),
+  }
+  expect(definition(tool).inputSchema).toEqual({ type: "object", properties: {}, propertyNames: { type: "string" } })
+})
+
+test("record Effect inputs without key checks still describe properties", () => {
+  const tool: Info = {
+    name: "record",
+    description: "Record input",
+    input: Schema.Record(Schema.String, Schema.Unknown),
+    execute: () => Effect.succeed({ content: "unused" }),
+  }
+  expect(definition(tool).inputSchema).toEqual({ type: "object", properties: {} })
 })
 
 test("Effect tool schemas inline named child schemas", () => {
@@ -453,6 +480,22 @@ test("raw JSON schemas validate and decode tool input", async () => {
         'Invalid arguments for tool "raw":\n- value: Expected string\n- nested.count: Expected a value greater than or equal to 1\n\nArguments provided:\n{\n  "value": 1,\n  "nested": {\n    "count": 0\n  }\n}\n\nUpdate the arguments and call the tool again.',
     }),
   )
+})
+
+test("Code Mode input errors name the expected input", async () => {
+  const tool: Info = {
+    name: "closed",
+    description: "Closed tool",
+    input: Schema.Struct({ command: Schema.String, workdir: Schema.optionalKey(Schema.String) }),
+    execute: (input) => Effect.succeed({ content: JSON.stringify(input) }),
+  }
+  const failure = (codemode: boolean) => Effect.runPromise(Effect.flip(decode(tool, { workdir: 1 }, codemode)))
+
+  expect((await failure(true)).message).toContain("\n\nExpected input: { command: string; workdir?: string }\n\n")
+  // A direct call's tool definition already shows the model the schema.
+  expect((await failure(false)).message).not.toContain("Expected input:")
+  // Unknown keys are still ignored, as in plain JavaScript.
+  expect(await Effect.runPromise(decode(tool, { command: "ls", timeout: 5 }, true))).toEqual({ command: "ls" })
 })
 
 test("raw JSON schemas resolve draft-07 definitions", async () => {

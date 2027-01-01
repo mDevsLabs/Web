@@ -1,6 +1,11 @@
+import { after } from "next/server";
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { resolveModelMaxOutput } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
+import {
+  getPromoAccessErrorMessage,
+  resolvePromoModelRuntime,
+} from "@/lib/ai/promo-models.server";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { createReasoningDetailsSink } from "@/lib/ai/reasoning-details";
 import {
@@ -9,19 +14,21 @@ import {
   resolveReasoningEffort,
 } from "@/lib/ai/registry";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
+import { resolveReliableTimezone } from "@/lib/ai/tools/calendar-reminder";
 import { mergeToolHints } from "@/lib/ai/tools/hints";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
-import { getMaiUser } from "@/lib/auth/session";
 import {
   authenticateChatRequest,
   enforceChatRateLimit,
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
 } from "@/lib/chat/auth";
 import { buildChatContext } from "@/lib/chat/context";
 import { loadMcpContext } from "@/lib/chat/mcp";
 import { buildMemoryContext } from "@/lib/chat/memory";
 import { buildPromptAddendum } from "@/lib/chat/prompt";
+import { estimateQuotaReservationTokens } from "@/lib/chat/quota-estimate";
 import { createChatStream, createChatStreamResponse } from "@/lib/chat/stream";
 import { resolveActiveChatTools } from "@/lib/chat/tool-policy";
 import { createChatTools } from "@/lib/chat/tools";
@@ -35,6 +42,7 @@ import { ChatbotError } from "@/lib/errors";
 import { signBlobPathForUser } from "@/lib/files/blob-access";
 import { refreshBlobAttachmentUrls } from "@/lib/files/blob-path";
 import { createIntegrationSecretResolver } from "@/lib/integrations/tokens";
+import { getMaySettings } from "@/lib/may/settings";
 import {
   getPluginManifest,
   getReadToolIdsForPluginIds,
@@ -44,24 +52,48 @@ import {
   getPluginSystemHints,
 } from "@/lib/plugins/core/server";
 import { customPluginChatTools } from "@/lib/plugins/core/user-plugin-tools";
+import { buildDeclarativeAppAiTools } from "@/lib/tools-platform/runtime-bridge";
 import { buildPostRequestBodySchema, type PostRequestBody } from "./schema";
 
-export const maxDuration = 300;
-
 export async function POST(request: Request) {
-  let requestBody: PostRequestBody;
-
-  // Le rejet doit être traçable : un 400 silencieux (aucun log) rend le bug
-  // indiscernable côté production — les logs backend ne voient jamais la
-  // requête car elle meurt avant tout appel au modèle.
+  let requestBody: PostRequestBody | undefined;
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOffToStream = false;
   try {
-    const json: unknown = await request.json();
-    // Le schéma dépend du forfait (limite de customInstructions) : la session
-    // est donc résolue AVANT le parse. Elle l'est de toute façon un peu plus
-    // bas pour l'envoi, et un échec d'authentification doit primer sur un
-    // 400 de schéma.
-    const schemaTier = (await getMaiUser())?.tier;
-    const parsed = buildPostRequestBodySchema(schemaTier).safeParse(json);
+    // Authentification autoritative AVANT toute lecture du corps : un appelant
+    // non authentifié ne fait pas allouer de mémoire, et le schéma Zod utilise
+    // le forfait autoritatif résolu (`auth.maiUser.tier`) et jamais le JWT.
+    const { auth, error } = await authenticateChatRequest();
+
+    if (error === "forbidden") {
+      return new ChatbotError("forbidden:api").toResponse();
+    }
+
+    if (error === "unauthorized" || !auth) {
+      return new ChatbotError("unauthorized:chat").toResponse();
+    }
+
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        invalidJsonResponse: () => {
+          console.error(
+            "[chat-api] rejected guard=json_parse message=corps JSON illisible"
+          );
+          return new ChatbotError("bad_request:api").toResponse();
+        },
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+
+    const parsed = buildPostRequestBodySchema(auth.maiUser.tier).safeParse(
+      bodyResult.data
+    );
     if (!parsed.success) {
       const issues = parsed.error.issues
         .slice(0, 5)
@@ -71,14 +103,7 @@ export async function POST(request: Request) {
       return new ChatbotError("bad_request:api").toResponse();
     }
     requestBody = parsed.data;
-  } catch {
-    console.error(
-      "[chat-api] rejected guard=json_parse message=corps JSON illisible"
-    );
-    return new ChatbotError("bad_request:api").toResponse();
-  }
 
-  try {
     const body = requestBody as PostRequestBody & {
       projectId?: string | null;
       skillId?: string | null;
@@ -91,28 +116,40 @@ export async function POST(request: Request) {
       isGhostMode?: boolean;
     };
 
-    const { auth, error } = await authenticateChatRequest();
-
-    if (error === "forbidden") {
-      return new ChatbotError("forbidden:api").toResponse();
-    }
-
-    if (error === "unauthorized" || !auth) {
-      return new ChatbotError("unauthorized:chat").toResponse();
-    }
-
-    // 1. Vérification du quota hebdomadaire sur weekly_usage (S-01)
-    const quotaResponse = await enforceWeeklyTokenQuota({
-      resetAt: auth.maiUser.resetAt,
-      tier: auth.maiUser.tier,
-      tokensUsedHint: auth.maiUser.tokensUsed,
-      userId: auth.userId,
+    // 1. Réservation atomique du quota et contrôle anti-rafale en parallèle :
+    // économise un aller-retour réseau complet sur le chemin critique de chaque
+    // envoi. `Promise.allSettled` garantit la libération de la réservation si
+    // le rate-limit rejette.
+    const requestedModelId = String((body as any).selectedChatModel ?? "");
+    const estimatedReserveTokens = estimateQuotaReservationTokens({
+      message: body.message,
+      messages: body.messages,
+      modelMaxOutput: resolveModelMaxOutput(requestedModelId),
+      prompt: body.pendingPrompt?.text ?? null,
+      systemPrompt: body.customInstructions ?? null,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    const [quotaOutcome, rateLimitOutcome] = await Promise.allSettled([
+      reserveWeeklyTokenQuota({
+        reserveTokens: estimatedReserveTokens,
+        resetAt: auth.maiUser.resetAt,
+        tier: auth.maiUser.tier,
+        tokensUsedHint: auth.maiUser.tokensUsed,
+        userId: auth.userId,
+      }),
+      enforceChatRateLimit(request, auth.userId),
+    ]);
+    if (quotaOutcome.status === "fulfilled") {
+      quotaReservation = quotaOutcome.value;
     }
-
-    await enforceChatRateLimit(request, auth.userId);
+    if (rateLimitOutcome.status === "rejected") {
+      throw rateLimitOutcome.reason;
+    }
+    if (quotaOutcome.status === "rejected") {
+      throw quotaOutcome.reason;
+    }
+    if (quotaReservation?.response) {
+      return quotaReservation.response;
+    }
 
     // Les URL signées des pièces jointes expirent après 10 minutes. Avant tout
     // envoi au fournisseur (y compris une régénération d'un ancien message),
@@ -150,6 +187,9 @@ export async function POST(request: Request) {
       tags: body.tags,
       temperatureOverride: body.temperatureOverride,
       truncateAfterMessageId: body.truncateAfterMessageId ?? null,
+      regenerateVariant: body.regenerateVariant ?? null,
+      voiceMode: body.voiceMode === true,
+      voiceLabel: body.voiceLabel ?? null,
     });
 
     // 2 bis. Compteur d'usage des commandes personnalisées.
@@ -163,40 +203,71 @@ export async function POST(request: Request) {
     // L'ajouter à la chaîne ajouterait une écriture sur le chemin critique, et
     // la requête avale déjà ses propres erreurs.
     if (body.pendingPrompt?.commandId) {
-      void incrementCustomCommandUsage({
-        id: body.pendingPrompt.commandId,
-        userId: auth.userId,
-      });
+      const commandId = body.pendingPrompt.commandId;
+      const runIncrement = () =>
+        incrementCustomCommandUsage({
+          id: commandId,
+          userId: auth.userId,
+        });
+      try {
+        after(runIncrement);
+      } catch {
+        void runIncrement();
+      }
     }
 
     // 3. Mémoire, plugins et catalogue de modèles. Le catalogue est celui du
     // compte (fetchUserModels), le même que l'Agent : une heuristique sur le
     // nom classerait Flint « sans outils » alors que supported_parameters
     // contient `tools`. Un modèle absent du catalogue n'en reçoit pas.
-    const [memoryCtx, pluginInstallations, models] = await Promise.all([
-      buildMemoryContext({
-        effectiveAgentId: ctx.effectiveAgentId,
-        effectiveProjectId: ctx.effectiveProjectId ?? null,
-        isGhostMode: ctx.isGhostMode,
-        tier: ctx.maiUser.tier,
-        userId: ctx.userId,
-      }),
-      ctx.isGhostMode
-        ? Promise.resolve(
-            [] as Awaited<ReturnType<typeof getPluginInstallationsByUserId>>
-          )
-        : getPluginInstallationsByUserId({ userId: ctx.userId }),
-      fetchUserModels(ctx.maiUser),
+    const [memoryCtx, pluginInstallations, models, maySettingsRow] =
+      await Promise.all([
+        buildMemoryContext({
+          effectiveAgentId: ctx.effectiveAgentId,
+          effectiveProjectId: ctx.effectiveProjectId ?? null,
+          isGhostMode: ctx.isGhostMode,
+          tier: ctx.maiUser.tier,
+          userId: ctx.userId,
+        }),
+        ctx.isGhostMode
+          ? Promise.resolve(
+              [] as Awaited<ReturnType<typeof getPluginInstallationsByUserId>>
+            )
+          : getPluginInstallationsByUserId({ userId: ctx.userId }),
+        fetchUserModels(ctx.maiUser),
+        ctx.isGhostMode
+          ? Promise.resolve(null)
+          : getMaySettings(ctx.userId).catch(() => null),
+      ]);
+    const userTimezone = resolveReliableTimezone([
+      body.clientTimezone,
+      maySettingsRow?.timezone,
     ]);
     const requestedCatalogModel = models.find(
       (candidate) =>
         candidate.id === ctx.chatModel ||
         candidate.id.toLowerCase() === ctx.chatModel.toLowerCase()
     );
+    if (!requestedCatalogModel) {
+      const promoResolution = await resolvePromoModelRuntime(
+        ctx.chatModel
+      ).catch(() => ({ status: "not_found" as const }));
+      const promoError = getPromoAccessErrorMessage(
+        promoResolution,
+        ctx.maiUser.tier
+      );
+      if (promoError) {
+        return errorResponse("model_access_denied", {
+          message: promoError,
+        });
+      }
+    }
     if (
       !isModelAllowedForTier(ctx.chatModel, ctx.maiUser.tier, {
         fournisseur: requestedCatalogModel?.fournisseur,
         isFree: requestedCatalogModel?.isFree,
+        minTier: requestedCatalogModel?.promo?.minTier ?? null,
+        promo: requestedCatalogModel?.promo ?? null,
       })
     ) {
       return errorResponse("model_access_denied", {
@@ -216,11 +287,15 @@ export async function POST(request: Request) {
 
     // 4. Plugins installés et activés pour l'utilisateur : seuls leurs outils
     // peuvent être instanciés, même si le client les mentionne.
-    const enabledPluginIds = pluginInstallations.flatMap((installation) => {
-      if (!installation.isEnabled) return [];
-      const plugin = getPluginManifest(installation.pluginId);
-      return plugin ? [plugin.id] : [];
-    });
+    const enabledPluginIds = [
+      ...new Set(
+        pluginInstallations.flatMap((installation) => {
+          if (!installation.isEnabled) return [];
+          const plugin = getPluginManifest(installation.pluginId);
+          return plugin ? [plugin.id] : [];
+        })
+      ),
+    ];
     // Le canal Chat ne sert que la LECTURE : annoncer au modèle un outil
     // d'écriture que `createPluginTools` n'instancie pas ici le ferait échouer
     // sur un outil inexistant.
@@ -288,6 +363,7 @@ export async function POST(request: Request) {
       effectiveTopP,
       memoryContext: memoryCtx,
       model,
+      requestSignal: request.signal,
       prepareTools: async (dataStream) => {
         // Un modèle sans tool calling continue en texte. On n'instancie rien :
         // passer `tools` ferait refuser la requête par le fournisseur, et
@@ -347,6 +423,14 @@ export async function POST(request: Request) {
           ? { addendum: "", ids: [] as string[], tools: {} }
           : await customPluginChatTools(ctx.userId);
 
+        const declarativeApps = ctx.isGhostMode
+          ? { toolIds: [] as string[], tools: {} }
+          : await buildDeclarativeAppAiTools({
+              chatId: ctx.chat?.id ?? null,
+              mode: "chat",
+              userId: ctx.userId,
+            }).catch(() => ({ toolIds: [] as string[], tools: {} }));
+
         const tools = createChatTools(
           {
             // `chatId` n'est renseigné que si la conversation est déjà
@@ -366,9 +450,10 @@ export async function POST(request: Request) {
             toolsSupported: true,
             userEmail: ctx.userEmail,
             userId: ctx.userId,
+            userTimezone,
           },
           mcpCtx.mcpTools,
-          { ...pluginTools, ...customPlugins.tools }
+          { ...pluginTools, ...customPlugins.tools, ...declarativeApps.tools }
         );
 
         const announced = resolveActiveChatTools({
@@ -396,10 +481,13 @@ export async function POST(request: Request) {
           toolsSupported: true,
         };
       },
+      quotaReservation: quotaReservation ?? undefined,
       reasoningEffort: resolvedReasoning.effort,
       reasoningSink,
       reasoningSupported,
+      voiceMode: body.voiceMode === true,
     });
+    quotaHandedOffToStream = true;
 
     return createChatStreamResponse({
       chatId: ctx.id,
@@ -407,6 +495,9 @@ export async function POST(request: Request) {
       stream,
     });
   } catch (error) {
+    if (!quotaHandedOffToStream) {
+      await quotaReservation?.release();
+    }
     // ChatbotError est historiquement renvoyée sans aucun log : un échec DB
     // (bad_request:database) produisait donc un 400 muet impossible à
     // diagnostiquer. Tracer le code + message sans donnée sensible.
@@ -430,6 +521,10 @@ export async function POST(request: Request) {
       apiCode: "upstream_error",
       messageOverride: MAI_SERVER_DIFFICULTIES_MESSAGE,
     }).toResponse();
+  } finally {
+    if (!quotaHandedOffToStream) {
+      await quotaReservation?.release();
+    }
   }
 }
 

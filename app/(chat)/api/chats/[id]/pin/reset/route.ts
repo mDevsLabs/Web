@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import {
@@ -18,6 +19,7 @@ import {
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
 import { checkChatPinResetSend, resetChatPinAttempt } from "@/lib/ratelimit";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { sendVerificationEmail } from "@/lib/site/email";
 
 const RESET_CODE_TTL_MS = 10 * 60 * 1000;
@@ -53,9 +55,13 @@ function maskEmail(email: string): string {
 // l'e-mail du compte. Le code est stocké haché, expire en 10 minutes et ne
 // peut être tenté que cinq fois.
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) {
     return invalidId();
@@ -87,7 +93,7 @@ export async function POST(
     if (!isChatUnlockConfigured()) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
 
@@ -138,8 +144,7 @@ export async function POST(
     if (!sent) {
       await clearChatPinResetCode({ chatId: id });
       return errorResponse("service_unavailable", {
-        message:
-          "L'envoi du code a échoué. Vérifiez la configuration e-mail de l'instance et réessayez.",
+        message: "L'envoi du code a échoué. Réessayez dans un instant.",
       });
     }
 
@@ -148,7 +153,7 @@ export async function POST(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("POST chat pin reset error:", error);
+    console.error("Erreur de réinitialisation de l'épinglage du chat :", error);
     return errorResponse("database_error");
   }
 }
@@ -157,6 +162,10 @@ export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) {
     return invalidId();
@@ -188,11 +197,21 @@ export async function PUT(
     if (!isChatUnlockConfigured()) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
 
-    const body = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = resetSchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -242,7 +261,7 @@ export async function PUT(
     if (!cookieSet) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
     await resetChatPinAttempt({ chatId: id, userId });
@@ -252,7 +271,10 @@ export async function PUT(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("PUT chat pin reset error:", error);
+    console.error(
+      "Erreur de mise à jour de la réinitialisation de l'épinglage du chat :",
+      error
+    );
     return errorResponse("database_error");
   }
 }

@@ -24,7 +24,7 @@
  *
  * Un réglage illisible ne casse rien : il retombe sur sa valeur par défaut, et
  * les rappels illisibles sont écartés un par un — une entrée abîmée ne doit pas
- * emporter les autres, exactement comme pour les réglages Blackline.
+ * emporter les autres.
  */
 
 export const PLANNING_REMINDERS_STORAGE_KEY = "mai.planning.reminders.v1";

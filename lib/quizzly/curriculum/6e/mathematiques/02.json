@@ -1,2782 +1,2423 @@
 {
+  "flashcards": [
+    {
+      "answer": "Carré / Rectangle",
+      "hint": "La correction indique la bonne réponse.",
+      "id": "6e-mathematiques-02-fc-1",
+      "question": "Quelles figures ont exactement quatre côtés ?"
+    },
+    {
+      "answer": "Triangle / Carré",
+      "hint": "La correction indique la bonne réponse.",
+      "id": "6e-mathematiques-02-fc-2",
+      "question": "Quelles figures sont des polygones ?"
+    },
+    {
+      "answer": "Carré / Rectangle",
+      "hint": "La correction indique la bonne réponse.",
+      "id": "6e-mathematiques-02-fc-3",
+      "question": "Quelles figures ont tous leurs angles droits ?"
+    },
+    {
+      "answer": "Carré / Rectangle",
+      "hint": "La correction indique la bonne réponse.",
+      "id": "6e-mathematiques-02-fc-4",
+      "question": "Quelles figures ont quatre angles droits ?"
+    }
+  ],
   "id": "6e-mathematiques-02",
-  "year": "6e",
-  "subject": "mathematiques",
-  "title": "Géométrie plane",
   "order": 2,
+  "subject": "mathematiques",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre les notions de « Figures usuelles » et « Droites et angles »."
+    ],
+    "keyPoints": ["Unité 1 — Figures usuelles", "Unité 2 — Droites et angles"],
+    "summary": "Synthèse de Mathématiques (6e) sur « Géométrie plane » : Figures usuelles et Droites et angles.",
+    "title": "Géométrie plane"
+  },
+  "title": "Géométrie plane",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Figures usuelles",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures ont exactement quatre côtés ?",
-              "options": [
-                { "id": "a", "label": "Carré" },
-                { "id": "b", "label": "Rectangle" },
-                { "id": "c", "label": "Triangle" },
-                { "id": "d", "label": "Cercle" }
-              ],
-              "correctAnswers": ["a", "b"]
+              "options": ["Carré", "Rectangle", "Triangle", "Cercle"],
+              "question": "Quelles figures ont exactement quatre côtés ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Combien de sommets a un triangle ?",
-              "options": [
-                { "id": "a", "label": "2" },
-                { "id": "b", "label": "3" },
-                { "id": "c", "label": "4" },
-                { "id": "d", "label": "5" }
-              ],
-              "correctAnswers": ["b"]
+              "options": ["2", "3", "4", "5"],
+              "question": "Combien de sommets a un triangle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [3],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Un carré possède combien d'angles droits ?",
-              "options": [
-                { "id": "a", "label": "1" },
-                { "id": "b", "label": "2" },
-                { "id": "c", "label": "3" },
-                { "id": "d", "label": "4" }
-              ],
-              "correctAnswers": ["d"]
+              "options": ["1", "2", "3", "4"],
+              "question": "Un carré possède combien d'angles droits ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Tous les côtés d'un losange sont :",
               "options": [
-                { "id": "a", "label": "Parallèles deux à deux" },
-                { "id": "b", "label": "De même longueur" },
-                { "id": "c", "label": "Perpendiculaires" },
-                { "id": "d", "label": "De longueurs quelconques" }
+                "Parallèles deux à deux",
+                "De même longueur",
+                "Perpendiculaires",
+                "De longueurs quelconques"
               ],
-              "correctAnswers": ["b"]
+              "question": "Tous les côtés d'un losange sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Le rectangle a ses angles :",
               "options": [
-                { "id": "a", "label": "Tous droits" },
-                { "id": "b", "label": "Tous aigus" },
-                { "id": "c", "label": "Tous obtus" },
-                { "id": "d", "label": "Sans angle" }
+                "Tous droits",
+                "Tous aigus",
+                "Tous obtus",
+                "Sans angle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le rectangle a ses angles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Un cercle est l'ensemble des points à égale distance de :",
-              "options": [
-                { "id": "a", "label": "Son centre" },
-                { "id": "b", "label": "Un sommet" },
-                { "id": "c", "label": "Un angle" },
-                { "id": "d", "label": "Une droite" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Son centre", "Un sommet", "Un angle", "Une droite"],
+              "question": "Un cercle est l'ensemble des points à égale distance de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un carré est aussi un :",
-              "options": [
-                { "id": "a", "label": "Triangle" },
-                { "id": "b", "label": "Rectangle" },
-                { "id": "c", "label": "Cercle" },
-                { "id": "d", "label": "Segment" }
-              ],
-              "correctAnswers": ["b"]
+              "options": ["Triangle", "Rectangle", "Cercle", "Segment"],
+              "question": "Un carré est aussi un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Combien de côtés a un losange ?",
-              "options": [
-                { "id": "a", "label": "3" },
-                { "id": "b", "label": "4" },
-                { "id": "c", "label": "5" },
-                { "id": "d", "label": "0" }
-              ],
-              "correctAnswers": ["b"]
+              "options": ["3", "4", "5", "0"],
+              "question": "Combien de côtés a un losange ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "La somme des angles d'un triangle vaut :",
-              "options": [
-                { "id": "a", "label": "90°" },
-                { "id": "b", "label": "180°" },
-                { "id": "c", "label": "270°" },
-                { "id": "d", "label": "360°" }
-              ],
-              "correctAnswers": ["b"]
+              "options": ["90°", "180°", "270°", "360°"],
+              "question": "La somme des angles d'un triangle vaut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Un carré possède combien de côtés de même longueur ?",
-              "options": [
-                { "id": "a", "label": "2" },
-                { "id": "b", "label": "3" },
-                { "id": "c", "label": "4" },
-                { "id": "d", "label": "Aucun" }
-              ],
-              "correctAnswers": ["c"]
+              "options": ["2", "3", "4", "Aucun"],
+              "question": "Un carré possède combien de côtés de même longueur ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures sont des polygones ?",
-              "options": [
-                { "id": "a", "label": "Triangle" },
-                { "id": "b", "label": "Cercle" },
-                { "id": "c", "label": "Carré" },
-                { "id": "d", "label": "Losange" }
-              ],
-              "correctAnswers": ["a", "c"]
+              "options": ["Triangle", "Cercle", "Carré", "Losange"],
+              "question": "Quelles figures sont des polygones ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Un rectangle possède combien de côtés ?",
-              "options": [
-                { "id": "a", "label": "3" },
-                { "id": "b", "label": "4" },
-                { "id": "c", "label": "6" },
-                { "id": "d", "label": "Illimité" }
-              ],
-              "correctAnswers": ["b"]
+              "options": ["3", "4", "6", "Illimité"],
+              "question": "Un rectangle possède combien de côtés ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Les côtés opposés d'un rectangle sont :",
               "options": [
-                { "id": "a", "label": "Parallèles et de même longueur" },
-                { "id": "b", "label": "Perpendiculaires" },
-                { "id": "c", "label": "Confondus" },
-                { "id": "d", "label": "Courbes" }
+                "Parallèles et de même longueur",
+                "Perpendiculaires",
+                "Confondus",
+                "Courbes"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les côtés opposés d'un rectangle sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Un losange est un quadrilatère dont :",
               "options": [
-                { "id": "a", "label": "Tous les angles sont droits" },
-                { "id": "b", "label": "Les quatre côtés ont la même longueur" },
-                { "id": "c", "label": "Il n'a pas de côté" },
-                { "id": "d", "label": "Un seul côté est droit" }
+                "Tous les angles sont droits",
+                "Les quatre côtés ont la même longueur",
+                "Il n'a pas de côté",
+                "Un seul côté est droit"
               ],
-              "correctAnswers": ["b"]
+              "question": "Un losange est un quadrilatère dont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Le rayon d'un cercle relie le centre à un point :",
               "options": [
-                { "id": "a", "label": "Du cercle" },
-                { "id": "b", "label": "Hors du cercle seulement" },
-                { "id": "c", "label": "Du triangle" },
-                { "id": "d", "label": "Du rectangle" }
+                "Du cercle",
+                "Hors du cercle seulement",
+                "Du triangle",
+                "Du rectangle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le rayon d'un cercle relie le centre à un point :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Un triangle équilatéral a ses trois côtés :",
               "options": [
-                { "id": "a", "label": "De même longueur" },
-                { "id": "b", "label": "Tous perpendiculaires" },
-                { "id": "c", "label": "Parallèles" },
-                { "id": "d", "label": "Courbes" }
+                "De même longueur",
+                "Tous perpendiculaires",
+                "Parallèles",
+                "Courbes"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle équilatéral a ses trois côtés :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un carré est un losange avec :",
               "options": [
-                { "id": "a", "label": "Quatre angles droits" },
-                { "id": "b", "label": "Trois côtés" },
-                { "id": "c", "label": "Aucun angle" },
-                { "id": "d", "label": "Des côtés inégaux" }
+                "Quatre angles droits",
+                "Trois côtés",
+                "Aucun angle",
+                "Des côtés inégaux"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un carré est un losange avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Combien de diamètres peut-on tracer dans un cercle en passant par le centre ?",
               "options": [
-                { "id": "a", "label": "Aucun" },
-                { "id": "b", "label": "Exactement un" },
-                { "id": "c", "label": "Une infinité" },
-                { "id": "d", "label": "Trois seulement" }
+                "Aucun",
+                "Exactement un",
+                "Une infinité",
+                "Trois seulement"
               ],
-              "correctAnswers": ["c"]
+              "question": "Combien de diamètres peut-on tracer dans un cercle en passant par le centre ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Un triangle rectangle possède :",
               "options": [
-                { "id": "a", "label": "Un angle droit" },
-                { "id": "b", "label": "Quatre angles droits" },
-                { "id": "c", "label": "Aucun angle" },
-                { "id": "d", "label": "Cinq sommets" }
+                "Un angle droit",
+                "Quatre angles droits",
+                "Aucun angle",
+                "Cinq sommets"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle rectangle possède :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Le périmètre d'un carré de côté 5 cm vaut :",
-              "options": [
-                { "id": "a", "label": "10 cm" },
-                { "id": "b", "label": "15 cm" },
-                { "id": "c", "label": "20 cm" },
-                { "id": "d", "label": "25 cm" }
-              ],
-              "correctAnswers": ["c"]
+              "options": ["10 cm", "15 cm", "20 cm", "25 cm"],
+              "question": "Le périmètre d'un carré de côté 5 cm vaut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures ont tous leurs angles droits ?",
               "options": [
-                { "id": "a", "label": "Carré" },
-                { "id": "b", "label": "Rectangle" },
-                { "id": "c", "label": "Losange non carré" },
-                { "id": "d", "label": "Triangle quelconque" }
+                "Carré",
+                "Rectangle",
+                "Losange non carré",
+                "Triangle quelconque"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quelles figures ont tous leurs angles droits ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Combien de côtés possède un cercle ?",
-              "options": [
-                { "id": "a", "label": "0 côté rectiligne" },
-                { "id": "b", "label": "3" },
-                { "id": "c", "label": "4" },
-                { "id": "d", "label": "6" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["0 côté rectiligne", "3", "4", "6"],
+              "question": "Combien de côtés possède un cercle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Deux côtés consécutifs d'un rectangle sont :",
               "options": [
-                { "id": "a", "label": "Perpendiculaires" },
-                { "id": "b", "label": "Parallèles" },
-                { "id": "c", "label": "De même longueur obligatoirement" },
-                { "id": "d", "label": "Courbes" }
+                "Perpendiculaires",
+                "Parallèles",
+                "De même longueur obligatoirement",
+                "Courbes"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux côtés consécutifs d'un rectangle sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Un losange a ses côtés opposés :",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Perpendiculaires" },
-                { "id": "c", "label": "De longueurs différentes toujours" },
-                { "id": "d", "label": "Absents" }
+                "Parallèles",
+                "Perpendiculaires",
+                "De longueurs différentes toujours",
+                "Absents"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un losange a ses côtés opposés :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Un triangle isocèle a au moins :",
               "options": [
-                { "id": "a", "label": "Deux côtés de même longueur" },
-                { "id": "b", "label": "Quatre côtés" },
-                { "id": "c", "label": "Aucun sommet" },
-                { "id": "d", "label": "Cinq angles" }
+                "Deux côtés de même longueur",
+                "Quatre côtés",
+                "Aucun sommet",
+                "Cinq angles"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle isocèle a au moins :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Le diamètre d'un cercle mesure :",
               "options": [
-                { "id": "a", "label": "Deux fois le rayon" },
-                { "id": "b", "label": "La moitié du rayon" },
-                { "id": "c", "label": "Le périmètre entier" },
-                { "id": "d", "label": "Trois rayons" }
+                "Deux fois le rayon",
+                "La moitié du rayon",
+                "Le périmètre entier",
+                "Trois rayons"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le diamètre d'un cercle mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un carré de côté 3 cm a un périmètre de :",
-              "options": [
-                { "id": "a", "label": "6 cm" },
-                { "id": "b", "label": "9 cm" },
-                { "id": "c", "label": "12 cm" },
-                { "id": "d", "label": "15 cm" }
-              ],
-              "correctAnswers": ["c"]
+              "options": ["6 cm", "9 cm", "12 cm", "15 cm"],
+              "question": "Un carré de côté 3 cm a un périmètre de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Un rectangle qui n'est pas un carré a :",
               "options": [
-                {
-                  "id": "a",
-                  "label": "Des côtés consécutifs de longueurs différentes"
-                },
-                { "id": "b", "label": "Trois côtés seulement" },
-                { "id": "c", "label": "Aucun angle droit" },
-                { "id": "d", "label": "La forme d'un cercle" }
+                "Des côtés consécutifs de longueurs différentes",
+                "Trois côtés seulement",
+                "Aucun angle droit",
+                "La forme d'un cercle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un rectangle qui n'est pas un carré a :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Combien de sommets a un losange ?",
-              "options": [
-                { "id": "a", "label": "3" },
-                { "id": "b", "label": "4" },
-                { "id": "c", "label": "5" },
-                { "id": "d", "label": "0" }
-              ],
-              "correctAnswers": ["b"]
+              "options": ["3", "4", "5", "0"],
+              "question": "Combien de sommets a un losange ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Un triangle a toujours :",
               "options": [
-                { "id": "a", "label": "Trois côtés" },
-                { "id": "b", "label": "Quatre angles droits" },
-                { "id": "c", "label": "Un côté courbe" },
-                { "id": "d", "label": "Six sommets" }
+                "Trois côtés",
+                "Quatre angles droits",
+                "Un côté courbe",
+                "Six sommets"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle a toujours :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures ont quatre angles droits ?",
-              "options": [
-                { "id": "a", "label": "Carré" },
-                { "id": "b", "label": "Rectangle" },
-                { "id": "c", "label": "Losange oblique" },
-                { "id": "d", "label": "Triangle" }
-              ],
-              "correctAnswers": ["a", "b"]
+              "options": ["Carré", "Rectangle", "Losange oblique", "Triangle"],
+              "question": "Quelles figures ont quatre angles droits ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "La ligne qui ferme un cercle s'appelle :",
               "options": [
-                { "id": "a", "label": "Circonférence" },
-                { "id": "b", "label": "Hypoténuse" },
-                { "id": "c", "label": "Médiane" },
-                { "id": "d", "label": "Diagonale du carré" }
+                "Circonférence",
+                "Hypoténuse",
+                "Médiane",
+                "Diagonale du carré"
               ],
-              "correctAnswers": ["a"]
+              "question": "La ligne qui ferme un cercle s'appelle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Un carré est un rectangle avec :",
               "options": [
-                { "id": "a", "label": "Quatre côtés égaux" },
-                { "id": "b", "label": "Trois côtés" },
-                { "id": "c", "label": "Des angles obtus" },
-                { "id": "d", "label": "Un seul sommet" }
+                "Quatre côtés égaux",
+                "Trois côtés",
+                "Des angles obtus",
+                "Un seul sommet"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un carré est un rectangle avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Les diagonales d'un rectangle se coupent en :",
               "options": [
-                { "id": "a", "label": "Leur milieu" },
-                { "id": "b", "label": "Un sommet seulement" },
-                { "id": "c", "label": "Dehors du rectangle toujours" },
-                { "id": "d", "label": "Le centre du cercle" }
+                "Leur milieu",
+                "Un sommet seulement",
+                "Dehors du rectangle toujours",
+                "Le centre du cercle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les diagonales d'un rectangle se coupent en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Un triangle scalène a ses côtés :",
               "options": [
-                { "id": "a", "label": "Tous de longueurs différentes" },
-                { "id": "b", "label": "Tous égaux" },
-                { "id": "c", "label": "Parallèles deux à deux" },
-                { "id": "d", "label": "Inexistants" }
+                "Tous de longueurs différentes",
+                "Tous égaux",
+                "Parallèles deux à deux",
+                "Inexistants"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle scalène a ses côtés :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Combien d'axes de symétrie a un carré ?",
-              "options": [
-                { "id": "a", "label": "4" },
-                { "id": "b", "label": "1" },
-                { "id": "c", "label": "0" },
-                { "id": "d", "label": "6" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["4", "1", "0", "6"],
+              "question": "Combien d'axes de symétrie a un carré ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un losange qui n'est pas un carré peut avoir des angles :",
               "options": [
-                { "id": "a", "label": "Qui ne sont pas tous droits" },
-                { "id": "b", "label": "Tous droits obligatoirement" },
-                { "id": "c", "label": "Absents" },
-                { "id": "d", "label": "Tous supérieurs à 180°" }
+                "Qui ne sont pas tous droits",
+                "Tous droits obligatoirement",
+                "Absents",
+                "Tous supérieurs à 180°"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un losange qui n'est pas un carré peut avoir des angles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Le centre d'un cercle est :",
               "options": [
-                {
-                  "id": "a",
-                  "label": "À égale distance de tous les points du cercle"
-                },
-                { "id": "b", "label": "Sur la circonférence seulement" },
-                { "id": "c", "label": "Un sommet du triangle" },
-                { "id": "d", "label": "Hors du plan" }
+                "À égale distance de tous les points du cercle",
+                "Sur la circonférence seulement",
+                "Un sommet du triangle",
+                "Hors du plan"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le centre d'un cercle est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Un rectangle de longueur 8 cm et largeur 2 cm a un périmètre de :",
-              "options": [
-                { "id": "a", "label": "10 cm" },
-                { "id": "b", "label": "16 cm" },
-                { "id": "c", "label": "20 cm" },
-                { "id": "d", "label": "32 cm" }
-              ],
-              "correctAnswers": ["c"]
+              "options": ["10 cm", "16 cm", "20 cm", "32 cm"],
+              "question": "Un rectangle de longueur 8 cm et largeur 2 cm a un périmètre de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Un triangle peut être :",
               "options": [
-                { "id": "a", "label": "Acutangle, rectangle ou obtusangle" },
-                { "id": "b", "label": "Un cercle" },
-                { "id": "c", "label": "Sans sommet" },
-                { "id": "d", "label": "À quatre côtés" }
+                "Acutangle, rectangle ou obtusangle",
+                "Un cercle",
+                "Sans sommet",
+                "À quatre côtés"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle peut être :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures ont des côtés opposés parallèles ?",
-              "options": [
-                { "id": "a", "label": "Rectangle" },
-                { "id": "b", "label": "Losange" },
-                { "id": "c", "label": "Triangle" },
-                { "id": "d", "label": "Cercle" }
-              ],
-              "correctAnswers": ["a", "b"]
+              "options": ["Rectangle", "Losange", "Triangle", "Cercle"],
+              "question": "Quelles figures ont des côtés opposés parallèles ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Combien de côtés a un quadrilatère ?",
-              "options": [
-                { "id": "a", "label": "4" },
-                { "id": "b", "label": "3" },
-                { "id": "c", "label": "5" },
-                { "id": "d", "label": "2" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["4", "3", "5", "2"],
+              "question": "Combien de côtés a un quadrilatère ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Un carré appartient à la famille des :",
-              "options": [
-                { "id": "a", "label": "Quadrilatères" },
-                { "id": "b", "label": "Cercles" },
-                { "id": "c", "label": "Segments" },
-                { "id": "d", "label": "Droites" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Quadrilatères", "Cercles", "Segments", "Droites"],
+              "question": "Un carré appartient à la famille des :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "La plus grande corde d'un cercle passant par le centre est le :",
               "options": [
-                { "id": "a", "label": "Diamètre" },
-                { "id": "b", "label": "Rayon" },
-                { "id": "c", "label": "Segment du triangle" },
-                { "id": "d", "label": "Demi-droite" }
+                "Diamètre",
+                "Rayon",
+                "Segment du triangle",
+                "Demi-droite"
               ],
-              "correctAnswers": ["a"]
+              "question": "La plus grande corde d'un cercle passant par le centre est le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Un triangle équilatéral a ses angles :",
               "options": [
-                { "id": "a", "label": "Tous de 60°" },
-                { "id": "b", "label": "Tous droits" },
-                { "id": "c", "label": "Tous de 90°" },
-                { "id": "d", "label": "Inexistants" }
+                "Tous de 60°",
+                "Tous droits",
+                "Tous de 90°",
+                "Inexistants"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle équilatéral a ses angles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Les diagonales d'un carré sont :",
               "options": [
-                { "id": "a", "label": "De même longueur et perpendiculaires" },
-                { "id": "b", "label": "Parallèles au cercle" },
-                { "id": "c", "label": "Toujours horizontales" },
-                { "id": "d", "label": "Absentes" }
+                "De même longueur et perpendiculaires",
+                "Parallèles au cercle",
+                "Toujours horizontales",
+                "Absentes"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les diagonales d'un carré sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un rectangle possède combien de diagonales ?",
-              "options": [
-                { "id": "a", "label": "2" },
-                { "id": "b", "label": "1" },
-                { "id": "c", "label": "4" },
-                { "id": "d", "label": "0" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["2", "1", "4", "0"],
+              "question": "Un rectangle possède combien de diagonales ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Un losange possède combien de côtés égaux ?",
-              "options": [
-                { "id": "a", "label": "4" },
-                { "id": "b", "label": "2" },
-                { "id": "c", "label": "1" },
-                { "id": "d", "label": "0" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["4", "2", "1", "0"],
+              "question": "Un losange possède combien de côtés égaux ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "La somme des angles d'un quadrilatère vaut :",
-              "options": [
-                { "id": "a", "label": "360°" },
-                { "id": "b", "label": "180°" },
-                { "id": "c", "label": "90°" },
-                { "id": "d", "label": "270°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["360°", "180°", "90°", "270°"],
+              "question": "La somme des angles d'un quadrilatère vaut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Un point à l'intérieur du disque mais pas sur le cercle est :",
               "options": [
-                {
-                  "id": "a",
-                  "label": "À distance du centre inférieure au rayon"
-                },
-                { "id": "b", "label": "Toujours sur la circonférence" },
-                { "id": "c", "label": "Un sommet du losange" },
-                { "id": "d", "label": "Sur une droite infinie seulement" }
+                "À distance du centre inférieure au rayon",
+                "Toujours sur la circonférence",
+                "Un sommet du losange",
+                "Sur une droite infinie seulement"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un point à l'intérieur du disque mais pas sur le cercle est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures sont des quadrilatères avec quatre côtés égaux ?",
               "options": [
-                { "id": "a", "label": "Carré" },
-                { "id": "b", "label": "Losange" },
-                { "id": "c", "label": "Rectangle non carré" },
-                { "id": "d", "label": "Triangle" }
+                "Carré",
+                "Losange",
+                "Rectangle non carré",
+                "Triangle"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quelles figures sont des quadrilatères avec quatre côtés égaux ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Un triangle a combien d'angles ?",
-              "options": [
-                { "id": "a", "label": "3" },
-                { "id": "b", "label": "4" },
-                { "id": "c", "label": "2" },
-                { "id": "d", "label": "Illimité" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["3", "4", "2", "Illimité"],
+              "question": "Un triangle a combien d'angles ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Le rectangle est un parallélogramme avec :",
               "options": [
-                { "id": "a", "label": "Quatre angles droits" },
-                { "id": "b", "label": "Trois côtés" },
-                { "id": "c", "label": "Un angle de 360°" },
-                { "id": "d", "label": "Aucun côté parallèle" }
+                "Quatre angles droits",
+                "Trois côtés",
+                "Un angle de 360°",
+                "Aucun côté parallèle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le rectangle est un parallélogramme avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Un cercle partagé par une droite en deux parties égales donne deux :",
               "options": [
-                { "id": "a", "label": "Demi-cercles" },
-                { "id": "b", "label": "Triangles" },
-                { "id": "c", "label": "Rectangles" },
-                { "id": "d", "label": "Losanges" }
+                "Demi-cercles",
+                "Triangles",
+                "Rectangles",
+                "Losanges"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un cercle partagé par une droite en deux parties égales donne deux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Combien de côtés parallèles deux à deux a un rectangle ?",
               "options": [
-                { "id": "a", "label": "4 côtés (deux paires)" },
-                { "id": "b", "label": "2 côtés seulement" },
-                { "id": "c", "label": "0" },
-                { "id": "d", "label": "6" }
+                "4 côtés (deux paires)",
+                "2 côtés seulement",
+                "0",
+                "6"
               ],
-              "correctAnswers": ["a"]
+              "question": "Combien de côtés parallèles deux à deux a un rectangle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Un losange est aussi un :",
-              "options": [
-                { "id": "a", "label": "Parallélogramme" },
-                { "id": "b", "label": "Cercle" },
-                { "id": "c", "label": "Segment" },
-                { "id": "d", "label": "Angle seul" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Parallélogramme", "Cercle", "Segment", "Angle seul"],
+              "question": "Un losange est aussi un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Le périmètre d'un cercle de rayon r est proportionnel à :",
               "options": [
-                { "id": "a", "label": "r" },
-                { "id": "b", "label": "Le nombre de sommets" },
-                { "id": "c", "label": "180° seulement" },
-                { "id": "d", "label": "Aucune grandeur" }
+                "r",
+                "Le nombre de sommets",
+                "180° seulement",
+                "Aucune grandeur"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le périmètre d'un cercle de rayon r est proportionnel à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Un triangle dont un angle vaut 90° est :",
-              "options": [
-                { "id": "a", "label": "Rectangle" },
-                { "id": "b", "label": "Équilatéral" },
-                { "id": "c", "label": "Cercle" },
-                { "id": "d", "label": "Losange" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Rectangle", "Équilatéral", "Cercle", "Losange"],
+              "question": "Un triangle dont un angle vaut 90° est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Un carré de côté 7 cm a un périmètre de :",
-              "options": [
-                { "id": "a", "label": "14 cm" },
-                { "id": "b", "label": "21 cm" },
-                { "id": "c", "label": "28 cm" },
-                { "id": "d", "label": "49 cm" }
-              ],
-              "correctAnswers": ["c"]
+              "options": ["14 cm", "21 cm", "28 cm", "49 cm"],
+              "question": "Un carré de côté 7 cm a un périmètre de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Les sommets d'un rectangle sont au nombre de :",
-              "options": [
-                { "id": "a", "label": "4" },
-                { "id": "b", "label": "3" },
-                { "id": "c", "label": "2" },
-                { "id": "d", "label": "Illimité" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["4", "3", "2", "Illimité"],
+              "question": "Les sommets d'un rectangle sont au nombre de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures ne sont pas des polygones à côtés droits ?",
-              "options": [
-                { "id": "a", "label": "Cercle" },
-                { "id": "b", "label": "Carré" },
-                { "id": "c", "label": "Segment seul" },
-                { "id": "d", "label": "Rectangle" }
-              ],
-              "correctAnswers": ["a", "c"]
+              "options": ["Cercle", "Carré", "Segment seul", "Rectangle"],
+              "question": "Quelles figures ne sont pas des polygones à côtés droits ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Un losange possède combien d'angles ?",
-              "options": [
-                { "id": "a", "label": "4" },
-                { "id": "b", "label": "3" },
-                { "id": "c", "label": "2" },
-                { "id": "d", "label": "1" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["4", "3", "2", "1"],
+              "question": "Un losange possède combien d'angles ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Dans un carré, les côtés consécutifs sont :",
               "options": [
-                { "id": "a", "label": "Perpendiculaires" },
-                { "id": "b", "label": "Parallèles" },
-                { "id": "c", "label": "De longueurs différentes" },
-                { "id": "d", "label": "Courbes" }
+                "Perpendiculaires",
+                "Parallèles",
+                "De longueurs différentes",
+                "Courbes"
               ],
-              "correctAnswers": ["a"]
+              "question": "Dans un carré, les côtés consécutifs sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Un triangle obtusangle possède un angle :",
               "options": [
-                { "id": "a", "label": "Plus grand qu'un angle droit" },
-                { "id": "b", "label": "Toujours nul" },
-                { "id": "c", "label": "Égal à 360°" },
-                { "id": "d", "label": "Égal à 0° seulement" }
+                "Plus grand qu'un angle droit",
+                "Toujours nul",
+                "Égal à 360°",
+                "Égal à 0° seulement"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle obtusangle possède un angle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Le rayon et le diamètre d'un même cercle vérifient d = :",
-              "options": [
-                { "id": "a", "label": "2r" },
-                { "id": "b", "label": "r/2" },
-                { "id": "c", "label": "r + 1" },
-                { "id": "d", "label": "r - 2" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["2r", "r/2", "r + 1", "r - 2"],
+              "question": "Le rayon et le diamètre d'un même cercle vérifient d = :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Un rectangle possède combien d'angles droits ?",
-              "options": [
-                { "id": "a", "label": "4" },
-                { "id": "b", "label": "2" },
-                { "id": "c", "label": "1" },
-                { "id": "d", "label": "0" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["4", "2", "1", "0"],
+              "question": "Un rectangle possède combien d'angles droits ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un parallélogramme rectangle est un :",
-              "options": [
-                { "id": "a", "label": "Rectangle" },
-                { "id": "b", "label": "Triangle" },
-                { "id": "c", "label": "Cercle" },
-                { "id": "d", "label": "Point seul" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Rectangle", "Triangle", "Cercle", "Point seul"],
+              "question": "Un parallélogramme rectangle est un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Combien de sommets a un cercle ?",
               "options": [
-                { "id": "a", "label": "Aucun sommet au sens polygone" },
-                { "id": "b", "label": "4" },
-                { "id": "c", "label": "3" },
-                { "id": "d", "label": "1 sommet angulaire" }
+                "Aucun sommet au sens polygone",
+                "4",
+                "3",
+                "1 sommet angulaire"
               ],
-              "correctAnswers": ["a"]
+              "question": "Combien de sommets a un cercle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Un losange et un carré ont en commun :",
               "options": [
-                { "id": "a", "label": "Quatre côtés de même longueur" },
-                { "id": "b", "label": "Trois côtés seulement" },
-                { "id": "c", "label": "Aucun côté" },
-                { "id": "d", "label": "Une forme circulaire" }
+                "Quatre côtés de même longueur",
+                "Trois côtés seulement",
+                "Aucun côté",
+                "Une forme circulaire"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un losange et un carré ont en commun :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "La figure formée de trois segments reliant trois points non alignés est un :",
-              "options": [
-                { "id": "a", "label": "Triangle" },
-                { "id": "b", "label": "Rectangle" },
-                { "id": "c", "label": "Cercle" },
-                { "id": "d", "label": "Losange" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Triangle", "Rectangle", "Cercle", "Losange"],
+              "question": "La figure formée de trois segments reliant trois points non alignés est un :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles affirmations sont vraies pour un carré ?",
               "options": [
-                { "id": "a", "label": "C'est un rectangle" },
-                { "id": "b", "label": "C'est un losange" },
-                { "id": "c", "label": "C'est un triangle" },
-                { "id": "d", "label": "Ce n'est pas un quadrilatère" }
+                "C'est un rectangle",
+                "C'est un losange",
+                "C'est un triangle",
+                "Ce n'est pas un quadrilatère"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quelles affirmations sont vraies pour un carré ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Un triangle acutangle a tous ses angles :",
               "options": [
-                { "id": "a", "label": "Plus petits qu'un angle droit" },
-                { "id": "b", "label": "Égaux à 90°" },
-                { "id": "c", "label": "Égaux à 180°" },
-                { "id": "d", "label": "Absents" }
+                "Plus petits qu'un angle droit",
+                "Égaux à 90°",
+                "Égaux à 180°",
+                "Absents"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle acutangle a tous ses angles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Les côtés d'un rectangle opposés deux à deux sont :",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Perpendiculaires entre opposés" },
-                {
-                  "id": "c",
-                  "label": "Toujours de même longueur que les côtés consécutifs"
-                },
-                { "id": "d", "label": "Courbes" }
+                "Parallèles",
+                "Perpendiculaires entre opposés",
+                "Toujours de même longueur que les côtés consécutifs",
+                "Courbes"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les côtés d'un rectangle opposés deux à deux sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Un disque est l'intérieur d'un :",
-              "options": [
-                { "id": "a", "label": "Cercle" },
-                { "id": "b", "label": "Triangle" },
-                { "id": "c", "label": "Segment" },
-                { "id": "d", "label": "Angle seul" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Cercle", "Triangle", "Segment", "Angle seul"],
+              "question": "Un disque est l'intérieur d'un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Combien de paires de côtés parallèles dans un losange ?",
               "options": [
-                { "id": "a", "label": "2 paires" },
-                { "id": "b", "label": "0" },
-                { "id": "c", "label": "1 paire" },
-                { "id": "d", "label": "4 paires de côtés consécutifs" }
+                "2 paires",
+                "0",
+                "1 paire",
+                "4 paires de côtés consécutifs"
               ],
-              "correctAnswers": ["a"]
+              "question": "Combien de paires de côtés parallèles dans un losange ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Un rectangle de côtés 5 cm et 5 cm est un :",
-              "options": [
-                { "id": "a", "label": "Carré" },
-                { "id": "b", "label": "Triangle" },
-                { "id": "c", "label": "Cercle" },
-                { "id": "d", "label": "Segment" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Carré", "Triangle", "Cercle", "Segment"],
+              "question": "Un rectangle de côtés 5 cm et 5 cm est un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "La diagonale d'un carré de côté c est plus longue que :",
               "options": [
-                { "id": "a", "label": "c" },
-                { "id": "b", "label": "0" },
-                {
-                  "id": "c",
-                  "label": "Le rayon d'un cercle quelconque toujours"
-                },
-                { "id": "d", "label": "Aucun segment" }
+                "c",
+                "0",
+                "Le rayon d'un cercle quelconque toujours",
+                "Aucun segment"
               ],
-              "correctAnswers": ["a"]
+              "question": "La diagonale d'un carré de côté c est plus longue que :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Un triangle isocèle a :",
               "options": [
-                { "id": "a", "label": "Deux angles de même mesure à la base" },
-                { "id": "b", "label": "Quatre côtés" },
-                { "id": "c", "label": "Tous les angles droits" },
-                { "id": "d", "label": "La forme d'un cercle" }
+                "Deux angles de même mesure à la base",
+                "Quatre côtés",
+                "Tous les angles droits",
+                "La forme d'un cercle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle isocèle a :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Le périmètre d'un rectangle 4 cm sur 6 cm vaut :",
-              "options": [
-                { "id": "a", "label": "20 cm" },
-                { "id": "b", "label": "10 cm" },
-                { "id": "c", "label": "24 cm" },
-                { "id": "d", "label": "12 cm" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["20 cm", "10 cm", "24 cm", "12 cm"],
+              "question": "Le périmètre d'un rectangle 4 cm sur 6 cm vaut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Un quadrilatère dont les quatre côtés sont égaux peut être :",
               "options": [
-                { "id": "a", "label": "Un losange ou un carré" },
-                { "id": "b", "label": "Un triangle" },
-                { "id": "c", "label": "Un cercle" },
-                { "id": "d", "label": "Une droite" }
+                "Un losange ou un carré",
+                "Un triangle",
+                "Un cercle",
+                "Une droite"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un quadrilatère dont les quatre côtés sont égaux peut être :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures possèdent un centre de symétrie (au moins) ?",
               "options": [
-                { "id": "a", "label": "Cercle" },
-                { "id": "b", "label": "Rectangle" },
-                { "id": "c", "label": "Triangle scalène général" },
-                { "id": "d", "label": "Segment seul" }
+                "Cercle",
+                "Rectangle",
+                "Triangle scalène général",
+                "Segment seul"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quelles figures possèdent un centre de symétrie (au moins) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Combien de côtés a un triangle rectangle ?",
-              "options": [
-                { "id": "a", "label": "3" },
-                { "id": "b", "label": "4" },
-                { "id": "c", "label": "2" },
-                { "id": "d", "label": "5" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["3", "4", "2", "5"],
+              "question": "Combien de côtés a un triangle rectangle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Un carré possède combien de diagonales ?",
-              "options": [
-                { "id": "a", "label": "2" },
-                { "id": "b", "label": "1" },
-                { "id": "c", "label": "4" },
-                { "id": "d", "label": "0" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["2", "1", "4", "0"],
+              "question": "Un carré possède combien de diagonales ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Les angles opposés d'un parallélogramme sont :",
               "options": [
-                { "id": "a", "label": "De même mesure" },
-                { "id": "b", "label": "Toujours droits" },
-                { "id": "c", "label": "Toujours 180°" },
-                { "id": "d", "label": "Inexistants" }
+                "De même mesure",
+                "Toujours droits",
+                "Toujours 180°",
+                "Inexistants"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les angles opposés d'un parallélogramme sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Un point sur le cercle est à distance du centre :",
               "options": [
-                { "id": "a", "label": "Égale au rayon" },
-                { "id": "b", "label": "Toujours nulle" },
-                { "id": "c", "label": "Double du diamètre toujours" },
-                { "id": "d", "label": "Inférieure au rayon toujours" }
+                "Égale au rayon",
+                "Toujours nulle",
+                "Double du diamètre toujours",
+                "Inférieure au rayon toujours"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un point sur le cercle est à distance du centre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Un losange possède combien de diagonales ?",
-              "options": [
-                { "id": "a", "label": "2" },
-                { "id": "b", "label": "3" },
-                { "id": "c", "label": "1" },
-                { "id": "d", "label": "0" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["2", "3", "1", "0"],
+              "question": "Un losange possède combien de diagonales ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un triangle équilatéral possède combien de côtés égaux ?",
-              "options": [
-                { "id": "a", "label": "3" },
-                { "id": "b", "label": "2" },
-                { "id": "c", "label": "1" },
-                { "id": "d", "label": "4" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["3", "2", "1", "4"],
+              "question": "Un triangle équilatéral possède combien de côtés égaux ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Le rectangle est un cas particulier de :",
               "options": [
-                { "id": "a", "label": "Parallélogramme" },
-                { "id": "b", "label": "Cercle" },
-                { "id": "c", "label": "Demi-droite" },
-                { "id": "d", "label": "Angle seul" }
+                "Parallélogramme",
+                "Cercle",
+                "Demi-droite",
+                "Angle seul"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le rectangle est un cas particulier de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Un carré de côté 10 cm a un périmètre de :",
-              "options": [
-                { "id": "a", "label": "40 cm" },
-                { "id": "b", "label": "20 cm" },
-                { "id": "c", "label": "100 cm" },
-                { "id": "d", "label": "10 cm" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["40 cm", "20 cm", "100 cm", "10 cm"],
+              "question": "Un carré de côté 10 cm a un périmètre de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "La figure plane limitée par un arc de cercle fermé est un :",
               "options": [
-                { "id": "a", "label": "Cercle (contour) / disque (intérieur)" },
-                { "id": "b", "label": "Triangle seulement" },
-                { "id": "c", "label": "Segment" },
-                { "id": "d", "label": "Rectangle obligatoire" }
+                "Cercle (contour) / disque (intérieur)",
+                "Triangle seulement",
+                "Segment",
+                "Rectangle obligatoire"
               ],
-              "correctAnswers": ["a"]
+              "question": "La figure plane limitée par un arc de cercle fermé est un :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures ont quatre sommets ?",
-              "options": [
-                { "id": "a", "label": "Losange" },
-                { "id": "b", "label": "Carré" },
-                { "id": "c", "label": "Triangle" },
-                { "id": "d", "label": "Cercle" }
-              ],
-              "correctAnswers": ["a", "b"]
+              "options": ["Losange", "Carré", "Triangle", "Cercle"],
+              "question": "Quelles figures ont quatre sommets ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Un triangle rectangle possède combien d'angles droits ?",
-              "options": [
-                { "id": "a", "label": "1" },
-                { "id": "b", "label": "2" },
-                { "id": "c", "label": "3" },
-                { "id": "d", "label": "4" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["1", "2", "3", "4"],
+              "question": "Un triangle rectangle possède combien d'angles droits ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Dans un rectangle, deux côtés opposés ont :",
               "options": [
-                { "id": "a", "label": "La même longueur" },
-                { "id": "b", "label": "Toujours des longueurs différentes" },
-                { "id": "c", "label": "Une longueur nulle" },
-                { "id": "d", "label": "Une forme circulaire" }
+                "La même longueur",
+                "Toujours des longueurs différentes",
+                "Une longueur nulle",
+                "Une forme circulaire"
               ],
-              "correctAnswers": ["a"]
+              "question": "Dans un rectangle, deux côtés opposés ont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Un losange dont les diagonales sont perpendiculaires et de même longueur est un :",
-              "options": [
-                { "id": "a", "label": "Carré" },
-                { "id": "b", "label": "Triangle" },
-                { "id": "c", "label": "Cercle" },
-                { "id": "d", "label": "Segment" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Carré", "Triangle", "Cercle", "Segment"],
+              "question": "Un losange dont les diagonales sont perpendiculaires et de même longueur est un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Combien de côtés a un triangle isocèle ?",
-              "options": [
-                { "id": "a", "label": "3" },
-                { "id": "b", "label": "4" },
-                { "id": "c", "label": "2" },
-                { "id": "d", "label": "5" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["3", "4", "2", "5"],
+              "question": "Combien de côtés a un triangle isocèle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Le centre d'un cercle appartient :",
               "options": [
-                { "id": "a", "label": "Au disque" },
-                { "id": "b", "label": "Uniquement à la circonférence" },
-                { "id": "c", "label": "Au triangle seulement" },
-                { "id": "d", "label": "Hors du plan" }
+                "Au disque",
+                "Uniquement à la circonférence",
+                "Au triangle seulement",
+                "Hors du plan"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le centre d'un cercle appartient :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un carré possède combien de côtés parallèles deux à deux ?",
-              "options": [
-                { "id": "a", "label": "4 (deux paires)" },
-                { "id": "b", "label": "0" },
-                { "id": "c", "label": "2 seulement" },
-                { "id": "d", "label": "1" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["4 (deux paires)", "0", "2 seulement", "1"],
+              "question": "Un carré possède combien de côtés parallèles deux à deux ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "La somme des angles d'un triangle est toujours :",
-              "options": [
-                { "id": "a", "label": "180°" },
-                { "id": "b", "label": "360°" },
-                { "id": "c", "label": "90°" },
-                { "id": "d", "label": "270°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["180°", "360°", "90°", "270°"],
+              "question": "La somme des angles d'un triangle est toujours :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Un rectangle qui n'est pas carré a des côtés consécutifs :",
               "options": [
-                { "id": "a", "label": "De longueurs généralement différentes" },
-                { "id": "b", "label": "Tous égaux" },
-                { "id": "c", "label": "Courbes" },
-                { "id": "d", "label": "Absents" }
+                "De longueurs généralement différentes",
+                "Tous égaux",
+                "Courbes",
+                "Absents"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un rectangle qui n'est pas carré a des côtés consécutifs :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Parmi ces figures, la seule sans côté rectiligne est le :",
-              "options": [
-                { "id": "a", "label": "Cercle" },
-                { "id": "b", "label": "Carré" },
-                { "id": "c", "label": "Losange" },
-                { "id": "d", "label": "Triangle" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Cercle", "Carré", "Losange", "Triangle"],
+              "question": "Parmi ces figures, la seule sans côté rectiligne est le :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Figures usuelles"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Droites et angles",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quels objets ne sont pas illimités des deux côtés ?",
               "options": [
-                { "id": "a", "label": "Segment" },
-                { "id": "b", "label": "Droite" },
-                { "id": "c", "label": "Demi-droite" },
-                { "id": "d", "label": "Droite et demi-droite confondues" }
+                "Segment",
+                "Droite",
+                "Demi-droite",
+                "Droite et demi-droite confondues"
               ],
-              "correctAnswers": ["a", "c"]
+              "question": "Quels objets ne sont pas illimités des deux côtés ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Une droite est :",
               "options": [
-                { "id": "a", "label": "Illimitée des deux côtés" },
-                { "id": "b", "label": "Limitée par un seul point" },
-                { "id": "c", "label": "Toujours un segment" },
-                { "id": "d", "label": "Toujours un cercle" }
+                "Illimitée des deux côtés",
+                "Limitée par un seul point",
+                "Toujours un segment",
+                "Toujours un cercle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Une droite est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Un segment est une portion de droite :",
               "options": [
-                { "id": "a", "label": "Comprise entre deux points" },
-                { "id": "b", "label": "Sans extrémité" },
-                { "id": "c", "label": "Courbe seulement" },
-                { "id": "d", "label": "Formant un angle de 360°" }
+                "Comprise entre deux points",
+                "Sans extrémité",
+                "Courbe seulement",
+                "Formant un angle de 360°"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un segment est une portion de droite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Une demi-droite part d'un point et est :",
               "options": [
-                { "id": "a", "label": "Illimitée d'un seul côté" },
-                { "id": "b", "label": "Fermée des deux côtés" },
-                { "id": "c", "label": "Un triangle" },
-                { "id": "d", "label": "Un rectangle" }
+                "Illimitée d'un seul côté",
+                "Fermée des deux côtés",
+                "Un triangle",
+                "Un rectangle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Une demi-droite part d'un point et est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Deux droites perpendiculaires forment des angles :",
               "options": [
-                { "id": "a", "label": "Droits" },
-                { "id": "b", "label": "Toujours obtus" },
-                { "id": "c", "label": "De 180° seulement" },
-                { "id": "d", "label": "Inexistants" }
+                "Droits",
+                "Toujours obtus",
+                "De 180° seulement",
+                "Inexistants"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites perpendiculaires forment des angles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Deux droites parallèles dans un plan :",
               "options": [
-                { "id": "a", "label": "Ne se coupent pas" },
-                { "id": "b", "label": "Se coupent toujours en un point" },
-                { "id": "c", "label": "Sont perpendiculaires" },
-                { "id": "d", "label": "Forment un cercle" }
+                "Ne se coupent pas",
+                "Se coupent toujours en un point",
+                "Sont perpendiculaires",
+                "Forment un cercle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites parallèles dans un plan :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un angle droit mesure :",
-              "options": [
-                { "id": "a", "label": "90°" },
-                { "id": "b", "label": "45°" },
-                { "id": "c", "label": "180°" },
-                { "id": "d", "label": "360°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["90°", "45°", "180°", "360°"],
+              "question": "Un angle droit mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Le sommet d'un angle est :",
               "options": [
-                { "id": "a", "label": "Le point commun aux deux demi-droites" },
-                { "id": "b", "label": "Le centre du cercle toujours" },
-                { "id": "c", "label": "Un sommet du losange seulement" },
-                { "id": "d", "label": "L'infini" }
+                "Le point commun aux deux demi-droites",
+                "Le centre du cercle toujours",
+                "Un sommet du losange seulement",
+                "L'infini"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le sommet d'un angle est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Deux segments perpendiculaires se coupent en formant :",
               "options": [
-                { "id": "a", "label": "Un angle droit" },
-                { "id": "b", "label": "Un cercle" },
-                { "id": "c", "label": "Un triangle sans angle" },
-                { "id": "d", "label": "Deux droites parallèles" }
+                "Un angle droit",
+                "Un cercle",
+                "Un triangle sans angle",
+                "Deux droites parallèles"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux segments perpendiculaires se coupent en formant :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Par un point extérieur à une droite, combien de parallèles à cette droite (dans le plan) ?",
               "options": [
-                { "id": "a", "label": "Une seule" },
-                { "id": "b", "label": "Aucune" },
-                { "id": "c", "label": "Une infinité" },
-                { "id": "d", "label": "Exactement deux" }
+                "Une seule",
+                "Aucune",
+                "Une infinité",
+                "Exactement deux"
               ],
-              "correctAnswers": ["a"]
+              "question": "Par un point extérieur à une droite, combien de parallèles à cette droite (dans le plan) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Dans un rectangle, quelles affirmations sont exactes ?",
               "options": [
-                {
-                  "id": "a",
-                  "label": "Deux côtés consécutifs sont perpendiculaires"
-                },
-                { "id": "b", "label": "Deux côtés opposés sont parallèles" },
-                {
-                  "id": "c",
-                  "label": "Deux côtés opposés sont perpendiculaires"
-                },
-                { "id": "d", "label": "Il n'y a aucun angle droit" }
+                "Deux côtés consécutifs sont perpendiculaires",
+                "Deux côtés opposés sont parallèles",
+                "Deux côtés opposés sont perpendiculaires",
+                "Il n'y a aucun angle droit"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Dans un rectangle, quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Un angle plat mesure :",
-              "options": [
-                { "id": "a", "label": "180°" },
-                { "id": "b", "label": "90°" },
-                { "id": "c", "label": "60°" },
-                { "id": "d", "label": "30°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["180°", "90°", "60°", "30°"],
+              "question": "Un angle plat mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Deux droites qui se coupent en un point forment :",
               "options": [
-                { "id": "a", "label": "Quatre angles" },
-                { "id": "b", "label": "Aucun angle" },
-                { "id": "c", "label": "Un cercle" },
-                { "id": "d", "label": "Un segment seul" }
+                "Quatre angles",
+                "Aucun angle",
+                "Un cercle",
+                "Un segment seul"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites qui se coupent en un point forment :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Le symbole ⊥ signifie :",
-              "options": [
-                { "id": "a", "label": "Perpendiculaire" },
-                { "id": "b", "label": "Parallèle" },
-                { "id": "c", "label": "Cercle" },
-                { "id": "d", "label": "Triangle" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Perpendiculaire", "Parallèle", "Cercle", "Triangle"],
+              "question": "Le symbole ⊥ signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Le symbole // signifie :",
               "options": [
-                { "id": "a", "label": "Parallèle" },
-                { "id": "b", "label": "Perpendiculaire" },
-                { "id": "c", "label": "Angle droit" },
-                { "id": "d", "label": "Segment fermé" }
+                "Parallèle",
+                "Perpendiculaire",
+                "Angle droit",
+                "Segment fermé"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le symbole // signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Un segment [AB] contient :",
               "options": [
-                { "id": "a", "label": "Les points A, B et ceux entre eux" },
-                { "id": "b", "label": "Toute la droite (AB)" },
-                { "id": "c", "label": "Le cercle de centre A" },
-                { "id": "d", "label": "Aucun point" }
+                "Les points A, B et ceux entre eux",
+                "Toute la droite (AB)",
+                "Le cercle de centre A",
+                "Aucun point"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un segment [AB] contient :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "La demi-droite [AB) a pour origine :",
               "options": [
-                { "id": "a", "label": "A" },
-                { "id": "b", "label": "B toujours" },
-                { "id": "c", "label": "Le milieu du segment seulement" },
-                { "id": "d", "label": "Le centre du cercle" }
+                "A",
+                "B toujours",
+                "Le milieu du segment seulement",
+                "Le centre du cercle"
               ],
-              "correctAnswers": ["a"]
+              "question": "La demi-droite [AB) a pour origine :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Deux angles opposés par le sommet sont :",
               "options": [
-                { "id": "a", "label": "De même mesure" },
-                { "id": "b", "label": "Toujours droits" },
-                { "id": "c", "label": "Toujours 360°" },
-                { "id": "d", "label": "Sans sommet" }
+                "De même mesure",
+                "Toujours droits",
+                "Toujours 360°",
+                "Sans sommet"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux angles opposés par le sommet sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Un triangle rectangle possède un angle de :",
-              "options": [
-                { "id": "a", "label": "90°" },
-                { "id": "b", "label": "180°" },
-                { "id": "c", "label": "360°" },
-                { "id": "d", "label": "0°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["90°", "180°", "360°", "0°"],
+              "question": "Un triangle rectangle possède un angle de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Deux droites parallèles coupées par une sécante forment des angles :",
               "options": [
-                { "id": "a", "label": "Alternes-internes égaux" },
-                { "id": "b", "label": "Tous de 90° obligatoirement" },
-                { "id": "c", "label": "Tous nuls" },
-                { "id": "d", "label": "Sans relation" }
+                "Alternes-internes égaux",
+                "Tous de 90° obligatoirement",
+                "Tous nuls",
+                "Sans relation"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites parallèles coupées par une sécante forment des angles :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quels objets géométriques sont illimités ?",
               "options": [
-                { "id": "a", "label": "Droite" },
-                { "id": "b", "label": "Demi-droite" },
-                { "id": "c", "label": "Segment" },
-                { "id": "d", "label": "Cercle (circonférence)" }
+                "Droite",
+                "Demi-droite",
+                "Segment",
+                "Cercle (circonférence)"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quels objets géométriques sont illimités ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Deux angles complémentaires ont une somme de :",
-              "options": [
-                { "id": "a", "label": "90°" },
-                { "id": "b", "label": "180°" },
-                { "id": "c", "label": "360°" },
-                { "id": "d", "label": "45°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["90°", "180°", "360°", "45°"],
+              "question": "Deux angles complémentaires ont une somme de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Deux angles supplémentaires ont une somme de :",
-              "options": [
-                { "id": "a", "label": "180°" },
-                { "id": "b", "label": "90°" },
-                { "id": "c", "label": "270°" },
-                { "id": "d", "label": "360°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["180°", "90°", "270°", "360°"],
+              "question": "Deux angles supplémentaires ont une somme de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Si deux droites sont perpendiculaires, chaque angle formé mesure :",
-              "options": [
-                { "id": "a", "label": "90°" },
-                { "id": "b", "label": "45°" },
-                { "id": "c", "label": "180°" },
-                { "id": "d", "label": "60°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["90°", "45°", "180°", "60°"],
+              "question": "Si deux droites sont perpendiculaires, chaque angle formé mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Le milieu d'un segment [AB] est équidistant de :",
               "options": [
-                { "id": "a", "label": "A et B" },
-                { "id": "b", "label": "Du centre du cercle seulement" },
-                { "id": "d", "label": "De l'infini" },
-                { "id": "c", "label": "D'aucun point" }
+                "A et B",
+                "Du centre du cercle seulement",
+                "De l'infini",
+                "D'aucun point"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le milieu d'un segment [AB] est équidistant de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Deux droites parallèles distinctes ont :",
               "options": [
-                { "id": "a", "label": "La même direction" },
-                { "id": "b", "label": "Des directions perpendiculaires" },
-                { "id": "c", "label": "Toujours un point commun" },
-                { "id": "d", "label": "La forme d'un triangle" }
+                "La même direction",
+                "Des directions perpendiculaires",
+                "Toujours un point commun",
+                "La forme d'un triangle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites parallèles distinctes ont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un angle aigu mesure :",
               "options": [
-                { "id": "a", "label": "Moins de 90°" },
-                { "id": "b", "label": "Exactement 180°" },
-                { "id": "c", "label": "Plus de 180°" },
-                { "id": "d", "label": "Exactement 360°" }
+                "Moins de 90°",
+                "Exactement 180°",
+                "Plus de 180°",
+                "Exactement 360°"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un angle aigu mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Un angle obtus mesure :",
               "options": [
-                { "id": "a", "label": "Entre 90° et 180°" },
-                { "id": "b", "label": "Moins de 90°" },
-                { "id": "c", "label": "Exactement 0°" },
-                { "id": "d", "label": "Exactement 360°" }
+                "Entre 90° et 180°",
+                "Moins de 90°",
+                "Exactement 0°",
+                "Exactement 360°"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un angle obtus mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "La bissectrice d'un angle le partage en deux angles :",
               "options": [
-                { "id": "a", "label": "De même mesure" },
-                { "id": "b", "label": "D'un toujours droit" },
-                { "id": "c", "label": "De 180° chacun" },
-                { "id": "d", "label": "Sans sommet" }
+                "De même mesure",
+                "D'un toujours droit",
+                "De 180° chacun",
+                "Sans sommet"
               ],
-              "correctAnswers": ["a"]
+              "question": "La bissectrice d'un angle le partage en deux angles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Deux segments parallèles appartiennent à des droites :",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Perpendiculaires" },
-                { "id": "c", "label": "Qui se coupent toujours" },
-                { "id": "d", "label": "Circulaires" }
+                "Parallèles",
+                "Perpendiculaires",
+                "Qui se coupent toujours",
+                "Circulaires"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux segments parallèles appartiennent à des droites :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quels angles sont droits ?",
               "options": [
-                { "id": "a", "label": "Un angle de 90°" },
-                { "id": "b", "label": "Un angle de 45°" },
-                { "id": "c", "label": "L'angle d'un carré au sommet" },
-                { "id": "d", "label": "Un angle plat de 180°" }
+                "Un angle de 90°",
+                "Un angle de 45°",
+                "L'angle d'un carré au sommet",
+                "Un angle plat de 180°"
               ],
-              "correctAnswers": ["a", "c"]
+              "question": "Quels angles sont droits ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Trois points alignés appartiennent à la même :",
               "options": [
-                { "id": "a", "label": "Droite" },
-                { "id": "b", "label": "Cercle obligatoirement" },
-                { "id": "c", "label": "Triangle" },
-                { "id": "d", "label": "Aire du losange" }
+                "Droite",
+                "Cercle obligatoirement",
+                "Triangle",
+                "Aire du losange"
               ],
-              "correctAnswers": ["a"]
+              "question": "Trois points alignés appartiennent à la même :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Le point d'intersection de deux droites perpendiculaires est :",
               "options": [
-                { "id": "a", "label": "Unique si les droites se coupent" },
-                { "id": "b", "label": "Toujours absent" },
-                { "id": "c", "label": "Le centre du cercle toujours" },
-                { "id": "d", "label": "Infini en nombre" }
+                "Unique si les droites se coupent",
+                "Toujours absent",
+                "Le centre du cercle toujours",
+                "Infini en nombre"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le point d'intersection de deux droites perpendiculaires est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Un segment est contenu dans :",
               "options": [
-                { "id": "a", "label": "Une droite" },
-                { "id": "b", "label": "Un cercle seulement" },
-                { "id": "c", "label": "Aucune droite" },
-                { "id": "d", "label": "Un triangle fermé seul" }
+                "Une droite",
+                "Un cercle seulement",
+                "Aucune droite",
+                "Un triangle fermé seul"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un segment est contenu dans :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Deux droites parallèles à une troisième droite sont :",
               "options": [
-                { "id": "a", "label": "Parallèles entre elles" },
-                { "id": "b", "label": "Perpendiculaires entre elles" },
-                { "id": "c", "label": "Toujours confondues" },
-                { "id": "d", "label": "Sécantes" }
+                "Parallèles entre elles",
+                "Perpendiculaires entre elles",
+                "Toujours confondues",
+                "Sécantes"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites parallèles à une troisième droite sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "La mesure d'un angle ne dépend pas de :",
               "options": [
-                { "id": "a", "label": "La longueur des côtés tracés" },
-                { "id": "b", "label": "L'ouverture entre les demi-droites" },
-                { "id": "c", "label": "Son sommet" },
-                { "id": "d", "label": "Son degré d'ouverture" }
+                "La longueur des côtés tracés",
+                "L'ouverture entre les demi-droites",
+                "Son sommet",
+                "Son degré d'ouverture"
               ],
-              "correctAnswers": ["a"]
+              "question": "La mesure d'un angle ne dépend pas de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un angle de 30° est :",
-              "options": [
-                { "id": "a", "label": "Aigu" },
-                { "id": "b", "label": "Obtus" },
-                { "id": "c", "label": "Plat" },
-                { "id": "d", "label": "Plein" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Aigu", "Obtus", "Plat", "Plein"],
+              "question": "Un angle de 30° est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Un angle de 120° est :",
-              "options": [
-                { "id": "a", "label": "Obtus" },
-                { "id": "b", "label": "Aigu" },
-                { "id": "c", "label": "Droit" },
-                { "id": "d", "label": "Nul" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Obtus", "Aigu", "Droit", "Nul"],
+              "question": "Un angle de 120° est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Deux demi-droites [Ox) et [Oy) formant un angle droit sont :",
               "options": [
-                { "id": "a", "label": "Perpendiculaires" },
-                { "id": "b", "label": "Parallèles" },
-                { "id": "d", "label": "Confondues" },
-                { "id": "c", "label": "Sans sommet O" }
+                "Perpendiculaires",
+                "Parallèles",
+                "Confondues",
+                "Sans sommet O"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux demi-droites [Ox) et [Oy) formant un angle droit sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Dans un carré, chaque angle intérieur est :",
               "options": [
-                { "id": "a", "label": "Un angle droit" },
-                { "id": "b", "label": "Aigu seulement" },
-                { "id": "c", "label": "Obtus toujours" },
-                { "id": "d", "label": "Plat" }
+                "Un angle droit",
+                "Aigu seulement",
+                "Obtus toujours",
+                "Plat"
               ],
-              "correctAnswers": ["a"]
+              "question": "Dans un carré, chaque angle intérieur est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles droites d'un carré sont parallèles ?",
               "options": [
-                { "id": "a", "label": "Deux côtés opposés" },
-                { "id": "b", "label": "Deux côtés consécutifs" },
-                { "id": "c", "label": "L'autre paire de côtés opposés" },
-                { "id": "d", "label": "Toutes les paires de côtés consécutifs" }
+                "Deux côtés opposés",
+                "Deux côtés consécutifs",
+                "L'autre paire de côtés opposés",
+                "Toutes les paires de côtés consécutifs"
               ],
-              "correctAnswers": ["a", "c"]
+              "question": "Quelles droites d'un carré sont parallèles ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Combien de points distincts suffisent pour déterminer une droite ?",
-              "options": [
-                { "id": "a", "label": "2" },
-                { "id": "b", "label": "1" },
-                { "id": "c", "label": "0" },
-                { "id": "d", "label": "5" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["2", "1", "0", "5"],
+              "question": "Combien de points distincts suffisent pour déterminer une droite ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Deux points distincts déterminent :",
               "options": [
-                { "id": "a", "label": "Un segment et une droite" },
-                { "id": "b", "label": "Un cercle unique toujours" },
-                { "id": "c", "label": "Rien" },
-                { "id": "d", "label": "Trois triangles" }
+                "Un segment et une droite",
+                "Un cercle unique toujours",
+                "Rien",
+                "Trois triangles"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux points distincts déterminent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Si l'angle (AOB) mesure 90°, les demi-droites [OA) et [OB) sont :",
               "options": [
-                { "id": "a", "label": "Perpendiculaires" },
-                { "id": "b", "label": "Parallèles" },
-                { "id": "c", "label": "Confondues" },
-                { "id": "d", "label": "Sans origine" }
+                "Perpendiculaires",
+                "Parallèles",
+                "Confondues",
+                "Sans origine"
               ],
-              "correctAnswers": ["a"]
+              "question": "Si l'angle (AOB) mesure 90°, les demi-droites [OA) et [OB) sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Un angle nul a une mesure de :",
-              "options": [
-                { "id": "a", "label": "0°" },
-                { "id": "b", "label": "90°" },
-                { "id": "c", "label": "180°" },
-                { "id": "d", "label": "360°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["0°", "90°", "180°", "360°"],
+              "question": "Un angle nul a une mesure de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Deux angles adjacents ont :",
               "options": [
-                {
-                  "id": "a",
-                  "label": "Un côté commun et des sommets confondus"
-                },
-                { "id": "b", "label": "Aucun sommet" },
-                { "id": "c", "label": "Toujours 180° chacun" },
-                { "id": "d", "label": "La forme d'un cercle" }
+                "Un côté commun et des sommets confondus",
+                "Aucun sommet",
+                "Toujours 180° chacun",
+                "La forme d'un cercle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux angles adjacents ont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "La somme des angles autour d'un point (sans chevauchement) vaut :",
-              "options": [
-                { "id": "a", "label": "360°" },
-                { "id": "b", "label": "180°" },
-                { "id": "c", "label": "90°" },
-                { "id": "d", "label": "0°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["360°", "180°", "90°", "0°"],
+              "question": "La somme des angles autour d'un point (sans chevauchement) vaut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Deux droites perpendiculaires à une même droite sont :",
               "options": [
-                { "id": "a", "label": "Parallèles entre elles" },
-                { "id": "b", "label": "Perpendiculaires entre elles" },
-                { "id": "c", "label": "Identiques toujours" },
-                { "id": "d", "label": "Sans direction" }
+                "Parallèles entre elles",
+                "Perpendiculaires entre elles",
+                "Identiques toujours",
+                "Sans direction"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites perpendiculaires à une même droite sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Le segment le plus court entre deux points est :",
               "options": [
-                { "id": "a", "label": "Le segment [AB]" },
-                { "id": "b", "label": "Une demi-droite" },
-                { "id": "c", "label": "Une droite entière" },
-                { "id": "d", "label": "Un cercle" }
+                "Le segment [AB]",
+                "Une demi-droite",
+                "Une droite entière",
+                "Un cercle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le segment le plus court entre deux points est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Dans le triangle rectangle, l'angle droit est :",
               "options": [
-                {
-                  "id": "a",
-                  "label": "L'angle entre les deux côtés les plus courts adjacents"
-                },
-                { "id": "b", "label": "Toujours au centre du cercle" },
-                { "id": "c", "label": "Absent" },
-                { "id": "d", "label": "De 180°" }
+                "L'angle entre les deux côtés les plus courts adjacents",
+                "Toujours au centre du cercle",
+                "Absent",
+                "De 180°"
               ],
-              "correctAnswers": ["a"]
+              "question": "Dans le triangle rectangle, l'angle droit est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quels couples d'angles ont une somme de 90° ?",
               "options": [
-                { "id": "a", "label": "30° et 60°" },
-                { "id": "b", "label": "45° et 45°" },
-                { "id": "c", "label": "50° et 50°" },
-                { "id": "d", "label": "90° et 90°" }
+                "30° et 60°",
+                "45° et 45°",
+                "50° et 50°",
+                "90° et 90°"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quels couples d'angles ont une somme de 90° ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Deux droites qui se croisent sans être perpendiculaires forment des angles :",
               "options": [
-                { "id": "a", "label": "Aigus et obtus" },
-                { "id": "b", "label": "Tous droits" },
-                { "id": "c", "label": "Tous plats" },
-                { "id": "d", "label": "Inexistants" }
+                "Aigus et obtus",
+                "Tous droits",
+                "Tous plats",
+                "Inexistants"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites qui se croisent sans être perpendiculaires forment des angles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Le côté commun de deux angles adjacents est une :",
               "options": [
-                { "id": "a", "label": "Demi-droite" },
-                { "id": "b", "label": "Cercle" },
-                { "id": "c", "label": "Aire du rectangle" },
-                { "id": "d", "label": "Diagonale du losange" }
+                "Demi-droite",
+                "Cercle",
+                "Aire du rectangle",
+                "Diagonale du losange"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le côté commun de deux angles adjacents est une :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Tracer la perpendiculaire à une droite en un point donné donne :",
               "options": [
-                { "id": "a", "label": "Une droite formant un angle droit" },
-                { "id": "b", "label": "Une droite parallèle identique" },
-                { "id": "c", "label": "Un cercle" },
-                { "id": "d", "label": "Un triangle seul" }
+                "Une droite formant un angle droit",
+                "Une droite parallèle identique",
+                "Un cercle",
+                "Un triangle seul"
               ],
-              "correctAnswers": ["a"]
+              "question": "Tracer la perpendiculaire à une droite en un point donné donne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Tracer la parallèle à une droite passant par un point donné donne :",
               "options": [
-                { "id": "a", "label": "Une droite qui ne la coupe pas" },
-                {
-                  "id": "b",
-                  "label": "Une droite perpendiculaire obligatoire"
-                },
-                { "id": "c", "label": "Un segment fermé" },
-                { "id": "d", "label": "Un angle de 360°" }
+                "Une droite qui ne la coupe pas",
+                "Une droite perpendiculaire obligatoire",
+                "Un segment fermé",
+                "Un angle de 360°"
               ],
-              "correctAnswers": ["a"]
+              "question": "Tracer la parallèle à une droite passant par un point donné donne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Les côtés d'un angle sont des :",
               "options": [
-                { "id": "a", "label": "Demi-droites" },
-                { "id": "b", "label": "Cercles complets" },
-                { "id": "c", "label": "Rectangles" },
-                { "id": "d", "label": "Losanges" }
+                "Demi-droites",
+                "Cercles complets",
+                "Rectangles",
+                "Losanges"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les côtés d'un angle sont des :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Si deux droites parallèles sont coupées par une sécante, les angles correspondants sont :",
               "options": [
-                { "id": "a", "label": "Égaux" },
-                { "id": "b", "label": "Toujours droits" },
-                { "id": "c", "label": "Toujours 180°" },
-                { "id": "d", "label": "Sans mesure" }
+                "Égaux",
+                "Toujours droits",
+                "Toujours 180°",
+                "Sans mesure"
               ],
-              "correctAnswers": ["a"]
+              "question": "Si deux droites parallèles sont coupées par une sécante, les angles correspondants sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Un angle plein mesure :",
-              "options": [
-                { "id": "a", "label": "360°" },
-                { "id": "b", "label": "180°" },
-                { "id": "c", "label": "90°" },
-                { "id": "d", "label": "0°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["360°", "180°", "90°", "0°"],
+              "question": "Un angle plein mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Deux segments [AB] et [CD] sont parallèles si leurs supports sont :",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Perpendiculaires" },
-                { "id": "c", "label": "Confondus toujours" },
-                { "id": "d", "label": "Circulaires" }
+                "Parallèles",
+                "Perpendiculaires",
+                "Confondus toujours",
+                "Circulaires"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux segments [AB] et [CD] sont parallèles si leurs supports sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Dans un rectangle, un côté et une diagonale ne sont en général pas :",
               "options": [
-                { "id": "a", "label": "Perpendiculaires" },
-                { "id": "b", "label": "Sur le même plan" },
-                { "id": "c", "label": "Des segments" },
-                { "id": "d", "label": "Des parties de droites" }
+                "Perpendiculaires",
+                "Sur le même plan",
+                "Des segments",
+                "Des parties de droites"
               ],
-              "correctAnswers": ["a"]
+              "question": "Dans un rectangle, un côté et une diagonale ne sont en général pas :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles relations peuvent exister entre deux droites d'un plan ?",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Sécantes" },
-                { "id": "c", "label": "Toujours perpendiculaires" },
-                { "id": "d", "label": "Toujours identiques" }
+                "Parallèles",
+                "Sécantes",
+                "Toujours perpendiculaires",
+                "Toujours identiques"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quelles relations peuvent exister entre deux droites d'un plan ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Un angle de 90° est aussi appelé :",
               "options": [
-                { "id": "a", "label": "Angle droit" },
-                { "id": "b", "label": "Angle plat" },
-                { "id": "c", "label": "Angle plein" },
-                { "id": "d", "label": "Angle nul" }
+                "Angle droit",
+                "Angle plat",
+                "Angle plein",
+                "Angle nul"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un angle de 90° est aussi appelé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "La notation (d1) // (d2) signifie que les droites d1 et d2 sont :",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Perpendiculaires" },
-                { "id": "c", "label": "Confondues toujours" },
-                { "id": "d", "label": "Des cercles" }
+                "Parallèles",
+                "Perpendiculaires",
+                "Confondues toujours",
+                "Des cercles"
               ],
-              "correctAnswers": ["a"]
+              "question": "La notation (d1) // (d2) signifie que les droites d1 et d2 sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "La notation (d1) ⊥ (d2) signifie que les droites d1 et d2 sont :",
               "options": [
-                { "id": "a", "label": "Perpendiculaires" },
-                { "id": "b", "label": "Parallèles" },
-                { "id": "c", "label": "Sans intersection" },
-                { "id": "d", "label": "Des triangles" }
+                "Perpendiculaires",
+                "Parallèles",
+                "Sans intersection",
+                "Des triangles"
               ],
-              "correctAnswers": ["a"]
+              "question": "La notation (d1) ⊥ (d2) signifie que les droites d1 et d2 sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Deux angles opposés par le sommet sont formés quand :",
               "options": [
-                { "id": "a", "label": "Deux droites se coupent" },
-                { "id": "b", "label": "Un cercle est tracé" },
-                { "id": "c", "label": "Un triangle n'a pas de sommet" },
-                { "id": "d", "label": "Un rectangle n'a pas d'angle" }
+                "Deux droites se coupent",
+                "Un cercle est tracé",
+                "Un triangle n'a pas de sommet",
+                "Un rectangle n'a pas d'angle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux angles opposés par le sommet sont formés quand :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Si un angle mesure 35°, son angle complémentaire mesure :",
-              "options": [
-                { "id": "a", "label": "55°" },
-                { "id": "b", "label": "145°" },
-                { "id": "c", "label": "90°" },
-                { "id": "d", "label": "35°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["55°", "145°", "90°", "35°"],
+              "question": "Si un angle mesure 35°, son angle complémentaire mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Si un angle mesure 110°, son angle supplémentaire mesure :",
-              "options": [
-                { "id": "a", "label": "70°" },
-                { "id": "b", "label": "20°" },
-                { "id": "c", "label": "110°" },
-                { "id": "d", "label": "360°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["70°", "20°", "110°", "360°"],
+              "question": "Si un angle mesure 110°, son angle supplémentaire mesure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Les angles formés par deux droites perpendiculaires sont tous :",
-              "options": [
-                { "id": "a", "label": "Droits" },
-                { "id": "b", "label": "Aigus" },
-                { "id": "c", "label": "Obtus seulement" },
-                { "id": "d", "label": "Plats" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Droits", "Aigus", "Obtus seulement", "Plats"],
+              "question": "Les angles formés par deux droites perpendiculaires sont tous :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Un segment est plus court que :",
               "options": [
-                { "id": "a", "label": "La demi-droite qui le prolonge" },
-                { "id": "b", "label": "Tout chemin toujours" },
-                { "id": "c", "label": "Lui-même strictement" },
-                { "id": "d", "label": "Le point A seul" }
+                "La demi-droite qui le prolonge",
+                "Tout chemin toujours",
+                "Lui-même strictement",
+                "Le point A seul"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un segment est plus court que :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Dans un losange, les côtés opposés sont :",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Perpendiculaires" },
-                { "id": "c", "label": "Courbes" },
-                { "id": "d", "label": "Absents" }
+                "Parallèles",
+                "Perpendiculaires",
+                "Courbes",
+                "Absents"
               ],
-              "correctAnswers": ["a"]
+              "question": "Dans un losange, les côtés opposés sont :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quels outils servent à tracer un angle droit ?",
               "options": [
-                { "id": "a", "label": "Équerre" },
-                { "id": "b", "label": "Rapporteur seul pour vérifier 90°" },
-                { "id": "c", "label": "Compas seul pour tracer l'angle" },
-                { "id": "d", "label": "Règle seule sans consigne" }
+                "Équerre",
+                "Rapporteur seul pour vérifier 90°",
+                "Compas seul pour tracer l'angle",
+                "Règle seule sans consigne"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quels outils servent à tracer un angle droit ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Deux droites sécantes non perpendiculaires ont :",
               "options": [
-                { "id": "a", "label": "Exactement un point d'intersection" },
-                { "id": "b", "label": "Aucun point commun" },
-                { "id": "c", "label": "Une infinité d'intersections" },
-                { "id": "d", "label": "Toujours deux intersections" }
+                "Exactement un point d'intersection",
+                "Aucun point commun",
+                "Une infinité d'intersections",
+                "Toujours deux intersections"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites sécantes non perpendiculaires ont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Le rapporteur sert à :",
               "options": [
-                { "id": "a", "label": "Mesurer ou reporter un angle" },
-                { "id": "b", "label": "Tracer un cercle seulement" },
-                { "id": "c", "label": "Calculer un périmètre de carré" },
-                { "id": "d", "label": "Compter les sommets d'un triangle" }
+                "Mesurer ou reporter un angle",
+                "Tracer un cercle seulement",
+                "Calculer un périmètre de carré",
+                "Compter les sommets d'un triangle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le rapporteur sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "La règle graduée permet de mesurer la longueur d'un :",
               "options": [
-                { "id": "a", "label": "Segment" },
-                { "id": "b", "label": "Angle en degrés directement" },
-                { "id": "c", "label": "Cercle entier sans compas" },
-                { "id": "d", "label": "Sommet isolé" }
+                "Segment",
+                "Angle en degrés directement",
+                "Cercle entier sans compas",
+                "Sommet isolé"
               ],
-              "correctAnswers": ["a"]
+              "question": "La règle graduée permet de mesurer la longueur d'un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Si (d) // (d') et (d') // (d''), alors (d) et (d'') sont :",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Perpendiculaires" },
-                { "id": "c", "label": "Toujours confondues" },
-                { "id": "d", "label": "Sécantes obligatoirement" }
+                "Parallèles",
+                "Perpendiculaires",
+                "Toujours confondues",
+                "Sécantes obligatoirement"
               ],
-              "correctAnswers": ["a"]
+              "question": "Si (d) // (d') et (d') // (d''), alors (d) et (d'') sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Un angle dont la mesure est 89° est :",
-              "options": [
-                { "id": "a", "label": "Aigu" },
-                { "id": "b", "label": "Obtus" },
-                { "id": "c", "label": "Plat" },
-                { "id": "d", "label": "Plein" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Aigu", "Obtus", "Plat", "Plein"],
+              "question": "Un angle dont la mesure est 89° est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un angle dont la mesure est 91° est :",
-              "options": [
-                { "id": "a", "label": "Obtus" },
-                { "id": "b", "label": "Aigu" },
-                { "id": "c", "label": "Droit" },
-                { "id": "d", "label": "Nul" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Obtus", "Aigu", "Droit", "Nul"],
+              "question": "Un angle dont la mesure est 91° est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Les angles alternes-internes entre parallèles sont :",
               "options": [
-                { "id": "a", "label": "Égaux" },
-                { "id": "b", "label": "Toujours 90°" },
-                { "id": "c", "label": "Toujours supplémentaires" },
-                { "id": "d", "label": "Sans lien" }
+                "Égaux",
+                "Toujours 90°",
+                "Toujours supplémentaires",
+                "Sans lien"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les angles alternes-internes entre parallèles sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "Le point commun à une droite et une demi-droite incluse est :",
               "options": [
-                {
-                  "id": "a",
-                  "label": "L'origine de la demi-droite si elle est sur la droite"
-                },
-                { "id": "b", "label": "Toujours deux points" },
-                { "id": "c", "label": "Le centre du cercle" },
-                { "id": "d", "label": "Impossible" }
+                "L'origine de la demi-droite si elle est sur la droite",
+                "Toujours deux points",
+                "Le centre du cercle",
+                "Impossible"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le point commun à une droite et une demi-droite incluse est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Deux droites parallèles et une sécante créent des angles qui permettent de prouver le :",
               "options": [
-                { "id": "a", "label": "Parallélisme" },
-                { "id": "b", "label": "Volume du cube" },
-                { "id": "c", "label": "Périmètre du cercle exact" },
-                { "id": "d", "label": "Nombre de sommets du triangle" }
+                "Parallélisme",
+                "Volume du cube",
+                "Périmètre du cercle exact",
+                "Nombre de sommets du triangle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites parallèles et une sécante créent des angles qui permettent de prouver le :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quelles figures ont des paires de côtés parallèles ?",
-              "options": [
-                { "id": "a", "label": "Rectangle" },
-                { "id": "b", "label": "Losange" },
-                { "id": "c", "label": "Triangle" },
-                { "id": "d", "label": "Cercle" }
-              ],
-              "correctAnswers": ["a", "b"]
+              "options": ["Rectangle", "Losange", "Triangle", "Cercle"],
+              "question": "Quelles figures ont des paires de côtés parallèles ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Un angle de 180° est un angle :",
-              "options": [
-                { "id": "a", "label": "Plat" },
-                { "id": "b", "label": "Aigu" },
-                { "id": "c", "label": "Droit" },
-                { "id": "d", "label": "Complet de 360°" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Plat", "Aigu", "Droit", "Complet de 360°"],
+              "question": "Un angle de 180° est un angle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "Deux demi-droites d'origine O forment un angle de sommet :",
               "options": [
-                { "id": "a", "label": "O" },
-                { "id": "b", "label": "A toujours" },
-                { "id": "c", "label": "Au centre du rectangle" },
-                { "id": "d", "label": "Sans nom" }
+                "O",
+                "A toujours",
+                "Au centre du rectangle",
+                "Sans nom"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux demi-droites d'origine O forment un angle de sommet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Si deux angles sont égaux et adjacents, leur bissectrice est :",
               "options": [
-                { "id": "a", "label": "La demi-droite du côté commun" },
-                { "id": "b", "label": "Un cercle" },
-                { "id": "c", "label": "Toujours perpendiculaire au segment" },
-                { "id": "d", "label": "Parallèle au triangle" }
+                "La demi-droite du côté commun",
+                "Un cercle",
+                "Toujours perpendiculaire au segment",
+                "Parallèle au triangle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Si deux angles sont égaux et adjacents, leur bissectrice est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Le compas sert surtout à tracer :",
               "options": [
-                { "id": "a", "label": "Des cercles ou des arcs" },
-                { "id": "b", "label": "Des angles en degrés sans rapporteur" },
-                { "id": "c", "label": "Des droites parallèles seules" },
-                { "id": "d", "label": "Des rectangles sans règle" }
+                "Des cercles ou des arcs",
+                "Des angles en degrés sans rapporteur",
+                "Des droites parallèles seules",
+                "Des rectangles sans règle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Le compas sert surtout à tracer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Deux segments perpendiculaires ont des supports :",
               "options": [
-                { "id": "a", "label": "Perpendiculaires" },
-                { "id": "b", "label": "Parallèles" },
-                { "id": "c", "label": "Circulaires" },
-                { "id": "d", "label": "Sans droite support" }
+                "Perpendiculaires",
+                "Parallèles",
+                "Circulaires",
+                "Sans droite support"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux segments perpendiculaires ont des supports :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Un triangle ne peut pas avoir deux angles droits car la somme dépasserait :",
               "options": [
-                { "id": "a", "label": "180°" },
-                { "id": "b", "label": "90° seulement" },
-                { "id": "c", "label": "360° avant tout calcul" },
-                { "id": "d", "label": "0°" }
+                "180°",
+                "90° seulement",
+                "360° avant tout calcul",
+                "0°"
               ],
-              "correctAnswers": ["a"]
+              "question": "Un triangle ne peut pas avoir deux angles droits car la somme dépasserait :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Les côtés opposés d'un parallélogramme rectangle (rectangle) sont :",
               "options": [
-                { "id": "a", "label": "Parallèles" },
-                { "id": "b", "label": "Perpendiculaires entre opposés" },
-                {
-                  "id": "c",
-                  "label": "De même direction que les diagonales du cercle"
-                },
-                { "id": "d", "label": "Courbes" }
+                "Parallèles",
+                "Perpendiculaires entre opposés",
+                "De même direction que les diagonales du cercle",
+                "Courbes"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les côtés opposés d'un parallélogramme rectangle (rectangle) sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "La distance d'un point à une droite est la longueur du segment :",
               "options": [
-                { "id": "a", "label": "Perpendiculaire au point" },
-                { "id": "b", "label": "Parallèle à la droite" },
-                { "id": "c", "label": "Du centre du cercle" },
-                { "id": "d", "label": "Oblique quelconque toujours" }
+                "Perpendiculaire au point",
+                "Parallèle à la droite",
+                "Du centre du cercle",
+                "Oblique quelconque toujours"
               ],
-              "correctAnswers": ["a"]
+              "question": "La distance d'un point à une droite est la longueur du segment :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Deux angles formés par une sécante sur des parallèles et situés entre les parallèles d'un même côté sont :",
               "options": [
-                { "id": "a", "label": "Supplémentaires" },
-                { "id": "b", "label": "Toujours 45°" },
-                { "id": "c", "label": "Toujours 90°" },
-                { "id": "d", "label": "Sans somme constante" }
+                "Supplémentaires",
+                "Toujours 45°",
+                "Toujours 90°",
+                "Sans somme constante"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux angles formés par une sécante sur des parallèles et situés entre les parallèles d'un même côté sont :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "prompt": "Quels énoncés décrivent un segment ?",
               "options": [
-                { "id": "a", "label": "Portion de droite entre deux points" },
-                {
-                  "id": "b",
-                  "label": "Ensemble des points entre A et B inclus"
-                },
-                { "id": "c", "label": "Illimité des deux côtés" },
-                { "id": "d", "label": "Toujours un cercle" }
+                "Portion de droite entre deux points",
+                "Ensemble des points entre A et B inclus",
+                "Illimité des deux côtés",
+                "Toujours un cercle"
               ],
-              "correctAnswers": ["a", "b"]
+              "question": "Quels énoncés décrivent un segment ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "prompt": "Une droite et une parallèle à elle ont :",
               "options": [
-                { "id": "a", "label": "Aucun point commun ou sont confondues" },
-                { "id": "b", "label": "Toujours un angle droit entre elles" },
-                { "id": "c", "label": "Toujours deux intersections" },
-                { "id": "d", "label": "La forme d'un triangle" }
+                "Aucun point commun ou sont confondues",
+                "Toujours un angle droit entre elles",
+                "Toujours deux intersections",
+                "La forme d'un triangle"
               ],
-              "correctAnswers": ["a"]
+              "question": "Une droite et une parallèle à elle ont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "prompt": "L'angle entre le petit et le grand côté d'une équerre est :",
               "options": [
-                { "id": "a", "label": "Un angle droit" },
-                { "id": "b", "label": "Un angle plat" },
-                { "id": "c", "label": "Un angle plein" },
-                { "id": "d", "label": "Toujours 60°" }
+                "Un angle droit",
+                "Un angle plat",
+                "Un angle plein",
+                "Toujours 60°"
               ],
-              "correctAnswers": ["a"]
+              "question": "L'angle entre le petit et le grand côté d'une équerre est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "prompt": "Deux droites perpendiculaires découpent le plan en :",
               "options": [
-                { "id": "a", "label": "Quatre régions" },
-                { "id": "b", "label": "Une seule région" },
-                { "id": "c", "label": "Aucune région" },
-                { "id": "d", "label": "Un cercle rempli" }
+                "Quatre régions",
+                "Une seule région",
+                "Aucune région",
+                "Un cercle rempli"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux droites perpendiculaires découpent le plan en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "prompt": "Si un angle mesure 25°, il est :",
-              "options": [
-                { "id": "a", "label": "Aigu" },
-                { "id": "b", "label": "Obtus" },
-                { "id": "c", "label": "Plat" },
-                { "id": "d", "label": "Droit" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Aigu", "Obtus", "Plat", "Droit"],
+              "question": "Si un angle mesure 25°, il est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "prompt": "Si un angle mesure 90°, il est :",
-              "options": [
-                { "id": "a", "label": "Droit" },
-                { "id": "b", "label": "Aigu strictement" },
-                { "id": "c", "label": "Obtus" },
-                { "id": "d", "label": "Plat" }
-              ],
-              "correctAnswers": ["a"]
+              "options": ["Droit", "Aigu strictement", "Obtus", "Plat"],
+              "question": "Si un angle mesure 90°, il est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "prompt": "Les angles d'un triangle rectangle ont pour mesures possibles :",
               "options": [
-                { "id": "a", "label": "90°, aigu, aigu" },
-                { "id": "b", "label": "Trois angles droits" },
-                { "id": "c", "label": "Trois angles plats" },
-                { "id": "d", "label": "360° au total seulement" }
+                "90°, aigu, aigu",
+                "Trois angles droits",
+                "Trois angles plats",
+                "360° au total seulement"
               ],
-              "correctAnswers": ["a"]
+              "question": "Les angles d'un triangle rectangle ont pour mesures possibles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "prompt": "Deux parallèles coupées par une perpendiculaire commune forment des angles :",
               "options": [
-                { "id": "a", "label": "Droits" },
-                { "id": "b", "label": "Toujours 45°" },
-                { "id": "c", "label": "Obtus seulement" },
-                { "id": "d", "label": "Sans mesure" }
+                "Droits",
+                "Toujours 45°",
+                "Obtus seulement",
+                "Sans mesure"
               ],
-              "correctAnswers": ["a"]
+              "question": "Deux parallèles coupées par une perpendiculaire commune forment des angles :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "prompt": "La demi-droite [AB) contient le point :",
               "options": [
-                { "id": "a", "label": "A" },
-                { "id": "b", "label": "B seulement si B est avant A" },
-                { "id": "c", "label": "Aucun point" },
-                { "id": "d", "label": "Tous les points de la droite entière" }
+                "A",
+                "B seulement si B est avant A",
+                "Aucun point",
+                "Tous les points de la droite entière"
               ],
-              "correctAnswers": ["a"]
+              "question": "La demi-droite [AB) contient le point :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La correction indique la bonne réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "prompt": "Pour montrer que deux droites sont parallèles, on peut utiliser des angles :",
               "options": [
-                { "id": "a", "label": "Alternes-internes égaux" },
-                { "id": "b", "label": "Toujours supplémentaires à 360°" },
-                { "id": "c", "label": "Toujours nuls seuls" },
-                { "id": "d", "label": "Du cercle uniquement" }
+                "Alternes-internes égaux",
+                "Toujours supplémentaires à 360°",
+                "Toujours nuls seuls",
+                "Du cercle uniquement"
               ],
-              "correctAnswers": ["a"]
+              "question": "Pour montrer que deux droites sont parallèles, on peut utiliser des angles :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Droites et angles"
     }
-  ]
+  ],
+  "year": "6e"
 }

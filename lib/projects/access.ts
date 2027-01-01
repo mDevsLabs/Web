@@ -22,6 +22,7 @@ export type ProjectAccess = {
     id: string;
     isArchived: boolean;
     name: string;
+    ownerId: string;
     updatedAt: Date;
   };
   role: ProjectRole;
@@ -91,6 +92,7 @@ export async function getProjectAccess(params: {
              "Project"."isArchived" AS "isArchived",
              "Project"."createdAt" AS "createdAt",
              "Project"."updatedAt" AS "updatedAt",
+             "Project"."userId"::text AS "ownerId",
              ("Project"."userId"::text = ANY(${ownerArray})) AS "isOwner",
              (SELECT pm."role" FROM "ProjectMember" pm
                WHERE pm."projectId" = "Project"."id"
@@ -110,7 +112,7 @@ export async function getProjectAccess(params: {
     const r = row as Record<string, unknown>;
     const role = resolveProjectRole({
       isOwner: r.isOwner === true,
-      membership: r.memberRole ? { role: r.memberRole as ProjectRole } : null,
+      membership: r.memberRole ? { role: String(r.memberRole) } : null,
     });
     if (!canViewProject(role)) {
       return null;
@@ -126,6 +128,7 @@ export async function getProjectAccess(params: {
         id: r.id as string,
         isArchived: r.isArchived === true,
         name: r.name as string,
+        ownerId: String(r.ownerId ?? ""),
         updatedAt: r.updatedAt as Date,
       },
       role: role as ProjectRole,

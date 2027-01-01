@@ -26,34 +26,38 @@ export function useChatVisibility({
     `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/history`
   )?.data;
 
-  const { data: localVisibility, mutate: setLocalVisibility } = useSWR(
-    `${chatId}-visibility`,
-    null,
-    {
-      fallbackData: initialVisibilityType,
-    }
-  );
+  const { data: localVisibility, mutate: setLocalVisibility } = useSWR<
+    VisibilityType | undefined
+  >(`${chatId}-visibility`, null, {
+    fallbackData: undefined,
+  });
 
-  const visibilityType = useMemo(() => {
-    if (!history) {
+  // BUG-30 : l'état local confirmé/optimiste prime sur l'historique potentiellement
+  // périmé, et l'absence de la conversation dans la première page paginée ne
+  // doit jamais faire déduire « privé » à tort.
+  const visibilityType = useMemo<VisibilityType>(() => {
+    if (localVisibility === "public" || localVisibility === "private") {
       return localVisibility;
     }
-    const chat = history.chats.find((currentChat) => currentChat.id === chatId);
-    if (!chat) {
-      return "private";
+    const chat = history?.chats.find(
+      (currentChat) => currentChat.id === chatId
+    );
+    if (chat) {
+      return chat.visibility;
     }
-    return chat.visibility;
-  }, [history, chatId, localVisibility]);
+    return initialVisibilityType;
+  }, [history, chatId, localVisibility, initialVisibilityType]);
 
   const setVisibilityType = (updatedVisibilityType: VisibilityType) => {
-    setLocalVisibility(updatedVisibilityType);
-    mutate(unstable_serialize(getChatHistoryPaginationKey));
+    const previousVisibility = visibilityType;
+    setLocalVisibility(updatedVisibilityType, { revalidate: false });
 
     updateChatVisibility({
       chatId,
       visibility: updatedVisibilityType,
     })
       .then(() => {
+        mutate(unstable_serialize(getChatHistoryPaginationKey));
         if (updatedVisibilityType === "public") {
           if (typeof window !== "undefined") {
             const shareUrl = `${window.location.origin}${apiEndpoints.chatPath(chatId)}`;
@@ -81,7 +85,8 @@ export function useChatVisibility({
         }
       })
       .catch(() => {
-        setLocalVisibility(initialVisibilityType);
+        // BUG-30 : rollback vers la valeur précédente (et pas seulement l'initiale).
+        setLocalVisibility(previousVisibility, { revalidate: false });
         mutate(unstable_serialize(getChatHistoryPaginationKey));
         toast.error(
           isSecure && updatedVisibilityType === "private"

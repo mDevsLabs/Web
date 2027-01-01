@@ -43,7 +43,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "booster-xp",
     kind: "boost",
     label: "Booster d'XP",
-    price: 80,
+    price: 40,
   },
   {
     boostMs: 20 * 60 * 1000,
@@ -52,7 +52,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "booster-xp-long",
     kind: "boost",
     label: "Booster d'XP prolongé",
-    price: 140,
+    price: 75,
   },
   {
     boostMs: 30 * 60 * 1000,
@@ -61,7 +61,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "mega-booster-xp",
     kind: "boost",
     label: "Méga booster d'XP",
-    price: 190,
+    price: 100,
   },
   {
     description:
@@ -69,14 +69,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "bouclier-ligue",
     kind: "shield",
     label: "Bouclier de ligue",
-    price: 350,
+    price: 120,
   },
   {
     description: "Protège la série si un jour est manqué. Deux gels au plus.",
     id: "gel-serie",
     kind: "freeze",
     label: "Gel de série",
-    price: 200,
+    price: 80,
   },
   {
     description:
@@ -85,7 +85,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "double-gel-serie",
     kind: "freeze",
     label: "Pack 2 gels de série",
-    price: 360,
+    price: 150,
   },
   {
     description: "Rend immédiatement 1 cœur pour repartir en quiz.",
@@ -93,14 +93,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "coeur-unite",
     kind: "hearts",
     label: "Soin d'un cœur",
-    price: 25,
+    price: 15,
   },
   {
     description: "Rend les cinq cœurs immédiatement.",
     id: "recharge-coeurs",
     kind: "hearts",
     label: "Recharge de cœurs",
-    price: 100,
+    price: 50,
   },
   {
     description: "Un anneau discret autour de l'avatar.",
@@ -114,63 +114,63 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "cadre-laurier",
     kind: "frame",
     label: "Cadre laurier",
-    price: 180,
+    price: 100,
   },
   {
     description: "Un anneau rouge rubis plein d'énergie autour de l'avatar.",
     id: "cadre-rubis",
     kind: "frame",
     label: "Cadre rubis",
-    price: 260,
+    price: 130,
   },
   {
     description: "Un anneau bleu saphir profond autour de l'avatar.",
     id: "cadre-saphir",
     kind: "frame",
     label: "Cadre saphir",
-    price: 320,
+    price: 160,
   },
   {
     description: "Un anneau doré autour de l'avatar.",
     id: "cadre-or",
     kind: "frame",
     label: "Cadre or",
-    price: 420,
+    price: 200,
   },
   {
     description: "Un anneau vert émeraude lumineux autour de l'avatar.",
     id: "cadre-emeraude",
     kind: "frame",
     label: "Cadre émeraude",
-    price: 460,
+    price: 230,
   },
   {
     description: "Un anneau violet pourpre éclatant.",
     id: "cadre-amethyste",
     kind: "frame",
     label: "Cadre améthyste",
-    price: 500,
+    price: 260,
   },
   {
     description: "Un anneau cyan scintillant pour les passionnés.",
     id: "cadre-diamant",
     kind: "frame",
     label: "Cadre diamant",
-    price: 600,
+    price: 320,
   },
   {
     description: "Un anneau doré flamboyant à halo chaleureux.",
     id: "cadre-solaire",
     kind: "frame",
     label: "Cadre solaire",
-    price: 750,
+    price: 380,
   },
   {
     description: "Un anneau indigo cosmique pour les maîtres du parcours.",
     id: "cadre-nebuleuse",
     kind: "frame",
     label: "Cadre nébuleuse",
-    price: 950,
+    price: 450,
   },
   {
     description:
@@ -178,7 +178,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "titre-curieux",
     kind: "title",
     label: "Esprit curieux",
-    price: 120,
+    price: 70,
   },
   {
     description:
@@ -186,14 +186,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "titre-assidu",
     kind: "title",
     label: "Élève assidu",
-    price: 240,
+    price: 120,
   },
   {
     description: "Affiche le titre « Érudit du parcours » sous ton nom.",
     id: "titre-erudit",
     kind: "title",
     label: "Érudit du parcours",
-    price: 400,
+    price: 180,
   },
   {
     description:
@@ -201,14 +201,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "titre-maitre-quiz",
     kind: "title",
     label: "Maître des quiz",
-    price: 650,
+    price: 280,
   },
   {
     description: "Le titre honorifique ultime réservé aux élèves infatigables.",
     id: "titre-legende",
     kind: "title",
     label: "Légende de Quizzly",
-    price: 950,
+    price: 450,
   },
   {
     description:
@@ -216,14 +216,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "badge-flamme",
     kind: "badge",
     label: "Insigne Flamme vive",
-    price: 150,
+    price: 80,
   },
   {
     description: "Épingle la boussole des explorateurs sur ton profil Quizzly.",
     id: "badge-boussole",
     kind: "badge",
     label: "Insigne Boussole",
-    price: 220,
+    price: 110,
   },
   {
     description:
@@ -231,7 +231,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "badge-plume",
     kind: "badge",
     label: "Insigne Plume d'élite",
-    price: 320,
+    price: 160,
   },
   {
     description:
@@ -239,14 +239,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "badge-atome",
     kind: "badge",
     label: "Insigne Esprit scientifique",
-    price: 480,
+    price: 240,
   },
   {
     description: "Épingle une couronne royale prestigieuse à côté de ton nom.",
     id: "badge-couronne",
     kind: "badge",
     label: "Insigne Couronne royale",
-    price: 850,
+    price: 400,
   },
 ];
 

@@ -1,2728 +1,2769 @@
 {
+  "flashcards": [
+    {
+      "answer": "Instance en cours d'exécution d'un programme / Identifié par un PID",
+      "hint": "Processus = programme actif + ressources ; le binaire sur disque n'est pas un processus tant qu'il n'est pas lancé.",
+      "id": "terminale-nsi-03-fc-1",
+      "question": "Un processus, dans un OS moderne :"
+    },
+    {
+      "answer": "Running (sur CPU) / Ready (prêt, attend CPU)",
+      "hint": "Running/Ready/Blocked sont classiques ; Compiled n'est pas un état OS standard.",
+      "id": "terminale-nsi-03-fc-2",
+      "question": "États usuels d'un processus :"
+    },
+    {
+      "answer": "Équité et réactivité / Utilisation du CPU",
+      "hint": "Throughput, temps de réponse, équité sont des critères classiques.",
+      "id": "terminale-nsi-03-fc-3",
+      "question": "Objectifs de la planification :"
+    },
+    {
+      "answer": "Crée un processus fils / Copie logique de l'espace d'adressage du père",
+      "hint": "Fils reçoit nouveau PID ; copy-on-write souvent.",
+      "id": "terminale-nsi-03-fc-4",
+      "question": "fork() sous Unix :"
+    }
+  ],
   "id": "terminale-nsi-03",
-  "year": "terminale",
-  "subject": "nsi",
-  "title": "Architectures et systèmes",
   "order": 3,
+  "subject": "nsi",
+  "summarySheet": {
+    "category": "numerique",
+    "commonMistakes": [
+      "Confondre les notions de « Processus » et « Protocoles de routage »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Processus",
+      "Unité 2 — Protocoles de routage",
+      "Processus = programme actif + ressources ; le binaire sur disque n'est pas un processus tant qu'il n'est pas lancé.",
+      "Running/Ready/Blocked sont classiques ; Compiled n'est pas un état OS standard.",
+      "Throughput, temps de réponse, équité sont des critères classiques."
+    ],
+    "summary": "Synthèse de NSI (terminale) sur « Architectures et systèmes » : Processus et Protocoles de routage.",
+    "title": "Architectures et systèmes"
+  },
+  "title": "Architectures et systèmes",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Processus",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Notions de processus",
           "questions": [
             {
-              "id": "q01-01",
-              "type": "multiple_choice",
-              "question": "Un processus, dans un OS moderne :",
+              "correctAnswers": [0, 1],
+              "explanation": "Processus = programme actif + ressources ; le binaire sur disque n'est pas un processus tant qu'il n'est pas lancé.",
+              "id": "q1",
               "options": [
                 "Instance en cours d'exécution d'un programme",
                 "Identifié par un PID",
                 "Strictement identique à un fichier .exe inactif sur disque",
                 "Ne possède jamais de contexte propre"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Processus = programme actif + ressources ; le binaire sur disque n'est pas un processus tant qu'il n'est pas lancé."
+              "question": "Un processus, dans un OS moderne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q01-02",
-              "type": "single_choice",
-              "question": "Le PCB (Process Control Block) contient surtout :",
+              "correctAnswers": [0],
+              "explanation": "Structure noyau pour sauver/restaurer le contexte lors des commutations.",
+              "id": "q2",
               "options": [
                 "État, registres, PID, infos de planification",
                 "Le code source Python du programme",
                 "La table de routage du routeur",
                 "Uniquement le nom du fichier image"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure noyau pour sauver/restaurer le contexte lors des commutations."
+              "question": "Le PCB (Process Control Block) contient surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-03",
-              "type": "single_choice",
-              "question": "Programme vs processus :",
+              "correctAnswers": [0],
+              "explanation": "Un programme peut avoir plusieurs processus (instances).",
+              "id": "q3",
               "options": [
                 "Programme statique ; processus dynamique exécuté",
                 "Synonymes stricts",
                 "Le programme a un PID",
                 "Le processus est toujours sur disque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un programme peut avoir plusieurs processus (instances)."
+              "question": "Programme vs processus :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-04",
-              "type": "single_choice",
-              "question": "Mode utilisateur :",
+              "correctAnswers": [0],
+              "explanation": "Le noyau (mode kernel) protège le matériel.",
+              "id": "q4",
               "options": [
                 "Code application sans accès matériel privilégié direct",
                 "Toutes les instructions CPU autorisées",
                 "Modification libre de la MMU",
                 "Exécution du microcode seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le noyau (mode kernel) protège le matériel."
+              "question": "Mode utilisateur :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-05",
-              "type": "single_choice",
-              "question": "Appel système (syscall) :",
+              "correctAnswers": [0],
+              "explanation": "Ex. : read, write, fork, exit.",
+              "id": "q5",
               "options": [
                 "Interface contrôlée vers services du noyau",
                 "Requête HTTP",
                 "Protocole BGP",
                 "Jointure SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. : read, write, fork, exit."
+              "question": "Appel système (syscall) :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-06",
-              "type": "single_choice",
-              "question": "Multitâche préemptif :",
+              "correctAnswers": [0],
+              "explanation": "Quantum, timer ou E/S déclenchent le changement de contexte.",
+              "id": "q6",
               "options": [
                 "Le planificateur peut retirer le CPU au processus courant",
                 "Un processus garde le CPU jusqu'à la fin sans interruption",
                 "Un seul processus existe",
                 "Pas de file ready"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quantum, timer ou E/S déclenchent le changement de contexte."
+              "question": "Multitâche préemptif :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-07",
-              "type": "single_choice",
-              "question": "Multicœur et parallélisme :",
+              "correctAnswers": [0],
+              "explanation": "Monoprocesseur = concurrence par alternance ; multicœur = parallélisme réel.",
+              "id": "q7",
               "options": [
                 "Exécution simultanée possible sur plusieurs cœurs",
                 "Interdit tout partage",
                 "Supprime le planificateur",
                 "Remplace la RAM"
               ],
-              "correctAnswers": [0],
-              "explanation": "Monoprocesseur = concurrence par alternance ; multicœur = parallélisme réel."
+              "question": "Multicœur et parallélisme :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-08",
-              "type": "single_choice",
-              "question": "Isolation entre processus :",
+              "correctAnswers": [0],
+              "explanation": "Limite qu'un processus corrompe un autre ; IPC si échange voulu.",
+              "id": "q8",
               "options": [
                 "Espaces d'adressage séparés",
                 "Partage obligatoire de toutes les variables globales",
                 "Même pile pour tous",
                 "PID identiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Limite qu'un processus corrompe un autre ; IPC si échange voulu."
+              "question": "Isolation entre processus :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-09",
-              "type": "single_choice",
-              "question": "Ordonnancement (scheduling) :",
+              "correctAnswers": [0],
+              "explanation": "FIFO, tourniquet, priorités, etc.",
+              "id": "q9",
               "options": [
                 "Choix du processus qui obtient le CPU",
                 "Compression gzip",
                 "Agrégation CIDR",
                 "Normalisation 3FN"
               ],
-              "correctAnswers": [0],
-              "explanation": "FIFO, tourniquet, priorités, etc."
+              "question": "Ordonnancement (scheduling) :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-10",
-              "type": "single_choice",
-              "question": "Commutation de contexte :",
+              "correctAnswers": [0],
+              "explanation": "Coût non nul payé par le système.",
+              "id": "q10",
               "options": [
                 "Sauver/restaurer registres et état (PCB)",
                 "Copier le disque entier",
                 "Recalculer OSPF",
                 "Compiler le noyau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coût non nul payé par le système."
+              "question": "Commutation de contexte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Notions de processus"
         },
         {
           "id": "q02",
-          "title": "États et cycle de vie",
           "questions": [
             {
-              "id": "q02-01",
-              "type": "multiple_choice",
-              "question": "États usuels d'un processus :",
+              "correctAnswers": [0, 1],
+              "explanation": "Running/Ready/Blocked sont classiques ; Compiled n'est pas un état OS standard.",
+              "id": "q1",
               "options": [
                 "Running (sur CPU)",
                 "Ready (prêt, attend CPU)",
                 "Compiled (état standard OS)",
                 "Blocked (attend E/S ou événement)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Running/Ready/Blocked sont classiques ; Compiled n'est pas un état OS standard."
+              "question": "États usuels d'un processus :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q02-02",
-              "type": "single_choice",
-              "question": "État ready signifie :",
+              "correctAnswers": [0],
+              "explanation": "Le processus peut tourner dès qu'un cœur est libre.",
+              "id": "q2",
               "options": [
                 "Éligible au CPU, en file d'attente",
                 "Terminé",
                 "Zombie obligatoire",
                 "En E/S bloquante forcée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le processus peut tourner dès qu'un cœur est libre."
+              "question": "État ready signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-03",
-              "type": "single_choice",
-              "question": "État blocked :",
+              "correctAnswers": [0],
+              "explanation": "Ex. read() bloquant.",
+              "id": "q3",
               "options": [
                 "Attente d'un événement (E/S, signal, ressource)",
                 "Exécution sur CPU",
                 "PID libéré",
                 "Compilation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. read() bloquant."
+              "question": "État blocked :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-04",
-              "type": "single_choice",
-              "question": "Processus zombie :",
+              "correctAnswers": [0],
+              "explanation": "Entrée table processus conservée jusqu'à wait du père.",
+              "id": "q4",
               "options": [
                 "Terminé, père n'a pas encore wait()",
                 "Bloqué sur disque",
                 "Sans mémoire",
                 "Thread seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entrée table processus conservée jusqu'à wait du père."
+              "question": "Processus zombie :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-05",
-              "type": "single_choice",
-              "question": "Transition running → ready :",
+              "correctAnswers": [0],
+              "explanation": "Le processus reste prêt à reprendre.",
+              "id": "q5",
               "options": [
                 "Preemption ou fin de quantum",
                 "Uniquement exit()",
                 "Fork",
                 "Format disque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le processus reste prêt à reprendre."
+              "question": "Transition running → ready :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-06",
-              "type": "single_choice",
-              "question": "Transition blocked → ready :",
+              "correctAnswers": [0],
+              "explanation": "E/S terminée ou ressource disponible.",
+              "id": "q6",
               "options": [
                 "Événement attendu survenu",
                 "Suppression du PCB",
                 "Changement de langage",
                 "Route statique"
               ],
-              "correctAnswers": [0],
-              "explanation": "E/S terminée ou ressource disponible."
+              "question": "Transition blocked → ready :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-07",
-              "type": "single_choice",
-              "question": "Diagramme états-processus sert à :",
+              "correctAnswers": [0],
+              "explanation": "Outil de cours NSI architectures.",
+              "id": "q7",
               "options": [
                 "Modéliser le cycle de vie et les commutations",
                 "Router IP",
                 "Modéliser SQL",
                 "Trier un tableau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil de cours NSI architectures."
+              "question": "Diagramme états-processus sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-08",
-              "type": "single_choice",
-              "question": "Processus terminé (terminated) :",
+              "correctAnswers": [0],
+              "explanation": "wait() du père finalise la récupération.",
+              "id": "q8",
               "options": [
                 "Libère ressources sauf cas zombie",
                 "Reste forever sur CPU",
                 "Devient noyau",
                 "Perd son code source"
               ],
-              "correctAnswers": [0],
-              "explanation": "wait() du père finalise la récupération."
+              "question": "Processus terminé (terminated) :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-09",
-              "type": "single_choice",
-              "question": "File ready :",
+              "correctAnswers": [0],
+              "explanation": "Queue d'attente CPU.",
+              "id": "q9",
               "options": [
                 "Processus prêts pour le planificateur",
                 "Fichiers temporaires",
                 "Paquets ICMP",
                 "Pages web"
               ],
-              "correctAnswers": [0],
-              "explanation": "Queue d'attente CPU."
+              "question": "File ready :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-10",
-              "type": "single_choice",
-              "question": "Swapping (échange) peut envoyer un processus :",
+              "correctAnswers": [0],
+              "explanation": "Manque de mémoire : partie du processus sur disque.",
+              "id": "q10",
               "options": [
                 "Hors RAM vers swap (bloqué/suspendu selon OS)",
                 "Directement en running",
                 "En compilation",
                 "En BGP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Manque de mémoire : partie du processus sur disque."
+              "question": "Swapping (échange) peut envoyer un processus :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "États et cycle de vie"
         },
         {
           "id": "q03",
-          "title": "Planification CPU",
           "questions": [
             {
-              "id": "q03-01",
-              "type": "multiple_choice",
-              "question": "Objectifs de la planification :",
+              "correctAnswers": [0, 1],
+              "explanation": "Throughput, temps de réponse, équité sont des critères classiques.",
+              "id": "q1",
               "options": [
                 "Équité et réactivité",
                 "Utilisation du CPU",
                 "Remplacer le modèle relationnel",
                 "Chiffrer TLS"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Throughput, temps de réponse, équité sont des critères classiques."
+              "question": "Objectifs de la planification :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q03-02",
-              "type": "single_choice",
-              "question": "FIFO (FCFS) :",
+              "correctAnswers": [0],
+              "explanation": "Simple mais convoy effect possible.",
+              "id": "q2",
               "options": [
                 "Ordre d'arrivée dans la file ready",
                 "Priorité dynamique seule",
                 "Tri par taille mémoire",
                 "Aléatoire pur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Simple mais convoy effect possible."
+              "question": "FIFO (FCFS) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-03",
-              "type": "single_choice",
-              "question": "Tourniquet (Round-Robin) :",
+              "correctAnswers": [0],
+              "explanation": "Bon pour interactif si quantum adapté.",
+              "id": "q3",
               "options": [
                 "Quantum de temps puis passage au suivant",
                 "CPU jusqu'à exit sans partage",
                 "Un seul processus",
                 "Sans file ready"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bon pour interactif si quantum adapté."
+              "question": "Tourniquet (Round-Robin) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-04",
-              "type": "single_choice",
-              "question": "Priorité statique :",
+              "correctAnswers": [0],
+              "explanation": "Peut causer famine de basse priorité.",
+              "id": "q4",
               "options": [
                 "Priorité fixée à la création",
                 "Toujours identique pour tous",
                 "Interdit en OS",
                 "Remplace PID"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peut causer famine de basse priorité."
+              "question": "Priorité statique :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-05",
-              "type": "single_choice",
-              "question": "Priorité dynamique :",
+              "correctAnswers": [0],
+              "explanation": "Évite monopolisation.",
+              "id": "q5",
               "options": [
                 "Ajustée (vieillissement, pénalités CPU)",
                 "Jamais modifiée",
                 "Uniquement pour threads",
                 "Pour routage RIP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évite monopolisation."
+              "question": "Priorité dynamique :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-06",
-              "type": "single_choice",
-              "question": "Quantum trop grand en RR :",
+              "correctAnswers": [0],
+              "explanation": "Moins de préemption.",
+              "id": "q6",
               "options": [
                 "Comportement proche FIFO",
                 "Temps de réponse optimal garanti",
                 "Supprime ready",
                 "Interdit E/S"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moins de préemption."
+              "question": "Quantum trop grand en RR :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-07",
-              "type": "single_choice",
-              "question": "Planification preemptive vs cooperative :",
+              "correctAnswers": [0],
+              "explanation": "Distinction fondamentale.",
+              "id": "q7",
               "options": [
                 "Preemptive : OS reprend CPU ; coop : cession volontaire",
                 "Identiques",
                 "Coop : timer obligatoire",
                 "Preemptive : sans interruptions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction fondamentale."
+              "question": "Planification preemptive vs cooperative :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-08",
-              "type": "single_choice",
-              "question": "Charge système (load average) reflète :",
+              "correctAnswers": [0],
+              "explanation": "Indicateur de saturation.",
+              "id": "q8",
               "options": [
                 "Pression sur les processus prêts / ressources",
                 "Taille du disque",
                 "Nombre de tables SQL",
                 "Couleur UI"
               ],
-              "correctAnswers": [0],
-              "explanation": "Indicateur de saturation."
+              "question": "Charge système (load average) reflète :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-09",
-              "type": "single_choice",
-              "question": "Processus interactif vs batch :",
+              "correctAnswers": [0],
+              "explanation": "Politiques différentes possibles.",
+              "id": "q9",
               "options": [
                 "Interactif : faible latence ; batch : débit",
                 "Identiques",
                 "Batch sans OS",
                 "Interactif sans CPU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politiques différentes possibles."
+              "question": "Processus interactif vs batch :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-10",
-              "type": "single_choice",
-              "question": "Ordonnanceur du noyau s'exécute :",
+              "correctAnswers": [0],
+              "explanation": "Code privilégié.",
+              "id": "q10",
               "options": [
                 "Lors de commutation ou événements (timer, E/S)",
                 "Uniquement au boot",
                 "Côté navigateur",
                 "Dans chaque processus user sans privilège"
               ],
-              "correctAnswers": [0],
-              "explanation": "Code privilégié."
+              "question": "Ordonnanceur du noyau s'exécute :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Planification CPU"
         },
         {
           "id": "q04",
-          "title": "fork, exec et wait",
           "questions": [
             {
-              "id": "q04-01",
-              "type": "multiple_choice",
-              "question": "fork() sous Unix :",
+              "correctAnswers": [0, 1],
+              "explanation": "Fils reçoit nouveau PID ; copy-on-write souvent.",
+              "id": "q1",
               "options": [
                 "Crée un processus fils",
                 "Copie logique de l'espace d'adressage du père",
                 "Supprime le père",
                 "Compile Java"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Fils reçoit nouveau PID ; copy-on-write souvent."
+              "question": "fork() sous Unix :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q04-02",
-              "type": "single_choice",
-              "question": "Valeur de retour de fork() :",
+              "correctAnswers": [0],
+              "explanation": "Permet de distinguer père et fils.",
+              "id": "q2",
               "options": [
                 "0 dans le fils, PID du fils dans le père",
                 "Toujours 0",
                 "Toujours -1",
                 "Identique père/fils"
               ],
-              "correctAnswers": [0],
-              "explanation": "Permet de distinguer père et fils."
+              "question": "Valeur de retour de fork() :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-03",
-              "type": "single_choice",
-              "question": "exec() :",
+              "correctAnswers": [0],
+              "explanation": "Même processus, nouveau binaire.",
+              "id": "q3",
               "options": [
                 "Remplace l'image mémoire par un nouveau programme",
                 "Crée toujours un fils",
                 "Change le PID",
                 "Ferme le réseau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même processus, nouveau binaire."
+              "question": "exec() :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-04",
-              "type": "single_choice",
-              "question": "wait() / waitpid() :",
+              "correctAnswers": [0],
+              "explanation": "Évite zombies.",
+              "id": "q4",
               "options": [
                 "Synchronise terminaison fils et récupère code sortie",
                 "Lance OSPF",
                 "Crée thread",
                 "Formate disque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évite zombies."
+              "question": "wait() / waitpid() :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-05",
-              "type": "single_choice",
-              "question": "exit() :",
+              "correctAnswers": [0],
+              "explanation": "Libération ressources (sauf zombie).",
+              "id": "q5",
               "options": [
                 "Termine le processus courant",
                 "Redémarre le CPU",
                 "Ajoute route statique",
                 "Commit SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Libération ressources (sauf zombie)."
+              "question": "exit() :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-06",
-              "type": "single_choice",
-              "question": "Chaîne fork + exec typique :",
+              "correctAnswers": [0],
+              "explanation": "Modèle création processus Unix.",
+              "id": "q6",
               "options": [
                 "Shell lance commande via nouveau programme",
                 "Tri topologique",
                 "Dijkstra",
                 "Heap sort"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle création processus Unix."
+              "question": "Chaîne fork + exec typique :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-07",
-              "type": "single_choice",
-              "question": "Processus fils hérite souvent :",
+              "correctAnswers": [0],
+              "explanation": "Héritage à la création.",
+              "id": "q7",
               "options": [
                 "Descripteurs fichiers ouverts, environnement",
                 "Table de routage BGP du routeur",
                 "Schéma SQL",
                 "Code source du noyau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Héritage à la création."
+              "question": "Processus fils hérite souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-08",
-              "type": "single_choice",
-              "question": "Orphelin (père mort avant fils) :",
+              "correctAnswers": [0],
+              "explanation": "Convention Unix/Linux.",
+              "id": "q8",
               "options": [
                 "Adopté par init/systemd qui wait()",
                 "Supprimé instantanément toujours",
                 "Devient noyau",
                 "Perd PID"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention Unix/Linux."
+              "question": "Orphelin (père mort avant fils) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-09",
-              "type": "single_choice",
-              "question": "Code de sortie d'un processus :",
+              "correctAnswers": [0],
+              "explanation": "Statut succès/erreur.",
+              "id": "q9",
               "options": [
                 "Entier signalé au père via wait",
                 "Adresse IP",
                 "Clé primaire",
                 "Hauteur arbre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statut succès/erreur."
+              "question": "Code de sortie d'un processus :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-10",
-              "type": "single_choice",
-              "question": "fork bomb :",
+              "correctAnswers": [0],
+              "explanation": "Déni de service par épuisement ressources.",
+              "id": "q10",
               "options": [
                 "Création récursive massive de processus",
                 "Algorithme de routage",
                 "Requête SELECT",
                 "Rotation AVL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Déni de service par épuisement ressources."
+              "question": "fork bomb :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "fork, exec et wait"
         },
         {
           "id": "q05",
-          "title": "Threads et parallélisme",
           "questions": [
             {
-              "id": "q05-01",
-              "type": "multiple_choice",
-              "question": "Thread vs processus :",
+              "correctAnswers": [0, 1],
+              "explanation": "Threads légers : même PID, piles séparées.",
+              "id": "q1",
               "options": [
                 "Threads partagent l'espace d'adressage du processus",
                 "Chaque thread a sa pile",
                 "Thread = toujours processus séparé avec PID distinct",
                 "Processus ne peut pas avoir plusieurs threads"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Threads légers : même PID, piles séparées."
+              "question": "Thread vs processus :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q05-02",
-              "type": "single_choice",
-              "question": "Avantage des threads :",
+              "correctAnswers": [0],
+              "explanation": "Partage mémoire facilite IPC intra-processus.",
+              "id": "q2",
               "options": [
                 "Parallélisme/cooperation avec coût création moindre",
                 "Isolation mémoire totale entre threads",
                 "Pas de synchronisation nécessaire",
                 "Remplace le noyau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Partage mémoire facilite IPC intra-processus."
+              "question": "Avantage des threads :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-03",
-              "type": "single_choice",
-              "question": "pthread (POSIX) modélise :",
+              "correctAnswers": [0],
+              "explanation": "API standard Unix-like.",
+              "id": "q3",
               "options": [
                 "Threads dans un processus",
                 "Paquets IP",
                 "Transactions SQL",
                 "Graphes"
               ],
-              "correctAnswers": [0],
-              "explanation": "API standard Unix-like."
+              "question": "pthread (POSIX) modélise :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-04",
-              "type": "single_choice",
-              "question": "Parallélisme de données (terminale) :",
+              "correctAnswers": [0],
+              "explanation": "Ex. boucles parallélisables.",
+              "id": "q4",
               "options": [
                 "Répartir traitement sur plusieurs cœurs/threads",
                 "Un seul fil d'exécution obligatoire",
                 "Routage statique",
                 "Normalisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. boucles parallélisables."
+              "question": "Parallélisme de données (terminale) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-05",
-              "type": "single_choice",
-              "question": "GIL Python (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Limite parallélisme CPU pur en CPython.",
+              "id": "q5",
               "options": [
                 "Un seul thread exécute bytecode à la fois (CPython)",
                 "Threads illimités parallèles CPU",
                 "Remplace OS",
                 "Protocole réseau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Limite parallélisme CPU pur en CPython."
+              "question": "GIL Python (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-06",
-              "type": "single_choice",
-              "question": "Création thread coûte moins que processus car :",
+              "correctAnswers": [0],
+              "explanation": "Moins de structures noyau.",
+              "id": "q6",
               "options": [
                 "Pas de nouvel espace d'adressage complet",
                 "Pas de pile",
                 "Pas de planificateur",
                 "Pas de CPU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moins de structures noyau."
+              "question": "Création thread coûte moins que processus car :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-07",
-              "type": "single_choice",
-              "question": "Thread daemon (Python) :",
+              "correctAnswers": [0],
+              "explanation": "Se termine quand le main termine.",
+              "id": "q7",
               "options": [
                 "Ne bloque pas la fin du programme principal",
                 "Empêche exit",
                 "Processus zombie",
                 "Route par défaut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Se termine quand le main termine."
+              "question": "Thread daemon (Python) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-08",
-              "type": "single_choice",
-              "question": "Race condition :",
+              "correctAnswers": [0],
+              "explanation": "Motivation synchronisation.",
+              "id": "q8",
               "options": [
                 "Résultat dépend de l'ordre d'exécution concurrent",
                 "Toujours déterministe",
                 "Erreur SQL",
                 "Cycle eulerien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Motivation synchronisation."
+              "question": "Race condition :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-09",
-              "type": "single_choice",
-              "question": "Affinité CPU (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Optimisation performance.",
+              "id": "q9",
               "options": [
                 "Favoriser même cœur pour cache",
                 "Interdit multicœur",
                 "BGP",
                 "FK SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Optimisation performance."
+              "question": "Affinité CPU (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-10",
-              "type": "single_choice",
-              "question": "Modèle processus lourd / threads légers :",
+              "correctAnswers": [0],
+              "explanation": "Architecture hybride courante.",
+              "id": "q10",
               "options": [
                 "Processus isolés ; threads coopèrent dans un processus",
                 "Identiques",
                 "Threads ont PID différents toujours",
                 "Processus sans OS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Architecture hybride courante."
+              "question": "Modèle processus lourd / threads légers :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Threads et parallélisme"
         },
         {
           "id": "q06",
-          "title": "Concurrence et sections critiques",
           "questions": [
             {
-              "id": "q06-01",
-              "type": "multiple_choice",
-              "question": "Section critique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Exclusion mutuelle nécessaire.",
+              "id": "q1",
               "options": [
                 "Zone accédant à ressource partagée",
                 "Doit être protégée pour éviter incohérences",
                 "Toujours sans lock",
                 "Uniquement réseau"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Exclusion mutuelle nécessaire."
+              "question": "Section critique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q06-02",
-              "type": "single_choice",
-              "question": "Exclusion mutuelle :",
+              "correctAnswers": [0],
+              "explanation": "Préserve invariants.",
+              "id": "q2",
               "options": [
                 "Un seul thread/processus dans la section à la fois",
                 "Plusieurs écrivains simultanés libres",
                 "Routage RIP",
                 "SELECT *"
               ],
-              "correctAnswers": [0],
-              "explanation": "Préserve invariants."
+              "question": "Exclusion mutuelle :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-03",
-              "type": "single_choice",
-              "question": "Interblocage (deadlock) :",
+              "correctAnswers": [0],
+              "explanation": "Cycle de détention ressources.",
+              "id": "q3",
               "options": [
                 "Ensemble de processus qui s'attendent mutuellement",
                 "Fin normale",
                 "BFS",
                 "Tri topologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cycle de détention ressources."
+              "question": "Interblocage (deadlock) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-04",
-              "type": "single_choice",
-              "question": "Conditions de Coffman pour deadlock :",
+              "correctAnswers": [0],
+              "explanation": "Cadre théorique.",
+              "id": "q4",
               "options": [
                 "Mutuelle exclusion, hold-and-wait, no preemption, cycle attente",
                 "Une seule condition",
                 "Uniquement SQL",
                 "ICMP seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre théorique."
+              "question": "Conditions de Coffman pour deadlock :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-05",
-              "type": "single_choice",
-              "question": "Famine (starvation) :",
+              "correctAnswers": [0],
+              "explanation": "Priorité ou ordre injuste.",
+              "id": "q5",
               "options": [
                 "Processus n'obtient jamais la ressource",
                 "Trop de CPU",
                 "Trop de RAM toujours",
                 "Euler"
               ],
-              "correctAnswers": [0],
-              "explanation": "Priorité ou ordre injuste."
+              "question": "Famine (starvation) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-06",
-              "type": "single_choice",
-              "question": "Propriété de sûreté (safety) :",
+              "correctAnswers": [0],
+              "explanation": "Correctitude.",
+              "id": "q6",
               "options": [
                 "Pas d'état incohérent atteint",
                 "Pas de deadlock toujours garanti",
                 "Vitesse maximale",
                 "Sans OS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Correctitude."
+              "question": "Propriété de sûreté (safety) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-07",
-              "type": "single_choice",
-              "question": "Propriété de vivacité (liveness) :",
+              "correctAnswers": [0],
+              "explanation": "Complète la sûreté.",
+              "id": "q7",
               "options": [
                 "Progression : pas d'attente éternelle",
                 "Sans mémoire",
                 "Sans CPU",
                 "Sans threads"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complète la sûreté."
+              "question": "Propriété de vivacité (liveness) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-08",
-              "type": "single_choice",
-              "question": "Test-and-set / compare-and-swap :",
+              "correctAnswers": [0],
+              "explanation": "Base des locks bas niveau.",
+              "id": "q8",
               "options": [
                 "Primitives atomiques matérielles",
                 "Protocoles BGP",
                 "Vues SQL",
                 "HTML"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base des locks bas niveau."
+              "question": "Test-and-set / compare-and-swap :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-09",
-              "type": "single_choice",
-              "question": "Verrou spinlock :",
+              "correctAnswers": [0],
+              "explanation": "Adapté courte contention.",
+              "id": "q9",
               "options": [
                 "Attente active (boucle) jusqu'à libération",
                 "Toujours sleep",
                 "Routage",
                 "Jointure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adapté courte contention."
+              "question": "Verrou spinlock :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-10",
-              "type": "single_choice",
-              "question": "Ordre des accès non synchronisés :",
+              "correctAnswers": [0],
+              "explanation": "Source de bugs subtils.",
+              "id": "q10",
               "options": [
                 "Non déterministe (concurrence)",
                 "Toujours séquentiel apparent",
                 "Fixé par SQL",
                 "Fixé par IP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Source de bugs subtils."
+              "question": "Ordre des accès non synchronisés :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Concurrence et sections critiques"
         },
         {
           "id": "q07",
-          "title": "Synchronisation",
           "questions": [
             {
-              "id": "q07-01",
-              "type": "multiple_choice",
-              "question": "Sémaphore compteur :",
+              "correctAnswers": [0, 1],
+              "explanation": "Dijkstra : synchronisation classique.",
+              "id": "q1",
               "options": [
                 "P() (wait) décrémente si >0 sinon bloque",
                 "V() (signal) incrémente et réveille",
                 "Remplace TCP",
                 "Est une clé SQL"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dijkstra : synchronisation classique."
+              "question": "Sémaphore compteur :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q07-02",
-              "type": "single_choice",
-              "question": "Mutex :",
+              "correctAnswers": [0],
+              "explanation": "Un seul détenteur.",
+              "id": "q2",
               "options": [
                 "Verrou binaire d'exclusion mutuelle",
                 "Protocole RIP",
                 "Index B-tree",
                 "Vue matérialisée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un seul détenteur."
+              "question": "Mutex :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-03",
-              "type": "single_choice",
-              "question": "Moniteur (Hoare/Mesa) :",
+              "correctAnswers": [0],
+              "explanation": "Encapsule attente/signal.",
+              "id": "q3",
               "options": [
                 "Structure avec mutex + variables condition",
                 "Routeur Cisco seul",
                 "Fichier CSV",
                 "Graphe non orienté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Encapsule attente/signal."
+              "question": "Moniteur (Hoare/Mesa) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-04",
-              "type": "single_choice",
-              "question": "Variable condition :",
+              "correctAnswers": [0],
+              "explanation": "wait/signal associés.",
+              "id": "q4",
               "options": [
                 "Attendre un événement sous mutex",
                 "Remplace PID",
                 "MTU Ethernet",
                 "PK composite"
               ],
-              "correctAnswers": [0],
-              "explanation": "wait/signal associés."
+              "question": "Variable condition :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-05",
-              "type": "single_choice",
-              "question": "Producteur-consommateur :",
+              "correctAnswers": [0],
+              "explanation": "Problème classique NSI.",
+              "id": "q5",
               "options": [
                 "File bornée + sémaphores/mutex",
                 "Dijkstra seul",
                 "Kruskal",
                 "PageRank"
               ],
-              "correctAnswers": [0],
-              "explanation": "Problème classique NSI."
+              "question": "Producteur-consommateur :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-06",
-              "type": "single_choice",
-              "question": "Lecteurs-écrivains :",
+              "correctAnswers": [0],
+              "explanation": "Politique de concurrence.",
+              "id": "q6",
               "options": [
                 "Plusieurs lecteurs OU un écrivain",
                 "Tous écrivent librement",
                 "Sans données partagées",
                 "Sans OS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique de concurrence."
+              "question": "Lecteurs-écrivains :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-07",
-              "type": "single_choice",
-              "question": "Barrier (barrière) :",
+              "correctAnswers": [0],
+              "explanation": "Tous attendent le dernier.",
+              "id": "q7",
               "options": [
                 "Synchronise N threads à un point",
                 "Route statique",
                 "DROP TABLE",
                 "DNS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tous attendent le dernier."
+              "question": "Barrier (barrière) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-08",
-              "type": "single_choice",
-              "question": "Lock granulaire fin :",
+              "correctAnswers": [0],
+              "explanation": "Performance vs complexité.",
+              "id": "q8",
               "options": [
                 "Verrous par ressource pour limiter contention",
                 "Un lock global unique toujours",
                 "Interdit",
                 "BGP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Performance vs complexité."
+              "question": "Lock granulaire fin :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-09",
-              "type": "single_choice",
-              "question": "Priority inversion :",
+              "correctAnswers": [0],
+              "explanation": "Problème temps réel.",
+              "id": "q9",
               "options": [
                 "Thread basse priorité retient lock haute priorité",
                 "Toujours souhaitable",
                 "ICMP",
                 "1FN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Problème temps réel."
+              "question": "Priority inversion :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-10",
-              "type": "single_choice",
-              "question": "Éviter deadlock par ordre ressources :",
+              "correctAnswers": [0],
+              "explanation": "Prevention classique.",
+              "id": "q10",
               "options": [
                 "Acquisition ordonnée des locks",
                 "Supprimer mutex",
                 "Cartésien SQL",
                 "NAT seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prevention classique."
+              "question": "Éviter deadlock par ordre ressources :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synchronisation"
         },
         {
           "id": "q08",
-          "title": "Mémoire virtuelle et processus",
           "questions": [
             {
-              "id": "q08-01",
-              "type": "multiple_choice",
-              "question": "Mémoire virtuelle :",
+              "correctAnswers": [0, 1],
+              "explanation": "Isolation + partage physique.",
+              "id": "q1",
               "options": [
                 "Abstraction adressage par processus",
                 "Pagination en pages fixes",
                 "Supprime toute RAM",
                 "Remplace IP"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Isolation + partage physique."
+              "question": "Mémoire virtuelle :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q08-02",
-              "type": "single_choice",
-              "question": "Page fault :",
+              "correctAnswers": [0],
+              "explanation": "Trap noyau.",
+              "id": "q2",
               "options": [
                 "Accès page absente RAM → chargement",
                 "Succès toujours",
                 "Route RIP",
                 "Commit SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trap noyau."
+              "question": "Page fault :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-03",
-              "type": "single_choice",
-              "question": "TLB :",
+              "correctAnswers": [0],
+              "explanation": "Accélère accès mémoire.",
+              "id": "q3",
               "options": [
                 "Cache traduction adresse virtuelle → physique",
                 "Protocole OSPF",
                 "File FIFO user",
                 "Clé étrangère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accélère accès mémoire."
+              "question": "TLB :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-04",
-              "type": "single_choice",
-              "question": "Swap / zone d'échange :",
+              "correctAnswers": [0],
+              "explanation": "Thrashing si excessif.",
+              "id": "q4",
               "options": [
                 "Extension disque pour pages évincées",
                 "Cache L1",
                 "DNS",
                 "Vue SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thrashing si excessif."
+              "question": "Swap / zone d'échange :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-05",
-              "type": "single_choice",
-              "question": "Working set (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Modèle localité.",
+              "id": "q5",
               "options": [
                 "Pages actives récentes d'un processus",
                 "Toutes pages disque",
                 "Table ARP",
                 "Graphe complet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle localité."
+              "question": "Working set (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-06",
-              "type": "single_choice",
-              "question": "Copy-on-write après fork :",
+              "correctAnswers": [0],
+              "explanation": "Optimisation fork.",
+              "id": "q6",
               "options": [
                 "Pages partagées jusqu'à écriture",
                 "Copie intégrale immédiate toujours",
                 "Sans mémoire",
                 "NAT"
               ],
-              "correctAnswers": [0],
-              "explanation": "Optimisation fork."
+              "question": "Copy-on-write après fork :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-07",
-              "type": "single_choice",
-              "question": "Segmentation (historique) :",
+              "correctAnswers": [0],
+              "explanation": "Souvent combinée ou remplacée par pages.",
+              "id": "q7",
               "options": [
                 "Espaces logiques variables",
                 "Remplace toujours pagination",
                 "BGP",
                 "Heap sort"
               ],
-              "correctAnswers": [0],
-              "explanation": "Souvent combinée ou remplacée par pages."
+              "question": "Segmentation (historique) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-08",
-              "type": "single_choice",
-              "question": "Protection mémoire (bits) :",
+              "correctAnswers": [0],
+              "explanation": "Sécurité processus.",
+              "id": "q8",
               "options": [
                 "Lecture/écriture/exécution par page",
                 "Couleur CSS",
                 "Port HTTP",
                 "Unicode"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécurité processus."
+              "question": "Protection mémoire (bits) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-09",
-              "type": "single_choice",
-              "question": "Thrashing :",
+              "correctAnswers": [0],
+              "explanation": "Trop de processus actifs vs RAM.",
+              "id": "q9",
               "options": [
                 "CPU passé à pager au lieu d'exécuter",
                 "Performance optimale",
                 "Sans swap",
                 "Euler"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trop de processus actifs vs RAM."
+              "question": "Thrashing :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-10",
-              "type": "single_choice",
-              "question": "Adresse virtuelle vs physique :",
+              "correctAnswers": [0],
+              "explanation": "Transparent pour programme user.",
+              "id": "q10",
               "options": [
                 "MMU traduit virtuelle → physique",
                 "Identiques toujours",
                 "Uniquement DNS",
                 "Uniquement SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transparent pour programme user."
+              "question": "Adresse virtuelle vs physique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mémoire virtuelle et processus"
         },
         {
           "id": "q09",
-          "title": "Communication inter-processus",
           "questions": [
             {
-              "id": "q09-01",
-              "type": "multiple_choice",
-              "question": "Mécanismes IPC :",
+              "correctAnswers": [0, 1],
+              "explanation": "Canaux noyau ou partagés.",
+              "id": "q1",
               "options": [
                 "Pipes, sockets, signaux, mémoire partagée",
                 "Permettent échange entre processus",
                 "Remplacent le CPU",
                 "Sont des index SQL"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Canaux noyau ou partagés."
+              "question": "Mécanismes IPC :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q09-02",
-              "type": "single_choice",
-              "question": "Pipe anonyme :",
+              "correctAnswers": [0],
+              "explanation": "Descripteurs hérités.",
+              "id": "q2",
               "options": [
                 "Communication unidirectionnelle parent-fils typique",
                 "Routage BGP",
                 "Jointure SQL",
                 "BFS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Descripteurs hérités."
+              "question": "Pipe anonyme :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-03",
-              "type": "single_choice",
-              "question": "Socket :",
+              "correctAnswers": [0],
+              "explanation": "API Berkeley sockets.",
+              "id": "q3",
               "options": [
                 "Extrémité communication réseau ou local",
                 "Clé primaire",
                 "Rotation AVL",
                 "1FN"
               ],
-              "correctAnswers": [0],
-              "explanation": "API Berkeley sockets."
+              "question": "Socket :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-04",
-              "type": "single_choice",
-              "question": "Signal SIGINT (Ctrl+C) :",
+              "correctAnswers": [0],
+              "explanation": "Communication asynchrone.",
+              "id": "q4",
               "options": [
                 "Interruption demandée au processus",
                 "Accusé TCP",
                 "Requête HTTP GET",
                 "Migration SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communication asynchrone."
+              "question": "Signal SIGINT (Ctrl+C) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-05",
-              "type": "single_choice",
-              "question": "Mémoire partagée (shm) :",
+              "correctAnswers": [0],
+              "explanation": "Rapide mais sync nécessaire.",
+              "id": "q5",
               "options": [
                 "Zone commune entre processus mappée",
                 "Toujours sans sync",
                 "Table de routage",
                 "Vue SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rapide mais sync nécessaire."
+              "question": "Mémoire partagée (shm) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-06",
-              "type": "single_choice",
-              "question": "Message queue :",
+              "correctAnswers": [0],
+              "explanation": "IPC orientée messages.",
+              "id": "q6",
               "options": [
                 "Messages structurés via noyau",
                 "Cartésien SQL",
                 "Cycle hamiltonien",
                 "PNG"
               ],
-              "correctAnswers": [0],
-              "explanation": "IPC orientée messages."
+              "question": "Message queue :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-07",
-              "type": "single_choice",
-              "question": "FIFO nommée (mkfifo) :",
+              "correctAnswers": [0],
+              "explanation": "Processus non liés par parenté.",
+              "id": "q7",
               "options": [
                 "Pipe avec nom dans filesystem",
                 "Index unique",
                 "OSPF area 0 seule",
                 "Deadlock"
               ],
-              "correctAnswers": [0],
-              "explanation": "Processus non liés par parenté."
+              "question": "FIFO nommée (mkfifo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-08",
-              "type": "single_choice",
-              "question": "RPC (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Client/serveur distribué.",
+              "id": "q8",
               "options": [
                 "Appel procédure distant",
                 "Tri fusion local",
                 "RIP v2 seul",
                 "NULL SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Client/serveur distribué."
+              "question": "RPC (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-09",
-              "type": "single_choice",
-              "question": "Descripteur de fichier (fd) :",
+              "correctAnswers": [0],
+              "explanation": "Table par processus.",
+              "id": "q9",
               "options": [
                 "Entier identifiant flux ouvert",
                 "Adresse MAC",
                 "Clé candidate",
                 "Profondeur arbre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Table par processus."
+              "question": "Descripteur de fichier (fd) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-10",
-              "type": "single_choice",
-              "question": "Standard streams 0,1,2 :",
+              "correctAnswers": [0],
+              "explanation": "stdin stdout stderr.",
+              "id": "q10",
               "options": [
                 "Entrée, sortie, erreur",
                 "RIP, OSPF, BGP",
                 "SELECT, INSERT, DELETE",
                 "TCP, UDP, ICMP"
               ],
-              "correctAnswers": [0],
-              "explanation": "stdin stdout stderr."
+              "question": "Standard streams 0,1,2 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Communication inter-processus"
         },
         {
           "id": "q10",
-          "title": "Synthèse processus",
           "questions": [
             {
-              "id": "q10-01",
-              "type": "multiple_choice",
-              "question": "Compétences processus terminale NSI :",
+              "correctAnswers": [0, 1],
+              "explanation": "Lien OS / programmation concurrente.",
+              "id": "q1",
               "options": [
                 "Modéliser états et planification",
                 "Comprendre fork/threads/sync",
                 "Ignorer le noyau",
                 "Confondre processus et fichier"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Lien OS / programmation concurrente."
+              "question": "Compétences processus terminale NSI :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q10-02",
-              "type": "single_choice",
-              "question": "Confiance en identité (PID, credentials) rappelle :",
+              "correctAnswers": [0],
+              "explanation": "Analogie sécurité : autorité centralisée (OS) vs affirmation locale.",
+              "id": "q2",
               "options": [
                 "Le noyau arbitre les droits, pas le processus seul",
                 "Processus sans PID",
                 "Routage sans table",
                 "SQL sans schéma"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analogie sécurité : autorité centralisée (OS) vs affirmation locale."
+              "question": "Confiance en identité (PID, credentials) rappelle :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-03",
-              "type": "single_choice",
-              "question": "Context switch fréquent :",
+              "correctAnswers": [0],
+              "explanation": "Trop de processus/quantum petit.",
+              "id": "q3",
               "options": [
                 "Overhead CPU non négligeable",
                 "Gratuit toujours",
                 "Supprime threads",
                 "Fixe MTU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trop de processus/quantum petit."
+              "question": "Context switch fréquent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-04",
-              "type": "single_choice",
-              "question": "Processus vs thread pour isolation :",
+              "correctAnswers": [0],
+              "explanation": "Sécurité vs performance.",
+              "id": "q4",
               "options": [
                 "Processus plus isolé",
                 "Thread plus isolé",
                 "Identiques",
                 "Aucun"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécurité vs performance."
+              "question": "Processus vs thread pour isolation :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-05",
-              "type": "single_choice",
-              "question": "Scheduler fairness :",
+              "correctAnswers": [0],
+              "explanation": "Équité utilisateurs.",
+              "id": "q5",
               "options": [
                 "Éviter monopolisation CPU",
                 "Toujours FIFO seul",
                 "Sans file ready",
                 "NAT"
               ],
-              "correctAnswers": [0],
-              "explanation": "Équité utilisateurs."
+              "question": "Scheduler fairness :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-06",
-              "type": "single_choice",
-              "question": "Outil ps/top affiche :",
+              "correctAnswers": [0],
+              "explanation": "Administration système.",
+              "id": "q6",
               "options": [
                 "Processus actifs et ressources",
                 "Routes BGP",
                 "Schéma SQL",
                 "Graphe eulerien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Administration système."
+              "question": "Outil ps/top affiche :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-07",
-              "type": "single_choice",
-              "question": "nice/renice :",
+              "correctAnswers": [0],
+              "explanation": "Influence planification.",
+              "id": "q7",
               "options": [
                 "Ajuste priorité utilisateur Unix",
                 "Change IP",
                 "ALTER TABLE",
                 "Tri topologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Influence planification."
+              "question": "nice/renice :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-08",
-              "type": "single_choice",
-              "question": "Conteneur vs VM (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Virtualisation légère vs complète.",
+              "id": "q8",
               "options": [
                 "Conteneur partage noyau hôte ; VM noyau invité",
                 "Identiques",
                 "Conteneur sans processus",
                 "VM sans isolation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Virtualisation légère vs complète."
+              "question": "Conteneur vs VM (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-09",
-              "type": "single_choice",
-              "question": "Limites ulimit :",
+              "correctAnswers": [0],
+              "explanation": "Plafonds fichiers, CPU, etc.",
+              "id": "q9",
               "options": [
                 "Quotas ressources par processus/utilisateur",
                 "Routes statiques",
                 "Contraintes FK",
                 "Couleurs CSS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plafonds fichiers, CPU, etc."
+              "question": "Limites ulimit :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-10",
-              "type": "single_choice",
-              "question": "Message clé unité Processus :",
+              "correctAnswers": [0],
+              "explanation": "Fil architectures et systèmes.",
+              "id": "q10",
               "options": [
                 "OS gère exécution, ressources et concurrence",
                 "Programme = toujours un thread",
                 "Pas de synchronisation",
                 "Pas de mémoire virtuelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fil architectures et systèmes."
+              "question": "Message clé unité Processus :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse processus"
         }
-      ]
+      ],
+      "title": "Processus"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Protocoles de routage",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Principes du routage IP",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "Routage IP :",
+              "correctAnswers": [0, 1],
+              "explanation": "Forward = décision locale par routeur.",
+              "id": "q1",
               "options": [
                 "Choix du prochain saut (next hop) vers destination",
                 "S'appuie sur adresse de destination du paquet",
                 "Remplace la couche liaison",
                 "Ignore les tables"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forward = décision locale par routeur."
+              "question": "Routage IP :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "Couche réseau (OSI) / IP :",
+              "correctAnswers": [0],
+              "explanation": "IP = datagrammes indépendants.",
+              "id": "q2",
               "options": [
                 "Adressage logique et routage bout en bout",
                 "Uniquement câble Ethernet",
                 "Uniquement HTTP",
                 "Uniquement SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "IP = datagrammes indépendants."
+              "question": "Couche réseau (OSI) / IP :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Routeur vs commutateur (switch) L2 :",
+              "correctAnswers": [0],
+              "explanation": "Distinction terminale NSI.",
+              "id": "q3",
               "options": [
                 "Routeur décide L3 ; switch transfère L2 par MAC",
                 "Identiques",
                 "Switch route IP",
                 "Routeur ignore IP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction terminale NSI."
+              "question": "Routeur vs commutateur (switch) L2 :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "Forwarding :",
+              "correctAnswers": [0],
+              "explanation": "Décision distribuée.",
+              "id": "q4",
               "options": [
                 "Transfert paquet selon table locale",
                 "Calcul global centralisé unique",
                 "Compilation",
                 "Normalisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Décision distribuée."
+              "question": "Forwarding :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Default route (0.0.0.0/0) :",
+              "correctAnswers": [0],
+              "explanation": "Sortie vers Internet souvent.",
+              "id": "q5",
               "options": [
                 "Passerelle pour destinations non matchées",
                 "Interdit",
                 "Remplace DNS",
                 "Clé PK"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sortie vers Internet souvent."
+              "question": "Default route (0.0.0.0/0) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Longest prefix match :",
+              "correctAnswers": [0],
+              "explanation": "Règle standard.",
+              "id": "q6",
               "options": [
                 "Choisir entrée la plus spécifique (masque long)",
                 "Première ligne table",
                 "Aléatoire",
                 "Par TTL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règle standard."
+              "question": "Longest prefix match :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "Autonomous System (AS) :",
+              "correctAnswers": [0],
+              "explanation": "Numéro ASN.",
+              "id": "q7",
               "options": [
                 "Domaine administratif de routage",
                 "Un PC seul",
                 "Une table SQL",
                 "Un processus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Numéro ASN."
+              "question": "Autonomous System (AS) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "IGP vs EGP :",
+              "correctAnswers": [0],
+              "explanation": "Classification protocoles.",
+              "id": "q8",
               "options": [
                 "IGP intra-AS ; EGP inter-AS (BGP)",
                 "Identiques",
                 "IGP = HTTP",
                 "EGP = FTP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Classification protocoles."
+              "question": "IGP vs EGP :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "TTL IP décrémenté :",
+              "correctAnswers": [0],
+              "explanation": "ICMP time exceeded si 0.",
+              "id": "q9",
               "options": [
                 "À chaque routeur ; évite boucles infinies",
                 "Jamais",
                 "Par le client seul",
                 "Par DNS"
               ],
-              "correctAnswers": [0],
-              "explanation": "ICMP time exceeded si 0."
+              "question": "TTL IP décrémenté :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Datagramme IP :",
+              "correctAnswers": [0],
+              "explanation": "Pas de connexion L3.",
+              "id": "q10",
               "options": [
                 "Peut prendre chemins différents (best effort)",
                 "Circuit virtuel garanti",
                 "Sans adresse source",
                 "Sans destination"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de connexion L3."
+              "question": "Datagramme IP :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Principes du routage IP"
         },
         {
           "id": "q02",
-          "title": "Tables de routage",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Entrée table de routage contient :",
+              "correctAnswers": [0, 1],
+              "explanation": "Destination + où envoyer.",
+              "id": "q1",
               "options": [
                 "Préfixe destination",
                 "Next hop ou interface de sortie",
                 "Code source Python",
                 "Clé étrangère SQL"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Destination + où envoyer."
+              "question": "Entrée table de routage contient :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "Métrique :",
+              "correctAnswers": [0],
+              "explanation": "Plusieurs routes → choisir meilleure.",
+              "id": "q2",
               "options": [
                 "Coût comparatif des routes",
                 "Couleur UI",
                 "PID",
                 "Profondeur arbre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plusieurs routes → choisir meilleure."
+              "question": "Métrique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Route connectée (direct) :",
+              "correctAnswers": [0],
+              "explanation": "Ex. LAN du routeur.",
+              "id": "q3",
               "options": [
                 "Réseau attaché à interface locale",
                 "Toujours via BGP",
                 "Sans masque",
                 "ICMP seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. LAN du routeur."
+              "question": "Route connectée (direct) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "Route distante apprise :",
+              "correctAnswers": [0],
+              "explanation": "Source : static, RIP, OSPF, BGP...",
+              "id": "q4",
               "options": [
                 "Via protocole ou statique",
                 "Uniquement DHCP",
                 "Uniquement DNS",
                 "Par heap sort"
               ],
-              "correctAnswers": [0],
-              "explanation": "Source : static, RIP, OSPF, BGP..."
+              "question": "Route distante apprise :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "Administrative distance (Cisco) :",
+              "correctAnswers": [0],
+              "explanation": "Notion pédagogique courante.",
+              "id": "q5",
               "options": [
                 "Confiance source route (statique vs dynamique)",
                 "Taille paquet",
                 "Port TCP",
                 "Unicode"
               ],
-              "correctAnswers": [0],
-              "explanation": "Notion pédagogique courante."
+              "question": "Administrative distance (Cisco) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "show ip route (IOS-like) :",
+              "correctAnswers": [0],
+              "explanation": "Diagnostic réseau.",
+              "id": "q6",
               "options": [
                 "Affiche table de routage",
                 "Crée processus",
                 "Compile C",
                 "Tri topologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diagnostic réseau."
+              "question": "show ip route (IOS-like) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Split horizon (RIP) :",
+              "correctAnswers": [0],
+              "explanation": "Réduit boucles distance-vector.",
+              "id": "q7",
               "options": [
                 "Ne pas renvoyer route par interface apprise",
                 "Doubler métrique",
                 "Supprimer ICMP",
                 "NAT obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduit boucles distance-vector."
+              "question": "Split horizon (RIP) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Convergence :",
+              "correctAnswers": [0],
+              "explanation": "Délai propagation.",
+              "id": "q8",
               "options": [
                 "Tables cohérentes après changement topo",
                 "Instantanée toujours",
                 "Sans échange",
                 "SQL transaction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Délai propagation."
+              "question": "Convergence :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "Route flottante (floating static) :",
+              "correctAnswers": [0],
+              "explanation": "AD plus élevée.",
+              "id": "q9",
               "options": [
                 "Statique backup si dynamique tombe",
                 "Remplace DNS",
                 "Thread zombie",
                 "Vue SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "AD plus élevée."
+              "question": "Route flottante (floating static) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "FIB vs RIB (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Séparation contrôle/data plane.",
+              "id": "q10",
               "options": [
                 "FIB = forwarding ; RIB = base décision routing",
                 "Identiques",
                 "FIB = DNS",
                 "RIB = DHCP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séparation contrôle/data plane."
+              "question": "FIB vs RIB (notion) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tables de routage"
         },
         {
           "id": "q03",
-          "title": "Routage statique",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Route statique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Simple, prévisible, maintenance manuelle.",
+              "id": "q1",
               "options": [
                 "Configurée manuellement par admin",
                 "Ne change pas seule (sans intervention)",
                 "Toujours meilleure que OSPF",
                 "Sans next hop"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Simple, prévisible, maintenance manuelle."
+              "question": "Route statique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Avantage routage statique :",
+              "correctAnswers": [0],
+              "explanation": "Petits réseaux stables.",
+              "id": "q2",
               "options": [
                 "Prévisibilité et faible overhead protocole",
                 "Adaptation auto topologie grande",
                 "Sans erreur possible",
                 "Remplace adressage IP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petits réseaux stables."
+              "question": "Avantage routage statique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Inconvénient statique :",
+              "correctAnswers": [0],
+              "explanation": "Ne scale pas seul.",
+              "id": "q3",
               "options": [
                 "Mise à jour manuelle si topo change",
                 "Trop de BGP",
                 "Trop de threads",
                 "Trop de SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ne scale pas seul."
+              "question": "Inconvénient statique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "ip route dest mask gw :",
+              "correctAnswers": [0],
+              "explanation": "Syntaxe IOS-like enseignée.",
+              "id": "q4",
               "options": [
                 "Commande type route statique",
                 "Requête SELECT",
                 "fork()",
                 "mutex lock"
               ],
-              "correctAnswers": [0],
-              "explanation": "Syntaxe IOS-like enseignée."
+              "question": "ip route dest mask gw :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Passerelle par défaut sur PC :",
+              "correctAnswers": [0],
+              "explanation": "Host envoie trafic externe au GW.",
+              "id": "q5",
               "options": [
                 "Route statique vers routeur sortie",
                 "Serveur DNS",
                 "Processus init",
                 "Index B-tree"
               ],
-              "correctAnswers": [0],
-              "explanation": "Host envoie trafic externe au GW."
+              "question": "Passerelle par défaut sur PC :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Route statique récursive (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Next hop pas forcément direct.",
+              "id": "q6",
               "options": [
                 "Next hop résolu via autre entrée",
                 "Sans table",
                 "Sans IP",
                 "NAT seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Next hop pas forcément direct."
+              "question": "Route statique récursive (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Statique + dynamique coexistent :",
+              "correctAnswers": [0],
+              "explanation": "Pratique courante.",
+              "id": "q7",
               "options": [
                 "Oui, avec AD/priorités",
                 "Interdit",
                 "Supprime IP",
                 "Supprime OS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pratique courante."
+              "question": "Statique + dynamique coexistent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "Réseau stub :",
+              "correctAnswers": [0],
+              "explanation": "Extrémité topologie.",
+              "id": "q8",
               "options": [
                 "Souvent une route default suffit",
                 "Nécessite BGP obligatoire",
                 "Sans routeur",
                 "Sans adresses"
               ],
-              "correctAnswers": [0],
-              "explanation": "Extrémité topologie."
+              "question": "Réseau stub :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Erreur next hop inaccessible :",
+              "correctAnswers": [0],
+              "explanation": "Route invalide.",
+              "id": "q9",
               "options": [
                 "Paquets drop ou ICMP unreachable",
                 "Succès toujours",
                 "Fork bomb",
                 "Deadlock"
               ],
-              "correctAnswers": [0],
-              "explanation": "Route invalide."
+              "question": "Erreur next hop inaccessible :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Quand préférer statique ?",
+              "correctAnswers": [0],
+              "explanation": "Choix ingénierie.",
+              "id": "q10",
               "options": [
                 "Petit réseau, peu de changements",
                 "Internet multihomed complexe",
                 "Datacenter BGP full mesh",
                 "Jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix ingénierie."
+              "question": "Quand préférer statique ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Routage statique"
         },
         {
           "id": "q04",
-          "title": "RIP (distance-vector)",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "RIP :",
+              "correctAnswers": [0, 1],
+              "explanation": "Bellman-Ford distribué, max 15 sauts utiles.",
+              "id": "q1",
               "options": [
                 "Protocole distance-vector",
                 "Métrique = nombre de sauts (hop count)",
                 "Link-state comme OSPF",
                 "Inter-AS comme BGP"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Bellman-Ford distribué, max 15 sauts utiles."
+              "question": "RIP :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "RIP v2 améliore v1 :",
+              "correctAnswers": [0],
+              "explanation": "v1 classful legacy.",
+              "id": "q2",
               "options": [
                 "Support VLSM/CIDR et authentification option",
                 "Supprime IP",
                 "Remplace Ethernet",
                 "Sans tables"
               ],
-              "correctAnswers": [0],
-              "explanation": "v1 classful legacy."
+              "question": "RIP v2 améliore v1 :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Count to infinity :",
+              "correctAnswers": [0],
+              "explanation": "Motivation split horizon / poison reverse.",
+              "id": "q3",
               "options": [
                 "Problème boucles métrique croissante lente",
                 "Avantage RIP",
                 "ICMP ping",
                 "SQL injection"
               ],
-              "correctAnswers": [0],
-              "explanation": "Motivation split horizon / poison reverse."
+              "question": "Count to infinity :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Poison reverse :",
+              "correctAnswers": [0],
+              "explanation": "Anti-boucle DV.",
+              "id": "q4",
               "options": [
                 "Annoncer métrique infinie sur interface d'origine",
                 "Doubler bande passante",
                 "Chiffrer BGP",
                 "Créer thread"
               ],
-              "correctAnswers": [0],
-              "explanation": "Anti-boucle DV."
+              "question": "Poison reverse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Métrique RIP max utilisable :",
+              "correctAnswers": [0],
+              "explanation": "Limite protocole.",
+              "id": "q5",
               "options": [
                 "15 (16 = infinie)",
                 "255 toujours routable",
                 "1 seul",
                 "0 interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Limite protocole."
+              "question": "Métrique RIP max utilisable :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Updates RIP périodiques :",
+              "correctAnswers": [0],
+              "explanation": "DV périodique.",
+              "id": "q6",
               "options": [
                 "Toutes les 30 s environ (v4 broadcast/multicast)",
                 "Uniquement au boot",
                 "Par DNS",
                 "Par SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "DV périodique."
+              "question": "Updates RIP périodiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Triggered update :",
+              "correctAnswers": [0],
+              "explanation": "Accélère convergence.",
+              "id": "q7",
               "options": [
                 "Envoi immédiat si changement",
                 "Interdit RIP",
                 "OSPF seul",
                 "NAT seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accélère convergence."
+              "question": "Triggered update :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "RIP transport :",
+              "correctAnswers": [0],
+              "explanation": "Application layer encapsulation.",
+              "id": "q8",
               "options": ["UDP port 520", "TCP 443", "ICMP seul", "FTP"],
-              "correctAnswers": [0],
-              "explanation": "Application layer encapsulation."
+              "question": "RIP transport :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "RIP inadapté :",
+              "correctAnswers": [0],
+              "explanation": "Préférer OSPF/IS-IS à grande échelle.",
+              "id": "q9",
               "options": [
                 "Grands réseaux / métriques hop-count pauvres",
                 "Petit LAN",
                 "Lab NSI",
                 "Stub"
               ],
-              "correctAnswers": [0],
-              "explanation": "Préférer OSPF/IS-IS à grande échelle."
+              "question": "RIP inadapté :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Distance-vector :",
+              "correctAnswers": [0],
+              "explanation": "« Routing by rumor ».",
+              "id": "q10",
               "options": [
                 "Partage vecteur distances avec voisins",
                 "Carte complète topo (LS)",
                 "Politique inter-AS",
                 "HTML"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Routing by rumor »."
+              "question": "Distance-vector :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "RIP (distance-vector)"
         },
         {
           "id": "q05",
-          "title": "OSPF (link-state)",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "OSPF :",
+              "correctAnswers": [0, 1],
+              "explanation": "Chaque routeur calcule SPF sur LSDB.",
+              "id": "q1",
               "options": [
                 "Protocole link-state IGP",
                 "Utilise Dijkstra localement",
                 "Métrique hop-count uniquement comme RIP",
                 "Diffusion LSA pour construire carte"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Chaque routeur calcule SPF sur LSDB."
+              "question": "OSPF :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Area OSPF :",
+              "correctAnswers": [0],
+              "explanation": "Réduit état.",
+              "id": "q2",
               "options": [
                 "Partition hiérarchique (area 0 backbone)",
                 "Processus Linux",
                 "Table SQL",
                 "Thread"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduit état."
+              "question": "Area OSPF :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "LSA :",
+              "correctAnswers": [0],
+              "explanation": "Unité information topo.",
+              "id": "q3",
               "options": [
                 "Link State Advertisement",
                 "Logical SQL Address",
                 "Local System API",
                 "Longest Source AS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unité information topo."
+              "question": "LSA :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Coût OSPF par défaut (Cisco) :",
+              "correctAnswers": [0],
+              "explanation": "Métrique configurable bandwidth-based.",
+              "id": "q4",
               "options": [
                 "100 Mbps / bandwidth interface",
                 "Hop count seul",
                 "Aléatoire",
                 "TTL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métrique configurable bandwidth-based."
+              "question": "Coût OSPF par défaut (Cisco) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "DR/BDR (broadcast) :",
+              "correctAnswers": [0],
+              "explanation": "Optimisation LAN multiaccès.",
+              "id": "q5",
               "options": [
                 "Designated Router réduit adjacences",
                 "Default Route Backup",
                 "Data Router Bridge",
                 "DNS Record"
               ],
-              "correctAnswers": [0],
-              "explanation": "Optimisation LAN multiaccès."
+              "question": "DR/BDR (broadcast) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "OSPF hello :",
+              "correctAnswers": [0],
+              "explanation": "Multicast 224.0.0.5.",
+              "id": "q6",
               "options": [
                 "Découverte/maintenance voisins",
                 "HTTP GET",
                 "DHCP DISCOVER",
                 "SQL ping"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multicast 224.0.0.5."
+              "question": "OSPF hello :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Convergence OSPF vs RIP :",
+              "correctAnswers": [0],
+              "explanation": "LS triggered updates.",
+              "id": "q7",
               "options": [
                 "OSPF généralement plus rapide (événements)",
                 "RIP toujours instant",
                 "Identiques",
                 "Aucun"
               ],
-              "correctAnswers": [0],
-              "explanation": "LS triggered updates."
+              "question": "Convergence OSPF vs RIP :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "OSPF encapsulation :",
+              "correctAnswers": [0],
+              "explanation": "Pas TCP/UDP.",
+              "id": "q8",
               "options": [
                 "Directement sur IP protocole 89",
                 "TCP 520",
                 "UDP DNS",
                 "FTP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas TCP/UDP."
+              "question": "OSPF encapsulation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Réseau multi-accès sans DR :",
+              "correctAnswers": [0],
+              "explanation": "Explique rôle DR.",
+              "id": "q9",
               "options": [
                 "n(n-1) adjacences possibles",
                 "Une seule",
                 "Sans LSA",
                 "Sans area"
               ],
-              "correctAnswers": [0],
-              "explanation": "Explique rôle DR."
+              "question": "Réseau multi-accès sans DR :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Link-state avantage :",
+              "correctAnswers": [0],
+              "explanation": "Meilleure métrique diverse.",
+              "id": "q10",
               "options": [
                 "Vue globale topo pour SPF",
                 "Politique BGP",
                 "NAT PAT",
                 "Mutex"
               ],
-              "correctAnswers": [0],
-              "explanation": "Meilleure métrique diverse."
+              "question": "Link-state avantage :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "OSPF (link-state)"
         },
         {
           "id": "q06",
-          "title": "BGP et inter-domaines",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "BGP :",
+              "correctAnswers": [0, 1],
+              "explanation": "eBGP entre AS, iBGP inside AS.",
+              "id": "q1",
               "options": [
                 "Protocole path-vector inter-AS",
                 "Transport TCP 179",
                 "IGP intra-AS standard",
                 "Remplace DNS"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "eBGP entre AS, iBGP inside AS."
+              "question": "BGP :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "eBGP vs iBGP :",
+              "correctAnswers": [0],
+              "explanation": "Politiques et loop prevention.",
+              "id": "q2",
               "options": [
                 "eBGP entre AS différents ; iBGP même AS",
                 "Identiques",
                 "iBGP sur Internet public",
                 "eBGP sans ASN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politiques et loop prevention."
+              "question": "eBGP vs iBGP :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "AS-PATH :",
+              "correctAnswers": [0],
+              "explanation": "Loop detection + politique.",
+              "id": "q3",
               "options": [
                 "Attribut liste AS traversés",
                 "Adresse MAC",
                 "PID",
                 "Clé SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loop detection + politique."
+              "question": "AS-PATH :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "BGP décision (simplifié) :",
+              "correctAnswers": [0],
+              "explanation": "Politique > métrique pure.",
+              "id": "q4",
               "options": [
                 "Attributs locaux, AS-PATH, MED, etc.",
                 "TTL seul",
                 "Ping seul",
                 "FIFO processus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique > métrique pure."
+              "question": "BGP décision (simplifié) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Full table Internet BGP (ordre grandeur) :",
+              "correctAnswers": [0],
+              "explanation": "Scale Internet.",
+              "id": "q5",
               "options": [
                 "Centaines de milliers de préfixes",
                 "10 routes",
                 "1 route",
                 "Sans préfixes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Scale Internet."
+              "question": "Full table Internet BGP (ordre grandeur) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Multihoming :",
+              "correctAnswers": [0],
+              "explanation": "Redondance connexion.",
+              "id": "q6",
               "options": [
                 "Plusieurs fournisseurs/transit BGP",
                 "Un seul câble",
                 "Sans ASN",
                 "NAT seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Redondance connexion."
+              "question": "Multihoming :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "BGP annonce :",
+              "correctAnswers": [0],
+              "explanation": "Contrôle inter-domaine.",
+              "id": "q7",
               "options": [
                 "Préfixes IP agrégables",
                 "Adresses MAC",
                 "Noms domaine",
                 "Processus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrôle inter-domaine."
+              "question": "BGP annonce :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Route reflector :",
+              "correctAnswers": [0],
+              "explanation": "Scalabilité iBGP.",
+              "id": "q8",
               "options": [
                 "Réduit mesh iBGP full",
                 "Remplace OSPF obligatoire",
                 "Thread pool",
                 "Vue SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Scalabilité iBGP."
+              "question": "Route reflector :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "BGP et politique :",
+              "correctAnswers": [0],
+              "explanation": "Business + technique.",
+              "id": "q9",
               "options": [
                 "Peering, transit, filtrage préfixes",
                 "Sans choix admin",
                 "Automatique pur hop",
                 "ICMP only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Business + technique."
+              "question": "BGP et politique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "IGP + BGP relation :",
+              "correctAnswers": [0],
+              "explanation": "Edge route BGP, core IGP.",
+              "id": "q10",
               "options": [
                 "IGP carry next-hop interne ; BGP edge",
                 "BGP remplace IP",
                 "OSPF remplace BGP Internet",
                 "Sans IGP jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Edge route BGP, core IGP."
+              "question": "IGP + BGP relation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "BGP et inter-domaines"
         },
         {
           "id": "q07",
-          "title": "NAT et politiques",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "NAT :",
+              "correctAnswers": [0, 1],
+              "explanation": "Conserve IPv4, complique bout-à-bout.",
+              "id": "q1",
               "options": [
                 "Traduit adresses privées ↔ publiques",
                 "RFC1918 : 10/8, 172.16/12, 192.168/16",
                 "Remplace routage",
                 "Chiffre IPsec seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Conserve IPv4, complique bout-à-bout."
+              "question": "NAT :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "PAT/NAPT :",
+              "correctAnswers": [0],
+              "explanation": "NAT overload courant.",
+              "id": "q2",
               "options": [
                 "Plusieurs hôtes privés → une IP publique (ports)",
                 "Un port par AS",
                 "Sans table",
                 "Processus fork"
               ],
-              "correctAnswers": [0],
-              "explanation": "NAT overload courant."
+              "question": "PAT/NAPT :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "NAT end-to-end argument :",
+              "correctAnswers": [0],
+              "explanation": "Critique architecture.",
+              "id": "q3",
               "options": [
                 "Casse certains protocoles (FTP, IPSec)",
                 "Améliore toujours BGP",
                 "Supprime ICMP",
                 "Remplace OSPF"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critique architecture."
+              "question": "NAT end-to-end argument :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Route policy (filtrage) :",
+              "correctAnswers": [0],
+              "explanation": "Prefix lists, route-maps.",
+              "id": "q4",
               "options": [
                 "Contrôle annonces/acceptations routes",
                 "Tri bulle",
                 "Mutex",
                 "1FN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prefix lists, route-maps."
+              "question": "Route policy (filtrage) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Stateful firewall (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Sécurité périmètre.",
+              "id": "q5",
               "options": [
                 "Filtre selon état connexions",
                 "Routage LS",
                 "Heap",
                 "DAG"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécurité périmètre."
+              "question": "Stateful firewall (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "DNS vs routage :",
+              "correctAnswers": [0],
+              "explanation": "Couches différentes.",
+              "id": "q6",
               "options": [
                 "DNS résout noms ; routage IP vers adresses",
                 "Identiques",
                 "DNS route paquets",
                 "Routage résout noms"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couches différentes."
+              "question": "DNS vs routage :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "DHCP (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Pas protocole routage.",
+              "id": "q7",
               "options": [
                 "Attribue IP/config host",
                 "Calcule SPF",
                 "BGP path",
                 "SQL join"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas protocole routage."
+              "question": "DHCP (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Double NAT :",
+              "correctAnswers": [0],
+              "explanation": "Complexifie diagnostics.",
+              "id": "q8",
               "options": [
                 "Deux traductions successives",
                 "Impossible",
                 "OSPF area 0",
                 "Zombie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complexifie diagnostics."
+              "question": "Double NAT :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "CGNAT (carrier-grade) :",
+              "correctAnswers": [0],
+              "explanation": "Partage IP publique.",
+              "id": "q9",
               "options": [
                 "NAT opérateur pour manque IPv4",
                 "Remplace BGP",
                 "Thread",
                 "Euler"
               ],
-              "correctAnswers": [0],
-              "explanation": "Partage IP publique."
+              "question": "CGNAT (carrier-grade) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "IPv6 réduit besoin NAT car :",
+              "correctAnswers": [0],
+              "explanation": "End-to-end retrouvable.",
+              "id": "q10",
               "options": [
                 "Espace adresses vaste",
                 "Sans routage",
                 "Sans ICMP",
                 "Sans OS"
               ],
-              "correctAnswers": [0],
-              "explanation": "End-to-end retrouvable."
+              "question": "IPv6 réduit besoin NAT car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "NAT et politiques"
         },
         {
           "id": "q08",
-          "title": "ICMP et diagnostic réseau",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "ICMP :",
+              "correctAnswers": [0, 1],
+              "explanation": "Diagnostic reachability.",
+              "id": "q1",
               "options": [
                 "Messages contrôle/erreur IP",
                 "Ping utilise Echo Request/Reply",
                 "Remplace TCP",
                 "Table SQL"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Diagnostic reachability."
+              "question": "ICMP :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Destination Unreachable :",
+              "correctAnswers": [0],
+              "explanation": "Ex. port fermé, réseau inconnu.",
+              "id": "q2",
               "options": [
                 "Impossible joindre destination (code détail)",
                 "Succès",
                 "BGP open",
                 "Commit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. port fermé, réseau inconnu."
+              "question": "Destination Unreachable :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "Time Exceeded :",
+              "correctAnswers": [0],
+              "explanation": "Traceroute exploite TTL.",
+              "id": "q3",
               "options": [
                 "TTL=0 en transit (traceroute)",
                 "DNS timeout",
                 "Deadlock",
                 "Page fault"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traceroute exploite TTL."
+              "question": "Time Exceeded :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "traceroute / tracert :",
+              "correctAnswers": [0],
+              "explanation": "TTL croissant + ICMP/time.",
+              "id": "q4",
               "options": [
                 "Découvre route hop par hop",
                 "Remplace OSPF",
                 "Compile noyau",
                 "Tri fusion"
               ],
-              "correctAnswers": [0],
-              "explanation": "TTL croissant + ICMP/time."
+              "question": "traceroute / tracert :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "ping mesure surtout :",
+              "correctAnswers": [0],
+              "explanation": "Latence reachability.",
+              "id": "q5",
               "options": [
                 "RTT aller-retour",
                 "Bande passante max",
                 "Nombre AS BGP",
                 "Taille SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Latence reachability."
+              "question": "ping mesure surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "ICMP filtré par firewall :",
+              "correctAnswers": [0],
+              "explanation": "Sécurité courante.",
+              "id": "q6",
               "options": [
                 "Ping/traceroute peuvent échouer",
                 "BGP tombe toujours",
                 "NAT disparaît",
                 "OS crash"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécurité courante."
+              "question": "ICMP filtré par firewall :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Path MTU discovery :",
+              "correctAnswers": [0],
+              "explanation": "Évite fragmentation.",
+              "id": "q7",
               "options": [
                 "ICMP Fragmentation Needed",
                 "RIP update",
                 "wait()",
                 "VIEW SQL"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évite fragmentation."
+              "question": "Path MTU discovery :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "ARP (notion L2) :",
+              "correctAnswers": [0],
+              "explanation": "Prérequis forwarding local.",
+              "id": "q8",
               "options": [
                 "Résout IP → MAC sur LAN",
                 "Remplace BGP",
                 "Processus scheduling",
                 "3FN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prérequis forwarding local."
+              "question": "ARP (notion L2) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "tcpdump/Wireshark :",
+              "correctAnswers": [0],
+              "explanation": "Outil diagnostic NSI.",
+              "id": "q9",
               "options": [
                 "Analyse trames/paquets",
                 "Calcule Dijkstra",
                 "Migration SQL",
                 "Fork"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil diagnostic NSI."
+              "question": "tcpdump/Wireshark :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "MTU Ethernet typique :",
+              "correctAnswers": [0],
+              "explanation": "Fragmentation si dépassement.",
+              "id": "q10",
               "options": [
                 "1500 octets payload IP",
                 "64 sauts RIP",
                 "65535 processus",
                 "1 tuple"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fragmentation si dépassement."
+              "question": "MTU Ethernet typique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "ICMP et diagnostic réseau"
         },
         {
           "id": "q09",
-          "title": "CIDR et agrégation",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "CIDR :",
+              "correctAnswers": [0, 1],
+              "explanation": "VLSM flexible, tables plus petites.",
+              "id": "q1",
               "options": [
                 "Notation préfixe / masque variable",
                 "Agrégation routes supernet",
                 "Classe A/B/C strictes seulement",
                 "Remplace IP"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "VLSM flexible, tables plus petites."
+              "question": "CIDR :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "192.168.1.0/24 contient :",
+              "correctAnswers": [0],
+              "explanation": "2^(32-prefix) adresses.",
+              "id": "q2",
               "options": [
                 "256 adresses (2^8 hosts space)",
                 "2 adresses",
                 "65536",
                 "1 seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "2^(32-prefix) adresses."
+              "question": "192.168.1.0/24 contient :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Supernetting :",
+              "correctAnswers": [0],
+              "explanation": "Réduit entrées table.",
+              "id": "q3",
               "options": [
                 "Regrouper préfixes contigus",
                 "Diviser processus",
                 "Mutex",
                 "DAG cycle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduit entrées table."
+              "question": "Supernetting :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "VLSM :",
+              "correctAnswers": [0],
+              "explanation": "Optimise adressage.",
+              "id": "q4",
               "options": [
                 "Masques différents par sous-réseau",
                 "Un masque global obligatoire",
                 "Sans routage",
                 "Sans IP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Optimise adressage."
+              "question": "VLSM :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "/32 préfixe :",
+              "correctAnswers": [0],
+              "explanation": "Loopback, BGP host routes.",
+              "id": "q5",
               "options": [
                 "Une adresse hôte (route host)",
                 "Tout Internet",
                 "Class A legacy",
                 "Broadcast seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loopback, BGP host routes."
+              "question": "/32 préfixe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Agrégation BGP :",
+              "correctAnswers": [0],
+              "explanation": "Stabilité tables globales.",
+              "id": "q6",
               "options": [
                 "Annoncer bloc plus large stable",
                 "Toujours /32",
                 "Sans ASN",
                 "ICMP only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stabilité tables globales."
+              "question": "Agrégation BGP :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "Longest match 10.0.0.0/8 vs 10.1.0.0/16 pour 10.1.2.3 :",
+              "correctAnswers": [0],
+              "explanation": "Plus spécifique gagne.",
+              "id": "q7",
               "options": ["Choisit /16", "Choisit /8", "Aléatoire", "Default"],
-              "correctAnswers": [0],
-              "explanation": "Plus spécifique gagne."
+              "question": "Longest match 10.0.0.0/8 vs 10.1.0.0/16 pour 10.1.2.3 :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "APIPA 169.254.x.x :",
+              "correctAnswers": [0],
+              "explanation": "Windows/Linux link-local.",
+              "id": "q8",
               "options": [
                 "Auto-config lien local sans DHCP",
                 "BGP public",
                 "OSPF area",
                 "SQL null"
               ],
-              "correctAnswers": [0],
-              "explanation": "Windows/Linux link-local."
+              "question": "APIPA 169.254.x.x :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Masque 255.255.255.0 =",
+              "correctAnswers": [0],
+              "explanation": "8 bits host.",
+              "id": "q9",
               "options": ["/24", "/8", "/32", "/16"],
-              "correctAnswers": [0],
-              "explanation": "8 bits host."
+              "question": "Masque 255.255.255.0 =",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Plan adressage document :",
+              "correctAnswers": [0],
+              "explanation": "Livrable réseau.",
+              "id": "q10",
               "options": [
                 "Préfixes, VLAN, DHCP pools",
                 "Code Python seul",
                 "PCB seul",
                 "Deadlock graph"
               ],
-              "correctAnswers": [0],
-              "explanation": "Livrable réseau."
+              "question": "Plan adressage document :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "CIDR et agrégation"
         },
         {
           "id": "q10",
-          "title": "Synthèse protocoles de routage",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Choisir protocole :",
+              "correctAnswers": [0, 1],
+              "explanation": "RIP/OSPF/BGP rôles distincts.",
+              "id": "q1",
               "options": [
                 "RIP petit LAN simple",
                 "OSPF réseau entreprise scalable",
                 "BGP connexion Internet/AS",
                 "SQL agrégats"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "RIP/OSPF/BGP rôles distincts."
+              "question": "Choisir protocole :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "Boucle routage temporaire :",
+              "correctAnswers": [0],
+              "explanation": "Convergence + mécanismes anti-loop.",
+              "id": "q2",
               "options": [
                 "Paquets tournent jusqu TTL=0",
                 "Toujours permanent",
                 "Corrige SQL",
                 "Thread join"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convergence + mécanismes anti-loop."
+              "question": "Boucle routage temporaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "Black hole route :",
+              "correctAnswers": [0],
+              "explanation": "Erreur config/policy.",
+              "id": "q3",
               "options": [
                 "Trafic discard silencieux",
                 "Toujours ICMP",
                 "Processus zombie",
                 "Index unique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Erreur config/policy."
+              "question": "Black hole route :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Load balancing ECMP (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Répartition flux.",
+              "id": "q4",
               "options": [
                 "Plusieurs next-hop égaux métrique",
                 "Un seul chemin obligatoire",
                 "Sans IP",
                 "NAT only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répartition flux."
+              "question": "Load balancing ECMP (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "SDN (notion) :",
+              "correctAnswers": [0],
+              "explanation": "Évolution architecture réseau.",
+              "id": "q5",
               "options": [
                 "Contrôle centralisé / programmabilité",
                 "Sans forwarding",
                 "Sans tables",
                 "Processus only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évolution architecture réseau."
+              "question": "SDN (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Tracer problème connectivité :",
+              "correctAnswers": [0],
+              "explanation": "Méthode OSI.",
+              "id": "q6",
               "options": [
                 "Couches : IP, route, ARP, DNS, firewall",
                 "Uniquement reboot",
                 "Uniquement SQL",
                 "Uniquement CSS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode OSI."
+              "question": "Tracer problème connectivité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Métrique hop-count faiblesse :",
+              "correctAnswers": [0],
+              "explanation": "OSPF cost meilleur critère.",
+              "id": "q7",
               "options": [
                 "Ignore bande passante/latence",
                 "Parfaite toujours",
                 "BGP only",
                 "Mutex"
               ],
-              "correctAnswers": [0],
-              "explanation": "OSPF cost meilleur critère."
+              "question": "Métrique hop-count faiblesse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Route summarization at area border :",
+              "correctAnswers": [0],
+              "explanation": "Hiérarchie OSPF.",
+              "id": "q8",
               "options": [
                 "Réduit LSDB/ tables OSPF",
                 "Augmente boucles",
                 "Supprime IP",
                 "Crée fork"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hiérarchie OSPF."
+              "question": "Route summarization at area border :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Compétence terminale routage :",
+              "correctAnswers": [0],
+              "explanation": "Objectifs programme NSI.",
+              "id": "q9",
               "options": [
                 "Lire table, comprendre RIP/OSPF/BGP rôles",
                 "Configurer BGP Internet complet seul",
                 "Ignorer CIDR",
                 "Confondre switch/routeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectifs programme NSI."
+              "question": "Compétence terminale routage :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Message clé chapitre routage :",
+              "correctAnswers": [0],
+              "explanation": "Architectures et systèmes réseau.",
+              "id": "q10",
               "options": [
                 "Forwarding distribué + protocoles pour reachability",
                 "Routage = DNS",
                 "Routage = SQL",
                 "Sans tables"
               ],
-              "correctAnswers": [0],
-              "explanation": "Architectures et systèmes réseau."
+              "question": "Message clé chapitre routage :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse protocoles de routage"
         }
-      ]
+      ],
+      "title": "Protocoles de routage"
     }
-  ]
+  ],
+  "year": "terminale"
 }

@@ -16,9 +16,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    // lib/ai/models.test.ts est un utilitaire de mocks IA préexistant (aucun
-    // suite de test) : conservé tel quel, exclu de la collecte Vitest.
-    exclude: ["lib/ai/models.test.ts", "**/node_modules/**"],
+    // lib/ai/models.test.ts a déjà été retiré ; seule l'exclusion node_modules reste.
+    exclude: ["**/node_modules/**"],
     include: [
       "lib/**/*.test.ts",
       "app/**/*.test.ts",

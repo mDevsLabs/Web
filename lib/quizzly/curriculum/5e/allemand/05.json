@@ -1,2473 +1,2514 @@
 {
+  "flashcards": [
+    {
+      "answer": "hier / hier (adverbe de temps)",
+      "hint": "« Gestern » signifie « hier » et indique une action passée récente.",
+      "id": "5e-allemand-05-fc-1",
+      "question": "Quelles traductions de « gestern » sont correctes ?"
+    },
+    {
+      "answer": "Gestern war ich krank. / Gestern waren wir in Berlin.",
+      "hint": "Le prétérit de sein décrit un état ou un lieu dans le passé.",
+      "id": "5e-allemand-05-fc-2",
+      "question": "Quelles phrases utilisent correctement « war » / « waren » ?"
+    },
+    {
+      "answer": "Gestern habe ich gespielt. / Ich habe gestern gespielt.",
+      "hint": "Passé composé avec « habe » et participe « gespielt ».",
+      "id": "5e-allemand-05-fc-3",
+      "question": "Quelles réponses traduisent bien « j'ai joué hier » ?"
+    },
+    {
+      "answer": "hatte / hatten",
+      "hint": "« Hatte » et « hatten » viennent de « haben ».",
+      "id": "5e-allemand-05-fc-4",
+      "question": "Quels mots sont des formes du prétérit de « haben » ?"
+    }
+  ],
   "id": "5e-allemand-05",
-  "year": "5e",
-  "subject": "allemand",
-  "title": "Le passé en l'allemand",
   "order": 5,
+  "subject": "allemand",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Raconter hier » et « Marqueurs de temps »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Raconter hier",
+      "Unité 2 — Marqueurs de temps",
+      "« Gestern » signifie « hier » et indique une action passée récente.",
+      "Le prétérit de sein décrit un état ou un lieu dans le passé.",
+      "Passé composé avec « habe » et participe « gespielt »."
+    ],
+    "summary": "Synthèse de Allemand (5e) sur « Le passé en l'allemand » : Raconter hier et Marqueurs de temps.",
+    "title": "Le passé en l'allemand"
+  },
+  "title": "Le passé en l'allemand",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Raconter hier",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions de « gestern » sont correctes ?",
+              "correctAnswers": [0, 3],
               "explanation": "« Gestern » signifie « hier » et indique une action passée récente.",
+              "id": "q1",
               "options": [
                 "hier",
                 "aujourd'hui",
                 "demain",
                 "hier (adverbe de temps)"
               ],
-              "correctAnswers": [0, 3]
+              "question": "Quelles traductions de « gestern » sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « J'étais à la maison hier » ?",
+              "correctAnswers": [0],
               "explanation": "« War » est le prétérit de « sein » (être) à la 1re personne du singulier.",
+              "id": "q2",
               "options": [
                 "Gestern war ich zu Hause.",
                 "Gestern bin ich zu Hause.",
                 "Gestern habe ich zu Hause.",
                 "Gestern hatte ich zu Hause."
               ],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « J'étais à la maison hier » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Gestern hatte ich Zeit. » Que signifie « hatte » ?",
+              "correctAnswers": [0],
               "explanation": "« Hatte » est le prétérit de « haben » (avoir) à la 1re personne.",
+              "id": "q3",
               "options": ["j'avais", "j'ai", "je suis", "j'étais"],
-              "correctAnswers": [0]
+              "question": "« Gestern hatte ich Zeit. » Que signifie « hatte » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle phrase parle d'une action terminée hier avec « spielen » ?",
+              "correctAnswers": [0],
               "explanation": "Le passé composé se forme avec « haben » + participe « gespielt ».",
+              "id": "q4",
               "options": [
                 "Gestern habe ich Fußball gespielt.",
                 "Gestern spiele ich Fußball.",
                 "Gestern bin ich Fußball gespielt.",
                 "Gestern werde ich spielen."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase parle d'une action terminée hier avec « spielen » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Er war müde. » Signification ?",
+              "correctAnswers": [0],
               "explanation": "« Er war » = il était.",
+              "id": "q5",
               "options": [
                 "Il était fatigué.",
                 "Il est fatigué.",
                 "Tu étais fatigué.",
                 "Nous étions fatigués."
               ],
-              "correctAnswers": [0]
+              "question": "« Er war müde. » Signification ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Où place-t-on souvent « gestern » ?",
+              "correctAnswers": [0],
               "explanation": "L'adverbe de temps se place souvent en tête ou en position centrale.",
+              "id": "q6",
               "options": [
                 "En début de phrase ou après le verbe conjugué",
                 "Toujours à la fin",
                 "Uniquement avant le sujet",
                 "Nulle part"
               ],
-              "correctAnswers": [0]
+              "question": "Où place-t-on souvent « gestern » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Du hast gestern gemacht. » Quel auxiliaire ?",
+              "correctAnswers": [0],
               "explanation": "« Machen » se conjugue au passé composé avec « haben ».",
+              "id": "q7",
               "options": ["haben (hast)", "sein (bist)", "war", "hatte"],
-              "correctAnswers": [0]
+              "question": "« Du hast gestern gemacht. » Quel auxiliaire ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Prétérit de « sein » à « ich » ?",
+              "correctAnswers": [0],
               "explanation": "Forme irrégulière : « ich war ».",
+              "id": "q8",
               "options": ["war", "ware", "bin", "wäre"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « sein » à « ich » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Wir hatten Schule. »",
+              "correctAnswers": [0],
               "explanation": "« Hatten » = nous avions (prétérit de haben).",
+              "id": "q9",
               "options": [
                 "Nous avions cours.",
                 "Nous avons cours.",
                 "Nous sommes en classe.",
                 "Nous allons en classe."
               ],
-              "correctAnswers": [0]
+              "question": "« Wir hatten Schule. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour « spielen » hier, quelle forme apprend-on en 5e ?",
+              "correctAnswers": [0],
               "explanation": "« Ich habe gespielt » est la forme du passé composé attendue.",
+              "id": "q10",
               "options": [
                 "ich habe gespielt",
                 "ich spiele",
                 "ich werde spielen",
                 "ich hatte gespielt"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « spielen » hier, quelle forme apprend-on en 5e ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement « war » / « waren » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Le prétérit de sein décrit un état ou un lieu dans le passé.",
+              "id": "q1",
               "options": [
                 "Gestern war ich krank.",
                 "Gestern bin ich krank.",
                 "Gestern waren wir in Berlin.",
                 "Gestern sind wir morgen."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases utilisent correctement « war » / « waren » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Hier, tu as joué. »",
+              "correctAnswers": [0],
               "explanation": "« Gestern hast du gespielt ».",
+              "id": "q2",
               "options": [
                 "Gestern hast du gespielt.",
                 "Gestern du hast gespielt.",
                 "Gestern bist du gespielt.",
                 "Gestern hatte du spielen."
               ],
-              "correctAnswers": [0]
+              "question": "« Hier, tu as joué. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Sie war in der Schule. » (elle)",
+              "correctAnswers": [0],
               "explanation": "« Sie » féminin + « war » = elle était.",
+              "id": "q3",
               "options": [
                 "Elle était à l'école.",
                 "Elle est à l'école.",
                 "Il était à l'école.",
                 "Elles étaient à l'école."
               ],
-              "correctAnswers": [0]
+              "question": "« Sie war in der Schule. » (elle)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Participe passé de « machen » ?",
+              "correctAnswers": [0],
               "explanation": "Régulier : ge + radical + t → « gemacht ».",
+              "id": "q4",
               "options": ["gemacht", "gemachen", "macht", "gemach"],
-              "correctAnswers": [0]
+              "question": "Participe passé de « machen » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ich hatte Hunger gestern. »",
+              "correctAnswers": [0],
               "explanation": "« Hatte » = j'avais au prétérit.",
+              "id": "q5",
               "options": [
                 "J'avais faim hier.",
                 "J'ai faim hier.",
                 "Je suis faim.",
                 "Je mange hier."
               ],
-              "correctAnswers": [0]
+              "question": "« Ich hatte Hunger gestern. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Gestern » répond à…",
+              "correctAnswers": [0],
               "explanation": "C'est un marqueur de moment : « wann? ».",
+              "id": "q6",
               "options": [
                 "Wann? (quand)",
                 "Wo? (où)",
                 "Wer? (qui)",
                 "Warum? (pourquoi)"
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern » répond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Er ___ gestern zu Hause. » (être)",
+              "correctAnswers": [0],
               "explanation": "Prétérit de sein à la 3e personne : « war ».",
+              "id": "q7",
               "options": ["war", "ist", "hat", "hatte"],
-              "correctAnswers": [0]
+              "question": "« Er ___ gestern zu Hause. » (être)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ihr habt gestern … » (machen)",
+              "correctAnswers": [0],
               "explanation": "Participe « gemacht » avec « habt ».",
+              "id": "q8",
               "options": ["gemacht", "machen", "macht", "gemachtet"],
-              "correctAnswers": [0]
+              "question": "« Ihr habt gestern … » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« War » vs « hatte » ?",
+              "correctAnswers": [0],
               "explanation": "Deux verbes auxiliaires de base au prétérit.",
+              "id": "q9",
               "options": [
                 "être / avoir",
                 "avoir / être",
                 "faire / aller",
                 "jouer / avoir"
               ],
-              "correctAnswers": [0]
+              "question": "« War » vs « hatte » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quelle phrase est incohérente ?",
+              "correctAnswers": [0],
               "explanation": "On ne combine pas « gestern » et « morgen » pour la même action.",
+              "id": "q10",
               "options": [
                 "Gestern spiele ich morgen.",
                 "Gestern habe ich gespielt.",
                 "Gestern war es kalt.",
                 "Gestern hatten wir Zeit."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est incohérente ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses traduisent bien « j'ai joué hier » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Passé composé avec « habe » et participe « gespielt ».",
+              "id": "q1",
               "options": [
                 "Gestern habe ich gespielt.",
                 "Gestern ich habe gespielt.",
                 "Ich habe gestern gespielt.",
                 "Gestern spiele ich gespielt."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles réponses traduisent bien « j'ai joué hier » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Du warst nett. »",
+              "correctAnswers": [0],
               "explanation": "« Warst » = prétérit de sein à « du ».",
+              "id": "q2",
               "options": [
                 "Tu étais gentil.",
                 "Tu es gentil.",
                 "Tu as gentil.",
                 "Tu seras gentil."
               ],
-              "correctAnswers": [0]
+              "question": "« Du warst nett. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Sie hatten viel Spaß. » (ils)",
+              "correctAnswers": [0],
               "explanation": "« Hatten » = ils avaient / ils ont eu (prétérit haben).",
+              "id": "q3",
               "options": [
                 "Ils avaient beaucoup de fun.",
                 "Ils sont fun.",
                 "Elles jouent.",
                 "Ils auront fun."
               ],
-              "correctAnswers": [0]
+              "question": "« Sie hatten viel Spaß. » (ils)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Auxiliaire pour « ich habe gemacht » ?",
+              "correctAnswers": [0],
               "explanation": "« Machen » prend « haben » au passé composé.",
+              "id": "q4",
               "options": ["haben", "sein", "war", "hatte"],
-              "correctAnswers": [0]
+              "question": "Auxiliaire pour « ich habe gemacht » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Gestern war das Wetter schön. »",
+              "correctAnswers": [0],
               "explanation": "« Das Wetter » = le temps (météo), « war » = était.",
+              "id": "q5",
               "options": [
                 "Hier il faisait beau.",
                 "Demain il fera beau.",
                 "Il fait beau.",
                 "Il pleut."
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern war das Wetter schön. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Forme « er » pour « haben » au passé (prétérit) ?",
+              "correctAnswers": [0],
               "explanation": "« Er hatte » = il avait.",
+              "id": "q6",
               "options": ["hatte", "hat", "war", "hattest"],
-              "correctAnswers": [0]
+              "question": "Forme « er » pour « haben » au passé (prétérit) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Wir waren im Park. »",
+              "correctAnswers": [0],
               "explanation": "« Waren » = prétérit pluriel de sein.",
+              "id": "q7",
               "options": [
                 "Nous étions au parc.",
                 "Nous sommes au parc.",
                 "Nous allons au parc.",
                 "Nous avons le parc."
               ],
-              "correctAnswers": [0]
+              "question": "« Wir waren im Park. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Participe de « spielen » ?",
+              "correctAnswers": [0],
               "explanation": "Verbe régulier : « gespielt ».",
+              "id": "q8",
               "options": ["gespielt", "spielte", "spielen", "gespiel"],
-              "correctAnswers": [0]
+              "question": "Participe de « spielen » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Hast du gestern … ? » (machen)",
+              "correctAnswers": [0],
               "explanation": "Question au passé composé : « Hast du gemacht? ».",
+              "id": "q9",
               "options": ["gemacht", "machen", "machtest", "gemachtet"],
-              "correctAnswers": [0]
+              "question": "« Hast du gestern … ? » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour un état hier, on utilise surtout…",
+              "correctAnswers": [0],
               "explanation": "Sein au prétérit (« war », « waren ») pour lieu ou état.",
+              "id": "q10",
               "options": [
                 "sein au prétérit (war)",
                 "sein au présent",
                 "haben + gespielt",
                 "futur"
               ],
-              "correctAnswers": [0]
+              "question": "Pour un état hier, on utilise surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des formes du prétérit de « haben » ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Hatte » et « hatten » viennent de « haben ».",
+              "id": "q1",
               "options": ["hatte", "war", "hatten", "bin"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots sont des formes du prétérit de « haben » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Gestern hat er Fußball gespielt. »",
+              "correctAnswers": [0],
               "explanation": "« Hat … gespielt » = il a joué.",
+              "id": "q2",
               "options": [
                 "Hier il a joué au foot.",
                 "Il joue au foot.",
                 "Il jouera.",
                 "Il est foot."
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern hat er Fußball gespielt. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ich war nicht da. »",
+              "correctAnswers": [0],
               "explanation": "« War » + négation « nicht » = je n'étais pas là.",
+              "id": "q3",
               "options": [
                 "Je n'étais pas là.",
                 "Je ne suis pas là.",
                 "Je n'ai pas là.",
                 "Je serai là."
               ],
-              "correctAnswers": [0]
+              "question": "« Ich war nicht da. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ihr wart spät. »",
+              "correctAnswers": [0],
               "explanation": "« Wart » = prétérit de sein pour « ihr ».",
+              "id": "q4",
               "options": [
                 "Vous étiez en retard.",
                 "Vous êtes en retard.",
                 "Vous avez retard.",
                 "Ils étaient en retard."
               ],
-              "correctAnswers": [0]
+              "question": "« Ihr wart spät. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : « Gestern ___ ich müde. » (être)",
+              "correctAnswers": [0],
               "explanation": "« Ich war müde ».",
+              "id": "q5",
               "options": ["war", "bin", "habe", "hatte"],
-              "correctAnswers": [0]
+              "question": "Complète : « Gestern ___ ich müde. » (être)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Sie hat gestern … » (sie = elle, machen)",
+              "correctAnswers": [0],
               "explanation": "« Sie hat gemacht ».",
+              "id": "q6",
               "options": ["gemacht", "machte", "machen", "gemachte"],
-              "correctAnswers": [0]
+              "question": "« Sie hat gestern … » (sie = elle, machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Hatte » à « du » ?",
+              "correctAnswers": [0],
               "explanation": "« Du hattest » = tu avais.",
+              "id": "q7",
               "options": ["hattest", "hatte", "hast", "warst"],
-              "correctAnswers": [0]
+              "question": "« Hatte » à « du » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Raconter une journée d'école hier : verbe fréquent ?",
+              "correctAnswers": [0],
               "explanation": "« Lernen » peut apparaître, mais en 5e on insiste sur haben/sein/spielen/machen.",
+              "id": "q8",
               "options": [
                 "haben / sein / machen / spielen",
                 "uniquement futur",
                 "plus-que-parfait",
                 "présent seul"
               ],
-              "correctAnswers": [0]
+              "question": "Raconter une journée d'école hier : verbe fréquent ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Gestern haben wir … » (spielen)",
+              "correctAnswers": [0],
               "explanation": "« Haben wir gespielt ».",
+              "id": "q9",
               "options": ["gespielt", "spielen", "spielt", "gespielte"],
-              "correctAnswers": [0]
+              "question": "« Gestern haben wir … » (spielen)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Er hatte keine Zeit. »",
+              "correctAnswers": [0],
               "explanation": "« Hatte keine Zeit » = il n'avait pas le temps.",
+              "id": "q10",
               "options": [
                 "Il n'avait pas le temps.",
                 "Il n'a pas le temps.",
                 "Il est temps.",
                 "Il sera temps."
               ],
-              "correctAnswers": [0]
+              "question": "« Er hatte keine Zeit. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent « hier » avec un verbe au passé ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Gestern » + prétérit ou passé composé.",
+              "id": "q1",
               "options": [
                 "Gestern war ich da.",
                 "Gestern bin ich da.",
                 "Gestern habe ich gelernt.",
                 "Morgen war ich da."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases disent « hier » avec un verbe au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ordre habituel : sujet + … + participe (passé composé)",
+              "correctAnswers": [0],
               "explanation": "Le participe va en fin de proposition : « ich habe gespielt ».",
+              "id": "q2",
               "options": [
                 "auxiliaire conjugué (habe)",
                 "infinitif",
                 "gestern seulement",
                 "deux auxiliaires"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre habituel : sujet + … + participe (passé composé)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Was hast du gestern gemacht? »",
+              "correctAnswers": [0],
               "explanation": "Question sur une action terminée hier.",
+              "id": "q3",
               "options": [
                 "Qu'as-tu fait hier ?",
                 "Que fais-tu ?",
                 "Que feras-tu ?",
                 "Qu'étais-tu ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Was hast du gestern gemacht? »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Wir hatten Hausaufgaben. »",
+              "correctAnswers": [0],
               "explanation": "« Hatten » = nous avions.",
+              "id": "q4",
               "options": [
                 "Nous avions des devoirs.",
                 "Nous faisons devoirs.",
                 "Nous sommes devoirs.",
                 "Nous serons devoirs."
               ],
-              "correctAnswers": [0]
+              "question": "« Wir hatten Hausaufgaben. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Sie war krank. » (elle)",
+              "correctAnswers": [0],
               "explanation": "État passé avec « war ».",
+              "id": "q5",
               "options": [
                 "Elle était malade.",
                 "Elle est malade.",
                 "Il était malade.",
                 "Elles étaient malades."
               ],
-              "correctAnswers": [0]
+              "question": "« Sie war krank. » (elle)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Négation avec « war » :",
+              "correctAnswers": [0],
               "explanation": "« Ich war nicht … » place « nicht » après le verbe.",
+              "id": "q6",
               "options": [
                 "Ich war nicht zu Hause.",
                 "Ich nicht war zu Hause.",
                 "Ich war zu Hause nicht war.",
                 "Nicht ich war."
               ],
-              "correctAnswers": [0]
+              "question": "Négation avec « war » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Er hat nicht gespielt. »",
+              "correctAnswers": [0],
               "explanation": "« Nicht » devant le participe au passé composé.",
+              "id": "q7",
               "options": [
                 "Il n'a pas joué.",
                 "Il ne joue pas.",
                 "Il n'était pas.",
                 "Il n'a pas être."
               ],
-              "correctAnswers": [0]
+              "question": "« Er hat nicht gespielt. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Gestern » + « ich » + « war » =",
+              "correctAnswers": [0],
               "explanation": "Phrase simple au prétérit.",
+              "id": "q8",
               "options": [
                 "Gestern war ich …",
                 "War gestern ich …",
                 "Ich gestern war …",
                 "Gestern ich bin …"
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern » + « ich » + « war » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Du hattest recht. »",
+              "correctAnswers": [0],
               "explanation": "« Recht haben » = avoir raison ; « hattest » au passé.",
+              "id": "q9",
               "options": [
                 "Tu avais raison.",
                 "Tu as raison.",
                 "Tu es raison.",
                 "Tu seras raison."
               ],
-              "correctAnswers": [0]
+              "question": "« Du hattest recht. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le prétérit de « sein » est surtout…",
+              "correctAnswers": [0],
               "explanation": "Verbe irrégulier très fréquent pour raconter hier.",
+              "id": "q10",
               "options": [
                 "irrrégulier (war, warst, …)",
                 "régulier en -te",
                 "identique au présent",
                 "formé avec ge-"
               ],
-              "correctAnswers": [0]
+              "question": "Le prétérit de « sein » est surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux traductions correctes de « ils étaient contents » ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Sie » (ils) + « waren » ou « glücklich/froh » avec « waren ».",
+              "id": "q1",
               "options": [
                 "Sie waren froh.",
                 "Sie sind froh.",
                 "Sie waren glücklich.",
                 "Sie waren morgen froh."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux traductions correctes de « ils étaient contents » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich habe gestern Computerspiele gespielt. »",
+              "correctAnswers": [0],
               "explanation": "Action terminée : « habe gespielt ».",
+              "id": "q2",
               "options": [
                 "J'ai joué aux jeux vidéo hier.",
                 "Je joue aux jeux.",
                 "Je jouerai.",
                 "J'étais un jeu."
               ],
-              "correctAnswers": [0]
+              "question": "« Ich habe gestern Computerspiele gespielt. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Wo warst du gestern? »",
+              "correctAnswers": [0],
               "explanation": "« Wo » = où ; « warst » = étais-tu.",
+              "id": "q3",
               "options": [
                 "Où étais-tu hier ?",
                 "Où es-tu ?",
                 "Quand étais-tu ?",
                 "Qui étais-tu ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Wo warst du gestern? »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Er war mein Freund. » (état passé)",
+              "correctAnswers": [0],
               "explanation": "Relation ou état avec « war ».",
+              "id": "q4",
               "options": [
                 "Il était mon ami.",
                 "Il est mon ami.",
                 "Il a mon ami.",
                 "Il sera mon ami."
               ],
-              "correctAnswers": [0]
+              "question": "« Er war mein Freund. » (état passé)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Wir haben gestern … » (machen)",
+              "correctAnswers": [0],
               "explanation": "« Wir haben gemacht ».",
+              "id": "q5",
               "options": ["gemacht", "machen", "machten", "gemachten"],
-              "correctAnswers": [0]
+              "question": "« Wir haben gestern … » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Prétérit « ich » de « haben » ?",
+              "correctAnswers": [0],
               "explanation": "« Ich hatte ».",
+              "id": "q6",
               "options": ["hatte", "habe", "hat", "hattest"],
-              "correctAnswers": [0]
+              "question": "Prétérit « ich » de « haben » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Gestern hattest du … » signifie",
+              "correctAnswers": [0],
               "explanation": "« Du hattest » = tu avais hier.",
+              "id": "q7",
               "options": [
                 "tu avais hier …",
                 "tu as demain",
                 "tu es hier",
                 "tu fais"
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern hattest du … » signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Sie hat gespielt. » (elle)",
+              "correctAnswers": [0],
               "explanation": "Passé composé 3e pers. : « hat gespielt ».",
+              "id": "q8",
               "options": [
                 "Elle a joué.",
                 "Elle joue.",
                 "Elle est joué.",
                 "Elle avait joué (Plusquamperfekt)."
               ],
-              "correctAnswers": [0]
+              "question": "« Sie hat gespielt. » (elle)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour dire « j'étais » on écrit",
+              "correctAnswers": [0],
               "explanation": "« Ich war » jamais « ich bin » pour hier.",
+              "id": "q9",
               "options": ["ich war", "ich bin", "ich habe", "ich hatte bin"],
-              "correctAnswers": [0]
+              "question": "Pour dire « j'étais » on écrit",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Gestern » s'oppose à",
+              "correctAnswers": [0],
               "explanation": "Paire courante : hier / aujourd'hui / demain.",
+              "id": "q10",
               "options": ["heute (aujourd'hui)", "immer", "sehr", "gern"],
-              "correctAnswers": [0]
+              "question": "« Gestern » s'oppose à",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes vont avec « gestern » pour une action finie ?",
+              "correctAnswers": [0, 2],
               "explanation": "Passé composé avec haben + participe.",
+              "id": "q1",
               "options": [
                 "habe gemacht",
                 "bin gemacht",
                 "hat gespielt",
                 "spiele gespielt"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formes vont avec « gestern » pour une action finie ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ihr hattet Glück. »",
+              "correctAnswers": [0],
               "explanation": "« Hattet » = vous aviez (ihr).",
+              "id": "q2",
               "options": [
                 "Vous aviez de la chance.",
                 "Vous avez chance.",
                 "Vous êtes chance.",
                 "Ils avaient chance."
               ],
-              "correctAnswers": [0]
+              "question": "« Ihr hattet Glück. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Das war super gestern! »",
+              "correctAnswers": [0],
               "explanation": "« Das war » = c'était.",
+              "id": "q3",
               "options": [
                 "C'était super hier !",
                 "C'est super.",
                 "Ce sera super.",
                 "C'est hier super demain."
               ],
-              "correctAnswers": [0]
+              "question": "« Das war super gestern! »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Warum war er traurig? »",
+              "correctAnswers": [0],
               "explanation": "Question sur un état passé.",
+              "id": "q4",
               "options": [
                 "Pourquoi était-il triste ?",
                 "Pourquoi est-il triste ?",
                 "Où était-il ?",
                 "Quand joue-t-il ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Warum war er traurig? »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ich habe nicht gespielt. »",
+              "correctAnswers": [0],
               "explanation": "Négation au passé composé.",
+              "id": "q5",
               "options": [
                 "Je n'ai pas joué.",
                 "Je ne joue pas.",
                 "Je n'étais pas.",
                 "Je n'ai pas spielen."
               ],
-              "correctAnswers": [0]
+              "question": "« Ich habe nicht gespielt. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Sie waren zu Hause. » (ils)",
+              "correctAnswers": [0],
               "explanation": "« Waren » = ils étaient.",
+              "id": "q6",
               "options": [
                 "Ils étaient à la maison.",
                 "Elles sont maison.",
                 "Il était maison.",
                 "Ils ont maison."
               ],
-              "correctAnswers": [0]
+              "question": "« Sie waren zu Hause. » (ils)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : « Gestern ___ sie müde. » (sie = elle)",
+              "correctAnswers": [0],
               "explanation": "« Sie war müde ».",
+              "id": "q7",
               "options": ["war", "ist", "hat", "hatte"],
-              "correctAnswers": [0]
+              "question": "Complète : « Gestern ___ sie müde. » (sie = elle)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Hast du gespielt? » réponse courte oui",
+              "correctAnswers": [0],
               "explanation": "« Ja, ich habe gespielt. »",
+              "id": "q8",
               "options": [
                 "Ja, ich habe gespielt.",
                 "Ja, ich spiele.",
                 "Ja, ich war gespielt.",
                 "Ja, ich hatte spielen."
               ],
-              "correctAnswers": [0]
+              "question": "« Hast du gespielt? » réponse courte oui",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Er hatte ein Buch. »",
+              "correctAnswers": [0],
               "explanation": "Possession passée avec « hatte ».",
+              "id": "q9",
               "options": [
                 "Il avait un livre.",
                 "Il a un livre.",
                 "Il est un livre.",
                 "Il lit un livre."
               ],
-              "correctAnswers": [0]
+              "question": "« Er hatte ein Buch. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En 5e, le passé de « machen » s'apprend comme",
+              "correctAnswers": [0],
               "explanation": "« Ich habe gemacht » est le modèle.",
+              "id": "q10",
               "options": [
                 "haben + gemacht",
                 "sein + gemacht",
                 "machte seulement",
                 "hatte gemacht (Plusquamperfekt)"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, le passé de « machen » s'apprend comme",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels auxiliaires vois-tu dans le passé composé (5e) ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Haben » conjugué + participe.",
+              "id": "q1",
               "options": ["habe", "hat", "war", "bin (pour machen/spielen)"],
-              "correctAnswers": [0, 1]
+              "question": "Quels auxiliaires vois-tu dans le passé composé (5e) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Gestern waren die Ferien. »",
+              "correctAnswers": [0],
               "explanation": "« Waren » décrit une période passée.",
+              "id": "q2",
               "options": [
                 "Les vacances étaient hier (contexte passé).",
                 "Les vacances sont demain.",
                 "Il fait vacances.",
                 "Vacances jouent."
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern waren die Ferien. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ich war im Kino. »",
+              "correctAnswers": [0],
               "explanation": "Lieu au passé avec sein.",
+              "id": "q3",
               "options": [
                 "J'étais au cinéma.",
                 "Je suis au cinéma.",
                 "J'ai cinéma.",
                 "Je vais cinéma."
               ],
-              "correctAnswers": [0]
+              "question": "« Ich war im Kino. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Du hast gestern viel … » (machen)",
+              "correctAnswers": [0],
               "explanation": "« Viel gemacht ».",
+              "id": "q4",
               "options": ["gemacht", "machen", "macht", "gemach"],
-              "correctAnswers": [0]
+              "question": "« Du hast gestern viel … » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Wir waren nicht da. »",
+              "correctAnswers": [0],
               "explanation": "Négation avec « waren nicht ».",
+              "id": "q5",
               "options": [
                 "Nous n'étions pas là.",
                 "Nous ne sommes pas là.",
                 "Nous n'avons pas là.",
                 "Nous serons là."
               ],
-              "correctAnswers": [0]
+              "question": "« Wir waren nicht da. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Er hat gestern Fußball … »",
+              "correctAnswers": [0],
               "explanation": "Participe « gespielt ».",
+              "id": "q6",
               "options": ["gespielt", "spielen", "spielte", "gespielte"],
-              "correctAnswers": [0]
+              "question": "« Er hat gestern Fußball … »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Hatte » pour « wir » ?",
+              "correctAnswers": [0],
               "explanation": "« Wir hatten ».",
+              "id": "q7",
               "options": ["hatten", "hatte", "haben", "hattet"],
-              "correctAnswers": [0]
+              "question": "« Hatte » pour « wir » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Petit récit : « Gestern … ich müde und … früh ins Bett. »",
+              "correctAnswers": [0],
               "explanation": "État : « war » ; action : souvent « bin gegangen » mais en 5e on peut dire « ich war müde » puis « ich habe geschlafen » — ici « war » suffit pour l'état.",
+              "id": "q8",
               "options": [
                 "war … (état avec sein)",
                 "bin … spiele",
                 "werde … machen",
                 "hatte … gespielt obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Petit récit : « Gestern … ich müde und … früh ins Bett. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Sie hatten keine Schule. »",
+              "correctAnswers": [0],
               "explanation": "« Hatten keine Schule » = ils n'avaient pas cours / pas d'école.",
+              "id": "q9",
               "options": [
                 "Ils n'avaient pas cours.",
                 "Ils ont école.",
                 "Ils sont école.",
                 "Ils feront école."
               ],
-              "correctAnswers": [0]
+              "question": "« Sie hatten keine Schule. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le participe « gespielt » reste…",
+              "correctAnswers": [0],
               "explanation": "Invariable en fin de phrase au passé composé.",
+              "id": "q10",
               "options": [
                 "invariable (fin de phrase)",
                 "toujours avec -e pour ich",
                 "au début",
                 "sans ge-"
               ],
-              "correctAnswers": [0]
+              "question": "Le participe « gespielt » reste…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases correctes avec « gestern » et « sein » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Prétérit « war » / « wart ».",
+              "id": "q1",
               "options": [
                 "Gestern wart ihr laut.",
                 "Gestern seid ihr laut.",
                 "Gestern war es kalt.",
                 "Gestern ist es kalt gestern."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases correctes avec « gestern » et « sein » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Was war gestern? » (fête)",
+              "correctAnswers": [0],
               "explanation": "Demande ce qui s'est passé / c'était quoi.",
+              "id": "q2",
               "options": [
                 "Qu'est-ce que c'était hier ?",
                 "Qu'est-ce que c'est ?",
                 "Quand demain ?",
                 "Où jouer ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Was war gestern? » (fête)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ich hatte gestern Geburtstag. »",
+              "correctAnswers": [0],
               "explanation": "« Hatte Geburtstag » = c'était mon anniversaire / j'avais mon anniversaire.",
+              "id": "q3",
               "options": [
                 "C'était mon anniversaire hier.",
                 "J'ai anniversaire demain.",
                 "Je suis anniversaire.",
                 "Je fais anniversaire toujours."
               ],
-              "correctAnswers": [0]
+              "question": "« Ich hatte gestern Geburtstag. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Er war zehn Uhr zu Hause. » (approximation horaire)",
+              "correctAnswers": [0],
               "explanation": "On peut raconter avec « war » + heure pour être à la maison.",
+              "id": "q4",
               "options": [
                 "Il était à la maison vers dix heures.",
                 "Il est dix heures.",
                 "Il a dix heures.",
                 "Il sera dix heures."
               ],
-              "correctAnswers": [0]
+              "question": "« Er war zehn Uhr zu Hause. » (approximation horaire)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Habt ihr gestern … ? » (spielen)",
+              "correctAnswers": [0],
               "explanation": "« Habt ihr gespielt? »",
+              "id": "q5",
               "options": ["gespielt", "spielen", "spielt", "gespielte"],
-              "correctAnswers": [0]
+              "question": "« Habt ihr gestern … ? » (spielen)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Sie war nicht in der Schule. »",
+              "correctAnswers": [0],
               "explanation": "Absence hier : « war nicht ».",
+              "id": "q6",
               "options": [
                 "Elle n'était pas à l'école.",
                 "Elle n'est pas école.",
                 "Elle n'a pas école.",
                 "Elle sera école."
               ],
-              "correctAnswers": [0]
+              "question": "« Sie war nicht in der Schule. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Différence action vs état hier :",
+              "correctAnswers": [0],
               "explanation": "Action terminée → haben + participe ; état/lieu → sein au prétérit.",
+              "id": "q7",
               "options": [
                 "Action : habe gespielt ; état : war",
                 "Toujours sein",
                 "Toujours haben",
                 "Toujours présent"
               ],
-              "correctAnswers": [0]
+              "question": "Différence action vs état hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Du warst nicht da, aber ich … da. »",
+              "correctAnswers": [0],
               "explanation": "« Ich war da ».",
+              "id": "q8",
               "options": ["war", "bin", "habe", "hatte"],
-              "correctAnswers": [0]
+              "question": "« Du warst nicht da, aber ich … da. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Wir haben gestern nicht … » (machen)",
+              "correctAnswers": [0],
               "explanation": "« Nicht gemacht ».",
+              "id": "q9",
               "options": ["gemacht", "machen", "macht", "gemachte"],
-              "correctAnswers": [0]
+              "question": "« Wir haben gestern nicht … » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour raconter « hier j'ai fait mes devoirs » :",
+              "correctAnswers": [0],
               "explanation": "« Gestern habe ich meine Hausaufgaben gemacht. »",
+              "id": "q10",
               "options": [
                 "Gestern habe ich … gemacht.",
                 "Gestern ich mache.",
                 "Gestern werde machen.",
                 "Gestern hatte gemacht (Plusquamperfekt)."
               ],
-              "correctAnswers": [0]
+              "question": "Pour raconter « hier j'ai fait mes devoirs » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses utilisent le passé de « haben » ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Hatte » et « hattest » sont au prétérit.",
+              "id": "q1",
               "options": [
                 "Ich hatte Zeit.",
                 "Ich habe Zeit.",
                 "Du hattest Angst.",
                 "Du hast Angst."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles réponses utilisent le passé de « haben » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Mini-récit : « Gestern war Montag. Ich war müde. Ich habe früh … »",
+              "correctAnswers": [0],
               "explanation": "Action : « habe … geschlafen » ou « habe gemacht » — ici « habe geschlafen » ou continuer avec « gespielt » ; en 5e « habe geschlafen » ou « bin früh ins Bett gegangen » — simplifions : « habe geschlafen ».",
+              "id": "q2",
               "options": [
                 "geschlafen (habe geschlafen)",
                 "schlafe",
                 "werde schlafen",
                 "hatte schlafen"
               ],
-              "correctAnswers": [0]
+              "question": "Mini-récit : « Gestern war Montag. Ich war müde. Ich habe früh … »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Sie waren Freunde. »",
+              "correctAnswers": [0],
               "explanation": "« Waren Freunde » = ils/elles étaient amis.",
+              "id": "q3",
               "options": [
                 "Ils étaient amis.",
                 "Ils sont amis.",
                 "Il était ami.",
                 "Ils auront amis."
               ],
-              "correctAnswers": [0]
+              "question": "« Sie waren Freunde. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Er hat gestern nicht gespielt, er … müde. »",
+              "correctAnswers": [0],
               "explanation": "État : « er war müde ».",
+              "id": "q4",
               "options": ["war", "ist", "hat", "hatte gespielt"],
-              "correctAnswers": [0]
+              "question": "« Er hat gestern nicht gespielt, er … müde. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Gestern hattet ihr viel Spaß! »",
+              "correctAnswers": [0],
               "explanation": "« Hattet viel Spaß » ≈ vous vous êtes bien amusés (expression avec haben).",
+              "id": "q5",
               "options": [
                 "Vous vous êtes bien amusés hier !",
                 "Vous vous amusez.",
                 "Vous serez fun.",
                 "Vous êtes fun demain."
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern hattet ihr viel Spaß! »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Choix : phrase la plus naturelle pour « Hier il pleuvait » (état météo passé simple)",
+              "correctAnswers": [0],
               "explanation": "« Es regnete » ou « Es war regnerisch » — en 5e : « Gestern war es nass/regnerisch » ou « Gestern hat es geregnet » — option « Gestern hat es geregnet ».",
+              "id": "q6",
               "options": [
                 "Gestern hat es geregnet.",
                 "Gestern regnet es.",
                 "Gestern wird regnen.",
                 "Gestern bin regnen."
               ],
-              "correctAnswers": [0]
+              "question": "Choix : phrase la plus naturelle pour « Hier il pleuvait » (état météo passé simple)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Ich war gestern in der Stadt und ich … Eis gegessen. »",
+              "correctAnswers": [0],
               "explanation": "Deux temps : « war » (lieu) + « habe gegessen » (action) — en 5e on peut simplifier « habe Eis gegessen ».",
+              "id": "q7",
               "options": ["habe", "bin", "war", "hatte"],
-              "correctAnswers": [0]
+              "question": "« Ich war gestern in der Stadt und ich … Eis gegessen. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« War » à la 3e personne pluriel ?",
+              "correctAnswers": [0],
               "explanation": "« Sie waren » (ils/elles).",
+              "id": "q8",
               "options": ["waren", "war", "wart", "wären"],
-              "correctAnswers": [0]
+              "question": "« War » à la 3e personne pluriel ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Hast du gestern Hausaufgaben gemacht? » — « Nein, ich … keine Zeit. »",
+              "correctAnswers": [0],
               "explanation": "« Ich hatte keine Zeit ».",
+              "id": "q9",
               "options": ["hatte", "habe", "war", "bin"],
-              "correctAnswers": [0]
+              "question": "« Hast du gestern Hausaufgaben gemacht? » — « Nein, ich … keine Zeit. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bilan u1 : pour raconter hier tu utilises surtout",
+              "correctAnswers": [0],
               "explanation": "Gestern + war/hatte/habe … gespielt/gemacht.",
+              "id": "q10",
               "options": [
                 "gestern + war/hatte/habe … participe",
                 "seulement présent",
                 "Plusquamperfekt",
                 "futur avec gestern"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan u1 : pour raconter hier tu utilises surtout",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Raconter hier"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Marqueurs de temps",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des marqueurs de temps passé (niveau 5e) ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Gestern » et « am … » (avec passé) situent l'action.",
+              "id": "q1",
               "options": [
                 "gestern",
                 "morgen",
                 "am Montag (avec verbe au passé)",
                 "übermorgen"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots sont des marqueurs de temps passé (niveau 5e) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Am Montag war ich krank. »",
+              "correctAnswers": [0],
               "explanation": "« Am Montag » précise le jour ; « war » au passé.",
+              "id": "q2",
               "options": [
                 "Lundi j'étais malade.",
                 "Lundi je suis malade.",
                 "Demain lundi malade.",
                 "Lundi je joue."
               ],
-              "correctAnswers": [0]
+              "question": "« Am Montag war ich krank. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Gestern Abend » signifie",
+              "correctAnswers": [0],
               "explanation": "« Abend » = soir ; hier soir.",
+              "id": "q3",
               "options": [
                 "hier soir",
                 "demain soir",
                 "ce matin",
                 "la nuit prochaine"
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern Abend » signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Avec « letzte Woche », le verbe est souvent…",
+              "correctAnswers": [0],
               "explanation": "« Letzte Woche habe ich … » ou « war ich … ».",
+              "id": "q4",
               "options": [
                 "au passé (war / habe …)",
                 "au présent",
                 "au futur",
                 "à l'infinitif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Avec « letzte Woche », le verbe est souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Vor zwei Tagen » =",
+              "correctAnswers": [0],
               "explanation": "Il y a deux jours.",
+              "id": "q5",
               "options": [
                 "il y a deux jours",
                 "dans deux jours",
                 "deux fois",
                 "deux heures"
               ],
-              "correctAnswers": [0]
+              "question": "« Vor zwei Tagen » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase : « ___ habe ich gespielt. » (hier)",
+              "correctAnswers": [0],
               "explanation": "« Gestern habe ich gespielt. »",
+              "id": "q6",
               "options": ["Gestern", "Morgen", "Heute", "Immer"],
-              "correctAnswers": [0]
+              "question": "Phrase : « ___ habe ich gespielt. » (hier)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Heute » vs « gestern » :",
+              "correctAnswers": [0],
               "explanation": "« Heute » = aujourd'hui ; « gestern » = hier.",
+              "id": "q7",
               "options": [
                 "aujourd'hui / hier",
                 "hier / demain",
                 "soir / matin",
                 "semaine / mois"
               ],
-              "correctAnswers": [0]
+              "question": "« Heute » vs « gestern » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Am Wochenende habe ich … » (machen)",
+              "correctAnswers": [0],
               "explanation": "Week-end passé : passé composé « habe gemacht ».",
+              "id": "q8",
               "options": ["gemacht", "machen", "mache", "gemachte"],
-              "correctAnswers": [0]
+              "question": "« Am Wochenende habe ich … » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Schon » dans « Ich habe schon gespielt » (hier contexte) indique",
+              "correctAnswers": [0],
               "explanation": "« Schon » = déjà (action faite).",
+              "id": "q9",
               "options": ["déjà", "jamais", "demain", "toujours"],
-              "correctAnswers": [0]
+              "question": "« Schon » dans « Ich habe schon gespielt » (hier contexte) indique",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueur + prétérit : « ___ war es warm. » (hier)",
+              "correctAnswers": [0],
               "explanation": "« Gestern war es warm. »",
+              "id": "q10",
               "options": ["Gestern", "Morgen", "Nächstes Jahr", "Bald"],
-              "correctAnswers": [0]
+              "question": "Marqueur + prétérit : « ___ war es warm. » (hier)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions vont avec une action déjà faite ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Schon » et « gestern » situent au passé.",
+              "id": "q1",
               "options": [
                 "schon gemacht",
                 "noch nicht gemacht (négatif passé)",
                 "morgen gemacht",
                 "immer morgen"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles expressions vont avec une action déjà faite ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Noch nicht » avec passé composé :",
+              "correctAnswers": [0],
               "explanation": "« Ich habe noch nicht gespielt » = je n'ai pas encore joué.",
+              "id": "q2",
               "options": ["pas encore", "déjà", "toujours", "hier seulement"],
-              "correctAnswers": [0]
+              "question": "« Noch nicht » avec passé composé :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Letzten Freitag war ich … »",
+              "correctAnswers": [0],
               "explanation": "« Letzten Freitag » = vendredi dernier.",
+              "id": "q3",
               "options": [
                 "vendredi dernier j'étais …",
                 "vendredi prochain",
                 "chaque vendredi présent",
                 "jamais vendredi"
               ],
-              "correctAnswers": [0]
+              "question": "« Letzten Freitag war ich … »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Am Dienstag habe ich Fußball … »",
+              "correctAnswers": [0],
               "explanation": "Jour + passé composé.",
+              "id": "q4",
               "options": ["gespielt", "spiele", "spielen", "gespielte"],
-              "correctAnswers": [0]
+              "question": "« Am Dienstag habe ich Fußball … »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Früher » (simple, 5e) évoque",
+              "correctAnswers": [0],
               "explanation": "« Früher » = avant / autrefois (passé général).",
+              "id": "q5",
               "options": [
                 "le passé / avant",
                 "demain",
                 "maintenant seulement",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Früher » (simple, 5e) évoque",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Gestern Morgen » =",
+              "correctAnswers": [0],
               "explanation": "Hier matin.",
+              "id": "q6",
               "options": [
                 "hier matin",
                 "demain matin",
                 "ce soir",
                 "la semaine dernière"
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern Morgen » =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle question utilise « wann » ?",
+              "correctAnswers": [0],
               "explanation": "« Wann hast du gespielt? »",
+              "id": "q7",
               "options": [
                 "Wann hast du gespielt?",
                 "Wo hast du gespielt?",
                 "Wer hat gespielt?",
                 "Wie spielst du?"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle question utilise « wann » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Am … » + jour : l'article contracté « am » =",
+              "correctAnswers": [0],
               "explanation": "« An dem » → « am Montag ».",
+              "id": "q8",
               "options": [
                 "an + dem (le lundi…)",
                 "in + der",
                 "zu + dem",
                 "von + dem"
               ],
-              "correctAnswers": [0]
+              "question": "« Am … » + jour : l'article contracté « am » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ich war gestern nicht da, aber am Sonntag … ich da. »",
+              "correctAnswers": [0],
               "explanation": "« Am Sonntag war ich da ».",
+              "id": "q9",
               "options": ["war", "bin", "werde", "habe"],
-              "correctAnswers": [0]
+              "question": "« Ich war gestern nicht da, aber am Sonntag … ich da. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Diese Woche » vs « letzte Woche » :",
+              "correctAnswers": [0],
               "explanation": "« Letzte Woche » = semaine dernière (passé).",
+              "id": "q10",
               "options": [
                 "cette semaine / semaine dernière",
                 "hier / demain",
                 "matin / soir",
                 "janvier / février"
               ],
-              "correctAnswers": [0]
+              "question": "« Diese Woche » vs « letzte Woche » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux marqueurs qui placent une action avant aujourd'hui ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Gestern » et « vor … Tagen ».",
+              "id": "q1",
               "options": ["gestern", "heute", "vor drei Tagen", "jetzt"],
-              "correctAnswers": [0, 2]
+              "question": "Deux marqueurs qui placent une action avant aujourd'hui ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« In den Ferien habe ich … »",
+              "correctAnswers": [0],
               "explanation": "Vacances passées : passé composé.",
+              "id": "q2",
               "options": [
                 "viel gespielt",
                 "spiele viel",
                 "werde spielen",
                 "bin spielen"
               ],
-              "correctAnswers": [0]
+              "question": "« In den Ferien habe ich … »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Am ersten Tag war ich nervös. »",
+              "correctAnswers": [0],
               "explanation": "Premier jour (passé) + « war ».",
+              "id": "q3",
               "options": [
                 "Le premier jour j'étais stressé.",
                 "Le premier jour je suis.",
                 "Demain premier jour.",
                 "Premier jour toujours."
               ],
-              "correctAnswers": [0]
+              "question": "« Am ersten Tag war ich nervös. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Spät » + passé : « Gestern Abend war es … »",
+              "correctAnswers": [0],
               "explanation": "« Spät » = tard.",
+              "id": "q4",
               "options": ["spät", "früh", "morgen", "nie"],
-              "correctAnswers": [0]
+              "question": "« Spät » + passé : « Gestern Abend war es … »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Noch » dans « Er war noch klein » (autrefois) =",
+              "correctAnswers": [0],
               "explanation": "« Noch » = encore (il était encore petit).",
+              "id": "q5",
               "options": ["encore", "jamais", "demain", "vite"],
-              "correctAnswers": [0]
+              "question": "« Noch » dans « Er war noch klein » (autrefois) =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Letztes Jahr » avec verbe :",
+              "correctAnswers": [0],
               "explanation": "L'année dernière → passé.",
+              "id": "q6",
               "options": [
                 "war / habe … (passé)",
                 "présent",
                 "futur",
                 "impératif"
               ],
-              "correctAnswers": [0]
+              "question": "« Letztes Jahr » avec verbe :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Am Wochenende » sans autre précision dans un récit passé",
+              "correctAnswers": [0],
               "explanation": "On entend le week-end dernier ou celui dont on parle.",
+              "id": "q7",
               "options": [
                 "le week-end (dont on parle, passé)",
                 "toujours futur",
                 "jamais passé",
                 "chaque matin"
               ],
-              "correctAnswers": [0]
+              "question": "« Am Wochenende » sans autre précision dans un récit passé",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Gestern um drei Uhr » précise",
+              "correctAnswers": [0],
               "explanation": "« Um … Uhr » = à … heure.",
+              "id": "q8",
               "options": [
                 "l'heure (hier à trois heures)",
                 "le lieu",
                 "la personne",
                 "la couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern um drei Uhr » précise",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Schon gestern » renforce",
+              "correctAnswers": [0],
               "explanation": "Déjà hier (plus tôt qu'on ne pense).",
+              "id": "q9",
               "options": ["déjà hier", "demain", "jamais", "plus tard"],
-              "correctAnswers": [0]
+              "question": "« Schon gestern » renforce",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueur incompatible avec « war » pour un fait d'hier :",
+              "correctAnswers": [0],
               "explanation": "« Morgen war … » est incohérent (demain + passé).",
+              "id": "q10",
               "options": [
                 "morgen (avec war pour hier)",
                 "gestern",
                 "am Montag",
                 "gestern Abend"
               ],
-              "correctAnswers": [0]
+              "question": "Marqueur incompatible avec « war » pour un fait d'hier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases mélangent bien marqueur + passé ?",
+              "correctAnswers": [0, 2],
               "explanation": "Jour ou « gestern » + war/habe.",
+              "id": "q1",
               "options": [
                 "Am Mittwoch hatte ich Sport.",
                 "Am Mittwoch habe ich Sport morgen.",
                 "Gestern waren wir müde.",
                 "Morgen waren wir gestern."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases mélangent bien marqueur + passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vor der Schule » (hier) + action",
+              "correctAnswers": [0],
               "explanation": "Avant l'école (hier) : « habe … gegessen » etc.",
+              "id": "q2",
               "options": [
                 "Gestern vor der Schule habe ich gefrühstückt.",
                 "Morgen vor der Schule bin ich gestern.",
                 "Vor der Schule spiele ich morgen.",
                 "Vor der Schule war ich morgen."
               ],
-              "correctAnswers": [0]
+              "question": "« Vor der Schule » (hier) + action",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Danach » dans un récit au passé =",
+              "correctAnswers": [0],
               "explanation": "« Danach » = après (dans l'enchaînement).",
+              "id": "q3",
               "options": ["après", "avant", "jamais", "demain"],
-              "correctAnswers": [0]
+              "question": "« Danach » dans un récit au passé =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Zuerst …, dann … » avec gestern",
+              "correctAnswers": [0],
               "explanation": "Ordre des actions : d'abord, puis.",
+              "id": "q4",
               "options": [
                 "Zuerst war ich zu Hause, dann habe ich gespielt.",
                 "Zuerst spiele ich morgen.",
                 "Zuerst bin ich gestern morgen.",
                 "Zuerst werde ich gestern."
               ],
-              "correctAnswers": [0]
+              "question": "« Zuerst …, dann … » avec gestern",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Letzte Nacht » =",
+              "correctAnswers": [0],
               "explanation": "La nuit dernière.",
+              "id": "q5",
               "options": [
                 "la nuit dernière",
                 "demain nuit",
                 "ce midi",
                 "l'après-midi"
               ],
-              "correctAnswers": [0]
+              "question": "« Letzte Nacht » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Am Nachmittag habe ich … » (spielen)",
+              "correctAnswers": [0],
               "explanation": "Après-midi + « habe gespielt ».",
+              "id": "q6",
               "options": ["gespielt", "spiele", "spielen", "gespielte"],
-              "correctAnswers": [0]
+              "question": "« Am Nachmittag habe ich … » (spielen)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Im Winter » (récit passé simple)",
+              "correctAnswers": [0],
               "explanation": "Saison + passé : « Im Winter war es kalt. »",
+              "id": "q7",
               "options": [
                 "En hiver (c'était froid, passé)",
                 "En hiver demain",
                 "Toujours présent",
                 "Uniquement futur"
               ],
-              "correctAnswers": [0]
+              "question": "« Im Winter » (récit passé simple)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Erst gestern » insiste sur",
+              "correctAnswers": [0],
               "explanation": "« Erst » = seulement / pas avant — seulement hier.",
+              "id": "q8",
               "options": [
                 "seulement hier / à peine hier",
                 "demain",
                 "jamais",
                 "toujours"
               ],
-              "correctAnswers": [0]
+              "question": "« Erst gestern » insiste sur",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Bis spät » + passé (soirée)",
+              "correctAnswers": [0],
               "explanation": "« Bis spät in die Nacht » — jusqu'à tard.",
+              "id": "q9",
               "options": [
                 "jusqu'à tard (dans la nuit)",
                 "depuis demain",
                 "avant hier",
                 "sans heure"
               ],
-              "correctAnswers": [0]
+              "question": "« Bis spät » + passé (soirée)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour situer « il y a une semaine » :",
+              "correctAnswers": [0],
               "explanation": "« Vor einer Woche ».",
+              "id": "q10",
               "options": [
                 "Vor einer Woche",
                 "In einer Woche",
                 "Jede Woche",
                 "Nächste Woche"
               ],
-              "correctAnswers": [0]
+              "question": "Pour situer « il y a une semaine » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes indiquent « pas encore » / « déjà » avec le passé ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Noch nicht » et « schon ».",
+              "id": "q1",
               "options": [
                 "noch nicht",
                 "schon",
                 "nie (jamais, autre sens)",
                 "morgen"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels adverbes indiquent « pas encore » / « déjà » avec le passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich habe gestern schon … » (machen)",
+              "correctAnswers": [0],
               "explanation": "« Schon gemacht » = déjà fait hier.",
+              "id": "q2",
               "options": ["gemacht", "machen", "mache", "gemachte"],
-              "correctAnswers": [0]
+              "question": "« Ich habe gestern schon … » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Am Morgen » (hier matin dans un récit)",
+              "correctAnswers": [0],
               "explanation": "« Am Morgen war es kalt » / « Gestern am Morgen ».",
+              "id": "q3",
               "options": [
                 "le matin (dans le récit passé)",
                 "demain matin obligatoire",
                 "toujours futur",
                 "la nuit"
               ],
-              "correctAnswers": [0]
+              "question": "« Am Morgen » (hier matin dans un récit)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Wann war das? » — « ___ gestern. »",
+              "correctAnswers": [0],
               "explanation": "Réponse : « Das war gestern. »",
+              "id": "q4",
               "options": ["Das war", "Das ist", "Das wird", "Das habe"],
-              "correctAnswers": [0]
+              "question": "« Wann war das? » — « ___ gestern. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Lange » + passé : « Gestern habe ich lange … »",
+              "correctAnswers": [0],
               "explanation": "« Lange gespielt » = joué longtemps.",
+              "id": "q5",
               "options": ["gespielt", "spiele", "spielen", "gespielte"],
-              "correctAnswers": [0]
+              "question": "« Lange » + passé : « Gestern habe ich lange … »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Tagsüber » (jour) avec passé",
+              "correctAnswers": [0],
               "explanation": "Pendant la journée : passé composé ou « war ».",
+              "id": "q6",
               "options": [
                 "Tagsüber war ich zu Hause.",
                 "Tagsüber bin ich morgen.",
                 "Tagsüber werde ich gestern.",
                 "Tagsüber ist ich."
               ],
-              "correctAnswers": [0]
+              "question": "« Tagsüber » (jour) avec passé",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« In der Pause » + hier",
+              "correctAnswers": [0],
               "explanation": "« In der Pause habe ich gegessen » (récréation passée).",
+              "id": "q7",
               "options": [
                 "À la récréation (passé)",
                 "Demain récréation",
                 "Jamais récréation",
                 "Récréation futur"
               ],
-              "correctAnswers": [0]
+              "question": "« In der Pause » + hier",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Gestern und heute » dans une phrase scolaire compare",
+              "correctAnswers": [0],
               "explanation": "Hier et aujourd'hui ( deux jours ).",
+              "id": "q8",
               "options": [
                 "hier et aujourd'hui",
                 "demain et hier",
                 "seulement demain",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern und heute » dans une phrase scolaire compare",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Am Abend » + « hatten wir »",
+              "correctAnswers": [0],
               "explanation": "Soir + prétérit haben : « Am Abend hatten wir Zeit. »",
+              "id": "q9",
               "options": [
                 "Le soir nous avions le temps.",
                 "Le matin nous sommes.",
                 "Demain soir nous avions.",
                 "Soir futur."
               ],
-              "correctAnswers": [0]
+              "question": "« Am Abend » + « hatten wir »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le marqueur se place en général…",
+              "correctAnswers": [0],
               "explanation": "Souvent en tête ou dans la première partie de la phrase.",
+              "id": "q10",
               "options": [
                 "en tête ou proche du verbe",
                 "toujours après le participe",
                 "uniquement en fin",
                 "n'importe où sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "Le marqueur se place en général…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Expressions de « semaine dernière » / « hier soir » ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Letzte Woche » et « gestern Abend ».",
+              "id": "q1",
               "options": [
                 "letzte Woche",
                 "nächste Woche",
                 "gestern Abend",
                 "heute Abend (ce soir)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Expressions de « semaine dernière » / « hier soir » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Nächste Woche » va avec",
+              "correctAnswers": [0],
               "explanation": "Semaine prochaine → futur ou présent, pas « gestern ».",
+              "id": "q2",
               "options": [
                 "futur / futur proche",
                 "gestern + war",
                 "Plusquamperfekt",
                 "impératif seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Nächste Woche » va avec",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Letzte Woche habe ich … » (spielen)",
+              "correctAnswers": [0],
               "explanation": "« Habe gespielt ».",
+              "id": "q3",
               "options": ["gespielt", "spiele", "spielen", "gespielte"],
-              "correctAnswers": [0]
+              "question": "« Letzte Woche habe ich … » (spielen)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Vor dem Essen » (hier)",
+              "correctAnswers": [0],
               "explanation": "Avant le repas (dans un récit passé).",
+              "id": "q4",
               "options": [
                 "avant de manger (passé)",
                 "après demain",
                 "pendant le futur",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Vor dem Essen » (hier)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Nach der Schule gestern »",
+              "correctAnswers": [0],
               "explanation": "Après l'école hier.",
+              "id": "q5",
               "options": [
                 "Après l'école hier",
                 "Avant l'école demain",
                 "Pendant l'école toujours",
                 "Sans école jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Nach der Schule gestern »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Um wie viel Uhr hast du gestern … ? »",
+              "correctAnswers": [0],
               "explanation": "Question sur l'heure hier.",
+              "id": "q6",
               "options": [
                 "À quelle heure as-tu … hier ?",
                 "Où as-tu ?",
                 "Qui a ?",
                 "Pourquoi demain ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Um wie viel Uhr hast du gestern … ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Den ganzen Tag » + passé",
+              "correctAnswers": [0],
               "explanation": "Toute la journée : « Den ganzen Tag war ich … »",
+              "id": "q7",
               "options": [
                 "toute la journée (passé)",
                 "une heure",
                 "demain",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Den ganzen Tag » + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Manchmal » + passé raconte",
+              "correctAnswers": [0],
               "explanation": "Parfois (habitude passée) : « Manchmal habe ich … »",
+              "id": "q8",
               "options": [
                 "parfois (dans le passé)",
                 "toujours demain",
                 "jamais passé",
                 "uniquement futur"
               ],
-              "correctAnswers": [0]
+              "question": "« Manchmal » + passé raconte",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Oft » + « gestern » est",
+              "correctAnswers": [0],
               "explanation": "« Oft » = souvent ; avec « gestern » on peut dire « Gestern habe ich oft … » (plusieurs fois hier).",
+              "id": "q9",
               "options": [
                 "possible (souvent hier)",
                 "impossible en allemand",
                 "uniquement futur",
                 "Plusquamperfekt obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "« Oft » + « gestern » est",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Am letzten Tag » dans les vacances racontées",
+              "correctAnswers": [0],
               "explanation": "Le dernier jour (passé).",
+              "id": "q10",
               "options": [
                 "le dernier jour (passé)",
                 "demain",
                 "premier jour futur",
                 "sans jour"
               ],
-              "correctAnswers": [0]
+              "question": "« Am letzten Tag » dans les vacances racontées",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels groupes « jour + passé » sont corrects ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Am Donnerstag war … » / « Am Freitag habe ich … ».",
+              "id": "q1",
               "options": [
                 "Am Donnerstag war ich da.",
                 "Am Donnerstag bin ich morgen.",
                 "Am Freitag habe ich gemacht.",
                 "Am Freitag werde gemacht gestern."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels groupes « jour + passé » sont corrects ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vorgestern » =",
+              "correctAnswers": [0],
               "explanation": "Avant-hier.",
+              "id": "q2",
               "options": [
                 "avant-hier",
                 "hier",
                 "demain",
                 "la semaine prochaine"
               ],
-              "correctAnswers": [0]
+              "question": "« Vorgestern » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Vorgestern habe ich … » (machen)",
+              "correctAnswers": [0],
               "explanation": "Passé composé.",
+              "id": "q3",
               "options": ["gemacht", "machen", "mache", "gemachte"],
-              "correctAnswers": [0]
+              "question": "« Vorgestern habe ich … » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ordre : marqueur — verbe — reste",
+              "correctAnswers": [0],
               "explanation": "Ex. « Gestern habe ich … gespielt ».",
+              "id": "q4",
               "options": [
                 "Gestern habe ich gespielt.",
                 "Habe gestern ich gespielt falsch total.",
                 "Gespielt habe gestern ich falsch.",
                 "Ich gespielt habe gestern falsch."
               ],
-              "correctAnswers": [0]
+              "question": "Ordre : marqueur — verbe — reste",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Bis gestern » suggère",
+              "correctAnswers": [0],
               "explanation": "Jusqu'à hier (situation qui change).",
+              "id": "q5",
               "options": [
                 "jusqu'à hier",
                 "depuis demain",
                 "jamais hier",
                 "hier matin seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Bis gestern » suggère",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Seit gestern » (début 5e simple)",
+              "correctAnswers": [0],
               "explanation": "Depuis hier (continu) — souvent avec présent, mais repère temporel « gestern ».",
+              "id": "q6",
               "options": [
                 "depuis hier",
                 "il y a deux jours",
                 "demain",
                 "avant-hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Seit gestern » (début 5e simple)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« In der Nacht » + passé",
+              "correctAnswers": [0],
               "explanation": "Dans la nuit (passée).",
+              "id": "q7",
               "options": [
                 "dans la nuit (passée)",
                 "demain midi",
                 "toujours présent",
                 "futur"
               ],
-              "correctAnswers": [0]
+              "question": "« In der Nacht » + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Plötzlich » dans un récit hier",
+              "correctAnswers": [0],
               "explanation": "« Plötzlich » = soudain (souvent passé).",
+              "id": "q8",
               "options": [
                 "soudain",
-                " lentement demain",
+                "lentement demain",
                 "jamais",
                 "toujours futur"
               ],
-              "correctAnswers": [0]
+              "question": "« Plötzlich » dans un récit hier",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Gleich » après une action passée",
+              "correctAnswers": [0],
               "explanation": "« Gleich » = tout de suite / juste après.",
+              "id": "q9",
               "options": [
                 "tout de suite / juste après",
                 "demain",
                 "la semaine dernière",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Gleich » après une action passée",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Am Wochenende da » + « gestern » impossible car",
+              "correctAnswers": [0],
               "explanation": "Week-end et « gestern » peuvent coexister si on précise — phrase incohérente type « am Wochenende gestern morgen » ; choix : éviter mélange contradictoire « morgen am Wochenende gestern war ».",
+              "id": "q10",
               "options": [
                 "on évite de mélanger des marqueurs contradictoires",
                 "l'allemand n'a pas de temps",
                 "on utilise Plusquamperfekt",
                 "on n'utilise jamais gestern"
               ],
-              "correctAnswers": [0]
+              "question": "« Am Wochenende da » + « gestern » impossible car",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Marqueurs « matin / soir » hier ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Gestern Morgen » et « gestern Abend ».",
+              "id": "q1",
               "options": [
                 "gestern Morgen",
                 "gestern Abend",
                 "morgen Abend",
                 "übermorgen Morgen"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Marqueurs « matin / soir » hier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Heute Abend » vs « gestern Abend »",
+              "correctAnswers": [0],
               "explanation": "Ce soir vs hier soir.",
+              "id": "q2",
               "options": [
                 "ce soir / hier soir",
                 "hier matin / demain",
                 "passé / Plusquamperfekt",
                 "jamais / toujours"
               ],
-              "correctAnswers": [0]
+              "question": "« Heute Abend » vs « gestern Abend »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Am Sonntagmorgen war ich … »",
+              "correctAnswers": [0],
               "explanation": "Dimanche matin (passé).",
+              "id": "q3",
               "options": [
                 "Dimanche matin j'étais …",
                 "Lundi soir je suis",
                 "Demain matin j'étais",
                 "Sans jour"
               ],
-              "correctAnswers": [0]
+              "question": "« Am Sonntagmorgen war ich … »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« In den Sommerferien » (récit)",
+              "correctAnswers": [0],
               "explanation": "Vacances d'été passées.",
+              "id": "q4",
               "options": [
                 "pendant les vacances d'été (passé)",
                 "demain",
                 "chaque matin",
                 "Plusquamperfekt seul"
               ],
-              "correctAnswers": [0]
+              "question": "« In den Sommerferien » (récit)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Einmal » + passé",
+              "correctAnswers": [0],
               "explanation": "« Einmal habe ich … » = une fois j'ai …",
+              "id": "q5",
               "options": [
                 "une fois (dans le passé)",
                 "deux fois demain",
                 "jamais",
                 "toujours futur"
               ],
-              "correctAnswers": [0]
+              "question": "« Einmal » + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Wieder » après « gestern »",
+              "correctAnswers": [0],
               "explanation": "« Wieder » = encore / de nouveau.",
+              "id": "q6",
               "options": [
                 "de nouveau / encore",
                 "jamais",
                 "demain",
                 "avant-hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Wieder » après « gestern »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Später » dans un récit",
+              "correctAnswers": [0],
               "explanation": "« Später » = plus tard (dans l'enchaînement passé).",
+              "id": "q7",
               "options": [
                 "plus tard (dans le récit)",
                 "avant",
                 "demain matin",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Später » dans un récit",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Früh » + « gestern »",
+              "correctAnswers": [0],
               "explanation": "« Gestern früh » = tôt hier / hier de bonne heure.",
+              "id": "q8",
               "options": [
                 "tôt (hier)",
                 "tard demain",
                 "midi",
                 "nuit prochaine"
               ],
-              "correctAnswers": [0]
+              "question": "« Früh » + « gestern »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Kurz » + passé",
+              "correctAnswers": [0],
               "explanation": "« Kurz » = brièvement.",
+              "id": "q9",
               "options": [
                 "brièvement",
                 "longtemps demain",
                 "jamais",
                 "toujours"
               ],
-              "correctAnswers": [0]
+              "question": "« Kurz » + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Question : « ___ warst du gestern? » (lieu)",
+              "correctAnswers": [0],
               "explanation": "« Wo warst du gestern? »",
+              "id": "q10",
               "options": ["Wo", "Wann", "Wer", "Was"],
-              "correctAnswers": [0]
+              "question": "Question : « ___ warst du gestern? » (lieu)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases avec « letzte … » au passé ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Letzte Woche » / « letzten Monat » + passé.",
+              "id": "q1",
               "options": [
                 "Letzte Woche war es heiß.",
                 "Nächste Woche war es heiß.",
                 "Letzten Monat habe ich gespielt.",
                 "Morgen letzten Monat."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases avec « letzte … » au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Am Anfang » (récit hier)",
+              "correctAnswers": [0],
               "explanation": "Au début (du récit / de la journée).",
+              "id": "q2",
               "options": [
                 "au début",
                 "à la fin demain",
                 "jamais",
                 "sans récit"
               ],
-              "correctAnswers": [0]
+              "question": "« Am Anfang » (récit hier)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Am Ende » + passé",
+              "correctAnswers": [0],
               "explanation": "À la fin : « Am Ende war ich müde. »",
+              "id": "q3",
               "options": [
                 "à la fin (passé)",
                 "demain",
                 "toujours présent",
                 "futur"
               ],
-              "correctAnswers": [0]
+              "question": "« Am Ende » + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Halb … » (heure) + gestern",
+              "correctAnswers": [0],
               "explanation": "« Um halb vier » = trois heures et demie.",
+              "id": "q4",
               "options": [
                 "précise l'heure (hier)",
                 "le lieu",
                 "la couleur",
                 "le nombre de joueurs"
               ],
-              "correctAnswers": [0]
+              "question": "« Halb … » (heure) + gestern",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Dann » enchaîne deux actions passées",
+              "correctAnswers": [0],
               "explanation": "« Dann habe ich … » = puis j'ai …",
+              "id": "q5",
               "options": ["puis (ensuite)", "avant", "jamais", "demain"],
-              "correctAnswers": [0]
+              "question": "« Dann » enchaîne deux actions passées",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Meistens » + passé",
+              "correctAnswers": [0],
               "explanation": "« Meistens » = le plus souvent.",
+              "id": "q6",
               "options": [
                 "le plus souvent (passé)",
                 "jamais",
                 "une seule fois demain",
                 "Plusquamperfekt"
               ],
-              "correctAnswers": [0]
+              "question": "« Meistens » + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Nie » + passé",
+              "correctAnswers": [0],
               "explanation": "« Nie » = jamais.",
+              "id": "q7",
               "options": [
                 "jamais (Ich habe nie …)",
                 "toujours",
                 "demain",
                 "hier soir seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Nie » + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Immer » avec « früher »",
+              "correctAnswers": [0],
               "explanation": "« Früher habe ich immer … » = avant je … toujours.",
+              "id": "q8",
               "options": [
                 "autrefois … toujours",
                 "demain … jamais",
                 "hier … futur",
                 "sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "« Immer » avec « früher »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Gestern, am Montag » (précision)",
+              "correctAnswers": [0],
               "explanation": "Double précision possible : hier qui était lundi.",
+              "id": "q9",
               "options": [
                 "précise le jour (hier = lundi)",
                 "demain",
                 "interdit",
                 "Plusquamperfekt"
               ],
-              "correctAnswers": [0]
+              "question": "« Gestern, am Montag » (précision)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Vor einer Stunde » (aujourd'hui) vs passé composé",
+              "correctAnswers": [0],
               "explanation": "Il y a une heure — repère recent ; en 5e on le voit comme marqueur.",
+              "id": "q10",
               "options": [
                 "il y a une heure",
                 "dans une heure",
                 "hier",
                 "la semaine dernière"
               ],
-              "correctAnswers": [0]
+              "question": "« Vor einer Stunde » (aujourd'hui) vs passé composé",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels marqueurs situent clairement avant « heute » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Gestern », « vorgestern », « letzte Woche ».",
+              "id": "q1",
               "options": ["gestern", "vorgestern", "heute", "jetzt"],
-              "correctAnswers": [0, 1]
+              "question": "Quels marqueurs situent clairement avant « heute » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Récit complet : « ___ war Samstag. ___ Vormittag habe ich … »",
+              "correctAnswers": [0],
               "explanation": "« Gestern war Samstag. Am Vormittag habe ich … »",
+              "id": "q2",
               "options": [
                 "Gestern … Am",
                 "Morgen … In",
                 "Heute … Übermorgen",
                 "Nie … Nie"
               ],
-              "correctAnswers": [0]
+              "question": "Récit complet : « ___ war Samstag. ___ Vormittag habe ich … »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Zuletzt » (dernierement) + passé",
+              "correctAnswers": [0],
               "explanation": "« Zuletzt habe ich … » = dernièrement j'ai …",
+              "id": "q3",
               "options": ["dernièrement", "demain", "jamais", "toujours futur"],
-              "correctAnswers": [0]
+              "question": "« Zuletzt » (dernierement) + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Am selben Tag »",
+              "correctAnswers": [0],
               "explanation": "Le même jour (dans un récit passé).",
+              "id": "q4",
               "options": [
                 "le même jour",
                 "un autre jour demain",
                 "jamais",
                 "la semaine prochaine"
               ],
-              "correctAnswers": [0]
+              "question": "« Am selben Tag »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Tags zuvor » (plus avancé mais 5e léger) ≈",
+              "correctAnswers": [0],
               "explanation": "Les jours avant (dans un récit).",
+              "id": "q5",
               "options": ["les jours avant", "demain", "ce soir", "jamais"],
-              "correctAnswers": [0]
+              "question": "« Tags zuvor » (plus avancé mais 5e léger) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Wann » + « gestern Abend » réponse",
+              "correctAnswers": [0],
               "explanation": "« Gestern Abend habe ich … »",
+              "id": "q6",
               "options": [
                 "Gestern Abend.",
                 "Morgen früh.",
                 "Nächstes Jahr.",
                 "Immer."
               ],
-              "correctAnswers": [0]
+              "question": "« Wann » + « gestern Abend » réponse",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Schon am Montag » + passé",
+              "correctAnswers": [0],
               "explanation": "Déjà lundi (passé).",
+              "id": "q7",
               "options": [
                 "déjà lundi (passé)",
                 "lundi prochain",
                 "jamais lundi",
                 "sans jour"
               ],
-              "correctAnswers": [0]
+              "question": "« Schon am Montag » + passé",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Noch am selben Tag »",
+              "correctAnswers": [0],
               "explanation": "Encore le même jour (passé).",
+              "id": "q8",
               "options": [
                 "encore le même jour",
                 "demain",
                 "la semaine dernière",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Noch am selben Tag »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Bilan : marqueur + verbe au passé sert à",
+              "correctAnswers": [0],
               "explanation": "Situer quand l'action ou l'état a eu lieu.",
+              "id": "q9",
               "options": [
                 "situer quand (passé)",
                 "demander l'heure uniquement",
                 "parler du futur",
                 "éviter gestern"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : marqueur + verbe au passé sert à",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase modèle 5e :",
+              "correctAnswers": [0],
               "explanation": "« Gestern Abend war ich müde und ich habe früh geschlafen. » — war + habe …",
+              "id": "q10",
               "options": [
                 "Gestern Abend war ich müde.",
                 "Gestern Abend bin ich morgen.",
                 "Gestern Abend werde ich war.",
                 "Gestern Abend hatte ich morgen."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Marqueurs de temps"
     }
-  ]
+  ],
+  "year": "5e"
 }

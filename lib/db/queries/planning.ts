@@ -30,7 +30,7 @@ export async function createScheduledMessage(params: {
   cloudFileUrls?: string[];
   customInstructions?: string | null;
   temperature?: number | null;
-  recurrence?: "none" | "daily" | "weekly" | "monthly";
+  recurrence?: "none" | "hourly" | "daily" | "weekly" | "monthly";
   // Récurrence calendaire (migration 0046) : vérité = heure murale dans le
   // fuseau de la tâche ; l'instant UTC n'est qu'une conséquence recalculée.
   timezone?: string | null;
@@ -123,7 +123,7 @@ export async function updateScheduledMessage(params: {
   cloudFileUrls?: string[];
   customInstructions?: string | null;
   temperature?: number | null;
-  recurrence?: "none" | "daily" | "weekly" | "monthly";
+  recurrence?: "none" | "hourly" | "daily" | "weekly" | "monthly";
   timezone?: string | null;
   hour?: number | null;
   minute?: number | null;

@@ -24,7 +24,7 @@ export const requestSuggestions = ({
     execute: async ({ documentId, category }) => {
       const sessionUserId = session.user?.id || (session.user as any)?.email;
       if (!sessionUserId) {
-        return { error: "Forbidden" };
+        return { error: "Accès refusé" };
       }
 
       const document = await getDocumentById({
@@ -42,7 +42,7 @@ export const requestSuggestions = ({
         document.userId !== sessionUserId &&
         document.userId !== session.user?.id
       ) {
-        return { error: "Forbidden" };
+        return { error: "Accès refusé" };
       }
 
       const { getMaiSessionToken, getMaiUser } = await import(

@@ -28,7 +28,7 @@ const {
   getMaiUserMock: vi.fn(async () => ({
     email: "plus@test.local",
     id: "user-plus-1",
-    limit: 20_000_000,
+    limit: 40_000_000,
     tier: "Plus",
     tokensUsed: 100,
     username: "plus_user",
@@ -75,6 +75,13 @@ vi.mock("swr", () => ({
     isLoading: false,
   })),
   mutate: mutateMock,
+}));
+
+vi.mock("@/lib/db/users", () => ({
+  getPersistedTier: async () => ({
+    ok: true as const,
+    tier: "plus" as const,
+  }),
 }));
 
 vi.mock("@/lib/auth/session", () => ({
@@ -285,7 +292,7 @@ describe("Synchronisation de la consommation d'images (Site / Paramètres / Cré
       fallbackUser: {
         email: "plus@test.local",
         id: "",
-        limit: 20_000_000,
+        limit: 40_000_000,
         tier: "Plus",
         tokensUsed: 0,
         username: "plus_user",

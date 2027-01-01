@@ -12,7 +12,13 @@ import {
   searchWikipediaWithSummaries,
 } from "../wikipedia";
 import { isHttpUrl, readUpstreamJson, readUpstreamText } from "./http";
-import { getYouApiKeys, raceFirst, recordYouAttemptFailure } from "./race";
+import {
+  getYouApiKeys,
+  isYouKeyCoolingDown,
+  raceFirst,
+  recordYouAttemptFailure,
+  recordYouHttpError,
+} from "./race";
 import type {
   SearchImageHit,
   SearchNewsHit,
@@ -179,17 +185,23 @@ export async function fetchYouImages(
   const keys = getYouApiKeys();
   if (keys.length === 0) return [];
 
+  const imageEndpoint = "https://api.you.com/v1/images";
+  const activeKeys = keys.filter(
+    (key) => !isYouKeyCoolingDown(key, imageEndpoint)
+  );
+  if (activeKeys.length === 0) return [];
+
   // Les clés sont essayées EN PARALLÈLE et les perdantes sont immédiatement
   // annulées dès qu'une clé répond. Voir `raceFirst`.
   const resultat = await raceFirst(
-    keys.map((key) => async (raceSignal) => {
+    activeKeys.map((key) => async (raceSignal) => {
       if (raceSignal.aborted) {
         return null;
       }
       const timeoutSignal = AbortSignal.timeout(4000);
       const signal = AbortSignal.any([raceSignal, timeoutSignal]);
       try {
-        const url = `https://api.you.com/v1/images?q=${encodeURIComponent(query)}&count=${count}`;
+        const url = `${imageEndpoint}?q=${encodeURIComponent(query)}&count=${count}`;
         const res = await fetch(url, {
           headers: {
             Accept: "application/json",
@@ -200,6 +212,11 @@ export async function fetchYouImages(
         });
 
         if (!res.ok) {
+          recordYouHttpError({
+            endpoint: imageEndpoint,
+            key,
+            status: res.status,
+          });
           return null;
         }
         const data = await readUpstreamJson<any>(res);

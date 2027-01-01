@@ -1,10 +1,14 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import { enforceChatRateLimit } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { buildCodeMcpTemplatesSnapshot } from "@/lib/code/mcp-templates";
 import { persistTemplateServerSecrets } from "@/lib/mcp/template-secrets";
@@ -25,9 +29,14 @@ export async function GET(request: Request) {
     return auth.response;
   }
 
+  const tierResult = await resolveEffectiveUserTier(auth.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
   try {
     const snapshot = await buildCodeMcpTemplatesSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(snapshot, {
@@ -49,12 +58,24 @@ export async function POST(request: Request) {
 
   try {
     await enforceChatRateLimit(request, auth.userId);
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = installTemplateSchema.parse(json);
+
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
 
     const result = await installMcpTemplate({
       templateId: parsed.templateId,
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     if (!result.ok) {
@@ -81,7 +102,7 @@ export async function POST(request: Request) {
     }
 
     const snapshot = await buildCodeMcpTemplatesSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
 

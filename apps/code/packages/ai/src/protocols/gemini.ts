@@ -7,11 +7,10 @@ import { HttpTransport } from "../route/transport/http.js"
 import type { Transport, TransportExecution, TransportPrepareInput } from "../route/transport/index.js"
 import {
   AIError,
-  InvalidProviderOutputError,
   StreamEvent,
   Usage,
   type FinishReason,
-  type LLMRequest,
+  type TextRequest,
   type MediaPart,
   type NativeMetadata,
   type NativeOptions,
@@ -19,6 +18,7 @@ import {
   type ToolCallPart,
   type ToolDefinition,
 } from "../schema/index.js"
+import { reportedCode } from "../utils/provider-codes.js"
 import { classifyProviderFailure } from "../provider-error.js"
 import { Media } from "../media.js"
 import { JsonObject, knownString, lenient, optionalNull, ProviderShared } from "./shared.js"
@@ -27,6 +27,8 @@ import { Lifecycle } from "./utils/lifecycle.js"
 
 const ADAPTER = "gemini"
 const CONTINUATION = "CONTINUATION"
+// Matches Google's GenAI SDKs (Python, JS, and Go).
+const MAX_STREAM_RECONNECTS_WITHOUT_PROGRESS = 3
 // Google documents this sentinel for replaying function calls after their original signature was lost.
 const SKIP_THOUGHT_SIGNATURE_VALIDATOR = "skip_thought_signature_validator"
 // Gemini 2.5 rejects a budget under the model's minimum: 512 on Flash-Lite, the highest, and 128 on Pro.
@@ -111,6 +113,7 @@ type GeminiContent = {
 }
 
 const GeminiResponseContent = Schema.Struct({
+  // Intentionally strict: do not loosen without asking the owner.
   role: optionalNull(Schema.Literals(["user", "model"])),
   parts: optionalNull(Schema.Array(Schema.Unknown)),
 })
@@ -172,15 +175,18 @@ export type GeminiBody = {
   readonly continuationToken?: string
 }
 
-const GeminiUsage = Schema.Struct({
-  cachedContentTokenCount: optionalNull(Schema.Number),
-  thoughtsTokenCount: optionalNull(Schema.Number),
-  promptTokenCount: optionalNull(Schema.Number),
-  toolUsePromptTokenCount: optionalNull(Schema.Number),
-  candidatesTokenCount: optionalNull(Schema.Number),
-  totalTokenCount: optionalNull(Schema.Number),
-  ...ProviderShared.ReportedBilling.fields,
-})
+const GeminiUsage = Schema.StructWithRest(
+  Schema.Struct({
+    cachedContentTokenCount: optionalNull(Schema.Number),
+    thoughtsTokenCount: optionalNull(Schema.Number),
+    promptTokenCount: optionalNull(Schema.Number),
+    toolUsePromptTokenCount: optionalNull(Schema.Number),
+    candidatesTokenCount: optionalNull(Schema.Number),
+    totalTokenCount: optionalNull(Schema.Number),
+    ...ProviderShared.ReportedBilling.fields,
+  }),
+  [JsonObject],
+)
 type GeminiUsage = Schema.Schema.Type<typeof GeminiUsage>
 
 const GeminiCandidate = Schema.Struct({
@@ -244,7 +250,7 @@ const lowerTool = (tool: ToolDefinition) => ({
   parametersJsonSchema: tool.inputSchema,
 })
 
-const lowerToolConfig = (toolChoice: NonNullable<LLMRequest["toolChoice"]>) =>
+const lowerToolConfig = (toolChoice: NonNullable<TextRequest["toolChoice"]>) =>
   ProviderShared.matchToolChoice(toolChoice, {
     auto: () => ({ functionCallingConfig: { mode: "AUTO" as const } }),
     none: () => ({ functionCallingConfig: { mode: "NONE" as const } }),
@@ -272,7 +278,7 @@ const lowerToolCall = (part: ToolCallPart, omitIds: boolean, metadataKey: string
   thoughtSignature: thoughtSignature(part.native, metadataKey),
 })
 
-const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest) {
+const lowerMessages = Effect.fnUntraced(function* (request: TextRequest) {
   const contents: GeminiContent[] = []
   const metadataKey = request.model.api.metadataKey ?? request.model.provider
   const omitCallIds = omitsFunctionCallIds(request.model.id)
@@ -400,7 +406,7 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest) {
 })
 
 const fromRequest = Effect.fn("Gemini.fromRequest")(function* (
-  request: LLMRequest,
+  request: TextRequest,
 ): Effect.fn.Return<GeminiBody, AIError> {
   const definitions = ProviderShared.flattenTools(request.tools)
   const hasTools = definitions.length > 0
@@ -496,7 +502,7 @@ const mapUsage = (
 // Continued requests retain the first request's input instead of summing re-billed prompts.
 // Complete billed counts, including tool-use prompts from later requests, remain in provider metadata.
 const mapContinuedUsage = (requests: ReadonlyArray<GeminiUsage>, metadataKey: string) => {
-  const sum = (field: keyof GeminiUsage) =>
+  const sum = (field: keyof typeof GeminiUsage.schema.fields) =>
     ProviderShared.sumTokens(...requests.map((usage) => usage[field] ?? undefined))
   return mapUsage(
     {
@@ -615,17 +621,20 @@ const step = (state: ParserState, event: GeminiEvent | NextRequest) => {
     usage: event.usageMetadata ?? state.usage,
     finishReason: finishReason ?? state.finishReason,
   }
-  if (finishReason && mapFinishReason(finishReason, state.hasToolCalls) === "error")
+  if (finishReason && mapFinishReason(finishReason, state.hasToolCalls) === "error") {
+    const details = {
+      message: `Gemini stopped with ${finishReason}`,
+      body: ProviderShared.encodeJson(event),
+      code: reportedCode(ProviderShared.encodeJson(event), undefined),
+    }
     return Effect.fail(
       new AIError({
-        reason: new InvalidProviderOutputError({
-          route: state.route,
-          message: `Gemini stopped with ${finishReason}`,
-          body: ProviderShared.encodeJson(event),
-          classification: RECOVERABLE_FINISH_REASONS.has(finishReason) ? "incomplete-stream" : undefined,
-        }),
+        reason: RECOVERABLE_FINISH_REASONS.has(finishReason)
+          ? new AIError.Provider({ ...details, problem: "incomplete-stream" })
+          : new AIError.InvalidOutput({ ...details, route: state.route }),
       }),
     )
+  }
   if (!candidate?.content) return Effect.succeed([nextState, []] as const)
 
   const events: StreamEvent[] = []
@@ -768,6 +777,12 @@ export interface Prepared {
   readonly input: TransportPrepareInput<GeminiBody>
 }
 
+interface Resume {
+  readonly token: string
+  readonly reconnectsWithoutProgress: number
+  readonly lastError?: AIError
+}
+
 const sse = HttpTransport.sseJson.with<GeminiBody>()
 
 /**
@@ -784,7 +799,7 @@ export const transport: Transport<GeminiBody, Prepared, unknown> = {
       const label = `${request.model.provider}/${route}`
       // Frames are parsed once here, so errors recover each frame's raw text for their body.
       const raw = new WeakMap<object, string>()
-      const respond = (execution: TransportExecution<string>): Stream.Stream<unknown, AIError> =>
+      const respond = (execution: TransportExecution<string>, resume?: Resume): Stream.Stream<unknown, AIError> =>
         Stream.suspend(() => {
           let token: string | undefined
           let finishReason: string | undefined
@@ -796,7 +811,8 @@ export const transport: Transport<GeminiBody, Prepared, unknown> = {
                   if (typeof event === "object" && event !== null) raw.set(event, frame)
                   const candidate = Option.getOrUndefined(decodeCheckpoint(event))?.candidates?.[0]
                   const candidateFinishReason = terminalFinishReason(candidate?.finishReason)
-                  token = candidate?.continuationToken ?? (candidateFinishReason ? undefined : token)
+                  const candidateToken = candidate?.continuationToken || undefined
+                  token = candidateToken ?? (candidateFinishReason ? undefined : token)
                   finishReason = candidateFinishReason ?? finishReason
                   return event
                 }),
@@ -804,7 +820,7 @@ export const transport: Transport<GeminiBody, Prepared, unknown> = {
             ),
             Stream.catchIf(
               // A connection failure may resume; a timeout keeps its meaning and ends the response.
-              (error) => error.reason._tag === "Transport" && error.reason.code !== "Timeout",
+              (error) => error.reason._tag === "Network",
               (error) => {
                 dropped = error
                 return Stream.empty
@@ -812,21 +828,60 @@ export const transport: Transport<GeminiBody, Prepared, unknown> = {
             ),
             Stream.concat(
               Stream.suspend(() => {
-                if (token !== undefined && (finishReason === undefined || finishReason === CONTINUATION))
-                  return Stream.concat(Stream.succeed(new NextRequest()), next(token))
+                const needsContinuation = finishReason === CONTINUATION
+                const resumable = finishReason === undefined || needsContinuation
+                const newToken = token !== resume?.token
+                if (token !== undefined && resumable && (!needsContinuation || newToken)) {
+                  const reconnectsWithoutProgress = newToken ? 0 : (resume?.reconnectsWithoutProgress ?? 0) + 1
+                  const lastError = dropped ?? (newToken ? undefined : resume?.lastError)
+                  if (reconnectsWithoutProgress > MAX_STREAM_RECONNECTS_WITHOUT_PROGRESS) {
+                    const http = lastError ? lastError.reason.http : execution.http
+                    return Stream.fail(
+                      new AIError({
+                        reason: new AIError.Provider({
+                          message:
+                            lastError?.reason.message ?? "Gemini stream ended without advancing its continuation token",
+                          problem: "incomplete-stream",
+                          ...(lastError ? { cause: lastError } : {}),
+                          http,
+                          code: reportedCode(undefined, http),
+                        }),
+                      }),
+                    )
+                  }
+                  return Stream.concat(
+                    Stream.succeed(new NextRequest()),
+                    next({ token, reconnectsWithoutProgress, ...(lastError ? { lastError } : {}) }),
+                  )
+                }
                 if (dropped) return Stream.fail(dropped)
-                if (finishReason === CONTINUATION)
-                  return Stream.fail(ProviderShared.eventError(label, "Gemini continued the response without a token"))
+                if (needsContinuation) {
+                  if (token === undefined)
+                    return Stream.fail(
+                      ProviderShared.eventError(label, "Gemini continued the response without a token"),
+                    )
+                  // Fail explicitly because `finish()` emits a terminal event once `finishReason` or `continuedUsage` is set.
+                  return Stream.fail(
+                    new AIError({
+                      reason: new AIError.Provider({
+                        message: "Gemini continued the response with a repeated token",
+                        problem: "incomplete-stream",
+                        http: execution.http,
+                        code: reportedCode(undefined, execution.http),
+                      }),
+                    }),
+                  )
+                }
                 return Stream.empty
               }),
             ),
           )
         })
-      const next = (continuationToken: string) =>
+      const next = (resume: Resume) =>
         Stream.unwrap(
-          sse.prepare({ ...prepared.input, body: { ...prepared.input.body, continuationToken } }).pipe(
+          sse.prepare({ ...prepared.input, body: { ...prepared.input.body, continuationToken: resume.token } }).pipe(
             Effect.flatMap((continued) => sse.execute(continued, request, runtime)),
-            Effect.map(respond),
+            Effect.map((execution) => respond(execution, resume)),
           ),
         )
       const first = yield* sse.execute(prepared.http, request, runtime)
@@ -845,11 +900,16 @@ export const transport: Transport<GeminiBody, Prepared, unknown> = {
  * The Gemini protocol — request body construction and the
  * streaming-event state machine shared by Google AI Studio and Vertex Gemini.
  */
+export const nativeKeys = Object.keys(Options.fields)
+
 export const protocol = Protocol.make({
   id: ADAPTER,
   body: {
     from: fromRequest,
   },
+  nativeKeys,
+  // Gemini's top-level fields are a closed set this API already types; new knobs are generation settings.
+  nativeField: "generationConfig",
   // Gemini's schema rules are this API's default, including for tuned endpoints whose IDs do not name Gemini.
   sanitizer: "gemini",
   stream: {

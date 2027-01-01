@@ -1,2693 +1,2515 @@
 {
+  "flashcards": [
+    {
+      "answer": "I arrive at school at eight. / School starts at 8 o'clock.",
+      "hint": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
+      "id": "5e-anglais-01-fc-1",
+      "question": "Quelles phrases décrivent correctement le début de journée à l'école ?"
+    },
+    {
+      "answer": "I listen to the teacher. / She listens to the teacher.",
+      "hint": "« I/they listen » sans -s ; « she listens » avec -s.",
+      "id": "5e-anglais-01-fc-2",
+      "question": "Quelles phrases utilisent correctement le present simple à l'école ?"
+    },
+    {
+      "answer": "I arrive at school at eight. / School starts at 8 o'clock.",
+      "hint": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
+      "id": "5e-anglais-01-fc-3",
+      "question": "Quelles phrases décrivent correctement le début de journée à l'école ?"
+    },
+    {
+      "answer": "I listen to the teacher. / She listens to the teacher.",
+      "hint": "« I/they listen » sans -s ; « she listens » avec -s.",
+      "id": "5e-anglais-01-fc-4",
+      "question": "Quelles phrases utilisent correctement le present simple à l'école ?"
+    }
+  ],
   "id": "5e-anglais-01",
-  "year": "5e",
-  "subject": "anglais",
-  "title": "School life",
   "order": 1,
+  "subject": "anglais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Utiliser le Present Perfect avec un marqueur de temps révolu (ex: 'yesterday' impose le Prétérit).",
+      "Oublier le 's' à la 3e personne du singulier au présent simple (he/she/it)."
+    ],
+    "formulaOrRule": "Prétérit = Action datée et terminée | Present Perfect = Action passée ayant un lien avec le présent (Have/Has + Participe Passé)",
+    "keyPoints": [
+      "Prétérit simple : s'emploie avec des dates précises (yesterday, in 2010, ago, last week).",
+      "Present Perfect : s'emploie pour des bilans, des expériences (ever, never) ou des actions récentes (just, already, yet).",
+      "Les verbes irréguliers doivent être appris par cœur dans leurs trois formes (Base verbale, Prétérit, Participe passé)."
+    ],
+    "mnemonic": "Date dans le passé = Prétérit obligatoire ! Expérience de vie = Present Perfect.",
+    "summary": "La distinction entre le prétérit et le present perfect est cruciale en anglais pour situer correctement une action dans le temps et par rapport au présent.",
+    "title": "Prétérit vs Present Perfect"
+  },
+  "title": "School life",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "La journée de classe",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Arriver à l'école",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
-              "options": [
-                "I arrive at school at eight.",
-                "School starts at 8 o'clock.",
-                "I arrives at school.",
-                "She start school at eight."
-              ],
               "correctAnswers": [0, 1],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
-            },
-            {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
+              "id": "q1",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
+              "id": "q2",
+              "options": [
+                "I arrive at school at eight.",
+                "School starts at 8 o'clock.",
+                "I arrives at school.",
+                "She start school at eight."
+              ],
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Que signifie « The bell rings at half past eight » ?",
               "options": [
                 "La cloche sonne à huit heures et demie.",
                 "Le cours commence à huit heures.",
                 "La pause est à huit heures.",
                 "L'école ferme à huit heures trente."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner."
+              "question": "Que signifie « The bell rings at half past eight » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Comment dit-on « Je vais à l'école à pied » ?",
               "options": [
                 "I walk to school.",
                 "I walk at school.",
                 "I go school on foot.",
                 "I am walk to school."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk »."
+              "question": "Comment dit-on « Je vais à l'école à pied » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec we/they, le verbe reste à la base : « have ».",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Quelle phrase est au present simple correct ?",
               "options": [
                 "We have English on Monday.",
                 "We has English on Monday.",
                 "We having English on Monday.",
                 "We are have English on Monday."
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec we/they, le verbe reste à la base : « have »."
+              "question": "Quelle phrase est au present simple correct ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Traduction de « What time does school start? »",
               "options": [
                 "À quelle heure commence l'école ?",
                 "Quelle est ton école ?",
                 "Où est l'école ?",
                 "Combien de temps dure l'école ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it."
+              "question": "Traduction de « What time does school start? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Réponse logique : « Do you like school? »",
               "options": [
                 "Yes, I do.",
                 "Yes, I am.",
                 "Yes, I like.",
                 "Yes, I does."
               ],
-              "correctAnswers": [0],
-              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »"
+              "question": "Réponse logique : « Do you like school? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec she/he/it, le verbe « do » devient « does » : « She does her homework ».",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quel mot complète : « She ___ her homework after school. »",
               "options": ["does", "do", "doing", "is do"],
-              "correctAnswers": [0],
-              "explanation": "Avec she/he/it, le verbe « do » devient « does » : « She does her homework »."
+              "question": "Quel mot complète : « She ___ her homework after school. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Break time » = moment de pause entre les cours.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Sens de « break time »",
               "options": [
                 "La récréation / la pause",
                 "La fin des cours",
                 "L'heure de rentrer",
                 "Le devoir maison"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Break time » = moment de pause entre les cours."
+              "question": "Sens de « break time »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present simple + adverbe : « usually eat ».",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Phrase correcte pour une habitude",
               "options": [
                 "I usually eat lunch at twelve.",
                 "I am usually eat lunch.",
                 "I usually eating lunch.",
                 "I usual eat lunch."
               ],
-              "correctAnswers": [0],
-              "explanation": "Present simple + adverbe : « usually eat »."
+              "question": "Phrase correcte pour une habitude",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Arriver à l'école"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Le matin en classe",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« They don't ___ maths on Friday. »",
-              "options": ["have", "has", "having", "haves"],
               "correctAnswers": [0],
-              "explanation": "Après « don't », verbe à la base : « have »."
+              "explanation": "Après « don't », verbe à la base : « have ».",
+              "id": "q2",
+              "options": ["have", "has", "having", "haves"],
+              "question": "« They don't ___ maths on Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Finish school » = terminer les cours ; « at four » = à 16 h (4 pm).",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Traduction : « I finish school at four. »",
               "options": [
                 "Je finis l'école à seize heures.",
                 "Je commence à quatre heures.",
                 "Je suis à l'école.",
                 "Je mange à quatre heures."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Finish school » = terminer les cours ; « at four » = à 16 h (4 pm)."
+              "question": "Traduction : « I finish school at four. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present simple pour habitudes : « get up », « go ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Quelle phrase exprime une routine du matin ?",
               "options": [
                 "I get up at seven and go to school.",
                 "I am getting up yesterday.",
                 "I got up every day now.",
                 "I getting up at seven."
               ],
-              "correctAnswers": [0],
-              "explanation": "Present simple pour habitudes : « get up », « go »."
+              "question": "Quelle phrase exprime une routine du matin ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec he/she/it : « has lunch » au present simple.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« He ___ lunch in the canteen. »",
               "options": ["has", "have", "having", "is have"],
-              "correctAnswers": [0],
-              "explanation": "Avec he/she/it : « has lunch » au present simple."
+              "question": "« He ___ lunch in the canteen. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Classroom » = la salle où l'on suit les cours.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Sens de « classroom »",
               "options": [
                 "Salle de classe",
                 "Cour de récréation",
                 "Cantine",
                 "Couloir"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Classroom » = la salle où l'on suit les cours."
+              "question": "Sens de « classroom »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« When » → réponse avec une heure : « At ten thirty. »",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Réponse à « When do you have break? »",
               "options": [
                 "At ten thirty.",
                 "In the English.",
                 "On break.",
                 "Yes, I do."
               ],
-              "correctAnswers": [0],
-              "explanation": "« When » → réponse avec une heure : « At ten thirty. »"
+              "question": "Réponse à « When do you have break? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation present simple : « don't » + base verbale sans -s.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quelle forme négative est correcte ?",
               "options": [
                 "I don't start school at nine.",
                 "I not start school.",
                 "I don't starts school.",
                 "I am not start school."
               ],
-              "correctAnswers": [0],
-              "explanation": "Négation present simple : « don't » + base verbale sans -s."
+              "question": "Quelle forme négative est correcte ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « does », verbe à la base : « have ».",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Does she ___ history on Thursday? »",
               "options": ["have", "has", "having", "haves"],
-              "correctAnswers": [0],
-              "explanation": "Après « does », verbe à la base : « have »."
+              "question": "« Does she ___ history on Thursday? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Homework » = devoirs faits à la maison.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Traduction de « homework »",
               "options": [
                 "Devoirs (à la maison)",
                 "Travail en classe",
                 "Pause",
                 "Cahier"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Homework » = devoirs faits à la maison."
+              "question": "Traduction de « homework »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le matin en classe"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "La pause et le déjeuner",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« The lesson » = it → verbe avec -s : « starts ».",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Phrase avec present simple correcte",
               "options": [
                 "The lesson starts at nine.",
                 "The lesson start at nine.",
                 "The lesson starting at nine.",
                 "The lesson are start at nine."
               ],
-              "correctAnswers": [0],
-              "explanation": "« The lesson » = it → verbe avec -s : « starts »."
+              "question": "Phrase avec present simple correcte",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec « we », verbe sans -s : « play ».",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« We sometimes ___ games in PE. »",
               "options": ["play", "plays", "playing", "are play"],
-              "correctAnswers": [0],
-              "explanation": "Avec « we », verbe sans -s : « play »."
+              "question": "« We sometimes ___ games in PE. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Que signifie « The bell rings at half past eight » ?",
               "options": [
                 "La cloche sonne à huit heures et demie.",
                 "Le cours commence à huit heures.",
                 "La pause est à huit heures.",
                 "L'école ferme à huit heures trente."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner."
+              "question": "Que signifie « The bell rings at half past eight » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Comment dit-on « Je vais à l'école à pied » ?",
               "options": [
                 "I walk to school.",
                 "I walk at school.",
                 "I go school on foot.",
                 "I am walk to school."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk »."
+              "question": "Comment dit-on « Je vais à l'école à pied » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec we/they, le verbe reste à la base : « have ».",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quelle phrase est au present simple correct ?",
               "options": [
                 "We have English on Monday.",
                 "We has English on Monday.",
                 "We having English on Monday.",
                 "We are have English on Monday."
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec we/they, le verbe reste à la base : « have »."
+              "question": "Quelle phrase est au present simple correct ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Traduction de « What time does school start? »",
               "options": [
                 "À quelle heure commence l'école ?",
                 "Quelle est ton école ?",
                 "Où est l'école ?",
                 "Combien de temps dure l'école ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it."
+              "question": "Traduction de « What time does school start? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Réponse logique : « Do you like school? »",
               "options": [
                 "Yes, I do.",
                 "Yes, I am.",
                 "Yes, I like.",
                 "Yes, I does."
               ],
-              "correctAnswers": [0],
-              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »"
+              "question": "Réponse logique : « Do you like school? »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La pause et le déjeuner"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "L'après-midi à l'école",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Quel mot complète : « She ___ her homework after school. »",
-              "options": ["does", "do", "doing", "is do"],
               "correctAnswers": [0],
-              "explanation": "Avec she/he/it, le verbe « do » devient « does » : « She does her homework »."
+              "explanation": "Avec she/he/it, le verbe « do » devient « does » : « She does her homework ».",
+              "id": "q2",
+              "options": ["does", "do", "doing", "is do"],
+              "question": "Quel mot complète : « She ___ her homework after school. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Break time » = moment de pause entre les cours.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Sens de « break time »",
               "options": [
                 "La récréation / la pause",
                 "La fin des cours",
                 "L'heure de rentrer",
                 "Le devoir maison"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Break time » = moment de pause entre les cours."
+              "question": "Sens de « break time »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present simple + adverbe : « usually eat ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Phrase correcte pour une habitude",
               "options": [
                 "I usually eat lunch at twelve.",
                 "I am usually eat lunch.",
                 "I usually eating lunch.",
                 "I usual eat lunch."
               ],
-              "correctAnswers": [0],
-              "explanation": "Present simple + adverbe : « usually eat »."
+              "question": "Phrase correcte pour une habitude",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « don't », verbe à la base : « have ».",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« They don't ___ maths on Friday. »",
               "options": ["have", "has", "having", "haves"],
-              "correctAnswers": [0],
-              "explanation": "Après « don't », verbe à la base : « have »."
+              "question": "« They don't ___ maths on Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Finish school » = terminer les cours ; « at four » = à 16 h (4 pm).",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Traduction : « I finish school at four. »",
               "options": [
                 "Je finis l'école à seize heures.",
                 "Je commence à quatre heures.",
                 "Je suis à l'école.",
                 "Je mange à quatre heures."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Finish school » = terminer les cours ; « at four » = à 16 h (4 pm)."
+              "question": "Traduction : « I finish school at four. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present simple pour habitudes : « get up », « go ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Quelle phrase exprime une routine du matin ?",
               "options": [
                 "I get up at seven and go to school.",
                 "I am getting up yesterday.",
                 "I got up every day now.",
                 "I getting up at seven."
               ],
-              "correctAnswers": [0],
-              "explanation": "Present simple pour habitudes : « get up », « go »."
+              "question": "Quelle phrase exprime une routine du matin ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec he/she/it : « has lunch » au present simple.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« He ___ lunch in the canteen. »",
               "options": ["has", "have", "having", "is have"],
-              "correctAnswers": [0],
-              "explanation": "Avec he/she/it : « has lunch » au present simple."
+              "question": "« He ___ lunch in the canteen. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Classroom » = la salle où l'on suit les cours.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Sens de « classroom »",
               "options": [
                 "Salle de classe",
                 "Cour de récréation",
                 "Cantine",
                 "Couloir"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Classroom » = la salle où l'on suit les cours."
+              "question": "Sens de « classroom »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« When » → réponse avec une heure : « At ten thirty. »",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Réponse à « When do you have break? »",
               "options": [
                 "At ten thirty.",
                 "In the English.",
                 "On break.",
                 "Yes, I do."
               ],
-              "correctAnswers": [0],
-              "explanation": "« When » → réponse avec une heure : « At ten thirty. »"
+              "question": "Réponse à « When do you have break? »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'après-midi à l'école"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Present simple : routines",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation present simple : « don't » + base verbale sans -s.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Quelle forme négative est correcte ?",
               "options": [
                 "I don't start school at nine.",
                 "I not start school.",
                 "I don't starts school.",
                 "I am not start school."
               ],
-              "correctAnswers": [0],
-              "explanation": "Négation present simple : « don't » + base verbale sans -s."
+              "question": "Quelle forme négative est correcte ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « does », verbe à la base : « have ».",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Does she ___ history on Thursday? »",
               "options": ["have", "has", "having", "haves"],
-              "correctAnswers": [0],
-              "explanation": "Après « does », verbe à la base : « have »."
+              "question": "« Does she ___ history on Thursday? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Homework » = devoirs faits à la maison.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Traduction de « homework »",
               "options": [
                 "Devoirs (à la maison)",
                 "Travail en classe",
                 "Pause",
                 "Cahier"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Homework » = devoirs faits à la maison."
+              "question": "Traduction de « homework »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« The lesson » = it → verbe avec -s : « starts ».",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Phrase avec present simple correcte",
               "options": [
                 "The lesson starts at nine.",
                 "The lesson start at nine.",
                 "The lesson starting at nine.",
                 "The lesson are start at nine."
               ],
-              "correctAnswers": [0],
-              "explanation": "« The lesson » = it → verbe avec -s : « starts »."
+              "question": "Phrase avec present simple correcte",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec « we », verbe sans -s : « play ».",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« We sometimes ___ games in PE. »",
               "options": ["play", "plays", "playing", "are play"],
-              "correctAnswers": [0],
-              "explanation": "Avec « we », verbe sans -s : « play »."
+              "question": "« We sometimes ___ games in PE. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Que signifie « The bell rings at half past eight » ?",
               "options": [
                 "La cloche sonne à huit heures et demie.",
                 "Le cours commence à huit heures.",
                 "La pause est à huit heures.",
                 "L'école ferme à huit heures trente."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner."
+              "question": "Que signifie « The bell rings at half past eight » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk ».",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Comment dit-on « Je vais à l'école à pied » ?",
               "options": [
                 "I walk to school.",
                 "I walk at school.",
                 "I go school on foot.",
                 "I am walk to school."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk »."
+              "question": "Comment dit-on « Je vais à l'école à pied » ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Present simple : routines"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Present simple : négation",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec we/they, le verbe reste à la base : « have ».",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Quelle phrase est au present simple correct ?",
               "options": [
                 "We have English on Monday.",
                 "We has English on Monday.",
                 "We having English on Monday.",
                 "We are have English on Monday."
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec we/they, le verbe reste à la base : « have »."
+              "question": "Quelle phrase est au present simple correct ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Traduction de « What time does school start? »",
               "options": [
                 "À quelle heure commence l'école ?",
                 "Quelle est ton école ?",
                 "Où est l'école ?",
                 "Combien de temps dure l'école ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it."
+              "question": "Traduction de « What time does school start? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Réponse logique : « Do you like school? »",
               "options": [
                 "Yes, I do.",
                 "Yes, I am.",
                 "Yes, I like.",
                 "Yes, I does."
               ],
-              "correctAnswers": [0],
-              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »"
+              "question": "Réponse logique : « Do you like school? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec she/he/it, le verbe « do » devient « does » : « She does her homework ».",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Quel mot complète : « She ___ her homework after school. »",
               "options": ["does", "do", "doing", "is do"],
-              "correctAnswers": [0],
-              "explanation": "Avec she/he/it, le verbe « do » devient « does » : « She does her homework »."
+              "question": "Quel mot complète : « She ___ her homework after school. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Break time » = moment de pause entre les cours.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Sens de « break time »",
               "options": [
                 "La récréation / la pause",
                 "La fin des cours",
                 "L'heure de rentrer",
                 "Le devoir maison"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Break time » = moment de pause entre les cours."
+              "question": "Sens de « break time »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present simple + adverbe : « usually eat ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Phrase correcte pour une habitude",
               "options": [
                 "I usually eat lunch at twelve.",
                 "I am usually eat lunch.",
                 "I usually eating lunch.",
                 "I usual eat lunch."
               ],
-              "correctAnswers": [0],
-              "explanation": "Present simple + adverbe : « usually eat »."
+              "question": "Phrase correcte pour une habitude",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « don't », verbe à la base : « have ».",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« They don't ___ maths on Friday. »",
               "options": ["have", "has", "having", "haves"],
-              "correctAnswers": [0],
-              "explanation": "Après « don't », verbe à la base : « have »."
+              "question": "« They don't ___ maths on Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Finish school » = terminer les cours ; « at four » = à 16 h (4 pm).",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Traduction : « I finish school at four. »",
               "options": [
                 "Je finis l'école à seize heures.",
                 "Je commence à quatre heures.",
                 "Je suis à l'école.",
                 "Je mange à quatre heures."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Finish school » = terminer les cours ; « at four » = à 16 h (4 pm)."
+              "question": "Traduction : « I finish school at four. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present simple pour habitudes : « get up », « go ».",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Quelle phrase exprime une routine du matin ?",
               "options": [
                 "I get up at seven and go to school.",
                 "I am getting up yesterday.",
                 "I got up every day now.",
                 "I getting up at seven."
               ],
-              "correctAnswers": [0],
-              "explanation": "Present simple pour habitudes : « get up », « go »."
+              "question": "Quelle phrase exprime une routine du matin ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Present simple : négation"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Present simple : questions",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« He ___ lunch in the canteen. »",
-              "options": ["has", "have", "having", "is have"],
               "correctAnswers": [0],
-              "explanation": "Avec he/she/it : « has lunch » au present simple."
+              "explanation": "Avec he/she/it : « has lunch » au present simple.",
+              "id": "q2",
+              "options": ["has", "have", "having", "is have"],
+              "question": "« He ___ lunch in the canteen. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Classroom » = la salle où l'on suit les cours.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Sens de « classroom »",
               "options": [
                 "Salle de classe",
                 "Cour de récréation",
                 "Cantine",
                 "Couloir"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Classroom » = la salle où l'on suit les cours."
+              "question": "Sens de « classroom »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« When » → réponse avec une heure : « At ten thirty. »",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Réponse à « When do you have break? »",
               "options": [
                 "At ten thirty.",
                 "In the English.",
                 "On break.",
                 "Yes, I do."
               ],
-              "correctAnswers": [0],
-              "explanation": "« When » → réponse avec une heure : « At ten thirty. »"
+              "question": "Réponse à « When do you have break? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation present simple : « don't » + base verbale sans -s.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Quelle forme négative est correcte ?",
               "options": [
                 "I don't start school at nine.",
                 "I not start school.",
                 "I don't starts school.",
                 "I am not start school."
               ],
-              "correctAnswers": [0],
-              "explanation": "Négation present simple : « don't » + base verbale sans -s."
+              "question": "Quelle forme négative est correcte ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « does », verbe à la base : « have ».",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Does she ___ history on Thursday? »",
               "options": ["have", "has", "having", "haves"],
-              "correctAnswers": [0],
-              "explanation": "Après « does », verbe à la base : « have »."
+              "question": "« Does she ___ history on Thursday? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Homework » = devoirs faits à la maison.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Traduction de « homework »",
               "options": [
                 "Devoirs (à la maison)",
                 "Travail en classe",
                 "Pause",
                 "Cahier"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Homework » = devoirs faits à la maison."
+              "question": "Traduction de « homework »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« The lesson » = it → verbe avec -s : « starts ».",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Phrase avec present simple correcte",
               "options": [
                 "The lesson starts at nine.",
                 "The lesson start at nine.",
                 "The lesson starting at nine.",
                 "The lesson are start at nine."
               ],
-              "correctAnswers": [0],
-              "explanation": "« The lesson » = it → verbe avec -s : « starts »."
+              "question": "Phrase avec present simple correcte",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec « we », verbe sans -s : « play ».",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« We sometimes ___ games in PE. »",
               "options": ["play", "plays", "playing", "are play"],
-              "correctAnswers": [0],
-              "explanation": "Avec « we », verbe sans -s : « play »."
+              "question": "« We sometimes ___ games in PE. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Present simple : questions"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Vocabulaire de la salle de classe",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Que signifie « The bell rings at half past eight » ?",
               "options": [
                 "La cloche sonne à huit heures et demie.",
                 "Le cours commence à huit heures.",
                 "La pause est à huit heures.",
                 "L'école ferme à huit heures trente."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner."
+              "question": "Que signifie « The bell rings at half past eight » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Comment dit-on « Je vais à l'école à pied » ?",
               "options": [
                 "I walk to school.",
                 "I walk at school.",
                 "I go school on foot.",
                 "I am walk to school."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk »."
+              "question": "Comment dit-on « Je vais à l'école à pied » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec we/they, le verbe reste à la base : « have ».",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Quelle phrase est au present simple correct ?",
               "options": [
                 "We have English on Monday.",
                 "We has English on Monday.",
                 "We having English on Monday.",
                 "We are have English on Monday."
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec we/they, le verbe reste à la base : « have »."
+              "question": "Quelle phrase est au present simple correct ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Traduction de « What time does school start? »",
               "options": [
                 "À quelle heure commence l'école ?",
                 "Quelle est ton école ?",
                 "Où est l'école ?",
                 "Combien de temps dure l'école ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it."
+              "question": "Traduction de « What time does school start? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Réponse logique : « Do you like school? »",
               "options": [
                 "Yes, I do.",
                 "Yes, I am.",
                 "Yes, I like.",
                 "Yes, I does."
               ],
-              "correctAnswers": [0],
-              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »"
+              "question": "Réponse logique : « Do you like school? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec she/he/it, le verbe « do » devient « does » : « She does her homework ».",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quel mot complète : « She ___ her homework after school. »",
               "options": ["does", "do", "doing", "is do"],
-              "correctAnswers": [0],
-              "explanation": "Avec she/he/it, le verbe « do » devient « does » : « She does her homework »."
+              "question": "Quel mot complète : « She ___ her homework after school. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Break time » = moment de pause entre les cours.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Sens de « break time »",
               "options": [
                 "La récréation / la pause",
                 "La fin des cours",
                 "L'heure de rentrer",
                 "Le devoir maison"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Break time » = moment de pause entre les cours."
+              "question": "Sens de « break time »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present simple + adverbe : « usually eat ».",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Phrase correcte pour une habitude",
               "options": [
                 "I usually eat lunch at twelve.",
                 "I am usually eat lunch.",
                 "I usually eating lunch.",
                 "I usual eat lunch."
               ],
-              "correctAnswers": [0],
-              "explanation": "Present simple + adverbe : « usually eat »."
+              "question": "Phrase correcte pour une habitude",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vocabulaire de la salle de classe"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Parler de son emploi du temps",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« They don't ___ maths on Friday. »",
-              "options": ["have", "has", "having", "haves"],
               "correctAnswers": [0],
-              "explanation": "Après « don't », verbe à la base : « have »."
+              "explanation": "Après « don't », verbe à la base : « have ».",
+              "id": "q2",
+              "options": ["have", "has", "having", "haves"],
+              "question": "« They don't ___ maths on Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Finish school » = terminer les cours ; « at four » = à 16 h (4 pm).",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Traduction : « I finish school at four. »",
               "options": [
                 "Je finis l'école à seize heures.",
                 "Je commence à quatre heures.",
                 "Je suis à l'école.",
                 "Je mange à quatre heures."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Finish school » = terminer les cours ; « at four » = à 16 h (4 pm)."
+              "question": "Traduction : « I finish school at four. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present simple pour habitudes : « get up », « go ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Quelle phrase exprime une routine du matin ?",
               "options": [
                 "I get up at seven and go to school.",
                 "I am getting up yesterday.",
                 "I got up every day now.",
                 "I getting up at seven."
               ],
-              "correctAnswers": [0],
-              "explanation": "Present simple pour habitudes : « get up », « go »."
+              "question": "Quelle phrase exprime une routine du matin ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec he/she/it : « has lunch » au present simple.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« He ___ lunch in the canteen. »",
               "options": ["has", "have", "having", "is have"],
-              "correctAnswers": [0],
-              "explanation": "Avec he/she/it : « has lunch » au present simple."
+              "question": "« He ___ lunch in the canteen. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Classroom » = la salle où l'on suit les cours.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Sens de « classroom »",
               "options": [
                 "Salle de classe",
                 "Cour de récréation",
                 "Cantine",
                 "Couloir"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Classroom » = la salle où l'on suit les cours."
+              "question": "Sens de « classroom »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« When » → réponse avec une heure : « At ten thirty. »",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Réponse à « When do you have break? »",
               "options": [
                 "At ten thirty.",
                 "In the English.",
                 "On break.",
                 "Yes, I do."
               ],
-              "correctAnswers": [0],
-              "explanation": "« When » → réponse avec une heure : « At ten thirty. »"
+              "question": "Réponse à « When do you have break? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation present simple : « don't » + base verbale sans -s.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quelle forme négative est correcte ?",
               "options": [
                 "I don't start school at nine.",
                 "I not start school.",
                 "I don't starts school.",
                 "I am not start school."
               ],
-              "correctAnswers": [0],
-              "explanation": "Négation present simple : « don't » + base verbale sans -s."
+              "question": "Quelle forme négative est correcte ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « does », verbe à la base : « have ».",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Does she ___ history on Thursday? »",
               "options": ["have", "has", "having", "haves"],
-              "correctAnswers": [0],
-              "explanation": "Après « does », verbe à la base : « have »."
+              "question": "« Does she ___ history on Thursday? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Homework » = devoirs faits à la maison.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Traduction de « homework »",
               "options": [
                 "Devoirs (à la maison)",
                 "Travail en classe",
                 "Pause",
                 "Cahier"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Homework » = devoirs faits à la maison."
+              "question": "Traduction de « homework »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parler de son emploi du temps"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision : la journée de classe",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« The lesson » = it → verbe avec -s : « starts ».",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Phrase avec present simple correcte",
               "options": [
                 "The lesson starts at nine.",
                 "The lesson start at nine.",
                 "The lesson starting at nine.",
                 "The lesson are start at nine."
               ],
-              "correctAnswers": [0],
-              "explanation": "« The lesson » = it → verbe avec -s : « starts »."
+              "question": "Phrase avec present simple correcte",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec « we », verbe sans -s : « play ».",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« We sometimes ___ games in PE. »",
               "options": ["play", "plays", "playing", "are play"],
-              "correctAnswers": [0],
-              "explanation": "Avec « we », verbe sans -s : « play »."
+              "question": "« We sometimes ___ games in PE. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« I/they listen » sans -s ; « she listens » avec -s.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
               "options": [
                 "I listen to the teacher.",
                 "She listens to the teacher.",
                 "He listen to the teacher.",
                 "They listens in class."
               ],
-              "correctAnswers": [0],
-              "explanation": "« I/they listen » sans -s ; « she listens » avec -s."
+              "question": "Quelles phrases utilisent correctement le present simple à l'école ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
               "options": [
                 "I arrive at school at eight.",
                 "School starts at 8 o'clock.",
                 "I arrives at school.",
                 "She start school at eight."
               ],
-              "correctAnswers": [0],
-              "explanation": "Au present simple, « I arrive » et « starts » avec he/she/it sont corrects ; « arrives » avec I et « start » sans -s sont faux."
+              "question": "Quelles phrases décrivent correctement le début de journée à l'école ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Que signifie « The bell rings at half past eight » ?",
               "options": [
                 "La cloche sonne à huit heures et demie.",
                 "Le cours commence à huit heures.",
                 "La pause est à huit heures.",
                 "L'école ferme à huit heures trente."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Half past eight » = 8 h 30 ; « rings » = sonner."
+              "question": "Que signifie « The bell rings at half past eight » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Comment dit-on « Je vais à l'école à pied » ?",
               "options": [
                 "I walk to school.",
                 "I walk at school.",
                 "I go school on foot.",
                 "I am walk to school."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Walk to school » = aller à l'école à pied ; pas de « am walk »."
+              "question": "Comment dit-on « Je vais à l'école à pied » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec we/they, le verbe reste à la base : « have ».",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quelle phrase est au present simple correct ?",
               "options": [
                 "We have English on Monday.",
                 "We has English on Monday.",
                 "We having English on Monday.",
                 "We are have English on Monday."
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec we/they, le verbe reste à la base : « have »."
+              "question": "Quelle phrase est au present simple correct ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Traduction de « What time does school start? »",
               "options": [
                 "À quelle heure commence l'école ?",
                 "Quelle est ton école ?",
                 "Où est l'école ?",
                 "Combien de temps dure l'école ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« What time » demande l'heure ; « does start » pour he/she/it."
+              "question": "Traduction de « What time does school start? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Réponse logique : « Do you like school? »",
               "options": [
                 "Yes, I do.",
                 "Yes, I am.",
                 "Yes, I like.",
                 "Yes, I does."
               ],
-              "correctAnswers": [0],
-              "explanation": "On répond avec l'auxiliaire « do » : « Yes, I do. »"
+              "question": "Réponse logique : « Do you like school? »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision : la journée de classe"
         }
-      ]
+      ],
+      "title": "La journée de classe"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Les matières et l'emploi du temps",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Les matières scolaires",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
-              "options": [
-                "History and Geography",
-                "Maths and Science",
-                "Histories and Geographys",
-                "The maths and a science"
-              ],
               "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
-            },
-            {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
+              "id": "q1",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
+              "id": "q2",
+              "options": [
+                "History and Geography",
+                "Maths and Science",
+                "Histories and Geographys",
+                "The maths and a science"
+              ],
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "PE = Physical Education.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Que signifie « PE » à l'école anglaise ?",
               "options": [
                 "Sport / éducation physique",
                 "Philosophie",
                 "Petite étude",
                 "Projet européen"
               ],
-              "correctAnswers": [0],
-              "explanation": "PE = Physical Education."
+              "question": "Que signifie « PE » à l'école anglaise ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « hate/love », nom de matière : « PE », « art ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« I hate ___ but I love art. »",
               "options": ["PE", "arting", "to art", "arts are"],
-              "correctAnswers": [0],
-              "explanation": "Après « hate/love », nom de matière : « PE », « art »."
+              "question": "« I hate ___ but I love art. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
               "options": [
                 "Mardi à dix heures",
                 "Mardi à dix heures et demie",
                 "Jeudi à dix heures",
                 "Mardi le matin sans heure précise"
               ],
-              "correctAnswers": [0],
-              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h."
+              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always ».",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
               "options": [
                 "is always",
                 "always is",
                 "is late always",
                 "always she is"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always »."
+              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« My friends » = they → « have ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Present simple : « My friends ___ French twice a week. »",
               "options": ["have", "has", "having", "are have"],
-              "correctAnswers": [0],
-              "explanation": "« My friends » = they → « have »."
+              "question": "Present simple : « My friends ___ French twice a week. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Do you like » avec you ; pas de -s après like avec do.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Question correcte sur une matière",
               "options": [
                 "Do you like science?",
                 "Does you like science?",
                 "Are you like science?",
                 "Do you likes science?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Do you like » avec you ; pas de -s après like avec do."
+              "question": "Question correcte sur une matière",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Canteen » = cantine scolaire.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Traduction de « canteen »",
               "options": [
                 "La cantine",
                 "La cour de récréation",
                 "Le bureau du principal",
                 "La bibliothèque"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Canteen » = cantine scolaire."
+              "question": "Traduction de « canteen »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« On Wednesday we ___ ICT and English. »",
-              "options": ["have", "has", "are having", "haves"],
               "correctAnswers": [0],
-              "explanation": "Emploi du temps habituel → present simple « have »."
+              "explanation": "Emploi du temps habituel → present simple « have ».",
+              "id": "q10",
+              "options": ["have", "has", "are having", "haves"],
+              "question": "« On Wednesday we ___ ICT and English. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les matières scolaires"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Aimer ou ne pas aimer un cours",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Timetable » = emploi du temps des cours.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Sens de « timetable »",
               "options": [
                 "Emploi du temps",
                 "Tableau de notes",
                 "Liste de devoirs",
                 "Plan de la ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Timetable » = emploi du temps des cours."
+              "question": "Sens de « timetable »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les jours prennent une majuscule : Monday, Wednesday.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Quels jours sont écrits correctement en anglais ?",
               "options": [
                 "Monday and Wednesday",
                 "Munday and Wensday",
                 "monday and wednesday",
                 "The Monday and Wednesday"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les jours prennent une majuscule : Monday, Wednesday."
+              "question": "Quels jours sont écrits correctement en anglais ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pour les jours : préposition « on » → « on Monday ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« English is ___ Monday and Friday. »",
               "options": ["on", "in", "at the", "for"],
-              "correctAnswers": [0],
-              "explanation": "Pour les jours : préposition « on » → « on Monday »."
+              "question": "« English is ___ Monday and Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Be good at » = être doué / à l'aise en.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Traduction : « I am good at maths. »",
               "options": [
                 "Je suis fort en maths.",
                 "Je suis en cours de maths.",
                 "J'aime les maths.",
                 "Je fais maths."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Be good at » = être doué / à l'aise en."
+              "question": "Traduction : « I am good at maths. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ICT = Information and Communication Technology.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Quelle matière correspond à « ICT » ?",
               "options": [
                 "Informatique / numérique",
                 "Arts plastiques",
                 "Musique",
                 "Histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "ICT = Information and Communication Technology."
+              "question": "Quelle matière correspond à « ICT » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec she + adverbe : « is never late ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« She never ___ late for music. »",
               "options": ["is", "are", "am", "be"],
-              "correctAnswers": [0],
-              "explanation": "Avec she + adverbe : « is never late »."
+              "question": "« She never ___ late for music. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Thursday afternoon » = jeudi après-midi.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Lecture : « Science is on Thursday afternoon. »",
               "options": [
                 "Sciences le jeudi après-midi",
                 "Sciences le mardi matin",
                 "Sciences le jeudi matin",
                 "Sciences vendredi"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Thursday afternoon » = jeudi après-midi."
+              "question": "Lecture : « Science is on Thursday afternoon. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« When » demande le moment / le jour du cours.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Question : « ___ do you have geography? »",
               "options": ["When", "What", "Who", "Where"],
-              "correctAnswers": [0],
-              "explanation": "« When » demande le moment / le jour du cours."
+              "question": "Question : « ___ do you have geography? »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Art is my favourite ___. »",
-              "options": ["subject", "subjects", "subjecting", "subjec"],
               "correctAnswers": [0],
-              "explanation": "« Favourite subject » = matière préférée (singulier)."
+              "explanation": "« Favourite subject » = matière préférée (singulier).",
+              "id": "q10",
+              "options": ["subject", "subjects", "subjecting", "subjec"],
+              "question": "« Art is my favourite ___. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Aimer ou ne pas aimer un cours"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Lire un emploi du temps",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« School library » = bibliothèque du collège.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Traduction de « library » à l'école",
               "options": [
                 "Bibliothèque",
                 "Laboratoire",
                 "Salle des profs",
                 "Infirmerie"
               ],
-              "correctAnswers": [0],
-              "explanation": "« School library » = bibliothèque du collège."
+              "question": "Traduction de « library » à l'école",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sujet « they » → « have » au present simple.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« They ___ technology on Wednesday and Friday. »",
               "options": ["have", "has", "having", "are has"],
-              "correctAnswers": [0],
-              "explanation": "Sujet « they » → « have » au present simple."
+              "question": "« They ___ technology on Wednesday and Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les matières « French », « Spanish » s'écrivent avec une majuscule.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Quelles réponses anglaises nomment bien deux matières ?",
               "options": [
                 "French and Spanish",
                 "Frances and Spain",
                 "The french and spanish",
                 "Frenchs and Spanishes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les matières « French », « Spanish » s'écrivent avec une majuscule."
+              "question": "Quelles réponses anglaises nomment bien deux matières ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "PE = Physical Education.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Que signifie « PE » à l'école anglaise ?",
               "options": [
                 "Sport / éducation physique",
                 "Philosophie",
                 "Petite étude",
                 "Projet européen"
               ],
-              "correctAnswers": [0],
-              "explanation": "PE = Physical Education."
+              "question": "Que signifie « PE » à l'école anglaise ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « hate/love », nom de matière : « PE », « art ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I hate ___ but I love art. »",
               "options": ["PE", "arting", "to art", "arts are"],
-              "correctAnswers": [0],
-              "explanation": "Après « hate/love », nom de matière : « PE », « art »."
+              "question": "« I hate ___ but I love art. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
               "options": [
                 "Mardi à dix heures",
                 "Mardi à dix heures et demie",
                 "Jeudi à dix heures",
                 "Mardi le matin sans heure précise"
               ],
-              "correctAnswers": [0],
-              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h."
+              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always ».",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
               "options": [
                 "is always",
                 "always is",
                 "is late always",
                 "always she is"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always »."
+              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Present simple : « My friends ___ French twice a week. »",
-              "options": ["have", "has", "having", "are have"],
               "correctAnswers": [0],
-              "explanation": "« My friends » = they → « have »."
+              "explanation": "« My friends » = they → « have ».",
+              "id": "q10",
+              "options": ["have", "has", "having", "are have"],
+              "question": "Present simple : « My friends ___ French twice a week. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lire un emploi du temps"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Les jours et les heures",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Do you like » avec you ; pas de -s après like avec do.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Question correcte sur une matière",
               "options": [
                 "Do you like science?",
                 "Does you like science?",
                 "Are you like science?",
                 "Do you likes science?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Do you like » avec you ; pas de -s après like avec do."
+              "question": "Question correcte sur une matière",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Canteen » = cantine scolaire.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Traduction de « canteen »",
               "options": [
                 "La cantine",
                 "La cour de récréation",
                 "Le bureau du principal",
                 "La bibliothèque"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Canteen » = cantine scolaire."
+              "question": "Traduction de « canteen »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Emploi du temps habituel → present simple « have ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« On Wednesday we ___ ICT and English. »",
               "options": ["have", "has", "are having", "haves"],
-              "correctAnswers": [0],
-              "explanation": "Emploi du temps habituel → present simple « have »."
+              "question": "« On Wednesday we ___ ICT and English. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Timetable » = emploi du temps des cours.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Sens de « timetable »",
               "options": [
                 "Emploi du temps",
                 "Tableau de notes",
                 "Liste de devoirs",
                 "Plan de la ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Timetable » = emploi du temps des cours."
+              "question": "Sens de « timetable »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les jours prennent une majuscule : Monday, Wednesday.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Quels jours sont écrits correctement en anglais ?",
               "options": [
                 "Monday and Wednesday",
                 "Munday and Wensday",
                 "monday and wednesday",
                 "The Monday and Wednesday"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les jours prennent une majuscule : Monday, Wednesday."
+              "question": "Quels jours sont écrits correctement en anglais ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pour les jours : préposition « on » → « on Monday ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« English is ___ Monday and Friday. »",
               "options": ["on", "in", "at the", "for"],
-              "correctAnswers": [0],
-              "explanation": "Pour les jours : préposition « on » → « on Monday »."
+              "question": "« English is ___ Monday and Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Be good at » = être doué / à l'aise en.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Traduction : « I am good at maths. »",
               "options": [
                 "Je suis fort en maths.",
                 "Je suis en cours de maths.",
                 "J'aime les maths.",
                 "Je fais maths."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Be good at » = être doué / à l'aise en."
+              "question": "Traduction : « I am good at maths. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ICT = Information and Communication Technology.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Quelle matière correspond à « ICT » ?",
               "options": [
                 "Informatique / numérique",
                 "Arts plastiques",
                 "Musique",
                 "Histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "ICT = Information and Communication Technology."
+              "question": "Quelle matière correspond à « ICT » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« She never ___ late for music. »",
-              "options": ["is", "are", "am", "be"],
               "correctAnswers": [0],
-              "explanation": "Avec she + adverbe : « is never late »."
+              "explanation": "Avec she + adverbe : « is never late ».",
+              "id": "q10",
+              "options": ["is", "are", "am", "be"],
+              "question": "« She never ___ late for music. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les jours et les heures"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Adverbes de fréquence",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Thursday afternoon » = jeudi après-midi.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Lecture : « Science is on Thursday afternoon. »",
               "options": [
                 "Sciences le jeudi après-midi",
                 "Sciences le mardi matin",
                 "Sciences le jeudi matin",
                 "Sciences vendredi"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Thursday afternoon » = jeudi après-midi."
+              "question": "Lecture : « Science is on Thursday afternoon. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« When » demande le moment / le jour du cours.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Question : « ___ do you have geography? »",
               "options": ["When", "What", "Who", "Where"],
-              "correctAnswers": [0],
-              "explanation": "« When » demande le moment / le jour du cours."
+              "question": "Question : « ___ do you have geography? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Favourite subject » = matière préférée (singulier).",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Art is my favourite ___. »",
               "options": ["subject", "subjects", "subjecting", "subjec"],
-              "correctAnswers": [0],
-              "explanation": "« Favourite subject » = matière préférée (singulier)."
+              "question": "« Art is my favourite ___. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« School library » = bibliothèque du collège.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Traduction de « library » à l'école",
               "options": [
                 "Bibliothèque",
                 "Laboratoire",
                 "Salle des profs",
                 "Infirmerie"
               ],
-              "correctAnswers": [0],
-              "explanation": "« School library » = bibliothèque du collège."
+              "question": "Traduction de « library » à l'école",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sujet « they » → « have » au present simple.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« They ___ technology on Wednesday and Friday. »",
               "options": ["have", "has", "having", "are has"],
-              "correctAnswers": [0],
-              "explanation": "Sujet « they » → « have » au present simple."
+              "question": "« They ___ technology on Wednesday and Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les matières « French », « Spanish » s'écrivent avec une majuscule.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Quelles réponses anglaises nomment bien deux matières ?",
               "options": [
                 "French and Spanish",
                 "Frances and Spain",
                 "The french and spanish",
                 "Frenchs and Spanishes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les matières « French », « Spanish » s'écrivent avec une majuscule."
+              "question": "Quelles réponses anglaises nomment bien deux matières ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "PE = Physical Education.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Que signifie « PE » à l'école anglaise ?",
               "options": [
                 "Sport / éducation physique",
                 "Philosophie",
                 "Petite étude",
                 "Projet européen"
               ],
-              "correctAnswers": [0],
-              "explanation": "PE = Physical Education."
+              "question": "Que signifie « PE » à l'école anglaise ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« I hate ___ but I love art. »",
-              "options": ["PE", "arting", "to art", "arts are"],
               "correctAnswers": [0],
-              "explanation": "Après « hate/love », nom de matière : « PE », « art »."
+              "explanation": "Après « hate/love », nom de matière : « PE », « art ».",
+              "id": "q10",
+              "options": ["PE", "arting", "to art", "arts are"],
+              "question": "« I hate ___ but I love art. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Adverbes de fréquence"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Present simple et matières",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
               "options": [
                 "Mardi à dix heures",
                 "Mardi à dix heures et demie",
                 "Jeudi à dix heures",
                 "Mardi le matin sans heure précise"
               ],
-              "correctAnswers": [0],
-              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h."
+              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always ».",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
               "options": [
                 "is always",
                 "always is",
                 "is late always",
                 "always she is"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always »."
+              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« My friends » = they → « have ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Present simple : « My friends ___ French twice a week. »",
               "options": ["have", "has", "having", "are have"],
-              "correctAnswers": [0],
-              "explanation": "« My friends » = they → « have »."
+              "question": "Present simple : « My friends ___ French twice a week. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Do you like » avec you ; pas de -s après like avec do.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Question correcte sur une matière",
               "options": [
                 "Do you like science?",
                 "Does you like science?",
                 "Are you like science?",
                 "Do you likes science?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Do you like » avec you ; pas de -s après like avec do."
+              "question": "Question correcte sur une matière",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Canteen » = cantine scolaire.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Traduction de « canteen »",
               "options": [
                 "La cantine",
                 "La cour de récréation",
                 "Le bureau du principal",
                 "La bibliothèque"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Canteen » = cantine scolaire."
+              "question": "Traduction de « canteen »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Emploi du temps habituel → present simple « have ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« On Wednesday we ___ ICT and English. »",
               "options": ["have", "has", "are having", "haves"],
-              "correctAnswers": [0],
-              "explanation": "Emploi du temps habituel → present simple « have »."
+              "question": "« On Wednesday we ___ ICT and English. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Timetable » = emploi du temps des cours.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Sens de « timetable »",
               "options": [
                 "Emploi du temps",
                 "Tableau de notes",
                 "Liste de devoirs",
                 "Plan de la ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Timetable » = emploi du temps des cours."
+              "question": "Sens de « timetable »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les jours prennent une majuscule : Monday, Wednesday.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Quels jours sont écrits correctement en anglais ?",
               "options": [
                 "Monday and Wednesday",
                 "Munday and Wensday",
                 "monday and wednesday",
                 "The Monday and Wednesday"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les jours prennent une majuscule : Monday, Wednesday."
+              "question": "Quels jours sont écrits correctement en anglais ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« English is ___ Monday and Friday. »",
-              "options": ["on", "in", "at the", "for"],
               "correctAnswers": [0],
-              "explanation": "Pour les jours : préposition « on » → « on Monday »."
+              "explanation": "Pour les jours : préposition « on » → « on Monday ».",
+              "id": "q10",
+              "options": ["on", "in", "at the", "for"],
+              "question": "« English is ___ Monday and Friday. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Present simple et matières"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Demander et répondre sur les cours",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Be good at » = être doué / à l'aise en.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Traduction : « I am good at maths. »",
               "options": [
                 "Je suis fort en maths.",
                 "Je suis en cours de maths.",
                 "J'aime les maths.",
                 "Je fais maths."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Be good at » = être doué / à l'aise en."
+              "question": "Traduction : « I am good at maths. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ICT = Information and Communication Technology.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Quelle matière correspond à « ICT » ?",
               "options": [
                 "Informatique / numérique",
                 "Arts plastiques",
                 "Musique",
                 "Histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "ICT = Information and Communication Technology."
+              "question": "Quelle matière correspond à « ICT » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec she + adverbe : « is never late ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« She never ___ late for music. »",
               "options": ["is", "are", "am", "be"],
-              "correctAnswers": [0],
-              "explanation": "Avec she + adverbe : « is never late »."
+              "question": "« She never ___ late for music. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Thursday afternoon » = jeudi après-midi.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Lecture : « Science is on Thursday afternoon. »",
               "options": [
                 "Sciences le jeudi après-midi",
                 "Sciences le mardi matin",
                 "Sciences le jeudi matin",
                 "Sciences vendredi"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Thursday afternoon » = jeudi après-midi."
+              "question": "Lecture : « Science is on Thursday afternoon. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« When » demande le moment / le jour du cours.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Question : « ___ do you have geography? »",
               "options": ["When", "What", "Who", "Where"],
-              "correctAnswers": [0],
-              "explanation": "« When » demande le moment / le jour du cours."
+              "question": "Question : « ___ do you have geography? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Favourite subject » = matière préférée (singulier).",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Art is my favourite ___. »",
               "options": ["subject", "subjects", "subjecting", "subjec"],
-              "correctAnswers": [0],
-              "explanation": "« Favourite subject » = matière préférée (singulier)."
+              "question": "« Art is my favourite ___. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« School library » = bibliothèque du collège.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Traduction de « library » à l'école",
               "options": [
                 "Bibliothèque",
                 "Laboratoire",
                 "Salle des profs",
                 "Infirmerie"
               ],
-              "correctAnswers": [0],
-              "explanation": "« School library » = bibliothèque du collège."
+              "question": "Traduction de « library » à l'école",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sujet « they » → « have » au present simple.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« They ___ technology on Wednesday and Friday. »",
               "options": ["have", "has", "having", "are has"],
-              "correctAnswers": [0],
-              "explanation": "Sujet « they » → « have » au present simple."
+              "question": "« They ___ technology on Wednesday and Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les matières « French », « Spanish » s'écrivent avec une majuscule.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Quelles réponses anglaises nomment bien deux matières ?",
               "options": [
                 "French and Spanish",
                 "Frances and Spain",
                 "The french and spanish",
                 "Frenchs and Spanishes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les matières « French », « Spanish » s'écrivent avec une majuscule."
+              "question": "Quelles réponses anglaises nomment bien deux matières ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Demander et répondre sur les cours"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Lieux de l'école",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
-              "options": [
-                "History and Geography",
-                "Maths and Science",
-                "Histories and Geographys",
-                "The maths and a science"
-              ],
               "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
-            },
-            {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
+              "id": "q1",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
+              "id": "q2",
+              "options": [
+                "History and Geography",
+                "Maths and Science",
+                "Histories and Geographys",
+                "The maths and a science"
+              ],
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "PE = Physical Education.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Que signifie « PE » à l'école anglaise ?",
               "options": [
                 "Sport / éducation physique",
                 "Philosophie",
                 "Petite étude",
                 "Projet européen"
               ],
-              "correctAnswers": [0],
-              "explanation": "PE = Physical Education."
+              "question": "Que signifie « PE » à l'école anglaise ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « hate/love », nom de matière : « PE », « art ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« I hate ___ but I love art. »",
               "options": ["PE", "arting", "to art", "arts are"],
-              "correctAnswers": [0],
-              "explanation": "Après « hate/love », nom de matière : « PE », « art »."
+              "question": "« I hate ___ but I love art. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
               "options": [
                 "Mardi à dix heures",
                 "Mardi à dix heures et demie",
                 "Jeudi à dix heures",
                 "Mardi le matin sans heure précise"
               ],
-              "correctAnswers": [0],
-              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h."
+              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always ».",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
               "options": [
                 "is always",
                 "always is",
                 "is late always",
                 "always she is"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always »."
+              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« My friends » = they → « have ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Present simple : « My friends ___ French twice a week. »",
               "options": ["have", "has", "having", "are have"],
-              "correctAnswers": [0],
-              "explanation": "« My friends » = they → « have »."
+              "question": "Present simple : « My friends ___ French twice a week. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Do you like » avec you ; pas de -s après like avec do.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Question correcte sur une matière",
               "options": [
                 "Do you like science?",
                 "Does you like science?",
                 "Are you like science?",
                 "Do you likes science?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Do you like » avec you ; pas de -s après like avec do."
+              "question": "Question correcte sur une matière",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Canteen » = cantine scolaire.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Traduction de « canteen »",
               "options": [
                 "La cantine",
                 "La cour de récréation",
                 "Le bureau du principal",
                 "La bibliothèque"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Canteen » = cantine scolaire."
+              "question": "Traduction de « canteen »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« On Wednesday we ___ ICT and English. »",
-              "options": ["have", "has", "are having", "haves"],
               "correctAnswers": [0],
-              "explanation": "Emploi du temps habituel → present simple « have »."
+              "explanation": "Emploi du temps habituel → present simple « have ».",
+              "id": "q10",
+              "options": ["have", "has", "are having", "haves"],
+              "question": "« On Wednesday we ___ ICT and English. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lieux de l'école"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Décrire une semaine type",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Timetable » = emploi du temps des cours.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Sens de « timetable »",
               "options": [
                 "Emploi du temps",
                 "Tableau de notes",
                 "Liste de devoirs",
                 "Plan de la ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Timetable » = emploi du temps des cours."
+              "question": "Sens de « timetable »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les jours prennent une majuscule : Monday, Wednesday.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Quels jours sont écrits correctement en anglais ?",
               "options": [
                 "Monday and Wednesday",
                 "Munday and Wensday",
                 "monday and wednesday",
                 "The Monday and Wednesday"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les jours prennent une majuscule : Monday, Wednesday."
+              "question": "Quels jours sont écrits correctement en anglais ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pour les jours : préposition « on » → « on Monday ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« English is ___ Monday and Friday. »",
               "options": ["on", "in", "at the", "for"],
-              "correctAnswers": [0],
-              "explanation": "Pour les jours : préposition « on » → « on Monday »."
+              "question": "« English is ___ Monday and Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Be good at » = être doué / à l'aise en.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Traduction : « I am good at maths. »",
               "options": [
                 "Je suis fort en maths.",
                 "Je suis en cours de maths.",
                 "J'aime les maths.",
                 "Je fais maths."
               ],
-              "correctAnswers": [0],
-              "explanation": "« Be good at » = être doué / à l'aise en."
+              "question": "Traduction : « I am good at maths. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ICT = Information and Communication Technology.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Quelle matière correspond à « ICT » ?",
               "options": [
                 "Informatique / numérique",
                 "Arts plastiques",
                 "Musique",
                 "Histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "ICT = Information and Communication Technology."
+              "question": "Quelle matière correspond à « ICT » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec she + adverbe : « is never late ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« She never ___ late for music. »",
               "options": ["is", "are", "am", "be"],
-              "correctAnswers": [0],
-              "explanation": "Avec she + adverbe : « is never late »."
+              "question": "« She never ___ late for music. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Thursday afternoon » = jeudi après-midi.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Lecture : « Science is on Thursday afternoon. »",
               "options": [
                 "Sciences le jeudi après-midi",
                 "Sciences le mardi matin",
                 "Sciences le jeudi matin",
                 "Sciences vendredi"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Thursday afternoon » = jeudi après-midi."
+              "question": "Lecture : « Science is on Thursday afternoon. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« When » demande le moment / le jour du cours.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Question : « ___ do you have geography? »",
               "options": ["When", "What", "Who", "Where"],
-              "correctAnswers": [0],
-              "explanation": "« When » demande le moment / le jour du cours."
+              "question": "Question : « ___ do you have geography? »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Art is my favourite ___. »",
-              "options": ["subject", "subjects", "subjecting", "subjec"],
               "correctAnswers": [0],
-              "explanation": "« Favourite subject » = matière préférée (singulier)."
+              "explanation": "« Favourite subject » = matière préférée (singulier).",
+              "id": "q10",
+              "options": ["subject", "subjects", "subjecting", "subjec"],
+              "question": "« Art is my favourite ___. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire une semaine type"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision : matières et planning",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« School library » = bibliothèque du collège.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Traduction de « library » à l'école",
               "options": [
                 "Bibliothèque",
                 "Laboratoire",
                 "Salle des profs",
                 "Infirmerie"
               ],
-              "correctAnswers": [0],
-              "explanation": "« School library » = bibliothèque du collège."
+              "question": "Traduction de « library » à l'école",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sujet « they » → « have » au present simple.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« They ___ technology on Wednesday and Friday. »",
               "options": ["have", "has", "having", "are has"],
-              "correctAnswers": [0],
-              "explanation": "Sujet « they » → « have » au present simple."
+              "question": "« They ___ technology on Wednesday and Friday. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les matières « French », « Spanish » s'écrivent avec une majuscule.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Quelles réponses anglaises nomment bien deux matières ?",
               "options": [
                 "French and Spanish",
                 "Frances and Spain",
                 "The french and spanish",
                 "Frenchs and Spanishes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les matières « French », « Spanish » s'écrivent avec une majuscule."
+              "question": "Quelles réponses anglaises nomment bien deux matières ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Quelles matières sont des noms anglais corrects ?",
               "options": [
                 "History and Geography",
                 "Maths and Science",
                 "Histories and Geographys",
                 "The maths and a science"
               ],
-              "correctAnswers": [0],
-              "explanation": "« History », « Geography », « Maths », « Science » sont des matières courantes au collège."
+              "question": "Quelles matières sont des noms anglais corrects ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "PE = Physical Education.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Que signifie « PE » à l'école anglaise ?",
               "options": [
                 "Sport / éducation physique",
                 "Philosophie",
                 "Petite étude",
                 "Projet européen"
               ],
-              "correctAnswers": [0],
-              "explanation": "PE = Physical Education."
+              "question": "Que signifie « PE » à l'école anglaise ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après « hate/love », nom de matière : « PE », « art ».",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I hate ___ but I love art. »",
               "options": ["PE", "arting", "to art", "arts are"],
-              "correctAnswers": [0],
-              "explanation": "Après « hate/love », nom de matière : « PE », « art »."
+              "question": "« I hate ___ but I love art. »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
               "options": [
                 "Mardi à dix heures",
                 "Mardi à dix heures et demie",
                 "Jeudi à dix heures",
                 "Mardi le matin sans heure précise"
               ],
-              "correctAnswers": [0],
-              "explanation": "« On Tuesday at ten o'clock » = mardi à 10 h."
+              "question": "Lecture : « Music is on Tuesday at ten o'clock. » Quand a lieu musique ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always ».",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
               "options": [
                 "is always",
                 "always is",
                 "is late always",
                 "always she is"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'adverbe de fréquence se place souvent avant le verbe principal : « is always »."
+              "question": "Où place-t-on « always » : « She ___ late for class. » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Present simple : « My friends ___ French twice a week. »",
-              "options": ["have", "has", "having", "are have"],
               "correctAnswers": [0],
-              "explanation": "« My friends » = they → « have »."
+              "explanation": "« My friends » = they → « have ».",
+              "id": "q10",
+              "options": ["have", "has", "having", "are have"],
+              "question": "Present simple : « My friends ___ French twice a week. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision : matières et planning"
         }
-      ]
+      ],
+      "title": "Les matières et l'emploi du temps"
     }
-  ]
+  ],
+  "year": "5e"
 }

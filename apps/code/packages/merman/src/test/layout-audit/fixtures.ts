@@ -427,10 +427,10 @@ const stateFamilies = {
 } satisfies Record<string, (direction: StateDiagramDirection, profile: LabelProfile) => string>
 
 export const deploymentArchitectureSource = `flowchart LR
-    Client[MaiCode client]
+    Client[OpenCode client]
 
     subgraph CF[Cloudflare]
-      DNS[mai-officiel.vercel.app]
+      DNS[opencode.ai]
       Web[Console frontend Worker]
       Proxy[Console API proxy Worker]
       Infer[inference-next Worker]

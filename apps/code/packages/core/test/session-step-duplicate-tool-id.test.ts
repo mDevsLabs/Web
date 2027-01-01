@@ -1,5 +1,5 @@
 import { expect } from "bun:test"
-import { ai, AI, LanguageModel } from "@mdevs/mai-ai/effect"
+import { ai, AI } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
 import { Agent } from "@mdevs/mai-core/agent"
 import { Bus } from "@mdevs/mai-core/bus"
@@ -23,6 +23,7 @@ import { Cause, Effect, Exit, Layer } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
 import { eq } from "drizzle-orm"
 import { testEffect } from "./lib/effect"
+import { languageModel } from "../../ai/test/lib/model"
 
 const chunk = (delta: object, finish: string | null = null) => ({
   id: "chatcmpl-test",
@@ -59,7 +60,7 @@ const layers = (body: string) => {
 }
 
 const model = SessionRunnerModel.resolved(
-  LanguageModel.make({
+  languageModel({
     id: "test-model",
     provider: "test",
     api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),

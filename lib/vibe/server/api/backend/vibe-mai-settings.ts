@@ -1,8 +1,5 @@
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-mai-settings.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce module est désormais entièrement vérifié par TypeScript.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
@@ -10,7 +7,7 @@
  * (vibe-mai-settings.ts)
  * Quotas hebdomadaires, modulation de texte, catalogue des outils mAI et
  * mise à jour des outils activés (Paramètres → Outils mAI).
- * Scindé de vibe-mai.ts (limite de taille Val Town).
+ * Scindé de vibe-mai.ts (découpage modulaire historique).
  * ============================================================================
  */
 

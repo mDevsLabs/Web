@@ -79,7 +79,9 @@ export async function probeResult(info: Info, timeout = defaultEnsureTiming.requ
     }
   const serverInfo = decodeInfo(result.body)
   if (serverInfo === undefined) return { service: undefined, timedOut: false }
-  if (serverInfo.pid !== info.pid) return { service: undefined, timedOut: false }
+  // SEC-62 : /api/info renvoie pid: 0 pour ne pas divulguer le PID réel ;
+  // rejeter uniquement un PID positif divergent.
+  if (serverInfo.pid !== 0 && serverInfo.pid !== info.pid) return { service: undefined, timedOut: false }
   if (info.version !== undefined && serverInfo.version !== info.version) return { service: undefined, timedOut: false }
   return {
     service: {

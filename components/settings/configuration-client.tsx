@@ -56,7 +56,7 @@ type CommandPayloadForm = {
 const NAVIGATION_ROUTES = [
   { label: "Projets", value: "/projects" },
   { label: "Bibliothèque", value: "/library" },
-  { label: "Bots", value: "/agents" },
+  { label: "Modèles d'Agents", value: "/agents" },
   { label: "Compétences", value: "/skills" },
   { label: "Serveurs MCP", value: "/mcp" },
   { label: "Images", value: "/images" },
@@ -560,7 +560,7 @@ export function ConfigurationSection() {
                   className="text-xs font-semibold"
                   htmlFor="command-agent"
                 >
-                  Bot activé *
+                  Modèle d&apos;agent activé *
                 </Label>
                 <Select
                   onValueChange={(v) =>
@@ -571,7 +571,7 @@ export function ConfigurationSection() {
                   value={form.payload.agentId ?? ""}
                 >
                   <SelectTrigger id="command-agent">
-                    <SelectValue placeholder="Choisir un bot" />
+                    <SelectValue placeholder="Choisir un modèle d'agent" />
                   </SelectTrigger>
                   <SelectContent>
                     {agents.map((a) => (

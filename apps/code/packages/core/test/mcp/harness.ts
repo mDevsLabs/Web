@@ -148,7 +148,7 @@ const plugins = (config: boolean) =>
         )
       }),
     ),
-    deps: [Bus.node, Config.node, Mcp.node, Skill.node, Command.node, Location.node],
+    deps: [Bus.node, Config.node, Mcp.node, Skill.node, Command.node, Location.node, Global.node],
   })
 
 export interface Configuration {
@@ -256,7 +256,7 @@ const makeWorld = (options?: { readonly database?: string }) =>
                     App.layer(),
                     Layer.succeed(Bus.Service, bus),
                     Layer.succeed(Config.Service, Context.get(config, Config.Service)),
-                    Layer.succeed(Flag.Overrides, input.flags ?? "mcp_skills"),
+                    Layer.succeed(Flag.Overrides, input.flags),
                   ),
                 ),
               ),

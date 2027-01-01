@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { RouteSkeleton } from "@/components/common/route-skeleton";
 import { getMaiUser } from "@/lib/auth/session";
 import { getPluginInstallationsByUserId } from "@/lib/db/queries";
 import { getPluginManifest } from "@/lib/plugins/core/catalog";
@@ -10,13 +14,12 @@ export const metadata: Metadata = {
   title: "Plugin | mAI",
 };
 
-// Page dédiée d'un plugin (remplace la fenêtre contextuelle) : accessible
-// depuis la vignette d'un plugin installé sur la page Plugins.
-export default async function PluginDetailPage({
+async function PluginDetailContent({
   params,
 }: {
   params: Promise<{ pluginId: string }>;
 }) {
+  await io();
   const { pluginId } = await params;
   const [user, manifest] = await Promise.all([
     getMaiUser(),
@@ -40,6 +43,10 @@ export default async function PluginDetailPage({
     );
   }
 
+  if (pluginId !== manifest.id) {
+    redirect(`/tools/plugins/${manifest.id}`);
+  }
+
   let installed = false;
   let enabled = false;
   let installedVersion: string | null = null;
@@ -47,10 +54,16 @@ export default async function PluginDetailPage({
     const installations = await getPluginInstallationsByUserId({
       userId: user.id || user.email,
     });
-    const installation = installations.find((i) => i.pluginId === manifest.id);
-    installed = Boolean(installation);
-    enabled = installation?.isEnabled ?? false;
-    installedVersion = installation?.version ?? null;
+    const matched = installations.filter(
+      (i) =>
+        i.pluginId === manifest.id ||
+        getPluginManifest(i.pluginId)?.id === manifest.id
+    );
+    const primary =
+      matched.find((i) => i.pluginId === manifest.id) ?? matched[0];
+    installed = matched.length > 0;
+    enabled = matched.some((i) => i.isEnabled);
+    installedVersion = primary?.version ?? null;
   }
 
   return (
@@ -60,5 +73,19 @@ export default async function PluginDetailPage({
       installedVersion={installedVersion}
       manifest={manifest}
     />
+  );
+}
+
+// Page dédiée d'un plugin (remplace la fenêtre contextuelle) : accessible
+// depuis la vignette d'un plugin installé sur la page Plugins.
+export default function PluginDetailPage({
+  params,
+}: {
+  params: Promise<{ pluginId: string }>;
+}) {
+  return (
+    <Suspense fallback={<RouteSkeleton cards={2} />}>
+      <PluginDetailContent params={params} />
+    </Suspense>
   );
 }

@@ -24,7 +24,7 @@ export type ScopeFilter = "agent" | "all" | "global" | "project";
 export const SCOPE_FILTERS: { id: ScopeFilter; label: string }[] = [
   { id: "all", label: "Toutes les portées" },
   { id: "global", label: "Globales" },
-  { id: "agent", label: "Bots" },
+  { id: "agent", label: "Modèles d'Agents" },
   { id: "project", label: "Projets" },
 ];
 
@@ -57,7 +57,9 @@ export function matchesScopeFilter(
 
 export function scopeLabel(entry: MemoryEntry): string {
   if (entry.agentId) {
-    return entry.agentName ? `Bot: ${entry.agentName}` : "Bot";
+    return entry.agentName
+      ? `Modèle d'agent: ${entry.agentName}`
+      : "Modèle d'agent";
   }
   if (entry.projectId) {
     return entry.projectName ? `Projet: ${entry.projectName}` : "Projet";

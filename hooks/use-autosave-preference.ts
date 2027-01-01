@@ -14,7 +14,7 @@
  * réglage qui reviendra au prochain rechargement.
  */
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { toast } from "sonner";
 
 export type AutosaveOptions<P = Record<string, unknown>> = {
@@ -53,13 +53,18 @@ export type AutosaveOverride<P = Record<string, unknown>> = Partial<
 export function useAutosavePreference<P = Record<string, unknown>>(
   defaults: AutosaveOptions<P>
 ) {
+  // BUG-20 : stocke les options dans une ref afin que l'identité de `save`
+  // reste stable entre deux rendus et ne repousse jamais le debounce.
+  const defaultsRef = useRef(defaults);
+  defaultsRef.current = defaults;
+
   const save = useCallback(
     async (
       payload: P,
       rollback: () => void | Promise<void>,
       override: AutosaveOverride<P> = {}
     ): Promise<boolean> => {
-      const options = { ...defaults, ...override };
+      const options = { ...defaultsRef.current, ...override };
       try {
         if (options.write) {
           await options.write(payload);
@@ -101,7 +106,7 @@ export function useAutosavePreference<P = Record<string, unknown>>(
         return false;
       }
     },
-    [defaults]
+    []
   );
 
   return { save };

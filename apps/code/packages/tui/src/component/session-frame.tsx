@@ -6,7 +6,8 @@ import {
   type Renderable,
   type ScrollBoxRenderable,
 } from "@opentui/core"
-import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+import { useRenderer } from "@opentui/solid"
+import { useTerminalDimensions } from "../util/terminal-dimensions"
 import { batch, createEffect, createMemo, createResource, createSignal, on, onCleanup, Show } from "solid-js"
 import { useConfig } from "../config"
 import { useData } from "../context/data"
@@ -140,7 +141,8 @@ export function SessionFrame(props: { sessionID: string; verticalTabsWidth: numb
   const focusRightPane = () => {
     setActivePane("right")
     if (activePanel()) {
-      panelNode?.focus()
+      // Panels with their own input (such as /btw) focus it once interactive; don't steal focus back to the container.
+      if (!within(renderer.currentFocusedRenderable, panelNode)) panelNode?.focus()
       return
     }
     focusTerminal?.()

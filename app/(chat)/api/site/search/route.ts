@@ -26,12 +26,20 @@ export async function GET(req: NextRequest) {
 
   try {
     const results = searchSite(query, { limit, type });
-    return NextResponse.json({
-      count: results.length,
-      query,
-      results,
-      type,
-    });
+    return NextResponse.json(
+      {
+        count: results.length,
+        query,
+        results,
+        type,
+      },
+      {
+        headers: {
+          "Cache-Control":
+            "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
+        },
+      }
+    );
   } catch (err: any) {
     console.error("Erreur /api/search:", err);
     return NextResponse.json(

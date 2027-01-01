@@ -1,4 +1,4 @@
-/** Connection details for a local MaiCode service. */
+/** Connection details for a local mAI Code service. */
 export type Endpoint = {
   /** Base URL of the service. */
   readonly url: string
@@ -13,7 +13,7 @@ export type Endpoint = {
   }
 }
 
-/** Options used to discover the local MaiCode service. */
+/** Options used to discover the local mAI Code service. */
 export type DiscoverOptions = {
   /** Absolute registration file path. Defaults to the XDG state directory. */
   readonly file?: string
@@ -24,7 +24,7 @@ export type DiscoverOptions = {
 /** Reason ensuring the service requires a new process. */
 export type EnsureReason = "missing" | "version-mismatch"
 
-/** Options used to ensure the local MaiCode service is running. */
+/** Options used to ensure the local mAI Code service is running. */
 export type EnsureOptions = DiscoverOptions & {
   /** Service command and arguments. Defaults to `mai serve --service`. */
   readonly command?: ReadonlyArray<string>
@@ -34,7 +34,13 @@ export type EnsureOptions = DiscoverOptions & {
   readonly onStart?: (reason: EnsureReason, previousVersion?: string) => void
 }
 
-/** Options used to stop the local MaiCode service. */
+/** After SIGTERM, a service has this many milliseconds to tear down before it reports what is stuck and exits. */
+export const shutdownDeadline = 10_000
+
+/** Milliseconds a service then takes to flush its logs before it exits. */
+export const shutdownLogFlush = 1_500
+
+/** Options used to stop the local mAI Code service. */
 export type StopOptions = {
   /** Absolute registration file path. Defaults to the XDG state directory. */
   readonly file?: string
@@ -46,7 +52,7 @@ export type StopOptions = {
 export type Info = {
   /** Unique service instance identifier. */
   readonly id?: string
-  /** MaiCode version served by the process. */
+  /** mAI Code version served by the process. */
   readonly version?: string
   /** Base URL advertised by the service. */
   readonly url: string

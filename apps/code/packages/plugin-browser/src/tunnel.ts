@@ -34,49 +34,9 @@ export function make(policy?: EgressPolicy.AttachmentPolicy) {
       const id = crypto.randomUUID()
       dispatch({ type: "open.started", id })
       if (!policy) {
-        return yield* Effect.gen(function* () {
-          const { createConnection } = yield* Effect.promise(() => import("node:net"))
-          const socket = yield* Effect.try({
-            try: () => createConnection({ ...target, allowHalfOpen: true }),
-            catch: (cause) => (cause instanceof Error ? cause : new Error(String(cause))),
-          })
-          sockets.set(id, socket)
-          socket.on("error", (error) => dispatch({ type: "socket.errored", id, error }))
-          socket.once("close", () => dispatch({ type: "socket.closed", id }))
-          yield* Effect.callback<void, Error>((resume) => {
-            const connected = () => {
-              cleanup()
-              socket.setNoDelay(true)
-              resume(Effect.void)
-            }
-            const failed = (error: Error) => {
-              cleanup()
-              resume(Effect.fail(error))
-            }
-            const closed = () => failed(new Error("Browser tunnel closed while connecting."))
-            const cleanup = () => {
-              socket.off("connect", connected)
-              socket.off("error", failed)
-              socket.off("close", closed)
-            }
-            socket.once("connect", connected)
-            socket.once("error", failed)
-            socket.once("close", closed)
-            if (socket.destroyed) closed()
-            if (!socket.destroyed && !socket.connecting) connected()
-            return Effect.sync(cleanup)
-          }).pipe(
-            Effect.timeoutOrElse({
-              duration: "10 seconds",
-              orElse: () => Effect.fail(new Error("Browser tunnel target connection timed out.")),
-            }),
-          )
-          dispatch({ type: "open.connected", id })
-          // Disposal or `close(id)` can win the race with the connect.
-          if (!BrowserTunnelMachine.isOpen(state, id))
-            return yield* Effect.fail(new Error("Browser attachment is closed."))
-          return id
-        }).pipe(Effect.onError(() => Effect.sync(() => dispatch({ type: "open.failed", id }))))
+        // SEC-16 : fail-closed — jamais de connexion TCP brute sans politique egress anti-SSRF.
+        dispatch({ type: "open.failed", id })
+        return yield* Effect.fail(new EgressPolicy.EgressDeniedError("Politique de sortie réseau indisponible."))
       }
 
       const abort = new AbortController()

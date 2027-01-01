@@ -8,6 +8,7 @@ import { Command } from "@mdevs/mai-core/command"
 import { Config } from "@mdevs/mai-core/config"
 import { Credential } from "@mdevs/mai-core/credential"
 import { Database } from "@mdevs/mai-core/database/database"
+import { aiHttpClient } from "@mdevs/mai-core/effect/app-node-platform"
 import { Environment } from "@mdevs/mai-core/environment/index"
 import { FileAccess } from "@mdevs/mai-core/file-access"
 import { Flag } from "@mdevs/mai-core/flag"
@@ -33,11 +34,13 @@ import { ModelsDev } from "@mdevs/mai-core/models-dev"
 import { Npm } from "@mdevs/mai-util/npm"
 import { Plugin } from "@mdevs/mai-core/plugin"
 import { PluginHooks } from "@mdevs/mai-core/plugin/hooks"
+import { ProviderRefresh } from "@mdevs/mai-core/plugin/provider/refresh"
 import { Provider } from "@mdevs/mai-core/provider"
 import { PushList } from "@mdevs/mai-core/push/list"
 import { PushSender } from "@mdevs/mai-core/push/sender"
 import { Session } from "@mdevs/mai-core/session"
 import { SessionInbox } from "@mdevs/mai-core/session/inbox"
+import { SessionRunnerModel } from "@mdevs/mai-core/session/runner/model"
 import { SharedCache } from "@mdevs/mai-core/shared-cache"
 import { InstructionEntry } from "@mdevs/mai-core/session/instruction-entry"
 import { PersistentPty } from "@mdevs/mai-core/persistent-pty"
@@ -77,8 +80,10 @@ const generateLayer = Layer.succeed(
   Generate.Service,
   Generate.Service.of({
     text: () => Effect.succeed(""),
+    speech: () => Effect.die("unused"),
     image: () => Effect.die("unused"),
     decisions: () => Effect.die("unused"),
+    transcription: () => Effect.die("unused"),
     video: {
       start: () => Effect.die("unused"),
       status: () => Effect.die("unused"),
@@ -130,7 +135,9 @@ export const makePluginTestLayer = (
       Form.node,
       Generate.node,
       LayerNodePlatform.httpClient,
+      aiHttpClient,
       Plugin.node,
+      ProviderRefresh.node,
       Agent.node,
       Artifact.node,
       AISDK.node,
@@ -149,6 +156,7 @@ export const makePluginTestLayer = (
       Mcp.node,
       SessionInbox.node,
       Session.node,
+      SessionRunnerModel.node,
       SharedCache.node,
       InstructionEntry.node,
       PersistentPty.node,

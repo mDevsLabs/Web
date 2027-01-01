@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { errorResponse } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import {
   createOrRotatePublicChatShare,
   getChatPublicShareStatus,
   revokePublicChatShare,
 } from "@/lib/chat/public-share";
+import { getChatById } from "@/lib/db/queries";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const UUID_RE =
@@ -57,8 +59,23 @@ export async function POST(
   if (!session) {
     return unauthorizedResponse();
   }
+  const limited = await enforceApiRateLimit({
+    action: "chat_mutation",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
+  }
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {
+    return errorResponse("not_found", {
+      message: "Conversation introuvable.",
+      status: 404,
+    });
+  }
+  const existingChat = await getChatById({ id });
+  if (!existingChat || existingChat.mode === "may") {
     return errorResponse("not_found", {
       message: "Conversation introuvable.",
       status: 404,
@@ -96,6 +113,14 @@ export async function DELETE(
   const session = await requireUser();
   if (!session) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "chat_mutation",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
   }
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {

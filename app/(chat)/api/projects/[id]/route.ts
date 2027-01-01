@@ -1,9 +1,13 @@
 import { z } from "zod";
+import { readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   deleteProject,
   getProjectChats,
-  getProjectMembers,
+  getProjectMembersWithProfiles,
+  getProjectOwnerProfile,
+  getProjectPageCounts,
   updateProject,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
@@ -12,7 +16,6 @@ import {
   getProjectAccess,
   hasProjectManageAccess,
 } from "@/lib/projects/access";
-import { sanitizePublicOwnerId } from "@/lib/projects/owner-display";
 
 // customInstructions est borné par le forfait de l'utilisateur : le schéma
 // est construit après résolution de la session (voir PATCH).
@@ -53,17 +56,26 @@ export async function GET(
     ).toResponse();
   }
 
-  // Espace partagé : conversations de TOUS les membres (l'utilisateur ne peut
-  // modifier que les siennes — les routes de mutation revalident).
-  const chats = await getProjectChats({ projectId: id });
-  const members = await getProjectMembers({ projectId: id }).catch(() => []);
+  // Espace partagé : conversations, membres enrichis et nombre de pages.
+  const [chats, members, owner, pageCounts] = await Promise.all([
+    getProjectChats({ projectId: id }),
+    getProjectMembersWithProfiles({ projectId: id }).catch(() => []),
+    getProjectOwnerProfile({ ownerId: access.project.ownerId }),
+    getProjectPageCounts({ projectIds: [id] }).catch(() => new Map()),
+  ]);
 
   return Response.json({
+    currentUserId: userId,
     members: members.map((m) => ({
+      displayName: m.displayName,
+      id: m.id,
       joinedAt: m.joinedAt,
       role: m.role,
-      userId: sanitizePublicOwnerId(m.userId),
+      userId: m.userId,
+      username: m.username,
     })),
+    owner,
+    pageCount: pageCounts.get(id) ?? 0,
     project: {
       ...access.project,
       role: access.role,
@@ -101,8 +113,16 @@ export async function PATCH(
   }
 
   try {
-    const body = await request.json();
-    const parsed = buildPatchSchema(user.tier).parse(body);
+    const bodyResult = await readBoundedJsonBody(request, 512 * 1024);
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildPatchSchema(tierResult.tier).parse(body);
 
     const updated = await updateProject({
       color: parsed.color ?? undefined,
@@ -132,7 +152,7 @@ export async function PATCH(
     if (error instanceof z.ZodError) {
       return new ChatbotError("bad_request:api", error.message).toResponse();
     }
-    console.error("Update project error:", error);
+    console.error("Erreur de mise à jour du projet :", error);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }

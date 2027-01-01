@@ -1,2193 +1,2254 @@
 {
+  "flashcards": [
+    {
+      "answer": "vidit / amavit",
+      "hint": "Le parfait simple exprime une action achevée dans le passé, comme vidit ou amavit.",
+      "id": "5e-latin-05-fc-1",
+      "question": "Quelles formes sont au parfait simple (action passée terminée) ?"
+    },
+    {
+      "answer": "heri / heri vidit",
+      "hint": "Heri et une forme au parfait simple situent l'action dans le passé récent.",
+      "id": "5e-latin-05-fc-2",
+      "question": "Quels mots conviennent pour parler d'hier ?"
+    },
+    {
+      "answer": "il a vu / elle a aimé",
+      "hint": "Vidit et amavit se traduisent par un passé composé français.",
+      "id": "5e-latin-05-fc-3",
+      "question": "Choisis deux traductions possibles de formes au parfait simple."
+    },
+    {
+      "answer": "Heri / puer lusit",
+      "hint": "Heri + sujet + parfait racontent un fait passé.",
+      "id": "5e-latin-05-fc-4",
+      "question": "Quels éléments forment une phrase « hier » correcte ?"
+    }
+  ],
   "id": "5e-latin-05",
-  "year": "5e",
-  "subject": "latin",
-  "title": "Le passé en latin",
   "order": 5,
+  "subject": "latin",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Raconter hier » et « Marqueurs de temps »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Raconter hier",
+      "Unité 2 — Marqueurs de temps",
+      "Le parfait simple exprime une action achevée dans le passé, comme vidit ou amavit.",
+      "Heri et une forme au parfait simple situent l'action dans le passé récent.",
+      "Vidit et amavit se traduisent par un passé composé français."
+    ],
+    "summary": "Synthèse de Latin (5e) sur « Le passé en latin » : Raconter hier et Marqueurs de temps.",
+    "title": "Le passé en latin"
+  },
+  "title": "Le passé en latin",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Raconter hier",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont au parfait simple (action passée terminée) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Le parfait simple exprime une action achevée dans le passé, comme vidit ou amavit.",
+              "id": "q1",
               "options": ["vidit", "amo", "amavit", "lego"],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formes sont au parfait simple (action passée terminée) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie le mot latin heri ?",
+              "correctAnswers": [1],
               "explanation": "Heri correspond à « hier » en français.",
+              "id": "q2",
               "options": ["aujourd'hui", "hier", "demain", "maintenant"],
-              "correctAnswers": [1]
+              "question": "Que signifie le mot latin heri ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dans « Heri amicam vidit », que signifie vidit ?",
+              "correctAnswers": [1],
               "explanation": "Vidit est la 3e personne du singulier du parfait de videre : il/elle a vu.",
+              "id": "q3",
               "options": ["il voit", "il a vu", "il verra", "il voyait"],
-              "correctAnswers": [1]
+              "question": "Dans « Heri amicam vidit », que signifie vidit ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle phrase raconte correctement ce qui s'est passé hier ?",
+              "correctAnswers": [1],
               "explanation": "Heri + parfait simple situe l'action la veille.",
+              "id": "q4",
               "options": [
                 "Heri puer ludet",
                 "Heri puellam amavit",
                 "Cras amabit",
                 "Nunc legit"
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase raconte correctement ce qui s'est passé hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Amavit est le parfait de quel verbe ?",
+              "correctAnswers": [0],
               "explanation": "Amavit vient de amare, aimer.",
+              "id": "q5",
               "options": ["amare", "habere", "venire", "dicere"],
-              "correctAnswers": [0]
+              "question": "Amavit est le parfait de quel verbe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Il a entendu » au parfait simple de audire, c'est :",
+              "correctAnswers": [1],
               "explanation": "Le parfait de audire est audivit à la 3e personne du singulier.",
+              "id": "q6",
               "options": ["audit", "audivit", "audiet", "audiebat"],
-              "correctAnswers": [1]
+              "question": "« Il a entendu » au parfait simple de audire, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour dire « hier le garçon a couru », on met :",
+              "correctAnswers": [1],
               "explanation": "Heri marque la date ; cucurrit est le parfait de currere.",
+              "id": "q7",
               "options": [
                 "Heri puer currit",
                 "Heri puer cucurrit",
                 "Cras puer cucurrit",
                 "Heri puer curritur"
               ],
-              "correctAnswers": [1]
+              "question": "Pour dire « hier le garçon a couru », on met :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La terminaison -it en vidit indique surtout :",
+              "correctAnswers": [2],
               "explanation": "En parfait simple, -it est une terminaison fréquente à la 3e personne du singulier.",
+              "id": "q8",
               "options": [
                 "le futur",
                 "le présent",
                 "le passé achevé",
                 "l'infinitif"
               ],
-              "correctAnswers": [2]
+              "question": "La terminaison -it en vidit indique surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Venit au parfait signifie :",
+              "correctAnswers": [1],
               "explanation": "Venit peut être « il est venu » (parfait de venire).",
+              "id": "q9",
               "options": ["il vient", "il est venu", "il viendra", "il venait"],
-              "correctAnswers": [1]
+              "question": "Venit au parfait signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Heri magister discipulos laudavit signifie :",
+              "correctAnswers": [1],
               "explanation": "Laudavit est le parfait de laudare : a loué.",
+              "id": "q10",
               "options": [
                 "Hier le maître loue les élèves",
                 "Hier le maître a loué les élèves",
                 "Demain le maître louera",
                 "Le maître loue maintenant"
               ],
-              "correctAnswers": [1]
+              "question": "Heri magister discipulos laudavit signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots conviennent pour parler d'hier ?",
+              "correctAnswers": [0, 2],
               "explanation": "Heri et une forme au parfait simple situent l'action dans le passé récent.",
+              "id": "q1",
               "options": ["heri", "cras", "heri vidit", "hodie"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots conviennent pour parler d'hier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Dixit vient de dicere et signifie :",
+              "correctAnswers": [1],
               "explanation": "Dixit est le parfait de dicere : il/elle a dit.",
+              "id": "q2",
               "options": ["il dit", "il a dit", "il dira", "il disait"],
-              "correctAnswers": [1]
+              "question": "Dixit vient de dicere et signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Elle a aimé la rose » se dit :",
+              "correctAnswers": [1],
               "explanation": "Rosam est l'accusatif ; amavit est le parfait.",
+              "id": "q3",
               "options": [
                 "Rosam amat",
                 "Rosam amavit",
                 "Rosae amat",
                 "Rosam amabit"
               ],
-              "correctAnswers": [1]
+              "question": "« Elle a aimé la rose » se dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Heri sol non fulsit signifie :",
+              "correctAnswers": [1],
               "explanation": "Fulsit est le parfait de fulgere : briller.",
+              "id": "q4",
               "options": [
                 "Hier le soleil brille",
                 "Hier le soleil n'a pas brillé",
                 "Demain le soleil brillera",
                 "Le soleil brille"
               ],
-              "correctAnswers": [1]
+              "question": "Heri sol non fulsit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel verbe est au parfait ?",
+              "correctAnswers": [1],
               "explanation": "Scivit est le parfait de scire (savoir).",
+              "id": "q5",
               "options": ["scit", "scivit", "sciet", "sciebat"],
-              "correctAnswers": [1]
+              "question": "Quel verbe est au parfait ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour raconter une suite d'actions d'hier, on emploie surtout :",
+              "correctAnswers": [1],
               "explanation": "Le parfait simple enchaîne des faits passés terminés.",
+              "id": "q6",
               "options": [
                 "le présent",
                 "le parfait simple",
                 "l'infinitif seul",
                 "le futur"
               ],
-              "correctAnswers": [1]
+              "question": "Pour raconter une suite d'actions d'hier, on emploie surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Fecit signifie :",
+              "correctAnswers": [1],
               "explanation": "Fecit est le parfait de facere : a fait.",
+              "id": "q7",
               "options": ["il fait", "il a fait", "il fera", "il faisait"],
-              "correctAnswers": [1]
+              "question": "Fecit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Hier nous avons chanté » : heri + parfait de canere (3e pl.) donne :",
+              "correctAnswers": [1],
               "explanation": "Canere a le parfait cecinerunt à la 1re personne du pluriel on utilise souvent cecinimus en récit.",
+              "id": "q8",
               "options": [
                 "heri canimus",
                 "heri cecinimus",
                 "heri canemus",
                 "heri canebamus"
               ],
-              "correctAnswers": [1]
+              "question": "« Hier nous avons chanté » : heri + parfait de canere (3e pl.) donne :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Potuit est le parfait de :",
+              "correctAnswers": [0],
               "explanation": "Potuit vient de posse : a pu.",
+              "id": "q9",
               "options": ["posse", "ponere", "portare", "placere"],
-              "correctAnswers": [0]
+              "question": "Potuit est le parfait de :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Heri in silvam ivimus signifie :",
+              "correctAnswers": [1],
               "explanation": "Ivimus est le parfait de ire : nous sommes allés.",
+              "id": "q10",
               "options": [
                 "Hier nous allons en forêt",
                 "Hier nous sommes allés en forêt",
                 "Demain nous irons",
                 "Nous allons en forêt"
               ],
-              "correctAnswers": [1]
+              "question": "Heri in silvam ivimus signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis deux traductions possibles de formes au parfait simple.",
+              "correctAnswers": [0, 2],
               "explanation": "Vidit et amavit se traduisent par un passé composé français.",
+              "id": "q1",
               "options": ["il a vu", "il voit", "elle a aimé", "elle aime"],
-              "correctAnswers": [0, 2]
+              "question": "Choisis deux traductions possibles de formes au parfait simple.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Hodie's'oppose à heri et signifie :",
+              "correctAnswers": [1],
               "explanation": "Hodie = aujourd'hui, heri = hier.",
+              "id": "q2",
               "options": ["hier", "aujourd'hui", "demain", "autrefois"],
-              "correctAnswers": [1]
+              "question": "Hodie's'oppose à heri et signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Cepit (de capere) signifie :",
+              "correctAnswers": [1],
               "explanation": "Cepit est le parfait de capere : a pris.",
+              "id": "q3",
               "options": ["il prend", "il a pris", "il prendra", "il prenait"],
-              "correctAnswers": [1]
+              "question": "Cepit (de capere) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Heri pater cenam paravit : paravit signifie",
+              "correctAnswers": [1],
               "explanation": "Paravit vient de parare : a préparé.",
+              "id": "q4",
               "options": ["prépare", "a préparé", "préparera", "préparait"],
-              "correctAnswers": [1]
+              "question": "Heri pater cenam paravit : paravit signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle phrase est au passé achevé ?",
+              "correctAnswers": [1],
               "explanation": "Clamavit est le parfait de clamare.",
+              "id": "q5",
               "options": [
                 "Puella clamat",
                 "Puella clamavit",
                 "Puella clamabit",
                 "Puella clamabat"
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase est au passé achevé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Vit au parfait de videre, c'est :",
+              "correctAnswers": [1],
               "explanation": "La 3e personne du singulier du parfait est vidit.",
+              "id": "q6",
               "options": ["videt", "vidit", "videbit", "videbat"],
-              "correctAnswers": [1]
+              "question": "Vit au parfait de videre, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Heri multa verba audivimus signifie :",
+              "correctAnswers": [1],
               "explanation": "Audivimus : nous avons entendu.",
+              "id": "q7",
               "options": [
                 "Hier nous entendons beaucoup de mots",
                 "Hier nous avons entendu beaucoup de mots",
                 "Demain nous entendrons",
                 "Nous entendons"
               ],
-              "correctAnswers": [1]
+              "question": "Heri multa verba audivimus signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mansit (de manere) signifie :",
+              "correctAnswers": [1],
               "explanation": "Mansit : il/elle est resté(e).",
+              "id": "q8",
               "options": ["reste", "est resté", "restera", "restait"],
-              "correctAnswers": [1]
+              "question": "Mansit (de manere) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour dire qu'hier il a lu le livre :",
+              "correctAnswers": [0],
               "explanation": "Legit est le parfait de legere.",
+              "id": "q9",
               "options": [
                 "Heri librum legit",
                 "Heri librum legat",
                 "Cras librum legit",
                 "Heri librum legitur"
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire qu'hier il a lu le livre :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Amavisti est :",
+              "correctAnswers": [1],
               "explanation": "-isti marque la 2e personne du singulier du parfait : tu as aimé.",
+              "id": "q10",
               "options": [
                 "tu aimes",
                 "tu as aimé",
                 "il a aimé",
                 "vous avez aimé"
               ],
-              "correctAnswers": [1]
+              "question": "Amavisti est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments forment une phrase « hier » correcte ?",
+              "correctAnswers": [0, 2],
               "explanation": "Heri + sujet + parfait racontent un fait passé.",
+              "id": "q1",
               "options": ["Heri", "cras", "puer lusit", "nunc ludet"],
-              "correctAnswers": [0, 2]
+              "question": "Quels éléments forment une phrase « hier » correcte ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Lusit (de ludere) signifie :",
+              "correctAnswers": [1],
               "explanation": "Lusit : il/elle a joué.",
+              "id": "q2",
               "options": ["joue", "a joué", "jouera", "jouait"],
-              "correctAnswers": [1]
+              "question": "Lusit (de ludere) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Heri nox fuit longa : fuit est le parfait de",
+              "correctAnswers": [0],
               "explanation": "Fuit vient de esse : fut / a été.",
+              "id": "q3",
               "options": ["esse", "facere", "ferre", "fugere"],
-              "correctAnswers": [0]
+              "question": "Heri nox fuit longa : fuit est le parfait de",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Il a écrit » avec scribere :",
+              "correctAnswers": [1],
               "explanation": "Scribere → scripsit.",
+              "id": "q4",
               "options": ["scribit", "scripsit", "scribet", "scribebat"],
-              "correctAnswers": [1]
+              "question": "« Il a écrit » avec scribere :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri Romam venimus signifie :",
+              "correctAnswers": [1],
               "explanation": "Venimus : nous sommes venus.",
+              "id": "q5",
               "options": [
                 "Hier nous venons à Rome",
                 "Hier nous sommes venus à Rome",
                 "Demain à Rome",
                 "Nous venons"
               ],
-              "correctAnswers": [1]
+              "question": "Heri Romam venimus signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quelle forme n'est PAS au parfait ?",
+              "correctAnswers": [2],
               "explanation": "Amat est le présent de amare.",
+              "id": "q6",
               "options": ["amavit", "vidit", "amat", "audivit"],
-              "correctAnswers": [2]
+              "question": "Quelle forme n'est PAS au parfait ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Tenuit (de tenere) signifie :",
+              "correctAnswers": [1],
               "explanation": "Tenuit : a tenu.",
+              "id": "q7",
               "options": ["tient", "a tenu", "tiendra", "tenait"],
-              "correctAnswers": [1]
+              "question": "Tenuit (de tenere) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Heri cum amicis cenavi : cenavi signifie",
+              "correctAnswers": [1],
               "explanation": "Cenavi : j'ai dîné (parfait de cenare).",
+              "id": "q8",
               "options": ["je dîne", "j'ai dîné", "je dînerai", "je dînais"],
-              "correctAnswers": [1]
+              "question": "Heri cum amicis cenavi : cenavi signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Risit signifie :",
+              "correctAnswers": [1],
               "explanation": "Risit : il/elle a ri (ridere).",
+              "id": "q9",
               "options": ["rit", "a ri", "rira", "riait"],
-              "correctAnswers": [1]
+              "question": "Risit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Heri pluit : pluit est",
+              "correctAnswers": [0],
               "explanation": "Pluit : il a plu (même forme qu'un présent météo, ici avec heri = passé).",
+              "id": "q10",
               "options": [
                 "il pleut (hier : il a plu)",
                 "il pleuvra",
                 "il pleuvait",
                 "il ne pleut pas"
               ],
-              "correctAnswers": [0]
+              "question": "Heri pluit : pluit est",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Repère deux parfaits de verbes courants en 5e.",
+              "correctAnswers": [0, 2],
               "explanation": "Amavit et venit sont des parfaits fréquents.",
+              "id": "q1",
               "options": ["amavit", "amas", "venit", "venis"],
-              "correctAnswers": [0, 2]
+              "question": "Repère deux parfaits de verbes courants en 5e.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri uxor cenam coxit : coxit signifie",
+              "correctAnswers": [1],
               "explanation": "Coxit : a cuit (coquere).",
+              "id": "q2",
               "options": ["cuit", "a cuit", "cuira", "cuisait"],
-              "correctAnswers": [1]
+              "question": "Heri uxor cenam coxit : coxit signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dormivit signifie :",
+              "correctAnswers": [1],
               "explanation": "Dormivit : a dormi.",
+              "id": "q3",
               "options": ["dort", "a dormi", "dormira", "dormait"],
-              "correctAnswers": [1]
+              "question": "Dormivit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Tu as vu » au parfait :",
+              "correctAnswers": [1],
               "explanation": "2e pers. sg. de videre : vidisti.",
+              "id": "q4",
               "options": ["vidit", "vidisti", "vidimus", "vidistis"],
-              "correctAnswers": [1]
+              "question": "« Tu as vu » au parfait :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri litteras scripsisti signifie :",
+              "correctAnswers": [1],
               "explanation": "Scripsisti : tu as écrit.",
+              "id": "q5",
               "options": [
                 "Hier tu écris des lettres",
                 "Hier tu as écrit des lettres",
                 "Demain tu écriras",
                 "Tu écris"
               ],
-              "correctAnswers": [1]
+              "question": "Heri litteras scripsisti signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Misit (de mittere) signifie :",
+              "correctAnswers": [1],
               "explanation": "Misit : a envoyé.",
+              "id": "q6",
               "options": ["envoie", "a envoyé", "enverra", "envoyait"],
-              "correctAnswers": [1]
+              "question": "Misit (de mittere) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Heri puer pilam iecit : iecit signifie",
+              "correctAnswers": [1],
               "explanation": "Iecit : a lancé (iacere).",
+              "id": "q7",
               "options": ["lance", "a lancé", "lancera", "lançait"],
-              "correctAnswers": [1]
+              "question": "Heri puer pilam iecit : iecit signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot latin = « hier » ?",
+              "correctAnswers": [1],
               "explanation": "Heri est le marqueur de la veille.",
+              "id": "q8",
               "options": ["tum", "heri", "postridie", "nunc"],
-              "correctAnswers": [1]
+              "question": "Quel mot latin = « hier » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Stetit signifie :",
+              "correctAnswers": [1],
               "explanation": "Stetit : s'est tenu / est resté debout (stare).",
+              "id": "q9",
               "options": ["se tient", "s'est tenu", "se tiendra", "se tenait"],
-              "correctAnswers": [1]
+              "question": "Stetit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Heri fabulam narravi signifie :",
+              "correctAnswers": [1],
               "explanation": "Narravi : j'ai raconté.",
+              "id": "q10",
               "options": [
                 "Hier je raconte une fable",
                 "Hier j'ai raconté une fable",
                 "Demain je raconterai",
                 "Je raconte"
               ],
-              "correctAnswers": [1]
+              "question": "Heri fabulam narravi signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux réponses : sens du parfait simple.",
+              "correctAnswers": [0, 2],
               "explanation": "Il exprime une action passée terminée et un fait achevé.",
+              "id": "q1",
               "options": [
                 "action passée terminée",
                 "action en cours",
                 "fait achevé",
                 "action future"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux réponses : sens du parfait simple.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri luna claruit : claruit signifie",
+              "correctAnswers": [1],
               "explanation": "Claruit : a brillé / s'est éclairée (clarescere/clareo).",
+              "id": "q2",
               "options": ["brille", "a brillé", "brillera", "brillait"],
-              "correctAnswers": [1]
+              "question": "Heri luna claruit : claruit signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Habuit est le parfait de :",
+              "correctAnswers": [0],
               "explanation": "Habuit vient de habere : a eu.",
+              "id": "q3",
               "options": ["habere", "habitare", "hibernare", "haerere"],
-              "correctAnswers": [0]
+              "question": "Habuit est le parfait de :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Nous avons aimé » : parfait de amare, 1re pl. :",
+              "correctAnswers": [0],
               "explanation": "Amavimus : nous avons aimé.",
+              "id": "q4",
               "options": ["amavimus", "amavistis", "amavit", "amavisti"],
-              "correctAnswers": [0]
+              "question": "« Nous avons aimé » : parfait de amare, 1re pl. :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri frater me ad ludum duxit : duxit signifie",
+              "correctAnswers": [1],
               "explanation": "Duxit : a mené (ducere).",
+              "id": "q5",
               "options": ["mène", "a mené", "mènera", "menait"],
-              "correctAnswers": [1]
+              "question": "Heri frater me ad ludum duxit : duxit signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Cucurrit signifie :",
+              "correctAnswers": [1],
               "explanation": "Cucurrit : a couru (currere).",
+              "id": "q6",
               "options": ["court", "a couru", "courra", "courait"],
-              "correctAnswers": [1]
+              "question": "Cucurrit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Heri nihil feci signifie :",
+              "correctAnswers": [1],
               "explanation": "Feci : j'ai fait ; nihil = rien.",
+              "id": "q7",
               "options": [
                 "Hier je ne fais rien",
                 "Hier je n'ai rien fait",
                 "Demain je ferai",
                 "Je fais tout"
               ],
-              "correctAnswers": [1]
+              "question": "Heri nihil feci signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quis heri venit ? demande :",
+              "correctAnswers": [1],
               "explanation": "Venit au parfait : qui est venu hier ?",
+              "id": "q8",
               "options": [
                 "Qui vient hier ?",
                 "Qui est venu hier ?",
                 "Qui viendra ?",
                 "Qui venait ?"
               ],
-              "correctAnswers": [1]
+              "question": "Quis heri venit ? demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Petivit signifie :",
+              "correctAnswers": [1],
               "explanation": "Petivit : a demandé / cherché (petere).",
+              "id": "q9",
               "options": ["demande", "a demandé", "demandera", "demandait"],
-              "correctAnswers": [1]
+              "question": "Petivit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Heri multos libros legi : legi ici est",
+              "correctAnswers": [1],
               "explanation": "Legi : j'ai lu (parfait de legere).",
+              "id": "q10",
               "options": ["je lis", "j'ai lu", "je lirai", "je lisais"],
-              "correctAnswers": [1]
+              "question": "Heri multos libros legi : legi ici est",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases situent l'action à hier ?",
+              "correctAnswers": [0, 2],
               "explanation": "Heri en tête + parfait indique la veille.",
+              "id": "q1",
               "options": [
                 "Heri cantavit",
                 "Cras cantabit",
                 "Heri audivit",
                 "Nunc cantat"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases situent l'action à hier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Cantavit signifie :",
+              "correctAnswers": [1],
               "explanation": "Cantavit : a chanté.",
+              "id": "q2",
               "options": ["chante", "a chanté", "chantera", "chantait"],
-              "correctAnswers": [1]
+              "question": "Cantavit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Heri sero domum redii : redii signifie",
+              "correctAnswers": [1],
               "explanation": "Redii : je suis rentré (redire).",
+              "id": "q3",
               "options": [
                 "je rentre",
                 "je suis rentré",
                 "je rentrerai",
                 "je rentrais"
               ],
-              "correctAnswers": [1]
+              "question": "Heri sero domum redii : redii signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Vicit (de vincere) signifie :",
+              "correctAnswers": [1],
               "explanation": "Vicit : a vaincu.",
+              "id": "q4",
               "options": ["vainc", "a vaincu", "vaincra", "vaincait"],
-              "correctAnswers": [1]
+              "question": "Vicit (de vincere) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri pater mihi donum dedit : dedit signifie",
+              "correctAnswers": [1],
               "explanation": "Dedit : a donné (dare).",
+              "id": "q5",
               "options": ["donne", "a donné", "donnera", "donnait"],
-              "correctAnswers": [1]
+              "question": "Heri pater mihi donum dedit : dedit signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Il a entendu la voix » : vocem audivit signifie",
+              "correctAnswers": [1],
               "explanation": "Vocem = la voix (acc.) ; audivit = a entendu.",
+              "id": "q6",
               "options": [
                 "il entend la voix",
                 "il a entendu la voix",
                 "il entendra",
                 "—"
               ],
-              "correctAnswers": [1]
+              "question": "« Il a entendu la voix » : vocem audivit signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Heri sol ortus est : ortus est signifie",
+              "correctAnswers": [1],
               "explanation": "Ortus est : s'est levé (orior).",
+              "id": "q7",
               "options": ["se lève", "s'est levé", "se lèvera", "se levait"],
-              "correctAnswers": [1]
+              "question": "Heri sol ortus est : ortus est signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Tulit (de ferre) signifie souvent :",
+              "correctAnswers": [1],
               "explanation": "Tulit : a porté / a emmené.",
+              "id": "q8",
               "options": ["porte", "a porté", "emportera", "portait"],
-              "correctAnswers": [1]
+              "question": "Tulit (de ferre) signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Heri cum sorore lusi : lusi signifie",
+              "correctAnswers": [1],
               "explanation": "Lusi : j'ai joué (ludere).",
+              "id": "q9",
               "options": ["je joue", "j'ai joué", "je jouerai", "je jouais"],
-              "correctAnswers": [1]
+              "question": "Heri cum sorore lusi : lusi signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Amavit et vidit partagent :",
+              "correctAnswers": [1],
               "explanation": "Ce sont des formes du parfait simple à la 3e personne du singulier.",
+              "id": "q10",
               "options": [
                 "le présent",
                 "le parfait 3e sg.",
                 "le futur",
                 "l'impératif"
               ],
-              "correctAnswers": [1]
+              "question": "Amavit et vidit partagent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis deux verbes au parfait dans la liste.",
+              "correctAnswers": [0, 2],
               "explanation": "Dixit et scripsit sont au parfait simple.",
+              "id": "q1",
               "options": ["dixit", "dicit", "scripsit", "scribit"],
-              "correctAnswers": [0, 2]
+              "question": "Choisis deux verbes au parfait dans la liste.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri tempestas magna fuit : traduction",
+              "correctAnswers": [1],
               "explanation": "Fuit : il y a eu / c'était (passé).",
+              "id": "q2",
               "options": [
                 "Hier le temps est grand",
                 "Hier il y a eu une grande tempête",
                 "Demain tempête",
                 "Le temps est beau"
               ],
-              "correctAnswers": [1]
+              "question": "Heri tempestas magna fuit : traduction",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Fluxit (de fluere) signifie :",
+              "correctAnswers": [1],
               "explanation": "Fluxit : a coulé.",
+              "id": "q3",
               "options": ["coule", "a coulé", "coulera", "coulait"],
-              "correctAnswers": [1]
+              "question": "Fluxit (de fluere) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Heri aquam bibi : bibi signifie",
+              "correctAnswers": [1],
               "explanation": "Bibi : j'ai bu (bibere).",
+              "id": "q4",
               "options": ["je bois", "j'ai bu", "je boirai", "je buvais"],
-              "correctAnswers": [1]
+              "question": "Heri aquam bibi : bibi signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Elle a vu la lune » : lunam vidit",
+              "correctAnswers": [1],
               "explanation": "Vidit : a vu ; lunam = la lune.",
+              "id": "q5",
               "options": [
                 "elle voit la lune",
                 "elle a vu la lune",
                 "elle verra",
                 "—"
               ],
-              "correctAnswers": [1]
+              "question": "« Elle a vu la lune » : lunam vidit",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Heri pueri luserunt : luserunt signifie",
+              "correctAnswers": [1],
               "explanation": "Luserunt : ils ont joué (3e pl.).",
+              "id": "q6",
               "options": [
                 "ils jouent",
                 "ils ont joué",
                 "ils joueront",
                 "ils jouaient"
               ],
-              "correctAnswers": [1]
+              "question": "Heri pueri luserunt : luserunt signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Credidit signifie :",
+              "correctAnswers": [1],
               "explanation": "Credidit : a cru (credere).",
+              "id": "q7",
               "options": ["croit", "a cru", "croira", "croyait"],
-              "correctAnswers": [1]
+              "question": "Credidit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Heri veritatem dixi : dixi signifie",
+              "correctAnswers": [1],
               "explanation": "Dixi : j'ai dit (dicere).",
+              "id": "q8",
               "options": ["je dis", "j'ai dit", "je dirai", "je disais"],
-              "correctAnswers": [1]
+              "question": "Heri veritatem dixi : dixi signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Parfait de amare, 3e sg. :",
+              "correctAnswers": [1],
               "explanation": "Amavit : il/elle a aimé.",
+              "id": "q9",
               "options": ["amat", "amavit", "amabit", "amabat"],
-              "correctAnswers": [1]
+              "question": "Parfait de amare, 3e sg. :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Heri ad forum ivi signifie :",
+              "correctAnswers": [1],
               "explanation": "Ivi : je suis allé.",
+              "id": "q10",
               "options": [
                 "Hier je vais au forum",
                 "Hier je suis allé au forum",
                 "Demain au forum",
                 "Je vais"
               ],
-              "correctAnswers": [1]
+              "question": "Heri ad forum ivi signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots utiles pour un récit au passé (5e).",
+              "correctAnswers": [0, 2],
               "explanation": "Heri et tum servent à situer des faits passés (tum enchaîne).",
+              "id": "q1",
               "options": ["heri", "cras", "tum", "semper cras"],
-              "correctAnswers": [0, 2]
+              "question": "Deux mots utiles pour un récit au passé (5e).",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri puer pilam amisit : amisit signifie",
+              "correctAnswers": [1],
               "explanation": "Amisit : a perdu (amittere).",
+              "id": "q2",
               "options": ["perd", "a perdu", "perdra", "perdait"],
-              "correctAnswers": [1]
+              "question": "Heri puer pilam amisit : amisit signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Reppulit signifie :",
+              "correctAnswers": [1],
               "explanation": "Reppulit : a repoussé ( repellere).",
+              "id": "q3",
               "options": ["repousse", "a repoussé", "repoussera", "repoussait"],
-              "correctAnswers": [1]
+              "question": "Reppulit signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ils ont aimé » : amaverunt ou amavērunt, forme 3e pl. :",
+              "correctAnswers": [1],
               "explanation": "Amavērunt / amaverunt : ils ont aimé.",
+              "id": "q4",
               "options": ["amavimus", "amaverunt", "amavit", "amavisti"],
-              "correctAnswers": [1]
+              "question": "« Ils ont aimé » : amaverunt ou amavērunt, forme 3e pl. :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri nox fuit brevis signifie :",
+              "correctAnswers": [1],
               "explanation": "La nuit d'hier a été courte.",
+              "id": "q5",
               "options": [
                 "La nuit est courte",
                 "Hier la nuit a été courte",
                 "Demain nuit longue",
                 "La nuit sera brève"
               ],
-              "correctAnswers": [1]
+              "question": "Heri nox fuit brevis signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Sensit (de sentire) signifie :",
+              "correctAnswers": [1],
               "explanation": "Sensit : a senti / a perçu.",
+              "id": "q6",
               "options": ["sent", "a senti", "sentira", "sentait"],
-              "correctAnswers": [1]
+              "question": "Sensit (de sentire) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Heri magna gaudia habuimus : habuimus signifie",
+              "correctAnswers": [1],
               "explanation": "Habuimus : nous avons eu.",
+              "id": "q7",
               "options": [
                 "nous avons",
                 "nous avons eu",
                 "nous aurons",
                 "nous avions"
               ],
-              "correctAnswers": [1]
+              "question": "Heri magna gaudia habuimus : habuimus signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Parfait de videre, 1re sg. :",
+              "correctAnswers": [1],
               "explanation": "Vidi : j'ai vu.",
+              "id": "q8",
               "options": ["video", "vidi", "videbo", "videbam"],
-              "correctAnswers": [1]
+              "question": "Parfait de videre, 1re sg. :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Heri tu me vidisti : traduction",
+              "correctAnswers": [1],
               "explanation": "Vidisti : tu as vu.",
+              "id": "q9",
               "options": [
                 "Hier tu me vois",
                 "Hier tu m'as vu",
                 "Demain tu me verras",
                 "Tu me vois"
               ],
-              "correctAnswers": [1]
+              "question": "Heri tu me vidisti : traduction",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Clausit signifie :",
+              "correctAnswers": [1],
               "explanation": "Clausit : a fermé (claudere).",
+              "id": "q10",
               "options": ["ferme", "a fermé", "fermera", "fermait"],
-              "correctAnswers": [1]
+              "question": "Clausit signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour conclure un récit « hier », quels choix sont pertinents ?",
+              "correctAnswers": [0, 2],
               "explanation": "Heri + parfait simple ferment le récit au passé.",
+              "id": "q1",
               "options": [
                 "Heri omnia bene facta sunt",
                 "Cras ridebimus",
                 "Heri puella venit",
                 "Nunc paramus"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Pour conclure un récit « hier », quels choix sont pertinents ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Facta sunt (parfait de facere, 3e pl. neutre) signifie :",
+              "correctAnswers": [1],
               "explanation": "Facta sunt : ont été faits / se sont faits.",
+              "id": "q2",
               "options": [
                 "se font",
                 "ont été faits",
                 "se feront",
                 "se faisaient"
               ],
-              "correctAnswers": [1]
+              "question": "Facta sunt (parfait de facere, 3e pl. neutre) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Heri ad scholam tardus fui : fui signifie",
+              "correctAnswers": [1],
               "explanation": "Fui : j'ai été / je suis arrivé en étant (esse).",
+              "id": "q3",
               "options": [
                 "je suis",
                 "j'ai été / je fus",
                 "je serai",
                 "j'étais"
               ],
-              "correctAnswers": [1]
+              "question": "Heri ad scholam tardus fui : fui signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Omnia heri parata erant — avec heri, parata erant évoque :",
+              "correctAnswers": [0],
               "explanation": "Heri + imparfait : état dans le passé ; en 5e on retient surtout heri + parfait pour l'action.",
+              "id": "q4",
               "options": [
                 "hier tout était prêt",
                 "demain",
                 "aujourd'hui",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "Omnia heri parata erant — avec heri, parata erant évoque :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri pater fabulam legavit : legavit =",
+              "correctAnswers": [1],
               "explanation": "Legavit : a lu (parfait de legere, sens narratif).",
+              "id": "q5",
               "options": ["lit", "a lu", "lira", "lisait"],
-              "correctAnswers": [1]
+              "question": "Heri pater fabulam legavit : legavit =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Récapitulatif : vidit =",
+              "correctAnswers": [1],
               "explanation": "Vidit : il/elle a vu.",
+              "id": "q6",
               "options": ["voit", "a vu", "verra", "voyait"],
-              "correctAnswers": [1]
+              "question": "Récapitulatif : vidit =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Récapitulatif : amavit =",
+              "correctAnswers": [1],
               "explanation": "Amavit : il/elle a aimé.",
+              "id": "q7",
               "options": ["aime", "a aimé", "aimera", "aimait"],
-              "correctAnswers": [1]
+              "question": "Récapitulatif : amavit =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Heri significa en français :",
+              "correctAnswers": [0],
               "explanation": "Heri = hier.",
+              "id": "q8",
               "options": ["hier", "puis", "demain", "tôt"],
-              "correctAnswers": [0]
+              "question": "Heri significa en français :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Heri amici ad me venerunt : venerunt signifie",
+              "correctAnswers": [1],
               "explanation": "Venerunt : ils sont venus.",
+              "id": "q9",
               "options": [
                 "ils viennent",
                 "ils sont venus",
                 "ils viendront",
                 "ils venaient"
               ],
-              "correctAnswers": [1]
+              "question": "Heri amici ad me venerunt : venerunt signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quelle phrase résume le chapitre « raconter hier » ?",
+              "correctAnswers": [1],
               "explanation": "On combine heri et le parfait simple pour raconter.",
+              "id": "q10",
               "options": [
                 "Heri + présent",
                 "Heri + parfait simple",
                 "Cras + futur",
                 "Nunc + infinitif"
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase résume le chapitre « raconter hier » ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Raconter hier"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Marqueurs de temps",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des marqueurs de temps en latin (5e) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Tum, heri et postridie situent les événements dans le temps.",
+              "id": "q1",
               "options": ["tum", "rosa", "heri", "mensa"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots sont des marqueurs de temps en latin (5e) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Tum signifie le plus souvent :",
+              "correctAnswers": [1],
               "explanation": "Tum = alors / puis, pour enchaîner dans le passé.",
+              "id": "q2",
               "options": ["hier", "alors / puis", "demain", "jamais"],
-              "correctAnswers": [1]
+              "question": "Tum signifie le plus souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Postridie signifie :",
+              "correctAnswers": [1],
               "explanation": "Postridie = le lendemain / le jour d'après.",
+              "id": "q3",
               "options": [
                 "la veille",
                 "le lendemain",
                 "maintenant",
                 "autrefois"
               ],
-              "correctAnswers": [1]
+              "question": "Postridie signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Heri puer lusit, tum cenavit : tum introduit",
+              "correctAnswers": [1],
               "explanation": "Tum marque l'événement suivant dans le récit.",
+              "id": "q4",
               "options": [
                 "le même moment",
                 "un moment après",
                 "le futur lointain",
                 "le présent"
               ],
-              "correctAnswers": [1]
+              "question": "Heri puer lusit, tum cenavit : tum introduit",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Cras s'oppose à heri et signifie :",
+              "correctAnswers": [1],
               "explanation": "Cras = demain.",
+              "id": "q5",
               "options": ["hier", "demain", "puis", "tôt"],
-              "correctAnswers": [1]
+              "question": "Cras s'oppose à heri et signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Nunc signifie :",
+              "correctAnswers": [0],
               "explanation": "Nunc = maintenant.",
+              "id": "q6",
               "options": ["maintenant", "hier", "alors", "après"],
-              "correctAnswers": [0]
+              "question": "Nunc signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Heri … postridie enchaînés signifient :",
+              "correctAnswers": [0],
               "explanation": "Hier, puis le lendemain.",
+              "id": "q7",
               "options": [
                 "hier puis demain (le jour suivant)",
                 "maintenant puis hier",
                 "demain puis hier",
                 "—"
               ],
-              "correctAnswers": [0]
+              "question": "Heri … postridie enchaînés signifient :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Dans un récit passé, tum se traduit souvent par :",
+              "correctAnswers": [0],
               "explanation": "Tum enchaîne : « puis », « alors ».",
+              "id": "q8",
               "options": ["puis", "toujours", "bientôt", "hier"],
-              "correctAnswers": [0]
+              "question": "Dans un récit passé, tum se traduit souvent par :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quel marqueur place l'action après hier ?",
+              "correctAnswers": [1],
               "explanation": "Postridie = le jour d'après (par rapport à un jour donné).",
+              "id": "q9",
               "options": ["heri", "postridie", "nunc", "iam"],
-              "correctAnswers": [1]
+              "question": "Quel marqueur place l'action après hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Heri vidit, tum amavit : sens global",
+              "correctAnswers": [1],
               "explanation": "Il a vu hier, puis il a aimé (suite d'actions passées).",
+              "id": "q10",
               "options": [
                 "Il voit puis aime demain",
                 "Hier il a vu, puis il a aimé",
                 "Il aimera puis verra",
                 "Maintenant seulement"
               ],
-              "correctAnswers": [1]
+              "question": "Heri vidit, tum amavit : sens global",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux marqueurs qui ne signifient pas « demain ».",
+              "correctAnswers": [0, 2],
               "explanation": "Heri = hier ; tum = alors (pas demain).",
+              "id": "q1",
               "options": ["heri", "cras", "tum", "postridie"],
-              "correctAnswers": [0, 2]
+              "question": "Deux marqueurs qui ne signifient pas « demain ».",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Postridie venit : traduction probable",
+              "correctAnswers": [1],
               "explanation": "Il/elle est venu(e) le lendemain.",
+              "id": "q2",
               "options": [
                 "Il vient hier",
                 "Il est venu le lendemain",
                 "Il viendra demain matin",
                 "Il ne vient pas"
               ],
-              "correctAnswers": [1]
+              "question": "Postridie venit : traduction probable",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Tum puer clamavit : tum indique",
+              "correctAnswers": [1],
               "explanation": "Puis le garçon a crié.",
+              "id": "q3",
               "options": [
                 "avant tout",
                 "ensuite dans le récit",
                 "dans cent ans",
                 "au présent"
               ],
-              "correctAnswers": [1]
+              "question": "Tum puer clamavit : tum indique",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ordre logique : heri, puis le jour suivant =",
+              "correctAnswers": [1],
               "explanation": "Heri puis postridie.",
+              "id": "q4",
               "options": [
                 "heri … cras",
                 "heri … postridie",
                 "postridie … heri",
                 "nunc … heri"
               ],
-              "correctAnswers": [1]
+              "question": "Ordre logique : heri, puis le jour suivant =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Hodie et heri :",
+              "correctAnswers": [1],
               "explanation": "Hodie = aujourd'hui, heri = hier.",
+              "id": "q5",
               "options": [
                 "synonymes",
                 "jours consécutifs opposés au présent",
-                " deux futurs",
+                "deux futurs",
                 "infinitifs"
               ],
-              "correctAnswers": [1]
+              "question": "Hodie et heri :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Mane signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "Mane = le matin.",
+              "id": "q6",
               "options": ["le matin", "le soir", "la nuit", "le lendemain"],
-              "correctAnswers": [0]
+              "question": "Mane signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Vespere signifie :",
+              "correctAnswers": [1],
               "explanation": "Vespere = le soir.",
+              "id": "q7",
               "options": ["le matin", "le soir", "hier", "puis"],
-              "correctAnswers": [1]
+              "question": "Vespere signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Heri mane puer legit : traduction",
+              "correctAnswers": [1],
               "explanation": "Hier matin le garçon a lu.",
+              "id": "q8",
               "options": [
                 "Demain matin il lit",
                 "Hier matin le garçon a lu",
                 "Le soir il lira",
                 "Maintenant"
               ],
-              "correctAnswers": [1]
+              "question": "Heri mane puer legit : traduction",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Tum + parfait simple sert à",
+              "correctAnswers": [1],
               "explanation": "Enchaîner des actions passées terminées.",
+              "id": "q9",
               "options": [
                 "parler du futur",
                 "enchaîner le passé",
                 "négation",
                 "questions"
               ],
-              "correctAnswers": [1]
+              "question": "Tum + parfait simple sert à",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Postridie s'oppose à :",
+              "correctAnswers": [0],
               "explanation": "Postridie = lendemain ; pridie (hors programme 6e copié) = veille — ici praeheri/pridie non exigé ; postridie = après un jour.",
+              "id": "q10",
               "options": [
                 "le jour d'avant (heri dans une série)",
                 "le même instant",
                 "l'infinitif",
                 "la 1re personne"
               ],
-              "correctAnswers": [0]
+              "question": "Postridie s'oppose à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples marqueur + sens sont corrects ?",
+              "correctAnswers": [0, 2],
               "explanation": "Heri = hier ; postridie = lendemain (relativement).",
+              "id": "q1",
               "options": [
                 "heri / hier",
                 "tum / demain fixe",
                 "postridie / lendemain",
                 "cras / hier"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels couples marqueur + sens sont corrects ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri, tum, postridie dans un récit :",
+              "correctAnswers": [1],
               "explanation": "On situe hier, puis ensuite, puis le jour suivant.",
+              "id": "q2",
               "options": [
                 "présent uniquement",
                 "progression dans le temps passé",
                 "futur seul",
                 "génitif"
               ],
-              "correctAnswers": [1]
+              "question": "Heri, tum, postridie dans un récit :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Iam signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "Iam = déjà / maintenant (selon contexte).",
+              "id": "q3",
               "options": [
                 "déjà / maintenant (souvent)",
                 "hier",
                 "lendemain",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "Iam signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Heri puella cantavit; tum dormivit :",
+              "correctAnswers": [1],
               "explanation": "Hier elle a chanté, puis a dormi.",
+              "id": "q4",
               "options": [
                 "Elle chante puis dort demain",
                 "Hier chant puis sommeil ensuite",
                 "Futur seulement",
                 "Présent"
               ],
-              "correctAnswers": [1]
+              "question": "Heri puella cantavit; tum dormivit :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Postridie amici venerunt :",
+              "correctAnswers": [1],
               "explanation": "Les amis sont venus le lendemain.",
+              "id": "q5",
               "options": [
                 "Amis hier",
                 "Amis le lendemain",
                 "Amis maintenant",
                 "Amis jamais"
               ],
-              "correctAnswers": [1]
+              "question": "Postridie amici venerunt :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Tum et postridie diffèrent : tum =",
+              "correctAnswers": [0],
               "explanation": "Tum = alors dans l'enchaînement ; postridie = jour suivant.",
+              "id": "q6",
               "options": [
                 "alors dans le récit",
                 "toujours « hier »",
                 "accusatif",
                 "pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "Tum et postridie diffèrent : tum =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Nunc … heri dans une phrase correcte :",
+              "correctAnswers": [1],
               "explanation": "Ils ne se combinent pas logiquement pour un même instant unique.",
+              "id": "q7",
               "options": [
                 "toujours ensemble",
                 "marqueurs de temps différents (maintenant / hier)",
                 "identiques",
                 "verbes"
               ],
-              "correctAnswers": [1]
+              "question": "Nunc … heri dans une phrase correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Heri vespere cenavimus : vespere =",
+              "correctAnswers": [1],
               "explanation": "Hier soir nous avons dîné.",
+              "id": "q8",
               "options": ["hier matin", "hier soir", "demain", "puis"],
-              "correctAnswers": [1]
+              "question": "Heri vespere cenavimus : vespere =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Cras postridie n'est pas une expression usuelle ; cras seul =",
+              "correctAnswers": [0],
               "explanation": "Cras = demain.",
+              "id": "q9",
               "options": ["demain", "hier", "puis", "—"],
-              "correctAnswers": [0]
+              "question": "Cras postridie n'est pas une expression usuelle ; cras seul =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueur pour « puis il a vu » :",
+              "correctAnswers": [0],
               "explanation": "Tum vidit : puis il a vu.",
+              "id": "q10",
               "options": [
                 "tum vidit",
                 "heri cras",
                 "postridie nunc",
                 "rosa vidit"
               ],
-              "correctAnswers": [0]
+              "question": "Marqueur pour « puis il a vu » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Repère deux adverbes de temps latin.",
+              "correctAnswers": [0, 2],
               "explanation": "Nunc et heri situent le moment.",
+              "id": "q1",
               "options": ["nunc", "bonus", "heri", "parvus"],
-              "correctAnswers": [0, 2]
+              "question": "Repère deux adverbes de temps latin.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Saepe indique :",
+              "correctAnswers": [0],
               "explanation": "Saepe = souvent (fréquence, lié au temps).",
+              "id": "q2",
               "options": ["souvent", "hier", "une fois", "demain"],
-              "correctAnswers": [0]
+              "question": "Saepe indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Heri semel, tum bis : semel =",
+              "correctAnswers": [0],
               "explanation": "Semel = une fois.",
+              "id": "q3",
               "options": ["une fois", "deux fois", "hier", "puis"],
-              "correctAnswers": [0]
+              "question": "Heri semel, tum bis : semel =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Postridie sol claruit : moment",
+              "correctAnswers": [1],
               "explanation": "Le lendemain le soleil a brillé.",
+              "id": "q4",
               "options": ["hier", "le jour suivant", "maintenant", "jamais"],
-              "correctAnswers": [1]
+              "question": "Postridie sol claruit : moment",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Tum magister intravit : intravit est",
+              "correctAnswers": [1],
               "explanation": "Puis le maître est entré (parfait).",
+              "id": "q5",
               "options": ["présent", "parfait passé", "futur", "infinitif"],
-              "correctAnswers": [1]
+              "question": "Tum magister intravit : intravit est",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Heri = which French word?",
+              "correctAnswers": [0],
               "explanation": "Heri = hier.",
+              "id": "q6",
               "options": ["hier", "puis", "après-demain", "tôt"],
-              "correctAnswers": [0]
+              "question": "Heri = which French word?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Enchaînement : Heri ludit. Tum cenavit. Postridie abiit.",
+              "correctAnswers": [1],
               "explanation": "Hier jeu, puis dîner, lendemain il est parti.",
+              "id": "q7",
               "options": [
                 "tout au futur",
                 "trois moments différents dans le passé",
                 "présent seul",
                 "génitif"
               ],
-              "correctAnswers": [1]
+              "question": "Enchaînement : Heri ludit. Tum cenavit. Postridie abiit.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Diu signifie :",
+              "correctAnswers": [0],
               "explanation": "Diu = longtemps.",
+              "id": "q8",
               "options": ["longtemps", "brièvement", "hier", "lendemain"],
-              "correctAnswers": [0]
+              "question": "Diu signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Heri diu laboravi : traduction",
+              "correctAnswers": [1],
               "explanation": "Hier j'ai longtemps travaillé.",
+              "id": "q9",
               "options": [
                 "Demain je travaille",
                 "Hier j'ai longtemps travaillé",
                 "Je ne travaille pas",
                 "Puis je travaillerai"
               ],
-              "correctAnswers": [1]
+              "question": "Heri diu laboravi : traduction",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Tum se place plutôt :",
+              "correctAnswers": [1],
               "explanation": "Entre deux faits déjà racontés au passé.",
+              "id": "q10",
               "options": [
                 "avant le début",
                 "entre deux événements passés",
                 "après le futur",
                 "dans le vocatif"
               ],
-              "correctAnswers": [1]
+              "question": "Tum se place plutôt :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux traductions correctes de postridie et tum.",
+              "correctAnswers": [0, 2],
               "explanation": "Postridie = lendemain ; tum = puis / alors.",
+              "id": "q1",
               "options": ["le lendemain", "la table", "puis", "le garçon"],
-              "correctAnswers": [0, 2]
+              "question": "Deux traductions correctes de postridie et tum.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri nix cecidit, postridie sol shone : postridie",
+              "correctAnswers": [1],
               "explanation": "Neige hier, soleil le lendemain.",
+              "id": "q2",
               "options": [
                 "même jour",
                 "jour suivant",
                 "hier encore",
                 "futur lointain"
               ],
-              "correctAnswers": [1]
+              "question": "Heri nix cecidit, postridie sol shone : postridie",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ante signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "Ante = avant.",
+              "id": "q3",
               "options": ["avant", "après", "hier", "puis"],
-              "correctAnswers": [0]
+              "question": "Ante signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Post signifie :",
+              "correctAnswers": [0],
               "explanation": "Post = après.",
+              "id": "q4",
               "options": ["après", "avant", "hier", "matin"],
-              "correctAnswers": [0]
+              "question": "Post signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri ante cenam ambulavit : traduction",
+              "correctAnswers": [1],
               "explanation": "Hier avant le dîner il/elle a marché.",
+              "id": "q5",
               "options": [
                 "Après le dîner demain",
                 "Hier avant le dîner il a marché",
                 "Maintenant",
                 "Il marche"
               ],
-              "correctAnswers": [1]
+              "question": "Heri ante cenam ambulavit : traduction",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Tum post cenam narravit :",
+              "correctAnswers": [1],
               "explanation": "Puis après le dîner il/elle a raconté.",
+              "id": "q6",
               "options": [
                 "Avant le repas",
                 "Ensuite après le repas",
                 "Demain matin",
                 "Jamais"
               ],
-              "correctAnswers": [1]
+              "question": "Tum post cenam narravit :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel mot marque « hier » ?",
+              "correctAnswers": [1],
               "explanation": "Heri.",
+              "id": "q7",
               "options": ["tum", "heri", "post", "mox"],
-              "correctAnswers": [1]
+              "question": "Quel mot marque « hier » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mox signifie :",
+              "correctAnswers": [0],
               "explanation": "Mox = bientôt / sous peu.",
+              "id": "q8",
               "options": ["bientôt", "hier", "lendemain", "souvent"],
-              "correctAnswers": [0]
+              "question": "Mox signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Heri puer fessus fuit; postridie iterum lusit :",
+              "correctAnswers": [1],
               "explanation": "Hier fatigué, lendemain il a rejoué.",
+              "id": "q9",
               "options": [
                 "même jour",
                 "lendemain il a de nouveau joué",
                 "futur",
                 "présent"
               ],
-              "correctAnswers": [1]
+              "question": "Heri puer fessus fuit; postridie iterum lusit :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Tum + verbe au parfait =",
+              "correctAnswers": [0],
               "explanation": "Puis [action passée terminée].",
+              "id": "q10",
               "options": [
                 "puis + passé achevé",
                 "demain + présent",
                 "hier + futur",
                 "négation"
               ],
-              "correctAnswers": [0]
+              "question": "Tum + verbe au parfait =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Marqueurs opposés heri / cras : choisis les bons sens.",
+              "correctAnswers": [0, 2],
               "explanation": "Heri = hier ; cras = demain.",
+              "id": "q1",
               "options": [
                 "heri = hier",
                 "heri = demain",
                 "cras = demain",
                 "cras = hier"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Marqueurs opposés heri / cras : choisis les bons sens.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Interdum signifie :",
+              "correctAnswers": [0],
               "explanation": "Interdum = parfois.",
+              "id": "q2",
               "options": ["parfois", "hier", "toujours", "lendemain"],
-              "correctAnswers": [0]
+              "question": "Interdum signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Heri interdum pluit, tum claruit :",
+              "correctAnswers": [1],
               "explanation": "Hier il a parfois plu, puis il a fait clair.",
+              "id": "q3",
               "options": [
                 "Futur",
                 "Hier pluie parfois puis éclaircie",
                 "Présent",
                 "Infinitif"
               ],
-              "correctAnswers": [1]
+              "question": "Heri interdum pluit, tum claruit :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Postridie quid fiet ? avec fiet (futur) pose :",
+              "correctAnswers": [1],
               "explanation": "Que se passera-t-il le lendemain ? (marqueur + futur).",
+              "id": "q4",
               "options": [
                 "Hier",
                 "Lendemain (question au futur)",
                 "Maintenant",
                 "Passé"
               ],
-              "correctAnswers": [1]
+              "question": "Postridie quid fiet ? avec fiet (futur) pose :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri tum postridie : le plus long récit utilise",
+              "correctAnswers": [1],
               "explanation": "Plusieurs repères temporels pour ordonner les faits.",
+              "id": "q5",
               "options": [
                 "un seul marqueur",
                 "plusieurs marqueurs",
                 "aucun verbe",
                 "accusatif seul"
               ],
-              "correctAnswers": [1]
+              "question": "Heri tum postridie : le plus long récit utilise",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Primo signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "Primo = d'abord.",
+              "id": "q6",
               "options": ["d'abord", "enfin", "hier", "lendemain"],
-              "correctAnswers": [0]
+              "question": "Primo signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Heri primo ambulavit, tum cenavit :",
+              "correctAnswers": [1],
               "explanation": "Hier d'abord marche, puis dîner.",
+              "id": "q7",
               "options": [
                 "Demain",
                 "Hier d'abord puis ensuite",
                 "Présent",
                 "Génitif"
               ],
-              "correctAnswers": [1]
+              "question": "Heri primo ambulavit, tum cenavit :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Denique signifie :",
+              "correctAnswers": [0],
               "explanation": "Denique = enfin.",
+              "id": "q8",
               "options": ["enfin", "hier", "bientôt", "souvent"],
-              "correctAnswers": [0]
+              "question": "Denique signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Tum denique domum rediit :",
+              "correctAnswers": [1],
               "explanation": "Puis enfin il/elle est rentré(e) chez lui.",
+              "id": "q9",
               "options": [
                 "D'abord",
                 "Puis enfin rentrée",
                 "Demain",
                 "Hier matin seulement"
               ],
-              "correctAnswers": [1]
+              "question": "Tum denique domum rediit :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Postridie = traduction la plus proche en 5e :",
+              "correctAnswers": [0],
               "explanation": "Le lendemain (du jour dont on parle).",
+              "id": "q10",
               "options": [
                 "le lendemain",
                 "hier soir",
                 "maintenant",
                 "avant-hier"
               ],
-              "correctAnswers": [0]
+              "question": "Postridie = traduction la plus proche en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots enchaînent un récit (5e) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Tum et denique ordonnent les étapes.",
+              "id": "q1",
               "options": ["tum", "rosa", "denique", "luna"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots enchaînent un récit (5e) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri labor tum otium : otium =",
+              "correctAnswers": [0],
               "explanation": "Travail hier, puis loisir.",
+              "id": "q2",
               "options": ["loisir", "guerre", "hier", "lendemain"],
-              "correctAnswers": [0]
+              "question": "Heri labor tum otium : otium =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Cotidie signifie :",
+              "correctAnswers": [0],
               "explanation": "Cotidie = chaque jour.",
+              "id": "q3",
               "options": ["chaque jour", "hier seul", "lendemain", "jamais"],
-              "correctAnswers": [0]
+              "question": "Cotidie signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Heri non venit; postridie venit :",
+              "correctAnswers": [1],
               "explanation": "Pas venu hier, venu le lendemain.",
+              "id": "q4",
               "options": [
                 "Même jour",
                 "Hier non, lendemain oui",
                 "Futur",
                 "Présent"
               ],
-              "correctAnswers": [1]
+              "question": "Heri non venit; postridie venit :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Tum subito clamavit : subito =",
+              "correctAnswers": [0],
               "explanation": "Puis soudain il/elle a crié.",
+              "id": "q5",
               "options": ["soudain", "lentement", "hier", "après-demain"],
-              "correctAnswers": [0]
+              "question": "Tum subito clamavit : subito =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Nondum signifie :",
+              "correctAnswers": [0],
               "explanation": "Nondum = pas encore.",
+              "id": "q6",
               "options": ["pas encore", "déjà", "hier", "puis"],
-              "correctAnswers": [0]
+              "question": "Nondum signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Heri nondum paratus fuit; tum paravit :",
+              "correctAnswers": [1],
               "explanation": "Hier pas encore prêt, puis il a préparé.",
+              "id": "q7",
               "options": [
                 "Toujours prêt",
                 "Pas encore prêt puis action",
                 "Demain",
                 "Infinitif"
               ],
-              "correctAnswers": [1]
+              "question": "Heri nondum paratus fuit; tum paravit :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Iam tum … exprime souvent :",
+              "correctAnswers": [0],
               "explanation": "Déjà alors (emphaze temporelle).",
+              "id": "q8",
               "options": [
                 "déjà à ce moment-là",
                 "demain",
                 "hier seul",
                 "accusatif"
               ],
-              "correctAnswers": [0]
+              "question": "Iam tum … exprime souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Heri iam sero fuit : traduction",
+              "correctAnswers": [1],
               "explanation": "Hier il était déjà tard.",
+              "id": "q9",
               "options": [
                 "Demain tôt",
                 "Hier il était déjà tard",
                 "Maintenant",
                 "Puis"
               ],
-              "correctAnswers": [1]
+              "question": "Heri iam sero fuit : traduction",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Postridie mane =",
+              "correctAnswers": [1],
               "explanation": "Le lendemain matin.",
+              "id": "q10",
               "options": ["hier soir", "lendemain matin", "maintenant", "puis"],
-              "correctAnswers": [1]
+              "question": "Postridie mane =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux expressions avec heri correctes.",
+              "correctAnswers": [0, 2],
               "explanation": "Heri mane / heri vespere précisent le moment de la veille.",
+              "id": "q1",
               "options": [
                 "heri mane",
                 "heri cras",
                 "heri vespere",
                 "heri postridie"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux expressions avec heri correctes.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Simul signifie parfois :",
+              "correctAnswers": [0],
               "explanation": "Simul = en même temps.",
+              "id": "q2",
               "options": ["en même temps", "hier", "lendemain", "après tout"],
-              "correctAnswers": [0]
+              "question": "Simul signifie parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Heri puer et puella simul luserunt :",
+              "correctAnswers": [1],
               "explanation": "Hier garçon et fille ont joué en même temps.",
+              "id": "q3",
               "options": [
                 "Demain",
                 "Hier ensemble au même moment",
                 "Puis séparément",
                 "Futur"
               ],
-              "correctAnswers": [1]
+              "question": "Heri puer et puella simul luserunt :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Tum post pugnam quietus fuit : post =",
+              "correctAnswers": [1],
               "explanation": "Puis après le combat il/elle a été calme.",
+              "id": "q4",
               "options": ["avant", "après", "hier", "dans"],
-              "correctAnswers": [1]
+              "question": "Tum post pugnam quietus fuit : post =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri ante meridiem : traduction",
+              "correctAnswers": [1],
               "explanation": "Hier avant midi.",
+              "id": "q5",
               "options": [
                 "Hier après midi",
                 "Hier avant midi",
                 "Demain",
                 "Puis"
               ],
-              "correctAnswers": [1]
+              "question": "Heri ante meridiem : traduction",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Post meridiem heri :",
+              "correctAnswers": [0],
               "explanation": "Hier après midi.",
+              "id": "q6",
               "options": [
                 "Hier après midi",
                 "Lendemain matin",
                 "Futur",
                 "Présent"
               ],
-              "correctAnswers": [0]
+              "question": "Post meridiem heri :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel triplet ordonne le temps ?",
+              "correctAnswers": [1],
               "explanation": "Heri → tum → postridie.",
+              "id": "q7",
               "options": [
                 "cras, heri, nunc",
                 "heri, tum, postridie",
                 "rosa, amat, videt",
                 "—"
               ],
-              "correctAnswers": [1]
+              "question": "Quel triplet ordonne le temps ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Olim signifie :",
+              "correctAnswers": [0],
               "explanation": "Olim = autrefois / jadis.",
+              "id": "q8",
               "options": ["autrefois", "demain", "hier", "puis"],
-              "correctAnswers": [0]
+              "question": "Olim signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Heri recente, olim longinquo : heri =",
+              "correctAnswers": [0],
               "explanation": "Hier (passé proche) vs jadis (lointain).",
+              "id": "q9",
               "options": ["passé proche", "futur", "présent", "accusatif"],
-              "correctAnswers": [0]
+              "question": "Heri recente, olim longinquo : heri =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Postridie iter fecit : iter fecit =",
+              "correctAnswers": [1],
               "explanation": "Le lendemain il/elle a fait route / a voyagé.",
+              "id": "q10",
               "options": [
                 "voyage hier",
                 "lendemain a voyagé",
                 "voyage maintenant",
                 "futur"
               ],
-              "correctAnswers": [1]
+              "question": "Postridie iter fecit : iter fecit =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sens de tum et cras :",
+              "correctAnswers": [0, 2],
               "explanation": "Tum = puis ; cras = demain.",
+              "id": "q1",
               "options": [
                 "tum = puis",
                 "tum = hier",
                 "cras = demain",
                 "cras = hier"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Sens de tum et cras :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri tres horas studuit; tum lusit :",
+              "correctAnswers": [1],
               "explanation": "Hier trois heures d'étude, puis jeu.",
+              "id": "q2",
               "options": [
                 "Futur",
                 "Hier étude puis jeu",
                 "Présent",
                 "Lendemain"
               ],
-              "correctAnswers": [1]
+              "question": "Heri tres horas studuit; tum lusit :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Postridie eadem fecit : eadem =",
+              "correctAnswers": [0],
               "explanation": "Lendemain il/elle a fait la même chose.",
+              "id": "q3",
               "options": ["la même chose", "autre chose", "hier", "jamais"],
-              "correctAnswers": [0]
+              "question": "Postridie eadem fecit : eadem =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Tum atque postridie : atque =",
+              "correctAnswers": [0],
               "explanation": "Et / ainsi — enchaînement (tum … et le lendemain).",
+              "id": "q4",
               "options": ["et", "sans", "hier", "contre"],
-              "correctAnswers": [0]
+              "question": "Tum atque postridie : atque =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri pluit; postridie ventus fuit :",
+              "correctAnswers": [1],
               "explanation": "Pluie hier, vent le lendemain.",
+              "id": "q5",
               "options": [
                 "Même temps",
                 "Deux jours différents",
                 "Présent",
                 "Infinitif seul"
               ],
-              "correctAnswers": [1]
+              "question": "Heri pluit; postridie ventus fuit :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Rursus signifie :",
+              "correctAnswers": [0],
               "explanation": "Rursus = de nouveau.",
+              "id": "q6",
               "options": [
                 "de nouveau",
                 "hier",
                 "puis une seule fois",
                 "demain"
               ],
-              "correctAnswers": [0]
+              "question": "Rursus signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Postridie rursus venit :",
+              "correctAnswers": [1],
               "explanation": "Le lendemain il/elle est revenu(e) de nouveau.",
+              "id": "q7",
               "options": ["Hier", "Lendemain encore", "Jamais", "Présent"],
-              "correctAnswers": [1]
+              "question": "Postridie rursus venit :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Heri tum postridie in fabula : rôle des mots",
+              "correctAnswers": [1],
               "explanation": "Ils structurent le déroulement du récit.",
+              "id": "q8",
               "options": [
                 "couleurs",
                 "structure temporelle",
                 "cas grammatical seul",
                 "pluriel"
               ],
-              "correctAnswers": [1]
+              "question": "Heri tum postridie in fabula : rôle des mots",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Nunc heri cras : nunc =",
+              "correctAnswers": [0],
               "explanation": "Nunc = maintenant (axe du présent).",
+              "id": "q9",
               "options": ["maintenant", "hier", "demain", "puis"],
-              "correctAnswers": [0]
+              "question": "Nunc heri cras : nunc =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Meilleure définition de marqueur de temps :",
+              "correctAnswers": [0],
               "explanation": "Mot qui situe l'action dans le temps.",
+              "id": "q10",
               "options": [
                 "mot qui situe l'action dans le temps",
                 "terminaison verbale",
                 "cas du nom",
-                " préposition seule"
+                "préposition seule"
               ],
-              "correctAnswers": [0]
+              "question": "Meilleure définition de marqueur de temps :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Révision : deux marqueurs + parfait (5e).",
+              "correctAnswers": [0, 2],
               "explanation": "Heri + vidit ; tum + amavit enchaînent le passé.",
+              "id": "q1",
               "options": [
                 "heri vidit",
                 "cras amat",
                 "tum amavit",
                 "nunc videt"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Révision : deux marqueurs + parfait (5e).",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Heri, tum, postridie : ordre narratif type",
+              "correctAnswers": [1],
               "explanation": "Veille → puis → jour suivant.",
+              "id": "q2",
               "options": [
                 "futur → présent",
                 "hier → puis → lendemain",
                 "accusatif → génitif",
                 "verbe seul"
               ],
-              "correctAnswers": [1]
+              "question": "Heri, tum, postridie : ordre narratif type",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Postridie =",
+              "correctAnswers": [0],
               "explanation": "Le lendemain.",
+              "id": "q3",
               "options": ["le lendemain", "hier", "alors", "maintenant"],
-              "correctAnswers": [0]
+              "question": "Postridie =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Tum =",
+              "correctAnswers": [0],
               "explanation": "Alors / puis.",
+              "id": "q4",
               "options": ["alors / puis", "hier", "demain", "souvent"],
-              "correctAnswers": [0]
+              "question": "Tum =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Heri puer librum legit, tum somnum cepit, postridie narravit : étapes",
+              "correctAnswers": [1],
               "explanation": "Lecture hier, puis sommeil, récit le lendemain.",
+              "id": "q5",
               "options": [
                 "une seule action",
                 "trois moments",
                 "futur",
                 "présent"
               ],
-              "correctAnswers": [1]
+              "question": "Heri puer librum legit, tum somnum cepit, postridie narravit : étapes",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Avec heri, le verbe est le plus souvent :",
+              "correctAnswers": [0],
               "explanation": "Parfait simple pour action passée terminée.",
+              "id": "q6",
               "options": [
                 "parfait simple",
                 "futur seul",
                 "infinitif",
                 "impératif"
               ],
-              "correctAnswers": [0]
+              "question": "Avec heri, le verbe est le plus souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Vidit après tum : tum vidit =",
+              "correctAnswers": [0],
               "explanation": "Puis il/elle a vu.",
+              "id": "q7",
               "options": [
                 "puis il a vu",
                 "hier il voit",
                 "demain il verra",
                 "il voit"
               ],
-              "correctAnswers": [0]
+              "question": "Vidit après tum : tum vidit =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Amavit après heri : heri amavit =",
+              "correctAnswers": [0],
               "explanation": "Hier il/elle a aimé.",
+              "id": "q8",
               "options": ["hier il a aimé", "demain", "maintenant", "il aime"],
-              "correctAnswers": [0]
+              "question": "Amavit après heri : heri amavit =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Différence tum / postridie :",
+              "correctAnswers": [1],
               "explanation": "Tum enchaîne ; postridie nomme le jour suivant.",
+              "id": "q9",
               "options": [
                 "identiques",
                 "tum = alors ; postridie = lendemain",
                 "tum = hier",
                 "postridie = présent"
               ],
-              "correctAnswers": [1]
+              "question": "Différence tum / postridie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre « marqueurs de temps » : mots clés 5e",
+              "correctAnswers": [0],
               "explanation": "Heri, tum, postridie avec le parfait simple.",
+              "id": "q10",
               "options": [
                 "heri, tum, postridie",
                 "ablatif absolu",
                 "6e déclinaison",
                 "—"
               ],
-              "correctAnswers": [0]
+              "question": "Chapitre « marqueurs de temps » : mots clés 5e",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Marqueurs de temps"
     }
-  ]
+  ],
+  "year": "5e"
 }

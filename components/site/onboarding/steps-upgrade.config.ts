@@ -10,7 +10,7 @@ import type { StepDef } from "./types";
 export const UPGRADE_STEPS: StepDef[] = [
   {
     description:
-      "Ton nouveau forfait est actif. Découvre l'ampleur de tes nouvelles limites.",
+      "Votre nouveau forfait est actif. Découvrez vos nouvelles limites.",
     icon: Sparkles,
     id: "unlock",
     title: "Forfait débloqué",
@@ -18,20 +18,20 @@ export const UPGRADE_STEPS: StepDef[] = [
   },
   {
     description:
-      "Tokens mAI, synthèse audio, images et stockage Cloud viennent de bondir avec votre nouveau forfait.",
+      "Les limites de requêtes, d'images, d'audio et de stockage augmentent avec votre nouveau forfait.",
     icon: Gauge,
     id: "quotas-up",
     title: "Nouvelles limites",
-    titleAccent: "× plus de puissance",
+    titleAccent: "plus généreuses",
   },
   {
     ctaAction: "goModels",
     ctaLabel: "Explorer les modèles",
     description:
-      "Parcours le catalogue des modèles ou retrouve tes nouveaux plafonds sur ton espace compte.",
+      "Parcourez le catalogue des modèles. La page Tarifs présente les limites de votre forfait.",
     icon: Rocket,
     id: "next",
-    title: "À toi de jouer",
-    titleAccent: "explore",
+    title: "À vous de jouer",
+    titleAccent: "explorez",
   },
 ];

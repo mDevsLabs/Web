@@ -1,6 +1,15 @@
 import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
 import { getRedisClient } from "@/lib/cache/redis-client";
+import {
+  runtimeCacheDelete,
+  runtimeCacheGet,
+  runtimeCacheSet,
+} from "@/lib/cache/runtime-cache";
 import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
+import {
+  fetchMaintenanceFromInstatus,
+  normalizeInstatusMaintenanceStatus,
+} from "./instatus-maintenance";
 import { generateMaintenanceAccessCode } from "./maintenance-bypass";
 import type {
   CreateMaintenanceInput,
@@ -11,20 +20,22 @@ import type {
 
 const EDGE_CONFIG_MAINTENANCE_KEY = "maintenance";
 const REDIS_MAINTENANCE_KEY = "maintenance";
+const RUNTIME_CACHE_MAINTENANCE_KEY = "maintenance:state";
+const RUNTIME_CACHE_MAINTENANCE_TTL_SECONDS = 60;
 
 let cachedMaintenance: {
   value: MaintenanceRecord | null;
   expiresAt: number;
 } | null = null;
+let inFlightMaintenance: Promise<MaintenanceRecord | null> | null = null;
+let maintenanceCacheGeneration = 0;
 /**
- * Le cache était de 5 s : le proxy interrogeait Neon en quasi-permanence dès
- * qu'il y avait du trafic, ce qui empêchait le compute de s'endormir. Cinq
- * minutes (300 000 ms) réduisent ce bruit d'un facteur 60 sans rendre une
- * maintenance d'urgence invisible plus longtemps sur les instances qui ne
- * l'ont pas créée (celle qui la crée vide son cache immédiatement et écrit dans
- * Edge Config).
+ * Cache mémoire court (60 s) avec fusion des requêtes concurrentes :
+ * réduit de moitié les appels sortants et lectures distantes dans `proxy.ts`
+ * (économie Fluid Active CPU / temps d'attente), tout en bornant l'expiration
+ * à `startAt` / `endAt` dès qu'une maintenance est programmée ou en cours.
  */
-const CACHE_TTL_MS = 300_000;
+const CACHE_TTL_MS = 60_000;
 
 let cachedClient: NeonQueryFunction<false, false> | null = null;
 let cachedClientUrl: string | null = null;
@@ -47,13 +58,17 @@ function getDbClient() {
  * Invalide le cache en mémoire (appelé après création, modification ou arrêt de maintenance).
  */
 export function clearMaintenanceCache(): void {
+  maintenanceCacheGeneration += 1;
   cachedMaintenance = null;
+  inFlightMaintenance = null;
+  void runtimeCacheDelete(RUNTIME_CACHE_MAINTENANCE_KEY);
 }
 
 type MaintenanceDbRow = {
   accessCode?: unknown;
   createdAt?: unknown;
   description?: unknown;
+  durationMinutes?: unknown;
   endAt?: unknown;
   id?: unknown;
   isActive?: unknown;
@@ -82,15 +97,40 @@ function toMaintenanceRecord(raw: unknown): MaintenanceRecord | null {
   }
   return {
     accessCode: String(row.accessCode ?? ""),
+    ...(typeof (raw as { bypassId?: unknown }).bypassId === "string" &&
+    (raw as { bypassId: string }).bypassId.trim()
+      ? { bypassId: (raw as { bypassId: string }).bypassId.trim() }
+      : {}),
     createdAt: row.createdAt
       ? new Date(String(row.createdAt)).toISOString()
       : startDate.toISOString(),
     description: String(row.description ?? ""),
+    durationMinutes:
+      typeof row.durationMinutes === "number" &&
+      Number.isFinite(row.durationMinutes) &&
+      row.durationMinutes > 0
+        ? Math.round(row.durationMinutes)
+        : Math.max(
+            1,
+            Math.round((endDate.getTime() - startDate.getTime()) / 60_000)
+          ),
     endAt: endDate.toISOString(),
+    externalStatus:
+      typeof (raw as { externalStatus?: unknown }).externalStatus === "string"
+        ? (raw as { externalStatus: string }).externalStatus
+        : undefined,
     id: String(row.id),
     isActive: Boolean(row.isActive),
     name: String(row.name),
+    source:
+      (raw as { source?: unknown }).source === "instatus"
+        ? "instatus"
+        : "database",
     startAt: startDate.toISOString(),
+    statusUrl:
+      typeof (raw as { statusUrl?: unknown }).statusUrl === "string"
+        ? (raw as { statusUrl: string }).statusUrl
+        : undefined,
     updatedAt: row.updatedAt
       ? new Date(String(row.updatedAt)).toISOString()
       : startDate.toISOString(),
@@ -144,6 +184,7 @@ function cacheMaintenanceDecision(
  */
 export function resolveMaintenancePhase(
   record: {
+    externalStatus?: string;
     isActive: boolean;
     startAt: string | Date;
     endAt: string | Date;
@@ -153,6 +194,17 @@ export function resolveMaintenancePhase(
   if (!record.isActive) {
     return "cancelled";
   }
+
+  const externalPhase = normalizeInstatusMaintenanceStatus(
+    record.externalStatus
+  );
+  if (externalPhase === "completed" || externalPhase === "cancelled") {
+    return externalPhase;
+  }
+  if (externalPhase === "in_progress") {
+    return "in_progress";
+  }
+
   const start = new Date(record.startAt).getTime();
   const end = new Date(record.endAt).getTime();
   const current = now.getTime();
@@ -201,8 +253,23 @@ async function readMaintenanceFromRedis(): Promise<MaintenanceRecord | null> {
   }
 }
 
-async function readMaintenanceFromDb(): Promise<MaintenanceRecord | null> {
-  const sql = getDbClient();
+type RawMaintenanceSql = (
+  strings: TemplateStringsArray,
+  ...values: any[]
+) => Promise<any[]>;
+
+/**
+ * Lit la fenêtre de maintenance prioritaire en base :
+ *   1. une maintenance en cours (`startAt <= NOW() < endAt`), la plus récente en fin ;
+ *   2. sinon la prochaine maintenance programmée (`startAt > NOW()`).
+ *
+ * Prendre en compte les maintenances programmées évite de mettre `null` en
+ * cache au-delà de leur `startAt`, ce qui retardait le déclenchement automatique.
+ */
+async function readEffectiveMaintenanceFromDb(
+  customSql?: RawMaintenanceSql
+): Promise<MaintenanceRecord | null> {
+  const sql = customSql ?? getDbClient();
   if (!sql) {
     return null;
   }
@@ -221,9 +288,10 @@ async function readMaintenanceFromDb(): Promise<MaintenanceRecord | null> {
         "updatedAt"
       FROM "MaintenanceWindow"
       WHERE "isActive" = true
-        AND "startAt" <= NOW()
         AND "endAt" > NOW()
-      ORDER BY "endAt" DESC
+      ORDER BY
+        CASE WHEN "startAt" <= NOW() THEN 0 ELSE 1 END ASC,
+        CASE WHEN "startAt" <= NOW() THEN "endAt" ELSE "startAt" END ASC
       LIMIT 1;
     `) as unknown as MaintenanceDbRow[];
 
@@ -238,6 +306,10 @@ async function readMaintenanceFromDb(): Promise<MaintenanceRecord | null> {
   }
 }
 
+async function readMaintenanceFromDb(): Promise<MaintenanceRecord | null> {
+  return readEffectiveMaintenanceFromDb();
+}
+
 /**
  * Récupère l'état de maintenance active sans réveiller Postgres lorsque Edge Config
  * ou Redis est configuré.
@@ -246,6 +318,54 @@ async function readMaintenanceFromDb(): Promise<MaintenanceRecord | null> {
  *   1. Vercel Global Config (`@vercel/global-config`, clé `maintenance`, repli `EDGE_CONFIG`) ;
  *   2. Redis (`REDIS_URL`, clé `maintenance`) ;
  *   3. Base PostgreSQL uniquement si aucun des deux n'est configuré.
+ */
+async function readLocalFallbackMaintenance(): Promise<MaintenanceRecord | null> {
+  const hasEdgeConfig = Boolean(
+    process.env.GLOBAL_CONFIG?.trim() || process.env.EDGE_CONFIG?.trim()
+  );
+  if (hasEdgeConfig) {
+    return readMaintenanceFromEdgeConfig();
+  }
+
+  const hasRedis = Boolean(process.env.REDIS_URL?.trim());
+  if (hasRedis) {
+    return readMaintenanceFromRedis();
+  }
+
+  return readMaintenanceFromDb();
+}
+
+/**
+ * Synchronise l'état de maintenance depuis le fournisseur externe de statut
+ * vers le cache distribué et la configuration globale. Destiné au CRON horaire
+ * ou aux rafraîchissements explicites (`forceRefresh: true`), afin que
+ * `proxy.ts` ne bloque jamais le chemin chaud sur un appel HTTP sortant.
+ */
+export async function syncExternalMaintenanceToStore(): Promise<MaintenanceRecord | null> {
+  const instatusResult = await fetchMaintenanceFromInstatus();
+  if (instatusResult.ok && instatusResult.maintenance) {
+    const localRecord = await readLocalFallbackMaintenance().catch(() => null);
+    const localBypassId = localRecord?.bypassId || localRecord?.id;
+    const merged: MaintenanceRecord = {
+      ...instatusResult.maintenance,
+      accessCode: localRecord?.accessCode || "",
+      ...(localBypassId ? { bypassId: localBypassId } : {}),
+      source: "instatus",
+    };
+    await syncMaintenanceState(merged);
+    clearMaintenanceCache();
+    return cacheMaintenanceDecision(merged, Date.now());
+  }
+  return null;
+}
+
+/**
+ * Récupère l'état de maintenance active ou programmée :
+ *   - Chemin chaud (`forceRefresh = false`, utilisé par `proxy.ts`) : lecture
+ *     directe dans l'ordre Global Config → cache distribué → PostgreSQL, sans
+ *     aucun appel HTTP externe bloquant.
+ *   - Rafraîchissement explicite (`forceRefresh = true`) : interroge d'abord le
+ *     service externe de statut puis retombe sur le stockage local.
  */
 export async function getMaintenanceState(
   forceRefresh = false
@@ -275,28 +395,81 @@ export async function getMaintenanceState(
     cachedMaintenance = null;
   }
 
-  const hasEdgeConfig = Boolean(
-    process.env.GLOBAL_CONFIG?.trim() || process.env.EDGE_CONFIG?.trim()
-  );
-  if (hasEdgeConfig) {
-    const record = await readMaintenanceFromEdgeConfig();
-    return cacheMaintenanceDecision(record, nowMs);
+  if (!forceRefresh && inFlightMaintenance) {
+    return inFlightMaintenance;
   }
 
-  const hasRedis = Boolean(process.env.REDIS_URL?.trim());
-  if (hasRedis) {
-    const record = await readMaintenanceFromRedis();
-    return cacheMaintenanceDecision(record, nowMs);
-  }
+  const generation = maintenanceCacheGeneration;
+  const refreshPromise = (async (): Promise<MaintenanceRecord | null> => {
+    if (forceRefresh) {
+      const instatusResult = await fetchMaintenanceFromInstatus();
+      if (instatusResult.ok && instatusResult.maintenance) {
+        // Préserve le code d'accès administrateur et l'ID canonique local afin
+        // que le jeton de bypass reste identique entre `/api/maintenance/bypass`
+        // (forceRefresh) et `proxy.ts` (lecture locale sans appel Instatus).
+        const localRecord = await readLocalFallbackMaintenance().catch(
+          () => null
+        );
+        const localBypassId = localRecord?.bypassId || localRecord?.id;
+        const merged: MaintenanceRecord = {
+          ...instatusResult.maintenance,
+          accessCode: localRecord?.accessCode || "",
+          ...(localBypassId ? { bypassId: localBypassId } : {}),
+          source: "instatus",
+        };
+        if (generation !== maintenanceCacheGeneration) {
+          return merged;
+        }
+        return cacheMaintenanceDecision(merged, Date.now());
+      }
+    }
 
-  const record = await readMaintenanceFromDb();
-  return cacheMaintenanceDecision(record, nowMs);
+    if (!forceRefresh) {
+      const runtimeCached = await runtimeCacheGet<{
+        record: MaintenanceRecord | null;
+      }>(RUNTIME_CACHE_MAINTENANCE_KEY);
+      if (runtimeCached && typeof runtimeCached === "object") {
+        if (generation !== maintenanceCacheGeneration) {
+          return runtimeCached.record;
+        }
+        return cacheMaintenanceDecision(runtimeCached.record, Date.now());
+      }
+    }
+
+    const fallbackRecord = await readLocalFallbackMaintenance();
+    const resolved = fallbackRecord
+      ? { ...fallbackRecord, source: fallbackRecord.source ?? "database" }
+      : null;
+    void runtimeCacheSet(
+      RUNTIME_CACHE_MAINTENANCE_KEY,
+      { record: resolved },
+      {
+        name: "maintenance-state",
+        tags: ["maintenance"],
+        ttl: RUNTIME_CACHE_MAINTENANCE_TTL_SECONDS,
+      }
+    );
+    if (generation !== maintenanceCacheGeneration) {
+      return resolved;
+    }
+    return cacheMaintenanceDecision(resolved, Date.now());
+  })();
+
+  if (!forceRefresh) {
+    inFlightMaintenance = refreshPromise;
+  }
+  try {
+    return await refreshPromise;
+  } finally {
+    if (inFlightMaintenance === refreshPromise) {
+      inFlightMaintenance = null;
+    }
+  }
 }
 
 /**
- * Récupère la maintenance active en cours (isActive=true et startAt <= NOW() < endAt).
- * Utilise un cache mémoire de 5 minutes et Edge Config / Redis en priorité pour ne pas
- * réveiller Neon à chaque requête.
+ * Récupère la maintenance active en cours (synchronisée via Instatus avec
+ * repli automatique sur Edge Config / Redis / base de données).
  */
 export async function getActiveMaintenance(
   forceRefresh = false
@@ -380,10 +553,74 @@ export async function syncMaintenanceToEdgeConfig(
 }
 
 /**
- * Récupère le statut complet pour l'API /api/maintenance/status.
+ * Synchronise l'état de maintenance dans Redis (clé `maintenance`) lorsque
+ * `REDIS_URL` est configuré. Non bloquant en cas d'indisponibilité transitoire.
  */
-export async function getMaintenanceStatus(): Promise<MaintenanceStatusResponse> {
-  const active = await getMaintenanceState();
+export async function syncMaintenanceToRedis(
+  record: MaintenanceRecord | null
+): Promise<boolean> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return false;
+  }
+
+  try {
+    const client = await getRedisClient();
+    if (!client) {
+      return false;
+    }
+    if (record) {
+      await client.set(REDIS_MAINTENANCE_KEY, JSON.stringify(record));
+    } else {
+      await client.del(REDIS_MAINTENANCE_KEY);
+    }
+    return true;
+  } catch (error) {
+    console.warn(
+      "[maintenance] Erreur synchronisation Redis :",
+      error instanceof Error ? error.message : String(error)
+    );
+    return false;
+  }
+}
+
+/**
+ * Synchronise l'état de maintenance vers tous les dépôts rapides configurés
+ * (Vercel Edge Config / Global Config et Redis).
+ */
+export async function syncMaintenanceState(
+  record: MaintenanceRecord | null
+): Promise<{ edgeConfig: boolean; redis: boolean }> {
+  const [edgeConfig, redis] = await Promise.all([
+    syncMaintenanceToEdgeConfig(record),
+    syncMaintenanceToRedis(record),
+  ]);
+  return { edgeConfig, redis };
+}
+
+/**
+ * Relit la fenêtre prioritaire en base (en cours, sinon prochaine programmée,
+ * sinon `null`), vide le cache local et synchronise Edge Config / Redis.
+ *
+ * Évite qu'une annulation ou une planification différée n'écrase une autre
+ * maintenance déjà active.
+ */
+export async function syncEffectiveMaintenanceFromDb(
+  customSql?: RawMaintenanceSql
+): Promise<MaintenanceRecord | null> {
+  clearMaintenanceCache();
+  const effective = await readEffectiveMaintenanceFromDb(customSql);
+  await syncMaintenanceState(effective);
+  return effective;
+}
+
+/**
+ * Récupère le statut complet pour l'API `/api/maintenance/status` et la page
+ * `/maintenance`.
+ */
+export async function getMaintenanceStatus(options?: {
+  forceRefresh?: boolean;
+}): Promise<MaintenanceStatusResponse> {
+  const active = await getMaintenanceState(options?.forceRefresh === true);
   const now = new Date();
 
   if (!active) {
@@ -398,14 +635,19 @@ export async function getMaintenanceStatus(): Promise<MaintenanceStatusResponse>
   return {
     currentMaintenance: {
       description: active.description,
+      durationMinutes: active.durationMinutes,
       endAt: active.endAt,
+      externalStatus: active.externalStatus,
       id: active.id,
       name: active.name,
       phase,
+      source: active.source ?? "database",
       startAt: active.startAt,
+      statusUrl: active.statusUrl,
     },
     isUnderMaintenance: phase === "in_progress",
     serverTime: now.toISOString(),
+    source: active.source ?? "database",
   };
 }
 
@@ -443,9 +685,7 @@ export async function createMaintenanceWindow(
   }
 
   const record = toMaintenanceRecord(rows[0]);
-  if (record) {
-    await syncMaintenanceToEdgeConfig(record);
-  }
+  await syncEffectiveMaintenanceFromDb(sql);
   return record;
 }
 
@@ -478,9 +718,7 @@ export async function invalidateMaintenanceAccessCode(
     );
     return false;
   }
-  clearMaintenanceCache();
-  const record = await readMaintenanceFromDb();
-  await syncMaintenanceToEdgeConfig(record);
+  await syncEffectiveMaintenanceFromDb(sql);
   return true;
 }
 
@@ -500,8 +738,7 @@ export async function stopCurrentMaintenance(): Promise<number> {
     RETURNING "id";
   `) as unknown as MaintenanceDbRow[];
 
-  clearMaintenanceCache();
-  await syncMaintenanceToEdgeConfig(null);
+  await syncEffectiveMaintenanceFromDb(sql);
   return res.length;
 }
 
@@ -540,9 +777,7 @@ export async function extendCurrentMaintenance(
   }
 
   const record = toMaintenanceRecord(rows[0]);
-  if (record) {
-    await syncMaintenanceToEdgeConfig(record);
-  }
+  await syncEffectiveMaintenanceFromDb(sql);
   return record;
 }
 

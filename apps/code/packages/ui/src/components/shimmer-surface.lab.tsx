@@ -9,7 +9,7 @@ export default {
 export const Active = {
   render: () => (
     <ShimmerSurface active class="w-80">
-      <div class="p-4 text-sm">Exécution en cours sur mAI Code…</div>
+      <div class="p-4 text-sm">Exécution en cours sur mAICLI…</div>
     </ShimmerSurface>
   ),
 }

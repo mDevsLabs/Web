@@ -1,6 +1,7 @@
 import "server-only";
 
 import { headers } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import {
   isAllowedDevPreviewRequest,
   isDevPreviewEnabled,
@@ -24,7 +25,8 @@ export async function isDevPreviewRequestAllowed(): Promise<boolean> {
   try {
     const store = await headers();
     return isAllowedDevPreviewRequest({ headers: store });
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return false;
   }
 }

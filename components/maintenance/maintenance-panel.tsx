@@ -10,16 +10,79 @@ import {
   SparklesIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
-import { useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
+
+const REDIRECT_GUARD_KEY = "mai.maintenance.lastRedirectAt";
+const REDIRECT_COOLDOWN_MS = 10_000;
+const BYPASS_STORAGE_KEY = "mai.maintenance.bypass";
+
+type StoredMaintenanceBypass = {
+  endAt: string;
+  maintenanceId: string;
+  validatedAt: string;
+};
+
+function readStoredMaintenanceBypass(): StoredMaintenanceBypass | null {
+  try {
+    const raw = window.localStorage.getItem(BYPASS_STORAGE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed = JSON.parse(raw) as Partial<StoredMaintenanceBypass> | null;
+    if (
+      !parsed ||
+      typeof parsed.maintenanceId !== "string" ||
+      !parsed.maintenanceId ||
+      typeof parsed.endAt !== "string" ||
+      typeof parsed.validatedAt !== "string"
+    ) {
+      window.localStorage.removeItem(BYPASS_STORAGE_KEY);
+      return null;
+    }
+    const endMs = Date.parse(parsed.endAt);
+    if (Number.isNaN(endMs) || endMs <= Date.now()) {
+      window.localStorage.removeItem(BYPASS_STORAGE_KEY);
+      return null;
+    }
+    return {
+      endAt: parsed.endAt,
+      maintenanceId: parsed.maintenanceId,
+      validatedAt: parsed.validatedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveStoredMaintenanceBypass(record: StoredMaintenanceBypass): void {
+  try {
+    window.localStorage.setItem(BYPASS_STORAGE_KEY, JSON.stringify(record));
+  } catch {
+    // localStorage indisponible (navigation privée stricte) : le cookie HttpOnly suffit.
+  }
+}
+
+function clearStoredMaintenanceBypass(): void {
+  try {
+    window.localStorage.removeItem(BYPASS_STORAGE_KEY);
+  } catch {
+    // Ignorer si localStorage est indisponible.
+  }
+}
 
 interface MaintenancePanelProps {
   initialMaintenance: {
     description: string;
+    durationMinutes?: number;
     endAt: string;
+    externalStatus?: string;
     id: string;
     name: string;
+    phase?: "scheduled" | "in_progress" | "completed" | "cancelled";
+    source?: "instatus" | "database";
     startAt: string;
+    statusUrl?: string;
   } | null;
 }
 
@@ -73,6 +136,55 @@ export function MaintenancePanel({
   const [isSubmittingCode, setIsSubmittingCode] = useState(false);
   const [codeError, setCodeError] = useState<string | null>(null);
   const [codeSuccess, setCodeSuccess] = useState<string | null>(null);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
+  const autoCheckedKeyRef = useRef<string | null>(null);
+
+  // Si une validation locale existe déjà pour cette maintenance, vérifie
+  // immédiatement le cookie auprès du serveur et redirige vers le site normal.
+  useEffect(() => {
+    const stored = readStoredMaintenanceBypass();
+    if (!stored) {
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/maintenance/bypass", {
+          cache: "no-store",
+          credentials: "same-origin",
+        });
+        if (cancelled || !res.ok) {
+          return;
+        }
+        const data = (await res.json().catch(() => ({}))) as {
+          bypassed?: boolean;
+          endAt?: string;
+          maintenanceId?: string;
+          redirectUrl?: string;
+        };
+        if (cancelled) {
+          return;
+        }
+        if (data.bypassed) {
+          if (data.maintenanceId && data.endAt) {
+            saveStoredMaintenanceBypass({
+              endAt: data.endAt,
+              maintenanceId: data.maintenanceId,
+              validatedAt: stored.validatedAt,
+            });
+          }
+          window.location.replace(data.redirectUrl || "/");
+          return;
+        }
+        clearStoredMaintenanceBypass();
+      } catch {
+        // Erreur réseau transitoire : laisser le formulaire accessible.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Mise à jour continue du compte à rebours chaque seconde
   useEffect(() => {
@@ -87,7 +199,27 @@ export function MaintenancePanel({
     return () => clearInterval(timer);
   }, [maintenance?.endAt]);
 
-  const handleRefresh = () => {
+  const tryRedirectHome = useCallback(() => {
+    try {
+      const lastRaw = window.sessionStorage.getItem(REDIRECT_GUARD_KEY);
+      const lastAt = lastRaw ? Number(lastRaw) : 0;
+      const now = Date.now();
+      // Empêche tout ping-pong infini si deux instances serverless divergent
+      // brièvement juste après la fin ou l'arrêt d'une maintenance.
+      if (Number.isFinite(lastAt) && now - lastAt < REDIRECT_COOLDOWN_MS) {
+        setSyncNotice(
+          "La maintenance est en cours de finalisation. Patientez quelques secondes puis réessayez."
+        );
+        return;
+      }
+      window.sessionStorage.setItem(REDIRECT_GUARD_KEY, String(now));
+    } catch {
+      // sessionStorage indisponible (navigation privée stricte) : redirection simple.
+    }
+    window.location.href = "/";
+  }, []);
+
+  const refreshStatus = useCallback(() => {
     startTransition(async () => {
       try {
         const res = await fetch("/api/maintenance/status", {
@@ -96,21 +228,49 @@ export function MaintenancePanel({
         if (res.ok) {
           const data = await res.json();
           if (!data.isUnderMaintenance) {
-            // La maintenance est terminée, redirection vers l'accueil
-            window.location.href = "/";
+            tryRedirectHome();
             return;
           }
+          setSyncNotice(null);
           if (data.currentMaintenance) {
             setMaintenance(data.currentMaintenance);
             setTimeLeft(calculateTimeRemaining(data.currentMaintenance.endAt));
           }
         } else {
-          window.location.reload();
+          setSyncNotice(
+            "Impossible de vérifier l'état du serveur pour le moment. Réessayez dans quelques secondes."
+          );
         }
       } catch {
-        window.location.reload();
+        setSyncNotice(
+          "Erreur réseau lors de la vérification. Réessayez dans quelques secondes."
+        );
       }
     });
+  }, [tryRedirectHome]);
+
+  // À expiration du compte à rebours, vérifie automatiquement une seule fois
+  // si la maintenance est terminée (évite toute boucle d'appels).
+  useEffect(() => {
+    if (!maintenance?.id || !maintenance.endAt || !timeLeft.isExpired) {
+      return;
+    }
+    const key = `${maintenance.id}:${maintenance.endAt}`;
+    if (autoCheckedKeyRef.current === key) {
+      return;
+    }
+    autoCheckedKeyRef.current = key;
+    refreshStatus();
+  }, [maintenance?.endAt, maintenance?.id, refreshStatus, timeLeft.isExpired]);
+
+  const handleRefresh = () => {
+    setSyncNotice(null);
+    try {
+      window.sessionStorage.removeItem(REDIRECT_GUARD_KEY);
+    } catch {
+      // Ignorer si sessionStorage est indisponible.
+    }
+    refreshStatus();
   };
 
   const handleBypassSubmit = async (e: React.FormEvent) => {
@@ -128,6 +288,8 @@ export function MaintenancePanel({
     try {
       const res = await fetch("/api/maintenance/bypass", {
         body: JSON.stringify({ code: clean }),
+        cache: "no-store",
+        credentials: "same-origin",
         headers: {
           "Content-Type": "application/json",
         },
@@ -137,10 +299,28 @@ export function MaintenancePanel({
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.success) {
+        const bypassEndAt =
+          typeof data.bypass?.endAt === "string"
+            ? data.bypass.endAt
+            : maintenance?.endAt;
+        const bypassId =
+          typeof data.bypass?.maintenanceId === "string"
+            ? data.bypass.maintenanceId
+            : maintenance?.id;
+        if (bypassEndAt && bypassId) {
+          saveStoredMaintenanceBypass({
+            endAt: bypassEndAt,
+            maintenanceId: bypassId,
+            validatedAt:
+              typeof data.bypass?.validatedAt === "string"
+                ? data.bypass.validatedAt
+                : new Date().toISOString(),
+          });
+        }
         setCodeSuccess(data.message || "Accès déverrouillé avec succès !");
         setTimeout(() => {
-          window.location.href = data.redirectUrl || "/";
-        }, 600);
+          window.location.replace(data.redirectUrl || "/");
+        }, 400);
       } else {
         setCodeError(
           data.error || "Code d'accès invalide pour cette maintenance."
@@ -158,7 +338,7 @@ export function MaintenancePanel({
   const title = maintenance?.name || "Maintenance et mise à niveau du système";
   const description =
     maintenance?.description ||
-    "Nos serveurs font actuellement l'objet d'une opération de maintenance planifiée afin d'améliorer la fiabilité, la sécurité et les performances de vos services mAI.";
+    "Le service fait actuellement l'objet d'une maintenance planifiée afin d'améliorer la fiabilité, la sécurité et les performances de vos services mAI.";
   const endFormatted = maintenance?.endAt
     ? formatDateFr(maintenance.endAt)
     : "Prochainement";
@@ -193,7 +373,9 @@ export function MaintenancePanel({
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-warning opacity-75" />
               <span className="relative inline-flex rounded-full size-2 bg-warning" />
             </span>
-            Maintenance du système en cours
+            {maintenance?.phase === "scheduled"
+              ? "Maintenance programmée"
+              : "Maintenance du système en cours"}
           </div>
         </div>
 
@@ -227,6 +409,9 @@ export function MaintenancePanel({
               </span>
               <span className="mt-1 text-sm font-semibold text-foreground">
                 {endFormatted}
+                {maintenance?.durationMinutes
+                  ? ` (${maintenance.durationMinutes} min estimées)`
+                  : ""}
               </span>
             </div>
           </div>
@@ -318,7 +503,7 @@ export function MaintenancePanel({
               variant="outline"
             >
               <a
-                href="https://mai.instatus.com/"
+                href={maintenance?.statusUrl || "https://mai.instatus.com/"}
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -330,6 +515,12 @@ export function MaintenancePanel({
               </a>
             </Button>
           </div>
+
+          {syncNotice && (
+            <p className="mt-3 text-xs font-medium text-warning text-center">
+              {syncNotice}
+            </p>
+          )}
 
           {/* Section Déverrouillage par code de maintenance */}
           <div className="mt-8 pt-6 border-t border-border/60">
@@ -352,15 +543,16 @@ export function MaintenancePanel({
               onSubmit={handleBypassSubmit}
             >
               <input
-                autoCapitalize="characters"
+                autoCapitalize="none"
                 autoComplete="off"
-                className="field-input flex-1 h-11 px-3.5 rounded-xl border border-border/70 bg-background/80 text-sm font-mono uppercase tracking-wider text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-warning/40"
+                autoCorrect="off"
+                className="field-input flex-1 h-11 px-3.5 rounded-xl border border-border/70 bg-background/80 text-sm font-mono tracking-wider text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-warning/40"
                 disabled={isSubmittingCode}
                 onChange={(e) => {
                   setAccessCode(e.target.value);
                   if (codeError) setCodeError(null);
                 }}
-                placeholder="Code d'accès (ex: MAI-MAINT-...)"
+                placeholder="Code d'accès (sensible à la casse)"
                 spellCheck="false"
                 type="text"
                 value={accessCode}

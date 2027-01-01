@@ -5,28 +5,19 @@
  * ============================================================================
  */
 
-import {
-  ArrowLeftIcon as ArrowLeft,
-  BanIcon as Ban,
-  BarChart2Icon as BarChart2,
-  CalendarClockIcon as CalendarClock,
-  EyeOffIcon as EyeOff,
-  Loader2Icon as Loader2,
-  LogOutIcon as LogOut,
-  MoreHorizontalIcon as MoreHorizontal,
-  SettingsIcon,
-  Share2Icon as Share2,
-} from "@mdevs/icons";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
 import type { RichTextEditorHandle } from "@/components/vibe/common/RichTextEditor";
-import { VerifiedBadge } from "@/components/vibe/common/VerifiedBadge";
-import { PostCard } from "@/components/vibe/feed/PostCard";
+import { ProfilePostsStream } from "@/components/vibe/pages/ProfilePostsStream";
 import { ProfileCreatorTabs } from "@/components/vibe/profile/ProfileCreatorTabs";
 import { ProfileEditModal } from "@/components/vibe/profile/ProfileEditModal";
 import { ProfileFollowModal } from "@/components/vibe/profile/ProfileFollowModal";
 import { ProfileHeroSection } from "@/components/vibe/profile/ProfileHeroSection";
+import {
+  ProfileSubTabs,
+  ProfileTopBar,
+} from "@/components/vibe/profile/ProfilePageChrome";
 import { ProfileShareModal } from "@/components/vibe/profile/ProfileShareModal";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
 import { ApiService } from "@/lib/vibe/services/api";
@@ -90,6 +81,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   } | null>(null);
   const [isLoadingStats, setIsLoadingStats] = useState(false);
   const [isFollowing, setIsFollowing] = useState(false);
+  const followInFlightRef = useRef(false);
+  const followSeqRef = useRef(0);
   const [isPostNotifOn, setIsPostNotifOn] = useState(false);
   // Cercle Privé : ce membre fait-il partie de MON cercle ?
   const [isInCircle, setIsInCircle] = useState(false);
@@ -259,65 +252,88 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
     return { posts: data.posts || [], profile: data.profile };
   }, [hydration, targetUsername, user]);
 
-  const fetchProfile = useCallback(async () => {
-    setIsLoadingProfile(true);
-    setProfileError(null);
-    try {
-      const data = await ApiService.getProfile(targetUsername);
-      applyProfile(data);
-    } catch (err: any) {
-      if (isSelf && authProfile) {
-        setProfile(authProfile);
-        setEditUsername(user?.username || targetUsername);
-        setEditName(authProfile.displayName || "");
-        setEditBio(authProfile.bio || "");
-        setEditAvatar(authProfile.avatarUrl || "");
-        setEditInterests(authProfile.interests ?? []);
-        setEditWebsite(authProfile.website || "");
-        setEditLocation(authProfile.location || "");
-        setEditBanner(authProfile.bannerUrl || "");
-      } else {
-        setProfileError(err?.message || "Impossible de charger ce profil.");
+  const profileSeqRef = useRef(0);
+  const fetchProfile = useCallback(
+    async (expectedTarget?: string) => {
+      const seq = ++profileSeqRef.current;
+      const requested = expectedTarget ?? targetUsername;
+      setIsLoadingProfile(true);
+      setProfileError(null);
+      try {
+        const data = await ApiService.getProfile(requested);
+        if (seq !== profileSeqRef.current) return;
+        applyProfile(data);
+      } catch (err: any) {
+        if (seq !== profileSeqRef.current) return;
+        if (isSelf && authProfile) {
+          setProfile(authProfile);
+          setEditUsername(user?.username || requested);
+          setEditName(authProfile.displayName || "");
+          setEditBio(authProfile.bio || "");
+          setEditAvatar(authProfile.avatarUrl || "");
+          setEditInterests(authProfile.interests ?? []);
+          setEditWebsite(authProfile.website || "");
+          setEditLocation(authProfile.location || "");
+          setEditBanner(authProfile.bannerUrl || "");
+        } else {
+          setProfileError(err?.message || "Impossible de charger ce profil.");
+        }
+      } finally {
+        if (seq === profileSeqRef.current) {
+          setIsLoadingProfile(false);
+        }
       }
-    } finally {
-      setIsLoadingProfile(false);
-    }
-  }, [applyProfile, targetUsername, isSelf, authProfile, user?.username]);
+    },
+    [applyProfile, targetUsername, isSelf, authProfile, user?.username]
+  );
 
   useEffect(() => {
     if (!username && isLoadingSession) return;
+    let cancelled = false;
+    // BUG-31 : réinitialise les états liés au profil précédent (likes inclus)
+    // avant de charger la nouvelle cible.
+    setLikedPosts([]);
+    setIsInCircle(false);
+    setIsPostNotifOn(false);
     const seed = profileSeed();
     if (seed) {
-      // Premier écran déjà lu en base : aucun `GET /v1/profiles/:username`.
-      // La graine rejoint le cache API pour que les autres composants
-      // (cartes de post, prefetch) la lisent en mémoire.
+      profileSeqRef.current += 1;
       applyProfile(seed);
       setIsLoadingProfile(false);
       ApiService.seedCache(ApiService.profileEndpoint(targetUsername), seed);
     } else {
       queueMicrotask(() => {
-        fetchProfile();
+        if (!cancelled) {
+          void fetchProfile(targetUsername);
+        }
       });
     }
     // État du bouton « Cercle Privé » (profils d'autrui uniquement)
     if (!isSelf && targetUsername) {
       ApiService.checkCircle(targetUsername)
-        .then((res) => setIsInCircle(Boolean(res?.in_circle)))
+        .then((res) => {
+          if (!cancelled) setIsInCircle(Boolean(res?.in_circle));
+        })
         .catch(() => {});
       ApiService.getPostSubscription(targetUsername)
-        .then((res) => setIsPostNotifOn(Boolean(res?.subscribed)))
-        .catch(() => setIsPostNotifOn(false));
+        .then((res) => {
+          if (!cancelled) setIsPostNotifOn(Boolean(res?.subscribed));
+        })
+        .catch(() => {
+          if (!cancelled) setIsPostNotifOn(false);
+        });
       // Visite profil : comptage serveur anti-spam (fire-and-forget)
       ApiService.trackProfileView(targetUsername, "profile").catch(() => {});
-    } else {
-      setIsInCircle(false);
-      setIsPostNotifOn(false);
     }
     const handlePostUpdated = () => {
-      fetchProfile();
+      if (!cancelled) {
+        void fetchProfile(targetUsername);
+      }
     };
     window.addEventListener("vibe:post_updated", handlePostUpdated);
     return () => {
+      cancelled = true;
+      profileSeqRef.current += 1;
       window.removeEventListener("vibe:post_updated", handlePostUpdated);
     };
   }, [
@@ -341,13 +357,24 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   // Charger les publications aimées au clic sur l'onglet 'likes'
   useEffect(() => {
     if (activeTab === "likes" && likedPosts.length === 0) {
+      let cancelled = false;
       queueMicrotask(() => {
+        if (cancelled) return;
         setIsLoadingLiked(true);
         ApiService.getUserLikedPosts(targetUsername)
-          .then((res) => setLikedPosts(res.posts || []))
-          .catch(() => setLikedPosts([]))
-          .finally(() => setIsLoadingLiked(false));
+          .then((res) => {
+            if (!cancelled) setLikedPosts(res.posts || []);
+          })
+          .catch(() => {
+            if (!cancelled) setLikedPosts([]);
+          })
+          .finally(() => {
+            if (!cancelled) setIsLoadingLiked(false);
+          });
       });
+      return () => {
+        cancelled = true;
+      };
     }
   }, [activeTab, targetUsername, likedPosts.length]);
 
@@ -365,6 +392,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   }, [activeTab, isSelf, creatorStats, isLoadingStats]);
 
   const handleFollowToggle = async () => {
+    // BUG-55 : empêcher les clics concurrents et ignorer un rollback périmé.
+    if (followInFlightRef.current) return;
+    followInFlightRef.current = true;
+    const seq = ++followSeqRef.current;
+    const targetAtCall = targetUsername;
     haptics.medium();
     const next = !isFollowing;
     setIsFollowing(next);
@@ -381,20 +413,26 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         : prev
     );
     try {
-      await ApiService.toggleFollow(targetUsername);
+      await ApiService.toggleFollow(targetAtCall);
     } catch {
-      setIsFollowing(!next);
-      setProfile((prev) =>
-        prev
-          ? {
-              ...prev,
-              followersCount: Math.max(
-                0,
-                (prev.followersCount || 0) + (next ? -1 : 1)
-              ),
-            }
-          : prev
-      );
+      if (seq === followSeqRef.current && targetAtCall === targetUsername) {
+        setIsFollowing(!next);
+        setProfile((prev) =>
+          prev
+            ? {
+                ...prev,
+                followersCount: Math.max(
+                  0,
+                  (prev.followersCount || 0) + (next ? -1 : 1)
+                ),
+              }
+            : prev
+        );
+      }
+    } finally {
+      if (seq === followSeqRef.current) {
+        followInFlightRef.current = false;
+      }
     }
   };
 
@@ -657,7 +695,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   }, [activeTab, posts, likedPosts]);
 
   return (
-    <div className="flex-1 min-h-screen border-r border-zinc-800 bg-black pb-8 select-none">
+    <div className="flex-1 min-h-dvh border-r border-zinc-800 bg-black pb-8 select-none">
       {/* Hidden file inputs for direct camera / file upload via storage.ts */}
       <input
         accept="image/jpeg,image/png,image/webp,image/gif"
@@ -675,130 +713,36 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       />
 
       {/* Top Bar */}
-      <header className="sticky top-0 z-20 backdrop-blur-md bg-black/80 border-b border-zinc-800 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          {onBack && (
-            <button
-              className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900"
-              onClick={onBack}
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </button>
-          )}
-          <div>
-            <h1 className="text-base font-bold text-white tracking-tight flex items-center gap-1.5">
-              <span>
-                {profile?.displayName ||
-                  (isLoadingProfile ? "Chargement..." : targetUsername)}
-              </span>
-              <VerifiedBadge isVerified={isVerified} size="sm" />
-            </h1>
-            <p className="text-xs text-zinc-500 font-mono">
-              {posts.length}{" "}
-              {posts.length <= 1 ? "publication" : "publications"}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {isSelf && (
-            <button
-              className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-              onClick={() => navigate("/settings")}
-              title="Paramètres & Personnalisation"
-            >
-              <SettingsIcon className="w-4 h-4" />
-            </button>
-          )}
-          {isSelf && (
-            <button
-              aria-label="Voir mes statistiques"
-              className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-              data-tour="profile-stats-button"
-              onClick={() => navigate("/stats")}
-              title="Mes statistiques créateur"
-            >
-              <BarChart2 className="w-4 h-4" />
-            </button>
-          )}
-          <button
-            className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-            onClick={() => setIsShareOpen(true)}
-            title="Partager le profil (Carte, QR Code, Lien)"
-          >
-            <Share2 className="w-4 h-4" />
-          </button>
-
-          {isSelf && (
-            <button
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-red-900/50 bg-red-950/20 text-red-400 text-xs font-medium hover:bg-red-950/40 transition-colors"
-              onClick={async () => {
-                const ok = await confirm({
-                  cancelLabel: "Annuler",
-                  confirmLabel: "Se déconnecter",
-                  message:
-                    "Votre session unifiée mAI Web et Vibe sera fermée sur cet appareil.",
-                  title: "Se déconnecter ?",
-                  tone: "danger",
-                });
-                if (ok) {
-                  await logout({ fullSignOut: true });
-                }
-              }}
-              title="Se déconnecter"
-              type="button"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Déconnexion</span>
-            </button>
-          )}
-
-          {/* Menu de modération (profil d'autrui) : Masquer / Bloquer */}
-          {!isSelf && (
-            <div className="relative">
-              {showModMenu && (
-                <div
-                  className="fixed inset-0 z-20"
-                  onClick={() => setShowModMenu(false)}
-                />
-              )}
-              <button
-                className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-                onClick={() => setShowModMenu(!showModMenu)}
-                title="Plus d'options"
-              >
-                <MoreHorizontal className="w-4 h-4" />
-              </button>
-              {showModMenu && (
-                <div className="absolute right-0 top-9 z-30 w-56 vibe-menu rounded-2xl p-1.5 space-y-1">
-                  <button
-                    className="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center gap-2"
-                    onClick={handleToggleMute}
-                  >
-                    <EyeOff className="w-3.5 h-3.5 text-white" />
-                    <span>
-                      {mutedByMe
-                        ? `Réactiver @${targetUsername}`
-                        : `Masquer @${targetUsername}`}
-                    </span>
-                  </button>
-                  <button
-                    className="w-full text-left px-3 py-2 rounded-xl text-xs text-red-400 hover:text-red-300 hover:bg-red-950/40 flex items-center gap-2"
-                    onClick={handleToggleBlock}
-                  >
-                    <Ban className="w-3.5 h-3.5" />
-                    <span>
-                      {blockedByMe
-                        ? `Débloquer @${targetUsername}`
-                        : `Bloquer @${targetUsername}`}
-                    </span>
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </header>
+      <ProfileTopBar
+        blockedByMe={blockedByMe}
+        handleToggleBlock={handleToggleBlock}
+        handleToggleMute={handleToggleMute}
+        isLoadingProfile={isLoadingProfile}
+        isSelf={isSelf}
+        isVerified={isVerified}
+        mutedByMe={mutedByMe}
+        navigate={navigate}
+        onBack={onBack}
+        onLogout={async () => {
+          const ok = await confirm({
+            cancelLabel: "Annuler",
+            confirmLabel: "Se déconnecter",
+            message:
+              "Votre session unifiée mAI Web et Vibe sera fermée sur cet appareil.",
+            title: "Se déconnecter ?",
+            tone: "danger",
+          });
+          if (ok) {
+            await logout({ fullSignOut: true });
+          }
+        }}
+        onOpenShare={() => setIsShareOpen(true)}
+        postsCount={posts.length}
+        profile={profile}
+        setShowModMenu={setShowModMenu}
+        showModMenu={showModMenu}
+        targetUsername={targetUsername}
+      />
 
       <ProfileHeroSection
         activeAvatar={activeAvatar}
@@ -830,90 +774,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       />
 
       {/* Sub-Tabs */}
-      <div className="flex border-b border-zinc-800 bg-zinc-950 overflow-x-auto">
-        {(["posts", "replies", "media", "likes"] as const).map((tab) => (
-          <button
-            className="flex-1 min-w-20 py-3 text-center text-xs font-semibold uppercase tracking-wider relative transition-colors hover:bg-zinc-900"
-            key={tab}
-            onClick={() => {
-              haptics.light();
-              setActiveTab(tab);
-            }}
-          >
-            <span
-              className={activeTab === tab ? "text-white" : "text-zinc-500"}
-            >
-              {tab === "posts"
-                ? "Vibes"
-                : tab === "replies"
-                  ? "Réponses"
-                  : tab === "media"
-                    ? "Médias"
-                    : "J’aime"}
-            </span>
-            {activeTab === tab && (
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-white rounded-full" />
-            )}
-          </button>
-        ))}
-        {isSelf && (
-          <>
-            <button
-              className="flex-1 min-w-20 py-3 text-center text-xs font-semibold uppercase tracking-wider relative transition-colors hover:bg-zinc-900"
-              onClick={() => {
-                haptics.light();
-                setActiveTab("stats");
-              }}
-              title="Statistiques créateur (30 jours)"
-            >
-              <span
-                className={`inline-flex items-center gap-1 ${activeTab === "stats" ? "text-white" : "text-zinc-500"}`}
-              >
-                <BarChart2 className="w-3.5 h-3.5" />
-                Stats
-              </span>
-              {activeTab === "stats" && (
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-white rounded-full" />
-              )}
-            </button>
-            <button
-              className="flex-1 min-w-20 py-3 text-center text-xs font-semibold uppercase tracking-wider relative transition-colors hover:bg-zinc-900"
-              onClick={() => {
-                haptics.light();
-                setActiveTab("scheduled");
-              }}
-              title="Posts programmés"
-            >
-              <span
-                className={`inline-flex items-center gap-1 ${activeTab === "scheduled" ? "text-white" : "text-zinc-500"}`}
-              >
-                <CalendarClock className="w-3.5 h-3.5" />
-                Programmés
-              </span>
-              {activeTab === "scheduled" && (
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-white rounded-full" />
-              )}
-            </button>
-            <button
-              className="flex-1 min-w-20 py-3 text-center text-xs font-semibold uppercase tracking-wider relative transition-colors hover:bg-zinc-900"
-              onClick={() => {
-                haptics.light();
-                setActiveTab("archive");
-              }}
-              title="Stories archivées (après 24 h)"
-            >
-              <span
-                className={`inline-flex items-center gap-1 ${activeTab === "archive" ? "text-white" : "text-zinc-500"}`}
-              >
-                Archive
-              </span>
-              {activeTab === "archive" && (
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-white rounded-full" />
-              )}
-            </button>
-          </>
-        )}
-      </div>
+      <ProfileSubTabs
+        activeTab={activeTab}
+        isSelf={isSelf}
+        onSelectTab={setActiveTab}
+      />
 
       <ProfileCreatorTabs
         activeAvatar={activeAvatar}
@@ -928,69 +793,25 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         targetUsername={targetUsername}
       />
 
-      {/* Real Posts Stream from DB (masqué sur les onglets stats/programmés) */}
       {activeTab !== "stats" && activeTab !== "scheduled" && (
-        <div className="divide-y divide-zinc-900">
-          {(isLoadingProfile || (activeTab === "likes" && isLoadingLiked)) && (
-            <div className="p-16 text-center text-zinc-400 text-sm flex flex-col items-center gap-3">
-              <Loader2 className="w-6 h-6 animate-spin text-zinc-500" />
-              <span>
-                {activeTab === "likes"
-                  ? "Chargement des mentions J’aime…"
-                  : "Chargement des publications…"}
-              </span>
-            </div>
-          )}
-
-          {!isLoadingProfile &&
-            !(activeTab === "likes" && isLoadingLiked) &&
-            profileError && (
-              <div className="p-16 text-center text-zinc-500 text-xs flex flex-col items-center gap-3">
-                <span>{profileError}</span>
-                <button
-                  className="py-2 px-4 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-200 text-xs font-semibold hover:bg-zinc-800"
-                  onClick={fetchProfile}
-                >
-                  Réessayer
-                </button>
-              </div>
-            )}
-
-          {!isLoadingProfile &&
-            !(activeTab === "likes" && isLoadingLiked) &&
-            !profileError &&
-            displayedPosts.map((p) => (
-              <PostCard
-                key={p.id}
-                onOpenProfile={onOpenProfile}
-                onOpenThread={onOpenThread}
-                onPostDeleted={(postId) => {
-                  setPosts((prev) =>
-                    prev.filter((x) => String(x.id) !== String(postId))
-                  );
-                  setLikedPosts((prev) =>
-                    prev.filter((x) => String(x.id) !== String(postId))
-                  );
-                }}
-                post={p}
-              />
-            ))}
-
-          {!isLoadingProfile &&
-            !(activeTab === "likes" && isLoadingLiked) &&
-            !profileError &&
-            displayedPosts.length === 0 && (
-              <div className="p-16 text-center text-zinc-500 text-xs">
-                {activeTab === "media"
-                  ? "Aucun média partagé pour le moment."
-                  : activeTab === "likes"
-                    ? "Aucune mention J’aime pour le moment."
-                    : activeTab === "replies"
-                      ? "Aucune réponse publiée pour le moment."
-                      : "Aucune vibe publiée pour le moment."}
-              </div>
-            )}
-        </div>
+        <ProfilePostsStream
+          activeTab={activeTab}
+          displayedPosts={displayedPosts}
+          fetchProfile={fetchProfile}
+          isLoadingLiked={isLoadingLiked}
+          isLoadingProfile={isLoadingProfile}
+          onOpenProfile={onOpenProfile}
+          onOpenThread={onOpenThread}
+          onPostDeleted={(postId) => {
+            setPosts((prev) =>
+              prev.filter((x) => String(x.id) !== String(postId))
+            );
+            setLikedPosts((prev) =>
+              prev.filter((x) => String(x.id) !== String(postId))
+            );
+          }}
+          profileError={profileError}
+        />
       )}
 
       <ProfileEditModal

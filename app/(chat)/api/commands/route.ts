@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -60,7 +61,14 @@ export async function POST(request: Request) {
   const userId = user.id || user.email;
 
   try {
-    const parsed = createCommandSchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = createCommandSchema.parse(bodyResult.data);
     // Une commande personnalisée ne peut pas porter un déclencheur système :
     // le menu place les customs en tête, elle exécuterait donc à la place de
     // `/image` ou `/clear` — un comportement différent selon l'ordre d'affichage,

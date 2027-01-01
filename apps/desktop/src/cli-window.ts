@@ -1,6 +1,7 @@
 // Le terminal reste dans une fenêtre locale ; le web ne reçoit aucun accès PTY.
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, chmodSync, rmSync } from "node:fs";
 import { execFile } from "node:child_process";
+import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -8,7 +9,7 @@ import { app, BrowserWindow, ipcMain, shell } from "electron";
 import type { Event as ElectronEvent, IpcMainEvent, IpcMainInvokeEvent } from "electron";
 import type { IPty } from "node-pty";
 import type { CliState } from "./cli-protocol";
-import { resolveCodeApiBase, sanitizeCodeChildEnv } from "./code-launcher";
+import { resolveCodeApiBase, sanitizeCodeChildEnv } from "./cli-env";
 
 type PtyModule = typeof import("node-pty");
 let ptyModule: Promise<PtyModule> | null = null;
@@ -90,10 +91,33 @@ export function resolveBundledCliExecutable(): string | null {
   return null;
 }
 
+const commandPathCache = new Map<string, { path: string | null; ts: number }>();
+const COMMAND_PATH_CACHE_TTL_MS = 60_000;
+
 async function commandPath(command: "mai" | "npm" | "node"): Promise<string | null> {
   if (command === "mai") {
     const bundled = resolveBundledCliExecutable();
     if (bundled) return bundled;
+  }
+
+  const cached = commandPathCache.get(command);
+  if (cached && Date.now() - cached.ts < COMMAND_PATH_CACHE_TTL_MS) {
+    return cached.path;
+  }
+
+  // BUG-65 : résolution PATH sans shell interactif en premier (évite 3 shells -ilc
+  // lents et les effets de bord des rc files à chaque ouverture du terminal).
+  if (!windows) {
+    const pathDirs = (process.env.PATH || "")
+      .split(path.delimiter)
+      .filter(Boolean);
+    for (const dir of pathDirs) {
+      const candidate = path.join(dir, command);
+      if (existsSync(candidate)) {
+        commandPathCache.set(command, { path: candidate, ts: Date.now() });
+        return candidate;
+      }
+    }
   }
 
   const home = app.getPath("home");
@@ -175,7 +199,7 @@ function quoteCommand(file: string) {
 async function spawnTerminal(
   session: CliSession,
   args: string[]
-): Promise<IPty> {
+): Promise<{ terminal: IPty; tokenFilePath: string | null }> {
   const pty = await loadPty();
   const baseEnv = sanitizeCodeChildEnv(process.env);
   const activeToken = cliSessionTokenProvider
@@ -189,35 +213,84 @@ async function spawnTerminal(
   ptyEnv.TERM = "xterm-256color";
   ptyEnv.MAI_CODE_API_BASE = apiBase;
   ptyEnv.MAI_API_BASE = apiBase;
+  // SEC-22 : le JWT n'est jamais exposé dans l'environnement PTY ; il transite
+  // par un fichier aléatoire O_EXCL|O_NOFOLLOW 0600 dans userData privé (jamais /tmp partagé).
+  delete ptyEnv.MAI_SESSION_TOKEN;
+  let tokenFilePath: string | null = null;
   if (activeToken) {
-    ptyEnv.MAI_SESSION_TOKEN = activeToken;
+    const { randomBytes } = await import("node:crypto");
+    const { closeSync, constants, fchmodSync, lstatSync, openSync, writeFileSync: writeFd } = await import("node:fs");
+    const handoffDir = path.join(app.getPath("userData"), "cli-handoff");
+    if (!existsSync(handoffDir)) {
+      mkdirSync(handoffDir, { recursive: true, mode: 0o700 });
+    }
+    const dirStat = lstatSync(handoffDir);
+    if (dirStat.isSymbolicLink() || !dirStat.isDirectory()) {
+      throw new Error("Dossier de transfert de session compromis (lien symbolique détecté).");
+    }
+    tokenFilePath = path.join(handoffDir, `mai-${randomBytes(16).toString("hex")}.tok`);
+    const flags = constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0);
+    const fd = openSync(tokenFilePath, flags, 0o600);
+    try {
+      try {
+        fchmodSync(fd, 0o600);
+      } catch {
+        // fchmod optionnel sous Windows
+      }
+      writeFd(fd, activeToken, "utf8");
+    } finally {
+      closeSync(fd);
+    }
   }
 
-  const terminal = pty.spawn(shellPath, args, {
-    name: "xterm-256color", cols: 100, rows: 30,
-    cwd: app.getPath("home"),
-    env: ptyEnv,
-  });
+  let terminal: IPty;
+  try {
+    terminal = pty.spawn(shellPath, args, {
+      name: "xterm-256color", cols: 100, rows: 30,
+      cwd: app.getPath("home"),
+      env: ptyEnv,
+    });
+  } catch (spawnError) {
+    // BUG-61 : ne jamais laisser fuir le fichier token si pty.spawn lève.
+    if (tokenFilePath) {
+      try {
+        rmSync(tokenFilePath, { force: true });
+      } catch (rmErr) {
+        console.warn("[mAI CLI] Nettoyage du fichier token impossible:", rmErr);
+      }
+    }
+    throw spawnError;
+  }
   session.terminal = terminal;
   terminal.onData((data: string) => {
     if (!session.window.isDestroyed()) {
       session.window.webContents.send("cli:data", data);
     }
   });
-  return terminal;
+  return { terminal, tokenFilePath };
 }
 
 async function launchMai(session: CliSession, mai: string, bundled: boolean) {
-  const terminal = await spawnTerminal(
+  const { terminal, tokenFilePath } = await spawnTerminal(
     session,
     windows ? ["/d", "/q"] : ["-l"]
   );
   terminal.onExit(({ exitCode }: { exitCode: number }) => {
+    if (tokenFilePath) {
+      try {
+        rmSync(tokenFilePath, { force: true });
+      } catch {
+        // Déjà effacé par le CLI après lecture
+      }
+    }
     if (session.terminal !== terminal || session.window.isDestroyed()) { return; }
     session.terminal = undefined;
     publish(session, { running: false, error: exitCode ? "Le terminal s'est fermé avec une erreur." : undefined });
   });
-  terminal.write(quoteCommand(mai) + "\r");
+  const tokenArg = tokenFilePath
+    ? ` --mai-session-token-file=${quoteCommand(tokenFilePath)}`
+    : "";
+  terminal.write(`${quoteCommand(mai)}${tokenArg}\r`);
   return publish(session, {
     bundledCli: bundled,
     running: true,

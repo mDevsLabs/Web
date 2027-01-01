@@ -98,6 +98,7 @@ export const PROVIDER_NAMES: Record<string, string> = {
   perplexity: "Perplexity",
   playht: "PlayHT",
   poolside: "Poolside (Laguna)",
+  promo: "Offres temporaires",
   qwen: "Qwen / Alibaba",
   "recraft-ai": "Recraft",
   "reka-ai": "Reka AI",

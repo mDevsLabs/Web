@@ -11,18 +11,25 @@ import {
   registerInstaboxModelIds,
   resolveLiveInstaboxChatModels,
 } from "@/lib/ai/instabox-models";
-import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
-import { isPaidTier } from "@/lib/auth/plan";
-import { getMaiUser } from "@/lib/auth/session";
-import { getHttpSql } from "@/lib/db/queries/connection";
 import {
   effectiveModel,
   getModelCatalog,
   isFreeModelId,
+  isHiddenBackingModelId,
   isPublicChatModel,
+  preferFreeVariantsOnly,
   type SqlClient,
   type StoredModel,
-} from "@/openrouter-models";
+} from "@/lib/ai/openrouter-models";
+import { getPromoCatalogCandidates } from "@/lib/ai/promo-models.server";
+import {
+  isPromoWindowActive,
+  PROMO_FOURNISSEUR,
+} from "@/lib/ai/promo-models-shared";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
+import { isPaidTier, tierMeetsMinimum } from "@/lib/auth/plan";
+import { getMaiUser } from "@/lib/auth/session";
+import { getHttpSql } from "@/lib/db/queries/connection";
 import {
   type ChatModel,
   FALLBACK_MODELS,
@@ -40,7 +47,9 @@ function isFreeMaiCloudModelId(modelId: string): boolean {
   return (
     normalized === "mai-2" ||
     normalized === "mai-2-mini" ||
-    normalized === "mai-2.5-omni"
+    normalized === "mai-2.5-omni" ||
+    normalized === "mai-3-omni" ||
+    normalized === "mai-3-omni-oss"
   );
 }
 
@@ -120,14 +129,27 @@ function buildSovereignModels(byId: Map<string, StoredModel>): ChatModel[] {
   });
 }
 
-function filterChatModelsByAccess(
+export function filterChatModelsByAccess(
   models: readonly ChatModel[],
-  paid: boolean
+  tierOrPaid: string | boolean | null | undefined,
+  nowMs: number = Date.now()
 ): ChatModel[] {
-  const tier = paid ? "plus" : "free";
+  const tier =
+    typeof tierOrPaid === "boolean"
+      ? tierOrPaid
+        ? "plus"
+        : "free"
+      : (tierOrPaid ?? "free");
+  const paid = isPaidTier(tier);
   const filtered = models.filter((model) => {
     if (isBatchModelId(model.id)) {
       return false;
+    }
+    if (model.fournisseur === PROMO_FOURNISSEUR || model.promo) {
+      if (!model.promo || !isPromoWindowActive(model.promo, nowMs)) {
+        return false;
+      }
+      return tierMeetsMinimum(tier, model.promo.minTier);
     }
     if (
       !isInstaboxModelAccessAllowed({
@@ -160,7 +182,10 @@ async function loadPublicChatCatalogFromNeon(): Promise<ChatModel[] | null> {
 
   try {
     const sql = getHttpSql() as unknown as SqlClient;
-    const catalog = await getModelCatalog(sql);
+    const [catalog, promoModels] = await Promise.all([
+      getModelCatalog(sql),
+      getPromoCatalogCandidates().catch(() => []),
+    ]);
 
     const storedInstaboxIds = catalog.models
       .filter((model) => model.fournisseur === INSTABOX_FOURNISSEUR)
@@ -195,6 +220,7 @@ async function loadPublicChatCatalogFromNeon(): Promise<ChatModel[] | null> {
     const sovereignModels = buildSovereignModels(catalog.byId);
 
     const seen = new Set<string>();
+    const seenLower = new Set<string>();
     const combined: ChatModel[] = [];
 
     for (const model of [
@@ -202,14 +228,38 @@ async function loadPublicChatCatalogFromNeon(): Promise<ChatModel[] | null> {
       ...(enrichedLiveInstabox ?? []),
       ...dbChatModels,
     ]) {
-      if (!model.id || isBatchModelId(model.id) || seen.has(model.id)) {
+      if (
+        !model.id ||
+        isBatchModelId(model.id) ||
+        isHiddenBackingModelId(model.id) ||
+        seen.has(model.id)
+      ) {
         continue;
       }
       seen.add(model.id);
+      seenLower.add(model.id.toLowerCase());
       combined.push(model);
     }
 
-    return combined.length > 0 ? combined : null;
+    // Les modèles promotionnels coexistent sans jamais écraser un ID OpenRouter
+    // ou souverain déjà présent dans le catalogue.
+    for (const model of promoModels) {
+      if (
+        !model.id ||
+        isBatchModelId(model.id) ||
+        isHiddenBackingModelId(model.id) ||
+        seen.has(model.id) ||
+        seenLower.has(model.id.toLowerCase())
+      ) {
+        continue;
+      }
+      seen.add(model.id);
+      seenLower.add(model.id.toLowerCase());
+      combined.push(model);
+    }
+
+    const deduped = preferFreeVariantsOnly(combined);
+    return deduped.length > 0 ? deduped : null;
   } catch {
     return null;
   }
@@ -242,17 +292,22 @@ export async function buildCatalogModelsFromStored(
   const seen = new Set<string>();
   const combined: ChatModel[] = [];
   for (const model of [...sovereignModels, ...dbChatModels]) {
-    if (!model.id || isBatchModelId(model.id) || seen.has(model.id)) {
+    if (
+      !model.id ||
+      isBatchModelId(model.id) ||
+      isHiddenBackingModelId(model.id) ||
+      seen.has(model.id)
+    ) {
       continue;
     }
     seen.add(model.id);
     combined.push(model);
   }
 
-  const paid = isPaidTier(tier);
+  const deduped = preferFreeVariantsOnly(combined);
   return filterChatModelsByAccess(
-    combined.length > 0 ? combined : FALLBACK_MODELS,
-    paid
+    deduped.length > 0 ? deduped : FALLBACK_MODELS,
+    tier ?? "free"
   );
 }
 
@@ -268,11 +323,11 @@ export async function fetchUserModels(
     ]);
 
     if (neonCatalog) {
-      return filterChatModelsByAccess(neonCatalog, isPaidTier(user?.tier));
+      return filterChatModelsByAccess(neonCatalog, user?.tier ?? "free");
     }
 
     if (user) {
-      return filterChatModelsByAccess(FALLBACK_MODELS, isPaidTier(user.tier));
+      return filterChatModelsByAccess(FALLBACK_MODELS, user.tier ?? "free");
     }
 
     return FALLBACK_MODELS;
@@ -315,10 +370,10 @@ export async function fetchModelsForUser(params: {
 
     return filterChatModelsByAccess(
       neonCatalog ?? FALLBACK_MODELS,
-      isPaidTier(tier)
+      tier ?? "free"
     );
   } catch (err) {
     console.error("Erreur fetchModelsForUser:", err);
-    return filterChatModelsByAccess(FALLBACK_MODELS, false);
+    return filterChatModelsByAccess(FALLBACK_MODELS, "free");
   }
 }

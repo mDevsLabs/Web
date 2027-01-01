@@ -6,6 +6,9 @@ import {
   ExternalLinkIcon as ExternalLink,
   RefreshCwIcon as RefreshCw,
 } from "@mdevs/icons";
+import { Alert } from "@mdevs/ui/primitives/alert";
+import { Badge } from "@mdevs/ui/primitives/badge";
+import { Button } from "@mdevs/ui/primitives/button";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/site/router";
 import {
@@ -36,12 +39,12 @@ function StatusBadge({ status }: { status: SupportStatus }) {
   const presentation = STATUS_PRESENTATION[status];
   const Icon = presentation.icon;
   return (
-    <span
+    <Badge
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold ${presentation.background} ${presentation.text}`}
     >
       <Icon aria-hidden="true" className="h-3.5 w-3.5" />
       {presentation.label}
-    </span>
+    </Badge>
   );
 }
 
@@ -114,18 +117,19 @@ export function SupportServiceStatus({
             La plateforme fonctionne-t-elle ?
           </h2>
         </div>
-        <button
+        <Button
           className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50"
           disabled={loading}
           onClick={refresh}
-          type="button"
+          size="sm"
+          variant="outline"
         >
           <RefreshCw
             aria-hidden="true"
             className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
           />
           Actualiser
-        </button>
+        </Button>
       </div>
 
       <div
@@ -157,30 +161,34 @@ export function SupportServiceStatus({
             </div>
           </div>
         ) : error ? (
-          <div
-            className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4"
-            role="alert"
+          <Alert
+            className="rounded-2xl border border-amber-200 bg-amber-50 p-4"
+            live
+            tone="warning"
           >
-            <AlertTriangle
-              aria-hidden="true"
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
-            />
-            <div>
-              <p className="text-sm font-bold text-amber-900">
-                Statut indisponible
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-amber-800">
-                {error}
-              </p>
-              <button
-                className="mt-3 text-xs font-bold text-amber-900 underline"
-                onClick={refresh}
-                type="button"
-              >
-                Réessayer
-              </button>
+            <div className="flex gap-3">
+              <AlertTriangle
+                aria-hidden="true"
+                className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
+              />
+              <div>
+                <p className="text-sm font-bold text-amber-900">
+                  Statut indisponible
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-amber-800">
+                  {error}
+                </p>
+                <Button
+                  className="mt-3 text-xs font-bold text-amber-900 underline"
+                  onClick={refresh}
+                  size="sm"
+                  variant="ghost"
+                >
+                  Réessayer
+                </Button>
+              </div>
             </div>
-          </div>
+          </Alert>
         ) : data ? (
           <div className="space-y-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

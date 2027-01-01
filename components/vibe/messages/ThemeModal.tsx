@@ -5,8 +5,10 @@
  * ============================================================================
  */
 
-import { PaletteIcon as Palette, XIcon as X } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Dialog } from "@mdevs/ui/primitives/dialog";
 import type React from "react";
+import { useVibePortalContainer } from "@/components/vibe/common/portal-container";
 import {
   CHAT_BACKGROUND_THEMES,
   type ChatBackgroundTheme,
@@ -37,31 +39,31 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
   onChangeChatBackgroundTheme,
   onChangeMessageBubbleShape,
 }) => {
-  if (!open) return null;
+  const portalContainer = useVibePortalContainer();
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-md vibe-chat-modal-content rounded-3xl p-5 space-y-4 animate-scaleUp text-zinc-900 vibe-dark:text-white max-h-[90vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b border-zinc-200 vibe-dark:border-zinc-800 pb-3">
-          <div className="flex items-center gap-2">
-            <Palette className="w-4 h-4 text-zinc-900 vibe-dark:text-white" />
-            <h3 className="text-sm font-bold">Personnaliser la discussion</h3>
-          </div>
-          <button
-            className="vibe-chat-icon-btn p-1"
+    <Dialog
+      className="w-full max-w-md vibe-chat-modal-content rounded-3xl p-5 text-zinc-900 vibe-dark:text-white max-h-[90vh] overflow-y-auto"
+      closeLabel="Fermer"
+      container={portalContainer}
+      footer={
+        <div className="flex justify-end">
+          <Button
+            className="vibe-chat-send-btn py-2 px-5 text-xs font-bold transition-colors shadow"
             onClick={onClose}
-            type="button"
+            size="sm"
           >
-            <X className="w-4 h-4" />
-          </button>
+            Terminer
+          </Button>
         </div>
-
+      }
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      open={open}
+      title="Personnaliser la discussion"
+    >
+      <div className="space-y-4">
         {/* Section 1 : Couleur ou Dégradé des bulles envoyées */}
         <div className="space-y-2">
           <label className="text-xs font-bold text-zinc-700 vibe-dark:text-zinc-300 flex items-center gap-1.5">
@@ -151,17 +153,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
             )}
           </div>
         </div>
-
-        <div className="pt-2 flex justify-end">
-          <button
-            className="vibe-chat-send-btn py-2 px-5 text-xs font-bold transition-colors shadow"
-            onClick={onClose}
-            type="button"
-          >
-            Terminer
-          </button>
-        </div>
       </div>
-    </div>
+    </Dialog>
   );
 };

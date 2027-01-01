@@ -1,2068 +1,2129 @@
 {
+  "flashcards": [
+    {
+      "answer": "Une nouvelle ou un message / Une information annoncée",
+      "hint": "Ἀγγελία (angelia) désigne une nouvelle ou un message.",
+      "id": "5e-grec-09-fc-1",
+      "question": "Dans un titre, que peut désigner ἀγγελία (angelia) ?"
+    },
+    {
+      "answer": "Adverbe de temps / Signifie aujourd'hui",
+      "hint": "C'est un adverbe de temps = aujourd'hui.",
+      "id": "5e-grec-09-fc-2",
+      "question": "Sur σήμερον (semeron), quelles réponses sont vraies ?"
+    },
+    {
+      "answer": "Message ou nouvelle / Information transmise",
+      "hint": "Annonce ou message d'actualité.",
+      "id": "5e-grec-09-fc-3",
+      "question": "Quelles propositions décrivent ἀγγελία (angelia) ?"
+    },
+    {
+      "answer": "Nom grec d'Athènes / Cité grecque",
+      "hint": "C'est Athènes, cité grecque.",
+      "id": "5e-grec-09-fc-4",
+      "question": "Deux infos justes sur Ἀθῆναι (Athenai) ?"
+    }
+  ],
   "id": "5e-grec-09",
-  "year": "5e",
-  "subject": "grec",
-  "title": "Médias et actualité en grec ancien",
   "order": 9,
+  "subject": "grec",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un titre » et « Commenter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un titre",
+      "Unité 2 — Commenter",
+      "Ἀγγελία (angelia) désigne une nouvelle ou un message.",
+      "C'est un adverbe de temps = aujourd'hui.",
+      "Annonce ou message d'actualité."
+    ],
+    "summary": "Synthèse de Grec (5e) sur « Médias et actualité en grec ancien » : Lire un titre et Commenter.",
+    "title": "Médias et actualité en grec ancien"
+  },
+  "title": "Médias et actualité en grec ancien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un titre",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans un titre, que peut désigner ἀγγελία (angelia) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ἀγγελία (angelia) désigne une nouvelle ou un message.",
+              "id": "q1",
               "options": [
                 "Une nouvelle ou un message",
                 "Un stade",
                 "Une information annoncée",
                 "Un navire"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Dans un titre, que peut désigner ἀγγελία (angelia) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie σήμερον (semeron) ?",
+              "correctAnswers": [1],
               "explanation": "Σήμερον (semeron) veut dire « aujourd'hui ».",
+              "id": "q2",
               "options": ["Demain", "Aujourd'hui", "Hier", "Souvent"],
-              "correctAnswers": [1]
+              "question": "Que signifie σήμερον (semeron) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) renvoie à…",
+              "correctAnswers": [1],
               "explanation": "Ἀθῆναι (Athenai) est le nom grec d'Athènes.",
+              "id": "q3",
               "options": ["Sparte", "Athènes", "Delphes", "Corinthe"],
-              "correctAnswers": [1]
+              "question": "Ἀθῆναι (Athenai) renvoie à…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un titre ouvert par σήμερον (semeron) situe l'info…",
+              "correctAnswers": [1],
               "explanation": "L'adverbe indique le jour présent.",
+              "id": "q4",
               "options": ["Hier", "Aujourd'hui", "Demain", "Jamais"],
-              "correctAnswers": [1]
+              "question": "Un titre ouvert par σήμερον (semeron) situe l'info…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ἀγγελία ἐκ Ἀθῆνῶν » : la nouvelle vient…",
+              "correctAnswers": [1],
               "explanation": "Ἐκ + génitif marque la provenance.",
+              "id": "q5",
               "options": ["De Rome", "D'Athènes", "De Crète", "De Troie"],
-              "correctAnswers": [1]
+              "question": "« ἀγγελία ἐκ Ἀθῆνῶν » : la nouvelle vient…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) est un nom…",
+              "correctAnswers": [1],
               "explanation": "Le mot est féminin en grec ancien.",
+              "id": "q6",
               "options": ["Masculin", "Féminin", "Neutre", "Verbe"],
-              "correctAnswers": [1]
+              "question": "Ἀγγελία (angelia) est un nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour lire un titre, repère d'abord…",
+              "correctAnswers": [0],
               "explanation": "Les mots-clés structurent le sens.",
+              "id": "q7",
               "options": [
                 "Le nom principal",
                 "Les chiffres romains",
                 "La ponctuation",
                 "Les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Pour lire un titre, repère d'abord…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Σήμερον (semeron) apparaît souvent…",
+              "correctAnswers": [0],
               "explanation": "L'adverbe de temps ouvre le titre.",
+              "id": "q8",
               "options": ["En tête", "En signature", "En note", "En marge"],
-              "correctAnswers": [0]
+              "question": "Σήμερον (semeron) apparaît souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) oriente vers des faits…",
+              "correctAnswers": [0],
               "explanation": "Le toponyme pointe la cité attique.",
+              "id": "q9",
               "options": ["À Athènes", "En Égypte", "En Gaule", "En Inde"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) oriente vers des faits…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lire un titre grec, c'est…",
+              "correctAnswers": [1],
               "explanation": "Il faut identifier les mots importants.",
+              "id": "q10",
               "options": [
                 "Ignorer le lieu",
                 "Repérer les mots-clés",
                 "Traduire au hasard",
                 "Chercher des chiffres"
               ],
-              "correctAnswers": [1]
+              "question": "Lire un titre grec, c'est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sur σήμερον (semeron), quelles réponses sont vraies ?",
+              "correctAnswers": [0, 1],
               "explanation": "C'est un adverbe de temps = aujourd'hui.",
+              "id": "q1",
               "options": [
                 "Adverbe de temps",
                 "Signifie aujourd'hui",
                 "Signifie demain",
                 "Préposition"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Sur σήμερον (semeron), quelles réponses sont vraies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Περί (peri) + génitif dans un titre indique…",
+              "correctAnswers": [0],
               "explanation": "Περί (peri) introduit le sujet traité.",
+              "id": "q2",
               "options": ["Le thème", "L'heure", "L'auteur", "La couleur"],
-              "correctAnswers": [0]
+              "question": "Περί (peri) + génitif dans un titre indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« ἀγγελία περὶ πολέμου » concerne…",
+              "correctAnswers": [1],
               "explanation": "Nouvelle au sujet de la guerre.",
+              "id": "q3",
               "options": ["Un marché", "La guerre", "Un banquet", "Un jardin"],
-              "correctAnswers": [1]
+              "question": "« ἀγγελία περὶ πολέμου » concerne…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« σήμερον ἐν Ἀθήναις » : quand et où ?",
+              "correctAnswers": [1],
               "explanation": "Aujourd'hui dans la cité d'Athènes.",
+              "id": "q4",
               "options": [
                 "Hier Sparte",
                 "Aujourd'hui Athènes",
                 "Demain Delphes",
                 "Jamais"
               ],
-              "correctAnswers": [1]
+              "question": "« σήμερον ἐν Ἀθήναις » : quand et où ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) ≈ en français…",
+              "correctAnswers": [1],
               "explanation": "Sens proche de « nouvelle, message ».",
+              "id": "q5",
               "options": ["Chanson", "Nouvelle", "Meuble", "Couleur"],
-              "correctAnswers": [1]
+              "question": "Ἀγγελία (angelia) ≈ en français…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Lecture rapide : repère…",
+              "correctAnswers": [1],
               "explanation": "Toponymes et adverbes guident.",
+              "id": "q6",
               "options": [
                 "Mots latins",
                 "Toponymes et adverbes",
                 "Tirets",
                 "Initiales"
               ],
-              "correctAnswers": [1]
+              "question": "Lecture rapide : repère…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) sert surtout de…",
+              "correctAnswers": [0],
               "explanation": "Nom de cité au nominatif pluriel.",
+              "id": "q7",
               "options": ["Nom de cité", "Verbe", "Adjectif", "Particule"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) sert surtout de…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Titre avec ἀγγελία (angelia) = …",
+              "correctAnswers": [1],
               "explanation": "Annonce d'une information.",
+              "id": "q8",
               "options": ["Recette", "Nouvelle", "Carte", "Liste"],
-              "correctAnswers": [1]
+              "question": "Titre avec ἀγγελία (angelia) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Σήμερον (semeron) n'est pas…",
+              "correctAnswers": [2],
               "explanation": "Demain se traduit autrement.",
+              "id": "q9",
               "options": ["Aujourd'hui", "Ce jour", "Demain", "Jour présent"],
-              "correctAnswers": [2]
+              "question": "Σήμερον (semeron) n'est pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lire un titre, c'est deviner…",
+              "correctAnswers": [0],
               "explanation": "Contexte ville/temps complète le sens.",
+              "id": "q10",
               "options": ["Sens global", "Orthographe latine", "Météo", "Prix"],
-              "correctAnswers": [0]
+              "question": "Lire un titre, c'est deviner…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles propositions décrivent ἀγγελία (angelia) ?",
+              "correctAnswers": [0, 1],
               "explanation": "Annonce ou message d'actualité.",
+              "id": "q1",
               "options": [
                 "Message ou nouvelle",
                 "Information transmise",
                 "Temple",
                 "Rivière"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles propositions décrivent ἀγγελία (angelia) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Dans « σήμερον ἡ ἀγγελία », σήμερον (semeron) précise…",
+              "correctAnswers": [1],
               "explanation": "La nouvelle est d'aujourd'hui.",
+              "id": "q2",
               "options": ["Le lieu", "La date", "L'auteur", "La couleur"],
-              "correctAnswers": [1]
+              "question": "Dans « σήμερον ἡ ἀγγελία », σήμερον (semeron) précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) au pluriel nomme…",
+              "correctAnswers": [1],
               "explanation": "Forme habituelle pour la cité.",
+              "id": "q3",
               "options": ["Une île", "Athènes", "Un fleuve", "Un roi"],
-              "correctAnswers": [1]
+              "question": "Ἀθῆναι (Athenai) au pluriel nomme…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Titre : « ἀγγελία ἐν Ἀθήναις » → lieu…",
+              "correctAnswers": [1],
               "explanation": "Ἐν + datif : à Athènes.",
+              "id": "q4",
               "options": ["À Sparte", "À Athènes", "À Rome", "En mer"],
-              "correctAnswers": [1]
+              "question": "Titre : « ἀγγελία ἐν Ἀθήναις » → lieu…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Mot central d'un titre d'actualité souvent…",
+              "correctAnswers": [0],
               "explanation": "Ἀγγελία (angelia) annonce le contenu.",
+              "id": "q5",
               "options": [
                 "ἀγγελία (angelia)",
                 "σῆμα seul",
                 "βιβλίον seul",
                 "ὄρος seul"
               ],
-              "correctAnswers": [0]
+              "question": "Mot central d'un titre d'actualité souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Σήμερον (semeron) répond à la question…",
+              "correctAnswers": [1],
               "explanation": "Adverbe de temps présent.",
+              "id": "q6",
               "options": ["Où ?", "Quand ?", "Pourquoi ?", "Combien ?"],
-              "correctAnswers": [1]
+              "question": "Σήμερον (semeron) répond à la question…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lire Ἀθῆναι (Athenai) permet de…",
+              "correctAnswers": [1],
               "explanation": "Situer géographiquement l'événement.",
+              "id": "q7",
               "options": ["Dater", "Localiser", "Compter", "Mesurer"],
-              "correctAnswers": [1]
+              "question": "Lire Ἀθῆναι (Athenai) permet de…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Avec περί (peri), on attend le cas…",
+              "correctAnswers": [0],
               "explanation": "Περί (peri) régit le génitif.",
+              "id": "q8",
               "options": [
                 "Génitif",
                 "Nominatif seul",
                 "Vocatif",
                 "Accusatif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Avec περί (peri), on attend le cas…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un titre grec se lit comme…",
+              "correctAnswers": [1],
               "explanation": "Phrase courte à décoder par blocs.",
+              "id": "q9",
               "options": [
                 "Liste de chiffres",
                 "Phrase condensée",
                 "Poème long",
                 "Carte"
               ],
-              "correctAnswers": [1]
+              "question": "Un titre grec se lit comme…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) : idée de…",
+              "correctAnswers": [0],
               "explanation": "Annoncer une nouvelle.",
+              "id": "q10",
               "options": ["Annoncer", "Dormir", "Courir", "Peindre"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) : idée de…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux infos justes sur Ἀθῆναι (Athenai) ?",
+              "correctAnswers": [0, 1],
               "explanation": "C'est Athènes, cité grecque.",
+              "id": "q1",
               "options": [
                 "Nom grec d'Athènes",
                 "Cité grecque",
                 "Fleuve de France",
                 "Déesse seule"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux infos justes sur Ἀθῆναι (Athenai) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« σήμερον » dans un titre = actualité…",
+              "correctAnswers": [1],
               "explanation": "Du jour présent.",
+              "id": "q2",
               "options": ["Archives", "Du jour", "Fictive", "Latine"],
-              "correctAnswers": [1]
+              "question": "« σήμερον » dans un titre = actualité…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) et « information » : lien…",
+              "correctAnswers": [1],
               "explanation": "Registre proche.",
+              "id": "q3",
               "options": ["Aucun", "Proche", "Opposé", "Chimique"],
-              "correctAnswers": [1]
+              "question": "Ἀγγελία (angelia) et « information » : lien…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Περί (peri) dans un titre aide à…",
+              "correctAnswers": [0],
               "explanation": "Trouver le sujet.",
+              "id": "q4",
               "options": [
                 "Le thème",
                 "La température",
                 "La vitesse",
                 "Le poids"
               ],
-              "correctAnswers": [0]
+              "question": "Περί (peri) dans un titre aide à…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Titre sans verbe : sens via…",
+              "correctAnswers": [0],
               "explanation": "Noms et prépositions.",
+              "id": "q5",
               "options": [
                 "Noms et prépositions",
                 "Chiffres",
                 "Latin",
                 "Images"
               ],
-              "correctAnswers": [0]
+              "question": "Titre sans verbe : sens via…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) : nature…",
+              "correctAnswers": [0],
               "explanation": "Adverbe.",
+              "id": "q6",
               "options": ["Adverbe", "Nom", "Verbe", "Conjonction"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) : nature…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ἀγγελία περὶ ναυμαχίας » : …",
+              "correctAnswers": [1],
               "explanation": "Nouvelle sur bataille navale.",
+              "id": "q7",
               "options": ["Banquet", "Bataille navale", "Jardin", "École"],
-              "correctAnswers": [1]
+              "question": "« ἀγγελία περὶ ναυμαχίας » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« depuis Athènes » : forme fréquente…",
+              "correctAnswers": [0],
               "explanation": "Ἐκ Ἀθήνων.",
+              "id": "q8",
               "options": ["Ἀθήνων", "σήμερον", "λέγεται", "περί"],
-              "correctAnswers": [0]
+              "question": "« depuis Athènes » : forme fréquente…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ne pas confondre Ἀθῆναι (Athenai) et…",
+              "correctAnswers": [0],
               "explanation": "Ἀθήνη = déesse.",
+              "id": "q9",
               "options": ["Ἀθήνη (déesse)", "βίος", "πόλις", "ἀγορά"],
-              "correctAnswers": [0]
+              "question": "Ne pas confondre Ἀθῆναι (Athenai) et…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Stratégie de lecture : d'abord…",
+              "correctAnswers": [0],
               "explanation": "Vocabulaire du chapitre.",
+              "id": "q10",
               "options": [
                 "Mots du chapitre",
                 "Ignorer le grec",
                 "Tout en latin",
                 "Effacer les noms"
               ],
-              "correctAnswers": [0]
+              "question": "Stratégie de lecture : d'abord…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots situent le temps dans un titre ?",
+              "correctAnswers": [0, 2],
               "explanation": "Σήμερον (semeron) = aujourd'hui.",
+              "id": "q1",
               "options": [
                 "σήμερον (semeron)",
                 "ἀγγελία (angelia) seule",
                 "Adverbes de temps proches",
                 "ὄρος"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots situent le temps dans un titre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ἡ ἀγγελία σήμερον » : l'article ἡ montre…",
+              "correctAnswers": [0],
               "explanation": "Nom féminin ἀγγελία (angelia).",
+              "id": "q2",
               "options": ["Genre féminin", "Pluriel", "Verbe", "Préposition"],
-              "correctAnswers": [0]
+              "question": "« ἡ ἀγγελία σήμερον » : l'article ἡ montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) répond surtout à…",
+              "correctAnswers": [0],
               "explanation": "Question du lieu.",
+              "id": "q3",
               "options": ["Où ?", "Comment ?", "Pourquoi ?", "Combien ?"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) répond surtout à…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "περί (peri) + πολέμου signifie…",
+              "correctAnswers": [1],
               "explanation": "Au sujet de la guerre.",
+              "id": "q4",
               "options": [
                 "Dans la guerre",
                 "Au sujet de la guerre",
                 "Sans guerre",
                 "Après guerre"
               ],
-              "correctAnswers": [1]
+              "question": "περί (peri) + πολέμου signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Lire « ἀγγελία » sans contexte : sens minimal…",
+              "correctAnswers": [0],
               "explanation": "Nouvelle / message.",
+              "id": "q5",
               "options": ["Nouvelle", "Montagne", "Porte", "Soleil"],
-              "correctAnswers": [0]
+              "question": "Lire « ἀγγελία » sans contexte : sens minimal…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) vs hier : …",
+              "correctAnswers": [0],
               "explanation": "Aujourd'hui ≠ hier.",
+              "id": "q6",
               "options": [
                 "Sens différent",
                 "Même sens",
                 "Même lieu",
                 "Synonymes"
               ],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) vs hier : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« σήμερον περὶ Ἀθήνων » combine…",
+              "correctAnswers": [0],
               "explanation": "Temps + sujet Athènes.",
+              "id": "q7",
               "options": ["Temps et thème", "Couleur", "Poids", "Latin"],
-              "correctAnswers": [0]
+              "question": "« σήμερον περὶ Ἀθήνων » combine…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) en titre implique…",
+              "correctAnswers": [0],
               "explanation": "Contenu informatif.",
+              "id": "q8",
               "options": ["Un message", "Meuble", "Animal", "Silence"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) en titre implique…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Datif « à Athènes » : …",
+              "correctAnswers": [0],
               "explanation": "Ἀθήναις.",
+              "id": "q9",
               "options": ["Ἀθήναις", "σήμερον", "λέγεται", "περί"],
-              "correctAnswers": [0]
+              "question": "Datif « à Athènes » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Décoder un titre : regrouper…",
+              "correctAnswers": [0],
               "explanation": "Mots par fonction.",
+              "id": "q10",
               "options": [
                 "Par blocs de sens",
                 "Au hasard",
                 "Par couleur",
                 "Par emoji"
               ],
-              "correctAnswers": [0]
+              "question": "Décoder un titre : regrouper…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux sens de περί (peri) + génitif ?",
+              "correctAnswers": [0, 1],
               "explanation": "Au sujet de / concernant.",
+              "id": "q1",
               "options": ["Au sujet de", "Concernant", "Sous", "Malgré"],
-              "correctAnswers": [0, 1]
+              "question": "Deux sens de περί (peri) + génitif ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ἀγγελία ἐκ Σπάρτης » : …",
+              "correctAnswers": [0],
               "explanation": "Nouvelle de Sparte.",
+              "id": "q2",
               "options": ["De Sparte", "D'Athènes", "De Delphes", "De Troie"],
-              "correctAnswers": [0]
+              "question": "« ἀγγελία ἐκ Σπάρτης » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) s'écrit…",
+              "correctAnswers": [0],
               "explanation": "Avec accent sur η.",
+              "id": "q3",
               "options": ["Σήμερον", "Semeron latin", "Sempre", "Semaine"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) s'écrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ἀθῆναι σήμερον » : …",
+              "correctAnswers": [1],
               "explanation": "Athènes aujourd'hui.",
+              "id": "q4",
               "options": [
                 "Athènes hier",
                 "Athènes aujourd'hui",
                 "Sparte",
                 "Delphes"
               ],
-              "correctAnswers": [1]
+              "question": "« Ἀθῆναι σήμερον » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) : registre…",
+              "correctAnswers": [0],
               "explanation": "Public / informatif.",
+              "id": "q5",
               "options": ["Public", "Secret", "Maths", "Musique"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) : registre…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "περί (peri) n'indique pas…",
+              "correctAnswers": [2],
               "explanation": "Pas l'heure exacte.",
+              "id": "q6",
               "options": ["Thème", "Sujet", "Heure exacte", "Domaine"],
-              "correctAnswers": [2]
+              "question": "περί (peri) n'indique pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) : …",
+              "correctAnswers": [0],
               "explanation": "Cité attique.",
+              "id": "q7",
               "options": ["Cité attique", "Mer Rouge", "Alpes", "Nil"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« ἀγγελία περὶ ἐκκλησίας » : …",
+              "correctAnswers": [0],
               "explanation": "Assemblée.",
+              "id": "q8",
               "options": ["Assemblée", "Poisson", "Route", "Nuage"],
-              "correctAnswers": [0]
+              "question": "« ἀγγελία περὶ ἐκκλησίας » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) accompagne…",
+              "correctAnswers": [0],
               "explanation": "Une nouvelle.",
+              "id": "q9",
               "options": ["Une nouvelle", "Une couleur", "Un emoji", "Rien"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) accompagne…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif u1 : comprendre…",
+              "correctAnswers": [0],
               "explanation": "Le sujet annoncé.",
+              "id": "q10",
               "options": ["Le sujet", "Latin", "Menu", "Météo"],
-              "correctAnswers": [0]
+              "question": "Objectif u1 : comprendre…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments localisent un titre ?",
+              "correctAnswers": [0, 1],
               "explanation": "Toponyme et ἐν + datif.",
+              "id": "q1",
               "options": [
                 "Ἀθῆναι (Athenai)",
                 "ἐν + datif",
                 "σήμερon seul",
                 "Couleur"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels éléments localisent un titre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ἀγγελία vs « guerre » seule : …",
+              "correctAnswers": [0],
               "explanation": "Cadre « nouvelle ».",
+              "id": "q2",
               "options": ["Cadre nouvelle", "Identique", "Couleur", "Nombre"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία vs « guerre » seule : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« περὶ ἀγγελίας » : …",
+              "correctAnswers": [0],
               "explanation": "Au sujet d'une nouvelle.",
+              "id": "q3",
               "options": [
                 "D'une nouvelle",
                 "D'un temple",
                 "D'un cheval",
                 "D'une étoile"
               ],
-              "correctAnswers": [0]
+              "question": "« περὶ ἀγγελίας » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) : opposé…",
+              "correctAnswers": [0],
               "explanation": "Autre jour vs aujourd'hui.",
+              "id": "q4",
               "options": ["Autre jour", "Même jour", "Même mot", "Même ville"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) : opposé…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) : genre…",
+              "correctAnswers": [0],
               "explanation": "Féminin pluriel usuel.",
+              "id": "q5",
               "options": ["Féminin", "Masculin seul", "Neutre seul", "Verbe"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) : genre…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Titre « ἀγγελία · πόλεμος » : …",
+              "correctAnswers": [0],
               "explanation": "Thème guerre.",
+              "id": "q6",
               "options": ["Guerre", "Recette", "Carte", "Blague"],
-              "correctAnswers": [0]
+              "question": "Titre « ἀγγελία · πόλεμος » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "περί (peri) + gen. : …",
+              "correctAnswers": [0],
               "explanation": "Préposition + génitif.",
+              "id": "q7",
               "options": ["+ génitif", "+ latin", "+ chiffre", "+ emoji"],
-              "correctAnswers": [0]
+              "question": "περί (peri) + gen. : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) évite…",
+              "correctAnswers": [0],
               "explanation": "Confondre avec archive.",
+              "id": "q8",
               "options": ["Archive vieille", "Info du jour", "Grec", "Titre"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) évite…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ἐν Ἀθήναις : …",
+              "correctAnswers": [0],
               "explanation": "Lieu de l'événement.",
+              "id": "q9",
               "options": ["Lieu", "Temps", "Auteur", "Prix"],
-              "correctAnswers": [0]
+              "question": "Ἐν Ἀθήναις : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Relire en français…",
+              "correctAnswers": [0],
               "explanation": "Vérifier le sens global.",
+              "id": "q10",
               "options": ["Naturel", "Mot à mot rigide", "Latin", "À l'envers"],
-              "correctAnswers": [0]
+              "question": "Relire en français…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots-clés du chapitre ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ἀγγελία et σήμερον.",
+              "id": "q1",
               "options": [
                 "ἀγγελία (angelia)",
                 "σήμερον (semeron)",
                 "χρῶμα",
                 "ὄνος"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux mots-clés du chapitre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« σήμερον ἡ μεγάλη ἀγγελία » : μεγάλη …",
+              "correctAnswers": [0],
               "explanation": "Grande = importante.",
+              "id": "q2",
               "options": ["Importante", "Petite", "Bleue", "Lente"],
-              "correctAnswers": [0]
+              "question": "« σήμερον ἡ μεγάλη ἀγγελία » : μεγάλη …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ἀθῆναι et cas différents : même cité ?",
+              "correctAnswers": [0],
               "explanation": "Oui, même référent.",
+              "id": "q3",
               "options": ["Oui", "Autre pays", "Fleuve", "Dieu"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι et cas différents : même cité ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« περὶ τῆς ἀγγελίας » : …",
+              "correctAnswers": [0],
               "explanation": "À propos de la nouvelle.",
+              "id": "q4",
               "options": [
                 "À propos de la nouvelle",
                 "Sans nouvelle",
                 "Contre Sparte",
                 "Hier"
               ],
-              "correctAnswers": [0]
+              "question": "« περὶ τῆς ἀγγελίας » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Titre sans σήμερον : date…",
+              "correctAnswers": [0],
               "explanation": "Peut manquer.",
+              "id": "q5",
               "options": [
                 "Peut manquer",
                 "Toujours demain",
                 "Interdite",
                 "Latine"
               ],
-              "correctAnswers": [0]
+              "question": "Titre sans σήμερον : date…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ἀγγελία en tête…",
+              "correctAnswers": [0],
               "explanation": "Cadre l'info.",
+              "id": "q6",
               "options": [
                 "Cadre l'info",
                 "Efface lieu",
                 "Remplace temps",
                 "Latin"
               ],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία en tête…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "περὶ Ἀθήνων : sujet…",
+              "correctAnswers": [0],
               "explanation": "Athènes.",
+              "id": "q7",
               "options": ["Athènes", "Sparte", "Mer", "Ciel"],
-              "correctAnswers": [0]
+              "question": "περὶ Ἀθήνων : sujet…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) : accent…",
+              "correctAnswers": [0],
               "explanation": "Sur η (Σή-).",
+              "id": "q8",
               "options": ["Sur η", "Jamais", "Latin", "Anglais"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) : accent…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) : …",
+              "correctAnswers": [0],
               "explanation": "Cité connue.",
+              "id": "q9",
               "options": ["Cité connue", "Désert", "Village", "Île lointaine"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Un seul mot connu : …",
+              "correctAnswers": [0],
               "explanation": "σήμερον ou ἀγγελία.",
+              "id": "q10",
               "options": [
                 "σήμερον ou ἀγγελία",
                 "Suffixe latin",
                 "Chiffre",
                 "Emoji"
               ],
-              "correctAnswers": [0]
+              "question": "Un seul mot connu : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un titre grec court est…",
+              "correctAnswers": [0, 1],
               "explanation": "Peu de mots, sens condensé.",
+              "id": "q1",
               "options": [
                 "Peu de mots",
                 "Sens condensé",
                 "Roman",
                 "Liste latine"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Un titre grec court est…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ἀγγελία περὶ σπονδῶν » : …",
+              "correctAnswers": [0],
               "explanation": "Trêve.",
+              "id": "q2",
               "options": ["Trêve", "Banquet", "Jeu", "Pluie"],
-              "correctAnswers": [0]
+              "question": "« ἀγγελία περὶ σπονδῶν » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "σήμερον + lieu : …",
+              "correctAnswers": [0],
               "explanation": "Lire temps et lieu.",
+              "id": "q3",
               "options": [
                 "Lire les deux",
                 "Ignorer lieu",
                 "Ignorer temps",
                 "Latin"
               ],
-              "correctAnswers": [0]
+              "question": "σήμερον + lieu : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Transcription Ἀθῆναι (Athenai)…",
+              "correctAnswers": [0],
               "explanation": "Athenai.",
+              "id": "q4",
               "options": ["Athenai", "Semeron", "Legetai", "Peri"],
-              "correctAnswers": [0]
+              "question": "Transcription Ἀθῆναι (Athenai)…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Transcription περί (peri)…",
+              "correctAnswers": [0],
               "explanation": "Peri.",
+              "id": "q5",
               "options": ["Peri", "Angelía", "Athenai", "Semeron"],
-              "correctAnswers": [0]
+              "question": "Transcription περί (peri)…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Forme plus naturelle : …",
+              "correctAnswers": [0],
               "explanation": "Ἀγγελία ἐξ Ἀθήνων.",
+              "id": "q6",
               "options": [
                 "Ἀγγελία ἐξ Ἀθήνων",
                 "σήμερον σήμερον",
                 "περί σήμερον",
                 "λέγεται σήμερον"
               ],
-              "correctAnswers": [0]
+              "question": "Forme plus naturelle : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Transcription ἀγγελία (angelia)…",
+              "correctAnswers": [0],
               "explanation": "Angelía.",
+              "id": "q7",
               "options": ["Angelía", "Legetai", "Peri", "Athenai"],
-              "correctAnswers": [0]
+              "question": "Transcription ἀγγελία (angelia)…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Comprendre sans tout traduire : …",
+              "correctAnswers": [0],
               "explanation": "Mots du chapitre aident.",
+              "id": "q8",
               "options": ["Possible", "Impossible", "Interdit", "Latin"],
-              "correctAnswers": [0]
+              "question": "Comprendre sans tout traduire : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Transcription σήμερον (semeron)…",
+              "correctAnswers": [0],
               "explanation": "Semeron.",
+              "id": "q9",
               "options": ["Semeron", "Peri", "Legetai", "Athenai"],
-              "correctAnswers": [0]
+              "question": "Transcription σήμερον (semeron)…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Étape finale : …",
+              "correctAnswers": [0],
               "explanation": "Phrase française claire.",
+              "id": "q10",
               "options": ["Reformuler", "Chiffres", "Emoji", "Silence"],
-              "correctAnswers": [0]
+              "question": "Étape finale : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Valider la lecture : tu peux…",
+              "correctAnswers": [0, 1],
               "explanation": "Sujet, lieu, temps.",
+              "id": "q1",
               "options": [
                 "Dire le sujet",
                 "Indiquer lieu ou temps",
                 "Compter lettres latines",
                 "Ignorer περί"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Valider la lecture : tu peux…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« σήμερον ἀγγελία περὶ Ἀθήνων » = …",
+              "correctAnswers": [0],
               "explanation": "Aujourd'hui nouvelle sur Athènes.",
+              "id": "q2",
               "options": [
                 "Aujourd'hui nouvelle sur Athènes",
                 "Hier Sparte",
                 "Demain guerre",
                 "Sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "« σήμερον ἀγγελία περὶ Ἀθήνων » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) : rôle…",
+              "correctAnswers": [0],
               "explanation": "Ancrage géographique.",
+              "id": "q3",
               "options": ["Géographique", "Musical", "Chimique", "Sportif"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) : rôle…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) vs λόγος : …",
+              "correctAnswers": [0],
               "explanation": "Nouvelle transmise.",
+              "id": "q4",
               "options": [
                 "Nouvelle transmise",
                 "Toujours identiques",
                 "Couleurs",
                 "Nombres"
               ],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) vs λόγος : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "περί (peri) mal construit : …",
+              "correctAnswers": [0],
               "explanation": "Génitif attendu.",
+              "id": "q5",
               "options": [
                 "Souvent incorrect",
                 "Toujours parfait",
                 "Latin",
                 "Vide"
               ],
-              "correctAnswers": [0]
+              "question": "περί (peri) mal construit : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "σήμερον en fin de titre : …",
+              "correctAnswers": [0],
               "explanation": "Reste « aujourd'hui ».",
+              "id": "q6",
               "options": [
                 "Reste aujourd'hui",
                 "Devient hier",
                 "Devient lieu",
                 "Disparaît"
               ],
-              "correctAnswers": [0]
+              "question": "σήμερον en fin de titre : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Synthèse u1 : …",
+              "correctAnswers": [0],
               "explanation": "Nouvelle, aujourd'hui, lieu/thème.",
+              "id": "q7",
               "options": [
                 "ἀγγελία · σήμερον · lieu/thème",
                 "Latin · chiffres",
                 "Verbes seuls",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse u1 : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Titre le plus informatif…",
+              "correctAnswers": [0],
               "explanation": "Temps + ἀγγελία + thème.",
+              "id": "q8",
               "options": [
                 "σήμερον ἀγγελία περὶ πολέμου",
                 "σήμερον seul",
                 "Ἀθῆναι seul",
                 "περί seul"
               ],
-              "correctAnswers": [0]
+              "question": "Titre le plus informatif…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Erreur : oublier que περί (peri)…",
+              "correctAnswers": [0],
               "explanation": "Introduit un thème.",
+              "id": "q9",
               "options": [
                 "Introduit un thème",
                 "Indique hier",
                 "Remplace Athènes",
                 "Est verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur : oublier que περί (peri)…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Tu maîtrises u1 si tu expliques…",
+              "correctAnswers": [0],
               "explanation": "Sujet et contexte.",
+              "id": "q10",
               "options": [
                 "Sujet et contexte",
                 "Alphabet seul",
                 "Menu",
                 "Météo"
               ],
-              "correctAnswers": [0]
+              "question": "Tu maîtrises u1 si tu expliques…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Lire un titre"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Commenter",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Que peut exprimer λέγεται (legetai) ?",
+              "correctAnswers": [0, 1],
               "explanation": "Passive : « on dit / il est dit ».",
+              "id": "q1",
               "options": ["On dit", "Il est dit", "Je mange", "Nous courons"],
-              "correctAnswers": [0, 1]
+              "question": "Que peut exprimer λέγεται (legetai) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) : personne…",
+              "correctAnswers": [0],
               "explanation": "3e singulier.",
+              "id": "q2",
               "options": [
                 "3e singulier",
                 "1re pluriel",
                 "2e singulier",
                 "Infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) : personne…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Commenter une ἀγγελία (angelia), c'est…",
+              "correctAnswers": [0],
               "explanation": "Réagir ou reformuler.",
+              "id": "q3",
               "options": ["Réagir", "Effacer", "Latin", "Compter"],
-              "correctAnswers": [0]
+              "question": "Commenter une ἀγγελία (angelia), c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« περὶ τῆς ἀγγελίας λέγεται » : …",
+              "correctAnswers": [0],
               "explanation": "On parle de la nouvelle.",
+              "id": "q4",
               "options": [
                 "De la nouvelle",
                 "De la lune",
                 "Du cheval",
                 "Du vase"
               ],
-              "correctAnswers": [0]
+              "question": "« περὶ τῆς ἀγγελίας λέγεται » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) ≈ …",
+              "correctAnswers": [0],
               "explanation": "Il est dit que…",
+              "id": "q5",
               "options": ["Il est dit que", "Je suis", "Ils ont", "Nous irons"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) ≈ …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "περί (peri) au commentaire : …",
+              "correctAnswers": [0],
               "explanation": "Le sujet dont on parle.",
+              "id": "q6",
               "options": ["Le sujet", "Couleur", "Taille", "Poids"],
-              "correctAnswers": [0]
+              "question": "περί (peri) au commentaire : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« σήμερον λέγεται » : …",
+              "correctAnswers": [0],
               "explanation": "Aujourd'hui on dit.",
+              "id": "q7",
               "options": [
                 "Aujourd'hui on dit",
                 "Hier nous mangeons",
                 "Demain j'écris",
                 "Jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« σήμερον λέγεται » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Commenter ≠ lire : …",
+              "correctAnswers": [0],
               "explanation": "Réagir ou expliquer.",
+              "id": "q8",
               "options": ["Réagir", "Recopier", "Effacer", "Mot à mot"],
-              "correctAnswers": [0]
+              "question": "Commenter ≠ lire : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "λέγεται de λέγω : …",
+              "correctAnswers": [0],
               "explanation": "Dire.",
+              "id": "q9",
               "options": ["Dire", "Courir", "Voir", "Manger"],
-              "correctAnswers": [0]
+              "question": "λέγεται de λέγω : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Avis prudent : λέγεται …",
+              "correctAnswers": [0],
               "explanation": "Source parfois floue.",
+              "id": "q10",
               "options": ["Source floue", "Vérité sûre", "Latin", "Chiffre"],
-              "correctAnswers": [0]
+              "question": "Avis prudent : λέγεται …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "περί (peri) + gén. au commentaire ?",
+              "correctAnswers": [0, 1],
               "explanation": "Au sujet de / concernant.",
+              "id": "q1",
               "options": [
                 "Au sujet de",
                 "Concernant",
                 "Sous table",
                 "Sans voix"
               ],
-              "correctAnswers": [0, 1]
+              "question": "περί (peri) + gén. au commentaire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« λέγεται περὶ Ἀθήνων » : …",
+              "correctAnswers": [0],
               "explanation": "On dit sur Athènes.",
+              "id": "q2",
               "options": ["Sur Athènes", "Sur lune", "Sur Rome", "Silence"],
-              "correctAnswers": [0]
+              "question": "« λέγεται περὶ Ἀθήνων » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) au commentaire : …",
+              "correctAnswers": [0],
               "explanation": "Actualité du jour.",
+              "id": "q3",
               "options": ["Du jour", "Archive", "Conte", "Carte"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) au commentaire : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) : voix…",
+              "correctAnswers": [0],
               "explanation": "Passive.",
+              "id": "q4",
               "options": ["Passive", "Active", "Impérative", "Infinitive"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) : voix…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Commenter « ἀγγελία περὶ πολέμου » : …",
+              "correctAnswers": [0],
               "explanation": "Thème guerre.",
+              "id": "q5",
               "options": ["Guerre", "Banquet", "Jardin", "Route"],
-              "correctAnswers": [0]
+              "question": "Commenter « ἀγγελία περὶ πολέμου » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Formule d'avis : …",
+              "correctAnswers": [0],
               "explanation": "Λέγεται περί…",
+              "id": "q6",
               "options": ["Λέγεται περί…", "Ὄνος μόνον", "Σίγα", "Χαῖρε μόνον"],
-              "correctAnswers": [0]
+              "question": "Formule d'avis : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) au commentaire…",
+              "correctAnswers": [0],
               "explanation": "Situer le débat.",
+              "id": "q7",
               "options": ["Situer", "Changer temps", "Effacer", "Compter"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) au commentaire…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Transcription λέγεται (legetai)…",
+              "correctAnswers": [0],
               "explanation": "Legetai.",
+              "id": "q8",
               "options": ["Legetai", "Semeron", "Angelía", "Peri"],
-              "correctAnswers": [0]
+              "question": "Transcription λέγεται (legetai)…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Commentaire vs titre : …",
+              "correctAnswers": [0],
               "explanation": "Réagit.",
+              "id": "q9",
               "options": ["Réagit", "Remplace titre", "Latin", "Vide"],
-              "correctAnswers": [0]
+              "question": "Commentaire vs titre : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "λέγεται + περί : …",
+              "correctAnswers": [0],
               "explanation": "De quoi on parle.",
+              "id": "q10",
               "options": ["De quoi on parle", "Quand", "Couleur", "Poids"],
-              "correctAnswers": [0]
+              "question": "λέγεται + περί : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Commenter, c'est aussi…",
+              "correctAnswers": [0, 1],
               "explanation": "Reformuler et donner un avis simple.",
+              "id": "q1",
               "options": [
                 "Reformuler",
                 "Donner un avis",
                 "Effacer le grec",
                 "Ignorer περί"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Commenter, c'est aussi…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« λέγεται καλῶς » dans un commentaire simple : …",
+              "correctAnswers": [0],
               "explanation": "On dit que c'est bien (appréciation).",
+              "id": "q2",
               "options": ["Appréciation positive", "Refus", "Lieu", "Date"],
-              "correctAnswers": [0]
+              "question": "« λέγεται καλῶς » dans un commentaire simple : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "περί (peri) + ἀγγελίας : …",
+              "correctAnswers": [0],
               "explanation": "Au sujet de la nouvelle.",
+              "id": "q3",
               "options": [
                 "De la nouvelle",
                 "Du soleil",
                 "Du navire",
                 "Du silence"
               ],
-              "correctAnswers": [0]
+              "question": "περί (peri) + ἀγγελίας : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) + λέγεται : …",
+              "correctAnswers": [0],
               "explanation": "Rumeur ou avis du jour.",
+              "id": "q4",
               "options": ["Du jour", "D'hier", "Demain", "Jamais"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) + λέγεται : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) + λέγεται περί : …",
+              "correctAnswers": [0],
               "explanation": "Commentaire centré sur Athènes.",
+              "id": "q5",
               "options": [
                 "Sur Athènes",
                 "Sur Sparte seule",
                 "Sur mer",
                 "Sur nuit"
               ],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) + λέγεται περί : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) sans sujet nommé : …",
+              "correctAnswers": [0],
               "explanation": "On ne sait pas toujours qui parle.",
+              "id": "q6",
               "options": [
                 "Source vague",
                 "Toujours roi",
                 "Toujours toi",
                 "Latin"
               ],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) sans sujet nommé : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase courte : « περὶ πολέμου λέγεται » …",
+              "correctAnswers": [0],
               "explanation": "On parle de la guerre.",
+              "id": "q7",
               "options": ["Guerre", "Banquet", "École", "Route"],
-              "correctAnswers": [0]
+              "question": "Phrase courte : « περὶ πολέμου λέγεται » …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Relier titre et commentaire : …",
+              "correctAnswers": [0],
               "explanation": "Le commentaire part de l'ἀγγελία.",
+              "id": "q8",
               "options": [
                 "Part de la nouvelle",
                 "Ignore tout",
                 "Latin",
                 "Chiffres"
               ],
-              "correctAnswers": [0]
+              "question": "Relier titre et commentaire : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) : temps…",
+              "correctAnswers": [0],
               "explanation": "Présent (processus).",
+              "id": "q9",
               "options": [
                 "Présent",
                 "Futur seul",
                 "Passé simple français",
                 "Infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) : temps…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Prudence : « λέγεται » invite à…",
+              "correctAnswers": [0],
               "explanation": "Vérifier ou nuancer.",
+              "id": "q10",
               "options": [
                 "Nuancer",
                 "Affirmer sans preuve",
                 "Effacer",
                 "Traduire en latin"
               ],
-              "correctAnswers": [0]
+              "question": "Prudence : « λέγεται » invite à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux marqueurs utiles au commentaire ?",
+              "correctAnswers": [0, 1],
               "explanation": "λέγεται et περί structurent l'avis.",
+              "id": "q1",
               "options": [
                 "λέγεται (legetai)",
                 "περί (peri)",
                 "ὄνομα seul",
                 "χρῶμα"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux marqueurs utiles au commentaire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« οὐ λέγεται » (negation) : …",
+              "correctAnswers": [0],
               "explanation": "On ne dit pas / ce n'est pas dit.",
+              "id": "q2",
               "options": [
                 "On ne dit pas",
                 "Toujours oui",
                 "Toujours hier",
                 "Latin"
               ],
-              "correctAnswers": [0]
+              "question": "« οὐ λέγεται » (negation) : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Commenter σήμερον (semeron) dans un titre lu : …",
+              "correctAnswers": [0],
               "explanation": "Insister sur l'actualité.",
+              "id": "q3",
               "options": ["Actualité", "Archive", "Conte", "Carte"],
-              "correctAnswers": [0]
+              "question": "Commenter σήμερον (semeron) dans un titre lu : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "περί (peri) + Ἀθήνων après λέγεται : …",
+              "correctAnswers": [0],
               "explanation": "Propos sur Athènes.",
+              "id": "q4",
               "options": ["Sur Athènes", "Sans lieu", "Sur lune", "Sur latin"],
-              "correctAnswers": [0]
+              "question": "περί (peri) + Ἀθήνων après λέγεται : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) commentée : on peut…",
+              "correctAnswers": [0],
               "explanation": "Dire si c'est clair, grave, etc.",
+              "id": "q5",
               "options": ["Évaluer", "Effacer", "Ignorer", "Compter"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) commentée : on peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) + infinitif complément : niveau 5e…",
+              "correctAnswers": [0],
               "explanation": "On retient surtout « il est dit que » + idée.",
+              "id": "q6",
               "options": [
                 "Sens global",
                 "Discours indirect lycée",
                 "Latin",
                 "Tableau chiffres"
               ],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) + infinitif complément : niveau 5e…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Exemple : « λέγεται · μεγάλη ἡ ἀγγελία » …",
+              "correctAnswers": [0],
               "explanation": "On dit : grande la nouvelle.",
+              "id": "q7",
               "options": ["Importance", "Couleur", "Vitesse", "Silence"],
-              "correctAnswers": [0]
+              "question": "Exemple : « λέγεται · μεγάλη ἡ ἀγγελία » …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "περί (peri) mal omis : commentaire…",
+              "correctAnswers": [0],
               "explanation": "Thème moins clair.",
+              "id": "q8",
               "options": ["Moins clair", "Parfait", "Latin", "Vide"],
-              "correctAnswers": [0]
+              "question": "περί (peri) mal omis : commentaire…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) + σήμερον + λέγεται : …",
+              "correctAnswers": [0],
               "explanation": "Récit du jour à Athènes.",
+              "id": "q9",
               "options": [
                 "Jour à Athènes",
                 "Hier Sparte",
                 "Demain mer",
                 "Jamais"
               ],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) + σήμερον + λέγεται : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bon commentaire en français après grec : …",
+              "correctAnswers": [0],
               "explanation": "Phrase simple liée aux mots-clés.",
+              "id": "q10",
               "options": [
                 "Phrase simple",
                 "Liste latine",
                 "Chiffres",
                 "Emoji seul"
               ],
-              "correctAnswers": [0]
+              "question": "Bon commentaire en français après grec : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "λέγεται (legetai) indique…",
+              "correctAnswers": [0, 1],
               "explanation": "Rapport ou rumeur, pas certitude.",
+              "id": "q1",
               "options": ["Rapport", "Rumeur", "Preuve math", "Carte"],
-              "correctAnswers": [0, 1]
+              "question": "λέγεται (legetai) indique…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« περὶ τῆς εἰρήνης λέγεται » : …",
+              "correctAnswers": [0],
               "explanation": "On parle de la paix.",
+              "id": "q2",
               "options": ["Paix", "Guerre seule", "Mer", "Nuage"],
-              "correctAnswers": [0]
+              "question": "« περὶ τῆς εἰρήνης λέγεται » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Commenter avec prudence : …",
+              "correctAnswers": [0],
               "explanation": "Employer « on dit » en français aussi.",
+              "id": "q3",
               "options": ["On dit", "Je sais tout", "Latin", "Chiffre"],
-              "correctAnswers": [0]
+              "question": "Commenter avec prudence : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) dans commentaire : …",
+              "correctAnswers": [0],
               "explanation": "Rappeler que c'est du jour.",
+              "id": "q4",
               "options": [
                 "Rappeler le jour",
                 "Effacer lieu",
                 "Latin",
                 "Couleur"
               ],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) dans commentaire : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) + περί + gen. : ordre…",
+              "correctAnswers": [0],
               "explanation": "L'ordre peut varier ; lire περί + thème.",
+              "id": "q5",
               "options": ["Lire le thème", "Ignorer περί", "Latin", "Emoji"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) + περί + gen. : ordre…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) : commentaire géographique…",
+              "correctAnswers": [0],
               "explanation": "Préciser où se passe le débat.",
+              "id": "q6",
               "options": ["Où", "Comment cuisiner", "Couleur", "Poids"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) : commentaire géographique…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) + λέγεται : …",
+              "correctAnswers": [0],
               "explanation": "Ce qu'on raconte sur la nouvelle.",
+              "id": "q7",
               "options": ["Ce qu'on raconte", "Effacement", "Latin", "Silence"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) + λέγεται : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "περί (peri) : transcription…",
+              "correctAnswers": [0],
               "explanation": "Peri.",
+              "id": "q8",
               "options": ["Peri", "Legetai", "Semeron", "Athenai"],
-              "correctAnswers": [0]
+              "question": "περί (peri) : transcription…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Opposé d'un commentaire actif : …",
+              "correctAnswers": [0],
               "explanation": "Se taire ou seulement lire.",
+              "id": "q9",
               "options": ["Se taire", "Réagir", "Expliquer", "Reformuler"],
-              "correctAnswers": [0]
+              "question": "Opposé d'un commentaire actif : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Checklist commentaire : …",
+              "correctAnswers": [0],
               "explanation": "Thème (περί), forme (λέγεται), lien avec la nouvelle.",
+              "id": "q10",
               "options": ["Thème et forme", "Latin", "Menu", "Météo"],
-              "correctAnswers": [0]
+              "question": "Checklist commentaire : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour commenter, tu réutilises…",
+              "correctAnswers": [0, 1],
               "explanation": "Vocabulaire du titre (ἀγγελία, σήμερον, Ἀθῆναι).",
+              "id": "q1",
               "options": [
                 "Mots du titre",
                 "λέγεται (legetai)",
                 "περί (peri)",
                 "Alphabet latin seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour commenter, tu réutilises…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« λέγεται ἐν Ἀθήναις » : …",
+              "correctAnswers": [0],
               "explanation": "On dit à Athènes (lieu du dire).",
+              "id": "q2",
               "options": ["À Athènes", "En mer", "Hier", "Latin"],
-              "correctAnswers": [0]
+              "question": "« λέγεται ἐν Ἀθήναις » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Commentaire négatif simple : …",
+              "correctAnswers": [0],
               "explanation": "οὐ καλῶς / non, ce n'est pas bien dit.",
+              "id": "q3",
               "options": ["Pas bien", "Toujours parfait", "Sans sens", "Latin"],
-              "correctAnswers": [0]
+              "question": "Commentaire négatif simple : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "περί (peri) + πολέμου au commentaire : …",
+              "correctAnswers": [0],
               "explanation": "Éviter la guerre / en parler.",
+              "id": "q4",
               "options": [
                 "Parler de guerre",
                 "Parler de banquet",
                 "Silence",
                 "Carte"
               ],
-              "correctAnswers": [0]
+              "question": "περί (peri) + πολέμου au commentaire : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) : 3e personne…",
+              "correctAnswers": [0],
               "explanation": "Comme « il » en français.",
+              "id": "q5",
               "options": ["Il", "Je", "Tu", "Nous"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) : 3e personne…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) + περί + thème : …",
+              "correctAnswers": [0],
               "explanation": "Commentaire d'actualité ciblée.",
+              "id": "q6",
               "options": ["Actu ciblée", "Archive", "Conte", "Carte"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) + περί + thème : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) dans « λέγεται περὶ Ἀθήνων » …",
+              "correctAnswers": [0],
               "explanation": "Genitif pluriel Ἀθήνων avec περί.",
+              "id": "q7",
               "options": [
                 "Forme au génitif",
                 "Infinitif",
                 "Latin",
                 "Accusatif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) dans « λέγεται περὶ Ἀθήνων » …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) fausse : commentaire…",
+              "correctAnswers": [0],
               "explanation": "On peut douter avec « λέγεται » prudemment.",
+              "id": "q8",
               "options": [
                 "Douter",
                 "Affirmer aveuglément",
                 "Effacer grec",
                 "Latin"
               ],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) fausse : commentaire…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Enchaînement : lire titre puis…",
+              "correctAnswers": [0],
               "explanation": "Commenter avec λέγεται / περί.",
+              "id": "q9",
               "options": ["Commenter", "Oublier", "Latin", "Chiffres"],
-              "correctAnswers": [0]
+              "question": "Enchaînement : lire titre puis…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "But u2 : …",
+              "correctAnswers": [0],
               "explanation": "Réagir en grec simple puis français.",
+              "id": "q10",
               "options": ["Réagir", "Recopier 6e", "Latin", "Menu"],
-              "correctAnswers": [0]
+              "question": "But u2 : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux façons de montrer prudence ?",
+              "correctAnswers": [0, 1],
               "explanation": "λέγεται et tournure « on dit ».",
+              "id": "q1",
               "options": [
                 "Employer λέγεται (legetai)",
                 "Dire « on dit »",
                 "Affirmer sans source",
                 "Effacer περί"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux façons de montrer prudence ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« περὶ τῆς ἀγγελίας » sans λέγεται : …",
+              "correctAnswers": [0],
               "explanation": "Thème seul ; on peut ajouter λέγεται.",
+              "id": "q2",
               "options": [
                 "Thème prêt",
                 "Phrase finie obligée",
                 "Latin",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "« περὶ τῆς ἀγγελίας » sans λέγεται : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) décrit…",
+              "correctAnswers": [0],
               "explanation": "Ce qui circule comme propos.",
+              "id": "q3",
               "options": ["Propos qui circule", "Couleur", "Poids", "Carte"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) décrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) + commentaire : …",
+              "correctAnswers": [0],
               "explanation": "Lier au jour du titre.",
+              "id": "q4",
               "options": ["Lier au jour", "Ignorer", "Latin", "Hier"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) + commentaire : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "περί (peri) + gen. après nom ἀγγελία : …",
+              "correctAnswers": [0],
               "explanation": "Précise quel aspect de la nouvelle.",
+              "id": "q5",
               "options": ["Précise l'aspect", "Efface", "Latin", "Couleur"],
-              "correctAnswers": [0]
+              "question": "περί (peri) + gen. après nom ἀγγελία : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) : éviter confusion…",
+              "correctAnswers": [0],
               "explanation": "Cité, pas déesse Ἀθήνη.",
+              "id": "q6",
               "options": ["Cité vs déesse", "Mer", "Latin", "Chiffre"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) : éviter confusion…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Commentaire court type : …",
+              "correctAnswers": [0],
               "explanation": "Λέγεται περί… + phrase FR.",
+              "id": "q7",
               "options": ["Λέγεται περί…", "ABC latin", "123", "Emoji"],
-              "correctAnswers": [0]
+              "question": "Commentaire court type : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) ≠ …",
+              "correctAnswers": [0],
               "explanation": "Ce n'est pas « je dis » (λέγω).",
+              "id": "q8",
               "options": ["Je dis (actif)", "On dit", "Il est dit", "Rapport"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) ≠ …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) grave : commentaire…",
+              "correctAnswers": [0],
               "explanation": "Adjectifs simples (μεγάλη, κακή…).",
+              "id": "q9",
               "options": ["Adjectif d'avis", "Couleur", "Vitesse", "Latin"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) grave : commentaire…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel commentaire reste juste après un titre avec σήμερον (semeron) ?",
+              "correctAnswers": [0],
               "explanation": "Σήμερον (semeron) veut dire aujourd'hui, donc le commentaire situe la nouvelle dans la journée.",
+              "id": "q10",
               "options": [
                 "La nouvelle date d'aujourd'hui.",
                 "La nouvelle date d'hier.",
                 "Le mot désigne un navire.",
                 "On ne peut pas commenter un titre."
               ],
-              "correctAnswers": [0]
+              "question": "Quel commentaire reste juste après un titre avec σήμερον (semeron) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un bon commentaire mentionne…",
+              "correctAnswers": [0, 1],
               "explanation": "Sujet (περί) et forme du dire (λέγεται).",
+              "id": "q1",
               "options": [
                 "Le sujet",
                 "λέγεται (legetai)",
                 "Uniquement des chiffres",
                 "Le menu"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Un bon commentaire mentionne…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« λέγεται περὶ σπονδῶν » : …",
+              "correctAnswers": [0],
               "explanation": "On parle de trêve.",
+              "id": "q2",
               "options": ["Trêve", "Pluie", "Route", "Banquet"],
-              "correctAnswers": [0]
+              "question": "« λέγεται περὶ σπονδῶν » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) : lien commentaire-titre…",
+              "correctAnswers": [0],
               "explanation": "Reprendre le même jour.",
+              "id": "q3",
               "options": ["Même jour", "Autre jour", "Latin", "Sans lien"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) : lien commentaire-titre…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "περί (peri) + gen. : erreur…",
+              "correctAnswers": [0],
               "explanation": "Mettre un cas incompatible.",
+              "id": "q4",
               "options": [
                 "Cas incompatible",
                 "Toujours facile",
                 "Latin",
                 "Emoji"
               ],
-              "correctAnswers": [0]
+              "question": "περί (peri) + gen. : erreur…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) au commentaire oral…",
+              "correctAnswers": [0],
               "explanation": "Équivaut à « il paraît que ».",
+              "id": "q5",
               "options": ["Il paraît que", "Je mange", "Nous dormons", "Latin"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) au commentaire oral…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) + actualité : …",
+              "correctAnswers": [0],
               "explanation": "Débat public athénien.",
+              "id": "q6",
               "options": ["Débat à Athènes", "Mer", "Désert", "Latin"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) + actualité : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) + περί + λέγεται : …",
+              "correctAnswers": [0],
               "explanation": "Chaîne complète de commentaire.",
+              "id": "q7",
               "options": ["Chaîne complète", "Sans sens", "Latin", "Vide"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) + περί + λέγεται : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nuancer en français après λέγεται : …",
+              "correctAnswers": [0],
               "explanation": "« Selon ce qu'on dit… »",
+              "id": "q8",
               "options": [
                 "Selon ce qu'on dit",
                 "Certitude absolue",
                 "Latin",
                 "Chiffre"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer en français après λέγεται : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "περί (peri) : rôle…",
+              "correctAnswers": [0],
               "explanation": "Pointer le thème.",
+              "id": "q9",
               "options": [
                 "Pointer thème",
                 "Indiquer heure",
                 "Couleur",
                 "Poids"
               ],
-              "correctAnswers": [0]
+              "question": "περί (peri) : rôle…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Auto-check : as-tu περί + gen. ?",
+              "correctAnswers": [0],
               "explanation": "Vérifier la construction.",
+              "id": "q10",
               "options": ["Vérifier", "Ignorer", "Latin", "Emoji"],
-              "correctAnswers": [0]
+              "question": "Auto-check : as-tu περί + gen. ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Commenter = …",
+              "correctAnswers": [0, 1],
               "explanation": "Réagir et expliquer brièvement.",
+              "id": "q1",
               "options": ["Réagir", "Expliquer", "Recopier le titre", "Latin"],
-              "correctAnswers": [0, 1]
+              "question": "Commenter = …",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« λέγεται · ἡ ἀγγελία ἀληθής » : …",
+              "correctAnswers": [0],
               "explanation": "On dit que la nouvelle est vraie (à discuter).",
+              "id": "q2",
               "options": ["Vérité discutée", "Couleur", "Route", "Silence"],
-              "correctAnswers": [0]
+              "question": "« λέγεται · ἡ ἀγγελία ἀληθής » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) + λέγεται περί : …",
+              "correctAnswers": [0],
               "explanation": "Rumeur du jour sur un thème.",
+              "id": "q3",
               "options": ["Rumeur du jour", "Archive", "Conte", "Carte"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) + λέγεται περί : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) : gen. περί …",
+              "correctAnswers": [0],
               "explanation": "περὶ Ἀθήνων.",
+              "id": "q4",
               "options": ["Ἀθήνων", "σήμερον", "λέγεται", "ἀγγελία"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) : gen. περί …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) : transcription…",
+              "correctAnswers": [0],
               "explanation": "Legetai.",
+              "id": "q5",
               "options": ["Legetai", "Peri", "Semeron", "Angelía"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) : transcription…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "περί (peri) dans phrase longue : …",
+              "correctAnswers": [0],
               "explanation": "Repérer le groupe περί + gen.",
+              "id": "q6",
               "options": ["Groupe περί + gen.", "Ignorer", "Latin", "Chiffre"],
-              "correctAnswers": [0]
+              "question": "περί (peri) dans phrase longue : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) : commentaire bref FR…",
+              "correctAnswers": [0],
               "explanation": "« Cette nouvelle… » + avis.",
+              "id": "q7",
               "options": ["Cette nouvelle…", "Latin", "Menu", "Météo"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) : commentaire bref FR…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Erreur : traduire λέγεται par « je dis »…",
+              "correctAnswers": [0],
               "explanation": "C'est passive 3e sing.",
+              "id": "q8",
               "options": ["Faux", "Vrai", "Latin", "Emoji"],
-              "correctAnswers": [0]
+              "question": "Erreur : traduire λέγεται par « je dis »…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Enchaîner περί puis λέγεται ou l'inverse : …",
+              "correctAnswers": [0],
               "explanation": "Ordre flexible en grec.",
+              "id": "q9",
               "options": ["Flexible", "Interdit", "Latin", "Un mot"],
-              "correctAnswers": [0]
+              "question": "Enchaîner περί puis λέγεται ou l'inverse : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Prêt pour q10 u2 : tu commentes…",
+              "correctAnswers": [0],
               "explanation": "Titre σήμερον + ἀγγελία + περί.",
+              "id": "q10",
               "options": ["Avec λέγεται", "Sans grec", "Latin", "Chiffres"],
-              "correctAnswers": [0]
+              "question": "Prêt pour q10 u2 : tu commentes…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Synthèse u2 : tu utilises…",
+              "correctAnswers": [0, 1],
               "explanation": "λέγεται et περί pour commenter l'actualité.",
+              "id": "q1",
               "options": [
                 "λέγεται (legetai)",
                 "περί (peri)",
                 "Discours indirect lycée",
                 "Copie 6e"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Synthèse u2 : tu utilises…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Exemple complet : « σήμερον λέγεται περὶ Ἀθήνων » …",
+              "correctAnswers": [0],
               "explanation": "Aujourd'hui on dit sur Athènes.",
+              "id": "q2",
               "options": [
                 "Aujourd'hui on dit sur Athènes",
                 "Hier Sparte",
                 "Demain mer",
                 "Sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "Exemple complet : « σήμερον λέγεται περὶ Ἀθήνων » …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ἀγγελία (angelia) + λέγεται + περί : …",
+              "correctAnswers": [0],
               "explanation": "Commentaire structuré sur la nouvelle.",
+              "id": "q3",
               "options": ["Structuré", "Aléatoire", "Latin", "Vide"],
-              "correctAnswers": [0]
+              "question": "Ἀγγελία (angelia) + λέγεται + περί : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "σήμερον (semeron) en commentaire final : …",
+              "correctAnswers": [0],
               "explanation": "Rappeler l'actualité du titre.",
+              "id": "q4",
               "options": ["Rappeler actualité", "Effacer", "Latin", "Hier"],
-              "correctAnswers": [0]
+              "question": "σήμερον (semeron) en commentaire final : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "λέγεται (legetai) : valeur…",
+              "correctAnswers": [0],
               "explanation": "Rapport, pas preuve.",
+              "id": "q5",
               "options": ["Rapport", "Preuve", "Latin", "Carte"],
-              "correctAnswers": [0]
+              "question": "λέγεται (legetai) : valeur…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "περί (peri) + thème inconnu : …",
+              "correctAnswers": [0],
               "explanation": "Chercher le genitif après περί.",
+              "id": "q6",
               "options": ["Chercher genitif", "Abandonner", "Latin", "Emoji"],
-              "correctAnswers": [0]
+              "question": "περί (peri) + thème inconnu : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ἀθῆναι (Athenai) dans commentaire final : …",
+              "correctAnswers": [0],
               "explanation": "Situer le propos.",
+              "id": "q7",
               "options": ["Situer", "Musique", "Couleur", "Poids"],
-              "correctAnswers": [0]
+              "question": "Ἀθῆναι (Athenai) dans commentaire final : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase FR après grec : …",
+              "correctAnswers": [0],
               "explanation": "Une phrase claire suffit en 5e.",
+              "id": "q8",
               "options": ["Une phrase claire", "Un essai", "Latin", "Liste"],
-              "correctAnswers": [0]
+              "question": "Phrase FR après grec : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Chapitre entier : lire puis…",
+              "correctAnswers": [0],
               "explanation": "Lire le titre, commenter avec λέγεται.",
+              "id": "q9",
               "options": ["Commenter", "Oublier", "Latin", "Menu"],
-              "correctAnswers": [0]
+              "question": "Chapitre entier : lire puis…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Tu maîtrises u2 si tu…",
+              "correctAnswers": [0],
               "explanation": "Explique λέγεται + περί sur une ἀγγελία.",
+              "id": "q10",
               "options": [
                 "Explique λέγεται et περί",
                 "Recopie 6e",
                 "Latin seul",
                 "Ignore σήμερον"
               ],
-              "correctAnswers": [0]
+              "question": "Tu maîtrises u2 si tu…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Commenter"
     }
-  ]
+  ],
+  "year": "5e"
 }

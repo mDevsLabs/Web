@@ -31,10 +31,33 @@ const DISCORD_HEADERS = {
   "User-Agent": "mAI (https://mai.example, 1.0)",
 };
 
-async function botAccess(deps: PluginToolDeps) {
+async function discordAccess(
+  deps: PluginToolDeps,
+  options: { requiresBot?: boolean } = {}
+) {
   const token = await bearerFor(deps, "discord");
   if (!token.ok) {
     return token;
+  }
+  const authKind = await deps
+    .secretResolver?.({
+      key: "discord.auth_kind",
+      kind: "auth",
+    })
+    .catch(() => undefined);
+  if (authKind === "oauth") {
+    if (options.requiresBot) {
+      return {
+        error:
+          "Cette action nécessite un jeton de bot Discord gratuit : le mode OAuth utilisateur donne accès uniquement au profil et à la liste des serveurs. Ajoutez un jeton de bot dans la fiche du plugin Discord.",
+        ok: false as const,
+      };
+    }
+    return {
+      authorization: `Bearer ${token.data}`,
+      ok: true as const,
+      token: token.data,
+    };
   }
   return {
     authorization: `Bot ${token.data}`,
@@ -78,7 +101,7 @@ function discordProfile(deps: PluginToolDeps) {
   return tool({
     description: "Profil du bot Discord connecté : nom affiché et identifiant.",
     execute: async () => {
-      const access = await botAccess(deps);
+      const access = await discordAccess(deps);
       if (!access.ok) return { error: access.error };
       const result = await callAuthorized<Record<string, unknown>>({
         accessToken: access.token,
@@ -109,7 +132,7 @@ function discordListGuilds(deps: PluginToolDeps) {
   return tool({
     description: "Liste les serveurs Discord où le bot connecté est présent.",
     execute: async ({ maxResults, search }) => {
-      const access = await botAccess(deps);
+      const access = await discordAccess(deps);
       if (!access.ok) return { error: access.error };
       const result = await callAuthorized<Record<string, unknown>[]>({
         accessToken: access.token,
@@ -138,6 +161,16 @@ function discordListGuilds(deps: PluginToolDeps) {
           owner: guild.owner === true,
         }));
       return {
+        connectorCards: guilds.slice(0, 4).map((guild) => ({
+          badges: guild.owner ? ["Propriétaire"] : undefined,
+          kind: "discord_guild" as const,
+          provider: "Discord",
+          title: String(guild.name ?? "Serveur Discord"),
+          tone: "default" as const,
+          url: guild.id
+            ? `https://discord.com/channels/${String(guild.id)}`
+            : null,
+        })),
         guilds,
         source: sourceRef(
           `${DISCORD_BASE}/users/@me/guilds`,
@@ -158,7 +191,7 @@ function discordListChannels(deps: PluginToolDeps) {
     description:
       "Liste les salons textuels d'un serveur Discord accessible au bot connecté.",
     execute: async ({ guildId }) => {
-      const access = await botAccess(deps);
+      const access = await discordAccess(deps, { requiresBot: true });
       if (!access.ok) return { error: access.error };
       const result = await callAuthorized<Record<string, unknown>[]>({
         accessToken: access.token,
@@ -205,7 +238,7 @@ function discordReadMessages(deps: PluginToolDeps) {
     description:
       "Lit les derniers messages d'un salon Discord accessible au bot connecté.",
     execute: async ({ channelId, limit }) => {
-      const access = await botAccess(deps);
+      const access = await discordAccess(deps, { requiresBot: true });
       if (!access.ok) return { error: access.error };
       const result = await callAuthorized<Record<string, unknown>[]>({
         accessToken: access.token,
@@ -250,7 +283,7 @@ function discordSendMessage(deps: PluginToolDeps) {
     description:
       "Envoie un message dans un salon Discord, sous l'identité du bot connecté.",
     execute: async ({ channelId, content }) => {
-      const access = await botAccess(deps);
+      const access = await discordAccess(deps, { requiresBot: true });
       if (!access.ok) return { error: access.error };
       const result = await callAuthorized<Record<string, unknown>>({
         accessToken: access.token,

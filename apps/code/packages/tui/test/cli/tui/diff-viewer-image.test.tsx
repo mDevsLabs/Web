@@ -42,11 +42,11 @@ test.each([
     options,
   )
   try {
-    await app.waitForFrame((frame) => frame.includes("Loading image…"))
+    await app.waitForFrame((frame) => frame.includes("Chargement de l’image…"))
     pending.resolve(diffImageFixture)
     await app.waitForFrame((frame) => frame.includes("96 x 48"))
     expect(requested).toEqual(["assets/landscape.png"])
-    expect(app.captureCharFrame()).toContain("Working tree preview")
+    expect(app.captureCharFrame()).toContain("Aperçu de la copie de travail")
     const image = findImage(app.renderer.root)!
     expect(image.image?.width).toBe(96)
     expect(image.image?.height).toBe(48)
@@ -62,10 +62,10 @@ test.each([
 test("clicking a thumbnail opens the shared image modal and escape returns to the preview", async () => {
   const app = await renderImage(() => <DiffViewerImage file="landscape.png" load={async () => diffImageFixture} />)
   try {
-    await app.waitForFrame((frame) => frame.includes("Click to enlarge"))
+    await app.waitForFrame((frame) => frame.includes("Cliquer pour agrandir"))
     const thumbnail = findImage(app.renderer.root)!
     await app.mockMouse.click(thumbnail.x + Math.floor(thumbnail.width / 2), thumbnail.y + 1)
-    await app.waitForFrame((frame) => frame.includes("Image 1 of 1"))
+    await app.waitForFrame((frame) => frame.includes("Image 1 sur 1") || frame.includes("Image 1 of 1"))
     const modal = app.renderer.root.findDescendantById("prompt-image-viewer-image")
     expect(modal).toBeInstanceOf(ImageRenderable)
     if (!(modal instanceof ImageRenderable)) throw new Error("Missing image modal")
@@ -75,9 +75,9 @@ test("clicking a thumbnail opens the shared image modal and escape returns to th
     expect(app.captureCharFrame()).toContain("landscape.png")
 
     app.mockInput.pressEscape()
-    await app.waitForFrame((frame) => !frame.includes("Image 1 of 1"))
+    await app.waitForFrame((frame) => !frame.includes("Image 1 sur 1") && !frame.includes("Image 1 of 1"))
     expect(findImage(app.renderer.root)).toBe(thumbnail)
-    expect(app.captureCharFrame()).toContain("Click to enlarge")
+    expect(app.captureCharFrame()).toContain("Cliquer pour agrandir")
   } finally {
     app.renderer.destroy()
   }
@@ -100,7 +100,7 @@ test("pending image reads are aborted when the source changes or the preview clo
     </Show>
   ))
   try {
-    await app.waitForFrame((frame) => frame.includes("Loading image…"))
+    await app.waitForFrame((frame) => frame.includes("Chargement de l’image…"))
     expect(signals[0].aborted).toBe(false)
     setFile("b.png")
     await app.flush()
@@ -131,13 +131,13 @@ test.each(["fetch", "decode"])("recovers from a %s error when the file changes",
   ))
   try {
     await app.waitForFrame((frame) =>
-      frame.includes(failure === "fetch" ? "Could not load image" : "Could not decode image"),
+      frame.includes(failure === "fetch" ? "Impossible de charger l’image" : "Impossible de décoder l’image"),
     )
     expect(findImage(app.renderer.root)).toBeUndefined()
     setFile("landscape.png")
     await app.waitForFrame((frame) => frame.includes("96 x 48"))
     expect(app.captureCharFrame()).toContain("Story fixture preview")
-    expect(app.captureCharFrame()).not.toContain("Could not")
+    expect(app.captureCharFrame()).not.toContain("Impossible de")
     expect(findImage(app.renderer.root)?.image?.width).toBe(96)
   } finally {
     app.renderer.destroy()

@@ -1,7 +1,7 @@
 import type { Tool, UIMessageStreamWriter } from "ai";
 import type { ChatMessage } from "@/lib/types";
 
-// Icône d'un plugin : soit une icône de la dépendance lucide-react, soit une
+// Icône d'un plugin : soit une icône de `@mdevs/icons`, soit une
 // image locale (chemin dans /public) ou distante (URL https).
 export type PluginIconRef =
   { type: "lucide"; name: string } | { type: "image"; src: string };

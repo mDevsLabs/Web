@@ -9,7 +9,7 @@ await Effect.runPromise(
   Effect.scoped(
     Effect.gen(function* () {
       const endpoint = yield* Standalone.start({
-        command: [process.execPath, path.join(import.meta.dir, "../../src/index.ts"), "serve"],
+        command: [process.execPath, path.join(import.meta.dir, "../../src/index.ts")],
       })
       const response = yield* Effect.promise(() =>
         fetch(new URL("/api/info", endpoint.url), { headers: Service.headers(endpoint) }),

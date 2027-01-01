@@ -1,12 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import { ChatbotError } from "@/lib/errors";
 import { submitFormResponse } from "@/lib/forms/queries";
 import { REWARD_TYPES } from "@/lib/forms/types";
 import { redactMcpError } from "@/lib/mcp/redaction";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const submitSchema = z.object({
   answers: z.record(z.string(), z.unknown()),
@@ -17,6 +19,10 @@ export async function POST(
   request: Request,
   props: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   try {
     const params = await props.params;
     const formId = params.id;
@@ -38,7 +44,17 @@ export async function POST(
 
     const userId = user.id || user.email;
 
-    const body = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = submitSchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

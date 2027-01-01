@@ -1,6 +1,7 @@
 export * as MaiSyncPlugin from "./mai-sync.js"
 
 import {
+  consumeMaiSyncRefreshRequest,
   fetchMaiSync,
   getMaiCodeApiBase,
   isMaiSyncExplicitlyDisabled,
@@ -34,7 +35,10 @@ export const Plugin = define({
 
     if (bootToken && !isMaiSyncExplicitlyDisabled(process.env)) {
       const apiBase = getMaiCodeApiBase()
-      const res = yield* Effect.promise(() => fetchMaiSync(bootToken, { apiBase, cache: true, env: process.env }))
+      const refresh = consumeMaiSyncRefreshRequest()
+      const res = yield* Effect.promise(() =>
+        fetchMaiSync(bootToken, { apiBase, cache: true, env: process.env, refresh }),
+      )
       if (res.ok) {
         syncedBundle = res.bundle
         syncedForToken = bootToken
@@ -65,10 +69,17 @@ export const Plugin = define({
         const endpointPath =
           plugin.endpointPath ??
           (plugin.mcpTarget && plugin.mcpTarget !== "plugins"
-            ? `/api/code/mcp/${plugin.mcpTarget}`
+            ? `/api/code/mcp/${encodeURIComponent(plugin.mcpTarget)}`
             : bundle.endpoints.pluginsMcpPath)
         if (!endpointPath) continue
 
+        let resolvedUrl: string
+        try {
+          resolvedUrl = resolveMaiSyncEndpoint(endpointPath, apiBase)
+          if (new URL(resolvedUrl).origin !== new URL(apiBase).origin) continue
+        } catch {
+          continue
+        }
         const baseName = plugin.slug?.trim() || plugin.id
         const candidateName = editor.get(baseName) ? `${baseName}-${plugin.id.slice(0, 6)}` : baseName
         if (editor.get(candidateName)) continue
@@ -76,7 +87,7 @@ export const Plugin = define({
           candidateName,
           Mcp.RemoteConfig.make({
             type: "remote",
-            url: resolveMaiSyncEndpoint(endpointPath, apiBase),
+            url: resolvedUrl,
             headers,
             oauth: false,
             protocol: "legacy",
@@ -85,13 +96,20 @@ export const Plugin = define({
       }
 
       for (const server of bundle.mcpServers) {
+        let resolvedUrl: string
+        try {
+          resolvedUrl = resolveMaiSyncEndpoint(server.endpointPath, apiBase)
+          if (new URL(resolvedUrl).origin !== new URL(apiBase).origin) continue
+        } catch {
+          continue
+        }
         const candidateName = editor.get(server.slug) ? `${server.slug}-${server.id.slice(0, 6)}` : server.slug
         if (editor.get(candidateName)) continue
         editor.set(
           candidateName,
           Mcp.RemoteConfig.make({
             type: "remote",
-            url: resolveMaiSyncEndpoint(server.endpointPath, apiBase),
+            url: resolvedUrl,
             headers,
             oauth: false,
             protocol: "legacy",

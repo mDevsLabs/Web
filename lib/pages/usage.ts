@@ -17,6 +17,9 @@ export async function recordPageTokenUsage(params: {
   usageEventKey: string;
   userEmail?: string | null;
   userId: string;
+  reservedTokens?: number;
+  onReleaseReservation?: () => Promise<void>;
+  onReservationSettled?: () => void;
 }) {
   const inputTokens =
     params.usage.inputTokens ?? params.usage.promptTokens ?? 0;
@@ -30,6 +33,9 @@ export async function recordPageTokenUsage(params: {
     totalTokens: params.usage.totalTokens ?? 0,
   });
   if (totalTokens <= 0) {
+    if (params.onReleaseReservation) {
+      await params.onReleaseReservation().catch(() => undefined);
+    }
     return;
   }
   await recordTokenUsage({
@@ -41,8 +47,10 @@ export async function recordPageTokenUsage(params: {
     model: params.model,
     outputTokens,
     reasoningTokens,
+    reservedTokens: params.reservedTokens,
     totalTokens,
     userEmail: params.userEmail,
     userId: params.userId,
   });
+  params.onReservationSettled?.();
 }

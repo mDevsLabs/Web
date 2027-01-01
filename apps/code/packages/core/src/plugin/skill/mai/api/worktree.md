@@ -4,17 +4,17 @@
 
 Return the project's saved worktree inventory without loading configuration or running discovery.
 
-Parameters:
+Paramètres :
 
 - `projectID: string`
 
-Returns: `Worktree.List`
+Renvoie : `Worktree.List`
 
 ## POST /api/worktree
 
 Load the project's canonical configuration, create a local worktree using its selected strategy, then run the project's setup script.
 
-Body:
+Corps :
 
 - `projectID: string`
 - `from?: string`
@@ -22,29 +22,29 @@ Body:
 - `directory?: string`
 - `name?: string`
 
-Returns: `Worktree.Info`
+Renvoie : `Worktree.Info`
 
 ## DELETE /api/worktree
 
 Load the project's canonical configuration and remove a saved worktree using its recorded strategy.
 
-Body:
+Corps :
 
 - `projectID: string`
 - `directory: string`
 - `force: boolean`
 
-Returns: nothing
+Renvoie : rien
 
 ## POST /api/worktree/refresh
 
 Load the project's canonical configuration, discover worktrees across known checkout roots using all available strategies, and reconcile saved state.
 
-Body:
+Corps :
 
 - `projectID: string`
 
-Returns: nothing
+Renvoie : rien
 
 ## Types
 

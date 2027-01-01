@@ -35,27 +35,15 @@
  */
 
 import {
-  BlocksIcon,
   CalendarIcon,
   CheckCircle2Icon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  CircleSlashIcon,
-  ClockIcon,
-  CloudIcon,
-  Loader2Icon,
   MessagesSquareIcon,
-  RepeatIcon,
-  SparklesIcon,
-  WandSparklesIcon,
-  XIcon,
 } from "@mdevs/icons";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { CloudFilePickerDialog } from "@/components/chat/cloud-file-picker-dialog";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -67,102 +55,33 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { DEFAULT_CHAT_MODEL, FALLBACK_MODELS } from "@/lib/ai/models";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
-import type { Agent, ScheduledMessage } from "@/lib/db/schema";
+import {
+  alignLocalDateToFullHour,
+  nextFullHourDate,
+} from "@/lib/planning/hourly-policy";
 import { parseNaturalDate } from "@/lib/planning/natural-date";
 import {
   buildScheduleFromRecord,
   computeUpcomingOccurrences,
-  formatInZone,
   listIANATimezones,
 } from "@/lib/planning/recurrence";
 import {
   DEFAULT_SCHEDULE_TOOL_MODE,
   deriveScheduleToolMode,
-  SCHEDULE_TOOL_MODE_META,
-  SCHEDULE_TOOL_MODES,
   type ScheduleToolMode,
 } from "@/lib/planning/tool-mode";
 import { cn, fetcher } from "@/lib/utils";
 
-// Icône associée à chaque mode d'outils (cf. lib/planning/tool-mode).
-const TOOL_MODE_ICONS = {
-  auto: WandSparklesIcon,
-  none: CircleSlashIcon,
-  plugins: BlocksIcon,
-} as const;
-
-/** Les trois étapes de la création. L'ordre est celui des questions. */
-const STEPS = [
-  { id: "quoi", label: "Quoi" },
-  { id: "quand", label: "Quand" },
-  { id: "comment", label: "Options" },
-] as const;
-
-type StepId = (typeof STEPS)[number]["id"];
-
-/**
- * Modèles de départ : ils remplissent le titre, la consigne et la répétition.
- * Ce sont des points de départ, pas des prescriptions — tout reste modifiable.
- */
-const TEMPLATES: Array<{
-  id: string;
-  label: string;
-  title: string;
-  prompt: string;
-  recurrence: "none" | "daily" | "weekly" | "monthly";
-  icon: typeof SparklesIcon;
-}> = [
-  {
-    icon: SparklesIcon,
-    id: "veille",
-    label: "Veille du matin",
-    prompt:
-      "Génère un résumé complet des actualités technologiques et IA d'aujourd'hui, avec les sources.",
-    recurrence: "daily",
-    title: "Veille IA du matin",
-  },
-  {
-    icon: MessagesSquareIcon,
-    id: "recap",
-    label: "Récap de projet",
-    prompt:
-      "Résume les décisions prises cette semaine et liste les prochaines étapes concrètes.",
-    recurrence: "weekly",
-    title: "Récap hebdomadaire du projet",
-  },
-  {
-    icon: ClockIcon,
-    id: "relance",
-    label: "Relance d'une tâche",
-    prompt:
-      "Vérifie l'état de la tâche en cours et rappelle ce qu'il reste à faire.",
-    recurrence: "none",
-    title: "Relance de la tâche",
-  },
-  {
-    icon: RepeatIcon,
-    id: "bilan",
-    label: "Bilan mensuel",
-    prompt:
-      "Dresse le bilan du mois : ce qui a été livré, ce qui a glissé, et ce qu'il faut ajuster.",
-    recurrence: "monthly",
-    title: "Bilan mensuel",
-  },
-];
-
-interface ScheduleDialogProps {
-  agents: Agent[];
-  initialData?: ScheduledMessage | null;
-  isOpen: boolean;
-  onClose: () => void;
-  onSuccess: () => void;
-}
-
-/** « YYYY-MM-DDTHH:mm » en heure locale, format attendu par `datetime-local`. */
-function toLocalInput(date: Date): string {
-  const pad = (n: number) => n.toString().padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-}
+import { ScheduleToolsFilesAndInstructions } from "./schedule-dialog-options";
+import {
+  type ScheduleDialogProps,
+  ScheduleSummaryFooter,
+  STEPS,
+  type StepId,
+  TEMPLATES,
+  toLocalInput,
+} from "./schedule-dialog-parts";
+import { ScheduleWhenStep } from "./schedule-dialog-when-step";
 
 export function ScheduleDialog({
   agents,
@@ -192,7 +111,7 @@ export function ScheduleDialog({
   );
   const [selectedChatId, setSelectedChatId] = useState<string>("");
   const [recurrence, setRecurrence] = useState<
-    "none" | "daily" | "weekly" | "monthly"
+    "none" | "hourly" | "daily" | "weekly" | "monthly"
   >("none");
   // Récurrence calendaire (migration 0046) : fuseau IANA, heure/minute
   // murales, jour du mois et politique des mois courts. L'aperçu affiche les
@@ -220,7 +139,11 @@ export function ScheduleDialog({
     if (initialData) {
       setTitle(initialData.title);
       setPrompt(initialData.prompt);
-      setScheduledAt(toLocalInput(new Date(initialData.scheduledAt)));
+      setScheduledAt(
+        toLocalInput(
+          alignLocalDateToFullHour(new Date(initialData.scheduledAt))
+        )
+      );
       setSelectedAgentId(initialData.agentId ?? null);
       setSelectedModel(initialData.modelId || DEFAULT_CHAT_MODEL);
       setCreateMode((initialData.createMode as "new_chat") || "new_chat");
@@ -253,8 +176,8 @@ export function ScheduleDialog({
       setPrompt(
         "Génère un résumé complet des actualités technologiques et IA d'aujourd'hui."
       );
-      const inOneHour = new Date(Date.now() + 60 * 60 * 1000);
-      setScheduledAt(toLocalInput(inOneHour));
+      const nextHour = nextFullHourDate();
+      setScheduledAt(toLocalInput(nextHour));
       setSelectedAgentId(null);
       setSelectedModel(DEFAULT_CHAT_MODEL);
       setCreateMode("new_chat");
@@ -263,7 +186,7 @@ export function ScheduleDialog({
       setTimezone(
         Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Paris"
       );
-      setDayOfMonth(inOneHour.getDate());
+      setDayOfMonth(nextHour.getDate());
       setMonthlyPolicy("clamp");
       setToolMode(DEFAULT_SCHEDULE_TOOL_MODE);
       setCloudFileUrls([]);
@@ -299,12 +222,14 @@ export function ScheduleDialog({
     if (recurrence === "none") return [];
     // L'heure murale de la première occurrence découle du datetime-local
     // choisi : on le projette dans le fuseau de la tâche.
-    const chosen = scheduledAt ? new Date(scheduledAt) : new Date();
+    const chosen = scheduledAt
+      ? alignLocalDateToFullHour(new Date(scheduledAt))
+      : nextFullHourDate();
     const schedule = buildScheduleFromRecord(
       {
         dayOfMonth: recurrence === "monthly" ? dayOfMonth : null,
         hour: chosen.getHours(),
-        minute: chosen.getMinutes(),
+        minute: 0,
         monthlyPolicy,
         recurrence,
         timezone,
@@ -320,10 +245,15 @@ export function ScheduleDialog({
 
   const availableTimezones = useMemo(() => listIANATimezones(), []);
 
-  const setPresetTime = (minutesFromNow: number) => {
-    setScheduledAt(
-      toLocalInput(new Date(Date.now() + minutesFromNow * 60_000))
-    );
+  const setPresetHours = (hoursFromNow: number, fixedHour?: number) => {
+    const target = nextFullHourDate(new Date(), hoursFromNow);
+    if (typeof fixedHour === "number") {
+      target.setHours(fixedHour, 0, 0, 0);
+      if (target.getTime() <= Date.now()) {
+        target.setDate(target.getDate() + 1);
+      }
+    }
+    setScheduledAt(toLocalInput(target));
     setNaturalWhen("");
   };
 
@@ -395,7 +325,7 @@ export function ScheduleDialog({
       }
     }
 
-    const scheduledDate = new Date(scheduledAt);
+    const scheduledDate = alignLocalDateToFullHour(new Date(scheduledAt));
     if (scheduledDate.getTime() <= Date.now() && !initialData) {
       toast.warning("L'heure programmée est déjà passée ou très proche.");
     }
@@ -413,13 +343,13 @@ export function ScheduleDialog({
         scheduledAt: scheduledDate.toISOString(),
         title: title.trim() || "Envoi planifié",
         toolMode,
-        // Champs calendaires envoyés pour toute récurrence : le serveur
-        // recalcule l'UTC depuis l'heure murale et le fuseau.
+        // Champs calendaires envoyés pour toute récurrence (toujours à :00) :
+        // le serveur recalcule l'UTC depuis l'heure murale et le fuseau.
         ...(recurrence === "none"
-          ? {}
+          ? { minute: 0 }
           : {
               hour: scheduledDate.getHours(),
-              minute: scheduledDate.getMinutes(),
+              minute: 0,
               timezone,
               ...(recurrence === "monthly"
                 ? {
@@ -457,7 +387,7 @@ export function ScheduleDialog({
         savedData.wakeReason !== "disabled"
       ) {
         toast.warning(
-          "Planification enregistrée, mais le réveil automatique QStash n'a pas pu être programmé."
+          "Planification enregistrée, mais le déclenchement automatique n'a pas pu être programmé."
         );
       } else {
         toast.success(
@@ -480,11 +410,13 @@ export function ScheduleDialog({
   const recurrenceLabel =
     recurrence === "none"
       ? "une seule fois"
-      : recurrence === "daily"
-        ? "chaque jour"
-        : recurrence === "weekly"
-          ? "chaque semaine"
-          : "chaque mois";
+      : recurrence === "hourly"
+        ? "toutes les heures"
+        : recurrence === "daily"
+          ? "chaque jour"
+          : recurrence === "weekly"
+            ? "chaque semaine"
+            : "chaque mois";
 
   return (
     <Dialog onOpenChange={(open) => !open && onClose()} open={isOpen}>
@@ -681,273 +613,38 @@ export function ScheduleDialog({
           )}
 
           {step === "quand" && (
-            <div className="space-y-4">
-              <div>
-                <Label
-                  className="text-xs font-semibold text-muted-foreground"
-                  htmlFor={`${baseId}-natural`}
-                >
-                  En une phrase
-                </Label>
-                <div className="mt-1 flex items-center gap-2">
-                  <Input
-                    className="font-mono text-sm"
-                    id={`${baseId}-natural`}
-                    onChange={(e) => applyNaturalWhen(e.target.value)}
-                    placeholder="demain 9h · dans 2 heures · lundi prochain 8h"
-                    value={naturalWhen}
-                  />
-                  <span
-                    className={cn(
-                      "shrink-0 text-[11px]",
-                      natural ? "text-success" : "text-muted-foreground"
-                    )}
-                  >
-                    {natural ? natural.label : "—"}
-                  </span>
-                </div>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {[
-                    { label: "Dans 1 h", minutes: 60 },
-                    { label: "Ce soir", minutes: 60 * 8 },
-                    { label: "Demain 8h", minutes: 60 * 18 },
-                    { label: "Dans 3 jours", minutes: 60 * 24 * 3 },
-                  ].map((preset) => (
-                    <button
-                      className="chip min-h-11"
-                      key={preset.label}
-                      onClick={() => setPresetTime(preset.minutes)}
-                      type="button"
-                    >
-                      {preset.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <Label
-                  className="text-xs font-semibold text-muted-foreground"
-                  htmlFor={`${baseId}-scheduled-at`}
-                >
-                  Date & heure d'exécution
-                </Label>
-                <Input
-                  aria-describedby={
-                    fieldErrors.scheduledAt
-                      ? `${baseId}-scheduled-at-error`
-                      : undefined
-                  }
-                  aria-invalid={Boolean(fieldErrors.scheduledAt)}
-                  className={cn(
-                    "mt-1 font-mono text-sm",
-                    fieldErrors.scheduledAt && "border-destructive"
-                  )}
-                  id={`${baseId}-scheduled-at`}
-                  onChange={(e) => {
-                    setScheduledAt(e.target.value);
-                    setNaturalWhen("");
-                    if (fieldErrors.scheduledAt && e.target.value) {
-                      setFieldErrors((prev) => ({
-                        ...prev,
-                        scheduledAt: undefined,
-                      }));
-                    }
-                  }}
-                  ref={scheduledAtRef}
-                  required
-                  type="datetime-local"
-                  value={scheduledAt}
-                />
-                {fieldErrors.scheduledAt ? (
-                  <p
-                    className="mt-1 text-xs text-destructive"
-                    id={`${baseId}-scheduled-at-error`}
-                    role="alert"
-                  >
-                    {fieldErrors.scheduledAt}
-                  </p>
-                ) : null}
-              </div>
-
-              <div>
-                <span
-                  className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"
-                  id={`${baseId}-recurrence-label`}
-                >
-                  <RepeatIcon className="size-3.5" />
-                  Répétition
-                </span>
-                <fieldset
-                  aria-labelledby={`${baseId}-recurrence-label`}
-                  className="m-0 mt-1 grid min-w-0 grid-cols-4 gap-1.5 border-0 p-0"
-                >
-                  {(
-                    [
-                      { id: "none", label: "Une fois" },
-                      { id: "daily", label: "Quotidien" },
-                      { id: "weekly", label: "Hebdo" },
-                      { id: "monthly", label: "Mensuel" },
-                    ] as const
-                  ).map((r) => (
-                    <button
-                      aria-pressed={recurrence === r.id}
-                      className="chip min-h-11 justify-center py-1.5"
-                      data-active={recurrence === r.id ? "true" : undefined}
-                      key={r.id}
-                      onClick={() => setRecurrence(r.id)}
-                      type="button"
-                    >
-                      {r.label}
-                    </button>
-                  ))}
-                </fieldset>
-                {recurrence !== "none" && (
-                  <>
-                    <p className="mt-1.5 text-[11px] text-muted-foreground">
-                      Réexécution automatique {recurrenceLabel}, à la même heure
-                      : une notification vous prévient à chaque fois.
-                    </p>
-
-                    {/* Fuseau IANA explicite + réglages mensuels */}
-                    <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <div>
-                        <Label
-                          className="text-xs font-semibold text-muted-foreground"
-                          htmlFor={`${baseId}-timezone`}
-                        >
-                          Fuseau horaire
-                        </Label>
-                        <select
-                          className="field-input mt-1 text-sm"
-                          id={`${baseId}-timezone`}
-                          onChange={(e) => setTimezone(e.target.value)}
-                          value={timezone}
-                        >
-                          {availableTimezones.map((tz) => (
-                            <option key={tz} value={tz}>
-                              {tz}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      {recurrence === "monthly" && (
-                        <div>
-                          <Label
-                            className="text-xs font-semibold text-muted-foreground"
-                            htmlFor={`${baseId}-day-of-month`}
-                          >
-                            Jour du mois (1–31)
-                          </Label>
-                          <Input
-                            className="mt-1"
-                            id={`${baseId}-day-of-month`}
-                            max={31}
-                            min={1}
-                            onChange={(e) => {
-                              const v = Number.parseInt(e.target.value, 10);
-                              if (!Number.isNaN(v)) {
-                                setDayOfMonth(Math.min(31, Math.max(1, v)));
-                              }
-                            }}
-                            type="number"
-                            value={dayOfMonth}
-                          />
-                        </div>
-                      )}
-                    </div>
-                    {recurrence === "monthly" && (
-                      <div className="mt-2">
-                        <span
-                          className="text-xs font-semibold text-muted-foreground"
-                          id={`${baseId}-monthly-policy-label`}
-                        >
-                          Si le jour n'existe pas (ex. 31 en février)
-                        </span>
-                        <fieldset
-                          aria-labelledby={`${baseId}-monthly-policy-label`}
-                          className="m-0 mt-1 grid min-w-0 grid-cols-3 gap-1.5 border-0 p-0"
-                        >
-                          {(
-                            [
-                              {
-                                hint: "31 janv. → 28 févr.",
-                                id: "clamp",
-                                label: "Dernier jour",
-                              },
-                              {
-                                hint: "pas d'exécution en février",
-                                id: "skip",
-                                label: "Sauter",
-                              },
-                              {
-                                hint: "31 janv. → 3 mars",
-                                id: "report",
-                                label: "Reporter",
-                              },
-                            ] as const
-                          ).map((p) => (
-                            <button
-                              aria-pressed={monthlyPolicy === p.id}
-                              className="chip min-h-11 flex-col items-center gap-0.5 py-1.5 text-center"
-                              data-active={
-                                monthlyPolicy === p.id ? "true" : undefined
-                              }
-                              key={p.id}
-                              onClick={() => setMonthlyPolicy(p.id)}
-                              type="button"
-                            >
-                              <span>{p.label}</span>
-                              <span className="text-[10px] opacity-75">
-                                {p.hint}
-                              </span>
-                            </button>
-                          ))}
-                        </fieldset>
-                      </div>
-                    )}
-
-                    {/* Aperçu des dix prochaines exécutions */}
-                    {upcoming.length > 0 && (
-                      <div className="surface-muted mt-3">
-                        <div className="flex items-center gap-1.5">
-                          <ClockIcon className="size-3.5 text-muted-foreground" />
-                          <span className="text-xs font-semibold text-foreground">
-                            Dix prochaines exécutions
-                          </span>
-                        </div>
-                        <ol className="mt-2 space-y-1">
-                          {upcoming.map((at, i) => (
-                            <li
-                              className="flex items-baseline justify-between gap-2 text-[11px]"
-                              key={at.toISOString()}
-                            >
-                              <span className="w-6 shrink-0 text-muted-foreground">
-                                #{i + 1}
-                              </span>
-                              <span className="font-mono text-foreground">
-                                {formatInZone(timezone, at)}
-                              </span>
-                              <span className="font-mono text-[10px] text-muted-foreground">
-                                {at
-                                  .toISOString()
-                                  .slice(0, 16)
-                                  .replace("T", " ")}{" "}
-                                UTC
-                              </span>
-                            </li>
-                          ))}
-                        </ol>
-                        <p className="mt-1.5 text-[10px] text-muted-foreground">
-                          Heures affichées dans le fuseau {timezone}, avec la
-                          conversion UTC correspondante.
-                        </p>
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-            </div>
+            <ScheduleWhenStep
+              applyNaturalWhen={applyNaturalWhen}
+              availableTimezones={availableTimezones}
+              baseId={baseId}
+              dayOfMonth={dayOfMonth}
+              fieldError={fieldErrors.scheduledAt}
+              monthlyPolicy={monthlyPolicy}
+              natural={natural}
+              naturalWhen={naturalWhen}
+              onChangeDayOfMonth={setDayOfMonth}
+              onChangeMonthlyPolicy={setMonthlyPolicy}
+              onChangeRecurrence={setRecurrence}
+              onChangeScheduledAt={(value) => {
+                setScheduledAt(value);
+                setNaturalWhen("");
+                if (fieldErrors.scheduledAt && value) {
+                  setFieldErrors((prev) => ({
+                    ...prev,
+                    scheduledAt: undefined,
+                  }));
+                }
+              }}
+              onChangeTimezone={setTimezone}
+              onClearNaturalWhen={() => setNaturalWhen("")}
+              recurrence={recurrence}
+              recurrenceLabel={recurrenceLabel}
+              scheduledAt={scheduledAt}
+              scheduledAtRef={scheduledAtRef}
+              setPresetHours={setPresetHours}
+              timezone={timezone}
+              upcoming={upcoming}
+            />
           )}
 
           {step === "comment" && (
@@ -1061,203 +758,42 @@ export function ScheduleDialog({
                 )}
               </div>
 
-              <div>
-                <span
-                  className="text-xs font-semibold text-muted-foreground"
-                  id={`${baseId}-tools-label`}
-                >
-                  Outils disponibles pour l'exécution
-                </span>
-                <fieldset
-                  aria-labelledby={`${baseId}-tools-label`}
-                  className="m-0 mt-1.5 grid min-w-0 gap-2 border-0 p-0 sm:grid-cols-3"
-                >
-                  {SCHEDULE_TOOL_MODES.map((mode) => {
-                    const meta = SCHEDULE_TOOL_MODE_META[mode];
-                    const Icon = TOOL_MODE_ICONS[mode];
-                    const active = toolMode === mode;
-                    return (
-                      <button
-                        aria-pressed={active}
-                        className={cn(
-                          "flex flex-col items-start gap-1.5 rounded-xl border p-2.5 text-left transition",
-                          active
-                            ? "border-primary bg-primary/10"
-                            : "border-border/60 bg-background hover:bg-muted/50"
-                        )}
-                        key={mode}
-                        onClick={() => setToolMode(mode)}
-                        type="button"
-                      >
-                        <span className="flex w-full items-center gap-1.5">
-                          <Icon
-                            className={cn(
-                              "size-3.5 shrink-0",
-                              active ? "text-primary" : "text-muted-foreground"
-                            )}
-                          />
-                          <span
-                            className={cn(
-                              "text-xs font-semibold",
-                              active ? "text-primary" : "text-foreground"
-                            )}
-                          >
-                            {meta.label}
-                          </span>
-                          {active && (
-                            <CheckCircle2Icon className="ml-auto size-3.5 text-primary" />
-                          )}
-                        </span>
-                        <span className="text-[11px] leading-snug text-muted-foreground">
-                          {meta.description}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </fieldset>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-                    <CloudIcon className="size-3.5" />
-                    Fichiers de la bibliothèque
-                  </span>
-                  <span className="text-[11px] text-muted-foreground">
-                    {cloudFileUrls.length}/10
-                  </span>
-                </div>
-                <Button
-                  className="mt-1 min-h-11 w-full border border-dashed border-border/60 bg-muted/40 text-[12px] text-muted-foreground hover:bg-muted/70"
-                  disabled={cloudFileUrls.length >= 10}
-                  onClick={() => setIsCloudPickerOpen(true)}
-                  type="button"
-                  variant="ghost"
-                >
-                  <CloudIcon className="mr-1.5 size-3.5" />
-                  Depuis la bibliothèque
-                </Button>
-                {cloudFileUrls.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-1.5">
-                    {cloudFileUrls.map((url, i) => {
-                      const fileLabel =
-                        cloudFileNames[url] || url.split("/").pop() || url;
-                      return (
-                        <span
-                          className="inline-flex max-w-[240px] items-center gap-1 rounded-full border border-border/40 bg-muted py-1 pl-2.5 pr-1 text-[11px]"
-                          key={url}
-                        >
-                          <CloudIcon className="size-2.5 shrink-0 text-muted-foreground" />
-                          <span className="truncate">{fileLabel}</span>
-                          <button
-                            aria-label={`Retirer le fichier ${fileLabel}`}
-                            className="-my-2 -mr-1 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-muted-foreground/20"
-                            onClick={() => {
-                              setCloudFileUrls((prev) =>
-                                prev.filter((_, idx) => idx !== i)
-                              );
-                              setCloudFileNames((prev) => {
-                                const copy = { ...prev };
-                                delete copy[url];
-                                return copy;
-                              });
-                            }}
-                            type="button"
-                          >
-                            <XIcon className="size-3" />
-                          </button>
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <Label
-                  className="text-xs font-semibold text-muted-foreground"
-                  htmlFor={`${baseId}-instructions`}
-                >
-                  Consignes personnalisées (optionnel)
-                </Label>
-                <Input
-                  className="mt-1 text-sm"
-                  id={`${baseId}-instructions`}
-                  onChange={(e) => setCustomInstructions(e.target.value)}
-                  placeholder="Ex. : réponds en trois puces, sans préambule."
-                  value={customInstructions}
-                />
-              </div>
+              <ScheduleToolsFilesAndInstructions
+                baseId={baseId}
+                cloudFileNames={cloudFileNames}
+                cloudFileUrls={cloudFileUrls}
+                customInstructions={customInstructions}
+                onChangeCustomInstructions={setCustomInstructions}
+                onChangeToolMode={setToolMode}
+                onOpenCloudPicker={() => setIsCloudPickerOpen(true)}
+                onRemoveCloudFile={(i, url) => {
+                  setCloudFileUrls((prev) =>
+                    prev.filter((_, idx) => idx !== i)
+                  );
+                  setCloudFileNames((prev) => {
+                    const copy = { ...prev };
+                    delete copy[url];
+                    return copy;
+                  });
+                }}
+                toolMode={toolMode}
+              />
             </div>
           )}
 
-          {/* Bande de synthèse : ce qui va être créé, en une phrase. */}
-          <div className="surface-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-            <span className="font-medium text-foreground">
-              {title.trim() || "Sans titre"}
-            </span>
-            <span className="flex items-center gap-1">
-              <CalendarIcon className="size-3" />
-              {scheduledAt
-                ? new Date(scheduledAt).toLocaleString("fr-FR", {
-                    day: "2-digit",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    month: "short",
-                  })
-                : "date à définir"}
-            </span>
-            <span className="flex items-center gap-1">
-              <RepeatIcon className="size-3" />
-              {recurrenceLabel}
-            </span>
-            <span className="flex items-center gap-1">
-              <SparklesIcon className="size-3" />
-              {agentName ?? "mAI Standard"}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <Button
-              disabled={stepIndex === 0 || isSubmitting}
-              onClick={goPrevious}
-              type="button"
-              variant="outline"
-            >
-              <ChevronLeftIcon className="mr-1 size-4" />
-              Précédent
-            </Button>
-
-            <div className="flex items-center gap-2">
-              <Button
-                disabled={isSubmitting}
-                onClick={onClose}
-                type="button"
-                variant="ghost"
-              >
-                Annuler
-              </Button>
-              {step === "comment" ? (
-                <Button disabled={isSubmitting} type="submit">
-                  {isSubmitting ? (
-                    <>
-                      <Loader2Icon className="mr-2 size-4 animate-spin" />
-                      Enregistrement...
-                    </>
-                  ) : initialData ? (
-                    "Sauvegarder"
-                  ) : (
-                    "Planifier l'envoi"
-                  )}
-                </Button>
-              ) : (
-                <Button onClick={goNext} type="button">
-                  Suivant
-                  <ChevronRightIcon className="ml-1 size-4" />
-                </Button>
-              )}
-            </div>
-          </div>
+          <ScheduleSummaryFooter
+            agentName={agentName}
+            goNext={goNext}
+            goPrevious={goPrevious}
+            hasInitialData={Boolean(initialData)}
+            isSubmitting={isSubmitting}
+            onClose={onClose}
+            recurrenceLabel={recurrenceLabel}
+            scheduledAt={scheduledAt}
+            step={step}
+            stepIndex={stepIndex}
+            title={title}
+          />
         </form>
 
         {/* Dialog cloud picker */}

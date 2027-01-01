@@ -1,22 +1,17 @@
 /**
- * Client HTTP des appels d'authentification et de compte du Site.
+ * Client HTTP des appels de compte du Site.
  *
- * DEPUIS L'ISSUE #10 : ces appels passent par le relais BFF
- * (`/api/site/backend/**`, route `app/(chat)/api/site/backend/[...path]`), qui
- * lit le cookie httpOnly `mai_session_token` et pose lui-même l'en-tête
- * `Authorization`. Le jeton de session ne transite plus par le renderer :
- * aucune fonction de ce module ne prend ni ne renvoie de jeton.
+ * Toutes les routes s'appuient directement sur l'application Next.js et Neon :
+ * le cookie httpOnly `mai_session_token` est géré exclusivement côté serveur,
+ * sans jeton exposé au navigateur.
  */
 
-export const SITE_BACKEND_BASE = "/api/site/backend";
-
-export type MaiAuthResponse = {
-  success: boolean;
-  status?: string; // "verification_required"
-  email?: string;
-  tier?: string;
-  error?: string;
-};
+import { SITE_API_ROUTES } from "./api-routes";
+import type {
+  BillingProfileInput,
+  StoredBillingProfile,
+} from "./pricing-checkout";
+import { TIER_TOKEN_LIMITS } from "./tiers";
 
 export type MaiUsage = {
   tier: string;
@@ -31,38 +26,6 @@ export type MaiUsage = {
   weekStart: string;
   resetAt: string;
 };
-
-export type MaiCloudStorageUsage = {
-  bytes_limit: number;
-  bytes_used: number;
-  files_count: number;
-  over_limit: boolean;
-  percent_used: number;
-  tier: string;
-};
-
-import { SITE_API_ROUTES } from "./api-routes";
-import {
-  CLOUD_STORAGE_LIMITS,
-  // Ces deux tables sont ré-exportées plus bas ET utilisées dans ce module :
-  // un `export … from` ne crée aucune liaison locale, d'où cet import.
-  TIER_SPEECH_LIMITS,
-  TIER_TOKEN_LIMITS,
-} from "./tiers";
-
-// Ré-export depuis la source unique lib/tiers.ts (évite divergence frontend/backend)
-export {
-  CLOUD_STORAGE_LIMITS,
-  formatStorageBytes,
-  getTierDailyImageLimit,
-  getTierSpeechLimit,
-  getTierStorageLimit,
-  STORAGE_LIMITS_BYTES,
-  TIER_DAILY_IMAGE_LIMITS,
-  TIER_LIMITS,
-  TIER_SPEECH_LIMITS,
-  TIER_TOKEN_LIMITS,
-} from "./tiers";
 
 export type MaiVerifyCodeResponse = {
   success: boolean;
@@ -124,76 +87,14 @@ async function requestUrl<T>(
   return data as T;
 }
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  return requestUrl<T>(`${SITE_BACKEND_BASE}${path}`, options);
-}
-
-export async function register(params: {
-  email: string;
-  username: string;
-  password: string;
-}): Promise<MaiAuthResponse> {
-  return request<MaiAuthResponse>("/register", {
-    body: JSON.stringify(params),
-    method: "POST",
-  });
-}
-
-export async function verifyRegister(params: {
-  email: string;
-  username: string;
-  password: string;
-  code: string;
-}): Promise<MaiAuthResponse> {
-  return request<MaiAuthResponse>("/verify-register", {
-    body: JSON.stringify(params),
-    method: "POST",
-  });
-}
-
-export async function login(params: {
-  identifier?: string;
-  email?: string;
-  password: string;
-}): Promise<MaiAuthResponse> {
-  return request<MaiAuthResponse>("/login", {
-    body: JSON.stringify(params),
-    method: "POST",
-  });
-}
-
-export async function verifyLogin(params: {
-  email: string;
-  code: string;
-}): Promise<MaiAuthResponse> {
-  return request<MaiAuthResponse>("/verify-login", {
-    body: JSON.stringify(params),
-    method: "POST",
-  });
-}
-
-export async function resendVerificationCode(params: {
-  email: string;
-  action: "register" | "login";
-}): Promise<{ success: boolean; error?: string }> {
-  return request<{ success: boolean; error?: string }>("/resend-code", {
-    body: JSON.stringify(params),
-    method: "POST",
-  });
-}
-
-/** Déconnexion : le relais efface le cookie httpOnly côté serveur. */
+/** Déconnexion : révoque la session et efface le cookie httpOnly côté serveur. */
 export async function logout(): Promise<{ success: boolean }> {
-  return request<{ success: boolean }>("/logout", { method: "POST" });
+  return requestUrl<{ success: boolean }>(SITE_API_ROUTES.authLogout, {
+    method: "POST",
+  });
 }
 
-/**
- * Consommation réelle du compte, agrégée par l'hôte sur Neon.
- *
- * Elle ne passe plus par le relais legacy `/usage` : depuis le passage de
- * l'authentification sur Neon, cet appel échouait et la section « Utilisation
- * de l'IA » restait sur « Impossible de charger le quota ».
- */
+/** Consommation réelle du compte, agrégée par l'hôte sur Neon. */
 export type SiteAccountUsage = {
   ai: {
     limit: number;
@@ -209,10 +110,20 @@ export type SiteAccountUsage = {
     tier?: string;
     tokensUsed: number;
   } | null;
+  storage?: {
+    bytesLimit: number;
+    bytesUsed: number;
+    filesCount: number;
+    overLimit: boolean;
+    percentUsed: number;
+    tier: string;
+  } | null;
   user: {
     avatarUrl?: string | null;
     email: string;
     id?: string | number | null;
+    newsletter?: boolean;
+    notify_limits?: boolean;
     phone?: string | null;
     tier: string;
     username: string;
@@ -237,6 +148,8 @@ export async function getUsage(): Promise<MaiUsage> {
     avatarUrl: data.user?.avatarUrl ?? undefined,
     email: data.user?.email ?? "",
     limit,
+    newsletter: data.user?.newsletter,
+    notify_limits: data.user?.notify_limits,
     phone: data.user?.phone ?? undefined,
     resetAt: data.ai?.resetAt ?? "",
     tier,
@@ -246,34 +159,29 @@ export async function getUsage(): Promise<MaiUsage> {
   };
 }
 
-export async function getCloudStorage(): Promise<MaiCloudStorageUsage> {
-  const data = await request<MaiCloudStorageUsage>("/cloud/storage", {
+export async function getBillingProfile(): Promise<{
+  billingProfile: StoredBillingProfile | null;
+  tier: string;
+}> {
+  return requestUrl<{
+    billingProfile: StoredBillingProfile | null;
+    tier: string;
+  }>(SITE_API_ROUTES.accountPlan, {
     method: "GET",
   });
-
-  // Limites canoniques depuis lib/tiers.ts (Free 10GiB, Plus 20GiB, Pro 40GiB, Max 60GiB)
-  const tier = data.tier || "Free";
-  const limit = CLOUD_STORAGE_LIMITS[tier] || CLOUD_STORAGE_LIMITS["Free"];
-  const bytesUsed = Number(data.bytes_used || 0);
-  const percentUsed =
-    limit > 0
-      ? Math.min(100, Math.round((bytesUsed / limit) * 10_000) / 100)
-      : 0;
-
-  return {
-    ...data,
-    bytes_limit: limit,
-    bytes_used: bytesUsed,
-    files_count: Number(data.files_count || 0),
-    over_limit: bytesUsed >= limit,
-    percent_used: percentUsed,
-    tier,
-  };
 }
 
-export async function verifyCode(code: string): Promise<MaiVerifyCodeResponse> {
+export async function verifyCode(
+  code: string,
+  options?: { billing?: BillingProfileInput; paymentMethod?: "code" }
+): Promise<MaiVerifyCodeResponse> {
   return requestUrl<MaiVerifyCodeResponse>(SITE_API_ROUTES.accountPlan, {
-    body: JSON.stringify({ action: "redeem_code", code }),
+    body: JSON.stringify({
+      action: "redeem_code",
+      code,
+      paymentMethod: options?.paymentMethod ?? "code",
+      ...(options?.billing ? { billing: options.billing } : {}),
+    }),
     method: "POST",
   });
 }
@@ -283,89 +191,4 @@ export async function downgradeToFree(): Promise<MaiVerifyCodeResponse> {
     body: JSON.stringify({ action: "downgrade_free" }),
     method: "POST",
   });
-}
-
-export async function updateProfile(params: {
-  username?: string;
-  email?: string;
-  phone?: string;
-  password?: string;
-  currentPassword?: string;
-  newsletter?: boolean;
-  notify_limits?: boolean;
-}): Promise<{
-  success: boolean;
-  username?: string;
-  tier?: string;
-  email?: string;
-  phone?: string;
-  newsletter?: boolean;
-  notify_limits?: boolean;
-  error?: string;
-}> {
-  return request("/update-profile", {
-    body: JSON.stringify(params),
-    method: "POST",
-  });
-}
-
-export async function uploadAvatar(
-  file: File
-): Promise<{ success: boolean; avatarUrl?: string; error?: string }> {
-  const formData = new FormData();
-  formData.append("avatar", file);
-
-  const res = await fetch(`${SITE_BACKEND_BASE}/upload-avatar`, {
-    body: formData,
-    credentials: "same-origin",
-    method: "POST",
-  });
-
-  const data = await parseJsonSafe(res);
-  if (!res.ok) {
-    throw new MaiApiError(
-      errorMessage(data, `Erreur HTTP ${res.status}`),
-      res.status
-    );
-  }
-  return data as { success: boolean; avatarUrl?: string; error?: string };
-}
-
-export type MaiAudioUsage = {
-  plan: string;
-  requestsCount: number;
-  resetAt: string;
-  tokensUsed: number;
-  userId: string;
-  weekStart: string;
-  weeklyLimit: number;
-};
-
-/**
- * Usage audio : même source que l'IA (Neon), donc plus de faux « 0 % » quand
- * l'ancien relais `/v1/audio/usage` ne répond plus.
- */
-export async function getAudioUsage(): Promise<MaiAudioUsage> {
-  const data = await fetchAccountUsage();
-  const speech = data.speech;
-  if (!speech) {
-    throw new MaiApiError("Usage audio indisponible sur cette instance.", 503);
-  }
-
-  const tier = speech.tier || data.user?.tier || "Free";
-  const rawLimit = Number(speech.limit ?? 0);
-  const weeklyLimit =
-    Number.isFinite(rawLimit) && rawLimit > 0
-      ? rawLimit
-      : (TIER_SPEECH_LIMITS[tier] ?? TIER_SPEECH_LIMITS.Free);
-
-  return {
-    plan: tier,
-    requestsCount: Number(speech.requestsCount ?? 0),
-    resetAt: speech.resetAt ?? "",
-    tokensUsed: Number(speech.tokensUsed ?? 0),
-    userId: String(data.user?.id ?? ""),
-    weekStart: data.weekStart ?? "",
-    weeklyLimit,
-  };
 }

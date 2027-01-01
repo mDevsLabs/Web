@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import {
   chatUnlockCookieAttributes,
   chatUnlockCookieName,
@@ -17,7 +18,8 @@ export async function readChatUnlockToken(
   try {
     const store = await cookies();
     return store.get(chatUnlockCookieName(chatId))?.value ?? null;
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 }
@@ -58,7 +60,8 @@ export async function clearChatUnlockCookie(chatId: string): Promise<void> {
     if (legacyName !== chatUnlockCookieName(chatId)) {
       store.delete(legacyName);
     }
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     // Hors Route Handler / Server Action, l'écriture de cookie n'est pas
     // permise. La lecture reste protégée : le jeton expirera de lui-même.
   }

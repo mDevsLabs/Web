@@ -1,6 +1,7 @@
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { getAgentFlags } from "@/lib/agent/flags";
 import { paramsHashOf } from "@/lib/agent/params-hash";
+import { sanitizeToolPayload } from "@/lib/agent/sanitize-tool-payload";
 import { getAgentToolLabel } from "@/lib/agent/tools/catalog";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
@@ -15,29 +16,6 @@ import {
 } from "@/lib/db/agent-queries";
 import { getChatById, getDocumentById } from "@/lib/db/queries";
 import { getProjectAccess } from "@/lib/projects/access";
-
-function sanitizeToolOutput(value: unknown, depth = 0): unknown {
-  if (depth > 5) return "[TRUNCATED]";
-  if (typeof value === "string") return value.slice(0, 10_000);
-  if (Array.isArray(value)) {
-    return value
-      .slice(0, 50)
-      .map((item) => sanitizeToolOutput(item, depth + 1));
-  }
-  if (value && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value as Record<string, unknown>)
-        .slice(0, 100)
-        .map(([key, item]) => [
-          key,
-          /secret|token|password|authorization|api.?key/i.test(key)
-            ? "[REDACTED]"
-            : sanitizeToolOutput(item, depth + 1),
-        ])
-    );
-  }
-  return value;
-}
 
 // Restauration après refresh : le serveur est la source de vérité du run. Le
 // frontend récupère runs, steps et exécutions d'outils, et n'a jamais besoin de
@@ -256,8 +234,13 @@ export async function GET(request: Request) {
     {
       executions: executions.flat().map((execution) => ({
         ...execution,
+        error:
+          execution.error === null
+            ? execution.error
+            : String(sanitizeToolPayload(execution.error)),
+        input: sanitizeToolPayload(execution.input),
         operationKey: undefined,
-        output: sanitizeToolOutput(execution.output),
+        output: sanitizeToolPayload(execution.output),
       })),
 
       mode: chat.mode,

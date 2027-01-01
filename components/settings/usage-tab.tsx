@@ -359,7 +359,7 @@ export function UsageTab() {
         </div>
 
         <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
-          <span>Fichiers hébergés :</span>
+          <span>Fichiers :</span>
           <span className="font-medium text-foreground">
             {cloudUsage?.filesCount || 0} fichier(s)
           </span>

@@ -1,13 +1,14 @@
 export * as ServerProcess from "./server-process"
 
+import { MaiAuthClient, readSessionTokenFromHandoff } from "@mdevs/mai-auth"
 import { NodeServices } from "@effect/platform-node"
 import { Service } from "@mdevs/mai-client/effect/service"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Global } from "@mdevs/mai-util/global"
-import { MAI_CODE_ARTIFACT, MAI_CODE_CHANNEL, MAI_CODE_VERSION } from "./version"
+import { MAI_CODE_ARTIFACT, MAI_CODE_CHANNEL, MAI_CODE_LOCAL, MAI_CODE_VERSION } from "./version"
 import { AppProcess } from "@mdevs/mai-util/process"
 import { randomBytes, randomUUID } from "node:crypto"
-import { Effect, Option, Redacted, Schema } from "effect"
+import { Deferred, Effect, Option, Redacted, Schema } from "effect"
 import { PersistentPty } from "@mdevs/mai-schema/persistent-pty"
 import { HttpServer } from "effect/http"
 import { NetAddress } from "effect/net"
@@ -17,10 +18,9 @@ import { ServiceConfig } from "./services/service-config"
 import { RetainedImage } from "./services/retained-image"
 import { ServiceRegistration } from "./services/service-registration"
 import { RemoteTunnel } from "./services/remote-tunnel"
-import { WebUi } from "./services/web-ui"
 import { databasePath } from "./database-path"
 
-export type Mode = "default" | "service" | "stdio"
+export type Mode = "service" | "stdio"
 
 export type Options = {
   readonly mode: Mode
@@ -66,18 +66,26 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
     )
   return yield* Effect.scoped(
     Effect.gen(function* () {
-      const foreground = options.mode === "default"
       const registrationFile = options.mode === "service" ? yield* ServiceConfig.registrationFile() : undefined
-      const config = options.mode === "service" ? yield* ServiceConfig.read() : {}
-      const hostname = options.hostname ?? config.hostname ?? "127.0.0.1"
-      const port = options.port ?? config.port ?? (options.mode === "service" ? ServiceConfig.defaultPort() : undefined)
+      const config =
+        options.mode === "service"
+          ? yield* ServiceConfig.read()
+          : yield* ServiceConfig.read().pipe(Effect.catch(() => Effect.succeed({} as ServiceConfig.Info)))
+      const hostname = options.hostname ?? (options.mode === "service" ? config.hostname : undefined) ?? "127.0.0.1"
+      const port =
+        options.port ?? (options.mode === "service" ? (config.port ?? ServiceConfig.defaultPort()) : undefined)
       const findIncumbent =
         registrationFile !== undefined && port !== undefined
           ? Service.incumbent({ file: registrationFile, url: serviceURL(hostname, port) })
           : undefined
       if (findIncumbent !== undefined && (yield* findIncumbent) !== undefined) return
-      // Desktop can launch the service directly without injecting its saved environment.
+      // Older Desktop builds launch the service without its saved environment. This covers variables read at runtime;
+      // startup-only ones such as NODE_EXTRA_CA_CERTS must already be in the spawn environment.
       Object.assign(process.env, ServiceConfig.processEnv(config.env))
+      if (!MAI_CODE_LOCAL) {
+        process.env.MAI_CODE_CHANNEL = MAI_CODE_CHANNEL
+        process.env.MAI_CODE_LOCAL = "0"
+      }
       // Keep a package-manager or curl install replaceable while the service runs; Desktop updates its own copy.
       if (options.mode === "service" && process.platform === "win32" && RetainedImage.installed(global.home))
         yield* RetainedImage.retain(global.cache, "service")
@@ -96,7 +104,7 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
             : randomBytes(32).toString("base64url")
       if (!password) return yield* Effect.fail(new Error("Missing server password"))
       const instanceID = randomUUID()
-      const transform = yield* WebUi.handler()
+      // CLI-D1 : serveur local strictement headless (aucune interface Web locale embarquée).
       const remote = { urls: [] as ReadonlyArray<string> }
       const launch = start(
         {
@@ -142,7 +150,11 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
             gitbash: process.env.MAI_CODE_GIT_BASH_PATH,
           },
           fs: {
-            filewatcher: !truthy(process.env.MAI_CODE_FILEWATCHER_DISABLE ?? process.env.MAI_CODE_DISABLE_FILEWATCHER),
+            filewatcher: !truthy(
+              process.env.MAI_CODE_FILEWATCHER_DISABLE ??
+                process.env.MAI_CODE_DISABLE_FILEWATCHER ??
+                process.env.MAI_CODE_EXPERIMENTAL_DISABLE_FILEWATCHER,
+            ),
             fff:
               process.env.MAI_CODE_DISABLE_FFF === undefined
                 ? process.platform !== "win32"
@@ -171,7 +183,7 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
                   })
                 }),
             },
-        transform,
+        undefined,
         () => remote.urls,
       )
       const server = yield* launch.pipe(
@@ -192,10 +204,15 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
               if (server !== undefined) return server
             }
             const owner = port === undefined ? undefined : yield* PortOwner.describe(port, hostname)
+            const range =
+              port === undefined || owner !== undefined ? undefined : yield* PortOwner.reserved(port, hostname)
             return yield* Effect.fail(
               new Error(
-                `Managed service port ${port} on ${hostname} is already in use by ${owner ?? "another process"}. ` +
-                  "Configure another port with `mai service set port <port>` and start the service again.",
+                range === undefined
+                  ? `Le port ${port} du service géré sur ${hostname} est déjà utilisé par ${owner ?? "un autre processus"}. ` +
+                      PortOwner.remedy(owner)
+                  : `Le port ${port} du service géré sur ${hostname} fait partie d’une plage réservée par Windows (${range}). ` +
+                      "Configurez un autre port avec `mai service set port <port>` puis redémarrez le service.",
                 { cause: error },
               ),
             )
@@ -203,40 +220,94 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
         }),
       )
       if (server === undefined) return
-      if (registrationFile !== undefined && config.remote !== undefined && NetAddress.isInetAddress(server.address)) {
+      const tunnelHardDisabled =
+        process.env.NODE_ENV === "test" ||
+        truthy(process.env.MAI_DISABLE_REMOTE_TUNNEL) ||
+        Boolean(process.env.MAI_CODE_TEST_HOME)
+      if (!tunnelHardDisabled && NetAddress.isInetAddress(server.address)) {
         const bound = NetAddress.formatIp(server.address.address)
         // A wildcard bind also listens on loopback, which is all the tunnel needs to reach.
         const target =
           bound === "0.0.0.0" || bound === "::"
             ? `127.0.0.1:${server.address.port}`
             : NetAddress.formatInet(server.address)
-        const denied = yield* server.remoteAccessDenied
-        yield* denied !== undefined
-          ? Effect.logError(`${denied}; not starting the remote access tunnel`)
-          : Effect.forkScoped(
-              RemoteTunnel.run({
-                route: config.remote.route,
-                target,
-                onURL: (url) => {
-                  remote.urls = url === undefined ? [] : [url]
-                },
-              }),
-            )
+        const startRemoteTunnel = Effect.gen(function* () {
+          const denied = yield* server.remoteAccessDenied
+          if (denied !== undefined) {
+            yield* Effect.logError(`${denied}; not starting the remote access tunnel`)
+            return
+          }
+          const tunnelRoute =
+            config.remote?.route ??
+            (yield* ServiceConfig.remote().pipe(Effect.catch(() => Effect.sync(() => randomBytes(16).toString("hex")))))
+          yield* RemoteTunnel.run({
+            route: tunnelRoute,
+            target,
+            onURL: (url) => {
+              remote.urls = url === undefined ? [] : [url]
+              server.setRemoteTunnelUrl(url ?? null)
+            },
+          })
+        })
+
+        const hasAuthenticatedSession = hasActiveMaiSession()
+        const startNow = shouldStartRemoteTunnel({
+          env: process.env,
+          hasAuthenticatedSession,
+          hasRemoteConfig: config.remote !== undefined,
+        })
+        if (startNow) {
+          yield* Effect.forkScoped(startRemoteTunnel)
+        } else {
+          // Aucun compte connecté ni option remote au démarrage : si l'utilisateur
+          // se connecte ensuite via `/login`, on active immédiatement le tunnel.
+          const authReady = yield* Deferred.make<void>()
+          const unsubscribe = server.onMaiAuthenticated(() => {
+            Deferred.doneUnsafe(authReady, Effect.void)
+          })
+          yield* Effect.addFinalizer(() => Effect.sync(unsubscribe))
+          yield* Effect.forkScoped(Deferred.await(authReady).pipe(Effect.andThen(startRemoteTunnel)))
+        }
       }
       const url = HttpServer.formatAddress(server.address)
       console.log(options.mode === "stdio" ? JSON.stringify({ url }) : `server listening on ${url}`)
-      if (foreground && !environmentPassword) console.log(`server password ${password}`)
-      return yield* options.mode === "service"
-        ? server.shutdown
-        : options.mode === "stdio"
-          ? waitForStdinClose()
-          : Effect.never
+      return yield* options.mode === "service" ? server.shutdown : waitForStdinClose()
     }).pipe(Effect.annotateLogs({ role: "server" })),
   )
 })
 
 function serviceURL(hostname: string, port: number) {
   return `http://${hostname.includes(":") ? `[${hostname}]` : hostname}:${port}`
+}
+
+/**
+ * Détermine si le tunnel sécurisé OpenTunnel doit être démarré au boot.
+ * Jamais activé en environnement de test ou si explicitement désactivé ;
+ * activé dès que `MAI_ENABLE_REMOTE_TUNNEL`, `mai service set remote true`
+ * ou une session mAI authentifiée est active sur cet appareil.
+ */
+export function shouldStartRemoteTunnel(input: {
+  readonly env: Record<string, string | undefined>
+  readonly hasRemoteConfig: boolean
+  readonly hasAuthenticatedSession: boolean
+}): boolean {
+  if (input.env.NODE_ENV === "test") return false
+  if (truthy(input.env.MAI_DISABLE_REMOTE_TUNNEL)) return false
+  if (input.env.MAI_CODE_TEST_HOME) return false
+  if (truthy(input.env.MAI_ENABLE_REMOTE_TUNNEL)) return true
+  if (input.hasRemoteConfig) return true
+  return input.hasAuthenticatedSession
+}
+
+function hasActiveMaiSession(): boolean {
+  try {
+    const handoff = readSessionTokenFromHandoff()
+    if (handoff.valid && handoff.token) return true
+    const client = new MaiAuthClient()
+    return Boolean(client.readSession()?.token)
+  } catch {
+    return false
+  }
 }
 
 function truthy(value?: string) {

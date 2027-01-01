@@ -43,11 +43,11 @@ export const mcpPluginCreateSchema = z.object({
   authType: z.enum(["none", "bearer", "custom_headers"]),
   headers: z.array(headerSchema).max(4).optional(),
   kind: z.literal("mcp"),
-  rateLimitPerMin: z.number().int().min(1).max(300).default(60),
+  rateLimitPerMin: z.number().int().min(1).max(60).default(60),
   requireApproval: z
     .enum(["always_allow", "ask_permission", "write_only"])
     .default("write_only"),
-  timeoutMs: z.number().int().min(1000).max(60_000).default(15_000),
+  timeoutMs: z.number().int().min(1000).max(30_000).default(15_000),
   token: z.string().trim().max(4000).optional(),
   transport: z.enum(["http", "sse"]),
   url: z.string().trim().min(8).max(4096),
@@ -58,12 +58,13 @@ export const oauthPluginCreateSchema = z.object({
   apiBaseUrl: z.string().trim().min(8).max(2000),
   authorizeUrl: z.string().trim().min(8).max(2000),
   clientId: z.string().trim().min(1).max(200),
-  clientSecret: z.string().trim().min(1).max(4000),
+  clientSecret: z.string().trim().max(4000).optional(),
   hosts: z
     .array(z.string().trim().toLowerCase().regex(HOSTNAME))
     .max(5)
     .default([]),
   kind: z.literal("oauth"),
+  pkceEnabled: z.boolean().optional(),
   scopes: z.string().trim().max(500).default(""),
   tokenUrl: z.string().trim().min(8).max(2000),
 });
@@ -89,12 +90,12 @@ export const userPluginUpdateSchema = z
     icon: iconSchema.optional(),
     isEnabled: z.boolean().optional(),
     name: z.string().trim().min(1).max(80).optional(),
-    rateLimitPerMin: z.number().int().min(1).max(300).optional(),
+    rateLimitPerMin: z.number().int().min(1).max(60).optional(),
     requireApproval: z
       .enum(["always_allow", "ask_permission", "write_only"])
       .optional(),
     scopes: z.string().trim().max(500).optional(),
-    timeoutMs: z.number().int().min(1000).max(60_000).optional(),
+    timeoutMs: z.number().int().min(1000).max(30_000).optional(),
     token: z.string().trim().max(4000).optional(),
     tokenUrl: z.string().trim().min(8).max(2000).optional(),
     transport: z.enum(["http", "sse"]).optional(),

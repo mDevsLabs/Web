@@ -6,13 +6,18 @@ import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
 import { Config } from "@mdevs/mai-core/config"
 import { Environment } from "@mdevs/mai-core/environment/index"
 import { Location } from "@mdevs/mai-core/location"
+import { PluginHooks } from "@mdevs/mai-core/plugin/hooks"
 import { AbsolutePath } from "@mdevs/mai-core/schema"
+import { SessionEnvironment } from "@mdevs/mai-core/session/environment"
+import { SessionSchema } from "@mdevs/mai-core/session/schema"
 import { Shell } from "@mdevs/mai-core/shell"
 import { Workspace } from "@mdevs/mai-core/workspace"
+import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Global } from "@mdevs/mai-util/global"
 import { PersistentPty } from "@mdevs/mai-core/persistent-pty"
 import { disabledPersistentPtyLayer } from "./fixture/persistent-pty"
 import { daemonShells, until } from "./fixture/shell-daemon"
+import { withEnv } from "./fixture/env"
 import { hostEnvironmentLayer } from "./fixture/environment"
 import { tempGlobalLayer } from "./fixture/global"
 import { location, tempLocationLayer } from "./fixture/location"
@@ -157,10 +162,100 @@ it.live("does not inherit host process.env when creating a shell in a workspace-
 
     expect(process.env.PATH).toBeDefined()
     expect(capturedEnv).toEqual({
-      TERM: "xterm-256color",
+      TERM: "dumb",
+      NO_COLOR: "1",
+      COLORTERM: "",
+      PAGER: "cat",
+      GIT_PAGER: "cat",
+      GH_PAGER: "cat",
+      GIT_TERMINAL_PROMPT: "0",
+      GIT_EDITOR: "false",
+      GIT_SEQUENCE_EDITOR: "false",
+      DEBIAN_FRONTEND: "noninteractive",
+      CARGO_TERM_PROGRESS_WHEN: "never",
+      PIP_NO_INPUT: "1",
+      PIP_PROGRESS_BAR: "off",
       MAI_CODE_TERMINAL: "1",
     })
   }),
+)
+
+it.live("applies non-interactive defaults over process and session env while allowing hook overrides", () =>
+  withEnv({ TERM: "xterm-256color", COLORTERM: "truecolor", PAGER: "less -R" }, () =>
+    Effect.gen(function* () {
+      const env = yield* daemonShells()
+      yield* Effect.scoped(
+        Effect.gen(function* () {
+          const shell = yield* Shell.Service
+          const environments = yield* SessionEnvironment.Service
+          const hooks = yield* PluginHooks.Service
+          const sessionID = SessionSchema.ID.create()
+
+          yield* shell.create({ shell: "/bin/sh", command: "printf ok", timeout: 0 })
+
+          yield* environments.set(sessionID, {
+            TERM: "screen-256color",
+            COLORTERM: "24bit",
+            PAGER: "most",
+            GIT_PAGER: "delta",
+            MAI_CODE_CUSTOM_SESSION_VAR: "preserved",
+          })
+          yield* shell.create({
+            shell: "/bin/sh",
+            command: "printf ok",
+            timeout: 0,
+            metadata: { sessionID },
+          })
+
+          yield* hooks.register("shell", "create.before", (invocation) =>
+            Effect.sync(() => {
+              invocation.env.TERM = "xterm-256color"
+              invocation.env.PAGER = "less"
+              delete invocation.env.NO_COLOR
+            }),
+          )
+          yield* shell.create({
+            shell: "/bin/sh",
+            command: "printf ok",
+            timeout: 0,
+            metadata: { sessionID },
+          })
+
+          const [fromProcess, fromSession, fromHook] = env.created()
+          expect(fromProcess?.env).toMatchObject({ TERM: "dumb", COLORTERM: "", PAGER: "cat" })
+          expect(fromSession?.env).toMatchObject({
+            MAI_CODE_CUSTOM_SESSION_VAR: "preserved",
+            TERM: "dumb",
+            COLORTERM: "",
+            PAGER: "cat",
+            GIT_PAGER: "cat",
+          })
+          expect(fromHook?.env).toMatchObject({
+            MAI_CODE_CUSTOM_SESSION_VAR: "preserved",
+            TERM: "xterm-256color",
+            PAGER: "less",
+            GIT_PAGER: "cat",
+          })
+          expect(fromHook?.env).not.toHaveProperty("NO_COLOR")
+        }).pipe(
+          Effect.provide(
+            AppNodeBuilder.build(LayerNode.group([Shell.node, PluginHooks.node, SessionEnvironment.node]), [
+              Location.node.replace(
+                Layer.succeed(
+                  Location.Service,
+                  Location.Service.of(location(Location.Ref.make({ directory: AbsolutePath.make(env.directory) }))),
+                ),
+              ),
+              Global.node.replace(env.global),
+              Config.node.replace(Config.testLayer()),
+              Environment.node.replace(hostEnvironmentLayer),
+              PersistentPty.node.replace(Layer.succeed(PersistentPty.Service, env.pty)),
+            ]),
+          ),
+        ),
+      )
+    }),
+  ),
 )
 
 // A suspended Code Mode call or a call waiting across a restart has not read its command's result yet, so the

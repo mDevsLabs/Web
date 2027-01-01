@@ -122,7 +122,6 @@ describe("Catalogue de modèles MCP", () => {
       "gitlab",
       "notion",
       "brave-search",
-      "slack",
       "supabase",
       "stripe",
       "airtable",

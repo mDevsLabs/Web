@@ -39,9 +39,9 @@ import {
   persistAgentRunMessages,
 } from "@/lib/agent/persist";
 import { buildCatalogModelsFromStored } from "@/lib/ai/models.server";
+import type { StoredModel } from "@/lib/ai/openrouter-models";
 import { createReasoningChunkWriter } from "@/lib/ai/reasoning-stream";
 import type { ChatMessage } from "@/lib/types";
-import type { StoredModel } from "@/openrouter-models";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 

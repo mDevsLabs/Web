@@ -43,11 +43,12 @@ describe("public/plugins/", () => {
       const svg = readLogo(descriptor.id);
       expect(svg).toContain("<svg");
       expect(svg).toContain("</svg>");
-      // Un SVG servi depuis /public est lu par le navigateur : `href`, `url(`
+      // Un SVG servi depuis /public est lu par le navigateur : `href`, un
+      // `url(...)` externe (hors référence interne `#id` de dégradé/clipPath)
       // et `<script` en font un vecteur, pas une image.
       expect(svg).not.toContain("<script");
       expect(svg).not.toMatch(/href\s*=/);
-      expect(svg).not.toMatch(/url\(/i);
+      expect(svg).not.toMatch(/url\(\s*['"]?(?!#)/i);
     }
   });
 

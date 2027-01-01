@@ -1,2213 +1,2274 @@
 {
+  "flashcards": [
+    {
+      "answer": "Pas de « le » ou « la » / On devine le sens en traduisant",
+      "hint": "Pas d'article écrit ; le français peut en ajouter à la traduction.",
+      "id": "6e-latin-04-fc-1",
+      "question": "Vrai sur les articles en latin ?"
+    },
+    {
+      "answer": "Masculin, féminin, neutre / Sert à accorder",
+      "hint": "Trois genres ; accord adjectif-nom.",
+      "id": "6e-latin-04-fc-2",
+      "question": "Vrai sur le genre ?"
+    },
+    {
+      "answer": "puella / rosa",
+      "hint": "Puer et dominus masculins.",
+      "id": "6e-latin-04-fc-3",
+      "question": "Noms féminins typiques :"
+    },
+    {
+      "answer": "laeta puella / laetus puer",
+      "hint": "Genre de chaque nom respecté.",
+      "id": "6e-latin-04-fc-4",
+      "question": "Accords corrects :"
+    }
+  ],
   "id": "6e-latin-04",
-  "year": "6e",
-  "subject": "latin",
-  "title": "La grammaire du latin",
   "order": 4,
+  "subject": "latin",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Accords et articles » et « Phrases simples »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Accords et articles",
+      "Unité 2 — Phrases simples",
+      "Pas d'article écrit ; le français peut en ajouter à la traduction.",
+      "Trois genres ; accord adjectif-nom.",
+      "Puer et dominus masculins."
+    ],
+    "summary": "Synthèse de Latin (6e) sur « La grammaire du latin » : Accords et articles et Phrases simples.",
+    "title": "La grammaire du latin"
+  },
+  "title": "La grammaire du latin",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Accords et articles",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Pas d'article écrit ; le français peut en ajouter à la traduction.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Vrai sur les articles en latin ?",
               "options": [
                 "Pas de « le » ou « la »",
                 "Comme en français",
                 "On devine le sens en traduisant",
                 "Trois articles obligatoires"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Pas d'article écrit ; le français peut en ajouter à la traduction."
+              "question": "Vrai sur les articles en latin ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif sujet, sens indéterminé entre un/la.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Puella » sans article vaut souvent :",
               "options": [
                 "fille / la fille",
                 "des filles",
                 "de fille",
                 "à la fille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif sujet, sens indéterminé entre un/la."
+              "question": "« Puella » sans article vaut souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme nominatif.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Puer » =",
               "options": [
                 "garçon (sujet)",
                 "garçon (objet)",
                 "de garçon",
                 "aux garçons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme nominatif."
+              "question": "« Puer » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Article français ajouté pour le sens.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "On traduit « canis latrat » par :",
               "options": [
                 "Le chien aboie",
                 "Chien aboie sans le",
                 "Des chiens",
                 "Du chien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Article français ajouté pour le sens."
+              "question": "On traduit « canis latrat » par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nom en -a féminin courant.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Rosa » est surtout :",
               "options": ["féminin", "masculin", "neutre", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Nom en -a féminin courant."
+              "question": "« Rosa » est surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre en -um.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Templum » est :",
               "options": ["neutre", "féminin", "masculin", "pluriel"],
-              "correctAnswers": [0],
-              "explanation": "Neutre en -um."
+              "question": "« Templum » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Différence de base en 6e.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Latin vs français sur le :",
               "options": [
                 "français a des articles, le latin non",
                 "latin en a plus",
                 "identique",
                 "latin n'a que « le »"
               ],
-              "correctAnswers": [0],
-              "explanation": "Différence de base en 6e."
+              "question": "Latin vs français sur le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif sujet possible.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Insula » =",
               "options": ["île (nom)", "île (objet seul)", "verbe", "adjectif"],
-              "correctAnswers": [0],
-              "explanation": "Nominatif sujet possible."
+              "question": "« Insula » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règle générale.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Absence d'article en latin :",
               "options": [
                 "normale",
                 "faute",
                 "pluriel seulement",
                 "neutre seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règle générale."
+              "question": "Absence d'article en latin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sens complet sans article latin.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Amicus bonus » sans « le » :",
               "options": [
                 "un bon ami / le bon ami",
                 "des amis",
                 "mauvais accord",
                 "verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sens complet sans article latin."
+              "question": "« Amicus bonus » sans « le » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Trois genres ; accord adjectif-nom.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Vrai sur le genre ?",
               "options": [
                 "Masculin, féminin, neutre",
                 "Sert à accorder",
                 "Tous -a sont masculins",
                 "Douze genres"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Trois genres ; accord adjectif-nom."
+              "question": "Vrai sur le genre ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord avec puella.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Puella parva » : parva =",
               "options": ["féminin sg", "masculin sg", "neutre", "pluriel"],
-              "correctAnswers": [0],
-              "explanation": "Accord avec puella."
+              "question": "« Puella parva » : parva =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord avec puer.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Puer parvus » : parvus =",
               "options": ["masculin sg", "féminin", "neutre", "invariable"],
-              "correctAnswers": [0],
-              "explanation": "Accord avec puer."
+              "question": "« Puer parvus » : parvus =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux féminins singuliers.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Magna rosa » :",
               "options": [
                 "bon accord",
                 "rosa masculin",
                 "magna neutre seule",
                 "verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux féminins singuliers."
+              "question": "« Magna rosa » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculins singuliers.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Bonus amicus » :",
               "options": [
                 "bon accord",
                 "bonus féminin",
                 "amicus neutre",
                 "pluriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masculins singuliers."
+              "question": "« Bonus amicus » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puella exige parva.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur :",
               "options": [
                 "parvus puella",
                 "parva puella",
                 "bonus puer",
                 "magna insula"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puella exige parva."
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Templum neutre.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Magnum templum » : magnum =",
               "options": ["neutre sg", "masculin", "féminin", "pluriel"],
-              "correctAnswers": [0],
-              "explanation": "Templum neutre."
+              "question": "« Magnum templum » : magnum =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règle d'accord.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Adjectif accorde avec le :",
               "options": [
                 "nom qu'il qualifie",
                 "verbe seulement",
                 "article",
                 "infinitif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règle d'accord."
+              "question": "Adjectif accorde avec le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Silva féminin + alta.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Alta silva » :",
               "options": [
                 "haute forêt",
                 "grand garçon",
                 "petit chien",
                 "je suis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Silva féminin + alta."
+              "question": "« Alta silva » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ordre flexible en latin simple.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Ordre « parva puella » / « puella parva » :",
               "options": [
                 "même accord",
                 "accords différents",
                 "impossible",
                 "pluriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre flexible en latin simple."
+              "question": "Ordre « parva puella » / « puella parva » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Noms féminins typiques :",
-              "options": ["puella", "rosa", "puer", "dominus"],
               "correctAnswers": [0, 1],
-              "explanation": "Puer et dominus masculins."
+              "explanation": "Puer et dominus masculins.",
+              "id": "q1",
+              "options": ["puella", "rosa", "puer", "dominus"],
+              "question": "Noms féminins typiques :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puella, rosa, insula.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Féminin singulier finit souvent :",
               "options": ["-a", "-um", "-i", "-o"],
-              "correctAnswers": [0],
-              "explanation": "Puella, rosa, insula."
+              "question": "Féminin singulier finit souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dominus masculin.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Masculin en -us :",
               "options": ["dominus", "domina", "templum", "bellum"],
-              "correctAnswers": [0],
-              "explanation": "Dominus masculin."
+              "question": "Masculin en -us :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bellum neutre.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Neutre en -um :",
               "options": ["bellum", "bella", "belli", "belle"],
-              "correctAnswers": [0],
-              "explanation": "Bellum neutre."
+              "question": "Neutre en -um :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exception fréquente.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Agricola » en 6e :",
               "options": [
                 "masculin (exception -a)",
                 "féminin",
                 "neutre",
                 "verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exception fréquente."
+              "question": "« Agricola » en 6e :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Eau, féminin.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Aqua » :",
               "options": ["féminin", "masculin", "neutre", "pluriel"],
-              "correctAnswers": [0],
-              "explanation": "Eau, féminin."
+              "question": "« Aqua » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paire de genre.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Servus » / « serva » :",
               "options": ["masc. / fém.", "deux neutres", "verbes", "articles"],
-              "correctAnswers": [0],
-              "explanation": "Paire de genre."
+              "question": "« Servus » / « serva » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lien avec adjectifs.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Genre sert à :",
               "options": [
                 "accorder",
                 "écrire le",
                 "conjuguers seulement sum",
                 "pluriel forcé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien avec adjectifs."
+              "question": "Genre sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Via en -a féminin.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Via » (route) :",
               "options": ["féminin", "masculin", "neutre", "accusatif"],
-              "correctAnswers": [0],
-              "explanation": "Via en -a féminin."
+              "question": "« Via » (route) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Neutre singulier :",
-              "options": ["templum", "templa", "templi", "templo"],
               "correctAnswers": [0],
-              "explanation": "Nominatif neutre appris."
+              "explanation": "Nominatif neutre appris.",
+              "id": "q10",
+              "options": ["templum", "templa", "templi", "templo"],
+              "question": "Neutre singulier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Genre de chaque nom respecté.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Accords corrects :",
               "options": [
                 "laeta puella",
                 "laetus puer",
                 "laetus puella",
                 "laeta puer"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Genre de chaque nom respecté."
+              "question": "Accords corrects :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Pulchra rosa » =",
-              "options": ["belle rose", "beau garçon", "grand temple", "chien"],
               "correctAnswers": [0],
-              "explanation": "Pulchra féminin."
+              "explanation": "Pulchra féminin.",
+              "id": "q2",
+              "options": ["belle rose", "beau garçon", "grand temple", "chien"],
+              "question": "« Pulchra rosa » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Canis masc. + malus.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Malus canis » =",
               "options": [
                 "mauvais chien",
                 "mauvaise fille",
                 "bonne amie",
                 "grande île"
               ],
-              "correctAnswers": [0],
-              "explanation": "Canis masc. + malus."
+              "question": "« Malus canis » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Via féminin.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Nova via est » : nova =",
               "options": ["féminin", "masculin", "neutre pl.", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Via féminin."
+              "question": "« Nova via est » : nova =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Traduction directe.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Petite fille :",
               "options": [
                 "puella parva",
                 "puella parvus",
                 "parva puer",
                 "magna puella"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traduction directe."
+              "question": "Petite fille :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre magnum.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Grand temple :",
               "options": [
                 "magnum templum",
                 "magna templum",
                 "magnus templum",
                 "magna templa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre magnum."
+              "question": "Grand temple :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Amicus masc.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Bon ami :",
               "options": [
                 "bonus amicus",
                 "bona amicus",
                 "bonus amica",
                 "bonum amicus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Amicus masc."
+              "question": "Bon ami :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Via + longa.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Longue route :",
               "options": [
                 "longa via",
                 "longus via",
                 "longum via",
                 "longae via"
               ],
-              "correctAnswers": [0],
-              "explanation": "Via + longa."
+              "question": "Longue route :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Insula fém.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Mauvaise île :",
               "options": [
                 "mala insula",
                 "malus insula",
                 "malum insula",
                 "mali insula"
               ],
-              "correctAnswers": [0],
-              "explanation": "Insula fém."
+              "question": "Mauvaise île :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Base 6e.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Accord = même :",
               "options": [
                 "genre et nombre",
                 "article",
                 "cas seul",
                 "infinitif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base 6e."
+              "question": "Accord = même :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes nominatif (sujet) :",
-              "options": ["puella", "puer", "puellam", "puerum"],
               "correctAnswers": [0, 1],
-              "explanation": "-a et -us sujet ; -am/-um objet."
+              "explanation": "-a et -us sujet ; -am/-um objet.",
+              "id": "q1",
+              "options": ["puella", "puer", "puellam", "puerum"],
+              "question": "Formes nominatif (sujet) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Qui chante ? la fille.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Sujet de « puella cantat » :",
               "options": ["puella", "cantat", "les deux", "aucun"],
-              "correctAnswers": [0],
-              "explanation": "Qui chante ? la fille."
+              "question": "Sujet de « puella cantat » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rôle grammatical de base.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Nominatif sert au :",
               "options": ["sujet", "objet direct", "de", "à"],
-              "correctAnswers": [0],
-              "explanation": "Rôle grammatical de base."
+              "question": "Nominatif sert au :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le garçon rit.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Puer ridet » : sujet =",
               "options": ["puer", "ridet", "rosa", "puellam"],
-              "correctAnswers": [0],
-              "explanation": "Le garçon rit."
+              "question": "« Puer ridet » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La rose est belle.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Rosa est pulchra » : sujet =",
               "options": ["rosa", "est", "pulchra", "le"],
-              "correctAnswers": [0],
-              "explanation": "La rose est belle."
+              "question": "« Rosa est pulchra » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puellam = accusatif.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Pas nominatif objet :",
               "options": ["puellam", "puella", "puer", "dominus"],
-              "correctAnswers": [0],
-              "explanation": "Puellam = accusatif."
+              "question": "Pas nominatif objet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le chien court.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Canis » dans « canis currit » :",
               "options": ["sujet", "objet", "verbe", "article"],
-              "correctAnswers": [0],
-              "explanation": "Le chien court."
+              "question": "« Canis » dans « canis currit » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le temple est grand.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Templum magnum est » : sujet =",
               "options": ["templum", "magnum", "est", "le"],
-              "correctAnswers": [0],
-              "explanation": "Le temple est grand."
+              "question": "« Templum magnum est » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif singulier.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Forme sujet de « fille » :",
               "options": ["puella", "puellam", "puellae", "puellis"],
-              "correctAnswers": [0],
-              "explanation": "Nominatif singulier."
+              "question": "Forme sujet de « fille » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Insula parva est » : sujet =",
-              "options": ["insula", "parva", "est", "magna"],
               "correctAnswers": [0],
-              "explanation": "L'île est petite."
+              "explanation": "L'île est petite.",
+              "id": "q10",
+              "options": ["insula", "parva", "est", "magna"],
+              "question": "« Insula parva est » : sujet =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Traduction naturelle en français.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sans article latin, le français peut :",
               "options": [
                 "ajouter « le/la »",
                 "laisser parfois « un/une »",
                 "obliger « des » partout",
                 "interdire tout article"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Traduction naturelle en français."
+              "question": "Sans article latin, le français peut :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Dominus » =",
               "options": [
                 "maître (sujet)",
                 "maître (objet)",
                 "de maître",
                 "verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif."
+              "question": "« Dominus » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Terra nominatif.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Terra » (terre) :",
               "options": ["féminin sujet", "neutre objet", "verbe", "masculin"],
-              "correctAnswers": [0],
-              "explanation": "Terra nominatif."
+              "question": "« Terra » (terre) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Groupe nom + adj.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Magna terra » sans le :",
               "options": ["grande terre", "des terres", "à terre", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Groupe nom + adj."
+              "question": "« Magna terra » sans le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Canis nominatif.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Traduire « le chien » sujet :",
               "options": ["canis", "canem", "cani", "canes"],
-              "correctAnswers": [0],
-              "explanation": "Canis nominatif."
+              "question": "Traduire « le chien » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculin nominatif.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Filius » =",
               "options": ["fils (sujet)", "fille", "fils (objet)", "filles"],
-              "correctAnswers": [0],
-              "explanation": "Masculin nominatif."
+              "question": "« Filius » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Filia nominatif.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Filia » =",
               "options": ["fille (sujet)", "fils", "objet fille", "neutre"],
-              "correctAnswers": [0],
-              "explanation": "Filia nominatif."
+              "question": "« Filia » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Complément de sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Article français « la » pour puella :",
               "options": [
                 "ajout de traduction",
                 "mot latin caché",
                 "erreur",
                 "pluriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complément de sens."
+              "question": "Article français « la » pour puella :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comme agricola.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Nauta » (marin) en 6e :",
               "options": ["masculin -a", "féminin", "neutre", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Comme agricola."
+              "question": "« Nauta » (marin) en 6e :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure simple.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Nom sujet + est + adj. :",
               "options": [
                 "phrase avec sum/est",
                 "accusatif seul",
                 "sans verbe",
                 "article latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure simple."
+              "question": "Nom sujet + est + adj. :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Filia fém., filius masc.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Paires bien accordées :",
               "options": [
                 "bona filia",
                 "bonus filius",
                 "bonus filia",
                 "bona filius"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Filia fém., filius masc."
+              "question": "Paires bien accordées :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On reste singulier en 6e.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Parvae puellae » hors programme 6e strict — en sg :",
               "options": [
                 "parva puella",
                 "parvus puella",
                 "parvum puella",
                 "parvi puella"
               ],
-              "correctAnswers": [0],
-              "explanation": "On reste singulier en 6e."
+              "question": "« Parvae puellae » hors programme 6e strict — en sg :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Laeta fém.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Laeta puella » =",
               "options": [
                 "fillette joyeuse",
                 "garçon joyeux",
                 "temple",
                 "chien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Laeta fém."
+              "question": "« Laeta puella » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tristis avec puer.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Tristis puer » =",
               "options": ["garçon triste", "fille triste", "rose", "île"],
-              "correctAnswers": [0],
-              "explanation": "Tristis avec puer."
+              "question": "« Tristis puer » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bonus dominus, etc.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Adjectif en -us avec nom en -us :",
               "options": ["masculin", "féminin", "neutre", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Bonus dominus, etc."
+              "question": "Adjectif en -us avec nom en -us :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règle fréquente.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Adjectif en -a avec nom en -a :",
               "options": ["féminin", "masculin", "neutre", "pluriel"],
-              "correctAnswers": [0],
-              "explanation": "Règle fréquente."
+              "question": "Adjectif en -a avec nom en -a :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bellum neutre.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Magnum bellum » =",
               "options": [
                 "grande guerre",
                 "petite fille",
                 "bon chien",
                 "route"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bellum neutre."
+              "question": "« Magnum bellum » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puer exige magnus.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Mauvais accord :",
               "options": [
                 "magna puer",
                 "magna puella",
                 "magna rosa",
                 "magna insula"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puer exige magnus."
+              "question": "Mauvais accord :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Filia fém.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Clara voce » ignoré — « clara » avec filia :",
               "options": [
                 "clara filia",
                 "clarus filia",
                 "clarum filia",
                 "clara puer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Filia fém."
+              "question": "« Clara voce » ignoré — « clara » avec filia :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Groupe nominal.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Accord visible dans :",
               "options": [
                 "adjectif + nom",
                 "article latin",
                 "sum seul",
                 "-am sujet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Groupe nominal."
+              "question": "Accord visible dans :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Neutres en -um :",
-              "options": ["templum", "bellum", "puella", "dominus"],
               "correctAnswers": [0, 1],
-              "explanation": "Puella fém., dominus masc."
+              "explanation": "Puella fém., dominus masc.",
+              "id": "q1",
+              "options": ["templum", "bellum", "puella", "dominus"],
+              "question": "Neutres en -um :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Avec templum, adjectif :",
-              "options": ["magnum", "magna", "magnus", "magnae"],
               "correctAnswers": [0],
-              "explanation": "Neutre singulier."
+              "explanation": "Neutre singulier.",
+              "id": "q2",
+              "options": ["magnum", "magna", "magnus", "magnae"],
+              "question": "Avec templum, adjectif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord neutre.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Parvum templum » =",
               "options": [
                 "petit temple",
                 "petite fille",
                 "grand chien",
                 "longue route"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accord neutre."
+              "question": "« Parvum templum » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bonum + bellum grammaticalement ok.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Bonum bellum » sonne faux en sens — forme :",
               "options": ["neutre accordée", "féminin", "masculin sg", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Bonum + bellum grammaticalement ok."
+              "question": "« Bonum bellum » sonne faux en sens — forme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Latin standard.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pas d'article devant templum :",
               "options": ["normal", "faute", "pluriel", "féminin forcé"],
-              "correctAnswers": [0],
-              "explanation": "Latin standard."
+              "question": "Pas d'article devant templum :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Donum en -um.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Donum » (cadeau) :",
               "options": ["neutre", "féminin", "masculin", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Donum en -um."
+              "question": "« Donum » (cadeau) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Magnum donum » :",
               "options": [
                 "grand cadeau",
                 "grande fille",
                 "mauvais chien",
                 "maître"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre."
+              "question": "« Magnum donum » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Templum = magnum.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Erreur :",
               "options": [
                 "magna templum",
                 "magnum templum",
                 "parvum templum",
                 "bonum donum"
               ],
-              "correctAnswers": [0],
-              "explanation": "Templum = magnum."
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opus neutre courant.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Genre de « opus » (œuvre) en 6e :",
               "options": ["neutre", "féminin", "masculin", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Opus neutre courant."
+              "question": "Genre de « opus » (œuvre) en 6e :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Phrase correcte.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Neutre + est + adj. :",
               "options": [
                 "templum magnum est",
                 "templum magna est",
                 "templum magnus est",
                 "templa magnum est"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phrase correcte."
+              "question": "Neutre + est + adj. :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "-am = accusatif ; sum vu en u2.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Rappels 6e vrais :",
               "options": [
                 "pas d'article latin",
                 "accord adj-nom",
                 "tous noms en -am",
                 "sum = être"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "-am = accusatif ; sum vu en u2."
+              "question": "Rappels 6e vrais :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Via fém.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Via longa » =",
               "options": [
                 "longue route",
                 "long garçon",
                 "petit temple",
                 "chien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Via fém."
+              "question": "« Via longa » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aqua fém.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Aqua clara » =",
               "options": ["eau claire", "garçon", "guerre", "maître"],
-              "correctAnswers": [0],
-              "explanation": "Aqua fém."
+              "question": "« Aqua clara » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Silva fém.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Silva alta » =",
               "options": ["haute forêt", "basse fille", "temple", "ami"],
-              "correctAnswers": [0],
-              "explanation": "Silva fém."
+              "question": "« Silva alta » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Latin pur.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Choisir sans article :",
               "options": ["domina bona", "la domina", "le bonus", "des puella"],
-              "correctAnswers": [0],
-              "explanation": "Latin pur."
+              "question": "Choisir sans article :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Domina » =",
               "options": [
                 "maîtresse / dame",
                 "maître masc.",
                 "neutre",
                 "verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Féminin."
+              "question": "« Domina » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord fém.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Bona domina » :",
               "options": ["bonne dame", "bon dominus", "neutre", "objet"],
-              "correctAnswers": [0],
-              "explanation": "Accord fém."
+              "question": "« Bona domina » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Indéterminé latin.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Français « une » pour puella :",
               "options": [
                 "traduction possible",
                 "mot latin",
                 "interdit",
                 "pluriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Indéterminé latin."
+              "question": "Français « une » pour puella :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif + adj.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Groupe sujet possible :",
               "options": [
                 "puella parva",
                 "puellam parva",
                 "parva puellam",
                 "est parva seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif + adj."
+              "question": "Groupe sujet possible :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Titre de l'unité.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Thème u1 :",
               "options": [
                 "accords sans articles",
                 "accusatif seul",
                 "conjugaison complète",
                 "génitif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Titre de l'unité."
+              "question": "Thème u1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Erreurs c et d.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Vrai révision u1 :",
               "options": [
                 "latin sans le/la",
                 "parva avec puella",
                 "parvus avec puella",
                 "magna avec puer"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Erreurs c et d."
+              "question": "Vrai révision u1 :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Article + est.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Meilleure traduction de « rosa magna est » :",
               "options": [
                 "La rose est grande",
                 "Rose grandes est",
                 "Des roses",
                 "De rose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Article + est."
+              "question": "Meilleure traduction de « rosa magna est » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masc. accordé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Amicus fidelis » =",
               "options": ["ami fidèle", "amie", "objet", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Masc. accordé."
+              "question": "« Amicus fidelis » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puer/servus/agricola masc.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Nom féminin :",
               "options": ["puella", "puer", "servus", "agricola"],
-              "correctAnswers": [0],
-              "explanation": "Puer/servus/agricola masc."
+              "question": "Nom féminin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Donum -um.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Nom neutre :",
               "options": ["donum", "dominus", "rosa", "via"],
-              "correctAnswers": [0],
-              "explanation": "Donum -um."
+              "question": "Nom neutre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Filia fém.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Accord correct :",
               "options": [
                 "pulchra filia",
                 "pulcher filia",
                 "pulchrum filia",
                 "pulchri filia"
               ],
-              "correctAnswers": [0],
-              "explanation": "Filia fém."
+              "question": "Accord correct :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Pas sujet latin :",
               "options": ["puellam", "puella", "insula", "canis"],
-              "correctAnswers": [0],
-              "explanation": "Accusatif."
+              "question": "Pas sujet latin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Phrase nominale.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Insula magna est » =",
               "options": [
                 "L'île est grande",
                 "Le garçon",
                 "Je suis",
                 "Petit chien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phrase nominale."
+              "question": "« Insula magna est » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Point clé.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Article en latin :",
               "options": [
                 "absent",
                 "obligatoire",
                 "un seul « le »",
                 "deux « le/la »"
               ],
-              "correctAnswers": [0],
-              "explanation": "Point clé."
+              "question": "Article en latin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objectif pédagogique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "But accords 6e :",
               "options": [
                 "adj. comme le nom",
                 "copier le français",
                 "ignorer le genre",
                 "tout en -a"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif pédagogique."
+              "question": "But accords 6e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Accords et articles"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Phrases simples",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Accusatif (objet) en 6e :",
-              "options": ["puellam", "puerum", "puella", "puer"],
               "correctAnswers": [0, 1],
-              "explanation": "-am / -um objet ; nominatif sujet."
+              "explanation": "-am / -um objet ; nominatif sujet.",
+              "id": "q1",
+              "options": ["puellam", "puerum", "puella", "puer"],
+              "question": "Accusatif (objet) en 6e :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fille voit une fille.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Puella puellam videt » : objet =",
               "options": ["puellam", "puella", "videt", "les deux noms"],
-              "correctAnswers": [0],
-              "explanation": "Fille voit une fille."
+              "question": "« Puella puellam videt » : objet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif singulier.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Forme objet de puella :",
               "options": ["puellam", "puella", "puer", "pueri"],
-              "correctAnswers": [0],
-              "explanation": "Accusatif singulier."
+              "question": "Forme objet de puella :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puer sujet, puellam objet.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Puer puellam amat » =",
               "options": [
                 "Le garçon aime la fille",
                 "La fille aime",
                 "Je suis",
                 "Temple grand"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puer sujet, puellam objet."
+              "question": "« Puer puellam amat » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Terminaison -a vs -am.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Sujet vs objet : puella / puellam",
               "options": [
                 "sujet / objet",
                 "objet / sujet",
                 "deux sujets",
                 "verbes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terminaison -a vs -am."
+              "question": "Sujet vs objet : puella / puellam",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Canem = chien (objet).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Canem videt puer » : objet =",
               "options": ["canem", "puer", "videt", "canis"],
-              "correctAnswers": [0],
-              "explanation": "Canem = chien (objet)."
+              "question": "« Canem videt puer » : objet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Complément d'objet direct.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Objet direct répond à :",
               "options": [
                 "qui ? non — quoi ?",
                 "où ?",
                 "quand ?",
                 "pourquoi sum ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complément d'objet direct."
+              "question": "Objet direct répond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif -um.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Dominus servum vocat » : servum =",
               "options": ["esclave (objet)", "maître", "verbe", "sujet"],
-              "correctAnswers": [0],
-              "explanation": "Accusatif -um."
+              "question": "« Dominus servum vocat » : servum =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cantat seul, pas d'objet.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pas objet dans :",
               "options": [
                 "puella cantat",
                 "puellam amat",
                 "canem videt",
                 "donum portat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cantat seul, pas d'objet."
+              "question": "Pas objet dans :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Garçon (objet) :",
-              "options": ["puerum", "puer", "puella", "puellae"],
               "correctAnswers": [0],
-              "explanation": "Puerum accusatif."
+              "explanation": "Puerum accusatif.",
+              "id": "q10",
+              "options": ["puerum", "puer", "puella", "puellae"],
+              "question": "Garçon (objet) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes de sum (6e) :",
-              "options": ["sum", "es", "puellam", "est"],
               "correctAnswers": [0, 1],
-              "explanation": "Sum/es/est = être ; puellam nom."
+              "explanation": "Sum/es/est = être ; puellam nom.",
+              "id": "q1",
+              "options": ["sum", "es", "puellam", "est"],
+              "question": "Formes de sum (6e) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re personne.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Ego sum puella » : sum =",
               "options": ["je suis", "tu es", "il est", "aime"],
-              "correctAnswers": [0],
-              "explanation": "1re personne."
+              "question": "« Ego sum puella » : sum =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e personne.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Tu es puer » : es =",
               "options": ["tu es", "je suis", "il est", "esclave"],
-              "correctAnswers": [0],
-              "explanation": "2e personne."
+              "question": "« Tu es puer » : es =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sum + nominatif.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Puella sum » signifie :",
               "options": [
                 "Je suis une fille",
                 "Tu es",
                 "Il voit",
                 "Fille objet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sum + nominatif."
+              "question": "« Puella sum » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Attribut du sujet.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Après sum/es, le nom est :",
               "options": ["nominatif", "accusatif", "-am", "-um objet seul"],
-              "correctAnswers": [0],
-              "explanation": "Attribut du sujet."
+              "question": "Après sum/es, le nom est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Es + nominatif.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Es amicus » =",
               "options": ["Tu es ami", "Je suis", "Il aime", "Ami objet"],
-              "correctAnswers": [0],
-              "explanation": "Es + nominatif."
+              "question": "« Es amicus » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ego sum.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Sum conjugué avec :",
               "options": ["ego", "tu seul", "puellam", "canem"],
-              "correctAnswers": [0],
-              "explanation": "Ego sum."
+              "question": "Sum conjugué avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tu es.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Es conjugué avec :",
               "options": ["tu", "ego", "objet", "rosa objet"],
-              "correctAnswers": [0],
-              "explanation": "Tu es."
+              "question": "Es conjugué avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation simple.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Non sum puer » ≈",
               "options": [
                 "Je ne suis pas garçon",
                 "Tu es",
                 "Il est",
                 "Je vois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Négation simple."
+              "question": "« Non sum puer » ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Verbe être en latin :",
-              "options": ["sum", "video", "amo", "vocat"],
               "correctAnswers": [0],
-              "explanation": "Famille sum."
+              "explanation": "Famille sum.",
+              "id": "q10",
+              "options": ["sum", "video", "amo", "vocat"],
+              "question": "Verbe être en latin :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Parvam après est faux ; sum/es + nom ok.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases simples correctes :",
               "options": [
                 "puella est parva",
                 "puella parvam est",
                 "sum puella",
                 "es puer"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Parvam après est faux ; sum/es + nom ok."
+              "question": "Phrases simples correctes :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Est + attribut.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Rosa est pulchra » =",
               "options": [
                 "La rose est belle",
                 "La rose voit",
                 "Je suis rose",
                 "Rose objet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Est + attribut."
+              "question": "« Rosa est pulchra » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure sujet-est-adj.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Puer est magnus » =",
               "options": [
                 "Le garçon est grand",
                 "Garçon objet",
                 "Tu es",
                 "Il aime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure sujet-est-adj."
+              "question": "« Puer est magnus » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e personne chante.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Verbe au centre de « puella cantat » :",
               "options": ["cantat", "puella", "am", "est"],
-              "correctAnswers": [0],
-              "explanation": "3e personne chante."
+              "question": "Verbe au centre de « puella cantat » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ordre flexible mais rôles clairs.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "SVO latin simple :",
               "options": [
                 "sujet-verbe-(objet)",
                 "objet-sujet-verbe seulement",
                 "sans verbe",
                 "article-verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre flexible mais rôles clairs."
+              "question": "SVO latin simple :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e sing. être.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Templum est magnum » : verbe =",
               "options": ["est", "magnum", "templum", "sum"],
-              "correctAnswers": [0],
-              "explanation": "3e sing. être."
+              "question": "« Templum est magnum » : verbe =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Attribut omis.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Ego sum » sans nom =",
               "options": ["Je suis (incomplet)", "Tu es", "Objet", "Accusatif"],
-              "correctAnswers": [0],
-              "explanation": "Attribut omis."
+              "question": "« Ego sum » sans nom =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après es.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Tu es magister » : magister =",
               "options": ["nominatif", "accusatif", "-am", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Après es."
+              "question": "« Tu es magister » : magister =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Videt + puellam.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase avec objet :",
               "options": [
                 "puer puellam videt",
                 "puer est magnus",
                 "sum puella",
                 "rosa est pulchra"
               ],
-              "correctAnswers": [0],
-              "explanation": "Videt + puellam."
+              "question": "Phrase avec objet :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Insula est magna » sujet =",
-              "options": ["insula", "magna", "est", "la"],
               "correctAnswers": [0],
-              "explanation": "Île sujet."
+              "explanation": "Île sujet.",
+              "id": "q10",
+              "options": ["insula", "magna", "est", "la"],
+              "question": "« Insula est magna » sujet =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Accusatif masculin/neutre objet :",
-              "options": ["puerum", "donum", "puer", "donum sujet seul"],
               "correctAnswers": [0, 1],
-              "explanation": "Puer nominatif ; puerum/donum objet."
+              "explanation": "Puer nominatif ; puerum/donum objet.",
+              "id": "q1",
+              "options": ["puerum", "donum", "puer", "donum sujet seul"],
+              "question": "Accusatif masculin/neutre objet :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Amo 1re pers. + objet.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Amo puellam » =",
               "options": [
                 "J'aime la fille",
                 "La fille aime",
                 "Je suis",
                 "Tu es"
               ],
-              "correctAnswers": [0],
-              "explanation": "Amo 1re pers. + objet."
+              "question": "« Amo puellam » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puerum objet.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Video puerum » =",
               "options": [
                 "Je vois le garçon",
                 "Garçon voit",
                 "Il est",
                 "Rose est"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puerum objet."
+              "question": "« Video puerum » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre accusatif.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Portat donum » : donum =",
               "options": ["cadeau (objet)", "sujet", "verbe", "adj."],
-              "correctAnswers": [0],
-              "explanation": "Neutre accusatif."
+              "question": "« Portat donum » : donum =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Même nom, cas différent.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Changer sujet → objet : puer →",
               "options": ["puerum", "puella", "sum", "est"],
-              "correctAnswers": [0],
-              "explanation": "Même nom, cas différent."
+              "question": "Changer sujet → objet : puer →",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fille voit garçon.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Puella puerum videt » : sujet =",
               "options": ["puella", "puerum", "videt", "est"],
-              "correctAnswers": [0],
-              "explanation": "Fille voit garçon."
+              "question": "« Puella puerum videt » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objet mordu.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Canis canem mordet » : 2e canem =",
               "options": ["chien objet", "sujet", "verbe", "sum"],
-              "correctAnswers": [0],
-              "explanation": "Objet mordu."
+              "question": "« Canis canem mordet » : 2e canem =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puellam type.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Forme -am indique souvent :",
               "options": ["féminin objet", "féminin sujet", "verbe", "être"],
-              "correctAnswers": [0],
-              "explanation": "Puellam type."
+              "question": "Forme -am indique souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif -um.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Laudat dominum » : dominum =",
               "options": ["maître (objet)", "sujet", "adj.", "es"],
-              "correctAnswers": [0],
-              "explanation": "Accusatif -um."
+              "question": "« Laudat dominum » : dominum =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Currit intransitif.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Sans objet :",
               "options": [
                 "puer currit",
                 "puellam amat",
                 "canem videt",
                 "donum habet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Currit intransitif."
+              "question": "Sans objet :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Tu es / je suis :",
-              "options": ["es", "sum", "puellam", "videt"],
               "correctAnswers": [0, 1],
-              "explanation": "Conjugaison être."
+              "explanation": "Conjugaison être.",
+              "id": "q1",
+              "options": ["es", "sum", "puellam", "videt"],
+              "question": "Tu es / je suis :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sum 1re pers.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Sum Romanus » =",
               "options": ["Je suis Romain", "Tu es", "Il voit", "Romain objet"],
-              "correctAnswers": [0],
-              "explanation": "Sum 1re pers."
+              "question": "« Sum Romanus » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Es 2e pers.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Es discipula » =",
               "options": ["Tu es élève (f.)", "Je suis", "Elle voit", "Objet"],
-              "correctAnswers": [0],
-              "explanation": "Es 2e pers."
+              "question": "« Es discipula » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Attribut.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Discipulus après sum :",
               "options": ["nominatif", "accusatif", "-am", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "Attribut."
+              "question": "Discipulus après sum :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Personnes.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Opposer : ego sum / tu es",
               "options": ["je / tu", "il / elle", "objet / sujet", "am / es"],
-              "correctAnswers": [0],
-              "explanation": "Personnes."
+              "question": "Opposer : ego sum / tu es",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Es + nominatif.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Puella es » serait :",
               "options": [
                 "Tu es fille (si tu = puella)",
                 "Je suis",
                 "Objet",
                 "Impossible toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Es + nominatif."
+              "question": "« Puella es » serait :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Attribut nominatif.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Est (3e) avec rosa :",
               "options": [
                 "rosa est pulchra",
                 "rosa est pulchram",
                 "puellam est",
                 "sum rosa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Attribut nominatif."
+              "question": "Est (3e) avec rosa :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Être irrégulier.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Famille du verbe :",
               "options": [
                 "sum es est",
                 "amo amas",
                 "video vides",
                 "puella puellam"
               ],
-              "correctAnswers": [0],
-              "explanation": "Être irrégulier."
+              "question": "Famille du verbe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation + es.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Non es puer » =",
               "options": [
                 "Tu n'es pas garçon",
                 "Je suis",
                 "Il est",
                 "Garçon objet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Négation + es."
+              "question": "« Non es puer » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Compléter : ego … puella",
-              "options": ["sum", "es", "est", "amat"],
               "correctAnswers": [0],
-              "explanation": "Ego sum."
+              "explanation": "Ego sum.",
+              "id": "q10",
+              "options": ["sum", "es", "est", "amat"],
+              "question": "Compléter : ego … puella",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Objets en -am/-um.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Nominatif dans :",
               "options": [
                 "puer ridet",
                 "puella est magna",
                 "puellam video",
                 "puerum laudo"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Objets en -am/-um."
+              "question": "Nominatif dans :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cas marquent les rôles.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ordre « puellam puer amat » :",
               "options": [
                 "même sens que puer amat puellam",
                 "sens inverse obligé",
                 "pas de objet",
                 "sum"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cas marquent les rôles."
+              "question": "Ordre « puellam puer amat » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fille aime…",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Amat puellam puella » : sujet =",
               "options": ["puella", "puellam", "amat", "es"],
-              "correctAnswers": [0],
-              "explanation": "Fille aime…"
+              "question": "« Amat puellam puella » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sujet-verbe-objet.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Traduire « le garçon voit la fille » :",
               "options": [
                 "puer puellam videt",
                 "puerum puella videt",
                 "puella puer est",
                 "sum puer puellam"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sujet-verbe-objet."
+              "question": "Traduire « le garçon voit la fille » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re pers. sing.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Video » personne :",
               "options": ["je", "tu", "il", "nom"],
-              "correctAnswers": [0],
-              "explanation": "1re pers. sing."
+              "question": "« Video » personne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e pers.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Vides » =",
               "options": ["tu vois", "je vois", "il voit", "être"],
-              "correctAnswers": [0],
-              "explanation": "2e pers."
+              "question": "« Vides » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e pers. videt.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Videt puellam » : sujet implicite",
               "options": ["il/elle", "je", "tu", "puellam"],
-              "correctAnswers": [0],
-              "explanation": "3e pers. videt."
+              "question": "« Videt puellam » : sujet implicite",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif des deux côtés.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase avec est :",
               "options": [
                 "dominus est bonus",
                 "dominum est",
                 "est dominum",
                 "sum dominum"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif des deux côtés."
+              "question": "Phrase avec est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Es + adj. fém.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Es magna » avec tu fille :",
               "options": ["tu es grande", "je suis", "objet", "il voit"],
-              "correctAnswers": [0],
-              "explanation": "Es + adj. fém."
+              "question": "« Es magna » avec tu fille :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif/accusatif.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Clé phrase simple :",
               "options": [
                 "rôle des cas",
                 "articles latins",
                 "génitif",
                 "ablatif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif/accusatif."
+              "question": "Clé phrase simple :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Objets féminins :",
-              "options": ["puellam", "rosam", "puella sujet", "rosa sujet"],
               "correctAnswers": [0, 1],
-              "explanation": "Rosam accusatif appris."
+              "explanation": "Rosam accusatif appris.",
+              "id": "q1",
+              "options": ["puellam", "rosam", "puella sujet", "rosa sujet"],
+              "question": "Objets féminins :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aime la rose.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Puella rosam amat » : objet =",
               "options": ["rosam", "puella", "amat", "est"],
-              "correctAnswers": [0],
-              "explanation": "Aime la rose."
+              "question": "« Puella rosam amat » : objet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comme puellam/puella.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Rosam vs rosa :",
               "options": ["objet / sujet", "deux sujets", "verbes", "sum"],
-              "correctAnswers": [0],
-              "explanation": "Comme puellam/puella."
+              "question": "Rosam vs rosa :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif -am.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Video insulam » : insulam =",
               "options": ["île (objet)", "sujet", "verbe", "es"],
-              "correctAnswers": [0],
-              "explanation": "Accusatif -am."
+              "question": "« Video insulam » : insulam =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Filia → filiam.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Nauta filiam vocat » : filiam =",
               "options": ["fille (objet)", "sujet", "adj.", "sum"],
-              "correctAnswers": [0],
-              "explanation": "Filia → filiam."
+              "question": "« Nauta filiam vocat » : filiam =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure action.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Sujet « canis » + verbe + objet :",
               "options": [
                 "canis canem videt",
                 "canem canis est",
                 "sum canis",
                 "canis est canem"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure action."
+              "question": "Sujet « canis » + verbe + objet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ego + objet en -am.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Ego te video » hors scope — en 6e :",
               "options": [
                 "ego puellam video",
                 "ego sum video",
                 "video ego sum",
                 "te video"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ego + objet en -am."
+              "question": "« Ego te video » hors scope — en 6e :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pas d'objet.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Puer magnus est » =",
               "options": [
                 "Le garçon est grand",
                 "Grand garçon objet",
                 "Tu es",
                 "Il voit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas d'objet."
+              "question": "« Puer magnus est » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transitif.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Action + COD :",
               "options": [
                 "amat puellam",
                 "est puella",
                 "sum es",
                 "puella puella"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transitif."
+              "question": "Action + COD :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Indice 6e.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Reconnaître l'objet :",
               "options": [
                 "terminaison -am/-um souvent",
                 "toujours en -a",
                 "après sum",
                 "article le"
               ],
-              "correctAnswers": [0],
-              "explanation": "Indice 6e."
+              "question": "Reconnaître l'objet :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases avec être :",
-              "options": ["sum puella", "es puer", "amo es", "puellam est"],
               "correctAnswers": [0, 1],
-              "explanation": "Amo es / puellam est incorrects."
+              "explanation": "Amo es / puellam est incorrects.",
+              "id": "q1",
+              "options": ["sum puella", "es puer", "amo es", "puellam est"],
+              "question": "Phrases avec être :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Est + nominatif.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Est dominus » =",
               "options": [
                 "C'est le maître / Il est maître",
                 "Objet",
                 "Je suis",
                 "Tu vois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Est + nominatif."
+              "question": "« Est dominus » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord masc.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Sum parvus » (ego puer) :",
               "options": ["Je suis petit", "Tu es", "Il aime", "Parvus objet"],
-              "correctAnswers": [0],
-              "explanation": "Accord masc."
+              "question": "« Sum parvus » (ego puer) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fém. sg.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Es parva » :",
               "options": ["Tu es petite", "Je suis", "Rose objet", "Videt"],
-              "correctAnswers": [0],
-              "explanation": "Fém. sg."
+              "question": "« Es parva » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux verbes = deux idées.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Mélanger action et être :",
               "options": [
                 "puella est et cantat (deux phrases)",
                 "puella est cantat",
                 "sum videt",
                 "es amat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux verbes = deux idées."
+              "question": "Mélanger action et être :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux objets.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Puer puellam amat et puella puerum amat » :",
               "options": [
                 "réciproque",
                 "une seule action",
                 "sans objet",
                 "sum"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux objets."
+              "question": "« Puer puellam amat et puella puerum amat » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "-ne en 6e mention.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Question : esne puer ? ≈",
               "options": [
                 "Es-tu garçon ?",
                 "Je suis ?",
                 "Objet ?",
                 "Il voit ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "-ne en 6e mention."
+              "question": "Question : esne puer ? ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ego implicite.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Réponse : sum puella",
               "options": ["oui je suis fille", "tu es", "il est", "objet"],
-              "correctAnswers": [0],
-              "explanation": "Ego implicite."
+              "question": "Réponse : sum puella",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre est.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Templum parvum est » :",
               "options": [
                 "Le temple est petit",
                 "Temple objet",
                 "Tu es",
                 "Amo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre est."
+              "question": "« Templum parvum est » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Titre unité.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Unité u2 thème :",
               "options": [
                 "phrases sujet-verbe-(objet) et sum/es",
                 "articles",
                 "génitif",
                 "5 déclinaisons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Titre unité."
+              "question": "Unité u2 thème :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Après est/sum : nominatif.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Correct en 6e :",
               "options": [
                 "puer puellam videt",
                 "puella est magna",
                 "puellam est magna",
                 "sum puellam"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Après est/sum : nominatif."
+              "question": "Correct en 6e :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objet -um.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Magister discipulos vocat » simplifié — un élève :",
               "options": [
                 "vocat discipulum",
                 "vocat discipulus",
                 "est discipulum",
                 "sum discipulus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objet -um."
+              "question": "« Magister discipulos vocat » simplifié — un élève :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Filius patrem amat » : patrem =",
               "options": ["père (objet)", "sujet", "verbe", "adj."],
-              "correctAnswers": [0],
-              "explanation": "Accusatif."
+              "question": "« Filius patrem amat » : patrem =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Attribut.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Aqua est clara » =",
               "options": ["L'eau est claire", "Eau objet", "Tu es", "Je vois"],
-              "correctAnswers": [0],
-              "explanation": "Attribut."
+              "question": "« Aqua est clara » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "-am.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Choisir l'objet :",
               "options": ["puellam", "puella", "sum", "es"],
-              "correctAnswers": [0],
-              "explanation": "-am."
+              "question": "Choisir l'objet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Choisir le sujet :",
               "options": ["dominus", "dominum", "domino", "sum"],
-              "correctAnswers": [0],
-              "explanation": "Nominatif."
+              "question": "Choisir le sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chien aime maître.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Canis fidelem dominum amat » simplifié :",
               "options": [
                 "canis dominum amat",
                 "canem dominum est",
                 "sum canis",
                 "es canem"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chien aime maître."
+              "question": "« Canis fidelem dominum amat » simplifié :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sum + nom.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Traduction « je suis élève » :",
               "options": [
                 "sum discipulus",
                 "es discipulus",
                 "est discipulus",
                 "discipulum sum"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sum + nom."
+              "question": "Traduction « je suis élève » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Es + puella.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Traduction « tu es fille » :",
               "options": [
                 "es puella",
                 "sum puella",
                 "puellam es",
                 "est puella tu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Es + puella."
+              "question": "Traduction « tu es fille » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objet peut suivre.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Videt sans complément :",
               "options": [
                 "il/elle voit (incomplet)",
                 "je suis",
                 "tu es",
                 "rose est"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objet peut suivre."
+              "question": "Videt sans complément :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Puella sujet ; es = tu es aussi vrai — 4 options: [0,1,3] need exactly 2. User wants 2: [0,1] ok; [3] also true. Pick [0,3] or [1,3]. Use [0,3]: puellam objet, es tu es.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Révision u2 :",
               "options": [
                 "puellam = objet",
                 "sum avec nominatif",
                 "puella = objet standard",
                 "es = tu es"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Puella sujet ; es = tu es aussi vrai — 4 options: [0,1,3] need exactly 2. User wants 2: [0,1] ok; [3] also true. Pick [0,3] or [1,3]. Use [0,3]: puellam objet, es tu es."
+              "question": "Révision u2 :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sujet + objet.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Phrase complète :",
               "options": [
                 "puer puellam videt",
                 "puer puella videt",
                 "puerum puellam est",
                 "sum videt"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sujet + objet."
+              "question": "Phrase complète :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je vs tu.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Ego sum, tu es » idée :",
               "options": [
                 "personnes différentes",
                 "même personne",
                 "objet",
                 "accusatif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je vs tu."
+              "question": "« Ego sum, tu es » idée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jeu de cas.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Rosa rosam non amat » sens scolaire :",
               "options": [
                 "La rose n'aime pas (la) rose",
                 "Je suis",
                 "Tu es",
                 "Garçon voit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jeu de cas."
+              "question": "« Rosa rosam non amat » sens scolaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Programme chapitre.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Essentiel latin 6e grammaire :",
               "options": [
                 "cas sujet/objet + sum/es",
                 "articles",
                 "ablatif",
                 "subjonctif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Programme chapitre."
+              "question": "Essentiel latin 6e grammaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Video + accusatif.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Insulam video » =",
               "options": ["Je vois l'île", "Île voit", "Je suis île", "Tu es"],
-              "correctAnswers": [0],
-              "explanation": "Video + accusatif."
+              "question": "« Insulam video » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Est puis amat.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Puer est, puellam amat » :",
               "options": [
                 "deux verbes deux actions",
                 "une action",
                 "sans sens",
                 "sum seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Est puis amat."
+              "question": "« Puer est, puellam amat » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rappel.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Forme sujet fille :",
               "options": ["puella", "puellam", "puerum", "sum"],
-              "correctAnswers": [0],
-              "explanation": "Rappel."
+              "question": "Forme sujet fille :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rappel.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Forme objet fille :",
               "options": ["puellam", "puella", "puer", "es"],
-              "correctAnswers": [0],
-              "explanation": "Rappel."
+              "question": "Forme objet fille :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Titre du chapitre.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre 04 titre :",
               "options": [
                 "La grammaire du latin",
                 "Les articles",
                 "Guerre punique",
                 "Conjugaison lycée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Titre du chapitre."
+              "question": "Chapitre 04 titre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Phrases simples"
     }
-  ]
+  ],
+  "year": "6e"
 }

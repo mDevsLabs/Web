@@ -40,7 +40,7 @@ function texteOption(option: unknown): { id: string; texte: string } {
 
 function indexReponse(
   valeur: unknown,
-  options: { id: string }[]
+  options: { id: string; texte: string }[]
 ): number | null {
   if (typeof valeur === "number" && Number.isInteger(valeur)) {
     return valeur;
@@ -48,13 +48,24 @@ function indexReponse(
   if (typeof valeur !== "string") {
     return null;
   }
-  const lettre = valeur.trim().toLowerCase();
+  const propre = valeur.trim();
+  const lettre = propre.toLowerCase();
   if (/^[a-d]$/.test(lettre)) {
     const parId = options.findIndex((option) => option.id === lettre);
     if (parId >= 0) {
       return parId;
     }
     return lettre.charCodeAt(0) - 97;
+  }
+  const parTexteExact = options.findIndex((option) => option.texte === propre);
+  if (parTexteExact >= 0) {
+    return parTexteExact;
+  }
+  const parTexte = options.findIndex(
+    (option) => option.texte.toLowerCase() === lettre
+  );
+  if (parTexte >= 0) {
+    return parTexte;
   }
   const nombre = Number(lettre);
   return Number.isInteger(nombre) ? nombre : null;
@@ -85,9 +96,7 @@ function questionDepuis(brut: unknown, rang: number): Brut | null {
     .filter((option) => option.texte);
   const uniques: { id: string; texte: string }[] = [];
   for (const option of options) {
-    const deja = uniques.some(
-      (connue) => connue.texte.toLowerCase() === option.texte.toLowerCase()
-    );
+    const deja = uniques.some((connue) => connue.texte === option.texte);
     if (!deja) {
       uniques.push(option);
     }
@@ -108,7 +117,10 @@ function questionDepuis(brut: unknown, rang: number): Brut | null {
   if (indexes.length === 0) {
     return null;
   }
-  const enonce = texte(brut.question ?? brut.prompt ?? brut.stem, 300);
+  const enonce = texte(
+    brut.question ?? brut.prompt ?? brut.stem ?? brut.text,
+    300
+  );
   if (!enonce) {
     return null;
   }

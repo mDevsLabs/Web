@@ -1,2063 +1,2084 @@
 {
+  "flashcards": [
+    {
+      "answer": "Léo prépare sa journée d'école / Routine du matin avant l'école",
+      "hint": "Organisation matinale vers l'école.",
+      "id": "6e-francais-05-fc-1",
+      "question": "« Léo se lève, prend son petit-déjeuner et vérifie son cartable. » Quelles propositions donnent l'idée principale ?"
+    },
+    {
+      "answer": "Rex réagit aux visiteurs / Rex alerte et accueille",
+      "hint": "Aboiement et queue.",
+      "id": "6e-francais-05-fc-2",
+      "question": "« Rex aboie au facteur et remue la queue pour Julie. » Quelles propositions résument le texte ?"
+    },
+    {
+      "answer": "Travail en classe / Participation au cours",
+      "hint": "Cours actif.",
+      "id": "6e-francais-05-fc-3",
+      "question": "« Classe : écouter, noter, lever la main. » Quelles propositions donnent l'idée principale ?"
+    },
+    {
+      "answer": "Nature au parc / Dessin après observation",
+      "hint": "Observer puis dessiner.",
+      "id": "6e-francais-05-fc-4",
+      "question": "« Parc : observer canards, dessiner. » Quelles propositions donnent l'idée principale ?"
+    }
+  ],
   "id": "6e-francais-05",
-  "year": "6e",
-  "subject": "francais",
-  "title": "Lire et comprendre",
   "order": 5,
+  "subject": "francais",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « Idée principale » et « Inférer »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Idée principale",
+      "Unité 2 — Inférer",
+      "Organisation matinale vers l'école.",
+      "Aboiement et queue.",
+      "Cours actif."
+    ],
+    "summary": "Synthèse de Français (6e) sur « Lire et comprendre » : Idée principale et Inférer.",
+    "title": "Lire et comprendre"
+  },
+  "title": "Lire et comprendre",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Idée principale",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Matin",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Organisation matinale vers l'école.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Léo se lève, prend son petit-déjeuner et vérifie son cartable. » Quelles propositions donnent l'idée principale ?",
               "options": [
                 "Léo prépare sa journée d'école",
                 "Léo reste au lit",
                 "Routine du matin avant l'école",
                 "Léo va au cinéma"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Organisation matinale vers l'école."
+              "question": "« Léo se lève, prend son petit-déjeuner et vérifie son cartable. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le repas est un détail de la routine.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Quel détail est secondaire dans le texte sur Léo ?",
               "options": [
                 "Petit-déjeuner",
                 "Préparer l'école",
                 "Se lever",
                 "Cartable"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le repas est un détail de la routine."
+              "question": "Quel détail est secondaire dans le texte sur Léo ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jeu jusqu'au sifflet.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« En cour, les élèves jouent au ballon jusqu'au sifflet. » Idée principale ?",
               "options": [
                 "Jeu à la récréation",
                 "Cours de maths",
                 "Cour vide",
                 "Sieste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jeu jusqu'au sifflet."
+              "question": "« En cour, les élèves jouent au ballon jusqu'au sifflet. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dormir et peu bouger.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Le chat dort au soleil et ne bouge que pour manger. » Idée principale ?",
               "options": [
                 "Chat paresseux",
                 "Chat perdu",
                 "Pluie",
                 "Pas de chat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dormir et peu bouger."
+              "question": "« Le chat dort au soleil et ne bouge que pour manger. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gonfler les pneus.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Papa gonfle les pneus du vélo. » Idée principale ?",
               "options": [
                 "Réparer le vélo",
                 "Acheter voiture",
                 "Cuisiner",
                 "Dormir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gonfler les pneus."
+              "question": "« Papa gonfle les pneus du vélo. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture à la bibliothèque.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Emma lit un roman à la bibliothèque. » Idée principale ?",
               "options": [
                 "Emma lit à la bibliothèque",
                 "Foot",
                 "Fermé",
                 "Déteste lire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture à la bibliothèque."
+              "question": "« Emma lit un roman à la bibliothèque. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Regarder dehors.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Tom compte les vaches depuis le train. » Idée principale ?",
               "options": [
                 "Observe le paysage",
                 "Conduit le train",
                 "Train arrêté",
                 "Dort"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regarder dehors."
+              "question": "« Tom compte les vaches depuis le train. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Préparation collective.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« La famille prépare le dîner ensemble. » Idée principale ?",
               "options": [
                 "Repas préparé en famille",
                 "Personne ne mange",
                 "Cinéma",
                 "Repas annulé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Préparation collective."
+              "question": "« La famille prépare le dîner ensemble. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ranger et sac.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Inès range sa chambre et prépare son sac. » Idée principale ?",
               "options": [
                 "Organisation pour demain",
                 "Vacances",
                 "Désordre",
                 "Pas d'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ranger et sac."
+              "question": "« Inès range sa chambre et prépare son sac. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ranger les lettres.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Marie range le courrier du facteur. » Idée principale ?",
               "options": [
                 "Traiter le courrier",
                 "Écrire roman",
                 "Pas de courrier",
                 "Partir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ranger les lettres."
+              "question": "« Marie range le courrier du facteur. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Matin"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Animaux",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Aboiement et queue.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Rex aboie au facteur et remue la queue pour Julie. » Quelles propositions résument le texte ?",
               "options": [
                 "Rex réagit aux visiteurs",
                 "Rex est poisson",
                 "Rex alerte et accueille",
                 "Julie jamais là"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Aboiement et queue."
+              "question": "« Rex aboie au facteur et remue la queue pour Julie. » Quelles propositions résument le texte ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Habitudes en cage.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Hamster dans la roue qui grignote. » Idée principale ?",
               "options": [
                 "Vie du hamster",
                 "Plage",
                 "Roue cassée",
                 "Faim impossible"
               ],
-              "correctAnswers": [0],
-              "explanation": "Habitudes en cage."
+              "question": "« Hamster dans la roue qui grignote. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nourrir chaque matin.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Léa nourrit ses poissons chaque matin. » Idée principale ?",
               "options": ["Soin des poissons", "Mer", "Aquarium vide", "Part"],
-              "correctAnswers": [0],
-              "explanation": "Nourrir chaque matin."
+              "question": "« Léa nourrit ses poissons chaque matin. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refus de sortir.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Chien refuse la pluie dehors. » Idée principale ?",
               "options": [
                 "N'aime pas la pluie",
                 "Adore pluie",
                 "Dehors",
                 "Pas chien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Refus de sortir."
+              "question": "« Chien refuse la pluie dehors. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jeu puis sommeil.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Chaton joue puis dort sur grand-mère. » Idée principale ?",
               "options": [
                 "Joue puis repose",
                 "Grand-mère chat",
                 "Interdit",
                 "Nuit blanche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jeu puis sommeil."
+              "question": "« Chaton joue puis dort sur grand-mère. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lenteur respectueuse.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Hugo suit sa tortue lentement. » Idée principale ?",
               "options": ["Observe doucement", "Court", "Absente", "Fermé"],
-              "correctAnswers": [0],
-              "explanation": "Lenteur respectueuse."
+              "question": "« Hugo suit sa tortue lentement. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lumière du jour.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Oiseau siffle quand volets ouverts. » Idée principale ?",
               "options": ["Réagit à la lumière", "Ana oiseau", "Nuit", "Vide"],
-              "correctAnswers": [0],
-              "explanation": "Lumière du jour."
+              "question": "« Oiseau siffle quand volets ouverts. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Manger et repos.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Lapin mange carotte et se repose. » Idée principale ?",
               "options": ["Moment calme", "Course", "Sans carotte", "Orage"],
-              "correctAnswers": [0],
-              "explanation": "Manger et repos."
+              "question": "« Lapin mange carotte et se repose. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Laisse = sortie.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Chien apporte la laisse. » Idée principale ?",
               "options": ["Veut promenade", "Paul dort", "Non", "Perdue"],
-              "correctAnswers": [0],
-              "explanation": "Laisse = sortie."
+              "question": "« Chien apporte la laisse. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Rex veille près de la porte. » Idée principale ?",
-              "options": ["Garde maison", "Parc", "Ecole", "Absent"],
               "correctAnswers": [0],
-              "explanation": "Veille nocturne."
+              "explanation": "Veille nocturne.",
+              "id": "q10",
+              "options": ["Garde maison", "Parc", "Ecole", "Absent"],
+              "question": "« Rex veille près de la porte. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Animaux"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Ecole",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Cours actif.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Classe : écouter, noter, lever la main. » Quelles propositions donnent l'idée principale ?",
               "options": [
                 "Travail en classe",
                 "Foot",
                 "Participation au cours",
                 "Dormir"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Cours actif."
+              "question": "« Classe : écouter, noter, lever la main. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Carte : géo.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Exercice de géo sur la carte. » Idée principale ?",
               "options": [
                 "Cours de géographie",
                 "Cantine",
                 "Vacances",
                 "Concert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Carte : géo."
+              "question": "« Exercice de géo sur la carte. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Déjeuner scolaire.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Cantine : choisir plat, manger. » Idée principale ?",
               "options": ["Repas cantine", "Sport", "Vide", "Promenade"],
-              "correctAnswers": [0],
-              "explanation": "Déjeuner scolaire."
+              "question": "« Cantine : choisir plat, manger. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Préparation kermesse.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Affiche pour la kermesse. » Idée principale ?",
               "options": ["Projet kermesse", "Maths", "Annulé", "Non"],
-              "correctAnswers": [0],
-              "explanation": "Préparation kermesse."
+              "question": "« Affiche pour la kermesse. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Consignes d'épreuve.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Contrôle : lire consignes. » Idée principale ?",
               "options": ["Début contrôle", "Récré", "Théâtre", "Piscine"],
-              "correctAnswers": [0],
-              "explanation": "Consignes d'épreuve."
+              "question": "« Contrôle : lire consignes. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Documentaire.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Chercher livre documentaire. » Idée principale ?",
               "options": ["Recherche doc", "Foot", "Musique", "Fin"],
-              "correctAnswers": [0],
-              "explanation": "Documentaire."
+              "question": "« Chercher livre documentaire. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Séance EPS.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« EPS : échauffement, relais. » Idée principale ?",
               "options": ["Sport", "Français", "Dormir", "Peinture"],
-              "correctAnswers": [0],
-              "explanation": "Séance EPS."
+              "question": "« EPS : échauffement, relais. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Oral en anglais.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Anglais : écouter, répéter. » Idée principale ?",
               "options": ["Exercice anglais", "Cuisine", "Zoo", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "Oral en anglais."
+              "question": "« Anglais : écouter, répéter. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Respect à l'école.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Directeur rappelle respect couloirs. » Idée principale ?",
               "options": ["Règles scolaires", "Concert", "Vacances", "Gratuit"],
-              "correctAnswers": [0],
-              "explanation": "Respect à l'école."
+              "question": "« Directeur rappelle respect couloirs. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Aide à ranger cahiers. » Idée principale ?",
-              "options": ["Entraide", "Seule", "Long", "Sans cahiers"],
               "correctAnswers": [0],
-              "explanation": "Rangement collectif."
+              "explanation": "Rangement collectif.",
+              "id": "q10",
+              "options": ["Entraide", "Seule", "Long", "Sans cahiers"],
+              "question": "« Aide à ranger cahiers. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ecole"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Nature",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Observer puis dessiner.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Parc : observer canards, dessiner. » Quelles propositions donnent l'idée principale ?",
               "options": [
                 "Nature au parc",
                 "Canards avion",
                 "Dessin après observation",
                 "Basket"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Observer puis dessiner."
+              "question": "« Parc : observer canards, dessiner. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ciel couvert.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Vent et nuages gris. » Idée principale ?",
               "options": ["Temps nuageux", "Soleil", "Neige", "Nuit"],
-              "correctAnswers": [0],
-              "explanation": "Ciel couvert."
+              "question": "« Vent et nuages gris. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Marche montagne.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Sentier entre sapins. » Idée principale ?",
               "options": ["Randonnée", "Mer", "Ville", "Hôtel"],
-              "correctAnswers": [0],
-              "explanation": "Marche montagne."
+              "question": "« Sentier entre sapins. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Butinage.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Abeilles sur fleurs. » Idée principale ?",
               "options": ["Abeilles au jardin", "Orage", "Sans fleurs", "Part"],
-              "correctAnswers": [0],
-              "explanation": "Butinage."
+              "question": "« Abeilles sur fleurs. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peu d'eau.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Rivière basse, eau lente. » Idée principale ?",
               "options": ["Rivière calme", "Inondation", "Gel", "Sec"],
-              "correctAnswers": [0],
-              "explanation": "Peu d'eau."
+              "question": "« Rivière basse, eau lente. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Graines en pot.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Planter graines au jardin école. » Idée principale ?",
               "options": ["Plantation", "Pommes", "Foot", "Annulé"],
-              "correctAnswers": [0],
-              "explanation": "Graines en pot."
+              "question": "« Planter graines au jardin école. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Arc-en-ciel.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Arc-en-ciel après averse. » Idée principale ?",
               "options": ["Après pluie", "Sable", "Nuit", "Sec"],
-              "correctAnswers": [0],
-              "explanation": "Arc-en-ciel."
+              "question": "« Arc-en-ciel après averse. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nuit étoilée.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Lune et étoiles, ciel clair. » Idée principale ?",
               "options": ["Nuit claire", "Midi", "Brouillard", "Orage"],
-              "correctAnswers": [0],
-              "explanation": "Nuit étoilée."
+              "question": "« Lune et étoiles, ciel clair. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chute des feuilles.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Feuilles tombent en automne. » Idée principale ?",
               "options": ["Automne", "Plage", "Neige", "Sans feuilles"],
-              "correctAnswers": [0],
-              "explanation": "Chute des feuilles."
+              "question": "« Feuilles tombent en automne. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Vagues sur le sable. » Idée principale ?",
-              "options": ["Bord de mer", "Salle", "Montagne", "Forêt"],
               "correctAnswers": [0],
-              "explanation": "Littoral."
+              "explanation": "Littoral.",
+              "id": "q10",
+              "options": ["Bord de mer", "Salle", "Montagne", "Forêt"],
+              "question": "« Vagues sur le sable. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nature"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Ville",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Achat au marché.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Marché : fruits, payer caisse. » Quelles propositions donnent l'idée principale ?",
               "options": [
                 "Courses marché",
                 "Dort",
                 "Nourriture au marché",
                 "Train"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Achat au marché."
+              "question": "« Marché : fruits, payer caisse. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transport.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Passagers montent dans le bus. » Idée principale ?",
               "options": ["Bus en ville", "Avion", "Bateau", "Vide"],
-              "correctAnswers": [0],
-              "explanation": "Transport."
+              "question": "« Passagers montent dans le bus. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pompiers.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Pompiers, incendie poubelle. » Idée principale ?",
               "options": ["Intervention", "Parc", "Concert", "Fête"],
-              "correctAnswers": [0],
-              "explanation": "Pompiers."
+              "question": "« Pompiers, incendie poubelle. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ambiance boutique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Odeur pain chaud boulangerie. » Idée principale ?",
               "options": ["Boulangerie", "Piscine", "Stade", "Lib"],
-              "correctAnswers": [0],
-              "explanation": "Ambiance boutique."
+              "question": "« Odeur pain chaud boulangerie. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Piétons.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Attente passage clouté. » Idée principale ?",
               "options": ["Traversée prudente", "Course", "Avion", "Tunnel"],
-              "correctAnswers": [0],
-              "explanation": "Piétons."
+              "question": "« Attente passage clouté. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transport urbain.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Tramway, avenue bondée. » Idée principale ?",
               "options": ["Tram ville", "Lac", "Cheval", "Immobile"],
-              "correctAnswers": [0],
-              "explanation": "Transport urbain."
+              "question": "« Tramway, avenue bondée. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exposition.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Musée, cartels lus. » Idée principale ?",
               "options": ["Visite musée", "Rugby", "Cantine", "Rando"],
-              "correctAnswers": [0],
-              "explanation": "Exposition."
+              "question": "« Musée, cartels lus. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Affichage.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Mairie affiche horaires piscine. » Idée principale ?",
               "options": ["Info publique", "Cinéma", "Voitures", "Fermé"],
-              "correctAnswers": [0],
-              "explanation": "Affichage."
+              "question": "« Mairie affiche horaires piscine. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réparation.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Réparer trottoir. » Idée principale ?",
               "options": ["Travaux", "Plage", "Concert", "Neuf"],
-              "correctAnswers": [0],
-              "explanation": "Réparation."
+              "question": "« Réparer trottoir. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Vitrines allumées le soir. » Idée principale ?",
-              "options": ["Soir commerçant", "Midi", "Campagne", "Eteint"],
               "correctAnswers": [0],
-              "explanation": "Rue animée."
+              "explanation": "Rue animée.",
+              "id": "q10",
+              "options": ["Soir commerçant", "Midi", "Campagne", "Eteint"],
+              "question": "« Vitrines allumées le soir. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ville"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Livres",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Rituel nocturne.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Dix pages le soir avant d'éteindre. » Quelles propositions donnent l'idée principale ?",
               "options": [
                 "Lecture du soir",
                 "Jamais lit",
                 "Habitude lire soir",
                 "Télé nuit"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Rituel nocturne."
+              "question": "« Dix pages le soir avant d'éteindre. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Bibliothécaire conseille aventure. » Idée principale ?",
-              "options": ["Conseil lecture", "Poème", "Brûlé", "Fermé"],
               "correctAnswers": [0],
-              "explanation": "Choix de livre."
+              "explanation": "Choix de livre.",
+              "id": "q2",
+              "options": ["Conseil lecture", "Poème", "Brûlé", "Fermé"],
+              "question": "« Bibliothécaire conseille aventure. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture active.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Karim imagine personnages. » Idée principale ?",
               "options": [
                 "Se représente histoire",
                 "Dort",
                 "Mange",
                 "Ne lit pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture active."
+              "question": "« Karim imagine personnages. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Documentaire.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Doc : naissance papillon. » Idée principale ?",
               "options": ["Vie papillon", "Gâteau", "Poème", "Carte"],
-              "correctAnswers": [0],
-              "explanation": "Documentaire."
+              "question": "« Doc : naissance papillon. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Effort lecture.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Julie relit phrase difficile. » Idée principale ?",
               "options": ["Comprendre", "Ferme", "Joue", "Efface"],
-              "correctAnswers": [0],
-              "explanation": "Effort lecture."
+              "question": "« Julie relit phrase difficile. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Format BD.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« BD images et bulles. » Idée principale ?",
               "options": ["Bande dessinée", "Sans images", "Dict", "TV"],
-              "correctAnswers": [0],
-              "explanation": "Format BD."
+              "question": "« BD images et bulles. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Narration.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Récit héros au passé. » Idée principale ?",
               "options": ["Récit", "Courses", "Tables", "Pub"],
-              "correctAnswers": [0],
-              "explanation": "Narration."
+              "question": "« Récit héros au passé. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Classe.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Conte à voix haute. » Idée principale ?",
               "options": ["Lecture collective", "Sport", "Cinéma", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "Classe."
+              "question": "« Conte à voix haute. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Outil.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Dictionnaire pour mot inconnu. » Idée principale ?",
               "options": ["Chercher sens", "Film", "Ciel", "Interdit"],
-              "correctAnswers": [0],
-              "explanation": "Outil."
+              "question": "« Dictionnaire pour mot inconnu. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Veut suite du chapitre. » Idée principale ?",
-              "options": ["Captivé", "Déteste", "Perdu", "Vide"],
               "correctAnswers": [0],
-              "explanation": "Intérêt."
+              "explanation": "Intérêt.",
+              "id": "q10",
+              "options": ["Captivé", "Déteste", "Perdu", "Vide"],
+              "question": "« Veut suite du chapitre. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Livres"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Ciel",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Grêle sur vitres. » Quelles propositions donnent l'idée principale ?",
-              "options": ["Il grêle", "Beau temps", "Phénomène grêle", "Plage"],
               "correctAnswers": [0, 2],
-              "explanation": "Grêle."
+              "explanation": "Grêle.",
+              "id": "q1",
+              "options": ["Il grêle", "Beau temps", "Phénomène grêle", "Plage"],
+              "question": "« Grêle sur vitres. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Froid.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Moins 2°, eau gelée. » Idée principale ?",
               "options": ["Gel", "Canicule", "Pluie", "Vent"],
-              "correctAnswers": [0],
-              "explanation": "Froid."
+              "question": "« Moins 2°, eau gelée. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Orage.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Eclairs, tonnerre, pluie. » Idée principale ?",
               "options": ["Orage", "Clair", "Neige", "Sec"],
-              "correctAnswers": [0],
-              "explanation": "Orage."
+              "question": "« Eclairs, tonnerre, pluie. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Visibilité faible.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Brouillard cache maisons. » Idée principale ?",
               "options": ["Brouillard", "Soleil", "Côte", "Sans lune"],
-              "correctAnswers": [0],
-              "explanation": "Visibilité faible."
+              "question": "« Brouillard cache maisons. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Canicule.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Alerte canicule, ombre. » Idée principale ?",
               "options": ["Chaleur", "Ski", "Pluie", "Frais"],
-              "correctAnswers": [0],
-              "explanation": "Canicule."
+              "question": "« Alerte canicule, ombre. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hiver.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Neige sur toits. » Idée principale ?",
               "options": ["Neige", "Eté", "Sable", "Sec"],
-              "correctAnswers": [0],
-              "explanation": "Hiver."
+              "question": "« Neige sur toits. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vent.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Vent, volets secoués. » Idée principale ?",
               "options": ["Vent fort", "Plat", "Douce pluie", "Gel"],
-              "correctAnswers": [0],
-              "explanation": "Vent."
+              "question": "« Vent, volets secoués. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pluie longue.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Trois jours pluie, sol mou. » Idée principale ?",
               "options": ["Pluies", "Sec", "Neige", "Soleil"],
-              "correctAnswers": [0],
-              "explanation": "Pluie longue."
+              "question": "« Trois jours pluie, sol mou. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Amélioration.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Ciel dégagé, soleil. » Idée principale ?",
               "options": ["Eclaircie", "Tempête", "Nuit", "Grêle"],
-              "correctAnswers": [0],
-              "explanation": "Amélioration."
+              "question": "« Ciel dégagé, soleil. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Prévision vent pluie samedi. » Idée principale ?",
-              "options": ["Météo samedi", "Beau sûr", "Devoirs", "Menu"],
               "correctAnswers": [0],
-              "explanation": "Prévision."
+              "explanation": "Prévision.",
+              "id": "q10",
+              "options": ["Météo samedi", "Beau sûr", "Devoirs", "Menu"],
+              "question": "« Prévision vent pluie samedi. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ciel"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Maison",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Moment familial.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Grand-père raconte, petits-enfants écoutent. » Quelles propositions donnent l'idée principale ?",
               "options": [
                 "Partage famille",
                 "Part seul",
                 "Souvenirs à la maison",
                 "Vélo"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Moment familial."
+              "question": "« Grand-père raconte, petits-enfants écoutent. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lacer chaussures.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Sœur apprend lacets. » Idée principale ?",
               "options": ["Apprentissage", "Avion", "Resto", "Absente"],
-              "correctAnswers": [0],
-              "explanation": "Lacer chaussures."
+              "question": "« Sœur apprend lacets. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aide.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Frère aide maths. » Idée principale ?",
               "options": ["Devoirs", "Colère", "Rien", "Annulé"],
-              "correctAnswers": [0],
-              "explanation": "Aide."
+              "question": "« Frère aide maths. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Souhait.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Téléphone anniversaire mamie. » Idée principale ?",
               "options": ["Anniversaire", "Oublie", "Sans tel", "Voyage"],
-              "correctAnswers": [0],
-              "explanation": "Souhait."
+              "question": "« Téléphone anniversaire mamie. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Préparation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Chambre prête pour cousins. » Idée principale ?",
               "options": ["Accueil", "Partis", "Vide", "Ecole"],
-              "correctAnswers": [0],
-              "explanation": "Préparation."
+              "question": "« Chambre prête pour cousins. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Entraide.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Réparer vélo sœur avec papa. » Idée principale ?",
               "options": ["Duo réparation", "Voiture", "Jeté", "Absent"],
-              "correctAnswers": [0],
-              "explanation": "Entraide."
+              "question": "« Réparer vélo sœur avec papa. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Domestique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Maman montre plier linge. » Idée principale ?",
               "options": ["Leçon maison", "Roman", "Sale", "Dehors"],
-              "correctAnswers": [0],
-              "explanation": "Domestique."
+              "question": "« Maman montre plier linge. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mémoire.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Photos vacances écran. » Idée principale ?",
               "options": ["Souvenirs", "Effacées", "Cassé", "Futur"],
-              "correctAnswers": [0],
-              "explanation": "Mémoire."
+              "question": "« Photos vacances écran. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Calme.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Bébé dort, voix basses. » Idée principale ?",
               "options": ["Respect sommeil", "Bruit", "Fête", "Absent"],
-              "correctAnswers": [0],
-              "explanation": "Calme."
+              "question": "« Bébé dort, voix basses. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jeu en famille.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Jeu société après dîner. » Idée principale ?",
               "options": [
                 "Ludique en famille",
                 "Oublié",
                 "Interdit",
                 "Séparés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jeu en famille."
+              "question": "« Jeu société après dîner. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Maison"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Textes courts",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Nouvelles vacances.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Carte : coquillages, pense à toi. » Quelles propositions donnent l'idée principale ?",
               "options": [
                 "Vacances à l'ami",
                 "Vend coquillages",
                 "Carte vacances mer",
                 "Jamais part"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Nouvelles vacances."
+              "question": "« Carte : coquillages, pense à toi. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ecole.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Mail devoir lundi. » Idée principale ?",
               "options": ["Rappel devoir", "Cinéma", "Vacances", "Annulé"],
-              "correctAnswers": [0],
-              "explanation": "Ecole."
+              "question": "« Mail devoir lundi. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Invitation.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Portes ouvertes samedi. » Idée principale ?",
               "options": ["Visite collège", "Secret", "Fermé", "Foot"],
-              "correctAnswers": [0],
-              "explanation": "Invitation."
+              "question": "« Portes ouvertes samedi. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Retour maison.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« SMS rentre après club. » Idée principale ?",
               "options": ["Consigne", "Voyage", "Interdit", "Rien"],
-              "correctAnswers": [0],
-              "explanation": "Retour maison."
+              "question": "« SMS rentre après club. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mode emploi.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Notice meuble kit. » Idée principale ?",
               "options": ["Montage", "Poème", "Pirates", "Cuisine"],
-              "correctAnswers": [0],
-              "explanation": "Mode emploi."
+              "question": "« Notice meuble kit. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Annonce.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Journal fête quartier. » Idée principale ?",
               "options": ["Local", "Cata", "Silence", "Vide"],
-              "correctAnswers": [0],
-              "explanation": "Annonce."
+              "question": "« Journal fête quartier. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fiche.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Etiquette pull. » Idée principale ?",
               "options": ["Vêtement", "Monde", "Resto", "Train"],
-              "correctAnswers": [0],
-              "explanation": "Fiche."
+              "question": "« Etiquette pull. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Interdiction.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Interdit fumer parc. » Idée principale ?",
               "options": ["Règle", "Courir", "Glaces", "Concert"],
-              "correctAnswers": [0],
-              "explanation": "Interdiction."
+              "question": "« Interdit fumer parc. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plat.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Recette étapes. » Idée principale ?",
               "options": ["Cuisiner", "Policier", "Ville", "Liste"],
-              "correctAnswers": [0],
-              "explanation": "Plat."
+              "question": "« Recette étapes. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Invitation heure adresse. » Idée principale ?",
-              "options": ["Fête", "Maths", "Classe", "Sans date"],
               "correctAnswers": [0],
-              "explanation": "Infos fête."
+              "explanation": "Infos fête.",
+              "id": "q10",
+              "options": ["Fête", "Maths", "Classe", "Sans date"],
+              "question": "« Invitation heure adresse. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Textes courts"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Nuit",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Préparation scolaire.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Emploi du temps, cahiers, coucher tôt. » Quelles propositions donnent l'idée principale ?",
               "options": [
                 "Préparer école demain",
                 "Boîte nuit",
                 "Organisation soir classe",
                 "Jamais dort"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Préparation scolaire."
+              "question": "« Emploi du temps, cahiers, coucher tôt. » Quelles propositions donnent l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rituel.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Histoire puis lumière éteinte. » Idée principale ?",
               "options": ["Coucher", "Debout", "Sans histoire", "Absent"],
-              "correctAnswers": [0],
-              "explanation": "Rituel."
+              "question": "« Histoire puis lumière éteinte. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Calme.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Rue calme, peu bruit. » Idée principale ?",
               "options": ["Tranquille", "Orage", "Fête", "Bloquée"],
-              "correctAnswers": [0],
-              "explanation": "Calme."
+              "question": "« Rue calme, peu bruit. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Organisation.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Bureau rangé, réveil posé. » Idée principale ?",
               "options": ["Demain prêt", "Dehors", "Désordre", "Sans réveil"],
-              "correctAnswers": [0],
-              "explanation": "Organisation."
+              "question": "« Bureau rangé, réveil posé. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nocturne.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Retour club, lune. » Idée principale ?",
               "options": ["Soir retour", "Midi", "Matin", "Sans lune"],
-              "correctAnswers": [0],
-              "explanation": "Nocturne."
+              "question": "« Retour club, lune. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soirée.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Film maison, chat ronronne. » Idée principale ?",
               "options": ["Cosy", "Dehors", "Cinéma", "Absents"],
-              "correctAnswers": [0],
-              "explanation": "Soirée."
+              "question": "« Film maison, chat ronronne. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Préparation.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Mots pour dictée. » Idée principale ?",
               "options": ["Réviser", "Annulée", "Non", "Fermé"],
-              "correctAnswers": [0],
-              "explanation": "Préparation."
+              "question": "« Mots pour dictée. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repos.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Volets fermés, silence. » Idée principale ?",
               "options": ["Nuit proche", "Midi", "Ouverts", "Bruit"],
-              "correctAnswers": [0],
-              "explanation": "Repos."
+              "question": "« Volets fermés, silence. » Idée principale ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Demande nocturne.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Eau avant dormir. » Idée principale ?",
               "options": ["Coucher", "Voyage", "Blanche", "Sec"],
-              "correctAnswers": [0],
-              "explanation": "Demande nocturne."
+              "question": "« Eau avant dormir. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Lundi : sacs vérifiés. » Idée principale ?",
-              "options": ["Ecole demain", "Vacances", "Vides", "Dimanche"],
               "correctAnswers": [0],
-              "explanation": "Préparation lundi."
+              "explanation": "Préparation lundi.",
+              "id": "q10",
+              "options": ["Ecole demain", "Vacances", "Vides", "Dimanche"],
+              "question": "« Lundi : sacs vérifiés. » Idée principale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nuit"
         }
-      ]
+      ],
+      "title": "Idée principale"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Inférer",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Objets",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Equipement piscine.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Maillot, lunettes, palmes, bassin. » Que déduire ?",
               "options": [
                 "Va nager",
                 "Va skier",
                 "Va à la piscine",
                 "Va dormir"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Equipement piscine."
+              "question": "« Maillot, lunettes, palmes, bassin. » Que déduire ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pâtisserie.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Mains farine, chocolat tablier. » Que fait-elle ?",
               "options": ["Gâteau", "Jardin", "Peinture", "Vélo"],
-              "correctAnswers": [0],
-              "explanation": "Pâtisserie."
+              "question": "« Mains farine, chocolat tablier. » Que fait-elle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pluie probable.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Parapluies ouverts, ciel noir. » Temps ?",
               "options": ["Pluie", "Neige", "Soleil", "Sec"],
-              "correctAnswers": [0],
-              "explanation": "Pluie probable."
+              "question": "« Parapluies ouverts, ciel noir. » Temps ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sommeil.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Bâille, tête sur bureau. » Etat ?",
               "options": ["Fatigué", "Colère", "Faim", "Course"],
-              "correctAnswers": [0],
-              "explanation": "Sommeil."
+              "question": "« Bâille, tête sur bureau. » Etat ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peine.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Doudou serré, larmes. » Emotion ?",
               "options": ["Triste", "Fière", "Soif", "Rien"],
-              "correctAnswers": [0],
-              "explanation": "Peine."
+              "question": "« Doudou serré, larmes. » Emotion ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pluie récente.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Flaques, herbe mouillée. » Arrivé ?",
               "options": ["Pluie", "Gel", "Vent", "Rien"],
-              "correctAnswers": [0],
-              "explanation": "Pluie récente."
+              "question": "« Flaques, herbe mouillée. » Arrivé ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Train.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Montre, quai, accélère. » Crainte ?",
               "options": ["Rater train", "Chat", "Goûter", "Dormir"],
-              "correctAnswers": [0],
-              "explanation": "Train."
+              "question": "« Montre, quai, accélère. » Crainte ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fin repas.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Assiettes vides, chaises repoussées. » Passé ?",
               "options": ["Repas fini", "Pas commencé", "Petit déj", "Jamais"],
-              "correctAnswers": [0],
-              "explanation": "Fin repas."
+              "question": "« Assiettes vides, chaises repoussées. » Passé ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Entrer.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Clé, porte fermée, soupir. » Veut ?",
               "options": ["Entrer", "Courir", "Manger", "Dehors dormir"],
-              "correctAnswers": [0],
-              "explanation": "Entrer."
+              "question": "« Clé, porte fermée, soupir. » Veut ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Sac livres, carnet. » Va ?",
-              "options": ["Ecole ou biblio", "Plage", "Stade", "Cinéma"],
               "correctAnswers": [0],
-              "explanation": "Scolaire."
+              "explanation": "Scolaire.",
+              "id": "q10",
+              "options": ["Ecole ou biblio", "Plage", "Stade", "Cinéma"],
+              "question": "« Sac livres, carnet. » Va ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Objets"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Changements",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Casse par chute.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Vase entier puis morceaux et eau. » Que s'est-il passé ?",
               "options": [
                 "Vase cassé",
                 "Vase peint",
                 "Chute du vase",
                 "Vase vide seulement"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Casse par chute."
+              "question": "« Vase entier puis morceaux et eau. » Que s'est-il passé ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jeux hiver.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Neige puis bonhomme et luge. » Enfants ?",
               "options": ["Joué neige", "Nagé", "Dormi", "Peint"],
-              "correctAnswers": [0],
-              "explanation": "Jeux hiver."
+              "question": "« Neige puis bonhomme et luge. » Enfants ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cuisson.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Four puis gâteau doré. » Passé ?",
               "options": ["Cuit", "Gelé", "Eteint longtemps", "Rien"],
-              "correctAnswers": [0],
-              "explanation": "Cuisson."
+              "question": "« Four puis gâteau doré. » Passé ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peur soudaine.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Bleu puis pigeons envolés. » Cause ?",
               "options": ["Bruit effrayant", "Neige", "Minuit", "Calme"],
-              "correctAnswers": [0],
-              "explanation": "Peur soudaine."
+              "question": "« Bleu puis pigeons envolés. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Eau.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Plante flétrie puis terre humide. » Action ?",
               "options": ["Arrosée", "Coupée", "Oubliée", "Peinte"],
-              "correctAnswers": [0],
-              "explanation": "Eau."
+              "question": "« Plante flétrie puis terre humide. » Action ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réparation.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Pneu crevé puis gonflé, enfant pédale. » Passé ?",
               "options": ["Réparé", "Vendu", "Pluie", "Dort"],
-              "correctAnswers": [0],
-              "explanation": "Réparation."
+              "question": "« Pneu crevé puis gonflé, enfant pédale. » Passé ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rangement.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Désordre puis bureau net. » Fait ?",
               "options": ["Rangé", "Cassé", "Parti", "Peint"],
-              "correctAnswers": [0],
-              "explanation": "Rangement."
+              "question": "« Désordre puis bureau net. » Fait ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fin bougie.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Bougie puis mèche fumante. » Passé ?",
               "options": [
                 "Eteinte ou consumée",
                 "Grandie",
                 "Pluie",
                 "Sans bougie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin bougie."
+              "question": "« Bougie puis mèche fumante. » Passé ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ouverture.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Boîte fermée puis emballage déchiré. » Fait ?",
               "options": ["Ouvert cadeau", "Jeté jouet", "Dormi", "Peint"],
-              "correctAnswers": [0],
-              "explanation": "Ouverture."
+              "question": "« Boîte fermée puis emballage déchiré. » Fait ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Route sèche puis mouillée. » Passé ?",
-              "options": ["Pluie", "Vent", "Neige", "Soleil"],
               "correctAnswers": [0],
-              "explanation": "Pluie."
+              "explanation": "Pluie.",
+              "id": "q10",
+              "options": ["Pluie", "Vent", "Neige", "Soleil"],
+              "question": "« Route sèche puis mouillée. » Passé ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Changements"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Emotions",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Saute, bras levés, crie oui ! » Quelles émotions inférer ?",
-              "options": ["Joie", "Ennui", "Fierté ou bonheur", "Peur"],
               "correctAnswers": [0, 2],
-              "explanation": "Gestes de victoire."
+              "explanation": "Gestes de victoire.",
+              "id": "q1",
+              "options": ["Joie", "Ennui", "Fierté ou bonheur", "Peur"],
+              "question": "« Saute, bras levés, crie oui ! » Quelles émotions inférer ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Colère.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Fronce sourcils, poings serrés, voix forte. » Emotion ?",
               "options": ["Colère", "Joie", "Peur", "Calme"],
-              "correctAnswers": [0],
-              "explanation": "Colère."
+              "question": "« Fronce sourcils, poings serrés, voix forte. » Emotion ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tristesse.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Regard baissé, silence, épaules tombantes. » Emotion ?",
               "options": ["Tristesse", "Fierté", "Faim", "Excitation"],
-              "correctAnswers": [0],
-              "explanation": "Tristesse."
+              "question": "« Regard baissé, silence, épaules tombantes. » Emotion ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peur.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Yeux grands ouverts, recule, tremble. » Emotion ?",
               "options": ["Peur", "Joie", "Colère", "Ennui"],
-              "correctAnswers": [0],
-              "explanation": "Peur."
+              "question": "« Yeux grands ouverts, recule, tremble. » Emotion ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ennui.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Bâille, regarde horloge, soupire. » Emotion ?",
               "options": ["Ennui ou fatigue", "Colère", "Peur", "Fierté"],
-              "correctAnswers": [0],
-              "explanation": "Ennui."
+              "question": "« Bâille, regarde horloge, soupire. » Emotion ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Félicitations.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Rouge aux joues, sourit quand on le félicite. » Emotion ?",
               "options": ["Timidité ou fierté", "Colère", "Peur", "Faim"],
-              "correctAnswers": [0],
-              "explanation": "Félicitations."
+              "question": "« Rouge aux joues, sourit quand on le félicite. » Emotion ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peluche abîmée.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Pleure en tenant peluche déchirée. » Cause ?",
               "options": ["Chagrin pour jouet", "Joie", "Faim", "Victoire"],
-              "correctAnswers": [0],
-              "explanation": "Peluche abîmée."
+              "question": "« Pleure en tenant peluche déchirée. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Applaudissements.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Applaudit debout après spectacle. » Emotion ?",
               "options": ["Admiration", "Ennui", "Peur", "Colère"],
-              "correctAnswers": [0],
-              "explanation": "Applaudissements."
+              "question": "« Applaudit debout après spectacle. » Emotion ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peur du chien.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Se cache derrière mère en voyant chien. » Emotion ?",
               "options": ["Peur ou méfiance", "Joie", "Faim", "Fierté"],
-              "correctAnswers": [0],
-              "explanation": "Peur du chien."
+              "question": "« Se cache derrière mère en voyant chien. » Emotion ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Rit aux éclats avec amis. » Emotion ?",
-              "options": ["Joie", "Colère", "Peur", "Tristesse"],
               "correctAnswers": [0],
-              "explanation": "Rire."
+              "explanation": "Rire.",
+              "id": "q10",
+              "options": ["Joie", "Colère", "Peur", "Tristesse"],
+              "question": "« Rit aux éclats avec amis. » Emotion ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Emotions"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Lieux",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Odeur de chlore, cabines, planches au bord d'une eau bleue. » Où est-on probablement ?",
-              "options": ["Piscine", "Forêt", "Centre aquatique", "Gare"],
               "correctAnswers": [0, 2],
-              "explanation": "Chlore et planches."
+              "explanation": "Chlore et planches.",
+              "id": "q1",
+              "options": ["Piscine", "Forêt", "Centre aquatique", "Gare"],
+              "question": "« Odeur de chlore, cabines, planches au bord d'une eau bleue. » Où est-on probablement ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Emprunt livres.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Etagères hautes, silence, cartes emprunt. » Lieu ?",
               "options": ["Bibliothèque", "Stade", "Marché", "Garage"],
-              "correctAnswers": [0],
-              "explanation": "Emprunt livres."
+              "question": "« Etagères hautes, silence, cartes emprunt. » Lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Salle classe.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Bancs, tableau, craies. » Lieu ?",
               "options": ["Classe", "Plage", "Foret", "Piscine"],
-              "correctAnswers": [0],
-              "explanation": "Salle classe."
+              "question": "« Bancs, tableau, craies. » Lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soins.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Lits blancs, infirmière, thermomètre. » Lieu ?",
               "options": [
                 "Infirmerie ou hôpital",
                 "Stade",
                 "Boulangerie",
                 "Gare"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soins."
+              "question": "« Lits blancs, infirmière, thermomètre. » Lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Marché.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Rayons légumes, caisses, étals. » Lieu ?",
               "options": ["Marché", "Ecole", "Cinéma", "Piscine"],
-              "correctAnswers": [0],
-              "explanation": "Marché."
+              "question": "« Rayons légumes, caisses, étals. » Lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Train.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Quai, panneaux horaires, annonce. » Lieu ?",
               "options": ["Gare", "Foret", "Classe", "Plage"],
-              "correctAnswers": [0],
-              "explanation": "Train."
+              "question": "« Quai, panneaux horaires, annonce. » Lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sport.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Ballons, buts, pelouse. » Lieu ?",
               "options": [
                 "Terrain foot",
                 "Bibliothèque",
                 "Boulangerie",
                 "Infirmerie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sport."
+              "question": "« Ballons, buts, pelouse. » Lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Shopping.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Vitrines vêtements, cabines essayage. » Lieu ?",
               "options": [
                 "Magasin vêtements",
                 "Gare",
                 "Marché légumes",
                 "Classe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Shopping."
+              "question": "« Vitrines vêtements, cabines essayage. » Lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cuisiner.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Four, farine, fouet. » Lieu ?",
               "options": ["Cuisine", "Stade", "Gare", "Foret"],
-              "correctAnswers": [0],
-              "explanation": "Cuisiner."
+              "question": "« Four, farine, fouet. » Lieu ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Dunes, parasols, mouettes. » Lieu ?",
-              "options": ["Plage", "Classe", "Gare", "Infirmerie"],
               "correctAnswers": [0],
-              "explanation": "Mer."
+              "explanation": "Mer.",
+              "id": "q10",
+              "options": ["Plage", "Classe", "Gare", "Infirmerie"],
+              "question": "« Dunes, parasols, mouettes. » Lieu ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lieux"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Intentions",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Vêtements chauds.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Met manteau, écharpe, cherche gants près porte. » Que va-t-il faire ?",
               "options": [
                 "Sortir dehors",
                 "Dormir",
                 "Se préparer à sortir au froid",
                 "Manger"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Vêtements chauds."
+              "question": "« Met manteau, écharpe, cherche gants près porte. » Que va-t-il faire ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poubelle.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Prend poubelle, sort sacs. » Intention ?",
               "options": ["Jeter ordures", "Cuisiner", "Dormir", "Lire"],
-              "correctAnswers": [0],
-              "explanation": "Poubelle."
+              "question": "« Prend poubelle, sort sacs. » Intention ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Devoir.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Ouvre cahier, taille crayon, lit consigne. » Intention ?",
               "options": ["Faire devoir", "Jouer dehors", "Dormir", "Nager"],
-              "correctAnswers": [0],
-              "explanation": "Devoir."
+              "question": "« Ouvre cahier, taille crayon, lit consigne. » Intention ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sport.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Remplit gourde, lace baskets. » Intention ?",
               "options": ["Faire sport", "Dormir", "Lire", "Cuisiner"],
-              "correctAnswers": [0],
-              "explanation": "Sport."
+              "question": "« Remplit gourde, lace baskets. » Intention ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ordinateur.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Cherche clé USB, ouvre dossier. » Intention ?",
               "options": [
                 "Travailler sur ordinateur",
                 "Dormir",
                 "Nager",
                 "Jeter ordures"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordinateur."
+              "question": "« Cherche clé USB, ouvre dossier. » Intention ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Appel.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Prend téléphone, cherche numéro mamie. » Intention ?",
               "options": ["Appeler mamie", "Courir", "Dormir", "Peindre"],
-              "correctAnswers": [0],
-              "explanation": "Appel."
+              "question": "« Prend téléphone, cherche numéro mamie. » Intention ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cuisine.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Met tablier, lave mains, saladier. » Intention ?",
               "options": ["Cuisiner", "Foot", "Dormir", "Gare"],
-              "correctAnswers": [0],
-              "explanation": "Cuisine."
+              "question": "« Met tablier, lave mains, saladier. » Intention ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Photo.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Prend appareil photo, nettoie objectif. » Intention ?",
               "options": ["Photographier", "Dormir", "Jeter", "Nager"],
-              "correctAnswers": [0],
-              "explanation": "Photo."
+              "question": "« Prend appareil photo, nettoie objectif. » Intention ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Parapluie.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Regarde météo, prend parapluie. » Intention ?",
               "options": [
                 "Se protéger pluie",
                 "Aller piscine sans rien",
                 "Dormir",
                 "Oublier sortie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parapluie."
+              "question": "« Regarde météo, prend parapluie. » Intention ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coucher.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Eteint télé, pose réveil, ferme rideaux. » Intention ?",
               "options": [
                 "Aller dormir",
                 "Partir courir",
                 "Cuisiner",
                 "Lire devant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coucher."
+              "question": "« Eteint télé, pose réveil, ferme rideaux. » Intention ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Intentions"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Métiers",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Sifflet et carton.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Uniforme sombre, sifflet, carton jaune dans la poche. » Qui est-ce probablement ?",
               "options": [
                 "Arbitre de match",
                 "Boulanger",
                 "Juge arbitre au football",
                 "Élève en classe"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Sifflet et carton."
+              "question": "« Uniforme sombre, sifflet, carton jaune dans la poche. » Qui est-ce probablement ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Santé.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Blouse blanche, stéthoscope. » Qui ?",
               "options": ["Médecin", "Pompier", "Vendeur", "Footballeur"],
-              "correctAnswers": [0],
-              "explanation": "Santé."
+              "question": "« Blouse blanche, stéthoscope. » Qui ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Incendie.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Casque, hache, échelle rouge. » Qui ?",
               "options": ["Pompier", "Boulanger", "Prof", "Arbitre"],
-              "correctAnswers": [0],
-              "explanation": "Incendie."
+              "question": "« Casque, hache, échelle rouge. » Qui ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cuisine pro.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Toque, roule pâte, four chaud. » Qui ?",
               "options": ["Chef ou boulanger", "Médecin", "Pompier", "Facteur"],
-              "correctAnswers": [0],
-              "explanation": "Cuisine pro."
+              "question": "« Toque, roule pâte, four chaud. » Qui ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Courrier.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Sacoche lettres, vélo jaune. » Qui ?",
               "options": ["Facteur", "Médecin", "Arbitre", "Chef"],
-              "correctAnswers": [0],
-              "explanation": "Courrier."
+              "question": "« Sacoche lettres, vélo jaune. » Qui ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ecole.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Tableau, craie, corrige copies. » Qui ?",
               "options": ["Professeur", "Pompier", "Facteur", "Vendeur"],
-              "correctAnswers": [0],
-              "explanation": "Ecole."
+              "question": "« Tableau, craie, corrige copies. » Qui ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Supermarché.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Caddie, badge, scanne produits. » Qui ?",
               "options": ["Caissier", "Médecin", "Arbitre", "Pompier"],
-              "correctAnswers": [0],
-              "explanation": "Supermarché."
+              "question": "« Caddie, badge, scanne produits. » Qui ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plantes.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Arrosoir, chapeau paille, jardin. » Qui ?",
               "options": ["Jardinier", "Facteur", "Prof", "Caissier"],
-              "correctAnswers": [0],
-              "explanation": "Plantes."
+              "question": "« Arrosoir, chapeau paille, jardin. » Qui ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Art.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Pinceau, palette, toile. » Qui ?",
               "options": ["Peintre", "Pompier", "Facteur", "Arbitre"],
-              "correctAnswers": [0],
-              "explanation": "Art."
+              "question": "« Pinceau, palette, toile. » Qui ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Volant, annonce arrêts. » Qui ?",
-              "options": ["Chauffeur bus", "Boulanger", "Médecin", "Jardinier"],
               "correctAnswers": [0],
-              "explanation": "Bus."
+              "explanation": "Bus.",
+              "id": "q10",
+              "options": ["Chauffeur bus", "Boulanger", "Médecin", "Jardinier"],
+              "question": "« Volant, annonce arrêts. » Qui ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Métiers"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Moments",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Coq chante, rideaux ouverts, lait chaud. » Quel moment ?",
-              "options": ["Matin", "Milieu nuit", "Début de journée", "Soir"],
               "correctAnswers": [0, 2],
-              "explanation": "Réveil matinal."
+              "explanation": "Réveil matinal.",
+              "id": "q1",
+              "options": ["Matin", "Milieu nuit", "Début de journée", "Soir"],
+              "question": "« Coq chante, rideaux ouverts, lait chaud. » Quel moment ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Récré.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Cloche récré, cour bruyante. » Moment ?",
               "options": ["Récréation", "Minuit", "Coucher", "Aube seule"],
-              "correctAnswers": [0],
-              "explanation": "Récré."
+              "question": "« Cloche récré, cour bruyante. » Moment ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soirée.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Lampadaires allumés, magasins ferment. » Moment ?",
               "options": ["Soir", "Midi", "Matin école", "Aube"],
-              "correctAnswers": [0],
-              "explanation": "Soirée."
+              "question": "« Lampadaires allumés, magasins ferment. » Moment ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sortie.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Cloche fin classes, bus scolaire. » Moment ?",
               "options": [
                 "Fin journée école",
                 "Nuit",
                 "Avant cours",
                 "Week-end"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sortie."
+              "question": "« Cloche fin classes, bus scolaire. » Moment ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réveil.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Réveil sonne, lumière faible dehors. » Moment ?",
               "options": [
                 "Très tôt matin",
                 "Midi",
                 "Soir film",
                 "Nuit profonde"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réveil."
+              "question": "« Réveil sonne, lumière faible dehors. » Moment ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Midi.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Cloches midi, odeur cantine. » Moment ?",
               "options": ["Pause déjeuner", "Minuit", "Coucher", "Avant lever"],
-              "correctAnswers": [0],
-              "explanation": "Midi."
+              "question": "« Cloches midi, odeur cantine. » Moment ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coucher.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Etoiles, parents disent bonne nuit. » Moment ?",
               "options": ["Nuit coucher", "Midi", "Récré", "Matin bus"],
-              "correctAnswers": [0],
-              "explanation": "Coucher."
+              "question": "« Etoiles, parents disent bonne nuit. » Moment ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Midi proche.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Soleil haut, ombre courte. » Moment ?",
               "options": ["Milieu journée", "Aube", "Soir", "Nuit"],
-              "correctAnswers": [0],
-              "explanation": "Midi proche."
+              "question": "« Soleil haut, ombre courte. » Moment ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aube.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Ciel rose, oiseaux chantent, marché s'installe. » Moment ?",
               "options": [
                 "Aube ou matin tôt",
                 "Minuit",
                 "Apres-midi cours",
                 "Soirée TV"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aube."
+              "question": "« Ciel rose, oiseaux chantent, marché s'installe. » Moment ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Devoirs finis, pyjama, histoire lue. » Moment ?",
-              "options": ["Avant dormir", "Récré", "Cantine", "Bus matin"],
               "correctAnswers": [0],
-              "explanation": "Coucher."
+              "explanation": "Coucher.",
+              "id": "q10",
+              "options": ["Avant dormir", "Récré", "Cantine", "Bus matin"],
+              "question": "« Devoirs finis, pyjama, histoire lue. » Moment ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Moments"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Causes",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Eau sur sol.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Sol glissant, panneau jaune, eau sur carrelage. » Pourquoi prudence ?",
               "options": [
                 "Risque de glisser",
                 "Il neige",
                 "Sol mouillé ou glissant",
                 "Feu"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Eau sur sol."
+              "question": "« Sol glissant, panneau jaune, eau sur carrelage. » Pourquoi prudence ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Fenêtre ouverte, rideau bouge. » Cause ?",
-              "options": ["Vent", "Neige", "Silence", "Nuit"],
               "correctAnswers": [0],
-              "explanation": "Vent."
+              "explanation": "Vent.",
+              "id": "q2",
+              "options": ["Vent", "Neige", "Silence", "Nuit"],
+              "question": "« Fenêtre ouverte, rideau bouge. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Surcuisson.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Gâteau brûlé, four fumait. » Cause ?",
               "options": [
                 "Trop long au four",
                 "Pas de chaleur",
                 "Givre",
                 "Pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surcuisson."
+              "question": "« Gâteau brûlé, four fumait. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soif.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Plante jaune, terre sèche craquelée. » Cause ?",
               "options": ["Manque d'eau", "Trop d'eau", "Neige", "Vent seul"],
-              "correctAnswers": [0],
-              "explanation": "Soif."
+              "question": "« Plante jaune, terre sèche craquelée. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Froid humide.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Enfant tousse, pull mouillé. » Cause probable ?",
               "options": ["A pris froid", "Trop chaud", "Pas de mal", "Soleil"],
-              "correctAnswers": [0],
-              "explanation": "Froid humide."
+              "question": "« Enfant tousse, pull mouillé. » Cause probable ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chaîne.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Vélo en panne, chaîne tombée. » Cause ?",
               "options": [
                 "Chaîne détendue ou sortie",
                 "Pas de roues",
                 "Pluie seule",
                 "Nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaîne."
+              "question": "« Vélo en panne, chaîne tombée. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tempête.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Lumière s'éteint, orage dehors. » Cause ?",
               "options": ["Orage possible", "Soleil", "Midi", "Calme"],
-              "correctAnswers": [0],
-              "explanation": "Tempête."
+              "question": "« Lumière s'éteint, orage dehors. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chien.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Livre déchiré, chien avec papier. » Cause ?",
               "options": ["Chien a mordillé", "Pluie", "Vent", "Rien"],
-              "correctAnswers": [0],
-              "explanation": "Chien."
+              "question": "« Livre déchiré, chien avec papier. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bouchons.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Retard bus, embouteillage radio. » Cause ?",
               "options": [
                 "Circulation dense",
                 "Neige seule",
                 "Bus vide",
                 "Nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bouchons."
+              "question": "« Retard bus, embouteillage radio. » Cause ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rouille.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Métal rouillé, laissé sous pluie. » Cause ?",
               "options": [
                 "Pluie et air",
                 "Chaleur seule",
                 "Neige",
                 "Intérieur sec"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rouille."
+              "question": "« Métal rouillé, laissé sous pluie. » Cause ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Causes"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Conséquences",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Pluie sans parapluie.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Il oublie parapluie, ciel devient noir. » Que risque-t-il ?",
               "options": [
                 "Être trempé",
                 "Rester sec sûr",
                 "Avoir la pluie sur lui",
                 "Neige"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Pluie sans parapluie."
+              "question": "« Il oublie parapluie, ciel devient noir. » Que risque-t-il ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Travail.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Elle étudie chaque soir avant contrôle. » Conséquence probable ?",
               "options": [
                 "Meilleure préparation",
                 "Echec certain",
                 "Rien change",
                 "Oublie tout"
               ],
-              "correctAnswers": [0],
-              "explanation": "Travail."
+              "question": "« Elle étudie chaque soir avant contrôle. » Conséquence probable ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Eau aide.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Plante arrosée régulièrement. » Conséquence ?",
               "options": [
                 "Pousse mieux",
                 "Meurt sèche",
                 "Jaunit forcé",
                 "Disparaît"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau aide."
+              "question": "« Plante arrosée régulièrement. » Conséquence ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Clés à l'intérieur.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Porte claquée, clés restées dedans. » Conséquence ?",
               "options": [
                 "Enfermé dehors",
                 "Entre facile",
                 "Clés disparaissent",
                 "Porte ouverte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clés à l'intérieur."
+              "question": "« Porte claquée, clés restées dedans. » Conséquence ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règle silence.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Parle fort en bibliothèque. » Conséquence ?",
               "options": [
                 "On le rappelle au silence",
                 "Applaudissements",
                 "Rien",
                 "Medaille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règle silence."
+              "question": "« Parle fort en bibliothèque. » Conséquence ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Partage.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Donne reste gâteau au frère. » Conséquence frère ?",
               "options": ["Content", "Triste", "Fâché", "Dort"],
-              "correctAnswers": [0],
-              "explanation": "Partage."
+              "question": "« Donne reste gâteau au frère. » Conséquence frère ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Froid.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Ne met pas manteau par grand froid. » Conséquence ?",
               "options": ["A froid", "Trop chaud", "Sec", "Rien"],
-              "correctAnswers": [0],
-              "explanation": "Froid."
+              "question": "« Ne met pas manteau par grand froid. » Conséquence ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Entrainement.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Entraîne foot avant match. » Conséquence ?",
               "options": [
                 "Mieux préparé",
                 "Plus faible",
                 "Oublie règles",
                 "Dort"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entrainement."
+              "question": "« Entraîne foot avant match. » Conséquence ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vol.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Laisse vélo dehors sans antivol. » Risque ?",
               "options": ["Vol possible", "Vélo grandit", "Rien", "Neige"],
-              "correctAnswers": [0],
-              "explanation": "Vol."
+              "question": "« Laisse vélo dehors sans antivol. » Risque ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aide.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Ecoute conseils prof avant rédaction. » Conséquence ?",
               "options": [
                 "Texte plus clair",
                 "Pire forcé",
                 "Vide",
                 "Sans idée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aide."
+              "question": "« Ecoute conseils prof avant rédaction. » Conséquence ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Conséquences"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Suite logique",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Fin cuisson.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Il met pâte au four ; minuteur sonne. » Suite logique ?",
               "options": [
                 "Il sort le gâteau",
                 "Il jette four",
                 "Il sort plat cuit",
                 "Il part dormir"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Fin cuisson."
+              "question": "« Il met pâte au four ; minuteur sonne. » Suite logique ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pluie.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Nuages sombres ; première goutte tombe. » Suite ?",
               "options": [
                 "Pluie plus forte probable",
                 "Soleil immédiat",
                 "Neige sèche",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pluie."
+              "question": "« Nuages sombres ; première goutte tombe. » Suite ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Semelle abîmée.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Semelle déchirée en randonnée. » Suite ?",
               "options": [
                 "Marche difficile",
                 "Court mieux",
                 "Chaussure neuve magique",
                 "Vole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Semelle abîmée."
+              "question": "« Semelle déchirée en randonnée. » Suite ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prévoir.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Invitation reçue ; il note date. » Suite ?",
               "options": [
                 "Prépare présence fête",
                 "Jette invitation",
                 "Oublie volontaire",
                 "Dort"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prévoir."
+              "question": "« Invitation reçue ; il note date. » Suite ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Solutions.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Dernier bus raté ; pas de taxi. » Suite ?",
               "options": [
                 "Rentre à pied ou appelle",
                 "Teleporte",
                 "Bus revient seul",
                 "Dort gare"
               ],
-              "correctAnswers": [0],
-              "explanation": "Solutions."
+              "question": "« Dernier bus raté ; pas de taxi. » Suite ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Germination.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Graines plantées, arrosées chaque jour. » Suite semaines après ?",
               "options": [
                 "Pousses visibles",
                 "Graines volent",
                 "Sol vide",
                 "Glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Germination."
+              "question": "« Graines plantées, arrosées chaque jour. » Suite semaines après ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Libre.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Devoirs finis tôt ; il range sac. » Suite soir ?",
               "options": [
                 "Temps libre ou repos",
                 "Recommence devoirs",
                 "Sac ouvert",
                 "Ecole nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Libre."
+              "question": "« Devoirs finis tôt ; il range sac. » Suite soir ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "But.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Equipe marque but ; supporters crient. » Suite ?",
               "options": [
                 "Joie équipe et public",
                 "Silence",
                 "Colère seule",
                 "Fin match immédiate"
               ],
-              "correctAnswers": [0],
-              "explanation": "But."
+              "question": "« Equipe marque but ; supporters crient. » Suite ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Séchage.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Lave mains savon ; eau coule. » Suite hygiène ?",
               "options": [
                 "Se séche les mains",
                 "Mange sans sécher",
                 "Ignore",
                 "Coupe eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séchage."
+              "question": "« Lave mains savon ; eau coule. » Suite hygiène ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comprendre d'abord.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Lit consigne entière avant exercice. » Suite ?",
               "options": [
                 "Commence correctement",
                 "Devine au hasard",
                 "Ferme cahier",
                 "Dort"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comprendre d'abord."
+              "question": "« Lit consigne entière avant exercice. » Suite ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Suite logique"
         }
-      ]
+      ],
+      "title": "Inférer"
     }
-  ]
+  ],
+  "year": "6e"
 }

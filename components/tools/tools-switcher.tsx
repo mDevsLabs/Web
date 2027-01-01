@@ -3,10 +3,11 @@
 import { PillSwitcher } from "@/components/ui/pill-switcher";
 import { TOOLS_TAB_LABELS, TOOLS_TABS, type ToolsTab } from "@/lib/tools/tabs";
 
-// Sélecteur Plugins | Skills de la page Applications : rendu délégué à la
-// primitive partagée PillSwitcher (mêmes proportions compactes, animation et
-// interactions clavier que le sélecteur Chat | Agent). Les onglets sont tous
-// ouverts à tous les forfaits (y compris Free).
+// Sélecteur Plugins | Communauté | Skills de la page Outils : rendu délégué à
+// la primitive partagée PillSwitcher avec exactement la même taille (`md`),
+// les mêmes proportions, animations et interactions clavier que le sélecteur
+// Chat | Agent | Plan | May de l'accueil. Les onglets sont tous ouverts à
+// tous les forfaits (y compris Free).
 export function ToolsSwitcher({
   activeTab,
   className,
@@ -29,7 +30,7 @@ export function ToolsSwitcher({
       layoutId="tools-pill"
       onBlockedSelect={(tab) => onChange(tab)}
       onSelect={onChange}
-      size="sm"
+      size="md"
     />
   );
 }

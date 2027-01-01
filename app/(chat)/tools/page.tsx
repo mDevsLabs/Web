@@ -3,8 +3,8 @@ import { normalizeToolsTab } from "@/lib/tools/tabs";
 import ToolsClient from "./tools-client";
 
 export const metadata: Metadata = {
-  description: "Gérez vos plugins et vos Skills au même endroit.",
-  title: "Applications — Plugins et Skills | mAI",
+  description: "Gérez vos plugins, serveurs MCP et Skills au même endroit.",
+  title: "Tools — Plugins, MCP et Skills | mAI",
 };
 
 export default async function ToolsPage({

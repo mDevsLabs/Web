@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const [bannerOpen, setBannerOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -20,13 +21,21 @@ export function BackToTop() {
     const handler = (e: Event) => {
       setBannerOpen((e as CustomEvent<{ open: boolean }>).detail.open);
     };
+    const onAssistantToggle = (e: Event) => {
+      setAssistantOpen((e as CustomEvent<{ open: boolean }>).detail.open);
+    };
 
     window.addEventListener("scroll", toggleVisibility);
     window.addEventListener("mai:cookie-banner", handler);
+    window.addEventListener("mai:site-assistant-toggle", onAssistantToggle);
     toggleVisibility();
     return () => {
       window.removeEventListener("scroll", toggleVisibility);
       window.removeEventListener("mai:cookie-banner", handler);
+      window.removeEventListener(
+        "mai:site-assistant-toggle",
+        onAssistantToggle
+      );
     };
   }, []);
 
@@ -37,21 +46,20 @@ export function BackToTop() {
     });
   };
 
-  // Masqué pendant le bandeau cookies ; décalé à gauche pour éviter le widget Botpress (bas-droite)
+  // Masqué pendant le bandeau cookies ou mAI Assistant ; placé au-dessus du bouton mAI Assistant.
   return (
     <AnimatePresence>
-      {isVisible && !bannerOpen && (
+      {isVisible && !bannerOpen && !assistantOpen && (
         <motion.button
           animate={{ opacity: 1, scale: 1, y: 0 }}
           aria-label="Remonter en haut"
-          className="fixed bottom-24 left-4 z-40 w-12 h-12 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] flex items-center justify-center text-slate-700 hover:text-slate-900 transition-all duration-300"
-          exit={{ opacity: 0, scale: 0.5, y: 20 }}
-          initial={{ opacity: 0, scale: 0.5, y: 20 }}
+          className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] z-30 flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-900 shadow-sm transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+          exit={{ opacity: 0, scale: 0.9, y: 12 }}
+          initial={{ opacity: 0, scale: 0.9, y: 12 }}
           onClick={scrollToTop}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          type="button"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp aria-hidden="true" className="h-4 w-4" />
         </motion.button>
       )}
     </AnimatePresence>

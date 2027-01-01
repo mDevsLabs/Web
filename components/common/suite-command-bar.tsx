@@ -2,15 +2,17 @@
 
 import {
   BookOpenIcon,
+  CalendarClockIcon,
   Code2Icon,
   CompassIcon,
-  CrosshairIcon,
+  FileTextIcon,
   FlameIcon,
   FolderKanbanIcon,
   GemIcon,
   GlobeIcon,
   GraduationCapIcon,
   HeartIcon,
+  KeyboardIcon,
   LibraryIcon,
   Loader2Icon,
   MessageSquareIcon,
@@ -38,7 +40,6 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
-import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { useQuickSearch } from "@/hooks/use-quick-search";
 import { MAI_PENDING_ATTACHMENT_KEY } from "@/lib/constants";
 import {
@@ -46,6 +47,7 @@ import {
   type SearchHit,
   type SearchIndexResponse,
 } from "@/lib/search/types";
+import { formatShortcutKeys, SHORTCUT_BY_ID } from "@/lib/shortcuts/catalog";
 import { fetcher } from "@/lib/utils";
 
 type ResumeQuizzlyLight = {
@@ -128,16 +130,46 @@ const QUIZZLY_SECTIONS = [
     title: "Fiches de synthèse & révision",
   },
   {
+    href: "/quizzly/cours",
+    icon: BookOpenIcon,
+    id: "cours",
+    title: "Quiz depuis mes cours (PDF / DOCX)",
+  },
+  {
+    href: "/quizzly/revisions",
+    icon: SparklesIcon,
+    id: "revisions",
+    title: "Révisions espacées (Flashcards SRS)",
+  },
+  {
+    href: "/quizzly/examens",
+    icon: TargetIcon,
+    id: "examens",
+    title: "Brevet / Bac blanc & Rattrapage",
+  },
+  {
     href: "/quizzly/coach",
     icon: SparklesIcon,
     id: "coach",
-    title: "Coach IA Quizzly",
+    title: "May — Quizzly",
   },
   {
     href: "/quizzly/ligues",
     icon: TrophyIcon,
     id: "ligues",
     title: "Ligues & Classements",
+  },
+  {
+    href: "/quizzly/amis",
+    icon: CompassIcon,
+    id: "amis",
+    title: "Amis, Défis 1v1 & Ligues privées",
+  },
+  {
+    href: "/quizzly/classe",
+    icon: BookOpenIcon,
+    id: "classe",
+    title: "Espace Classe & Devoirs",
   },
   {
     href: "/quizzly/quetes",
@@ -152,12 +184,6 @@ const QUIZZLY_SECTIONS = [
     title: "Boutique d'XP & Boosters",
   },
   {
-    href: "/quizzly/amis",
-    icon: UsersIcon,
-    id: "amis",
-    title: "Amis & Défis partagés",
-  },
-  {
     href: "/quizzly/profil",
     icon: ShieldIcon,
     id: "profil",
@@ -165,65 +191,87 @@ const QUIZZLY_SECTIONS = [
   },
 ];
 
-const BLACKLINE_ACTIONS = [
-  {
-    description: "Entrer dans le monde ouvert 3D ou l'arène tactique",
-    href: "/blackline",
-    id: "bl-play",
-    title: "Lancer une partie de BlackWorld (3D)",
-  },
-  {
-    description: "Arène industrielle avec conteneurs tactiques",
-    href: "/blackline",
-    id: "bl-cargo",
-    title: "Arène Cargo Yard",
-  },
-  {
-    description: "Combat rapproché et coursives verticales",
-    href: "/blackline",
-    id: "bl-hangar",
-    title: "Arène Hangar Bravo",
-  },
-  {
-    description: "Complexe néon technologique et couloirs étroits",
-    href: "/blackline",
-    id: "bl-cyber",
-    title: "Arène Station Cyber",
-  },
-  {
-    description: "Fortification souterraine pour tirs réflexes",
-    href: "/blackline",
-    id: "bl-bunker",
-    title: "Arène Néo-Bunker",
-  },
-  {
-    description: "Sensibilité, réticule, audio et qualité graphique WebGL",
-    href: "/blackline",
-    id: "bl-settings",
-    title: "Options & Commandes Blackline",
-  },
-];
-
 const MAI_SUITE_APPS = [
   {
-    description: "Conversations, bots et agents autonomes",
-    href: "/",
+    description: "Assistant conversationnel généraliste et outils compatibles",
+    href: "/?mode=chat",
     icon: MessageSquareIcon,
     id: "app-chat",
-    title: "mAI Chat & Agents",
+    shortcutId: "nav-new-chat",
+    title: "mAI — Mode Chat",
+  },
+  {
+    description:
+      "Agent autonome multi-étapes (Cloud sur Web, Local sur Desktop)",
+    href: "/?mode=agent",
+    icon: Code2Icon,
+    id: "app-agent",
+    title: "mAI — Mode Agent",
+  },
+  {
+    description: "Analyse et planification en lecture seule avant exécution",
+    href: "/?mode=plan",
+    icon: TerminalIcon,
+    id: "app-plan",
+    title: "mAI — Mode Plan",
+  },
+  {
+    description:
+      "Vos espaces de travail, Pages Markdown, fichiers et contextes",
+    href: "/projects",
+    icon: FolderKanbanIcon,
+    id: "app-projects",
+    shortcutId: "nav-projects",
+    title: "Projets & Pages",
+  },
+  {
+    description: "Créer une nouvelle Page Markdown autonome ou dans un projet",
+    href: "/projects?tab=pages&newPage=1",
+    icon: FileTextIcon,
+    id: "app-new-page",
+    shortcutId: "nav-new-page",
+    title: "Nouvelle Page",
+  },
+  {
+    description: "Tâches et envois IA planifiés au rythme horaire",
+    href: "/planning",
+    icon: CalendarClockIcon,
+    id: "app-planning",
+    shortcutId: "nav-planning",
+    title: "Planification",
+  },
+  {
+    description: "Fil personnel continu et tâches de fond May",
+    href: "/may",
+    icon: SparklesIcon,
+    id: "app-may",
+    shortcutId: "nav-may",
+    title: "May",
+  },
+  {
+    description:
+      "Catalogue d'applications natives, communautaires, MCP et Skills",
+    href: "/tools",
+    icon: FolderKanbanIcon,
+    id: "app-tools",
+    shortcutId: "nav-tools",
+    title: "Tools",
   },
   {
     description: "Moteur de recherche web avec synthèse IA",
     href: "/search",
     icon: GlobeIcon,
     id: "app-search",
-    title: "Recherche web (mAI Search)",
+    shortcutId: "nav-web-search",
+    title: "Search",
   },
   {
-    description: "Conversations, fichiers, projets, skills, bots et outils",
+    description:
+      "Conversations, fichiers, projets, pages, skills, agents et outils",
     href: "/recherche",
     icon: SearchIcon,
     id: "app-recherche",
+    shortcutId: "nav-account-search",
     title: "Rechercher dans mon compte",
   },
   {
@@ -234,27 +282,6 @@ const MAI_SUITE_APPS = [
     title: "Quizzly (Éducation)",
   },
   {
-    description: "Monde ouvert 3D & arène tactique dans l'hôte mAI",
-    href: "/blackline",
-    icon: CrosshairIcon,
-    id: "app-blackline",
-    title: "BlackWorld (Jeu 3D)",
-  },
-  {
-    description: "Agent de code autonome, terminaux PTY et LSP/MCP",
-    href: "/coder",
-    icon: Code2Icon,
-    id: "app-code",
-    title: "mAI Code",
-  },
-  {
-    description: "Terminal CLI agentique mAI Code (commande `mai`)",
-    href: "/coder#cli",
-    icon: TerminalIcon,
-    id: "app-cli",
-    title: "mAI CLI",
-  },
-  {
     description: "Réseau social, créations et vidéos",
     href: "/vibe",
     icon: UsersIcon,
@@ -262,27 +289,22 @@ const MAI_SUITE_APPS = [
     title: "Vibe",
   },
   {
-    description: "Vos espaces de travail, fichiers et contextes",
-    href: "/projects",
-    icon: FolderKanbanIcon,
-    id: "app-projects",
-    title: "Projets",
-  },
-  {
     description: "Fichiers, images générées et audios",
     href: "/library",
     icon: LibraryIcon,
     id: "app-library",
+    shortcutId: "nav-library",
     title: "Bibliothèque",
   },
   {
-    description: "Gestion du compte, modèles et mémoire",
+    description: "Gestion du compte, modèles, notifications et mémoire",
     href: "/settings",
     icon: SettingsIcon,
     id: "app-settings",
+    shortcutId: "nav-settings",
     title: "Paramètres",
   },
-];
+] as const;
 
 export function SuiteCommandBar({
   onOpenChange,
@@ -293,11 +315,9 @@ export function SuiteCommandBar({
 }) {
   const pathname = usePathname() ?? "";
   const router = useRouter();
-  const { isDesktop } = useIsDesktopApp();
   const [searchQuery, setSearchQuery] = useState("");
 
   const isQuizzly = pathname.startsWith("/quizzly");
-  const isBlackline = pathname.startsWith("/blackline");
 
   // Charge les données légères du compte Quizzly si l'utilisateur y est
   const { data: resume } = useSWR<ResumeQuizzlyLight>(
@@ -365,9 +385,7 @@ export function SuiteCommandBar({
           placeholder={
             isQuizzly
               ? "Rechercher une matière, une fiche, une action Quizzly... (⌘K)"
-              : isBlackline
-                ? "Rechercher une arène, une arme, une option Blackline... (⌘K)"
-                : "Rechercher dans toute la suite mAI... (⌘K)"
+              : "Rechercher dans toute la suite mAI... (⌘K)"
           }
           value={searchQuery}
         />
@@ -489,16 +507,16 @@ export function SuiteCommandBar({
               </CommandItem>
               <CommandItem
                 className="flex items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer"
-                keywords={[cleanQuery, "web", "internet", "mAI Search"]}
+                keywords={[cleanQuery, "web", "internet", "Search"]}
                 onSelect={() =>
                   handleSelect(`/search?q=${encodeURIComponent(cleanQuery)}`)
                 }
               >
                 <GlobeIcon className="size-4 text-primary" />
                 <span>
-                  Chercher « <strong>{cleanQuery}</strong> » sur le Web
+                  Chercher « <strong>{cleanQuery}</strong> » avec mAI Search
                 </span>
-                <CommandShortcut>Recherche web</CommandShortcut>
+                <CommandShortcut>mAI Search</CommandShortcut>
               </CommandItem>
             </CommandGroup>
           </>
@@ -547,49 +565,23 @@ export function SuiteCommandBar({
           </>
         )}
 
-        {/* Section Blackline */}
-        {isBlackline && (
-          <>
-            <CommandGroup heading="Actions & Arènes Blackline">
-              {BLACKLINE_ACTIONS.map((action) => (
-                <CommandItem
-                  className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 cursor-pointer"
-                  key={action.id}
-                  onSelect={() => handleSelect(action.href)}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <CrosshairIcon className="size-4 shrink-0 text-primary" />
-                    <span className="font-medium truncate">{action.title}</span>
-                  </div>
-                  <span className="text-[11px] text-muted-foreground truncate max-w-[200px]">
-                    {action.description}
-                  </span>
-                </CommandItem>
-              ))}
-            </CommandGroup>
-
-            <CommandSeparator className="my-1" />
-          </>
-        )}
-
         {/* Applications de la suite mAI */}
         <CommandGroup
           heading={
-            isQuizzly || isBlackline
+            isQuizzly
               ? "Basculer vers une autre application"
               : "Applications de la suite mAI"
           }
         >
-          {MAI_SUITE_APPS.filter(
-            // mAI Code et mAI CLI ne s'exécutent que dans l'application de bureau :
-            // hors desktop, les entrées sont masquées.
-            (app) =>
-              (app.id !== "app-code" && app.id !== "app-cli") || isDesktop
-          ).map((app) => {
+          {MAI_SUITE_APPS.map((app) => {
             const AppIcon = app.icon;
+            const href: string = app.href;
             const isCurrent =
-              pathname === app.href ||
-              (app.href !== "/" && pathname.startsWith(app.href));
+              pathname === href || (href !== "/" && pathname.startsWith(href));
+            const shortcutDef =
+              "shortcutId" in app && app.shortcutId
+                ? SHORTCUT_BY_ID.get(app.shortcutId)
+                : undefined;
             return (
               <CommandItem
                 className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 cursor-pointer"
@@ -604,6 +596,11 @@ export function SuiteCommandBar({
                   <span className="text-[11px] text-muted-foreground truncate max-w-[180px] hidden sm:inline">
                     {app.description}
                   </span>
+                  {shortcutDef ? (
+                    <CommandShortcut>
+                      {formatShortcutKeys(shortcutDef)}
+                    </CommandShortcut>
+                  ) : null}
                   {isCurrent && (
                     <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
                       Actuelle
@@ -613,6 +610,20 @@ export function SuiteCommandBar({
               </CommandItem>
             );
           })}
+          <CommandItem
+            className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 cursor-pointer"
+            key="app-shortcuts-help"
+            onSelect={() => {
+              onOpenChange(false);
+              window.dispatchEvent(new CustomEvent("open-shortcuts-help"));
+            }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <KeyboardIcon className="size-4 shrink-0 text-muted-foreground" />
+              <span className="font-medium truncate">Raccourcis clavier</span>
+            </div>
+            <CommandShortcut>Ctrl+/</CommandShortcut>
+          </CommandItem>
         </CommandGroup>
       </CommandList>
     </CommandDialog>

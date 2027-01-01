@@ -5,11 +5,13 @@ import "dotenv/config";
 // Index de garantie d'unicité pour les modèles d'agents :
 // CREATE UNIQUE INDEX IF NOT EXISTS "AgentTemplate_name_key"
 
-import { neon } from "@neondatabase/serverless";
+import { neon, Pool } from "@neondatabase/serverless";
 import { drizzle as drizzleHttp } from "drizzle-orm/neon-http";
+import { drizzle as drizzleServerless } from "drizzle-orm/neon-serverless";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import {
   ensureChatAndProjectTables,
   ensureCoreAndAuthTables,
@@ -228,16 +230,98 @@ export function getHttpDb() {
   return _httpDb;
 }
 
+let _cfDb: ReturnType<typeof drizzle> | null = null;
+let _cfRawSql: postgres.Sql | null = null;
+
 export function resetDbClientsForTests() {
   _rawClient = undefined as unknown as ReturnType<typeof postgres>;
   _db = undefined as unknown as ReturnType<typeof drizzle>;
   _httpSql = undefined;
   _httpDb = undefined;
+  _cfDb = null;
+  _cfRawSql = null;
   _migrationPromise = null;
   _migrationRan = false;
 }
 
+/**
+ * Retourne un client Drizzle natif Cloudflare Workers :
+ * - toutes les requêtes standard (`select`, `insert`, `update`, `delete`,
+ *   `execute`) passent par `drizzle-orm/neon-http` (`fetch()` HTTPS, zéro
+ *   socket TCP, zéro handshake SCRAM-SHA-256) ;
+ * - les appels `.transaction(cb, config)` ouvrent un `Pool` Neon WebSocket
+ *   (`wss://`) isolé à la requête puis le ferment dans `finally`.
+ *
+ * Évite `postgres.js` côté Workers : Turbopack compile le serveur avec la
+ * condition `node` (`postgres/src/index.js`), ce qui échoue sur `workerd`.
+ */
+function getCloudflareDb(): ReturnType<typeof drizzle> {
+  if (_cfDb) {
+    return _cfDb;
+  }
+  const httpDb = getHttpDb();
+  const proxy = new Proxy(httpDb, {
+    get(target, prop, receiver) {
+      if (prop === "transaction") {
+        return async (
+          callback: (tx: unknown) => Promise<unknown>,
+          config?: Parameters<
+            ReturnType<typeof drizzleServerless>["transaction"]
+          >[1]
+        ) => {
+          const rawUrl = resolveDatabaseUrl();
+          if (!rawUrl) {
+            throw new Error(
+              "La variable DATABASE_URL ou POSTGRES_URL est absente. Vérifiez la configuration de l'environnement."
+            );
+          }
+          const pool = new Pool({ connectionString: withPooler(rawUrl) });
+          try {
+            const wsDb = drizzleServerless(pool);
+            return await wsDb.transaction(
+              callback as Parameters<typeof wsDb.transaction>[0],
+              config
+            );
+          } finally {
+            await pool.end().catch(() => undefined);
+          }
+        };
+      }
+      const value = Reflect.get(target, prop, receiver);
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+  _cfDb = proxy as unknown as ReturnType<typeof drizzle>;
+  return _cfDb;
+}
+
+/**
+ * Retourne le client SQL brut sur Cloudflare Workers, adossé à `getHttpSql()`
+ * (`@neondatabase/serverless` HTTPS) avec compatibilité `.unsafe(sql, params)`.
+ */
+function getCloudflareRawClient(): postgres.Sql {
+  if (_cfRawSql) {
+    return _cfRawSql;
+  }
+  const httpSql = getHttpSql();
+  const proxy = new Proxy(httpSql, {
+    get(target, prop, receiver) {
+      if (prop === "unsafe") {
+        return (query: string, params?: unknown[]) =>
+          target.query(query, params);
+      }
+      const value = Reflect.get(target, prop, receiver);
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+  _cfRawSql = proxy as unknown as postgres.Sql;
+  return _cfRawSql;
+}
+
 export function getDb() {
+  if (isCloudflareRuntime()) {
+    return getCloudflareDb();
+  }
   if (!_db) {
     initDb();
   }
@@ -250,6 +334,9 @@ export function getDb() {
 // Client Postgres brut, pour les modules voisins (lib/db/users.ts) qui ont
 // besoin de SQL paramétré direct. Toujours appeler après dbReady().
 export function getRawClient() {
+  if (isCloudflareRuntime()) {
+    return getCloudflareRawClient();
+  }
   return _rawClient;
 }
 
@@ -257,6 +344,9 @@ export function getRawClient() {
 // modules de requêtes voisins (agent-queries.ts), qui doivent bénéficier du
 // même init paresseux et de la même attente des migrations de types.
 export async function dbReady() {
+  if (isCloudflareRuntime()) {
+    return getCloudflareDb();
+  }
   if (!_db) {
     initDb();
   }

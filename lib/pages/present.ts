@@ -1,5 +1,11 @@
 import type { PageMessage, PageProposal } from "@/lib/db/schema";
 import { isPageAuthor } from "@/lib/pages/identity";
+import {
+  canDeletePage,
+  canEditPage,
+  canManagePageShare,
+  type PageRole,
+} from "@/lib/pages/permissions";
 import { countWords, pageExcerpt } from "@/lib/pages/text";
 import type {
   PageDetail,
@@ -29,13 +35,25 @@ export function presentSummary(
     wordCount?: number;
   },
   viewer: { email?: string | null; userId: string },
-  extras?: { canDetach?: boolean; projectName?: string | null }
+  extras?: {
+    canDetach?: boolean;
+    pageRole?: PageRole;
+    projectName?: string | null;
+  }
 ): PageSummary {
+  const effectiveRole: PageRole =
+    extras?.pageRole ??
+    (isPageAuthor(row.userId, viewer.userId, viewer.email)
+      ? "author"
+      : "viewer");
   return {
+    canDelete: canDeletePage(effectiveRole),
     canDetach: extras?.canDetach ?? false,
-    canEdit: isPageAuthor(row.userId, viewer.userId, viewer.email),
+    canEdit: canEditPage(effectiveRole),
+    canShare: canManagePageShare(effectiveRole),
     excerpt: pageExcerpt(row.contentPreview ?? ""),
     id: row.id,
+    pageRole: effectiveRole,
     projectId: row.projectId,
     projectName: extras?.projectName ?? row.projectName ?? null,
     revision: row.revision,
@@ -127,14 +145,14 @@ export function presentDetail(params: {
   projectId: string | null;
   projectName: string | null;
   revision: number;
-  role: "author" | "viewer";
+  role: PageRole;
   title: string;
   updatedAt: Date | string;
   userId: string;
   viewer: { email?: string | null; userId: string };
   wordCount?: number;
 }): PageDetail {
-  const author = params.role === "author";
+  const canEdit = canEditPage(params.role);
   const summary = presentSummary(
     {
       contentPreview: params.content,
@@ -148,16 +166,20 @@ export function presentDetail(params: {
       wordCount: params.wordCount,
     },
     params.viewer,
-    { canDetach: params.canDetach, projectName: params.projectName }
+    {
+      canDetach: params.canDetach,
+      pageRole: params.role,
+      projectName: params.projectName,
+    }
   );
   return {
     ...summary,
     content: params.content,
     createdAt: iso(params.createdAt),
-    customPrompt: author ? params.customPrompt : null,
-    messages: author ? presentMessages(params.messages) : [],
-    modelId: author ? params.modelId : null,
-    pendingProposals: author ? presentProposals(params.pending) : [],
+    customPrompt: canEdit ? params.customPrompt : null,
+    messages: canEdit ? presentMessages(params.messages) : [],
+    modelId: canEdit ? params.modelId : null,
+    pendingProposals: canEdit ? presentProposals(params.pending) : [],
     wordCount: params.wordCount ?? countWords(params.content),
   };
 }

@@ -7,7 +7,7 @@
  */
 
 export type SearchType =
-  "page" | "news" | "model" | "project" | "download" | "changelog";
+  "page" | "news" | "doc" | "model" | "project" | "download" | "changelog";
 
 export type SearchEntry = {
   type: SearchType;
@@ -23,6 +23,7 @@ export type SearchEntry = {
 
 export const SEARCH_TYPE_LABELS: Record<SearchType, string> = {
   changelog: "Notes de version",
+  doc: "Documentation",
   download: "Téléchargements",
   model: "Modèles",
   news: "Actualités",
@@ -35,6 +36,7 @@ export const SEARCH_TYPE_ORDER: SearchType[] = [
   "page",
   "model",
   "news",
+  "doc",
   "project",
   "download",
   "changelog",

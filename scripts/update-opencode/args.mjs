@@ -58,7 +58,7 @@ function readPositiveInteger(value, option) {
 export function parseCliArgs(argv) {
   const opts = {
     appDir: DEFAULT_APP_DIR,
-    allowDirty: false,
+    allowDirty: true,
     baseSource: "",
     baseTag: "",
     branch: "",
@@ -103,6 +103,11 @@ export function parseCliArgs(argv) {
       i += 1;
       continue;
     }
+    if (arg === "--require-clean" || arg === "--no-allow-dirty") {
+      opts.allowDirty = false;
+      i += 1;
+      continue;
+    }
     if (arg === "--interactive") {
       opts.interactive = true;
       i += 1;
@@ -125,6 +130,11 @@ export function parseCliArgs(argv) {
     }
     if (arg === "--checks") {
       opts.checks = true;
+      i += 1;
+      continue;
+    }
+    if (arg === "--skip-checks") {
+      opts.checks = false;
       i += 1;
       continue;
     }
@@ -225,8 +235,9 @@ export function formatHelp() {
     "  --base-source <url>      Source de la version de départ.",
     "  --branch <nom>           Branche cible (défaut : chore/mai-upstream-<version>, créée si l'arbre est propre).",
     "  --no-branch              Ne pas créer ni changer de branche.",
-    "  --allow-dirty            Utiliser l'arbre de travail comme « moi ». Ne stash jamais.",
-    "  --dry-run                Simule sans modifier le dépôt (recommandé depuis canary).",
+    "  --allow-dirty            Autorise l'écriture sur un arbre sale (actif par défaut, crée une sauvegarde).",
+    "  --require-clean          Refuse l'écriture si l'arbre cible contient des modifications locales.",
+    "  --dry-run                Simule sans modifier le dépôt.",
     "  --json                   Sortie JSON structurée pour la CI.",
     "  --report-file <chemin>   Écrit le rapport JSON dans un fichier.",
     "  --choose <choix>         ours|theirs|both pour tous les conflits.",
@@ -235,6 +246,7 @@ export function formatHelp() {
     "  --no-interactive         Aucun prompt : choisit la dernière version stable et échoue sur conflit non résolu.",
     "  --diff-lines <n>         Nombre de lignes de diff affichées (défaut : 400).",
     "  --checks                 Lance pnpm --dir apps/code run typecheck après écriture (désactivé par défaut).",
+    "  --skip-checks            Ignore le typecheck final (comportement par défaut).",
     "  --install                Lance pnpm install si package.json change (désactivé par défaut).",
     "  --stage                  git add des fichiers écrits, sans commit.",
     "  --no-commit              Accepté et toujours vrai : le script ne commit jamais.",

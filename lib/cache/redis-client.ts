@@ -1,12 +1,22 @@
-import { createClient } from "redis";
+import type { createClient as createRedisClient } from "redis";
 import { sanitizeConnectionString } from "@/lib/db/connection-string";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
 const REDIS_CONNECT_TIMEOUT_MS = 2500;
 const REDIS_FAILURE_COOLDOWN_MS = 30_000;
 
 const TLS_REQUIRED_HOST_SUFFIXES = [".upstash.io", ".kv.vercel-storage.com"];
 
-function buildRedisClient(url: string) {
+export type AppRedisClient = ReturnType<typeof createRedisClient>;
+
+/**
+ * Charge le pilote `redis` de façon paresseuse : `proxy.ts` importe ce module
+ * via `maintenance-service.ts`, et charger `@redis/*` au niveau global coûtait
+ * du temps CPU au démarrage à froid (et sur Cloudflare Workers, où Redis TCP
+ * est désactivé).
+ */
+async function buildRedisClient(url: string): Promise<AppRedisClient> {
+  const { createClient } = await import("redis");
   return createClient({
     socket: {
       connectTimeout: REDIS_CONNECT_TIMEOUT_MS,
@@ -15,8 +25,6 @@ function buildRedisClient(url: string) {
     url,
   });
 }
-
-export type AppRedisClient = ReturnType<typeof buildRedisClient>;
 
 let sharedClient: AppRedisClient | null = null;
 let sharedUrl: string | null = null;
@@ -97,6 +105,11 @@ export function resolveRedisUrl(
  * Ne rejette jamais.
  */
 export async function getRedisClient(): Promise<AppRedisClient | null> {
+  // Sur Cloudflare Workers, une connexion TCP globale ne peut pas survivre
+  // entre requêtes isolées : on bascule sur les replis sans Redis.
+  if (isCloudflareRuntime()) {
+    return null;
+  }
   const url = resolveRedisUrl();
   if (!url) {
     return null;
@@ -116,7 +129,7 @@ export async function getRedisClient(): Promise<AppRedisClient | null> {
 
   sharedUrl = url;
   connectPromise = (async () => {
-    const client = buildRedisClient(url);
+    const client = await buildRedisClient(url);
     let connecting = true;
     client.on("error", (error) => {
       if (sharedClient === client) {
@@ -155,11 +168,14 @@ export async function getRedisClient(): Promise<AppRedisClient | null> {
  * L'appelant est responsable de sa fermeture (`quit()`/`disconnect()`).
  */
 export async function createRedisSubscriberClient(): Promise<AppRedisClient | null> {
+  if (isCloudflareRuntime()) {
+    return null;
+  }
   const url = resolveRedisUrl();
   if (!url || shouldSkipForCooldown(url)) {
     return null;
   }
-  const sub = buildRedisClient(url);
+  const sub = await buildRedisClient(url);
   let connecting = true;
   sub.on("error", (error) => {
     if (!connecting) {
@@ -200,6 +216,9 @@ let subscriberPromise: Promise<AppRedisClient | null> | null = null;
 const channelListeners = new Map<string, Set<(message: string) => void>>();
 
 export async function getSharedRedisSubscriber(): Promise<AppRedisClient | null> {
+  if (isCloudflareRuntime()) {
+    return null;
+  }
   const url = resolveRedisUrl();
   if (!url || shouldSkipForCooldown(url)) {
     return null;

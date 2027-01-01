@@ -29,18 +29,30 @@ import { SITE_API_ROUTES } from "@/lib/site/api-routes";
 
 type Etat = "chargement" | "inconnu" | "prêt";
 
-export function StatusWidget() {
+export function StatusWidget({ inline = false }: { inline?: boolean }) {
   const [status, setStatus] = useState<SupportStatusPayload | null>(null);
   const [etat, setEtat] = useState<Etat>("chargement");
   const [bannerOpen, setBannerOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   useEffect(() => {
+    if (inline) return;
     const handler = (e: Event) => {
       setBannerOpen((e as CustomEvent<{ open: boolean }>).detail.open);
     };
+    const onAssistantToggle = (e: Event) => {
+      setAssistantOpen((e as CustomEvent<{ open: boolean }>).detail.open);
+    };
     window.addEventListener("mai:cookie-banner", handler);
-    return () => window.removeEventListener("mai:cookie-banner", handler);
-  }, []);
+    window.addEventListener("mai:site-assistant-toggle", onAssistantToggle);
+    return () => {
+      window.removeEventListener("mai:cookie-banner", handler);
+      window.removeEventListener(
+        "mai:site-assistant-toggle",
+        onAssistantToggle
+      );
+    };
+  }, [inline]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -73,18 +85,19 @@ export function StatusWidget() {
     return () => controller.abort();
   }, []);
 
-  // Évite le chevauchement avec le bandeau cookies (pleine largeur, en bas)
-  if (bannerOpen) return null;
+  // Évite le chevauchement avec le bandeau cookies et mAI Assistant en mode flottant uniquement
+  if (!inline && (bannerOpen || assistantOpen)) return null;
+
+  const containerClass = inline
+    ? "inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5"
+    : "fixed left-4 bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] z-30 flex items-center gap-2 max-w-[calc(100vw-6rem)] bg-white border border-zinc-200 shadow-sm rounded-full px-3 py-1.5";
 
   if (etat === "chargement") {
     return (
-      <span
-        className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] z-50 flex items-center gap-2 max-w-[calc(100vw-2rem)] bg-white/90 backdrop-blur-md border border-slate-200/60 shadow-lg rounded-full px-3 py-1.5"
-        role="status"
-      >
-        <span className="shrink-0 w-2 h-2 rounded-full bg-slate-300 animate-pulse" />
-        <span className="text-xs font-bold text-slate-500 truncate">
-          Vérification de l'état…
+      <span className={containerClass} role="status">
+        <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-zinc-300" />
+        <span className="truncate text-xs font-medium text-zinc-600">
+          Vérification de l&apos;état…
         </span>
       </span>
     );
@@ -94,9 +107,6 @@ export function StatusWidget() {
     etat === "inconnu" || !status
       ? STATUS_PRESENTATION.UNKNOWN
       : STATUS_PRESENTATION[status.page.status];
-  // Une réponse servie depuis le cache après une indisponibilité, ou un repli,
-  // n'est pas un état frais : le titre le dit à l'utilisateur, qui peut ouvrir
-  // la page de statut pour vérifier la source.
   const titre = status
     ? status.stale || status.source !== "instatus"
       ? `${presentation.description} Dernière observation connue : ${status.updatedAt}.`
@@ -105,7 +115,7 @@ export function StatusWidget() {
 
   return (
     <Link
-      className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] z-50 flex items-center gap-2 max-w-[calc(100vw-2rem)] bg-white/90 backdrop-blur-md border border-slate-200/60 shadow-lg rounded-full px-3 py-1.5 hover:scale-105 transition-transform duration-200"
+      className={`${containerClass} transition-colors hover:border-zinc-400`}
       href="https://mai.instatus.com/"
       rel="noopener noreferrer"
       target="_blank"
@@ -113,9 +123,9 @@ export function StatusWidget() {
     >
       <span
         aria-hidden="true"
-        className={`shrink-0 w-2 h-2 rounded-full ${presentation.dot}`}
+        className={`h-2 w-2 shrink-0 rounded-full ${presentation.dot}`}
       />
-      <span className={`text-xs font-bold truncate ${presentation.text}`}>
+      <span className={`truncate text-xs font-medium ${presentation.text}`}>
         {presentation.label}
       </span>
     </Link>

@@ -6,10 +6,11 @@ import {
   PlusIcon,
   SearchIcon,
   Trash2Icon,
+  UsersIcon,
 } from "@mdevs/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { PageBackButton } from "@/components/chat/page-back-button";
@@ -18,12 +19,35 @@ import type { PageListResponse } from "@/lib/pages/types";
 import { confirmInApp } from "@/lib/ui/app-dialog";
 import { cn, fetcher } from "@/lib/utils";
 
-export function PagesList() {
+export function PagesList({
+  autoCreate = false,
+  embedded = false,
+  initialProjectFilter = "all",
+  initialQuery = "",
+  onAutoCreateHandled,
+}: {
+  autoCreate?: boolean;
+  embedded?: boolean;
+  initialProjectFilter?: string;
+  initialQuery?: string;
+  onAutoCreateHandled?: () => void;
+} = {}) {
   const router = useRouter();
   const { projects } = useProjects();
-  const [query, setQuery] = useState("");
-  const [projectFilter, setProjectFilter] = useState<string>("all");
+  const [query, setQuery] = useState(initialQuery);
+  const [projectFilter, setProjectFilter] =
+    useState<string>(initialProjectFilter);
   const [creating, setCreating] = useState(false);
+  const autoCreateFiredRef = useRef(false);
+
+  useEffect(() => {
+    setProjectFilter(initialProjectFilter);
+  }, [initialProjectFilter]);
+
+  useEffect(() => {
+    setQuery(initialQuery);
+  }, [initialQuery]);
+
   const key = useMemo(() => {
     const params = new URLSearchParams();
     if (query.trim()) {
@@ -65,6 +89,15 @@ export function PagesList() {
     }
   }
 
+  useEffect(() => {
+    if (!autoCreate || autoCreateFiredRef.current || creating) {
+      return;
+    }
+    autoCreateFiredRef.current = true;
+    onAutoCreateHandled?.();
+    void create();
+  });
+
   async function duplicate(id: string) {
     const response = await fetch("/api/pages", {
       body: JSON.stringify({ duplicateOf: id }),
@@ -95,7 +128,7 @@ export function PagesList() {
 
   const limitLabel =
     data?.limit === null || data?.limit === undefined
-      ? `${data?.used ?? 0} pages`
+      ? `${data?.used ?? 0} page(s)`
       : `${data.used} / ${data.limit} pages`;
   const atLimit =
     data?.limit !== null &&
@@ -103,24 +136,22 @@ export function PagesList() {
     data.used >= data.limit;
 
   return (
-    <div className="flex h-full flex-col overflow-y-auto bg-background">
-      <div className="border-b border-border/40 px-6 py-6 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-start gap-3">
-            <PageBackButton />
-            <div>
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <FileTextIcon className="size-5" />
-                </span>
-                <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
-                  Pages
-                </h1>
-              </div>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Rédigez en Markdown, exportez, et faites éditer par mAI.
-              </p>
-            </div>
+    <div
+      className={
+        embedded
+          ? "flex flex-col gap-4"
+          : "flex h-full flex-col overflow-y-auto bg-background"
+      }
+    >
+      {embedded ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span>{limitLabel}</span>
+            <span>·</span>
+            <span>
+              Les pages rattachées à un projet sont intégrées automatiquement à
+              ses instructions IA.
+            </span>
           </div>
           <button
             className="chip"
@@ -132,16 +163,53 @@ export function PagesList() {
             <PlusIcon className="size-3.5" /> Nouvelle page
           </button>
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">{limitLabel}</p>
-      </div>
-      <div className="flex flex-col gap-3 px-6 py-4 sm:px-8">
+      ) : (
+        <div className="border-b border-border/40 px-6 py-6 sm:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <PageBackButton />
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <FileTextIcon className="size-5" />
+                  </span>
+                  <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
+                    Pages
+                  </h1>
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Rédigez en Markdown, exportez, et faites éditer par mAI.
+                </p>
+              </div>
+            </div>
+            <button
+              className="chip"
+              data-active="true"
+              disabled={creating || atLimit}
+              onClick={() => void create()}
+              type="button"
+            >
+              <PlusIcon className="size-3.5" /> Nouvelle page
+            </button>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">{limitLabel}</p>
+        </div>
+      )}
+
+      <div
+        className={
+          embedded
+            ? "flex flex-col gap-3"
+            : "flex flex-col gap-3 px-6 py-4 sm:px-8"
+        }
+      >
         <div className="relative max-w-md">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             aria-label="Rechercher une page"
             className="field-input h-9 w-full pr-3 pl-8 text-sm"
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Rechercher une page"
+            placeholder="Rechercher une page…"
             value={query}
           />
         </div>
@@ -160,7 +228,7 @@ export function PagesList() {
             onClick={() => setProjectFilter("none")}
             type="button"
           >
-            Sans projet
+            Hors projet
           </button>
           {projects.map((project) => (
             <button
@@ -184,14 +252,22 @@ export function PagesList() {
         ) : null}
         {!isLoading && data && data.pages.length === 0 ? (
           <div className="surface-card text-sm text-muted-foreground">
-            Aucune page pour l'instant. Créez-en une pour commencer.
+            Aucune page pour l&apos;instant. Créez-en une pour commencer (dans
+            un projet ou hors projet).
           </div>
         ) : null}
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data?.pages.map((item) => (
             <li className="surface-card flex flex-col gap-2" key={item.id}>
               <Link className="min-w-0" href={`/pages/${item.id}`}>
-                <h2 className="truncate font-medium">{item.title}</h2>
+                <div className="flex items-center gap-1.5">
+                  <h2 className="truncate font-medium">{item.title}</h2>
+                  {item.pageRole === "editor" ? (
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-info/10 px-1.5 py-0.5 text-[10px] font-medium text-info">
+                      <UsersIcon className="size-2.5" /> Collaboratif
+                    </span>
+                  ) : null}
+                </div>
                 <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                   {item.excerpt || "Page vide"}
                 </p>
@@ -203,13 +279,13 @@ export function PagesList() {
                   : "Page vide"}
               </p>
               <div className="mt-auto flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span>
-                  {item.projectName ?? "Sans projet"} ·{" "}
+                <span className="truncate">
+                  {item.projectName ?? "Hors projet"} ·{" "}
                   {new Date(item.updatedAt).toLocaleDateString("fr-FR")}
                   {item.canEdit ? "" : " · lecture seule"}
                 </span>
-                {item.canEdit ? (
-                  <span className="flex gap-1">
+                {item.canDelete ? (
+                  <span className="flex shrink-0 gap-1">
                     <button
                       className={cn("chip")}
                       onClick={() => void duplicate(item.id)}
@@ -218,6 +294,7 @@ export function PagesList() {
                       Dupliquer
                     </button>
                     <button
+                      aria-label={`Supprimer ${item.title}`}
                       className="chip"
                       onClick={() => void remove(item.id)}
                       type="button"

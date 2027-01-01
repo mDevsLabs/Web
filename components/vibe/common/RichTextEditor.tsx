@@ -6,25 +6,6 @@
  * ============================================================================
  */
 
-import {
-  BoldIcon as Bold,
-  BracesIcon as Braces,
-  CheckIcon as Check,
-  CodeIcon as Code,
-  CornerDownLeftIcon as CornerDownLeft,
-  HighlighterIcon as Highlighter,
-  ItalicIcon as Italic,
-  Link2Icon as Link2,
-  ListIcon as List,
-  ListOrderedIcon as ListOrdered,
-  PaletteIcon as Palette,
-  QuoteIcon as Quote,
-  SigmaIcon as Sigma,
-  StrikethroughIcon as Strikethrough,
-  UnderlineIcon,
-  XIcon as X,
-} from "@mdevs/icons";
-
 import type React from "react";
 
 import {
@@ -34,72 +15,24 @@ import {
   useRef,
   useState,
 } from "react";
-import { VIBE_COLORS } from "@/components/vibe/common/richMarkdown";
+import {
+  escapeAttr,
+  type LinkDraft,
+  type RichTextEditorHandle,
+  type RichTextEditorProps,
+  RichTextLinkPopover,
+  URL_RE,
+} from "@/components/vibe/common/RichTextEditorParts";
+import {
+  type RichTextActiveStates,
+  RichTextEditorToolbar,
+} from "@/components/vibe/common/RichTextEditorToolbar";
 import { prepareEditorHtml } from "@/components/vibe/common/richSanitizer";
 import { tryApplyInlineMarkdown } from "@/components/vibe/common/richTextUtils";
-import {
-  MentionAutocomplete,
-  type MentionBook,
-  type MentionUser,
-} from "@/components/vibe/feed/MentionAutocomplete";
-import { ApiService } from "@/lib/vibe/services/api";
+import { useRichTextMentions } from "@/components/vibe/common/useRichTextMentions";
+import { MentionAutocomplete } from "@/components/vibe/feed/MentionAutocomplete";
 
-export interface RichTextEditorHandle {
-  clear: () => void;
-  focus: () => void;
-  getHTML: () => string;
-  getText: () => string;
-  /** Insertion de HTML (références de Livres, cartes) à la position du curseur ou en fin. */
-  insertHtml: (html: string) => void;
-  /** Insertion de texte (dictée vocale) à la position du curseur ou en fin. */
-  insertText: (text: string) => void;
-  isEmpty: () => boolean;
-  setHTML: (html: string) => void;
-}
-
-interface RichTextEditorProps {
-  className?: string;
-  /** Mode compact (commentaires) : barre d'outils resserrée, hauteur réduite. */
-  compact?: boolean;
-  disabled?: boolean;
-  /** Mode étendu (modal) : remplit toute la hauteur disponible */
-  fillHeight?: boolean;
-  /** HTML initial (lu au montage uniquement). */
-  initialHTML?: string;
-  /** Cap de caractères (texte brut) : bloque la frappe et tronque le collage au-delà. */
-  maxChars?: number;
-  onChange?: (html: string, text: string) => void;
-  placeholder?: string;
-}
-
-interface LinkDraft {
-  lockedUrl: boolean;
-  text: string;
-  /** URL verrouillée (collée) ou saisie manuellement. */
-  url: string;
-}
-
-const URL_RE = /^https?:\/\/[^\s<>"']+$/i;
-
-const escapeAttr = (v: string) =>
-  v
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-
-/** Teintes des pastilles de la palette (miroir des classes .vibe-color-*). */
-const COLOR_SWATCHES: Record<string, string> = {
-  ambre: "#eab308",
-  bleu: "#3b82f6",
-  emeraude: "#10b981",
-  gris: "#71717a",
-  orange: "#f97316",
-  rose: "#ec4899",
-  rouge: "#ef4444",
-  vert: "#22c55e",
-  violet: "#8b5cf6",
-};
+export type { RichTextEditorHandle };
 
 /**
  * React 19 : `ref` est une prop comme une autre, `forwardRef` est déprécié.
@@ -121,14 +54,7 @@ export function RichTextEditor({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const savedRangeRef = useRef<Range | null>(null);
   const [_isEmpty, setIsEmpty] = useState(true);
-  const [activeStates, setActiveStates] = useState<{
-    bold: boolean;
-    italic: boolean;
-    underline: boolean;
-    strikeThrough: boolean;
-    mark: boolean;
-    color: string | null;
-  }>({
+  const [activeStates, setActiveStates] = useState<RichTextActiveStates>({
     bold: false,
     color: null,
     italic: false,
@@ -138,77 +64,6 @@ export function RichTextEditor({
   });
   const [linkDraft, setLinkDraft] = useState<LinkDraft | null>(null);
   const linkTextInputRef = useRef<HTMLInputElement>(null);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const paletteRef = useRef<HTMLSpanElement>(null);
-
-  // ── Autocomplete de mentions « @ » (posts & commentaires) ────────────
-  // Même mécanique que ToolAutocomplete pour les outils mAI : détection du
-  // dernier mot tapé, popover de comptes (avatar + nom + @username),
-  // navigation clavier, insertion « @username » remplaçant le token.
-  const [mention, setMention] = useState<{ query: string } | null>(null);
-  const [mentionUsers, setMentionUsers] = useState<MentionUser[]>([]);
-  const [mentionBooks, setMentionBooks] = useState<MentionBook[]>([]);
-  const [mentionIndex, setMentionIndex] = useState(0);
-  const mentionRangeRef = useRef<Range | null>(null);
-
-  const closeMention = useCallback(() => {
-    setMention(null);
-    setMentionUsers([]);
-    setMentionBooks([]);
-    setMentionIndex(0);
-  }, []);
-
-  const detectMention = useCallback(() => {
-    const sel = window.getSelection();
-    const el = editorRef.current;
-    if (
-      !sel?.isCollapsed ||
-      !el?.contains(sel.anchorNode) ||
-      sel.anchorNode?.nodeType !== Node.TEXT_NODE
-    ) {
-      closeMention();
-      return;
-    }
-    const before =
-      (sel.anchorNode as Text).textContent?.slice(0, sel.anchorOffset) || "";
-    const lastWord = before.split(/\s+/).pop() || "";
-    if (/^@[a-zA-Z0-9_]{0,30}$/.test(lastWord)) {
-      mentionRangeRef.current = sel.getRangeAt(0).cloneRange();
-      setMention((prev) =>
-        prev?.query === lastWord ? prev : { query: lastWord }
-      );
-      setMentionIndex(0);
-    } else {
-      closeMention();
-    }
-  }, [closeMention]);
-
-  const mentionQuery = mention ? mention.query.slice(1) : "";
-
-  useEffect(() => {
-    if (!mention || mentionQuery.length < 1) {
-      setMentionUsers([]);
-      setMentionBooks([]);
-      return;
-    }
-    let cancelled = false;
-    const timer = setTimeout(async () => {
-      // Recherche parallèle : comptes Vibe + Livres publics (dès 2 caractères)
-      const [usersRes, booksRes] = await Promise.all([
-        ApiService.searchUsers(mentionQuery).catch(() => null),
-        mentionQuery.length >= 2
-          ? ApiService.searchPublicBooks(mentionQuery).catch(() => null)
-          : Promise.resolve(null),
-      ]);
-      if (cancelled) return;
-      setMentionUsers((usersRes?.users || []).slice(0, 6));
-      setMentionBooks(((booksRes as any)?.books || []).slice(0, 4));
-    }, 250);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [mentionQuery, mention]);
 
   // ── Utilitaires internes ────────────────────────────────────────────
 
@@ -229,6 +84,18 @@ export function RichTextEditor({
     onChange?.(el.innerHTML, el.textContent || "");
   }, [onChange, syncEmptyState]);
 
+  const {
+    closeMention,
+    detectMention,
+    handleMentionKeyDown,
+    mention,
+    mentionBooks,
+    mentionIndex,
+    mentionUsers,
+    selectBookMention,
+    selectMention,
+  } = useRichTextMentions({ editorRef, emitChange });
+
   // Cap de caractères (texte brut) : refuse les insertions au-delà de maxChars
   useEffect(() => {
     const el = editorRef.current;
@@ -241,90 +108,6 @@ export function RichTextEditor({
     el.addEventListener("beforeinput", onBeforeInput);
     return () => el.removeEventListener("beforeinput", onBeforeInput);
   }, [maxChars]);
-
-  const selectMention = useCallback(
-    (user: MentionUser) => {
-      const el = editorRef.current;
-      const range = mentionRangeRef.current;
-      if (!el || !range) {
-        closeMention();
-        return;
-      }
-      const sel = window.getSelection();
-      sel?.removeAllRanges();
-      sel?.addRange(range);
-      el.focus();
-      document.execCommand("insertText", false, `@${user.username} `);
-      emitChange();
-      closeMention();
-    },
-    [closeMention, emitChange]
-  );
-
-  /** Ancre de référence de Livre (@livre) insérée dans le contenu. */
-  const bookAnchorHtml = useCallback((book: MentionBook) => {
-    const safeTitle = String(book.title || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-    return `<a data-book-id="${book.id}" href="/books/${book.id}" class="rich-link">@${safeTitle}</a>&nbsp;`;
-  }, []);
-
-  const selectBookMention = useCallback(
-    (book: MentionBook) => {
-      const el = editorRef.current;
-      const range = mentionRangeRef.current;
-      if (!el || !range) {
-        closeMention();
-        return;
-      }
-      const sel = window.getSelection();
-      sel?.removeAllRanges();
-      sel?.addRange(range);
-      el.focus();
-      document.execCommand("insertHTML", false, bookAnchorHtml(book));
-      emitChange();
-      closeMention();
-    },
-    [bookAnchorHtml, closeMention, emitChange]
-  );
-
-  const handleMentionKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      const total = mentionUsers.length + mentionBooks.length;
-      if (!mention || total === 0) return;
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setMentionIndex((i) => (i + 1) % total);
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setMentionIndex((i) => (i - 1 + total) % total);
-      } else if (e.key === "Enter" || e.key === "Tab") {
-        e.preventDefault();
-        if (mentionIndex < mentionUsers.length) {
-          const user = mentionUsers[mentionIndex];
-          if (user) selectMention(user);
-        } else {
-          const book = mentionBooks[mentionIndex - mentionUsers.length];
-          if (book) selectBookMention(book);
-        }
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        closeMention();
-      }
-    },
-    [
-      mention,
-      mentionUsers,
-      mentionBooks,
-      mentionIndex,
-      selectMention,
-      selectBookMention,
-      closeMention,
-    ]
-  );
 
   const focusEditor = useCallback(() => {
     editorRef.current?.focus();
@@ -637,21 +420,6 @@ export function RichTextEditor({
     emitChange();
   }, [emitChange]);
 
-  // Ferme la palette de couleurs au clic extérieur
-  useEffect(() => {
-    if (!paletteOpen) return;
-    const onMouseDown = (e: MouseEvent) => {
-      if (
-        paletteRef.current &&
-        !paletteRef.current.contains(e.target as Node)
-      ) {
-        setPaletteOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onMouseDown);
-    return () => document.removeEventListener("mousedown", onMouseDown);
-  }, [paletteOpen]);
-
   // ── Synchronisation de la sélection avec la barre d'outils ─────────
   const handleSelectionUpdate = useCallback(() => {
     readActiveStates();
@@ -870,29 +638,6 @@ export function RichTextEditor({
     detectMention();
   }, [applyBlockMarkdown, applyInlineMarkdown, emitChange, detectMention]);
 
-  const toolbarBtn = (
-    icon: React.ReactNode,
-    title: string,
-    onClick: () => void,
-    active?: boolean
-  ) => (
-    <button
-      className={`p-1.5 rounded-lg transition-colors ${
-        active
-          ? "bg-zinc-900 text-white vibe-dark:bg-zinc-100 vibe-dark:text-black shadow-sm"
-          : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 vibe-dark:text-zinc-400 vibe-dark:hover:text-white vibe-dark:hover:bg-zinc-800"
-      }`}
-      disabled={disabled}
-      key={title}
-      onClick={onClick}
-      onMouseDown={(e) => e.preventDefault()}
-      title={title}
-      type="button"
-    >
-      {icon}
-    </button>
-  );
-
   return (
     <div
       className={`relative ${fillHeight ? "flex-1 flex flex-col min-h-0" : ""} ${className}`}
@@ -909,127 +654,18 @@ export function RichTextEditor({
       ref={wrapperRef}
     >
       {/* Barre d'outils principale */}
-      <div className="flex items-center gap-0.5 flex-wrap pb-1.5 border-b border-zinc-200 vibe-dark:border-zinc-800 mb-1 shrink-0">
-        {toolbarBtn(
-          <Bold className="w-3.5 h-3.5" />,
-          "Gras (**texte**)",
-          () => exec("bold"),
-          activeStates.bold
-        )}
-        {toolbarBtn(
-          <Italic className="w-3.5 h-3.5" />,
-          "Italique (*texte*)",
-          () => exec("italic"),
-          activeStates.italic
-        )}
-        {toolbarBtn(
-          <UnderlineIcon className="w-3.5 h-3.5" />,
-          "Souligné",
-          () => exec("underline"),
-          activeStates.underline
-        )}
-        {toolbarBtn(
-          <Strikethrough className="w-3.5 h-3.5" />,
-          "Barré (~~texte~~)",
-          () => exec("strikeThrough"),
-          activeStates.strikeThrough
-        )}
-        {!compact && (
-          <>
-            <span className="w-px h-4 bg-zinc-300 vibe-dark:bg-zinc-800 mx-1" />
-            {toolbarBtn(
-              <List className="w-3.5 h-3.5" />,
-              "Liste à puces (- + espace)",
-              () => exec("insertUnorderedList")
-            )}
-            {toolbarBtn(
-              <ListOrdered className="w-3.5 h-3.5" />,
-              "Liste numérotée (1. + espace)",
-              () => exec("insertOrderedList")
-            )}
-            {toolbarBtn(
-              <Quote className="w-3.5 h-3.5" />,
-              "Citation (> + espace)",
-              toggleBlockquote
-            )}
-            {toolbarBtn(
-              <Code className="w-3.5 h-3.5" />,
-              "Code (`texte`)",
-              () => {
-                const sel = window.getSelection();
-                if (sel && !sel.isCollapsed)
-                  exec(
-                    "insertHTML",
-                    `<code>${escapeAttr(sel.toString())}</code>&nbsp;`
-                  );
-              }
-            )}
-          </>
-        )}
-        <span className="w-px h-4 bg-zinc-300 vibe-dark:bg-zinc-800 mx-1" />
-        {toolbarBtn(
-          <Highlighter className="w-3.5 h-3.5" />,
-          "Surligner / retirer le surlignage (==texte==)",
-          () => applyWrapper("mark"),
-          activeStates.mark
-        )}
-        <span className="relative" ref={paletteRef}>
-          {toolbarBtn(
-            <Palette className="w-3.5 h-3.5" />,
-            "Couleur du texte ({rouge}texte{/})",
-            () => setPaletteOpen((open) => !open),
-            paletteOpen || Boolean(activeStates.color)
-          )}
-          {paletteOpen && (
-            <div className="absolute z-40 top-full left-1/2 -translate-x-1/2 mt-1.5 p-2 rounded-2xl bg-white vibe-dark:bg-zinc-950 border border-zinc-200 vibe-dark:border-zinc-700 shadow-2xl flex items-center gap-1.5 animate-fadeIn">
-              {VIBE_COLORS.map((color) => (
-                <button
-                  aria-label={`Couleur ${color}`}
-                  className="w-5 h-5 rounded-full border border-black/10 vibe-dark:border-white/25 hover:scale-110 transition-transform"
-                  key={color}
-                  onClick={() => {
-                    applyWrapper("span", `vibe-color-${color}`);
-                    setPaletteOpen(false);
-                  }}
-                  onMouseDown={(e) => e.preventDefault()}
-                  style={{ backgroundColor: COLOR_SWATCHES[color] }}
-                  title={color}
-                  type="button"
-                />
-              ))}
-              <button
-                aria-label="Retirer la couleur"
-                className="w-5 h-5 rounded-full border border-zinc-300 vibe-dark:border-zinc-600 text-zinc-500 hover:text-black vibe-dark:hover:text-white flex items-center justify-center"
-                onClick={() => {
-                  clearColor();
-                  setPaletteOpen(false);
-                }}
-                onMouseDown={(e) => e.preventDefault()}
-                title="Aucune couleur"
-                type="button"
-              >
-                <X className="w-3 h-3" />
-              </button>
-            </div>
-          )}
-        </span>
-        {toolbarBtn(
-          <Sigma className="w-3.5 h-3.5" />,
-          "Formule mathématique ($…$)",
-          insertFormula
-        )}
-        {!compact &&
-          toolbarBtn(
-            <Braces className="w-3.5 h-3.5" />,
-            "Bloc de code",
-            insertCodeBlock
-          )}
-        {toolbarBtn(
-          <Link2 className="w-3.5 h-3.5" />,
-          "Insérer un lien",
-          openLinkPopover
-        )}
-      </div>{" "}
+      <RichTextEditorToolbar
+        activeStates={activeStates}
+        compact={compact}
+        disabled={disabled}
+        onApplyWrapper={applyWrapper}
+        onClearColor={clearColor}
+        onExec={exec}
+        onInsertCodeBlock={insertCodeBlock}
+        onInsertFormula={insertFormula}
+        onOpenLinkPopover={openLinkPopover}
+        onToggleBlockquote={toggleBlockquote}
+      />{" "}
       {/*
           Éditeur riche contenteditable : la règle a11y voudrait un <textarea>,
           qui ne peut porter ni le gras, ni les liens, ni les mentions que cet
@@ -1075,84 +711,19 @@ export function RichTextEditor({
       )}
       {/* Popover de nommage des liens (collage d'URL ou bouton lien) */}
       {linkDraft && (
-        <div className="absolute z-30 top-0 left-0 right-0 p-3 rounded-2xl bg-white vibe-dark:bg-zinc-950 border border-zinc-200 vibe-dark:border-zinc-700 shadow-2xl animate-fadeIn space-y-2 text-black vibe-dark:text-white">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 vibe-dark:text-zinc-400 flex items-center gap-1.5">
-              <Link2 className="w-3 h-3" />
-              {linkDraft.lockedUrl ? "Coller un lien" : "Insérer un lien"}
-            </span>
-            <button
-              className="p-0.5 rounded-full text-zinc-400 hover:text-black vibe-dark:hover:text-white"
-              onClick={() => setLinkDraft(null)}
-              type="button"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="flex gap-2">
-            <input
-              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-black border border-zinc-200 vibe-dark:border-zinc-800 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 vibe-dark:focus:border-zinc-500"
-              onChange={(e) =>
-                setLinkDraft((d) => (d ? { ...d, text: e.target.value } : d))
-              }
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  confirmLink();
-                }
-              }}
-              placeholder="Nom du lien (ex : ICI)"
-              ref={linkTextInputRef}
-              type="text"
-              value={linkDraft.text}
-            />
-            {!linkDraft.lockedUrl && (
-              <input
-                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-black border border-zinc-200 vibe-dark:border-zinc-800 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 vibe-dark:focus:border-zinc-500 font-mono text-xs"
-                onChange={(e) =>
-                  setLinkDraft((d) => (d ? { ...d, url: e.target.value } : d))
-                }
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    confirmLink();
-                  }
-                }}
-                placeholder="https://…"
-                type="url"
-                value={linkDraft.url}
-              />
-            )}
-            <button
-              className="px-3 py-2 rounded-xl bg-zinc-900 text-white vibe-dark:bg-white vibe-dark:text-black text-xs font-bold hover:bg-zinc-800 vibe-dark:hover:bg-zinc-200 transition-colors flex items-center gap-1 shrink-0"
-              onClick={confirmLink}
-              type="button"
-            >
-              <Check className="w-3.5 h-3.5" />
-              Insérer
-            </button>
-          </div>
-          {linkDraft.lockedUrl && (
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] text-zinc-500 font-mono truncate">
-                {linkDraft.url}
-              </span>
-              <button
-                className="text-[11px] text-zinc-500 hover:text-black vibe-dark:text-zinc-400 vibe-dark:hover:text-white flex items-center gap-1 shrink-0"
-                onClick={() => {
-                  restoreSelection();
-                  document.execCommand("insertText", false, linkDraft.url);
-                  setLinkDraft(null);
-                  emitChange();
-                }}
-                type="button"
-              >
-                <CornerDownLeft className="w-3 h-3" />
-                Coller l'URL telle quelle
-              </button>
-            </div>
-          )}
-        </div>
+        <RichTextLinkPopover
+          linkDraft={linkDraft}
+          linkTextInputRef={linkTextInputRef}
+          onChangeDraft={setLinkDraft}
+          onClose={() => setLinkDraft(null)}
+          onConfirm={confirmLink}
+          onPasteRawUrl={() => {
+            restoreSelection();
+            document.execCommand("insertText", false, linkDraft.url);
+            setLinkDraft(null);
+            emitChange();
+          }}
+        />
       )}
     </div>
   );

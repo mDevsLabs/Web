@@ -14,111 +14,41 @@
 //
 // Per-child interruption uses `v2.session.interrupt(childID)`.
 import type {
-  EventSubscribeOutput,
   MaiCodeClient,
   PermissionRequest,
   SessionMessageAssistantTool,
   SessionMessageInfo,
-  SessionMessageUser,
 } from "@mdevs/mai-client/promise"
 import { Locale } from "../util/locale"
-import { createFragmentReconciler, fragmentRef, type FragmentReconciler } from "./stream-v2.fragment"
-import { toolImageCommits, userImageCommits } from "./stream-v2.image"
-import type {
-  FooterSubagentDetail,
-  FooterSubagentState,
-  FooterSubagentTab,
-  MiniFormRequest,
-  MiniPermissionRequest,
-  StreamCommit,
-} from "./types"
-import { canonicalToolName, normalizeTool, toolOutputText, toolView } from "./tool"
-import { toolDisplayContent } from "../util/tool-display"
-import { isRecord } from "../util/record"
+import { createFragmentReconciler } from "./stream-v2.fragment"
+import type { FooterSubagentDetail, FooterSubagentState } from "./types"
+import { canonicalToolName, normalizeTool } from "./tool"
+import {
+  FALLBACK_LABEL,
+  applyChildMeta,
+  blockerCategory,
+  childSessionID,
+  permissionTool,
+  rebuildChildFrames,
+  record,
+  reduceChildEvent,
+  sourceKey,
+  tab,
+  toolCommit,
+  toolFinalPhase,
+  touchChild,
+  type ChildState,
+  type V2Event,
+} from "./stream-v2.subagent-reducer"
+
+export { toolCommit, toolFinalPhase }
 
 const CHILD_MESSAGE_LIMIT = 80
-const CHILD_FRAME_LIMIT = 80
 const CHILD_EVENT_BUFFER_LIMIT = 64
 const FAMILY_LIST_LIMIT = 100
 const FAMILY_DISCOVERY_CONCURRENCY = 8
 const BLOCKER_RETRY_INITIAL_MS = 50
 const BLOCKER_RETRY_MAX_MS = 2_000
-const FALLBACK_LABEL = "Subagent"
-
-type V2Event = EventSubscribeOutput
-
-export function toolCommit(
-  input: SessionMessageAssistantTool,
-  messageID: string,
-  phase: "start" | "progress" | "final",
-  value?: string,
-  directory?: string,
-  version = 0,
-): StreamCommit {
-  const part = normalizeTool(input)
-  const status = part.state.status
-  const output = status === "streaming" ? "" : toolOutputText(part.name, toolDisplayContent(part.state))
-  const partial = status === "error" && phase === "progress" && value !== undefined
-  const text =
-    status === "running" || partial
-      ? (value ?? (part.name === "subagent" ? "running subagent" : `running ${part.name}`))
-      : status === "completed"
-        ? (value ?? output)
-        : status === "error"
-          ? part.state.error.message
-          : ""
-  return {
-    kind: "tool",
-    source: "tool",
-    text,
-    phase,
-    messageID,
-    partID: `prt_${part.id}${version > 0 ? `:snapshot:${version}` : ""}`,
-    tool: part.name,
-    directory,
-    part,
-    toolState: status === "error" && !partial ? "error" : status === "completed" ? "completed" : "running",
-    toolError: status === "error" && !partial ? part.state.error.message : undefined,
-  }
-}
-
-export function toolFinalPhase(part: SessionMessageAssistantTool) {
-  const tool = normalizeTool(part)
-  if (tool.state.status !== "completed") return "final" as const
-  return toolView(tool.name).output && toolOutputText(tool.name, tool.state.content)
-    ? ("progress" as const)
-    : ("final" as const)
-}
-
-type Frame = {
-  key: string
-  commit: StreamCommit
-}
-
-type ToolTrack = {
-  part: SessionMessageAssistantTool
-}
-
-type ChildState = {
-  sessionID: string
-  label: string
-  description: string
-  status: FooterSubagentTab["status"]
-  title?: string
-  lastUpdatedAt: number
-  frames: Frame[]
-  fragments: FragmentReconciler
-  tools: Map<string, ToolTrack>
-  toolSources: Map<string, SessionMessageAssistantTool>
-  finishedTools: Set<string>
-  permissions: MiniPermissionRequest[]
-  forms: MiniFormRequest[]
-  messageIDs: Set<string>
-  prompts: Map<string, Pick<SessionMessageUser, "text" | "files">>
-  hydrated: boolean
-  detailStale: boolean
-  blockersHydrated: boolean
-}
 
 export type SubagentTrackerInput = {
   sessionID: string
@@ -151,49 +81,6 @@ type DiscoveryJob = {
   signal: AbortSignal
   task: Promise<void>
   resolve: () => void
-}
-
-function record(value: unknown): Record<string, unknown> | undefined {
-  return isRecord(value) ? value : undefined
-}
-
-function text(value: unknown): string | undefined {
-  if (typeof value !== "string") return undefined
-  const next = value.trim()
-  return next || undefined
-}
-
-function sourceKey(messageID: string, id: string) {
-  return `${messageID}\u0000${id}`
-}
-
-function permissionTool(request: PermissionRequest, tools: Map<string, SessionMessageAssistantTool>) {
-  if (request.source?.type !== "tool") return request
-  const tool = tools.get(sourceKey(request.source.messageID, request.source.id))
-  return tool ? { ...request, tool } : request
-}
-
-function blockerCategory(event: V2Event): "permission" | "form" | undefined {
-  if (event.type === "permission.asked" || event.type === "permission.replied") return "permission"
-  if (event.type === "form.created" || event.type === "form.replied" || event.type === "form.cancelled") return "form"
-}
-
-function childSessionID(metadata: Record<string, unknown> | undefined) {
-  const sessionID = text(metadata?.sessionID)
-  if (!sessionID?.startsWith("ses")) return undefined
-  const status = metadata?.status
-  if (status !== "running" && status !== "completed") return undefined
-  return { sessionID, running: status === "running" }
-}
-
-function tab(child: ChildState): FooterSubagentTab {
-  return {
-    sessionID: child.sessionID,
-    label: child.label,
-    description: child.description || child.title || "",
-    status: child.status,
-    title: child.title,
-  }
 }
 
 export function createSubagentTracker(input: SubagentTrackerInput): SubagentTracker {
@@ -257,140 +144,16 @@ export function createSubagentTracker(input: SubagentTrackerInput): SubagentTrac
     return child
   }
 
-  const touch = (child: ChildState, timestamp?: number) => {
-    child.lastUpdatedAt = Math.max(child.lastUpdatedAt, timestamp ?? Date.now())
-  }
+  const touch = touchChild
 
   const notifyDetail = (child: ChildState) => {
     if (child.sessionID === selected) input.emit()
   }
 
-  const setFrame = (child: ChildState, key: string, commit: StreamCommit) => {
-    const index = child.frames.findIndex((item) => item.key === key)
-    if (index === -1) {
-      child.frames.push({ key, commit })
-      if (child.frames.length > CHILD_FRAME_LIMIT) child.frames.splice(0, child.frames.length - CHILD_FRAME_LIMIT)
-      return
-    }
-    child.frames[index] = { key, commit }
-  }
+  const applyMeta = applyChildMeta
 
-  const applyMeta = (child: ChildState, meta: Record<string, unknown> | undefined) => {
-    if (!meta) return
-    const agent = text(meta.agent)
-    if (agent) child.label = Locale.titlecase(agent)
-    const description = text(meta.description)
-    if (description) child.description = description
-  }
-
-  const userFrame = (child: ChildState, messageID: string, prompt: Pick<SessionMessageUser, "text" | "files">) => {
-    if (child.messageIDs.has(messageID)) return false
-    child.messageIDs.add(messageID)
-    if (prompt.text.trim())
-      setFrame(child, `user:${messageID}`, {
-        kind: "user",
-        source: "system",
-        text: prompt.text,
-        phase: "start",
-        messageID,
-      })
-    for (const commit of userImageCommits(messageID, prompt.files))
-      setFrame(child, sourceKey(messageID, commit.partID), commit)
-    return true
-  }
-
-  const childTool = (child: ChildState, item: SessionMessageAssistantTool, messageID: string) => {
-    const part = normalizeTool(item)
-    const key = sourceKey(messageID, part.id)
-    const frame = `tool:${key}`
-    child.toolSources.set(key, part)
-    if (part.state.status === "streaming") {
-      child.tools.set(key, { part })
-      return
-    }
-    const current = child.tools.get(key)
-    const output = toolOutputText(part.name, toolDisplayContent(part.state))
-    if (part.state.status === "running") {
-      const ready = part.name !== "websearch" || typeof part.state.metadata.provider === "string"
-      const awaitingProvider =
-        current?.part.name === "websearch" &&
-        current.part.state.status === "running" &&
-        typeof current.part.state.metadata.provider !== "string"
-      if (ready && (!current || current.part.state.status === "streaming" || awaitingProvider))
-        setFrame(child, frame, toolCommit(part, messageID, "start", undefined, input.directory))
-      if (output) setFrame(child, frame, toolCommit(part, messageID, "progress", output, input.directory))
-      child.tools.set(key, { part })
-      return
-    }
-    child.finishedTools.add(key)
-    child.tools.delete(key)
-    const partial = part.state.status === "error" && output
-    if (partial) setFrame(child, frame, toolCommit(part, messageID, "progress", output, input.directory))
-    setFrame(
-      child,
-      partial ? `${frame}:final` : frame,
-      toolCommit(part, messageID, toolFinalPhase(part), undefined, input.directory),
-    )
-    for (const commit of toolImageCommits(part, messageID)) setFrame(child, sourceKey(messageID, commit.partID), commit)
-  }
-
-  const rebuild = (child: ChildState, messages: SessionMessageInfo[]) => {
-    child.frames = []
-    child.fragments.clear()
-    child.finishedTools.clear()
-    child.toolSources.clear()
-    child.messageIDs.clear()
-    for (const message of messages) {
-      if (message.type === "user") {
-        child.prompts.delete(message.id)
-        userFrame(child, message.id, message)
-        continue
-      }
-      if (message.type !== "assistant") continue
-      child.messageIDs.add(message.id)
-      let textOrdinal = 0
-      let reasoningOrdinal = 0
-      for (const item of message.content) {
-        if (item.type === "text") {
-          const fragment = fragmentRef(message.id, "text", textOrdinal++)
-          const update = child.fragments.project(fragment, item.text, true)
-          setFrame(child, update.key, {
-            kind: "assistant",
-            source: "assistant",
-            text: item.text,
-            phase: "progress",
-            messageID: message.id,
-            partID: fragment.partID,
-          })
-          continue
-        }
-        if (item.type === "reasoning") {
-          const fragment = fragmentRef(message.id, "reasoning", reasoningOrdinal++)
-          const update = child.fragments.project(fragment, item.text, true)
-          if (input.thinking)
-            setFrame(child, update.key, {
-              kind: "reasoning",
-              source: "reasoning",
-              text: `Thinking: ${item.text}`,
-              phase: "progress",
-              messageID: message.id,
-              partID: fragment.partID,
-            })
-          continue
-        }
-        childTool(child, item, message.id)
-      }
-      if (message.error) {
-        setFrame(child, `error:${message.id}`, {
-          kind: "error",
-          source: "system",
-          text: message.error.message,
-          phase: "start",
-          messageID: message.id,
-        })
-      }
-    }
-  }
+  const rebuild = (child: ChildState, messages: SessionMessageInfo[]) =>
+    rebuildChildFrames(child, messages, { thinking: input.thinking, directory: input.directory })
 
   const hydrateChild = (sdk: MaiCodeClient, child: ChildState, signal = input.signal): Promise<void> => {
     if (!active(signal)) return Promise.resolve()
@@ -649,285 +412,13 @@ export function createSubagentTracker(input: SubagentTrackerInput): SubagentTrac
     return task
   }
 
-  const reduce = (child: ChildState, event: V2Event) => {
-    if (event.type === "session.inbox.enqueued") {
-      if (event.data.item.type === "user") child.prompts.set(event.data.inboxID, event.data.item.payload)
-      return
-    }
-    if (event.type === "session.inbox.delivered") {
-      const prompt = child.prompts.get(event.data.inboxID)
-      if (prompt === undefined) return
-      child.prompts.delete(event.data.inboxID)
-      if (userFrame(child, event.data.inboxID, prompt)) {
-        touch(child, event.created)
-        notifyDetail(child)
-      }
-      return
-    }
-    if (event.type === "session.inbox.cancelled") {
-      child.prompts.delete(event.data.inboxID)
-      return
-    }
-    if (event.type === "session.step.started") {
-      touch(child, event.created)
-      if (child.label === FALLBACK_LABEL && event.data.agent) child.label = Locale.titlecase(event.data.agent)
-      if (child.status !== "running") child.status = "running"
-      input.emit()
-      return
-    }
-    if (event.type === "session.text.started") {
-      return
-    }
-    if (event.type === "session.text.delta") {
-      const update = child.fragments.delta(
-        fragmentRef(event.data.assistantMessageID, "text", event.data.ordinal),
-        event.data.delta,
-      )
-      if (!update) return
-      setFrame(child, update.key, {
-        kind: "assistant",
-        source: "assistant",
-        text: update.text,
-        phase: "progress",
-        messageID: event.data.assistantMessageID,
-        partID: update.partID,
-      })
-      touch(child, event.created)
-      notifyDetail(child)
-      return
-    }
-    if (event.type === "session.text.ended") {
-      const update = child.fragments.end(
-        fragmentRef(event.data.assistantMessageID, "text", event.data.ordinal),
-        event.data.text,
-      )
-      setFrame(child, update.key, {
-        kind: "assistant",
-        source: "assistant",
-        text: event.data.text,
-        phase: "progress",
-        messageID: event.data.assistantMessageID,
-        partID: update.partID,
-      })
-      touch(child, event.created)
-      notifyDetail(child)
-      return
-    }
-    if (event.type === "session.reasoning.started") {
-      return
-    }
-    if (event.type === "session.reasoning.delta") {
-      const update = child.fragments.delta(
-        fragmentRef(event.data.assistantMessageID, "reasoning", event.data.ordinal),
-        event.data.delta,
-      )
-      if (!update) return
-      if (!input.thinking) return
-      setFrame(child, update.key, {
-        kind: "reasoning",
-        source: "reasoning",
-        text: `Thinking: ${update.text}`,
-        phase: "progress",
-        messageID: event.data.assistantMessageID,
-        partID: update.partID,
-      })
-      notifyDetail(child)
-      return
-    }
-    if (event.type === "session.reasoning.ended") {
-      const update = child.fragments.end(
-        fragmentRef(event.data.assistantMessageID, "reasoning", event.data.ordinal),
-        event.data.text,
-      )
-      if (!input.thinking) return
-      setFrame(child, update.key, {
-        kind: "reasoning",
-        source: "reasoning",
-        text: `Thinking: ${event.data.text}`,
-        phase: "progress",
-        messageID: event.data.assistantMessageID,
-        partID: update.partID,
-      })
-      notifyDetail(child)
-      return
-    }
-    if (event.type === "session.tool.input.started") {
-      if (child.finishedTools.has(sourceKey(event.data.assistantMessageID, event.data.id))) return
-      childTool(
-        child,
-        {
-          type: "tool",
-          id: event.data.id,
-          name: event.data.name,
-          state: { status: "streaming", input: "" },
-          time: { created: event.created },
-        },
-        event.data.assistantMessageID,
-      )
-      return
-    }
-    if (event.type === "session.tool.input.delta" || event.type === "session.tool.input.ended") {
-      const current = child.tools.get(sourceKey(event.data.assistantMessageID, event.data.id))
-      if (current?.part.state.status !== "streaming") return
-      childTool(
-        child,
-        {
-          ...current.part,
-          state: {
-            status: "streaming",
-            input:
-              event.type === "session.tool.input.ended" ? event.data.text : current.part.state.input + event.data.delta,
-          },
-        },
-        event.data.assistantMessageID,
-      )
-      return
-    }
-    if (event.type === "session.tool.called") {
-      const key = sourceKey(event.data.assistantMessageID, event.data.id)
-      if (child.finishedTools.has(key)) return
-      const current = child.tools.get(key)
-      childTool(
-        child,
-        {
-          type: "tool",
-          id: event.data.id,
-          name: current?.part.name ?? "tool",
-          executed: event.data.executed,
-          native: event.data.native,
-          state: { status: "running", input: event.data.input, metadata: {} },
-          time: { created: current?.part.time.created ?? event.created, ran: event.created },
-        },
-        event.data.assistantMessageID,
-      )
-      touch(child, event.created)
-      notifyDetail(child)
-      return
-    }
-    if (event.type === "session.tool.progress") {
-      const key = sourceKey(event.data.assistantMessageID, event.data.id)
-      if (child.finishedTools.has(key)) return
-      const current = child.tools.get(key)
-      const part = current?.part
-      childTool(
-        child,
-        {
-          type: "tool",
-          id: event.data.id,
-          name: part?.name ?? "tool",
-          executed: part?.executed,
-          native: part?.native,
-          state: {
-            status: "running",
-            input: part && part.state.status !== "streaming" ? part.state.input : {},
-            metadata: event.data.metadata,
-          },
-          time: {
-            created: part?.time.created ?? event.created,
-            ran: part?.time.ran ?? event.created,
-          },
-        },
-        event.data.assistantMessageID,
-      )
-      touch(child, event.created)
-      notifyDetail(child)
-      return
-    }
-    if (event.type === "session.tool.success" || event.type === "session.tool.failed") {
-      const key = sourceKey(event.data.assistantMessageID, event.data.id)
-      if (child.finishedTools.has(key)) return
-      const current = child.tools.get(key)
-      const part = current?.part
-      const failed = event.type === "session.tool.failed"
-      childTool(
-        child,
-        {
-          type: "tool",
-          id: event.data.id,
-          name: part?.name ?? "tool",
-          executed: event.data.executed,
-          native: event.data.native ? { ...part?.native, ...event.data.native } : part?.native,
-          state: failed
-            ? {
-                status: "error",
-                input: part && part.state.status !== "streaming" ? part.state.input : {},
-                metadata: event.data.metadata,
-                content: event.data.content,
-                error: event.data.error,
-              }
-            : {
-                status: "completed",
-                input: part && part.state.status !== "streaming" ? part.state.input : {},
-                metadata: event.data.metadata,
-                content: event.data.content,
-              },
-          time: {
-            created: part?.time.created ?? event.created,
-            ran: part?.time.ran,
-            completed: event.created,
-          },
-        },
-        event.data.assistantMessageID,
-      )
-      touch(child, event.created)
-      notifyDetail(child)
-      return
-    }
-    if (event.type === "permission.asked") {
-      if (!child.permissions.some((item) => item.id === event.data.id))
-        child.permissions.push(permissionTool(event.data, child.toolSources))
-      input.emit()
-      return
-    }
-    if (event.type === "permission.replied") {
-      child.permissions = child.permissions.filter((item) => item.id !== event.data.requestID)
-      input.emit()
-      return
-    }
-    if (event.type === "form.created") {
-      if (!child.forms.some((item) => item.id === event.data.form.id)) child.forms.push(event.data.form)
-      input.emit()
-      return
-    }
-    if (event.type === "form.replied" || event.type === "form.cancelled") {
-      child.forms = child.forms.filter((item) => item.id !== event.data.id)
-      input.emit()
-      return
-    }
-    if (event.type === "session.step.ended") return
-    if (event.type === "session.step.failed") {
-      setFrame(child, `error:${event.data.assistantMessageID}`, {
-        kind: "error",
-        source: "system",
-        text: event.data.error.message,
-        phase: "start",
-        messageID: event.data.assistantMessageID,
-      })
-      touch(child, event.created)
-      notifyDetail(child)
-      return
-    }
-    if (event.type === "session.execution.started") {
-      child.status = "running"
-      touch(child, event.created)
-      input.emit()
-      return
-    }
-    if (
-      event.type === "session.execution.succeeded" ||
-      event.type === "session.execution.failed" ||
-      event.type === "session.execution.interrupted"
-    ) {
-      child.status =
-        event.type === "session.execution.succeeded"
-          ? "completed"
-          : event.type === "session.execution.interrupted"
-            ? "cancelled"
-            : "error"
-      touch(child, event.created)
-      input.emit()
-    }
-  }
+  const reduce = (child: ChildState, event: V2Event) =>
+    reduceChildEvent(child, event, {
+      thinking: input.thinking,
+      directory: input.directory,
+      emit: input.emit,
+      notifyDetail,
+    })
 
   const mainTool = (item: SessionMessageAssistantTool, active?: Record<string, unknown>) => {
     const tool = normalizeTool(item)

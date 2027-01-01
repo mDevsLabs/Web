@@ -24,6 +24,9 @@ describe("Proxy — exemption statique par répertoire, jamais par extension", (
     expect(estCheminStatiquePublic("/icons/logo.svg")).toBe(true);
     expect(estCheminStatiquePublic("/favicon.ico")).toBe(true);
     expect(estCheminStatiquePublic("/logo.png")).toBe(true);
+    expect(estCheminStatiquePublic("/music.png")).toBe(true);
+    expect(estExempteLectureMaintenance("/music.png")).toBe(true);
+    expect(estExempteDeMaintenance("/music.png")).toBe(true);
     // Vidéo de /login et logo de repli : régression — l'exemption par
     // répertoire avait oublié ces deux fichiers publics, le proxy
     // redirigeait le <video> vers /site?connexion=1 (HTML, pas un mp4).
@@ -31,7 +34,7 @@ describe("Proxy — exemption statique par répertoire, jamais par extension", (
     expect(estExempteLectureMaintenance("/preview.mp4")).toBe(true);
     expect(estExempteDeMaintenance("/preview.mp4")).toBe(true);
     expect(estCheminStatiquePublic("/site/logo.png")).toBe(true);
-    expect(estCheminStatiquePublic("/blackline/assets/game.js")).toBe(true);
+    expect(estCheminStatiquePublic("/models/openai.svg")).toBe(true);
     expect(estCheminStatiquePublic("/api/auth/session")).toBe(true);
   });
 

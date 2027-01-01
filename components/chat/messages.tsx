@@ -109,9 +109,9 @@ function PureMessages({
         if (el) {
           el.scrollIntoView({ behavior: "smooth", block: "center" });
           // brief highlight ring
-          el.classList.add("ring-2", "ring-yellow-400", "rounded-xl");
+          el.classList.add("ring-2", "ring-warning", "rounded-xl");
           setTimeout(() => {
-            el.classList.remove("ring-2", "ring-yellow-400", "rounded-xl");
+            el.classList.remove("ring-2", "ring-warning", "rounded-xl");
           }, 1200);
         }
       }

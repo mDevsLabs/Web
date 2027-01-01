@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
@@ -9,18 +8,8 @@ import {
 } from "@/lib/auth/require-user";
 import { verifyUserPasswordById } from "@/lib/auth/server-auth";
 import { disableUserTotp, verifyUserTotpOrBackupCode } from "@/lib/auth/totp";
+import { totpDisableSchema } from "@/lib/auth/totp/validation";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
-
-const disableSchema = z
-  .object({
-    code: z.string().trim().min(6).max(32).optional(),
-    password: z.string().min(1).max(200).optional(),
-  })
-  .strict()
-  .refine((data) => Boolean(data.code || data.password), {
-    message:
-      "Un code TOTP valide ou votre mot de passe actuel est requis pour désactiver la 2FA.",
-  });
 
 /**
  * Désactive définitivement la 2FA TOTP en supprimant la ligne `user_totp`
@@ -67,7 +56,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const parsed = disableSchema.safeParse(parsedJson);
+  const parsed = totpDisableSchema.safeParse(parsedJson);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),

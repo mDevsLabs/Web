@@ -165,7 +165,7 @@ export function renderHighlightedMentions(
   return parts.map((part, i) =>
     part.startsWith("@") ? (
       <span
-        className="text-blue-600 dark:text-blue-400 bg-blue-500/15 rounded-xs"
+        className="text-info bg-info/15 rounded-xs"
         key={`mention-${part}-${i}`}
       >
         {part}

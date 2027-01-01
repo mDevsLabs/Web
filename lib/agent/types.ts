@@ -393,6 +393,11 @@ export type AgentRunEvent = {
    * max/high/low). Afficher la préférence seule mentirait sur l'effort parti.
    */
   effectiveReasoningLevel?: ReasoningLevel;
+  /**
+   * Distingue un modèle à paliers configurables d'un modèle à raisonnement
+   * automatique (sans palier) ou sans raisonnement.
+   */
+  reasoningMode?: "configurable" | "automatic" | "unsupported";
   runId: string;
   status: AgentRunStatus;
   stepCount?: number;

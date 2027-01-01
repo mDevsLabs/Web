@@ -1,0 +1,2424 @@
+{
+  "flashcards": [
+    {
+      "answer": "Une inconnue, souvent notée x, est le nombre cherché ; elle peut prendre différentes valeurs selon les cas, mais une seule valeur rend en général l'égalité vraie.",
+      "hint": "C'est la lettre dont on cherche la valeur pour que l'égalité soit vraie.",
+      "id": "4e-mathematiques-08-fc-1",
+      "question": "Qu'est-ce qu'une inconnue dans une équation ?"
+    },
+    {
+      "answer": "Développer consiste à distribuer un facteur à chaque terme entre parenthèses : a(b + c) = ab + ac, en respectant les signes de chaque terme.",
+      "hint": "Le facteur devant la parenthèse multiplie tous les termes dedans.",
+      "id": "4e-mathematiques-08-fc-2",
+      "question": "Que signifie développer une expression littérale ?"
+    },
+    {
+      "answer": "On applique aux deux membres l'opération inverse de celle qui gêne : ajouter ou soustraire un terme constant, puis diviser par le coefficient de x, toujours des deux côtés.",
+      "hint": "La même opération des deux côtés conserve les solutions.",
+      "id": "4e-mathematiques-08-fc-3",
+      "question": "Quelles opérations équilibrées permettent d'isoler x ?"
+    },
+    {
+      "answer": "On remplace l'inconnue par le nombre candidat dans chaque membre : si les deux résultats sont égaux, le nombre est solution ; sinon, il ne l'est pas.",
+      "hint": "La vérification se fait dans l'équation de départ, des deux côtés.",
+      "id": "4e-mathematiques-08-fc-4",
+      "question": "Comment vérifier qu'un nombre est solution d'une équation ?"
+    }
+  ],
+  "id": "4e-mathematiques-08",
+  "order": 8,
+  "subject": "mathematiques",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Oublier de distribuer un facteur ou un signe à tous les termes entre parenthèses, appliquer une opération à un seul membre, ou accepter une solution sans la vérifier dans l'équation de départ."
+    ],
+    "keyPoints": [
+      "Une expression littérale contient une inconnue, le plus souvent notée x ; sa valeur dépend du nombre choisi pour x, et l'on évalue l'expression en remplaçant x par cette valeur.",
+      "Développer revient à distribuer le facteur devant une parenthèse à chaque terme intérieur en respectant les signes, par exemple 3(x − 4) = 3x − 12, et seuls les termes de même nature se regroupent ensuite.",
+      "Mettre un problème en équation consiste à définir l'inconnue avec son unité, puis à traduire la relation d'égalité entre les deux membres, qui représentent la même grandeur finale.",
+      "Résoudre une équation du premier degré par la méthode équilibrée applique la même opération aux deux membres : on regroupe les termes en x, puis on divise par le coefficient de x pour isoler x.",
+      "Vérifier une solution consiste à la remplacer dans l'équation de départ et à comparer les deux membres ; une inéquation simple se lit avec ses symboles <, ≤, > ou ≥, en distinguant les bornes incluses des bornes exclues."
+    ],
+    "summary": "Synthèse de Mathématiques (4e) sur « Algèbre » : Mettre en équation et Résoudre.",
+    "title": "Algèbre"
+  },
+  "title": "Algèbre",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Dans 5x + 3, x est l'inconnue et 5 le coefficient qui multiplie x ; 3 est un terme constant, qui ne dépend pas de x.",
+              "id": "q1",
+              "options": [
+                "x désigne le nombre cherché ou une variable.",
+                "5 est le coefficient de x.",
+                "5x signifie 5 + x.",
+                "La valeur de 3 dépend de x."
+              ],
+              "question": "Dans l'expression 5x + 3, que peut-on affirmer ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'écriture 7y est le produit 7 × y : elle représente sept fois le prix y d'un cageot.",
+              "id": "q2",
+              "options": [
+                "Le prix de sept cageots identiques",
+                "Sept euros ajoutés à y",
+                "Le quotient de 7 par y",
+                "Sept exposant y"
+              ],
+              "question": "Au marché, un cageot de pommes coûte y euros. Que signifie l'écriture 7y ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Multiplier le prix d'un ticket par 4 donne le prix total de quatre tickets identiques.",
+              "id": "q3",
+              "options": [
+                "Le prix d'un ticket augmenté de 4 euros",
+                "Le prix total des quatre tickets",
+                "Quatre euros de réduction sur un ticket",
+                "Le prix d'un ticket divisé par quatre"
+              ],
+              "question": "Un ticket de cinéma coûte t euros. Dans une commande de quatre tickets identiques, que représente 4t ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le terme −8 est constant : sa valeur reste −8 quel que soit le nombre a choisi.",
+              "id": "q4",
+              "options": ["3a", "Le produit 3 × a", "moins 8", "a lui-même"],
+              "question": "Dans l'expression 3a − 8, quel élément ne dépend pas de la valeur de a ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Ajouter 6 kg à la masse x donne la somme x + 6, sans multiplier ni retirer.",
+              "id": "q5",
+              "options": [
+                "x moins 6",
+                "6 fois x",
+                "x divisé par 6",
+                "x plus 6"
+              ],
+              "question": "Au marché, Lina achète x kilogrammes de pommes puis elle en ajoute 6 kg. Quelle expression donne la masse totale en kilogrammes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une expression littérale contient une lettre, l'inconnue, dont la valeur peut changer ; ce n'est pas nécessairement une égalité.",
+              "id": "q6",
+              "options": [
+                "Une écriture contenant au moins une inconnue, comme 2x + 5",
+                "Une écriture dont tous les nombres sont fixés à l'avance",
+                "Une égalité qui est toujours vraie pour tout x",
+                "Un calcul qui ne contient aucun symbole"
+              ],
+              "question": "Quelle phrase décrit correctement une expression littérale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le coefficient de t est le nombre placé devant t, avec son signe : ici −4, car l'expression contient −4t.",
+              "id": "q7",
+              "options": [
+                "9",
+                "moins 4",
+                "4 seulement, sans le signe",
+                "L'exposant de t"
+              ],
+              "question": "Dans l'expression −4t + 9, quel est le coefficient de t ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les termes sont les parties reliées par + ou − : 7z, −2 et 5.",
+              "id": "q8",
+              "options": [
+                "7, z, 2 et 5 séparément",
+                "7z − 2 seulement",
+                "7z, −2 et 5",
+                "Le seul terme 5"
+              ],
+              "question": "Quels sont les termes de l'expression 7z − 2 + 5 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Nommer n et préciser ce qu'il représente permet de traduire ensuite la situation en égalité.",
+              "id": "q9",
+              "options": [
+                "Le nombre total de places de la salle",
+                "Le prix d'une place en euros",
+                "Une constante qui ne change jamais",
+                "Le nombre inconnu de places restantes"
+              ],
+              "question": "Dans un problème, on écrit « soit n le nombre de places restantes ». Que représente n ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Comme 3x dépend de x, toute l'expression 3x + 1 prend des valeurs différentes selon le nombre choisi pour x.",
+              "id": "q10",
+              "options": [
+                "Elle change dès que la valeur de x change",
+                "Elle vaut toujours 4",
+                "Elle ne dépend que du nombre 1",
+                "Elle reste égale à x"
+              ],
+              "question": "Que peut-on dire de la valeur de 3x + 1 lorsque x change ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Expressions littérales : vocabulaire et inconnue"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Pour a = 4 : 3 × 4 + 8 = 20 et 5 × 4 = 20. En revanche a² + 2 = 18 et 2a + 9 = 17.",
+              "id": "q1",
+              "options": ["3a + 8", "a² + 2", "5a", "2a + 9"],
+              "question": "Pour a = 4, quelles expressions valent 20 ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On remplace a par 3 : 2 × 3 + 7 = 6 + 7 = 13.",
+              "id": "q2",
+              "options": ["11", "13", "17", "9"],
+              "question": "Pour a = 3, que vaut l'expression 2a + 7 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Avec b = −2 : b² = 4 et −3b = −3 × (−2) = 6, donc b² − 3b = 4 + 6 = 10.",
+              "id": "q3",
+              "options": ["moins 2", "moins 10", "10", "4"],
+              "question": "Pour b = −2, que vaut b² − 3b ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On remplace x par 6 : 2 × 6 − 5 = 12 − 5 = 7.",
+              "id": "q4",
+              "options": ["17", "moins 7", "12", "7"],
+              "question": "Pour x = 6, que vaut 2x − 5 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Remplacer t par −3 donne 4 × (−3) + 11 = −12 + 11 = −1.",
+              "id": "q5",
+              "options": ["moins 1", "moins 23", "1", "23"],
+              "question": "Pour t = −3, que vaut 4t + 11 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Avec y = 2,5 : 3 × 2,5 − 1 = 7,5 − 1 = 6,5.",
+              "id": "q6",
+              "options": ["4,5", "6,5", "7,5", "moins 4,5"],
+              "question": "Pour y = 2,5, que vaut 3y − 1 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour a = 4, les facteurs valent 5 et 3 : le produit (a + 1)(a − 1) vaut 5 × 3 = 15.",
+              "id": "q7",
+              "options": ["9", "17", "15", "7"],
+              "question": "Quelle est la valeur de (a + 1)(a − 1) pour a = 4 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "En remplaçant x par 8, on obtient 8 ÷ 4 + 3 = 2 + 3 = 5.",
+              "id": "q8",
+              "options": ["11", "2", "14", "5"],
+              "question": "Pour x = 8, que vaut x ÷ 4 + 3 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Avec m = −4, le terme −2m vaut −2 × (−4) = 8, donc 5 − 2m = 5 + 8 = 13.",
+              "id": "q9",
+              "options": ["13", "moins 3", "3", "moins 13"],
+              "question": "Pour m = −4, que vaut 5 − 2m ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Évaluer consiste d'abord à remplacer la lettre par le nombre donné, puis à calculer en respectant les priorités.",
+              "id": "q10",
+              "options": [
+                "Ajouter tous les nombres sans tenir compte des signes",
+                "Remplacer l'inconnue par sa valeur dans l'expression",
+                "Supprimer l'inconnue avant tout calcul",
+                "Diviser le résultat final par l'inconnue"
+              ],
+              "question": "Quelle est la première étape pour évaluer une expression littérale quand on connaît la valeur de l'inconnue ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Évaluer une expression littérale"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Les termes en x se regroupent : 3x + 2x = 5x. De plus, −x + x s'annule, donc 7 − x + x = 7.",
+              "id": "q1",
+              "options": [
+                "3x + 2x = 5x",
+                "3x + 2 = 5x",
+                "7 − x + x = 7",
+                "4x − x = 4"
+              ],
+              "question": "Parmi ces simplifications, lesquelles sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les trois termes contiennent a : 5a + 3a − 2a = (5 + 3 − 2)a = 6a.",
+              "id": "q2",
+              "options": ["10a", "0a", "6a", "5a − 2a"],
+              "question": "Sous quelle forme simplifiée s'écrit l'expression 5a + 3a − 2a ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On regroupe les constantes 8 et 5 : 8 + 5 = 13, le terme −3x reste inchangé, ce qui donne 13 − 3x.",
+              "id": "q3",
+              "options": [
+                "8 − 3x + 5 ne change pas",
+                "3 − 3x",
+                "13x",
+                "13 − 3x"
+              ],
+              "question": "Quelle est la forme réduite de 8 − 3x + 5 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le signe moins devant la parenthèse change le signe de chaque terme : −(x − 4) = −x + 4.",
+              "id": "q4",
+              "options": [
+                "moins x plus 4",
+                "moins x moins 4",
+                "x moins 4",
+                "x plus 4"
+              ],
+              "question": "Comment développe-t-on −(x − 4) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Sans signe devant la parenthèse, on peut retirer les parenthèses : 2 + x − 7 = x − 5.",
+              "id": "q5",
+              "options": ["x moins 9", "x moins 5", "x plus 9", "9 moins x"],
+              "question": "Quelle expression est égale à 2 + (x − 7) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On développe d'abord : 2(x + 1) = 2x + 2, puis 10 − (2x + 2) = 8 − 2x.",
+              "id": "q6",
+              "options": [
+                "10 moins 2x plus 1",
+                "12 moins 2x",
+                "8 moins 2x",
+                "8 plus 2x"
+              ],
+              "question": "À quelle expression est égale 10 − 2(x + 1) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les termes en y se regroupent : 6y + y = 7y ; le terme constant −4 reste inchangé.",
+              "id": "q7",
+              "options": [
+                "7y plus 4",
+                "6y moins 4",
+                "12y moins 4",
+                "7y moins 4"
+              ],
+              "question": "Nina veut simplifier 6y − 4 + y. Quel résultat obtient-elle correctement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On regroupe les termes en x : 4x − x = 3x, et le terme constant reste +3.",
+              "id": "q8",
+              "options": ["3x plus 3", "3x moins 3", "5x plus 3", "4x plus 3"],
+              "question": "Quelle est la forme réduite de 4x + 3 − x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En regroupant les coefficients de a : −3 + 5 − 1 = 1, donc l'expression vaut 1a, notée simplement a.",
+              "id": "q9",
+              "options": ["moins 9a", "a", "7a", "moins a"],
+              "question": "Que vaut −3a + 5a − a après simplification ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le moins devant la parenthèse impose de changer les signes intérieurs : 12 − x − 3 = 9 − x.",
+              "id": "q10",
+              "options": [
+                "9 plus x",
+                "15 moins x",
+                "9 moins x",
+                "12 moins x plus 3"
+              ],
+              "question": "Comment simplifie-t-on 12 − (x + 3) ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Règles de simplification et parenthèses"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "On distribue le facteur à chaque terme : 3(x + 4) = 3x + 12 et −2(5 − y) = −10 + 2y, car −2 × (−y) = +2y.",
+              "id": "q1",
+              "options": [
+                "3(x + 4) = 3x + 12",
+                "3(x + 4) = 3x + 4",
+                "−2(5 − y) = −10 + 2y",
+                "−2(5 − y) = −2y − 10"
+              ],
+              "question": "Parmi ces développements, lesquels sont exacts ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le facteur 4 multiplie a et aussi −3 : 4(a − 3) = 4a − 12.",
+              "id": "q2",
+              "options": [
+                "4a moins 3",
+                "4a plus 12",
+                "a moins 12",
+                "4a moins 12"
+              ],
+              "question": "Comment développe-t-on l'expression 4(a − 3) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On distribue 5 aux deux termes : 5 × 2 + 5 × t = 10 + 5t.",
+              "id": "q3",
+              "options": ["10 + 5t", "7 + t", "10 + t", "5 + 2t"],
+              "question": "Quel est le développement de 5(2 + t) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Chaque terme change de signe avec le facteur −3 : −3 × 2x = −6x et −3 × 5 = −15.",
+              "id": "q4",
+              "options": [
+                "moins 6x plus 15",
+                "moins 6x moins 15",
+                "moins 6x moins 8",
+                "6x moins 15"
+              ],
+              "question": "Que vaut −3(2x + 5) après développement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les deux termes ont le facteur commun 6 : 6x + 18 = 6(x + 3), et en redéveloppant on retrouve bien 6x + 18.",
+              "id": "q5",
+              "options": ["6x + 3", "x + 18", "6(x + 3)", "3(2x + 18)"],
+              "question": "Sous quelle forme factorisée s'écrit 6x + 18 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le facteur x multiplie 4 et −y : x(4 − y) = 4x − xy.",
+              "id": "q6",
+              "options": ["4x − y", "x − y", "4 − xy", "4x − xy"],
+              "question": "Quel est le développement de x(4 − y) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On distribue 7 à chaque terme : 7 × 10 = 70 et 7 × (−m) = −7m.",
+              "id": "q7",
+              "options": ["70 − 7m", "70 − m", "17 − m", "7 − 7m"],
+              "question": "Comment développe-t-on 7(10 − m) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La forme 4(3x − 2) garde un facteur commun devant la parenthèse ; 12x − 8 est sa forme développée.",
+              "id": "q8",
+              "options": ["12x − 8", "4(3x − 2)", "4 × 3x − 8", "12x − 2"],
+              "question": "Quelle écriture est une forme factorisée, et non développée, de l'expression ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le facteur 4 multiplie aussi la fraction : 4 × (x ÷ 2) = 2x et 4 × 3 = 12.",
+              "id": "q9",
+              "options": ["4x + 12", "x + 12", "2x + 12", "2x + 3"],
+              "question": "Quel est le développement de 4(x ÷ 2 + 3) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On distribue −5 aux deux termes : −5 × 2 = −10 et −5 × (−a) = +5a.",
+              "id": "q10",
+              "options": [
+                "moins 10 moins 5a",
+                "moins 5 moins a",
+                "10 moins 5a",
+                "moins 10 plus 5a"
+              ],
+              "question": "Karim développe −5(2 − a). Quel résultat est correct ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Développer simplement : la distributivité"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le triple de n diminué de 4 s'écrit 3n − 4, et la somme de n et de 7 s'écrit n + 7.",
+              "id": "q1",
+              "options": ["3n − 4", "n + 7", "3(n − 4)", "7n"],
+              "question": "Un nombre inconnu est noté n. Quelles expressions traduisent correctement « son triple diminué de 4 » ou « la somme de n et de 7 » ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Gagner 5 points revient à ajouter 5 au score x : le nouveau score est x + 5.",
+              "id": "q2",
+              "options": [
+                "x plus 5",
+                "5 fois x",
+                "x moins 5",
+                "x divisé par 5"
+              ],
+              "question": "En cours de mathématiques, le score de départ est x points. On gagne ensuite 5 points supplémentaires. Quelle expression donne le nouveau score ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La différence entre 20 et m, dans cet ordre, s'écrit 20 − m ; inverser les termes changerait le résultat.",
+              "id": "q3",
+              "options": [
+                "m moins 20",
+                "20 moins m",
+                "20 fois m",
+                "m divisé par 20"
+              ],
+              "question": "Quelle expression traduit « la différence entre 20 et un nombre m » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une part sur six vaut a divisé par 6.",
+              "id": "q4",
+              "options": [
+                "6 fois a",
+                "a moins 6",
+                "a divisé par 6",
+                "a plus 6"
+              ],
+              "question": "Un nombre a est partagé en 6 parts égales. Quelle expression donne la valeur d'une part ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le triple de p vaut 3p ; en retrancher trois donne 3p − 3.",
+              "id": "q5",
+              "options": ["3(p − 3)", "p − 9", "3 − 3p", "3p − 3"],
+              "question": "Quelle expression traduit « trois de moins que le triple de p » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le double de x est 2x, le triple de y est 3y, et leur somme s'écrit 2x + 3y.",
+              "id": "q6",
+              "options": [
+                "2x plus 3y",
+                "2x moins 3y",
+                "5x plus 5y",
+                "x plus y"
+              ],
+              "question": "Quelle expression traduit « la somme du double de x et du triple de y » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le double de x est 2x ; augmenté de son double donne x + 2x = 3x.",
+              "id": "q7",
+              "options": ["x + 2", "3x", "2x", "x² + 2x"],
+              "question": "Un nombre x est augmenté de son double. Quelle expression, une fois simplifiée, traduit cette phrase ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La moitié de n est n ÷ 2 ; augmentée de 4, elle devient n ÷ 2 + 4.",
+              "id": "q8",
+              "options": [
+                "n divisé par 2 moins 4",
+                "2n plus 4",
+                "n divisé par 2 plus 4",
+                "(n plus 4) divisé par 2"
+              ],
+              "question": "Quelle expression traduit « la moitié d'un nombre n, augmentée de 4 » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le produit de 5 par la quantité (x + 2) s'écrit 5(x + 2) avec les parenthèses.",
+              "id": "q9",
+              "options": [
+                "5x plus 2",
+                "5 fois x fois 2",
+                "x plus 7",
+                "5 fois (x plus 2)"
+              ],
+              "question": "Quelle expression traduit « le produit de 5 par (x + 2) » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Réduire le prix t de 10 euros revient à calculer t − 10, et non 10 − t.",
+              "id": "q10",
+              "options": ["t moins 10", "10 moins t", "t plus 10", "10 fois t"],
+              "question": "Un article coûte t euros. Quelle expression donne son prix après une réduction de 10 euros ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Traduire une phrase en expression littérale"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "On commence par définir l'inconnue, puis par traduire l'égalité donnée par le problème ; la résolution vient ensuite.",
+              "id": "q1",
+              "options": [
+                "Choisir l'inconnue et la définir précisément",
+                "Traduire la relation d'égalité entre les deux membres",
+                "Remplacer toutes les données par 1 pour aller plus vite",
+                "Résoudre l'équation avant même de la traduire"
+              ],
+              "question": "Pour mettre un problème en équation, quelles démarches sont utiles ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Cette phrase définit x : c'est la masse du colis, exprimée en kilogrammes, ce qui évite les confusions d'unités.",
+              "id": "q2",
+              "options": [
+                "La solution finale du problème",
+                "La nature de l'inconnue et son unité",
+                "Le prix du colis en euros",
+                "Que x vaut toujours 1"
+              ],
+              "question": "Quand on écrit « soit x la masse en kilogrammes d'un colis », qu'a-t-on précisé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Après avoir retiré 13 litres des x litres initiaux, il reste x − 13 litres, soit 27 litres.",
+              "id": "q3",
+              "options": [
+                "27 = x + 13",
+                "13 − x = 27",
+                "x − 13 = 27",
+                "x − 27 = 13"
+              ],
+              "question": "Un réservoir contient x litres d'eau. On en verse 13 litres et il en reste 27 litres. Quelle équation traduit cette situation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La longueur vaut x + 5 ; le périmètre additionne deux largeurs et deux longueurs : 2x + 2(x + 5) = 44.",
+              "id": "q4",
+              "options": [
+                "x + 5 = 44",
+                "2(x + 5) = 44",
+                "x(x + 5) = 44",
+                "2x + 2(x + 5) = 44"
+              ],
+              "question": "Un rectangle a pour largeur x cm et pour longueur 5 cm de plus que sa largeur. Quelle équation traduit un périmètre de 44 cm ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Trois cahiers au prix x coûtent 3x ; en ajoutant le stylo à 2 €, on obtient 3x + 2 = 20.",
+              "id": "q5",
+              "options": [
+                "3x + 2 = 20",
+                "3(x + 2) = 20",
+                "x + 2 = 20",
+                "2x + 3 = 20"
+              ],
+              "question": "On veut le prix d'un cahier identique. Trois cahiers identiques et un stylo à 2 € coûtent 20 € au total. Si x est le prix d'un cahier, quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une bonne définition dit ce que x mesure et avec quelle unité, par exemple un prix en euros ou une longueur en cm.",
+              "id": "q6",
+              "options": [
+                "« x est le truc inconnu »",
+                "« x est le nombre, en euros, d'euros dépensés »",
+                "« x est le résultat » sans autre précision",
+                "« x vaut ce qu'on cherche »"
+              ],
+              "question": "Quelle définition de l'inconnue est la plus claire pour résoudre un problème ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'aîné a x + 6 ans ; la somme des deux âges, x + (x + 6), vaut 58 ans.",
+              "id": "q7",
+              "options": [
+                "x + 6 = 58",
+                "2(x + 6) = 58",
+                "x + (x + 6) = 58",
+                "58 = x(x + 6)"
+              ],
+              "question": "Deux amis ont ensemble 58 ans. Le plus jeune a x ans et l'aîné a 6 ans de plus. Quelle équation traduit leur total ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans une égalité, les deux membres désignent la même grandeur : leurs valeurs ne sont comparables que dans la même unité.",
+              "id": "q8",
+              "options": [
+                "Parce que l'égalité additionne toujours les unités",
+                "Pour pouvoir mélanger euros et kilogrammes",
+                "Parce que x ne peut pas avoir d'unité",
+                "Ils représentent la même grandeur finale, comme un prix ou une longueur"
+              ],
+              "question": "Pourquoi les deux membres d'une équation issue d'un problème doivent-ils avoir la même unité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La distance parcourue en 4 heures à la vitesse x vaut 4 × x, soit 4x, et ce total est égal à 260 km.",
+              "id": "q9",
+              "options": [
+                "4x = 260",
+                "x + 4 = 260",
+                "4 + x = 260",
+                "260 = x ÷ 4"
+              ],
+              "question": "Un train parcourt x km en une heure. En 4 heures à la même vitesse, il parcourt 4x km. Quelle équation traduit une distance totale de 260 km pour ce trajet de 4 heures ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'ordre logique est : choisir x, écrire l'égalité, la résoudre, puis contrôler le résultat par substitution.",
+              "id": "q10",
+              "options": [
+                "Résoudre, définir l'inconnue, vérifier, traduire",
+                "Définir l'inconnue, traduire l'équation, résoudre, puis vérifier",
+                "Vérifier, résoudre, traduire, définir l'inconnue",
+                "Traduire, vérifier, définir l'inconnue, résoudre"
+              ],
+              "question": "Dans quel ordre enchaîne-t-on les étapes pour résoudre un problème ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Choisir l'inconnue et poser une équation"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le total est le fixe 45 € plus 3 heures au tarif t : 45 + 3t = 165, qu'on peut aussi écrire 165 = 45 + 3t.",
+              "id": "q1",
+              "options": [
+                "45 + 3t = 165",
+                "3(t + 45) = 165",
+                "165 = 45 + 3t",
+                "45t + 3 = 165"
+              ],
+              "question": "Un artisan facture 45 € de déplacement, puis t euros par heure de travail. Pour 3 heures, la facture totale est 165 €. Quelles équations traduisent cette situation ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le coût total additionne le forfait de 80 € et 6 € multipliés par le nombre p de personnes.",
+              "id": "q2",
+              "options": [
+                "6(p + 80) = 200",
+                "80p + 6 = 200",
+                "80 + 6p = 200",
+                "p + 86 = 200"
+              ],
+              "question": "Une salle de location coûte 80 €, plus 6 € par personne. Pour p personnes, le budget total est de 200 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les n carnets coûtent 4,5n euros ; avec le stylo à 2 €, le total est 4,5n + 2 = 29.",
+              "id": "q3",
+              "options": [
+                "n + 4,5 = 29",
+                "4,5(n + 2) = 29",
+                "2n + 4,5 = 29",
+                "4,5n + 2 = 29"
+              ],
+              "question": "Un libraire vend des carnets à 4,50 € l'unité. Léa achète n carnets et un stylo à 2 € ; elle paie 29 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Si chaque part vaut 15 € et qu'il y a x parts, le total distribué est 15x, égal à 180 €.",
+              "id": "q4",
+              "options": [
+                "15x = 180",
+                "x + 15 = 180",
+                "180x = 15",
+                "180 = x ÷ 15"
+              ],
+              "question": "Une somme de 180 € est partagée également entre x personnes ; chacun reçoit 15 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le marque-page vaut x € et le livre vaut 3x € ; leur prix total est donc x + 3x = 24.",
+              "id": "q5",
+              "options": [
+                "3(x + x) = 24",
+                "x + 3x = 24",
+                "x + 3 = 24",
+                "3x = 24"
+              ],
+              "question": "Un livre coûte le triple d'un marque-page. Si le marque-page coûte x €, à eux deux ils coûtent 24 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La facture additionne le fixe de 12 € et 0,80 € multiplié par le nombre g de giga-octets.",
+              "id": "q6",
+              "options": [
+                "12g + 0,8 = 28",
+                "0,8(g + 12) = 28",
+                "12 + 0,8g = 28",
+                "g + 12,8 = 28"
+              ],
+              "question": "Un abonnement téléphonique comprend 12 € de fixe, plus 0,80 € par giga-octet. Pour g giga-octets, la facture est de 28 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les 5 kg coûtent 5x euros ; en ajoutant le sac à 1,50 €, on obtient 5x + 1,5 = 16.",
+              "id": "q7",
+              "options": [
+                "5(x + 1,5) = 16",
+                "x + 1,5 = 16",
+                "1,5x + 5 = 16",
+                "5x + 1,5 = 16"
+              ],
+              "question": "On achète 5 kg d'un même fruit à x € le kilogramme, plus un sac à 1,50 € ; le total est 16 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le billet adulte vaut x + 4 € : les trois billets enfant coûtent 3x et les deux billets adulte coûtent 2(x + 4).",
+              "id": "q8",
+              "options": [
+                "3x + 2(x + 4) = 54",
+                "3x + 2x + 4 = 54",
+                "5(x + 4) = 54",
+                "3(x + 4) + 2x = 54"
+              ],
+              "question": "Un billet enfant coûte x € et un billet adulte coûte 4 € de plus. Trois enfants et deux adultes paient 54 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le volume final additionne les 40 L initiaux et 25 minutes au débit x, soit 40 + 25x = 340.",
+              "id": "q9",
+              "options": [
+                "25(x + 40) = 340",
+                "40 + 25x = 340",
+                "x + 65 = 340",
+                "340x + 40 = 25"
+              ],
+              "question": "Un bassin contient déjà 40 L. On le remplit à un débit de x L par minute pendant 25 minutes et on obtient 340 L. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le prix réduit est x − 6, et ce prix réduit est égal au montant payé, 31 €.",
+              "id": "q10",
+              "options": [
+                "6 − x = 31",
+                "x plus 6 égale 31",
+                "x − 6 = 31",
+                "31 − x = 6"
+              ],
+              "question": "Un article coûte x €. Après une réduction de 6 €, on le paie 31 €. Quelle équation convient ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Mettre en équation : achats et tarifs"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le nombre suivant vaut n + 1 : la somme est n + (n + 1) = 91, soit 2n + 1 = 91 après regroupement.",
+              "id": "q1",
+              "options": [
+                "n + (n + 1) = 91",
+                "91 = n + (n − 1)",
+                "2n + 1 = 91",
+                "n multiplié par (n + 1) égale 91"
+              ],
+              "question": "Deux nombres entiers consécutifs, dont le plus petit est n, ont pour somme 91. Quelles équations traduisent cette situation ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La mère a x + 26 ans, donc la somme des deux âges est x + (x + 26) = 74.",
+              "id": "q2",
+              "options": [
+                "x + 26 = 74",
+                "2(x + 26) = 74",
+                "(x + 26) − x = 74",
+                "x + (x + 26) = 74"
+              ],
+              "question": "Une mère a 26 ans de plus que sa fille. À elles deux, elles ont 74 ans. Si x est l'âge de la fille, quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Deux nombres impairs consécutifs diffèrent de 2 : le second vaut donc x + 2.",
+              "id": "q3",
+              "options": [
+                "x + (x + 2) = 64",
+                "x + (x + 1) = 64",
+                "2x = 64",
+                "x + 2 = 64"
+              ],
+              "question": "Deux nombres impairs consécutifs ont pour somme 64. Si le plus petit est x, quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le double de x est 2x, et ce double diminué de 7 s'écrit 2x − 7, égal à 25.",
+              "id": "q4",
+              "options": [
+                "2(x − 7) = 25",
+                "2x − 7 = 25",
+                "x − 7 = 25",
+                "7 − 2x = 25"
+              ],
+              "question": "Le double d'un nombre, diminué de 7, vaut 25. En notant ce nombre x, quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les trois nombres consécutifs sont x, x + 1 et x + 2 ; leur somme vaut 84.",
+              "id": "q5",
+              "options": [
+                "3x = 84",
+                "x + 1 + 2 = 84",
+                "x + (x + 1) + (x + 2) = 84",
+                "(x + 1)(x + 2) = 84"
+              ],
+              "question": "La somme de trois nombres entiers consécutifs vaut 84. Si le plus petit est x, quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La cousine de Zoé a x − 6 ans, donc le total des deux âges est x + (x − 6) = 30.",
+              "id": "q6",
+              "options": [
+                "x − 6 = 30",
+                "2(x − 6) = 30",
+                "30 = x + 6",
+                "x + (x − 6) = 30"
+              ],
+              "question": "Zoé a x ans. Sa cousine a 6 ans de moins qu'elle. À elles deux, elles ont 30 ans. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Multiplier x par 6 donne 6x, puis on ajoute 4 : l'égalité est 6x + 4 = 58.",
+              "id": "q7",
+              "options": [
+                "6x + 4 = 58",
+                "6(x + 4) = 58",
+                "x + 10 = 58",
+                "4x + 6 = 58"
+              ],
+              "question": "Un nombre x est multiplié par 6, puis augmenté de 4 ; le résultat vaut 58. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le quart de x est x ÷ 4 ; augmenté de 3, il est égal à 11.",
+              "id": "q8",
+              "options": [
+                "4x + 3 = 11",
+                "x ÷ 4 + 3 = 11",
+                "(x + 3) ÷ 4 = 11",
+                "x ÷ 4 = 11"
+              ],
+              "question": "Le quart d'un nombre x, augmenté de 3, vaut 11. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le suivant de x est x + 1, et la somme des deux nombres est annoncée égale à 3x − 5.",
+              "id": "q9",
+              "options": [
+                "x + 1 = 3x − 5",
+                "2x = 3x − 5",
+                "x + (x + 1) = 3x − 5",
+                "x + (x + 1) = 3(x − 5)"
+              ],
+              "question": "Un nombre x et son suivant ont pour somme le triple de x diminué de 5. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Augmenter x de son triple revient à additionner x et 3x, ce qui vaut 56.",
+              "id": "q10",
+              "options": [
+                "x + 3 = 56",
+                "4(x + 3) = 56",
+                "3x = 56",
+                "x + 3x = 56"
+              ],
+              "question": "Un nombre x est augmenté de son triple ; le résultat vaut 56. Quelle équation convient ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Mettre en équation : âges et nombres"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le périmètre vaut 2x + 2 × 7 = 2x + 14 ; en divisant par 2, on obtient aussi x + 7 = 22.",
+              "id": "q1",
+              "options": [
+                "2x + 14 = 44",
+                "x + 7 = 44",
+                "x + 7 = 22",
+                "2x + 7 = 44"
+              ],
+              "question": "Un rectangle a pour largeur 7 cm et pour longueur x cm ; son périmètre vaut 44 cm. Quelles équations traduisent cette situation ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le périmètre additionne la base x et les deux côtés égaux de 9 cm : x + 9 + 9 = 35.",
+              "id": "q2",
+              "options": [
+                "x + 9 + 9 = 35",
+                "2x + 9 = 35",
+                "x + 9 = 35",
+                "3x = 35"
+              ],
+              "question": "Un triangle isocèle a pour base x cm et deux côtés égaux de 9 cm. Son périmètre vaut 35 cm. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un carré a quatre côtés égaux à x + 3, donc son périmètre est 4(x + 3) = 48.",
+              "id": "q3",
+              "options": [
+                "x + 3 = 48",
+                "4(x + 3) = 48",
+                "4x + 3 = 48",
+                "(x + 3)² = 48"
+              ],
+              "question": "Un carré a pour côté (x + 3) cm et pour périmètre 48 cm. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le périmètre additionne deux largeurs x et deux longueurs (x + 5) : 2x + 2(x + 5) = 46.",
+              "id": "q4",
+              "options": [
+                "x + (x + 5) = 46",
+                "46 = x(x + 5)",
+                "2x + 2(x + 5) = 46",
+                "2x + 5 = 46"
+              ],
+              "question": "Un rectangle a pour largeur x cm et pour longueur (x + 5) cm. Son périmètre vaut 46 cm. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le périmètre est la somme des trois côtés : x + (x + 4) + 2x, égal à 52 cm.",
+              "id": "q5",
+              "options": [
+                "4x + 4 = 48",
+                "x + 4 + 2x = 52",
+                "2(x + 4) = 52",
+                "x + (x + 4) + 2x = 52"
+              ],
+              "question": "Les côtés d'un triangle mesurent x cm, (x + 4) cm et 2x cm. Son périmètre vaut 52 cm. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des angles complémentaires ont pour somme 90°, donc x + (x + 30) = 90.",
+              "id": "q6",
+              "options": [
+                "x + (x + 30) = 90",
+                "x + 30 = 90",
+                "2(x + 30) = 90",
+                "90 = x(x + 30)"
+              ],
+              "question": "Deux angles complémentaires mesurent x° et (x + 30)°. Quelle équation traduit cette situation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Des angles supplémentaires ont pour somme 180°, donc x + (2x + 40) = 180.",
+              "id": "q7",
+              "options": [
+                "x + 40 = 180",
+                "x + (2x + 40) = 180",
+                "3x = 180",
+                "2(x + 40) = 180"
+              ],
+              "question": "Deux angles supplémentaires mesurent x° et (2x + 40)°. Quelle équation traduit cette situation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les trois côtés valent chacun x − 2, donc le périmètre est 3(x − 2) = 39.",
+              "id": "q8",
+              "options": [
+                "x − 2 = 39",
+                "3x − 2 = 39",
+                "3(x − 2) = 39",
+                "(x − 2) + 39 = 3"
+              ],
+              "question": "Un triangle équilatéral a pour côté (x − 2) cm et pour périmètre 39 cm. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le périmètre additionne les deux bases et les deux côtés de 7 cm : x + (x + 6) + 7 + 7 = 44.",
+              "id": "q9",
+              "options": [
+                "2x + 6 = 44",
+                "x + 6 + 14 = 44",
+                "2(x + 6) + 14 = 44",
+                "x + (x + 6) + 7 + 7 = 44"
+              ],
+              "question": "Un trapèze a pour bases x cm et (x + 6) cm, et ses deux autres côtés mesurent 7 cm chacun. Son périmètre vaut 44 cm. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux morceaux bout à bout forment le segment entier : x + (x + 9) = 37.",
+              "id": "q10",
+              "options": [
+                "x + (x + 9) = 37",
+                "x + 9 = 37",
+                "2x + 9 = 46",
+                "37 = x(x + 9)"
+              ],
+              "question": "Un segment de 37 cm est partagé en deux morceaux : l'un mesure x cm et l'autre (x + 9) cm. Quelle équation convient ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Mettre en équation : géométrie et périmètres"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le gain additionne le fixe de 30 € et 4 € multiplié par le nombre c de colis : 30 + 4c = 134.",
+              "id": "q1",
+              "options": [
+                "30 + 4c = 134",
+                "4(c + 30) = 134",
+                "134 = 4c + 30",
+                "30c + 4 = 134"
+              ],
+              "question": "Un coursier reçoit 30 € de fixe, plus 4 € par colis livré. Pour c colis, il gagne 134 €. Quelles équations traduisent cette situation ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La moyenne est la somme des trois notes divisée par 3, donc (x + 12 + 15) ÷ 3 = 13.",
+              "id": "q2",
+              "options": [
+                "x + 12 + 15 = 13",
+                "(x + 12 + 15) ÷ 3 = 13",
+                "x ÷ 3 = 13",
+                "(x + 12) ÷ 3 = 13"
+              ],
+              "question": "Les trois notes d'un élève sont x, 12 et 15 sur 20, et leur moyenne est 13. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La distance totale additionne les 45 km déjà parcourus et 2 heures à la vitesse x, soit 45 + 2x.",
+              "id": "q3",
+              "options": [
+                "2(x + 45) = 245",
+                "x + 45 = 245",
+                "45 + 2x = 245",
+                "45x + 2 = 245"
+              ],
+              "question": "Une voiture roule à la vitesse constante de x km/h pendant 2 heures, après avoir déjà parcouru 45 km. Au total, elle a parcouru 245 km. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le bois des tables vaut 3x mètres ; avec les 18 m de réparations, le total est 3x + 18 = 96.",
+              "id": "q4",
+              "options": [
+                "3(x + 18) = 96",
+                "x + 18 = 96",
+                "18x + 3 = 96",
+                "3x + 18 = 96"
+              ],
+              "question": "Un artisan fabrique x tables identiques. Chaque table exige 3 m de bois, et il utilise en outre 18 m pour des réparations. Au total, il emploie 96 m de bois. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Après l'achat des quatre livres, il reste 60 − 4x euros, et cette somme restante vaut 8 €.",
+              "id": "q5",
+              "options": [
+                "60 − 4x = 8",
+                "4(x − 8) = 60",
+                "60 − x = 8",
+                "4x − 8 = 60"
+              ],
+              "question": "Maya possède 60 €. Elle achète 4 livres identiques au prix x € et il lui reste 8 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "À la vitesse x, l'aller vaut 3x km et le retour 2x km ; la distance totale est donc 3x + 2x = 250 km.",
+              "id": "q6",
+              "options": [
+                "3(x + 2) = 250",
+                "3x + 2x = 250",
+                "x + 5 = 250",
+                "5(x + 2) = 250"
+              ],
+              "question": "Un trajet se fait en 3 heures à l'aller et 2 heures au retour, à la même vitesse x km/h. La distance aller-retour totale est 250 km. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les six boîtes pèsent 6 × 2 = 12 kg ; le total est donc x + 12, soit x + 6 × 2 = 19.",
+              "id": "q7",
+              "options": [
+                "x + 6 = 19",
+                "6(x + 2) = 19",
+                "x + 6 × 2 = 19",
+                "2x + 6 = 19"
+              ],
+              "question": "Un panier vide pèse x kg. On y place 6 boîtes de 2 kg chacune. Le total pèse 19 kg. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le montant payé s'obtient en partant du prix x, en retirant 15 € puis en ajoutant 4 € : x − 15 + 4 = 89.",
+              "id": "q8",
+              "options": [
+                "89 = x + 15 + 4",
+                "4(x − 15) = 89",
+                "x − 19 = 89",
+                "x − 15 + 4 = 89"
+              ],
+              "question": "Un article coûte x €. On retire une réduction de 15 €, puis on ajoute 4 € de frais de port, et on paie 89 €. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les crayons distribués valent 8x et il en reste 5, donc 8x + 5 = 125 crayons au total.",
+              "id": "q9",
+              "options": [
+                "8x + 5 = 125",
+                "8(x + 5) = 125",
+                "x + 13 = 125",
+                "5x + 8 = 125"
+              ],
+              "question": "Une enseignante donne 8 crayons à chaque élève d'une classe de x élèves, et il lui reste 5 crayons sur un paquet de 125. Quelle équation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le mari a x + 4 ans, donc la somme des deux âges est x + (x + 4) = 150.",
+              "id": "q10",
+              "options": [
+                "x + 4 = 150",
+                "x + (x + 4) = 150",
+                "2(x + 4) = 150",
+                "(x + 4) − x = 150"
+              ],
+              "question": "Un grand-père a 4 ans de plus que sa femme. Si x est l'âge de la femme, à eux deux ils ont 150 ans. Quelle équation convient ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Mettre en équation : synthèse en situations"
+        }
+      ],
+      "title": "Mettre en équation"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "La même opération appliquée aux deux membres conserve les solutions : soustraire 9 des deux côtés isole x, soit x = 23 − 9.",
+              "id": "q1",
+              "options": [
+                "Soustraire 9 aux deux membres donne une équation équivalente.",
+                "Ajouter 9 seulement au membre de gauche conserve l'égalité.",
+                "On obtient x = 23 − 9.",
+                "On obtient x = 32."
+              ],
+              "question": "Pour résoudre x + 9 = 23, quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour isoler un seul x, on annule le coefficient 5 en divisant les deux membres par 5.",
+              "id": "q2",
+              "options": [
+                "Multiplier chaque membre par 5",
+                "Ajouter 5 à chaque membre",
+                "Diviser chaque membre par 5",
+                "Soustraire 35 de chaque membre"
+              ],
+              "question": "Quelle est la première opération à appliquer aux deux membres pour résoudre 5x = 35 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'opération inverse de « retrancher 12 » est « ajouter 12 » ; l'appliquer des deux côtés donne x = 32.",
+              "id": "q3",
+              "options": [
+                "On soustrait 12 à chaque membre",
+                "On divise chaque membre par 12",
+                "On ajoute 20 à chaque membre",
+                "On ajoute 12 à chaque membre"
+              ],
+              "question": "Pour résoudre x − 12 = 20, que fait-on en premier des deux côtés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Soustraire 3 à gauche donne x, et à droite 14 − 3 = 11 : l'équation devient x = 11.",
+              "id": "q4",
+              "options": ["11", "x = 17", "x + 3 = 11", "11 = 14"],
+              "question": "Partant de x + 3 = 14, que donne l'opération « soustraire 3 aux deux membres » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Diviser par le coefficient 7 ramène 7x à x, ce qui isole l'inconnue.",
+              "id": "q5",
+              "options": [
+                "Pour transformer 42 en 7",
+                "Pour obtenir un seul x à gauche",
+                "Pour effacer le signe égal",
+                "Pour rendre les deux membres négatifs"
+              ],
+              "question": "Pourquoi, dans 7x = 42, divise-t-on les deux membres par 7 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le coefficient de x est −7 : diviser les deux membres par −7 donne x = 28 ÷ (−7) = −4.",
+              "id": "q6",
+              "options": [
+                "7 seulement, sans le signe",
+                "28",
+                "moins 7",
+                "moins 28"
+              ],
+              "question": "Dans −7x = 28, par quel nombre divise-t-on les deux membres pour isoler x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Soustraire 6 aux deux membres de x + 6 = 15 donne x = 9, soit x = 15 − 6.",
+              "id": "q7",
+              "options": [
+                "x + 6 = 15 + 6",
+                "x = 21",
+                "x − 6 = 15",
+                "x = 15 − 6"
+              ],
+              "question": "Quelle équation a exactement les mêmes solutions que x + 6 = 15 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une opération appliquée à un seul membre change en général les solutions ; elle doit être faite des deux côtés.",
+              "id": "q8",
+              "options": [
+                "Ajouter 4 uniquement au membre de gauche",
+                "Multiplier les deux membres par 3",
+                "Soustraire 5 aux deux membres",
+                "Diviser les deux membres par −2"
+              ],
+              "question": "Quelle transformation n'est pas autorisée si l'on veut conserver les solutions ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Multiplier les deux membres par le même nombre non nul est une opération équilibrée : l'ensemble des solutions est inchangé.",
+              "id": "q9",
+              "options": [
+                "Les solutions changent toujours",
+                "On obtient une équation qui a les mêmes solutions",
+                "Le membre de droite disparaît",
+                "L'inconnue devient négative"
+              ],
+              "question": "Que se passe-t-il si l'on multiplie les deux membres d'une équation par le même nombre non nul ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Résoudre, c'est isoler x seul dans un membre et écrire sa valeur dans l'autre membre.",
+              "id": "q10",
+              "options": [
+                "… = x avec plusieurs inconnues",
+                "x + … = … avec x encore présent à gauche",
+                "x = … avec une seule valeur pour x",
+                "Sans donner de valeur à x"
+              ],
+              "question": "Sous quelle forme écrit-on le résultat final d'une résolution du premier degré ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "La méthode équilibrée pas à pas"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Vérification : 3 × 5 + 5 = 20 et 5 × 7 − 9 = 26. En revanche 4 × 3 − 7 = 5, et 6 × 5 + 2 = 32.",
+              "id": "q1",
+              "options": [
+                "3x + 5 = 20 a pour solution x = 5",
+                "4x − 7 = 13 a pour solution x = 3",
+                "5x − 9 = 26 a pour solution x = 7",
+                "6x + 2 = 28 a pour solution x = 5"
+              ],
+              "question": "Pour des équations du type ax + b = c, quels couples équation-solution sont corrects ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On soustrait 7 des deux côtés : 4x = 24, puis on divise par 4 : x = 6.",
+              "id": "q2",
+              "options": ["8", "5", "38", "x = 6"],
+              "question": "Quelle est la solution de l'équation 4x + 7 = 31 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On ajoute 9 aux deux membres : 5x = 35, puis on divise par 5 : x = 7.",
+              "id": "q3",
+              "options": ["7", "x = 35", "x = 17", "x = moins 7"],
+              "question": "En résolvant 5x − 9 = 26, quelle valeur obtient-on pour x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En soustrayant 5 des deux côtés, 3x = 24, puis en divisant par 3, on obtient x = 8.",
+              "id": "q4",
+              "options": ["x = 24", "x = 8", "x = 34", "x = moins 8"],
+              "question": "Quelle est la solution de 3x + 5 = 29 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On ajoute 2 aux deux membres : 6x = 30, puis on divise par 6 : x = 5.",
+              "id": "q5",
+              "options": ["30", "26", "5", "moins 5"],
+              "question": "Quelle valeur de x vérifie l'égalité 6x − 2 = 28 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On soustrait 11 des deux côtés : 2x = −4, puis on divise par 2 : x = −2.",
+              "id": "q6",
+              "options": ["18", "9", "2", "x = moins 2"],
+              "question": "Quelle est la solution de 2x + 11 = 7 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On soustrait 3 des deux côtés : −4x = 16, puis on divise par −4 : x = −4.",
+              "id": "q7",
+              "options": ["moins 4", "x = 4", "x = moins 22", "x = 22"],
+              "question": "Quelle valeur de x vérifie l'égalité −4x + 3 = 19 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On soustrait 5 des deux côtés : x ÷ 3 = 4, puis on multiplie par 3 : x = 12.",
+              "id": "q8",
+              "options": ["x = 4", "12", "x = 42", "x = 7"],
+              "question": "Quelle est la solution de l'équation x ÷ 3 + 5 = 9 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On soustrait 2 des deux côtés : 0,5x = 5, puis on divise par 0,5 : x = 10.",
+              "id": "q9",
+              "options": ["9", "5", "10", "45"],
+              "question": "Quelle valeur de x vérifie l'égalité 0,5x + 2 = 7 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le terme −6 est retranché : son opération inverse est d'ajouter 6 aux deux membres, avant de diviser par 8.",
+              "id": "q10",
+              "options": [
+                "Diviser chaque membre par 8",
+                "Soustraire 6 à chaque membre",
+                "Multiplier chaque membre par 8",
+                "Ajouter 6 à chaque membre"
+              ],
+              "question": "Pour résoudre 8x − 6 = 42, quelle est la première opération inverse à appliquer des deux côtés ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Équations ax + b = c : isoler x"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Pour x = 5 : 5 × 5 + 2 = 27 et 2 × 5 + 17 = 27. Pour x = 3 : 7 × 3 − 4 = 17 et 3 + 14 = 17.",
+              "id": "q1",
+              "options": [
+                "5x + 2 = 2x + 17 a pour solution x = 5",
+                "7x − 4 = x + 14 a pour solution x = 3",
+                "3x + 8 = x + 20 a pour solution x = 8",
+                "8x + 3 = 3x + 28 a pour solution x = 6"
+              ],
+              "question": "Pour des équations avec x des deux côtés, quels couples équation-solution sont corrects ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En regroupant les x : 3x − x = 20 − 8, soit 2x = 12, donc x = 6.",
+              "id": "q2",
+              "options": ["6", "28", "12", "moins 6"],
+              "question": "Quelle est la solution de l'équation 3x + 8 = x + 20 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On regroupe : 6x − 2x = 15 + 5, soit 4x = 20, donc x = 5.",
+              "id": "q3",
+              "options": ["x = 20", "5", "x = 10", "x = moins 5"],
+              "question": "En résolvant 6x − 5 = 2x + 15, quelle valeur obtient-on pour x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "En passant les x à droite : 9 + 12 = 4x − x, soit 21 = 3x, donc x = 7.",
+              "id": "q4",
+              "options": ["x = 21", "x = 3", "7", "x = moins 7"],
+              "question": "Quelle valeur de x vérifie l'égalité x + 9 = 4x − 12 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On soustrait 3x et 3 des deux côtés : 5x = 25, donc x = 5.",
+              "id": "q5",
+              "options": ["25", "31", "moins 5", "5"],
+              "question": "Quelle est la solution de 8x + 3 = 3x + 28 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En regroupant : −4 − 12 = 6x − 2x, soit −16 = 4x, donc x = −4.",
+              "id": "q6",
+              "options": ["x = moins 4", "4", "moins 12", "8"],
+              "question": "Quelle valeur de x vérifie l'égalité 2x − 4 = 6x + 12 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Soustraire 2x des deux côtés fait disparaître le terme en x de droite et donne 5x − 3 = 12.",
+              "id": "q7",
+              "options": [
+                "Ajouter 2x seulement à gauche",
+                "Soustraire 2x aux deux membres",
+                "Diviser les deux membres par 7",
+                "Ajouter 3 aux deux membres seulement"
+              ],
+              "question": "Pour résoudre 7x − 3 = 2x + 12, quelle première étape permet de regrouper les x d'un seul côté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "En multipliant par 2 ou en regroupant : x − x ÷ 2 = 7 + 5, soit x ÷ 2 = 12, donc x = 24.",
+              "id": "q8",
+              "options": ["x = 12", "x = moins 12", "24", "x = 19"],
+              "question": "Quelle est la solution de l'équation x ÷ 2 + 7 = x − 5 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les deux membres sont identiques : quel que soit x, l'égalité est vraie, on parle d'une identité.",
+              "id": "q9",
+              "options": [
+                "Aucun nombre ne la vérifie",
+                "x vaut nécessairement 6",
+                "x vaut nécessairement 0",
+                "Tous les nombres vérifient cette égalité"
+              ],
+              "question": "Une équation se simplifie en 3x + 6 = 3x + 6. Que peut-on en dire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On soustrait 2x et on ajoute 3 des deux côtés : 7x − 2x = 12 + 3, soit 5x = 15.",
+              "id": "q10",
+              "options": ["5x = 15", "9x = 15", "5x = 9", "7x = 2x + 15"],
+              "question": "À partir de 7x − 3 = 2x + 12, quelle équation obtient-on en regroupant correctement les termes ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Équations avec x des deux côtés"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Pour x = 6 : 2(6 + 3) = 18. Pour x = 9 : 6(9 − 4) = 30. En revanche 3(6 − 2) = 12 et 4(8 + 2) = 40.",
+              "id": "q1",
+              "options": [
+                "2(x + 3) = 18 a pour solution x = 6",
+                "3(x − 2) = 15 a pour solution x = 6",
+                "4(x + 2) = 36 a pour solution x = 8",
+                "6(x − 4) = 30 a pour solution x = 9"
+              ],
+              "question": "Pour des équations avec parenthèses à développer, quels couples équation-solution sont corrects ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On divise par 4 : x + 2 = 9, puis on soustrait 2 : x = 7. Développer donne le même résultat.",
+              "id": "q2",
+              "options": ["x = 9", "7", "x = 34", "x = moins 7"],
+              "question": "Quelle est la solution de l'équation 4(x + 2) = 36 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On divise par 6 : x − 4 = 5, puis on ajoute 4 : x = 9.",
+              "id": "q3",
+              "options": ["20", "5", "9", "moins 9"],
+              "question": "En résolvant 6(x − 4) = 30, quelle valeur obtient-on pour x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "En développant : 6x + 3 = 39, donc 6x = 36 et x = 6.",
+              "id": "q4",
+              "options": ["13", "4", "moins 6", "x = 6"],
+              "question": "Quelle est la solution de 3(2x + 1) = 39 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On divise par −3 : x − 2 = 9, puis on ajoute 2 : x = 11.",
+              "id": "q5",
+              "options": ["11", "x = 7", "x = moins 11", "x = 9"],
+              "question": "Quelle valeur de x vérifie l'égalité −3(x − 2) = −27 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En développant à gauche : 2x + 12 = 3x + 8, donc 12 − 8 = x, soit x = 4.",
+              "id": "q6",
+              "options": ["x = 14", "x = 4", "x = moins 4", "x = 10"],
+              "question": "Quelle est la solution de 2(x + 6) = 3x + 8 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "En développant à droite : 5x + 2 = 3x + 12, donc 2x = 10 et x = 5.",
+              "id": "q7",
+              "options": ["14", "10", "5", "moins 5"],
+              "question": "En résolvant 5x + 2 = 3(x + 4), quelle valeur obtient-on pour x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "En développant : 4x − 12 = 2x + 10, donc 2x = 22 et x = 11.",
+              "id": "q8",
+              "options": ["7", "moins 1", "22", "x = 11"],
+              "question": "Quelle est la solution de 4(x − 3) = 2(x + 5) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En développant : x − 6 = 8, donc x = 14.",
+              "id": "q9",
+              "options": ["14", "x = 10", "x = 8", "x = moins 14"],
+              "question": "Quelle valeur de x vérifie l'égalité 2(x ÷ 2 − 3) = 8 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le facteur 3 multiplie aussi −4 : le développement correct est 3x − 12, et non 3x − 4.",
+              "id": "q10",
+              "options": [
+                "Distribuer 3 aux deux termes entre parenthèses",
+                "Écrire 3x − 4 au lieu de 3x − 12",
+                "Retrouver ensuite 3x = 30",
+                "Vérifier le résultat dans l'équation de départ"
+              ],
+              "question": "Quelle erreur faut-il éviter lorsqu'on développe le membre de gauche de 3(x − 4) = 18 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Équations avec parenthèses à développer"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Pour x = 20 : 20 ÷ 4 + 3 = 8. Pour x = 16 : 0,5 × 16 − 2 = 6. En revanche x ÷ 5 + 2 = 7 donne x = 25.",
+              "id": "q1",
+              "options": [
+                "x ÷ 4 + 3 = 8 a pour solution x = 20",
+                "0,5x − 2 = 6 a pour solution x = 16",
+                "x ÷ 5 + 2 = 7 a pour solution x = 35",
+                "0,2x + 4 = 11 a pour solution x = 7"
+              ],
+              "question": "Pour des équations avec fractions ou nombres décimaux, quels couples équation-solution sont corrects ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On soustrait 2 des deux côtés : x ÷ 5 = 5, puis on multiplie par 5 : x = 25.",
+              "id": "q2",
+              "options": ["x = 35", "x = 9", "25", "x = moins 25"],
+              "question": "Quelle est la solution de l'équation x ÷ 5 + 2 = 7 organisée sans erreur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On ajoute 1 aux deux membres : (2 ÷ 3)x = 8 ; en multipliant par 3 ÷ 2, on obtient x = 12.",
+              "id": "q3",
+              "options": ["8", "6", "moins 12", "12"],
+              "question": "En résolvant (2 ÷ 3)x − 1 = 7, quelle valeur obtient-on pour x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On soustrait 4 des deux côtés : 0,2x = 7, puis on divise par 0,2 : x = 35.",
+              "id": "q4",
+              "options": ["x = 35", "7", "15", "moins 35"],
+              "question": "Quelle valeur de x vérifie l'égalité 0,2x + 4 = 11 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On ajoute 6 aux deux membres : x ÷ 2 = 9, puis on multiplie par 2 : x = 18.",
+              "id": "q5",
+              "options": ["x = 9", "18", "x = 3", "x = moins 18"],
+              "question": "Quelle est la solution de x ÷ 2 − 6 = 3 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On multiplie les deux membres par 4 : x − 3 = 20, puis on ajoute 3 : x = 23.",
+              "id": "q6",
+              "options": ["x = 17", "x = 8", "23", "x = moins 23"],
+              "question": "En résolvant (x − 3) ÷ 4 = 5, quelle valeur obtient-on pour x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On soustrait 2 des deux côtés : (3 ÷ 4)x = 12 ; en multipliant par 4 ÷ 3, on obtient x = 16.",
+              "id": "q7",
+              "options": ["12", "9", "moins 16", "16"],
+              "question": "Quelle est la solution de (3 ÷ 4)x + 2 = 14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On ajoute 4,5 aux deux membres : 1,5x = 10,5, puis on divise par 1,5 : x = 7.",
+              "id": "q8",
+              "options": ["x = 7", "10,5", "3", "moins 7"],
+              "question": "Quelle valeur de x vérifie l'égalité 1,5x − 4,5 = 6 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les fractions ont le même dénominateur 2 : x ÷ 6 = 3 ÷ 2 − 1 ÷ 2 = 1, donc x = 6.",
+              "id": "q9",
+              "options": ["x = 9", "6", "x = 3", "x = moins 6"],
+              "question": "Quelle est la solution de x ÷ 6 + 1 ÷ 2 = 3 ÷ 2 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Multiplier les deux membres par 3 donne x + 2 = 21, sans changer les solutions.",
+              "id": "q10",
+              "options": [
+                "Diviser le membre de gauche par 3",
+                "Ajouter 3 aux deux membres",
+                "Multiplier les deux membres par 3",
+                "Multiplier seulement le numérateur par 3"
+              ],
+              "question": "Pour résoudre (x + 2) ÷ 3 = 7, quelle opération équilibrée permet de supprimer le dénominateur 3 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Équations avec fractions et nombres décimaux"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Pour x = 6 : 4 × 6 − 7 = 24 − 7 = 17, donc les deux membres valent 17. Pour x = 5, le membre de gauche vaudrait 13.",
+              "id": "q1",
+              "options": [
+                "x = 6 est une solution de cette équation.",
+                "Remplacer x par 6 donne 17 = 17.",
+                "x = 5 est une solution de cette équation.",
+                "Remplacer x par 6 donne 24 = 17."
+              ],
+              "question": "On s'intéresse à l'équation 4x − 7 = 17. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "En remplaçant x par 4, le membre de gauche vaut 16, différent du membre de droite 19 : x = 4 ne convient pas.",
+              "id": "q2",
+              "options": [
+                "C'est une solution, car les deux membres valent 19",
+                "C'est une solution, car 4 est pair",
+                "On ne peut pas vérifier sans résoudre",
+                "Ce n'est pas une solution, car 3 × 4 + 4 = 16"
+              ],
+              "question": "Un élève propose x = 4 comme solution de 3x + 4 = 19. Que conclut-on en vérifiant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La vérification consiste à substituer le nombre candidate à x, puis à contrôler que les deux membres donnent la même valeur.",
+              "id": "q3",
+              "options": [
+                "Le remplacer par l'inconnue et comparer les deux membres",
+                "Le multiplier par le résultat final",
+                "Vérifier seulement le membre de gauche",
+                "Ajouter la valeur obtenue à l'inconnue"
+              ],
+              "question": "Quelle est la démarche correcte pour vérifier qu'un nombre est solution d'une équation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Diviser par 6 doit se faire des deux côtés : 6x ÷ 6 = x et 24 ÷ 6 = 4, donc x = 4.",
+              "id": "q4",
+              "options": [
+                "Il aurait dû soustraire 6 à gauche",
+                "Il n'a pas divisé le membre de droite par 6",
+                "Il aurait dû multiplier à droite par 6",
+                "Il a correctement isolé x"
+              ],
+              "question": "Un élève résout 6x = 24 en écrivant seulement « 6x ÷ 6 = 24 ». Où est l'erreur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour x = 3, les deux membres valent 19 : la solution est bien vérifiée.",
+              "id": "q5",
+              "options": [
+                "L'égalité est fausse, car 5 × 3 + 4 = 15",
+                "On ne peut rien conclure",
+                "L'égalité est vraie, car 5 × 3 + 4 = 19 et 2 × 3 + 13 = 19",
+                "Le contrôle donne 15 d'un côté et 19 de l'autre"
+              ],
+              "question": "En résolvant 5x + 4 = 2x + 13, un élève obtient 3x = 9 puis x = 3. Que vaut le contrôle par substitution ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour annuler −9, on ajoute 9 des deux côtés ; soustraire encore 9 à gauche ne supprime pas le terme −9.",
+              "id": "q6",
+              "options": [
+                "11 + 9 = 4x − 9 + 9, puis 4x = 20",
+                "4x = 11 + 9, puis x = 5",
+                "4x = 20, puis x = 5",
+                "4x − 9 − 9 = 11 + 9, puis 4x = 20"
+              ],
+              "question": "Quelle ligne de résolution contient une erreur de signe lorsqu'on compense le terme −9 dans 4x − 9 = 11 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pour x = −3 : −5 × (−3) + 2 = 15 + 2 = 17, donc l'égalité est vraie.",
+              "id": "q7",
+              "options": ["x = moins 3", "x = 3", "x = 15", "x = moins 15"],
+              "question": "Quelle valeur vérifie l'égalité −5x + 2 = 17 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour x = 12 : 12 ÷ 4 + 6 = 3 + 6 = 9, donc cette valeur est bien une solution.",
+              "id": "q8",
+              "options": ["3", "12", "15", "36"],
+              "question": "Quelle valeur de x vérifie l'égalité x ÷ 4 + 6 = 9 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Mathématiquement l'équation admet −4, mais un nombre d'élèves ne peut pas être négatif : la situation de départ est donc incohérente.",
+              "id": "q9",
+              "options": [
+                "La classe compte −4 élèves",
+                "Un nombre négatif d'élèves est acceptable",
+                "Le résultat est impossible dans ce contexte : les données ou le modèle sont incohérents",
+                "Il suffit d'écrire 4 élèves sans changer le modèle"
+              ],
+              "question": "Un nombre x doit désigner le nombre d'élèves d'une classe. L'équation donne x = −4. Que peut-on conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Développer 2(x − 5) donne 2x − 10 : le facteur multiplie chaque terme entre parenthèses, y compris −5.",
+              "id": "q10",
+              "options": [
+                "Les parenthèses auraient dû être supprimées sans calcul",
+                "Le nombre 2 aurait dû être ajouté à x",
+                "Il faut d'abord diviser par 2 des deux côtés",
+                "Le facteur 2 n'a pas été distribué au terme −5"
+              ],
+              "question": "Lorsque le développement de 2(x − 5) dans une équation donne « 2x − 5 », quelle est l'erreur commise ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Vérifier une solution et repérer les erreurs"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Strictement inférieur donne <, tandis que « au moins 8 » signifie 8 ou plus, donc x ≥ 8.",
+              "id": "q1",
+              "options": [
+                "« x est strictement inférieur à 12 » s'écrit x < 12.",
+                "« x est au plus 12 » s'écrit x > 12.",
+                "« x est au moins 8 » s'écrit x ≥ 8.",
+                "« x est supérieur à −3 » s'écrit x < −3."
+              ],
+              "question": "Quelles traductions d'expressions en langage mathématique sont correctes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "« Au moins 8 » inclut la valeur 8 elle-même : x est donc supérieur ou égal à 8.",
+              "id": "q2",
+              "options": [
+                "x est supérieur ou égal à 8",
+                "x est strictement supérieur à 8",
+                "x est inférieur ou égal à 8",
+                "x est strictement inférieur à 8"
+              ],
+              "question": "Comment écrit-on « x est au moins 8 » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Strictement supérieur exclut la borne −3 : on écrit x > −3. L'option « −3 > x » dirait l'inverse.",
+              "id": "q3",
+              "options": [
+                "x est supérieur ou égal à moins 3",
+                "x est strictement supérieur à moins 3",
+                "x est strictement inférieur à moins 3",
+                "moins 3 est strictement supérieur à x"
+              ],
+              "question": "Comment écrit-on « x est strictement supérieur à −3 » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "En remplaçant x par 5, on obtient 7 < 9, ce qui est vrai : 5 est bien une valeur qui convient.",
+              "id": "q4",
+              "options": [
+                "Non, car 5 + 2 = 9",
+                "Non, car 5 est trop petit",
+                "Oui, car 5 + 2 = 7 et 7 < 9",
+                "On ne peut pas tester une inéquation"
+              ],
+              "question": "Le nombre 5 vérifie-t-il l'inéquation x + 2 < 9 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour x = 7, le membre de gauche vaut 11, qui est bien supérieur ou égal à 10.",
+              "id": "q5",
+              "options": [
+                "Non, car 2 × 7 − 3 = 17",
+                "Non, car 7 est inférieur à 10",
+                "Oui, mais seulement si x est entier",
+                "Oui, car 2 × 7 − 3 = 11 et 11 ≥ 10"
+              ],
+              "question": "Le nombre 7 vérifie-t-il l'inéquation 2x − 3 ≥ 10 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le signe ≤ signifie « inférieur ou égal » : la borne 15 elle-même fait partie des valeurs admises.",
+              "id": "q6",
+              "options": [
+                "Oui, car elle est égale à la borne et le signe ≤ inclut l'égalité",
+                "Non, car ≤ exclut toujours la borne",
+                "Non, car 15 est trop grand",
+                "Seulement si x est strictement négatif"
+              ],
+              "question": "La valeur 15 convient-elle à l'inéquation x ≤ 15 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "« Ne dépasse pas 40 » signifie inférieur ou égal à 40, borne incluse : x ≤ 40.",
+              "id": "q7",
+              "options": [
+                "x est strictement supérieur à 40",
+                "x est inférieur ou égal à 40",
+                "x est supérieur ou égal à 40",
+                "x est strictement inférieur à 0"
+              ],
+              "question": "Le budget d'un club est de 40 €. Si x est le prix d'un matériel en euros, quelle inéquation traduit « ce prix ne dépasse pas le budget » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "« Bornes incluses » utilise ≤ des deux côtés : la chaîne d'inégalités est 4 ≤ x ≤ 9.",
+              "id": "q8",
+              "options": [
+                "x est strictement compris entre 4 et 9",
+                "x est inférieur à 4 ou supérieur à 9",
+                "4 est inférieur ou égal à x, lui-même inférieur ou égal à 9",
+                "9 est inférieur ou égal à x, lui-même inférieur ou égal à 4"
+              ],
+              "question": "Comment écrit-on « x est compris entre 4 et 9, bornes incluses » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Si 12 est inférieur à x, alors x est supérieur à 12 ; l'ordre des termes ne doit pas être inversé.",
+              "id": "q9",
+              "options": [
+                "x est inférieur à 12",
+                "x est supérieur ou égal à 12",
+                "x est égal à 12",
+                "x est supérieur à 12"
+              ],
+              "question": "Que signifie l'énoncé « 12 est inférieur à x » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pour x = 11 : 11 − 4 = 7, et 7 > 6. En revanche x = 10 donne 6, qui n'est pas strictement supérieur à 6.",
+              "id": "q10",
+              "options": ["11", "10", "9", "6"],
+              "question": "Parmi ces nombres, lequel vérifie l'inéquation x − 4 > 6 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inéquations simples : traduire et tester"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le signe ≥ inclut la borne −2, mais −3 et −5 sont strictement inférieurs à −2, donc ils ne conviennent pas.",
+              "id": "q1",
+              "options": [
+                "Le nombre −2 convient.",
+                "Le nombre −5 convient.",
+                "Le nombre −3 ne convient pas.",
+                "Tous les nombres conviennent."
+              ],
+              "question": "On considère l'inéquation x ≥ −2. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le signe < exclut la borne, alors que ≤ la comprend : 7 vérifie x ≤ 7 mais pas x < 7.",
+              "id": "q2",
+              "options": [
+                "Les deux inéquations ont exactement les mêmes solutions",
+                "La valeur 7 est exclue dans le premier cas, incluse dans le second",
+                "La valeur 7 est incluse dans le premier cas seulement",
+                "Le signe ≤ signifie strictement inférieur"
+              ],
+              "question": "Quelle est la différence entre x < 7 et x ≤ 7 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La flèche vers la droite désigne les nombres supérieurs à 5 ; le point non colorié exclut la borne 5.",
+              "id": "q3",
+              "options": [
+                "x est supérieur ou égal à 5",
+                "x est strictement inférieur à 5",
+                "x est strictement supérieur à 5",
+                "x est inférieur ou égal à 5"
+              ],
+              "question": "Sur une droite graduée, une flèche part du point 5 (non colorié) et va vers la droite. Quelle inéquation lit-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Avec le signe <, il faut être strictement au-dessous de 7 : la borne elle-même ne convient pas.",
+              "id": "q4",
+              "options": [
+                "Oui, car 7 ≤ 7",
+                "Oui, car la borne est toujours incluse",
+                "On ne peut pas comparer 7 et 7",
+                "Non, car l'inégalité est stricte et 7 n'est pas inférieur à 7"
+              ],
+              "question": "La valeur 7 fait-elle partie des solutions de x < 7 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pour x = 5, 3 × 5 = 15, qui n'est pas inférieur ou égal à 12 ; les autres valeurs donnent un résultat inférieur ou égal à 12.",
+              "id": "q5",
+              "options": ["5", "4", "0", "moins 2"],
+              "question": "Quel nombre ne vérifie pas l'inéquation 3x ≤ 12 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "« Au plus 50 kg » signifie inférieur ou égal à 50, borne incluse : x ≤ 50.",
+              "id": "q6",
+              "options": [
+                "x est strictement supérieur à 50",
+                "x est inférieur ou égal à 50",
+                "x est supérieur ou égal à 50",
+                "x est strictement inférieur à 50"
+              ],
+              "question": "La masse totale d'un colis doit être au plus 50 kg. Si x désigne cette masse en kg, quelle inéquation convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "« Au moins 20 » veut dire 20 ou davantage : on écrit x ≥ 20.",
+              "id": "q7",
+              "options": [
+                "Strictement supérieur à 20, borne exclue",
+                "Inférieur ou égal à 20",
+                "Supérieur ou égal à 20, borne incluse",
+                "Exactement égal à 20 seulement"
+              ],
+              "question": "Que signifie « au moins » dans une inéquation, par exemple « au moins 20 » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le symbole ≥ comprend l'égalité : 2,5 est donc une valeur admise.",
+              "id": "q8",
+              "options": [
+                "Non, car ≥ exclut la borne",
+                "Non, car 2,5 n'est pas un entier",
+                "Seulement si x est un décimal",
+                "Oui, car il est égal à la borne incluse par ≥"
+              ],
+              "question": "Le nombre 2,5 vérifie-t-il l'inéquation x ≥ 2,5 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Lire « 8 est inférieur à x » dans l'ordre direct donne x > 8 : x est plus grand que 8.",
+              "id": "q9",
+              "options": [
+                "x est supérieur à 8",
+                "x est inférieur à 8",
+                "x est supérieur ou égal à 8",
+                "8 est supérieur à x"
+              ],
+              "question": "Quelle inéquation est équivalente à « 8 < x » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le signe ≥ regroupe la borne 4 et tous les nombres situés au-dessus d'elle sur la droite graduée.",
+              "id": "q10",
+              "options": [
+                "Tous les nombres strictement inférieurs à 4",
+                "Tous les nombres supérieurs ou égaux à 4",
+                "Uniquement le nombre 4",
+                "Tous les nombres négatifs"
+              ],
+              "question": "Comment lit-on l'ensemble des solutions de x ≥ 4 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inéquations : signe, borne et lecture"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Cinq stylos coûtent 5x €, plus le carnet à 6 € : 5x + 6 = 26, donc 5x = 20 et x = 4.",
+              "id": "q1",
+              "options": [
+                "L'équation du problème est 5x + 6 = 26.",
+                "Le prix d'un stylo est x = 4 €.",
+                "L'équation du problème est 5(x + 6) = 26.",
+                "Le prix d'un stylo est x = 6,40 €."
+              ],
+              "question": "Sami achète 5 stylos identiques et un carnet à 6 € ; il paie 26 € au total. Si x est le prix d'un stylo, quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'équation est x + (x + 5) = 41, soit 2x = 36, donc x = 18 ans pour le plus jeune.",
+              "id": "q2",
+              "options": ["23 ans", "36 ans", "x = 18 ans", "13 ans"],
+              "question": "Deux frères ont 41 ans à eux deux. L'aîné a 5 ans de plus que le plus jeune. Quel est l'âge du plus jeune, si on note x son âge ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le périmètre donne 2x + 2(x + 4) = 56, soit 4x = 48, donc x = 12 cm.",
+              "id": "q3",
+              "options": ["x = 16 cm", "x = 26 cm", "x = 8 cm", "12 cm"],
+              "question": "Un rectangle a pour largeur x cm et pour longueur (x + 4) cm. Son périmètre vaut 56 cm. Quelle est sa largeur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'équation est 3x + 7 = 40, soit 3x = 33, donc x = 11 €.",
+              "id": "q4",
+              "options": ["11 €", "x = 13 €", "x = 33 €", "x = 9 €"],
+              "question": "Trois livres identiques coûtent 40 €, frais de port de 7 € inclus. Quel est le prix d'un livre, noté x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'équation est x + (x + 1) + (x + 2) = 159, soit 3x = 156, donc x = 52.",
+              "id": "q5",
+              "options": ["x = 53", "52", "x = 54", "x = 50"],
+              "question": "La somme de trois nombres entiers consécutifs vaut 159. Quel est le plus petit de ces nombres, noté x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Leur somme vaut 180° : x + (x + 36) = 180, soit 2x = 144, donc x = 72°.",
+              "id": "q6",
+              "options": ["108°", "36°", "x = 72°", "54°"],
+              "question": "Deux angles supplémentaires mesurent x° et (x + 36)°. Que mesure le premier angle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'équation est 17x + 30 = 200, soit 17x = 170, donc chaque part vaut 10 €.",
+              "id": "q7",
+              "options": ["x = 170 €", "x = 30 €", "x = 13 €", "10 €"],
+              "question": "Une classe reçoit 200 €. On met 30 € de côté, puis on partage le reste également entre 17 élèves. Quelle est la part de chaque élève, notée x en euros ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La distance ajoutée vaut 4x km : 18 + 4x = 210, soit 4x = 192 et x = 48 km/h.",
+              "id": "q8",
+              "options": [
+                "48 km/h",
+                "x = 52 km/h",
+                "x = 44 km/h",
+                "x = 192 km/h"
+              ],
+              "question": "Un cycliste a déjà parcouru 18 km. Il roule ensuite 4 heures à la vitesse constante de x km/h et atteint 210 km au total. Quelle est x, en km/h ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La réponse finale explicite ce que x mesure : par exemple « la largeur vaut 12 cm », avec l'unité.",
+              "id": "q9",
+              "options": [
+                "Seulement « x = … » sans aucune unité",
+                "Une phrase qui donne la valeur de x avec son unité et son sens dans le problème",
+                "Le résultat sans vérifier qu'il convient",
+                "La valeur de x sans dire ce qu'elle représente"
+              ],
+              "question": "À la fin d'un problème, que doit-on écrire avec le résultat obtenu pour x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'équation est 2(x + 6) = 44, soit x + 6 = 22, donc x = 16.",
+              "id": "q10",
+              "options": ["x = 22", "x = 38", "16", "x = 10"],
+              "question": "Un nombre x, augmenté de 6, puis doublé, donne 44. Quelle est la valeur de x ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Problèmes : mettre en équation puis résoudre"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Pour x = 8 : 5 × 8 − 8 = 32 et 2 × 8 + 16 = 32. Pour x = 18 : 18 ÷ 3 + 4 = 10.",
+              "id": "q1",
+              "options": [
+                "5x − 8 = 2x + 16 a pour solution x = 8",
+                "x ÷ 3 + 4 = 10 a pour solution x = 18",
+                "2(x + 4) = 20 a pour solution x = 4",
+                "7x + 3 = 45 a pour solution x = 7"
+              ],
+              "question": "Dans une synthèse variée d'équations du premier degré, quels couples équation-solution sont corrects ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "En regroupant : 4,5x − 2x = 22 + 3, soit 2,5x = 25, donc x = 10.",
+              "id": "q2",
+              "options": ["25", "5", "moins 10", "x = 10"],
+              "question": "Quelle est la solution de l'équation 4,5x − 3 = 2x + 22 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En développant : 3x + 15 = 2x + 29, donc x = 14.",
+              "id": "q3",
+              "options": ["14", "x = 21", "x = 9", "x = moins 14"],
+              "question": "En résolvant 3(x + 5) = 2x + 29, quelle valeur obtient-on pour x ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On multiplie les deux membres par 5 : x + 7 = 20, puis on soustrait 7 : x = 13.",
+              "id": "q4",
+              "options": ["x = 20", "13", "x = 12", "x = moins 13"],
+              "question": "Quelle valeur de x vérifie l'égalité (x + 7) ÷ 5 = 4 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "En regroupant : 5 + 11 = 2x + 6x, soit 16 = 8x, donc x = 2.",
+              "id": "q5",
+              "options": ["moins 2", "16", "2", "moins 16"],
+              "question": "Quelle est la solution de l'équation −6x + 5 = 2x − 11 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Remplacer x par 9 dans le membre de gauche donne 27 − 4 = 23, exactement le membre de droite.",
+              "id": "q6",
+              "options": [
+                "3 × 9 − 4 = 31, donc l'égalité est fausse",
+                "9 − 4 = 23, donc x = 9 convient",
+                "3 × 23 − 4 = 9, donc x = 9 convient",
+                "3 × 9 − 4 = 23, donc les deux membres valent 23"
+              ],
+              "question": "Quelle substitution vérifie correctement la solution x = 9 de l'équation 3x − 4 = 23 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une solution s'écrit avec x seul dans un membre : c'est la forme finale attendue après les opérations équilibrées.",
+              "id": "q7",
+              "options": [
+                "x = valeur, l'inconnue seule d'un côté",
+                "x + valeur = valeur, avec x encore présent",
+                "plusieurs inconnues mélangées des deux côtés",
+                "Sans jamais isoler x"
+              ],
+              "question": "Sous quelle forme présente-t-on proprement la solution d'une équation du premier degré ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En retranchant 4x des deux côtés, on obtient 1 = 9, ce qui est faux quel que soit x : il n'y a aucune solution.",
+              "id": "q8",
+              "options": [
+                "Tous les nombres la vérifient",
+                "Aucun nombre ne vérifie cette équation",
+                "x vaut nécessairement 1",
+                "x vaut nécessairement 9"
+              ],
+              "question": "Une équation se simplifie en 4x + 1 = 4x + 9. Que peut-on conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La longueur vaut 2x, donc le périmètre est 2x + 2(2x) = 72, soit 6x = 72 et x = 12 m.",
+              "id": "q9",
+              "options": ["24 m", "36 m", "x = 12 m", "18 m"],
+              "question": "Un terrain rectangulaire a pour largeur x m et pour longueur le double de sa largeur. Son périmètre vaut 72 m. Quelle est sa largeur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une longueur ne peut pas être négative : ce résultat signale une incohérence dans les données ou dans le modèle, à examiner.",
+              "id": "q10",
+              "options": [
+                "Affirmer que le segment mesure −5 cm",
+                "Transformer −5 cm en 5 cm sans justification",
+                "Ignorer le signe sans vérifier les données",
+                "Conclure que la situation est impossible telle quelle, car une longueur est positive"
+              ],
+              "question": "La résolution d'un problème de longueur donne x = −5 cm pour une longueur de segment. Que doit-on faire de ce résultat ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Résoudre : synthèse et contrôle du résultat"
+        }
+      ],
+      "title": "Résoudre"
+    }
+  ],
+  "year": "4e"
+}

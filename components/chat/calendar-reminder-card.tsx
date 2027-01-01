@@ -4,6 +4,7 @@ import { CalendarPlusIcon, DownloadIcon } from "@mdevs/icons";
 import { toast } from "sonner";
 
 type CalendarOutput = {
+  allDay?: boolean;
   attendees?: string[];
   description?: string | null;
   endDate?: string | null;
@@ -14,17 +15,24 @@ type CalendarOutput = {
   location?: string | null;
   outlookUrl?: string;
   startDate?: string;
+  timeZone?: string;
+  timezoneNote?: string;
   title?: string;
 };
 
-function formatFr(iso?: string | null): string {
+function formatFr(
+  iso?: string | null,
+  timeZone?: string,
+  allDay?: boolean
+): string {
   if (!iso) {
     return "";
   }
   try {
     return new Date(iso).toLocaleString("fr-FR", {
       dateStyle: "full",
-      timeStyle: "short",
+      ...(allDay ? {} : { timeStyle: "short" as const }),
+      ...(timeZone ? { timeZone } : {}),
     });
   } catch {
     return iso;
@@ -49,7 +57,7 @@ export function CalendarReminderCard({
 
   if (output?.error) {
     return (
-      <div className="w-[min(100%,450px)] rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+      <div className="w-[min(100%,450px)] rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
         {output.error}
       </div>
     );
@@ -84,13 +92,21 @@ export function CalendarReminderCard({
             {output?.title || "Événement"}
           </p>
           <p className="text-[11px] text-muted-foreground">
-            {formatFr(output?.startDate)}
-            {output?.endDate ? ` → ${formatFr(output.endDate)}` : ""}
+            {formatFr(output?.startDate, output?.timeZone, output?.allDay)}
+            {output?.endDate
+              ? ` → ${formatFr(output.endDate, output?.timeZone, output?.allDay)}`
+              : ""}
+            {output?.timeZone ? ` · ${output.timeZone}` : ""}
           </p>
         </div>
       </div>
 
       <div className="space-y-1.5 px-3 py-2.5 text-[11.5px]">
+        {output?.timezoneNote ? (
+          <p className="rounded-lg border border-warning/30 bg-warning/10 px-2 py-1 text-[11px] text-warning">
+            {output.timezoneNote}
+          </p>
+        ) : null}
         {output?.location ? (
           <p>
             <span className="font-semibold text-muted-foreground">Lieu :</span>{" "}

@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
-import { ai, LanguageModel, StreamEvent } from "@mdevs/mai-ai/effect"
+import { ai, StreamEvent } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
-import { TestLLM } from "@mdevs/mai-ai/testing"
+import { TestLLM } from "../../../ai/test/lib/testing"
 import { Agent } from "@mdevs/mai-core/agent"
 import { Bus } from "@mdevs/mai-core/bus"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
@@ -22,11 +22,12 @@ import { Deferred, Effect, Exit, Fiber, Layer } from "effect"
 import { TestClock } from "effect/testing"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
+import { languageModel } from "../../../ai/test/lib/model"
 
-const it = testEffect(Layer.merge(PluginTestLayer, TestLLM.testLayer()))
+const it = testEffect(Layer.merge(PluginTestLayer, TestLLM.layer()))
 
 const model = SessionRunnerModel.resolved(
-  LanguageModel.make({
+  languageModel({
     id: "test-model",
     provider: "test",
     api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),

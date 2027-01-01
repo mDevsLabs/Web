@@ -11,6 +11,7 @@ import {
 import { useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { useResumeQuizzly } from "@/components/quizzly/shell";
 
 type PublicQuestion = {
   id: string;
@@ -54,6 +55,7 @@ const fetcher = async (url: string) => {
  * fiche de synthèse → suppression RGPD.
  */
 export function CourseImportClient() {
+  const resume = useResumeQuizzly();
   const { data, mutate } = useSWR<{
     quizzes: UserQuizItem[];
     syntheses: UserSyntheseItem[];
@@ -184,6 +186,7 @@ export function CourseImportClient() {
       }
       setResult(json);
       await mutate();
+      await resume.mutate();
       toast.success(
         json.passed
           ? `Quiz validé ! +${json.xpGained} XP, +${json.gemsGained} gemmes`

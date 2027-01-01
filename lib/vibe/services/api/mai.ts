@@ -170,7 +170,8 @@ export class ApiMaiService extends ApiSettingsService {
     execute_tool?: { name: string; args: any },
     model?: string,
     context?: { post_id?: string },
-    conversationId?: string
+    conversationId?: string,
+    signal?: AbortSignal
   ): Promise<{
     reasoning?: string;
     reply: string;
@@ -196,6 +197,7 @@ export class ApiMaiService extends ApiSettingsService {
     return ApiServiceCore.request("/v1/mai/chat", {
       body: JSON.stringify(payload),
       method: "POST",
+      signal,
     });
   }
 
@@ -203,6 +205,7 @@ export class ApiMaiService extends ApiSettingsService {
     model?: string;
     postId?: string;
     conversationId?: string;
+    variant?: "default" | "shorter" | "longer";
   }): Promise<{
     success: boolean;
     reasoning?: string;
@@ -216,6 +219,7 @@ export class ApiMaiService extends ApiSettingsService {
       conversation_id: opts?.conversationId,
       model: opts?.model,
       reasoning_effort: "medium",
+      regenerate_variant: opts?.variant ?? "default",
     });
     return ApiServiceCore.request("/v1/mai/regenerate", {
       body: payload,

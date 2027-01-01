@@ -6,7 +6,7 @@
  */
 
 export const DEFAULT_IMAGE_MODEL = "black-forest-labs/flux-1.1-pro";
-export const DEFAULT_AUDIO_MODEL = "heygen/heygen-voice-1-turbo:free";
+export const DEFAULT_AUDIO_MODEL = "fish-audio/s3-pro:free";
 export const DEFAULT_AUDIO_VOICE = "nadine";
 
 /**

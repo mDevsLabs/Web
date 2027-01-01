@@ -1,53 +1,85 @@
 "use client";
 
 import type { UseChatHelpers } from "@ai-sdk/react";
-import {
-  FolderArchiveIcon,
-  GlobeIcon,
-  ImageIcon,
-  PaperclipIcon,
-  PlusIcon,
-  Volume2Icon,
-} from "@mdevs/icons";
+import { CheckIcon } from "@mdevs/icons";
 import { memo, useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { AgentPlusMenu } from "@/components/agent/composer/agent-plus-menu";
+import { DeepResearchDialogHost } from "@/components/research/deep-research-dialog-host";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useActiveChat as useActiveChatForTools } from "@/hooks/use-active-chat";
-import type { ToolId } from "@/lib/ai/tools/config";
+import { useProjects } from "@/hooks/use-projects";
+import { DEFAULT_AGENT_FLAGS } from "@/lib/agent/flags";
+import type { AgentComposerActionId } from "@/lib/agent/ui/composer-actions";
+import { TOOLS_META, type ToolId } from "@/lib/ai/tools/config";
+import { NATIVE_TOOL_IDS } from "@/lib/ai/tools/ids";
+import { isGhostExcludedChatTool } from "@/lib/chat/tool-policy";
 import type { ChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useModelCapabilities } from "./use-model-capabilities";
 
-// Menu « + » du chat : uniquement les actions de composition (fichiers, image,
-// audio, recherche Web). Les plugins et compétences se sélectionnent désormais
-// exclusivement via la mention @ dans le champ de saisie.
+// Outils dédiés déjà portés directement par des entrées du menu « + »
+// ou réservés au paramétrage de compte (non affichés dans le sélecteur Outils).
+const DEDICATED_OR_ACCOUNT_CHAT_TOOLS = new Set<string>([
+  "audioGenerate",
+  "getAccountProfile",
+  "getAccountUsage",
+  "getConversationsByDate",
+  "getUsageStats",
+  "imageGenerate",
+  "memory",
+  "updateAccountProfile",
+  "updateProfilePicture",
+  "webSearch",
+]);
+
+const SELECTABLE_CHAT_TOOLS = NATIVE_TOOL_IDS.filter(
+  (id) => !DEDICATED_OR_ACCOUNT_CHAT_TOOLS.has(id)
+);
+
+// Menu « + » du Chat : partage exactement l'interface AgentPlusMenu (même
+// registre d'actions sans Tâches), tout en conservant les outils natifs
+// réellement disponibles dans le mode Chat.
 function PurePlusMenuButton({
   fileInputRef,
+  memoryAtLimit = false,
   status,
   selectedModelId,
   onOpenCloudPicker,
   supportsTools = true,
 }: {
   fileInputRef: React.MutableRefObject<HTMLInputElement | null>;
+  memoryAtLimit?: boolean;
   status: UseChatHelpers<ChatMessage>["status"];
   selectedModelId: string;
   onOpenCloudPicker: () => void;
   supportsTools?: boolean;
 }) {
   const {
+    currentCapabilities,
     hasFileOrImage,
     hasStrictCaps: hasStrictCapsBtn,
     isVisionLoading,
   } = useModelCapabilities(selectedModelId);
 
-  const { pendingTools, togglePendingTool, isGhostMode } =
-    useActiveChatForTools();
-  const [open, setOpen] = useState(false);
+  const {
+    clearPendingProject,
+    isGhostMode,
+    pendingProject,
+    pendingTools,
+    setPendingProject,
+    togglePendingTool,
+  } = useActiveChatForTools();
+  const { projects, isLoading: isProjectsLoading } = useProjects();
+  const [projectDialogOpen, setProjectDialogOpen] = useState(false);
+  const [toolsDialogOpen, setToolsDialogOpen] = useState(false);
+  const [deepResearchOpen, setDeepResearchOpen] = useState(false);
 
   const handleDeviceUploadClick = () => {
     if (!hasFileOrImage && hasStrictCapsBtn && !isVisionLoading) {
@@ -61,7 +93,6 @@ function PurePlusMenuButton({
       return;
     }
     fileInputRef.current?.click();
-    setOpen(false);
   };
 
   const handleCloudImportClick = () => {
@@ -76,7 +107,6 @@ function PurePlusMenuButton({
       return;
     }
     onOpenCloudPicker();
-    setOpen(false);
   };
 
   const toggleToolExclusive = (toolId: ToolId, label: string) => {
@@ -91,223 +121,219 @@ function PurePlusMenuButton({
         ? `${label} désactivé`
         : `${label} activé pour le prochain message`
     );
-    setOpen(false);
   };
 
   const isImageActive = pendingTools.includes("imageGenerate" as ToolId);
   const isAudioActive = pendingTools.includes("audioGenerate" as ToolId);
   const isWebActive = pendingTools.includes("webSearch" as ToolId);
+  const isMemoryActive = pendingTools.includes("memory" as ToolId);
+  const hasOtherToolsActive = pendingTools.some((id: ToolId) =>
+    SELECTABLE_CHAT_TOOLS.includes(id as (typeof SELECTABLE_CHAT_TOOLS)[number])
+  );
+
+  const handleSelect = (id: AgentComposerActionId) => {
+    switch (id) {
+      case "deep-research":
+        setDeepResearchOpen(true);
+        return;
+      case "files":
+        handleDeviceUploadClick();
+        return;
+      case "library":
+        handleCloudImportClick();
+        return;
+      case "image":
+        if (isGhostMode) {
+          toast.error("La génération d'image est indisponible en Mode fantôme");
+          return;
+        }
+        toggleToolExclusive("imageGenerate", "Création d'image");
+        return;
+      case "audio":
+        if (isGhostMode) {
+          toast.error("La génération audio est indisponible en Mode fantôme");
+          return;
+        }
+        toggleToolExclusive("audioGenerate", "Génération audio");
+        return;
+      case "web":
+        toggleToolExclusive("webSearch", "Recherche sur le Web");
+        return;
+      case "memory":
+        if (memoryAtLimit && !isMemoryActive) {
+          toast.warning("Limite de mémoires atteinte.");
+          return;
+        }
+        toggleToolExclusive("memory", "Mémoire");
+        return;
+      case "project":
+        setProjectDialogOpen(true);
+        return;
+      case "tools":
+        if (!supportsTools) {
+          toast.warning("Ce modèle ne prend pas en charge les outils (tools).");
+          return;
+        }
+        setToolsDialogOpen(true);
+        return;
+      default:
+        return;
+    }
+  };
 
   return (
-    <Popover onOpenChange={setOpen} open={open}>
-      <PopoverTrigger asChild>
-        <Button
-          className={cn(
-            "h-9 w-9 sm:h-8 sm:w-8 rounded-full border border-border/40 p-1.5 transition-colors hover:bg-muted text-foreground cursor-pointer shrink-0 relative",
-            pendingTools.length > 0 &&
-              "bg-primary/10 border-primary/30 text-primary"
-          )}
-          data-testid="plus-menu-button"
-          disabled={status !== "ready" && status !== "error"}
-          title="Ajouter des options"
-          variant="ghost"
-        >
-          <PlusIcon className="size-4" />
-          {pendingTools.length > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 size-2 bg-primary rounded-full ring-2 ring-background" />
-          )}
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent
-        align="start"
-        className="w-[240px] sm:w-[260px] p-1.5 rounded-2xl border border-border/50 bg-popover/95 backdrop-blur-xl shadow-2xl flex flex-col gap-0.5 z-50"
-        side="top"
-        sideOffset={10}
-      >
-        {/* Ajouter des photos et fichiers */}
-        <button
-          className={cn(
-            "flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition-colors w-full cursor-pointer",
-            hasFileOrImage || isVisionLoading || !hasStrictCapsBtn
-              ? "hover:bg-muted/70 text-foreground"
-              : "opacity-45 cursor-not-allowed bg-muted/30"
-          )}
-          disabled={!hasFileOrImage && hasStrictCapsBtn}
-          onClick={handleDeviceUploadClick}
-          type="button"
-        >
-          <PaperclipIcon className="size-4 shrink-0 text-foreground/80" />
-          <span className="text-[13px] font-medium text-foreground truncate flex-1">
-            Photos et fichiers
-          </span>
-          {(isVisionLoading || (!hasFileOrImage && hasStrictCapsBtn)) && (
-            <span className="text-[10px] font-semibold text-muted-foreground shrink-0">
-              {isVisionLoading ? "…" : "Non supporté"}
-            </span>
-          )}
-        </button>
+    <>
+      <AgentPlusMenu
+        activeIds={{
+          audio: isAudioActive,
+          image: isImageActive,
+          memory: isMemoryActive,
+          project: Boolean(pendingProject),
+          tools: hasOtherToolsActive,
+          web: isWebActive,
+        }}
+        availability={{
+          capabilities: {
+            ...currentCapabilities,
+            tools: supportsTools,
+          },
+          flags: DEFAULT_AGENT_FLAGS,
+          isGhostMode,
+          memoryAtLimit,
+          mode: "chat",
+        }}
+        disabled={status !== "ready" && status !== "error"}
+        hasActiveSelection={pendingTools.length > 0 || Boolean(pendingProject)}
+        onSelect={handleSelect}
+        testId="plus-menu-button"
+      />
 
-        {/* Ajouter depuis la bibliothèque */}
-        <button
-          className={cn(
-            "flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition-colors w-full cursor-pointer",
-            hasFileOrImage || isVisionLoading || !hasStrictCapsBtn
-              ? "hover:bg-muted/70 text-foreground"
-              : "opacity-45 cursor-not-allowed bg-muted/30"
-          )}
-          disabled={!hasFileOrImage && hasStrictCapsBtn}
-          onClick={handleCloudImportClick}
-          type="button"
-        >
-          <FolderArchiveIcon className="size-4 shrink-0 text-foreground/80" />
-          <span className="text-[13px] font-medium text-foreground truncate flex-1">
-            Bibliothèque
-          </span>
-          {(isVisionLoading || (!hasFileOrImage && hasStrictCapsBtn)) && (
-            <span className="text-[10px] font-semibold text-muted-foreground shrink-0">
-              {isVisionLoading ? "…" : "Non supporté"}
-            </span>
-          )}
-        </button>
+      <DeepResearchDialogHost
+        mode="chat"
+        onOpenChange={setDeepResearchOpen}
+        open={deepResearchOpen}
+      />
 
-        {/* Créer une image */}
-        <button
-          className={cn(
-            "flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition-colors w-full cursor-pointer",
-            isGhostMode || !supportsTools
-              ? "opacity-50 cursor-not-allowed bg-muted/20"
-              : isImageActive
-                ? "bg-primary/10 border border-primary/30 ring-1 ring-primary/20 text-primary"
-                : "hover:bg-muted/70 text-foreground"
-          )}
-          disabled={isGhostMode || !supportsTools}
-          onClick={() => {
-            if (isGhostMode) {
-              toast.error(
-                "La génération d'image est indisponible en Mode fantôme"
-              );
-              return;
-            }
-            if (!supportsTools) {
-              toast.warning(
-                "La génération d'image nécessite un modèle avec support des outils."
-              );
-              return;
-            }
-            toggleToolExclusive("imageGenerate", "Création d'image");
-          }}
-          type="button"
-        >
-          <ImageIcon className="size-4 shrink-0 text-info" />
-          <span className="text-[13px] font-medium truncate flex-1">
-            Créer une image
-          </span>
-          {isGhostMode ? (
-            <span className="shrink-0 rounded-full bg-ghost/20 px-1.5 py-0.5 text-[9px] font-semibold text-ghost">
-              FANTÔME
-            </span>
-          ) : supportsTools ? (
-            isImageActive ? (
-              <span className="text-[9px] bg-primary text-primary-foreground font-semibold px-1.5 py-0.5 rounded-full shrink-0">
-                ACTIF
-              </span>
-            ) : null
-          ) : (
-            <span className="text-[9px] bg-destructive/15 text-destructive font-semibold px-1.5 py-0.5 rounded-full shrink-0">
-              SANS TOOLS
-            </span>
-          )}
-        </button>
+      {/* Sélecteur de projet pour le prochain échange Chat */}
+      <Dialog onOpenChange={setProjectDialogOpen} open={projectDialogOpen}>
+        <DialogContent className="max-h-[80vh] overflow-y-auto sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Relier à un projet</DialogTitle>
+            <DialogDescription>
+              Les nouvelles discussions seront associées au projet choisi.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-1.5">
+            {isProjectsLoading ? (
+              <p className="text-xs text-muted-foreground">
+                Chargement des projets…
+              </p>
+            ) : projects.length === 0 ? (
+              <p className="text-xs text-muted-foreground">
+                Aucun projet disponible pour le moment.
+              </p>
+            ) : (
+              <>
+                {pendingProject ? (
+                  <button
+                    className="flex items-center justify-between rounded-xl border border-border/60 px-3 py-2 text-left text-sm transition-colors hover:bg-muted cursor-pointer"
+                    onClick={() => {
+                      clearPendingProject();
+                      setProjectDialogOpen(false);
+                    }}
+                    type="button"
+                  >
+                    <span>Aucun projet</span>
+                  </button>
+                ) : null}
+                {projects.map((project) => {
+                  const selected = pendingProject?.id === project.id;
+                  return (
+                    <button
+                      className={cn(
+                        "flex items-center justify-between rounded-xl border px-3 py-2 text-left text-sm transition-colors cursor-pointer",
+                        selected
+                          ? "border-primary/40 bg-primary/10 font-medium"
+                          : "border-border/60 hover:bg-muted"
+                      )}
+                      key={project.id}
+                      onClick={() => {
+                        setPendingProject({
+                          color: project.color ?? undefined,
+                          icon: project.icon ?? undefined,
+                          id: project.id,
+                          name: project.name,
+                        });
+                        setProjectDialogOpen(false);
+                      }}
+                      type="button"
+                    >
+                      <span className="truncate">{project.name}</span>
+                      {selected ? (
+                        <CheckIcon className="size-4 shrink-0 text-primary" />
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
 
-        {/* Créer un audio ou son */}
-        <button
-          className={cn(
-            "flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition-colors w-full cursor-pointer",
-            isGhostMode || !supportsTools
-              ? "opacity-50 cursor-not-allowed bg-muted/20"
-              : isAudioActive
-                ? "bg-primary/10 border border-primary/30 ring-1 ring-primary/20 text-primary"
-                : "hover:bg-muted/70 text-foreground"
-          )}
-          disabled={isGhostMode || !supportsTools}
-          onClick={() => {
-            if (isGhostMode) {
-              toast.error(
-                "La génération audio est indisponible en Mode fantôme"
+      {/* Sélecteur des outils natifs disponibles en mode Chat */}
+      <Dialog onOpenChange={setToolsDialogOpen} open={toolsDialogOpen}>
+        <DialogContent className="max-h-[80vh] overflow-y-auto sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Outils disponibles en mode Chat</DialogTitle>
+            <DialogDescription>
+              Activez ou désactivez les outils pour le prochain message.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {SELECTABLE_CHAT_TOOLS.map((toolId) => {
+              const meta = TOOLS_META[toolId];
+              if (!meta) {
+                return null;
+              }
+              const Icon = meta.icon;
+              const disabledInGhost =
+                isGhostMode && isGhostExcludedChatTool(toolId);
+              const active = pendingTools.includes(toolId);
+              return (
+                <button
+                  className={cn(
+                    "flex items-start gap-2.5 rounded-xl border p-2.5 text-left transition-colors cursor-pointer",
+                    disabledInGhost
+                      ? "cursor-not-allowed border-border/40 opacity-50"
+                      : active
+                        ? "border-primary/40 bg-primary/10"
+                        : "border-border/60 hover:bg-muted/60"
+                  )}
+                  disabled={disabledInGhost}
+                  key={toolId}
+                  onClick={() => togglePendingTool(toolId)}
+                  type="button"
+                >
+                  <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-1 text-xs font-semibold text-foreground">
+                      <span className="truncate">{meta.label}</span>
+                      {active ? (
+                        <CheckIcon className="size-3.5 shrink-0 text-primary" />
+                      ) : null}
+                    </span>
+                    <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-muted-foreground">
+                      {meta.description}
+                    </span>
+                  </span>
+                </button>
               );
-              return;
-            }
-            if (!supportsTools) {
-              toast.warning(
-                "La génération audio nécessite un modèle avec support des outils."
-              );
-              return;
-            }
-            toggleToolExclusive("audioGenerate", "Génération audio");
-          }}
-          type="button"
-        >
-          <Volume2Icon className="size-4 shrink-0 text-success" />
-          <span className="text-[13px] font-medium truncate flex-1">
-            Créer un audio
-          </span>
-          {isGhostMode ? (
-            <span className="shrink-0 rounded-full bg-ghost/20 px-1.5 py-0.5 text-[9px] font-semibold text-ghost">
-              FANTÔME
-            </span>
-          ) : supportsTools ? (
-            isAudioActive ? (
-              <span className="text-[9px] bg-primary text-primary-foreground font-semibold px-1.5 py-0.5 rounded-full shrink-0">
-                ACTIF
-              </span>
-            ) : null
-          ) : (
-            <span className="text-[9px] bg-destructive/15 text-destructive font-semibold px-1.5 py-0.5 rounded-full shrink-0">
-              SANS TOOLS
-            </span>
-          )}
-        </button>
-
-        {/* Recherche sur le Web */}
-        <button
-          className={cn(
-            "flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition-colors w-full cursor-pointer",
-            supportsTools
-              ? isWebActive
-                ? "bg-primary/10 border border-primary/30 ring-1 ring-primary/20 text-primary"
-                : "hover:bg-muted/70 text-foreground"
-              : "opacity-50 cursor-not-allowed bg-muted/20"
-          )}
-          disabled={!supportsTools}
-          onClick={() => {
-            if (!supportsTools) {
-              toast.warning(
-                "La recherche Web nécessite un modèle avec support des outils."
-              );
-              return;
-            }
-            toggleToolExclusive("webSearch", "Recherche sur le Web");
-          }}
-          type="button"
-        >
-          <GlobeIcon className="size-4 shrink-0 text-info" />
-          <span className="text-[13px] font-medium truncate flex-1">
-            Recherche sur le Web
-          </span>
-          {supportsTools ? (
-            isWebActive ? (
-              <span className="text-[9px] bg-primary text-primary-foreground font-semibold px-1.5 py-0.5 rounded-full shrink-0">
-                ACTIF
-              </span>
-            ) : null
-          ) : (
-            <span className="text-[9px] bg-destructive/15 text-destructive font-semibold px-1.5 py-0.5 rounded-full shrink-0">
-              SANS TOOLS
-            </span>
-          )}
-        </button>
-      </PopoverContent>
-    </Popover>
+            })}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 

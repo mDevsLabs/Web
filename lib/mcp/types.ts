@@ -109,6 +109,12 @@ export type McpJsonRpcRequest = {
   params?: Record<string, unknown>;
 };
 
+export type McpJsonRpcNotification = {
+  jsonrpc: "2.0";
+  method: string;
+  params?: Record<string, unknown>;
+};
+
 export type McpJsonRpcResponse<T = unknown> = {
   jsonrpc: "2.0";
   id: string | number;

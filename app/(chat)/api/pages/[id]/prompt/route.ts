@@ -1,4 +1,6 @@
 import { errorResponse } from "@/lib/api/error-response";
+import { buildProjectPagesPromptBlock } from "@/lib/chat/project-pages-context";
+import { getProjectPagesForInjection } from "@/lib/db/queries/pages";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { getPageAccess } from "@/lib/pages/access";
 import { pageErrorResponse, requirePageSession } from "@/lib/pages/http";
@@ -25,11 +27,22 @@ export async function GET(_request: Request, { params }: Params) {
     if (!access || !canReadPagePrompt(access.role)) {
       return errorResponse("not_found", { message: "Page introuvable." });
     }
-    const prefs = await getUserPreferences(auth.userId);
-    const memoryBlock = await memoryBlockForPage({
-      projectId: access.page.projectId ?? null,
-      tier: auth.session.user.tier,
-      userId: auth.userId,
+    const [prefs, memoryBlock, projectPages] = await Promise.all([
+      getUserPreferences(auth.userId),
+      memoryBlockForPage({
+        projectId: access.page.projectId ?? null,
+        tier: auth.tier,
+        userId: auth.userId,
+      }),
+      access.page.projectId
+        ? getProjectPagesForInjection({
+            projectId: access.page.projectId,
+          }).catch(() => [])
+        : Promise.resolve([]),
+    ]);
+    const projectPagesBlock = buildProjectPagesPromptBlock({
+      excludePageId: access.page.id,
+      pages: projectPages,
     });
     return Response.json({
       prompt: buildPageSystemPrompt({
@@ -40,6 +53,7 @@ export async function GET(_request: Request, { params }: Params) {
         memoryBlock,
         pagePrompt: access.page.customPrompt,
         projectInstructions: access.projectInstructions,
+        projectPagesBlock,
         selection: null,
       }),
     });

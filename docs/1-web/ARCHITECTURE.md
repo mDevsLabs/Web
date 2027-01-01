@@ -1,65 +1,71 @@
-# Architecture globale de mAI Web — Refonte & Migration
+# Architecture globale de mAI Web
 
-mAI Web est conçu autour d'une architecture full-stack Next.js unifiée, directement connectée à PostgreSQL Neon, aux fournisseurs IA externes et orchestrée via GitHub Actions.
+mAI Web repose sur une architecture applicative unifiée assurant le rendu de
+l'interface, l'authentification, la persistance des espaces utilisateurs,
+l'orchestration des modèles d'IA et les tâches planifiées.
 
 ```mermaid
 flowchart TD
     Client["Client Navigateur (React 19)"]
 
-    subgraph "Application Next.js 16 (Full-Stack sur Vercel)"
-        Proxy["proxy.ts (Interception & Auth Liveness)"]
+    subgraph "Application Web unifiée"
+        Proxy["proxy.ts (Interception et contrôle de session)"]
         AppRouter["App Router (app/(chat)/*)"]
-        ServerActions["Server Actions & Server-Only Modules"]
-        UsageEngine["Moteur d'Usage en % (lib/plans/usage-engine.ts)"]
-        Drizzle["Drizzle ORM"]
-        DirectAI["Fournisseurs IA (OpenRouter, Comet, Deepgram...)"]
+        ServerActions["Actions et modules serveur"]
+        UsageEngine["Moteur d'usage et quotas (lib/plans/)"]
+        DataLayer["Couche d'accès aux données (lib/db/)"]
+        ModelGateway["Passerelle modèles IA (lib/ai/)"]
     end
 
-    subgraph "Stockage & Base de données"
-        NeonDB[("PostgreSQL Neon (Multi-tenant & Auth OTP)")]
-        RedisCache[("Upstash / Redis (Rate-limits & Streams)")]
-        Z1Storage[("Z1 Storage / S3 (Médias & Fichiers)")]
-    end
-
-    subgraph "Planification & Automatisation"
-        GHA["GitHub Actions (build, audits — aucun cron planifié)"]
+    subgraph "Services de persistance et médias"
+        DataStore[("Stockage applicatif persistant")]
+        RateLimit[("Limitation de débit et flux")]
+        MediaStorage[("Stockage sécurisé des pièces jointes")]
     end
 
     Client --> Proxy
     Proxy --> AppRouter
     AppRouter --> ServerActions
     ServerActions --> UsageEngine
-    ServerActions --> Drizzle
-    Drizzle --> NeonDB
-    ServerActions --> RedisCache
-    ServerActions --> Z1Storage
-    ServerActions --> DirectAI
-    GHA -->|CRON_SECRET / APP_URL| AppRouter
+    ServerActions --> DataLayer
+    DataLayer --> DataStore
+    ServerActions --> RateLimit
+    ServerActions --> MediaStorage
+    ServerActions --> ModelGateway
 ```
 
 ---
 
-## 1. Rôle de l'Application Next.js 16 (Full-Stack)
+## 1. Rôle de l'application Web
 
-L'application Next.js gère :
-- **Le rendu de l'interface utilisateur** (React 19, streaming React Server Components).
-- **L'authentification et sessions sécurisées sur Neon** : Codes OTP de vérification par email (`verification_codes`), révocation de jetons (`token_blacklist`), session utilisateur vérifiée directement en base de données.
-- **La persistance des données utilisateur** : Conversations, messages, artefacts, configurations d'agents, préférences via PostgreSQL Neon et Drizzle ORM.
-- **Le moteur d'usage en pourcentage** (`lib/plans/usage-engine.ts`) : Calcul normalisé par forfait (Free: 100, Plus: 200, Pro: 400, Max: 1 000 unités), réinitialisé le lundi à 00:00 UTC, remplaçant l'affichage brut des tokens par message.
-- **L'intégration directe des modèles IA** : Les requêtes s'adressent directement aux fournisseurs IA (OpenRouter pour LLM et GPT-6, Comet API pour les images). Les alias souverains mAI (mAI-2.5 Opal, Apex, Omni) sont résolus vers leurs backends respectifs (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec injection du prompt d'identité souverain.
-
----
-
-## 2. Décommissionnement de Val Town & Planification GitHub Actions
-
-- **Extinction programmée de Val Town** : Aucune dépendance critique ne repose désormais sur le runtime SQLite ou les vals de Val Town.
-- **GitHub Actions (build & audits uniquement)** :
-  - Aucun workflow planifié ne réveille Neon : `cron-master.yml` et les `cron-*.yml` ont été supprimés (offre gratuite Neon : 100 CU-hours/mois). Les ticks `app/api/cron/**` sont déclenchés manuellement via `workflow_dispatch`.
-  - `models-sync.yml` : Synchronisation biquotidienne (toutes les 12h) du catalogue de modèles IA.
+L'application Web gère :
+- **Le rendu de l'interface utilisateur** (React 19, streaming et composants serveur).
+- **L'authentification et les sessions sécurisées** : codes de vérification par e-mail, double authentification et révocation des jetons.
+- **La persistance des données utilisateur** : conversations, messages, artefacts, configurations d'agents et préférences.
+- **Les quotas et le suivi d'usage** (`lib/plans/tier-limits.ts`, `lib/plans/usage-engine.ts`) : quotas hebdomadaires par forfait (Free, Plus, Pro, Max), réinitialisés le lundi à 00:00 UTC.
+- **L'intégration des modèles IA** : les alias de la famille mAI-3 (`mai-3-opal`, `mai-3-apex`, `mai-3-omni`, déclinaisons open source) et mAI-2.5 sont résolus côté serveur via `lib/ai/providers.ts` avec injection du prompt d'identité (`lib/ai/mai-identity.ts`).
+- **La voix locale et l'audio** : détection d'activité vocale et synthèse vocale (`lib/voice/`, `components/voice/`, `public/voice/`), sans exposer de secret au client.
+- **Les 7 outils internes enrichis** : `calculator`, `convert-units`, `date-time`, `fetch-rss`, `search-workspace`, `suggest-followups` et `text-stats` sous `lib/agent/tools/internal/`.
 
 ---
 
-## 3. Communication sécurisée et isolation
+## 2. Planification et maintenance
 
-- **Validation des URLs amont (`safe-fetch.ts`)** : Toute requête sortante vers un domaine externe valide l'adresse IP de destination pour bloquer les attaques SSRF (Server-Side Request Forgery) sur les adresses privées (`127.0.0.1`, `169.254.169.254`, `10.0.0.0/8`...).
-- **Secrets MCP et intégrations isolés** : Les clés et configurations des serveurs MCP sont chiffrées à l'aide d'AES-256-GCM (`MCP_ENCRYPTION_KEY`).
+- **Ordonnancement consolidé** : les ticks déclarés dans `lib/cron/ticks.ts` sont exécutés de façon coordonnée avec verrouillage idempotent (`cron_ticks`) et déclenchement manuel possible via `scripts/cron/run-tick.mjs`.
+- **Maintenance du catalogue** : synchronisation manuelle via `pnpm models:update` (`scripts/updateModels.ts`) ou `pnpm admin` (`scripts/admin.ts`).
+
+---
+
+## 3. Modes de travail et environnements mAI 1.0.0
+
+- **Quatre modes de travail unifiés** : **Chat** (`lib/chat/stream.ts`), **Agent** (`lib/agent/runtime.ts`), **Plan** (`app/(chat)/api/plan/route.ts`, strictement en lecture seule côté serveur via `lib/plan/read-only-policy.ts`) et **May** (`lib/may/`, assistante continue réservée aux forfaits payants avec contrôle en direct). Le mode d'une conversation (`Chat.mode`) est fixe ; le bouton « Exécuter ce plan dans Agent » crée une conversation enfant liée (`Chat.parentChatId`) avec le plan Markdown structuré injecté.
+- **Deux environnements d'exécution** :
+  - **Web — Cloud** : exécution des outils natifs, connecteurs, serveurs MCP distants, applications `mAI Tools` et contrôle à distance d'un appareil mAICLI connecté. Agent et Plan exigent un forfait payant (`Plus+`) ; seul le mode `Chat` est ouvert au forfait `Free`.
+  - **Desktop — Local** : application de bureau (`apps/desktop`) embarquant le runtime local sous quota hebdomadaire partagé.
+- **Espaces principaux** : `mAI`, `Vibe`, `Quizzly`, plus l'accès dédié **Tools** (`/tools`) et le lien discret vers le **Site** officiel (`/site`). `mAI Code` et `mAI CLI` ne sont plus présents dans le panneau des applications Web.
+
+## 4. Communication sécurisée et isolation
+
+- **Validation des URL sortantes (`safe-fetch.ts`)** : toute requête vers un domaine externe valide l'adresse de destination afin de bloquer les accès aux réseaux privés (protection anti-SSRF).
+- **Secrets isolés** : les secrets des serveurs MCP, intégrations et applications mAI Tools sont chiffrés au repos avec dérivation par contexte (`mcpSecretContext`, `integrationSecretContext`, `appInstallationSecretContext`, `appAuthorSecretContext`).
+- **Système central mAI Tools** : voir [`docs/1-web/MAI_TOOLS.md`](./MAI_TOOLS.md).

@@ -139,6 +139,10 @@ describe("Lot 2 (I-04, I-05) — Cache mAI Search déterministe & annulation des
 
     // Exécution réelle d'une course avec fetch : les tentatives perdantes sont
     // abortées et comptabilisées comme `raceCancelled`, distinct des `timeouts`.
+    // La journalisation `race_cancelled` étant opt-in (`MAI_DEBUG_SEARCH=1`),
+    // on l'active le temps de l'assertion puis on restaure l'environnement.
+    const previousDebugSearch = process.env.MAI_DEBUG_SEARCH;
+    process.env.MAI_DEBUG_SEARCH = "1";
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
     resetYouRaceTelemetry();
@@ -176,29 +180,37 @@ describe("Lot 2 (I-04, I-05) — Cache mAI Search déterministe & annulation des
         });
       });
 
-    const { clearMaiSearchCache, executeMaiSearch } = await import(
-      "@/lib/search/you-client"
-    );
-    clearMaiSearchCache();
+    try {
+      const { clearMaiSearchCache, executeMaiSearch } = await import(
+        "@/lib/search/you-client"
+      );
+      clearMaiSearchCache();
 
-    const res = await executeMaiSearch({
-      count: 1,
-      query: "test-abort-perdantes",
-      sources: ["web"],
-    });
-    expect(res.results).toHaveLength(1);
-    await new Promise((r) => setTimeout(r, 20));
-    const snapshot = getYouRaceTelemetry();
-    expect(snapshot.wins).toBeGreaterThanOrEqual(1);
-    expect(snapshot.raceCancelled).toBeGreaterThanOrEqual(1);
-    expect(snapshot.timeouts).toBe(0);
-    expect(warnSpy).not.toHaveBeenCalledWith(
-      expect.stringContaining('"outcome":"timeout"')
-    );
-    expect(infoSpy).toHaveBeenCalledWith(
-      expect.stringContaining('"outcome":"race_cancelled"')
-    );
-    raceFetchSpy.mockRestore();
+      const res = await executeMaiSearch({
+        count: 1,
+        query: "test-abort-perdantes",
+        sources: ["web"],
+      });
+      expect(res.results).toHaveLength(1);
+      await new Promise((r) => setTimeout(r, 20));
+      const snapshot = getYouRaceTelemetry();
+      expect(snapshot.wins).toBeGreaterThanOrEqual(1);
+      expect(snapshot.raceCancelled).toBeGreaterThanOrEqual(1);
+      expect(snapshot.timeouts).toBe(0);
+      expect(warnSpy).not.toHaveBeenCalledWith(
+        expect.stringContaining('"outcome":"timeout"')
+      );
+      expect(infoSpy).toHaveBeenCalledWith(
+        expect.stringContaining('"outcome":"race_cancelled"')
+      );
+    } finally {
+      if (previousDebugSearch === undefined) {
+        delete process.env.MAI_DEBUG_SEARCH;
+      } else {
+        process.env.MAI_DEBUG_SEARCH = previousDebugSearch;
+      }
+      raceFetchSpy.mockRestore();
+    }
   });
 });
 

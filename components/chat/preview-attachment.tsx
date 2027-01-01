@@ -20,7 +20,7 @@ function getAttachmentIcon(contentType?: string, name?: string) {
   const ct = (contentType || "").toLowerCase();
   const n = (name || "").toLowerCase();
   if (ct.includes("pdf") || n.endsWith(".pdf")) {
-    return <FileTextIcon className="size-6 text-red-500" />;
+    return <FileTextIcon className="size-6 text-destructive" />;
   }
   if (
     ct.includes("sheet") ||

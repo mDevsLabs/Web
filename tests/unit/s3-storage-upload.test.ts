@@ -96,6 +96,24 @@ describe("S3 / Z1 uploadWithFallback — Content-Length explicite", () => {
     expect(secondHeaders.get("content-length")).toBe("4");
   });
 
+  it("n'envoie aucune ACL publique quand l'appelant n'en demande pas", async () => {
+    fetchMock.mockResolvedValue(new Response("", { status: 200 }));
+
+    const res = await uploadWithFallback(
+      primaryNode,
+      "cloud/u1/doc.pdf",
+      new Uint8Array([1, 2, 3]),
+      { contentType: "application/pdf" }
+    );
+
+    expect(res.success).toBe(true);
+    const headers = new Headers(
+      (fetchMock.mock.calls[0] as [string, RequestInit])[1].headers
+    );
+    // Défaut privé : seul un `acl` explicite doit poser l'en-tête.
+    expect(headers.get("x-amz-acl")).toBeNull();
+  });
+
   it("n'invente pas les buckets 6..10 lorsque seuls 5 buckets sont configurés", () => {
     process.env.S3_BUCKET_1 = "mai-storage-1";
     process.env.S3_BUCKET_2 = "john-smith";

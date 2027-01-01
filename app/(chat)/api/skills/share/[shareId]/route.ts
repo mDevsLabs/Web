@@ -1,5 +1,6 @@
 import { errorResponse } from "@/lib/api/error-response";
 import { getPublicSkillByShareId } from "@/lib/db/queries";
+import { toPublicSkillDto } from "@/lib/db/queries/skills";
 
 export async function GET(
   _request: Request,
@@ -14,5 +15,5 @@ export async function GET(
     });
   }
 
-  return Response.json(found);
+  return Response.json(toPublicSkillDto(found));
 }

@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-posts-core.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
@@ -18,6 +14,7 @@
  */
 
 import { getDb } from "./config";
+import { canRunLazySchemaEnsure } from "./schema-ensure";
 
 export const isUuid = (v: any): boolean =>
   typeof v === "string" &&
@@ -70,7 +67,9 @@ export function stripHtmlTags(text: string): string {
 let lastPublishCheck = 0;
 export async function publishDuePosts(): Promise<void> {
   const now = Date.now();
-  if (now - lastPublishCheck < 30_000) return;
+  // Le cron `/api/cron/hourly` déclenche déjà la publication des vibes
+  // planifiées ; 5 minutes d'espacement évitent les scans inutiles sur lecture.
+  if (now - lastPublishCheck < 300_000) return;
   lastPublishCheck = now;
   try {
     await ensurePostColumns();
@@ -323,18 +322,20 @@ export async function attachCollaborators(posts: any[]) {
   }
 }
 
-/** Hydratation combinée sondages + collaborateurs (une seule import côté feed). */
+/** Hydratation combinée sondages + collaborateurs en parallèle. */
 export async function attachPollsAndCollabs(
   posts: any[],
   currentUserId: number | null
 ) {
-  await attachPolls(posts, currentUserId).catch(() => {});
-  await attachCollaborators(posts).catch(() => {});
+  await Promise.all([
+    attachPolls(posts, currentUserId).catch(() => {}),
+    attachCollaborators(posts).catch(() => {}),
+  ]);
 }
 
 let postColumnsReady = false;
 export const ensurePostColumns = async () => {
-  if (postColumnsReady) return;
+  if (postColumnsReady || !canRunLazySchemaEnsure()) return;
   try {
     const sql = getDb();
     await sql`ALTER TABLE posts ADD COLUMN IF NOT EXISTS ai_generated BOOLEAN DEFAULT FALSE`.catch(
@@ -532,7 +533,7 @@ export const ensurePostColumns = async () => {
 // Épinglage sur son profil de posts (y compris d'autres comptes), max 2 au total
 let profilePinnedReady = false;
 export const ensureProfilePinnedPostsTable = async () => {
-  if (profilePinnedReady) return;
+  if (profilePinnedReady || !canRunLazySchemaEnsure()) return;
   try {
     const sql = getDb();
     await sql`

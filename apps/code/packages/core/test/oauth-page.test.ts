@@ -6,7 +6,7 @@ describe("OauthCallbackPage", () => {
     const html = OauthCallbackPage.cancelled({ provider: "Poe" })
 
     expect(html).toContain("Authorization cancelled")
-    expect(html).toContain("You didn't connect mAI Code to Poe.")
+    expect(html).toContain("You didn't connect mAICLI to Poe.")
     expect(html).toContain('data-status="cancelled"')
     expect(html).not.toContain("Authorization failed")
     expect(html).not.toContain("<script>")

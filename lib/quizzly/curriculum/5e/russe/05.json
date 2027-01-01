@@ -1,2693 +1,2754 @@
 {
+  "flashcards": [
+    {
+      "answer": "Вчера (vchera) он играл (on igral). / Вчера (vchera) мы гуляли (my gulyali).",
+      "hint": "Вчера (vchera) indique que l'action est passée, la veille.",
+      "id": "5e-russe-05-fc-1",
+      "question": "Quelles phrases parlent d'« hier » ?"
+    },
+    {
+      "answer": "он писал (on pisal) / она писала (ona pisala)",
+      "hint": "-л et -ла signalent le passé au singulier.",
+      "id": "5e-russe-05-fc-2",
+      "question": "Quelles réponses sont bien au passé ?"
+    },
+    {
+      "answer": "я читал (ya chital) / я читала (ya chitala)",
+      "hint": "Я (ya) peut prendre -л ou -ла selon le locuteur.",
+      "id": "5e-russe-05-fc-3",
+      "question": "Quelles formes conviennent pour « je » au passé ?"
+    },
+    {
+      "answer": "они читали (oni chitali) / они играли (oni igrali)",
+      "hint": "Они (oni) prend la terminaison -ли (li) au passé.",
+      "id": "5e-russe-05-fc-4",
+      "question": "Quelles formes sont au passé pour « ils / elles » ?"
+    }
+  ],
   "id": "5e-russe-05",
-  "year": "5e",
-  "subject": "russe",
-  "title": "Le passé en russe",
   "order": 5,
+  "subject": "russe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Raconter hier » et « Marqueurs de temps »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Raconter hier",
+      "Unité 2 — Marqueurs de temps",
+      "Вчера (vchera) indique que l'action est passée, la veille.",
+      "-л et -ла signalent le passé au singulier.",
+      "Я (ya) peut prendre -л ou -ла selon le locuteur."
+    ],
+    "summary": "Synthèse de Russe (5e) sur « Le passé en russe » : Raconter hier et Marqueurs de temps.",
+    "title": "Le passé en russe"
+  },
+  "title": "Le passé en russe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Raconter hier",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent d'« hier » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Вчера (vchera) indique que l'action est passée, la veille.",
+              "id": "q1",
               "options": [
                 "Вчера (vchera) он играл (on igral).",
                 "Сегодня (segodnya) она читает (ona chitaet).",
                 "Вчера (vchera) мы гуляли (my gulyali).",
                 "Завтра (zavtra) они пойдут (oni poydut)."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases parlent d'« hier » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Hier » en russe, c'est :",
+              "correctAnswers": [0],
               "explanation": "Вчera (vchera) est le mot-clé du chapitre pour situer hier.",
+              "id": "q2",
               "options": [
                 "вчера (vchera)",
                 "утром (utrom)",
                 "потом (potom)",
                 "вечером (vecherom)"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier » en russe, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Il lisait :",
+              "correctAnswers": [0],
               "explanation": "Avec он, le passé de читать (chitat') est читал (chital).",
+              "id": "q3",
               "options": [
                 "он читал (on chital)",
                 "он читала (on chitala)",
                 "она читал (ona chital)",
                 "они читал (oni chital)"
               ],
-              "correctAnswers": [0]
+              "question": "Il lisait :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Elle lisait :",
+              "correctAnswers": [0],
               "explanation": "Avec она, la forme est читала (chitala).",
+              "id": "q4",
               "options": [
                 "она читала (ona chitala)",
                 "она читал (ona chital)",
                 "он читала (on chitala)",
                 "мы читала (my chitala)"
               ],
-              "correctAnswers": [0]
+              "question": "Elle lisait :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Вчера (vchera) он читал (on chital) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Marqueur de temps + sujet + passé = récit d'hier.",
+              "id": "q5",
               "options": [
                 "Hier, il lisait.",
                 "Aujourd'hui, il lit.",
                 "Hier, elle lisait.",
                 "Demain, il lira."
               ],
-              "correctAnswers": [0]
+              "question": "« Вчера (vchera) он читал (on chital) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase qui raconte hier :",
+              "correctAnswers": [0],
               "explanation": "Il faut вчera et un verbe au passé, pas au présent.",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) она смотрела (ona smotrela) фильм (film).",
                 "Сейчас (seychas) он смотрит (on smotrit) фильм (film).",
                 "Завтра (zavtra) она смотрит (ona smotrit) фильм (film).",
                 "Вчера (vchera) она смотрит (ona smotrit) фильм (film)."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase qui raconte hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Il jouait (играть / igrat') :",
+              "correctAnswers": [0],
               "explanation": "Passé masculin : играл (igral).",
+              "id": "q7",
               "options": [
                 "он играл (on igral)",
                 "он играла (on igrala)",
                 "она играл (ona igral)",
                 "мы играл (my igral)"
               ],
-              "correctAnswers": [0]
+              "question": "Il jouait (играть / igrat') :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Où place-t-on souvent « вчера (vchera) » ?",
+              "correctAnswers": [0],
               "explanation": "En russe courant, le temps ouvre la phrase de récit.",
+              "id": "q8",
               "options": [
                 "En début de phrase",
                 "Toujours après le verbe",
                 "Uniquement à la fin",
                 "Jamais avec un sujet"
               ],
-              "correctAnswers": [0]
+              "question": "Où place-t-on souvent « вчера (vchera) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Accord correct sujet / verbe au passé :",
+              "correctAnswers": [0],
               "explanation": "Genre du sujet = terminaison -л ou -ла.",
+              "id": "q9",
               "options": [
                 "она — слушала (slushala)",
                 "она — слушал (slushal)",
                 "он — слушала (slushala)",
                 "он — слушают (slushayut)"
               ],
-              "correctAnswers": [0]
+              "question": "Accord correct sujet / verbe au passé :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Hier, elle écoutait :",
+              "correctAnswers": [0],
               "explanation": "Вчera + она + passé en -ла.",
+              "id": "q10",
               "options": [
                 "Вчера (vchera) она слушала (ona slushala).",
                 "Вчера (vchera) он слушала (on slushala).",
                 "Сегодня (segodnya) она слушала (ona slushala).",
                 "Вчера (vchera) она слушает (ona slushaet)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, elle écoutait :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses sont bien au passé ?",
+              "correctAnswers": [0, 1],
               "explanation": "-л et -ла signalent le passé au singulier.",
+              "id": "q1",
               "options": [
                 "он писал (on pisal)",
                 "она писала (ona pisala)",
                 "он пишет (on pishet)",
                 "она пишет (ona pishet)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses sont bien au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Il regardait :",
+              "correctAnswers": [0],
               "explanation": "Смотреть : смотрел (smotrel) au masculin.",
+              "id": "q2",
               "options": [
                 "он смотрел (on smotrel)",
                 "он смотрела (on smotrela)",
                 "она смотрел (ona smotrel)",
                 "они смотрел (oni smotrel)"
               ],
-              "correctAnswers": [0]
+              "question": "Il regardait :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Elle regardait :",
+              "correctAnswers": [0],
               "explanation": "Forme féminine : смотрела (smotrela).",
+              "id": "q3",
               "options": [
                 "она смотрела (ona smotrela)",
                 "она смотрел (ona smotrel)",
                 "он смотрела (on smotrela)",
                 "ты смотрела (ty smotrela)"
               ],
-              "correctAnswers": [0]
+              "question": "Elle regardait :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Traduction : « Вчера (vchera) она читала (ona chitala) »",
+              "correctAnswers": [0],
               "explanation": "Même logique qu'avec « il », avec -ла.",
+              "id": "q4",
               "options": [
                 "Hier, elle lisait.",
                 "Hier, il lisait.",
                 "Aujourd'hui, elle lit.",
                 "Hier, nous lisions."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Вчера (vchera) она читала (ona chitala) »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Terminaison passé pour « il » :",
+              "correctAnswers": [0],
               "explanation": "En 5e, on mémorise -л pour он.",
+              "id": "q5",
               "options": ["-л (-l)", "-ла (-la)", "-ли (-li)", "-ет (-et)"],
-              "correctAnswers": [0]
+              "question": "Terminaison passé pour « il » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Terminaison passé pour « elle » :",
+              "correctAnswers": [0],
               "explanation": "Она prend la terminaison -ла.",
+              "id": "q6",
               "options": ["-ла (-la)", "-л (-l)", "-ю (-yu)", "-ем (-em)"],
-              "correctAnswers": [0]
+              "question": "Terminaison passé pour « elle » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Hier il écrivait :",
+              "correctAnswers": [0],
               "explanation": "Вчera + он + писал (pisal).",
+              "id": "q7",
               "options": [
                 "Вчера (vchera) он писал (on pisal).",
                 "Вчера (vchera) она писал (ona pisal).",
                 "Вчера (vchera) он пишет (on pishet).",
                 "Сегодня (segodnya) он писал (on pisal)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier il écrivait :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Он гулял (on gulyal) » :",
+              "correctAnswers": [0],
               "explanation": "Гулять au passé masculin : гулял (gulyal).",
+              "id": "q8",
               "options": [
                 "Il se promenait.",
                 "Elle se promenait.",
                 "Il se promène.",
                 "Ils jouent."
               ],
-              "correctAnswers": [0]
+              "question": "« Он гулял (on gulyal) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Она гуляла (ona gulyala) » :",
+              "correctAnswers": [0],
               "explanation": "Accord féminin avec -ла.",
+              "id": "q9",
               "options": [
                 "Elle se promenait.",
                 "Il se promenait.",
                 "Elle se promène.",
                 "Nous marchions."
               ],
-              "correctAnswers": [0]
+              "question": "« Она гуляла (ona gulyala) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Hier, un garçon lisait un livre :",
+              "correctAnswers": [0],
               "explanation": "Вчera, он, читал (chital), книгу (knigu).",
+              "id": "q10",
               "options": [
                 "Вчера (vchera) он читал (on chital) книгу (knigu).",
                 "Вчера (vchera) она читал (ona chital) книгу (knigu).",
                 "Вчера (vchera) он читает (on chitaet) книгу (knigu).",
                 "Завтра (zavtra) он читал (on chital) книгу (knigu)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, un garçon lisait un livre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes conviennent pour « je » au passé ?",
+              "correctAnswers": [0, 1],
               "explanation": "Я (ya) peut prendre -л ou -ла selon le locuteur.",
+              "id": "q1",
               "options": [
                 "я читал (ya chital)",
                 "я читала (ya chitala)",
                 "я читаю (ya chitayu)",
                 "я читали (ya chitali)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formes conviennent pour « je » au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un garçon dit « hier je lisais » :",
+              "correctAnswers": [0],
               "explanation": "Я + masculin : читал (chital).",
+              "id": "q2",
               "options": [
                 "Вчера (vchera) я читал (ya chital).",
                 "Вчера (vchera) я читала (ya chitala).",
                 "Вчера (vchera) я читаю (ya chitayu).",
                 "Сегодня (segodnya) я читал (ya chital)."
               ],
-              "correctAnswers": [0]
+              "question": "Un garçon dit « hier je lisais » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une fille dit « hier je lisais » :",
+              "correctAnswers": [0],
               "explanation": "Я + féminin : читала (chitala).",
+              "id": "q3",
               "options": [
                 "Вчера (vchera) я читала (ya chitala).",
                 "Вчера (vchera) я читал (ya chital).",
                 "Вчера (vchera) она читала (ona chitala).",
                 "Вчера (vchera) я читаю (ya chitayu)."
               ],
-              "correctAnswers": [0]
+              "question": "Une fille dit « hier je lisais » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Я слушал (ya slushal) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Passé masculin à la 1re personne.",
+              "id": "q4",
               "options": [
                 "J'écoutais.",
                 "Tu écoutais.",
                 "J'écoute.",
                 "Elle écoutait."
               ],
-              "correctAnswers": [0]
+              "question": "« Я слушал (ya slushal) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Я слушала (ya slushala) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Passé féminin à la 1re personne.",
+              "id": "q5",
               "options": [
                 "J'écoutais (fille).",
                 "J'écoutais (garçon).",
                 "Il écoutait.",
                 "Nous écoutions."
               ],
-              "correctAnswers": [0]
+              "question": "« Я слушала (ya slushala) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quelle phrase est incorrecte ?",
+              "correctAnswers": [1],
               "explanation": "Она exige -ла, pas -л.",
+              "id": "q6",
               "options": [
                 "Она вчера (vchera) писала (pisala).",
                 "Она вчера (vchera) писал (pisal).",
                 "Вчера (vchera) она писала (ona pisala).",
                 "Вчера (vchera) она читала (ona chitala)."
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase est incorrecte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Hier, je (fille) dansais :",
+              "correctAnswers": [0],
               "explanation": "Танцевать : танцевала (tantsevala) au féminin.",
+              "id": "q7",
               "options": [
                 "Вчера (vchera) я танцевала (ya tantsevala).",
                 "Вчера (vchera) я танцевал (ya tantseval).",
                 "Вчера (vchera) я танцую (ya tanttsuyu).",
                 "Сегодня (segodnya) я танцевала (ya tantsevala)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, je (fille) dansais :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Вчера (vchera) я играл (ya igral) » :",
+              "correctAnswers": [0],
               "explanation": "Récit personnel masculin avec вчera.",
+              "id": "q8",
               "options": [
                 "Hier, je jouais (garçon).",
                 "Hier, elle jouait.",
                 "Aujourd'hui, je joue.",
                 "Hier, nous jouions."
               ],
-              "correctAnswers": [0]
+              "question": "« Вчера (vchera) я играл (ya igral) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour parler de soi hier, on ajoute :",
+              "correctAnswers": [0],
               "explanation": "Вчera situe l'action avant aujourd'hui.",
+              "id": "q9",
               "options": [
                 "вчера (vchera)",
                 "завтра (zavtra)",
                 "сейчас (seychas)",
                 "никогда (nikogda)"
               ],
-              "correctAnswers": [0]
+              "question": "Pour parler de soi hier, on ajoute :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase complète : hier, je (garçon) regardais la télé :",
+              "correctAnswers": [0],
               "explanation": "Я + смотрел (smotrel) + вчera.",
+              "id": "q10",
               "options": [
                 "Вчера (vchera) я смотрел (ya smotrel) телевизор (televizor).",
                 "Вчера (vchera) я смотрела (ya smotrela) телевизор (televizor).",
                 "Сегодня (segodnya) я смотрел (ya smotrel) телевизор (televizor).",
                 "Вчера (vchera) он смотрел (on smotrel) телевизор (televizor)."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complète : hier, je (garçon) regardais la télé :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont au passé pour « ils / elles » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Они (oni) prend la terminaison -ли (li) au passé.",
+              "id": "q1",
               "options": [
                 "они читали (oni chitali)",
                 "они играли (oni igrali)",
                 "они читают (oni chitayut)",
                 "они играют (oni igrayut)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formes sont au passé pour « ils / elles » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ils lisaient :",
+              "correctAnswers": [0],
               "explanation": "Pluriel : читали (chitali).",
+              "id": "q2",
               "options": [
                 "они читали (oni chitali)",
                 "они читал (oni chital)",
                 "они читала (oni chitala)",
                 "он читали (on chitali)"
               ],
-              "correctAnswers": [0]
+              "question": "Ils lisaient :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Вчера (vchera) они играли (oni igrali) » :",
+              "correctAnswers": [0],
               "explanation": "Hier + sujet pluriel + passé en -ли.",
+              "id": "q3",
               "options": [
                 "Hier, ils jouaient.",
                 "Aujourd'hui, ils jouent.",
                 "Hier, il jouait.",
                 "Demain, ils joueront."
               ],
-              "correctAnswers": [0]
+              "question": "« Вчера (vchera) они играли (oni igrali) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Nous nous promenions (passé) :",
+              "correctAnswers": [0],
               "explanation": "Мы (my) utilise aussi -ли : гуляли (gulyali).",
+              "id": "q4",
               "options": [
                 "мы гуляли (my gulyali)",
                 "мы гулял (my gulyal)",
                 "мы гуляла (my gulyala)",
                 "я гуляли (ya gulyali)"
               ],
-              "correctAnswers": [0]
+              "question": "Nous nous promenions (passé) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Terminaison passé pour они / мы :",
+              "correctAnswers": [0],
               "explanation": "En 5e, retenir -ли pour le pluriel.",
+              "id": "q5",
               "options": ["-ли (-li)", "-л (-l)", "-ла (-la)", "-ет (-et)"],
-              "correctAnswers": [0]
+              "question": "Terminaison passé pour они / мы :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Hier, les enfants regardaient :",
+              "correctAnswers": [0],
               "explanation": "Они + смотрели (smotreli) + вчera.",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) они смотрели (oni smotreli).",
                 "Вчера (vchera) они смотрел (oni smotrel).",
                 "Сегодня (segodnya) они смотрели (oni smotreli).",
                 "Вчера (vchera) он смотрели (on smotreli)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, les enfants regardaient :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Мы читали (my chitali) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Première personne du pluriel au passé.",
+              "id": "q7",
               "options": [
                 "Nous lisions.",
                 "Nous lisons.",
                 "Ils lisaient.",
                 "Je lisais."
               ],
-              "correctAnswers": [0]
+              "question": "« Мы читали (my chitali) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase est correcte ?",
+              "correctAnswers": [0],
               "explanation": "Они ne prend jamais -л seul au passé.",
+              "id": "q8",
               "options": [
                 "Вчера (vchera) друзья (druz'ya) играли (igrali).",
                 "Вчера (vchera) друзья (druz'ya) играл (igral).",
                 "Вчера (vchera) друг (drug) играли (igrali).",
                 "Сегодня (segodnya) они играли (oni igrali)."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Elles écrivaient :",
+              "correctAnswers": [0],
               "explanation": "Они + писали (pisali), même forme pour tous genres au pluriel.",
+              "id": "q9",
               "options": [
                 "они писали (oni pisali)",
                 "они писала (oni pisala)",
                 "она писали (ona pisali)",
                 "они пишет (oni pishet)"
               ],
-              "correctAnswers": [0]
+              "question": "Elles écrivaient :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Récit : hier, nous chantions :",
+              "correctAnswers": [0],
               "explanation": "Вчera + мы + passé en -ли.",
+              "id": "q10",
               "options": [
                 "Вчера (vchera) мы пели (my peli).",
                 "Вчера (vchera) мы поёт (my poyot).",
                 "Завтра (zavtra) мы пели (my peli).",
                 "Вчера (vchera) я пели (ya peli)."
               ],
-              "correctAnswers": [0]
+              "question": "Récit : hier, nous chantions :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases nient l'action d'hier ?",
+              "correctAnswers": [0, 1],
               "explanation": "Не (ne) se place devant le verbe au passé.",
+              "id": "q1",
               "options": [
                 "Вчера (vchera) он не читал (ne chital).",
                 "Вчера (vchera) она не играла (ne igrala).",
                 "Вчера (vchera) он читал (chital).",
                 "Сегодня (segodnya) она не играет (ne igraet)."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases nient l'action d'hier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Il ne lisait pas hier » :",
+              "correctAnswers": [0],
               "explanation": "Не + passé masculin : не читал (ne chital).",
+              "id": "q2",
               "options": [
                 "Вчера (vchera) он не читал (ne chital).",
                 "Вчера (vchera) он не читала (ne chitala).",
                 "Вчера (vchera) он читал (chital).",
                 "Сегодня (segodnya) он не читал (ne chital)."
               ],
-              "correctAnswers": [0]
+              "question": "« Il ne lisait pas hier » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Elle ne jouait pas hier » :",
+              "correctAnswers": [0],
               "explanation": "Не + forme féminine : не играла (ne igrala).",
+              "id": "q3",
               "options": [
                 "Вчера (vchera) она не играла (ne igrala).",
                 "Вчера (vchera) она не играл (ne igral).",
                 "Вчера (vchera) она играла (igrala).",
                 "Вчера (vchera) он не играла (ne igrala)."
               ],
-              "correctAnswers": [0]
+              "question": "« Elle ne jouait pas hier » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Où se place « не (ne) » ?",
+              "correctAnswers": [0],
               "explanation": "La négation précède le verbe conjugué.",
+              "id": "q4",
               "options": [
                 "Juste avant le verbe",
                 "Après le verbe",
                 "Entre вчera et le sujet",
                 "À la fin de la phrase"
               ],
-              "correctAnswers": [0]
+              "question": "Où se place « не (ne) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Вчера (vchera) я не слушал (ne slushal) » :",
+              "correctAnswers": [0],
               "explanation": "Négation au passé pour je (masculin).",
+              "id": "q5",
               "options": [
                 "Hier, je n'écoutais pas (garçon).",
                 "Hier, j'écoutais.",
                 "Aujourd'hui, je n'écoute pas.",
                 "Hier, elle n'écoutait pas."
               ],
-              "correctAnswers": [0]
+              "question": "« Вчера (vchera) я не слушал (ne slushal) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ils ne regardaient pas hier :",
+              "correctAnswers": [0],
               "explanation": "Не + они + смотрели (smotreli).",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) они не смотрели (ne smotreli).",
                 "Вчера (vchera) они смотрели (smotreli).",
                 "Вчера (vchera) они не смотрел (ne smotrel).",
                 "Сегодня (segodnya) они не смотрели (ne smotreli)."
               ],
-              "correctAnswers": [0]
+              "question": "Ils ne regardaient pas hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
+              "correctAnswers": [0],
               "explanation": "Не n'efface pas la terminaison du passé.",
+              "id": "q7",
               "options": [
                 "Вчера (vchera) мы не писали (ne pisali).",
                 "Вчера (vchera) мы не писал (ne pisal).",
                 "Вчера (vchera) не мы писали (pisali).",
                 "Вчера (vchera) мы писали (pisali) не."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Не (ne) » dans une phrase d'hier sert à :",
+              "correctAnswers": [0],
               "explanation": "On raconte ce qui ne s'est pas produit.",
+              "id": "q8",
               "options": [
                 "Nier une action passée",
                 "Demander une permission",
                 "Indiquer le futur",
                 "Saluer quelqu'un"
               ],
-              "correctAnswers": [0]
+              "question": "« Не (ne) » dans une phrase d'hier sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Hier, elle n'a pas dansé :",
+              "correctAnswers": [0],
               "explanation": "Танцевать : не танцевала (ne tantsevala).",
+              "id": "q9",
               "options": [
                 "Вчера (vchera) она не танцевала (ne tantsevala).",
                 "Вчера (vchera) она танцевала (tantsevala).",
                 "Вчера (vchera) она не танцевал (ne tantseval).",
                 "Завтра (zavtra) она не танцевала (ne tantsevala)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, elle n'a pas dansé :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Traduction : « Hier, nous n'avons pas marché » (style passé 5e) :",
+              "correctAnswers": [0],
               "explanation": "Мы + не + гуляли (gulyali).",
+              "id": "q10",
               "options": [
                 "Вчера (vchera) мы не гуляли (ne gulyali).",
                 "Вчера (vchera) мы гуляли (gulyali).",
                 "Сегодня (segodnya) мы не гуляли (ne gulyali).",
                 "Вчера (vchera) я не гуляли (ne gulyali)."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Hier, nous n'avons pas marché » (style passé 5e) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes sont au passé avec он / она ?",
+              "correctAnswers": [0, 1],
               "explanation": "Repérer -л / -ла, pas le présent en -ет.",
+              "id": "q1",
               "options": [
                 "он слушал (slushal)",
                 "она слушала (slushala)",
                 "он слушает (slushaet)",
                 "она слушает (slushaet)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes sont au passé avec он / она ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Passé de « écouter » pour il :",
+              "correctAnswers": [0],
               "explanation": "Слушать → слушал (slushal).",
+              "id": "q2",
               "options": [
                 "он слушал (on slushal)",
                 "он слушала (on slushala)",
                 "она слушал (ona slushal)",
                 "они слушал (oni slushal)"
               ],
-              "correctAnswers": [0]
+              "question": "Passé de « écouter » pour il :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Passé de « écrire » pour elle :",
+              "correctAnswers": [0],
               "explanation": "Писать → писала (pisala).",
+              "id": "q3",
               "options": [
                 "она писала (ona pisala)",
                 "она писал (ona pisal)",
                 "он писала (on pisala)",
                 "мы писала (my pisala)"
               ],
-              "correctAnswers": [0]
+              "question": "Passé de « écrire » pour elle :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Вчера (vchera) он слушал (slushal) музыку (muzyku) » :",
+              "correctAnswers": [0],
               "explanation": "Hier il écoutait de la musique.",
+              "id": "q4",
               "options": [
                 "Hier, il écoutait de la musique.",
                 "Aujourd'hui, il écoute de la musique.",
                 "Hier, elle écoutait de la musique.",
                 "Demain, il écoutera de la musique."
               ],
-              "correctAnswers": [0]
+              "question": "« Вчера (vchera) он слушал (slushal) музыку (muzyku) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Infinitif de « читал (chital) » :",
+              "correctAnswers": [0],
               "explanation": "Le passé vient de l'infinitif en -ть : читать (chitat').",
+              "id": "q5",
               "options": [
                 "читать (chitat')",
                 "читаю (chitayu)",
                 "читали (chitali)",
                 "прочитать (prochitat')"
               ],
-              "correctAnswers": [0]
+              "question": "Infinitif de « читал (chital) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Hier, elle a parlé (passé simple) :",
+              "correctAnswers": [0],
               "explanation": "Говорить → говорила (govorila).",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) она говорила (govorila).",
                 "Вчера (vchera) она говорит (govorit).",
                 "Вчера (vchera) он говорила (govorila).",
                 "Сегодня (segodnya) она говорила (govorila)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, elle a parlé (passé simple) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel verbe complète : « Вчера (vchera) он … (dessiner) » ?",
+              "correctAnswers": [0],
               "explanation": "Рисовать → рисовал (risoval).",
+              "id": "q7",
               "options": [
                 "рисовал (risoval)",
                 "рисует (risuet)",
                 "рисовала (risovala)",
                 "рисуют (risuyut)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel verbe complète : « Вчера (vchera) он … (dessiner) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Она работала (rabotala) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Travailler au passé féminin.",
+              "id": "q8",
               "options": [
                 "Elle travaillait.",
                 "Il travaillait.",
                 "Elle travaille.",
                 "Ils travaillaient."
               ],
-              "correctAnswers": [0]
+              "question": "« Она работала (rabotala) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase avec « dormir » au passé (il) :",
+              "correctAnswers": [0],
               "explanation": "Спать → спал (spal).",
+              "id": "q9",
               "options": [
                 "Вчера (vchera) он спал (spal).",
                 "Вчера (vchera) он спит (spit).",
                 "Вчера (vchera) она спал (spal).",
                 "Вчera (vchera) он спала (spala)."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase avec « dormir » au passé (il) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour dire « hier ils mangeaient » :",
+              "correctAnswers": [0],
               "explanation": "Они + ели (yeli) au passé.",
+              "id": "q10",
               "options": [
                 "Вчера (vchera) они ели (yeli).",
                 "Вчера (vchera) они едят (edyat).",
                 "Сегодня (segodnya) они ели (yeli).",
                 "Вчера (vchera) он ели (yeli)."
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire « hier ils mangeaient » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent bien la journée d'hier ?",
+              "correctAnswers": [0, 1],
               "explanation": "Il faut вчera et un verbe au passé cohérent.",
+              "id": "q1",
               "options": [
                 "Вчера (vchera) в школе (v shkole) мы учились (uchilis').",
                 "Вчера (vchera) дома (doma) он отдыхал (otdykhal).",
                 "Завтра (zavtra) мы учимся (uchimsya).",
                 "Сейчас (seychas) он отдыхает (otdykhaet)."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases décrivent bien la journée d'hier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Вчера (vchera) в парке (v parke) » introduit :",
+              "correctAnswers": [0],
               "explanation": "Lieu + marqueur d'hier pour situer le récit.",
+              "id": "q2",
               "options": [
                 "Où et quand (hier, au parc)",
                 "Seulement demain",
                 "Une question",
                 "Un ordre"
               ],
-              "correctAnswers": [0]
+              "question": "« Вчера (vchera) в парке (v parke) » introduit :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Hier à la maison, elle cuisinait :",
+              "correctAnswers": [0],
               "explanation": "Дома (doma) + она + готовила (gotovila).",
+              "id": "q3",
               "options": [
                 "Вчера (vchera) дома (doma) она готовила (gotovila).",
                 "Сегодня (segodnya) дома (doma) она готовит (gotovit).",
                 "Вчера (vchera) в школе (v shkole) она готовила (gotovila).",
                 "Вчера (vchera) дома (doma) он готовила (gotovila)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier à la maison, elle cuisinait :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Школа (shkola) » avec passé : hier à l'école…",
+              "correctAnswers": [0],
               "explanation": "В школе (v shkole) + passé.",
+              "id": "q4",
               "options": [
                 "Вчера (vchera) в школе (v shkole) я читал (chital).",
                 "Вчера (vchera) в школе (v shkole) я читаю (chitayu).",
                 "Завтра (zavtra) в школе (v shkole) я читал (chital).",
                 "Вчера (vchera) дома (doma) я читал (chital)."
               ],
-              "correctAnswers": [0]
+              "question": "« Школа (shkola) » avec passé : hier à l'école…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Raconter une visite d'hier :",
+              "correctAnswers": [0],
               "explanation": "Вчera + passé pour décrire l'événement.",
+              "id": "q5",
               "options": [
                 "Вчера (vchera) мы были (byli) в музее (v muzee).",
                 "Сегодня (segodnya) мы были (byli) в музее (v muzee).",
                 "Вчера (vchera) мы будем (budem) в музее (v muzee).",
                 "Вчера (vchera) я был (byl) в музее (v muzee) seul — « nous » demande « мы »."
               ],
-              "correctAnswers": [0]
+              "question": "Raconter une visite d'hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Был (byl) / была (byla) » sert à :",
+              "correctAnswers": [0],
               "explanation": "Passé du verbe « être » pour il / elle.",
+              "id": "q6",
               "options": [
                 "Dire « il / elle était » hier",
                 "Former le futur",
                 "Nier une phrase",
                 "Compter"
               ],
-              "correctAnswers": [0]
+              "question": "« Был (byl) / была (byla) » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Hier, il était fatigué :",
+              "correctAnswers": [0],
               "explanation": "Он + был (byl) + adjectif.",
+              "id": "q7",
               "options": [
                 "Вчера (vchera) он был (byl) усталый (ustalyy).",
                 "Вчера (vchera) она был (byl) усталый (ustalyy).",
                 "Сегодня (segodnya) он был (byl) усталый (ustalyy).",
                 "Вчера (vchera) он есть (est') усталый (ustalyy)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, il était fatigué :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Hier, elle était contente :",
+              "correctAnswers": [0],
               "explanation": "Она + была (byla).",
+              "id": "q8",
               "options": [
                 "Вчера (vchera) она была (byla) рада (rada).",
                 "Вчера (vchera) он была (byla) рада (rada).",
                 "Вчера (vchera) она был (byl) рада (rada).",
                 "Завтра (zavtra) она была (byla) рада (rada)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, elle était contente :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ordre logique : marqueur de temps, sujet, verbe :",
+              "correctAnswers": [0],
               "explanation": "Modèle fréquent en 5e : Вчera + sujet + passé.",
+              "id": "q9",
               "options": [
                 "Вчера (vchera) + sujet + verbe au passé",
                 "Verbe + вчera + sujet",
                 "Sujet + présent + вчera",
                 "Вчera seulement à la fin"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre logique : marqueur de temps, sujet, verbe :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Petit récit : hier, après l'école, ils jouaient :",
+              "correctAnswers": [0],
               "explanation": "Вчera + после школы (posle shkoly) + они + passé.",
+              "id": "q10",
               "options": [
                 "Вчera (vchera) после школы (posle shkoly) они играли (igrali).",
                 "Сегодня (segodnya) после школы (posle shkoly) они играли (igrali).",
                 "Вчера (vchera) после школы (posle shkoly) они играют (igrayut).",
                 "Вчера (vchera) утром (utrom) завтра (zavtra) они играли (igrali)."
               ],
-              "correctAnswers": [0]
+              "question": "Petit récit : hier, après l'école, ils jouaient :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases contiennent une erreur d'accord au passé ?",
+              "correctAnswers": [0, 1],
               "explanation": "Le sujet impose -л ou -ла au singulier.",
+              "id": "q1",
               "options": [
                 "Он вчера (vchera) читала (chitala).",
                 "Она вчera (vchera) читал (chital).",
                 "Вчера (vchera) он читал (chital).",
                 "Вчера (vchera) она читала (chitala)."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases contiennent une erreur d'accord au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Erreur typique à corriger :",
+              "correctAnswers": [0],
               "explanation": "Она → читала, pas читал.",
+              "id": "q2",
               "options": [
                 "Она читал → Она читала (chitala)",
                 "Она читала → Она читал",
                 "Он читал → Он читала",
                 "Мы читал → Мы читал"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur typique à corriger :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle phrase mélange présent et « hier » ?",
+              "correctAnswers": [0],
               "explanation": "Avec вчera, le verbe doit être au passé.",
+              "id": "q3",
               "options": [
                 "Вчера (vchera) он читает (chitaet).",
                 "Вчера (vchera) он читал (chital).",
                 "Вчера (vchera) она читала (chitala).",
                 "Вчера (vchera) они читали (chitali)."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase mélange présent et « hier » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle phrase situe mal le temps ?",
+              "correctAnswers": [0],
               "explanation": "Сегодня (segodnya) = aujourd'hui, pas hier.",
+              "id": "q4",
               "options": [
                 "Сегодня (segodnya) вчера (vchera) он читал (chital).",
                 "Вчера (vchera) он читал (chital).",
                 "Вчера (vchera) она играла (igrala).",
                 "Вчера (vchera) мы гуляли (gulyali)."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase situe mal le temps ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Bon accord :",
+              "correctAnswers": [0],
               "explanation": "Друг (drug, garçon) → -л.",
+              "id": "q5",
               "options": [
                 "Вчера (vchera) друг (drug) читал (chital).",
                 "Вчера (vchera) друг (drug) читала (chitala).",
                 "Вчера (vchera) подруга (podruga) читал (chital).",
                 "Вчера (vchera) друг (drug) читают (chitayut)."
               ],
-              "correctAnswers": [0]
+              "question": "Bon accord :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Подруга (podruga, amie) au passé :",
+              "correctAnswers": [0],
               "explanation": "Sujet féminin → читала (chitala).",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) подруга (podruga) читала (chitala).",
                 "Вчера (vchera) подруга (podruga) читал (chital).",
                 "Вчера (vchera) друг (drug) читала (chitala).",
                 "Вчера (vchera) подруга (podruga) читали (chitali)."
               ],
-              "correctAnswers": [0]
+              "question": "Подруга (podruga, amie) au passé :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Choisis la phrase entièrement correcte :",
+              "correctAnswers": [0],
               "explanation": "Вчera + genre + passé cohérent.",
+              "id": "q7",
               "options": [
                 "Вчера (vchera) мама (mama) готовила (gotovila) обед (obed).",
                 "Вчера (vchera) мама (mama) готовил (gotovil) обед (obed).",
                 "Сегодня (segodnya) мама (mama) готовила (gotovila) обед (obed).",
                 "Вчера (vchera) папа (papa) готовила (gotovila) обед (obed)."
               ],
-              "correctAnswers": [0]
+              "question": "Choisis la phrase entièrement correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Вчera (vchera) » ne peut pas accompagner :",
+              "correctAnswers": [0],
               "explanation": "Le présent contredit le sens de « hier ».",
+              "id": "q8",
               "options": [
                 "он играет (igraet) au présent",
                 "он играл (igral) au passé",
                 "она играла (igrala) au passé",
                 "они играли (igrali) au passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Вчera (vchera) » ne peut pas accompagner :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pluriel : erreur à éviter",
+              "correctAnswers": [0],
               "explanation": "Они prend -ли, pas -л seul.",
+              "id": "q9",
               "options": [
                 "Они вчера (vchera) играл (igral) — incorrect",
                 "Они вчера (vchera) играли (igrali)",
                 "Мы вчера (vchera) играли (igrali)",
                 "Вчера (vchera) дети (deti) играли (igrali)"
               ],
-              "correctAnswers": [0]
+              "question": "Pluriel : erreur à éviter",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase modèle pour raconter hier :",
+              "correctAnswers": [0],
               "explanation": "Structure simple validée en 5e.",
+              "id": "q10",
               "options": [
                 "Вчера (vchera) + sujet + verbe au passé",
                 "Présent + завтра (zavtra)",
                 "Impératif + сегодня (segodnya)",
                 "Infinitif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle pour raconter hier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions demandent « quand ? » avec réponse « hier » ?",
+              "correctAnswers": [0, 1],
               "explanation": "On peut répondre par вчera (vchera).",
+              "id": "q1",
               "options": [
                 "Когда (kogda) ты читал (chital) ?",
                 "Когда (kogda) вы играли (igrali) ?",
                 "Где (gde) ты был (byl) ?",
                 "Как (kak) дела (dela) ?"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles questions demandent « quand ? » avec réponse « hier » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Когда (kogda) ? » signifie :",
+              "correctAnswers": [0],
               "explanation": "Interrogatif du moment.",
+              "id": "q2",
               "options": ["Quand ?", "Où ?", "Qui ?", "Pourquoi ?"],
-              "correctAnswers": [0]
+              "question": "« Когда (kogda) ? » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse à « Quand as-tu lu ? » (passé, garçon) :",
+              "correctAnswers": [0],
               "explanation": "Вчera répond à kogda.",
+              "id": "q3",
               "options": [
                 "Вчера (vchera).",
                 "Здесь (zdes').",
                 "Быстро (bystro).",
                 "Да (da)."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse à « Quand as-tu lu ? » (passé, garçon) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Question : « Когда (kogda) она играла (igrala) ? » — réponse logique :",
+              "correctAnswers": [0],
               "explanation": "Situer dans le temps passé.",
+              "id": "q4",
               "options": [
                 "Вчера (vchera).",
                 "Завтра (zavtra).",
                 "Никогда (nikogda) seulement si vrai — ici hier convient.",
                 "Сейчас (seychas)."
               ],
-              "correctAnswers": [0]
+              "question": "Question : « Когда (kogda) она играла (igrala) ? » — réponse logique :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Что (chto) ты делал (delal) вчера (vchera) ? » demande :",
+              "correctAnswers": [0],
               "explanation": "Action passée + marqueur hier.",
+              "id": "q5",
               "options": [
                 "Ce que tu faisais hier",
                 "Où tu habites",
                 "Comment tu t'appelles",
                 "Quelle heure il est"
               ],
-              "correctAnswers": [0]
+              "question": "« Что (chto) ты делал (delal) вчера (vchera) ? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse courte : hier, j'ai joué (garçon) :",
+              "correctAnswers": [0],
               "explanation": "Вчera + я + играл (igral).",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) я играл (igral).",
                 "Сегодня (segodnya) я играю (igrayu).",
                 "Вчера (vchera) я играю (igrayu).",
                 "Завтра (zavtra) я играл (igral)."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse courte : hier, j'ai joué (garçon) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour raconter sa soirée d'hier :",
+              "correctAnswers": [0],
               "explanation": "Passé + вчera ou вечером (vecherom) selon le quiz suivant — ici passé global.",
+              "id": "q7",
               "options": [
                 "Вчера (vchera) вечером (vecherom) я читал (chital).",
                 "Вчера (vchera) утром (utrom) я буду ( budu) читать.",
                 "Сегодня (segodnya) вечером (vecherom) я читал (chital).",
                 "Вчера (vchera) я читаю (chitayu)."
               ],
-              "correctAnswers": [0]
+              "question": "Pour raconter sa soirée d'hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ты (ty) » au passé masculin « tu lisais » :",
+              "correctAnswers": [0],
               "explanation": "Ты + читал (chital).",
+              "id": "q8",
               "options": [
                 "ты читал (ty chital)",
                 "ты читала (ty chitala) — forme féminine pour fille",
                 "ты читаешь (chitayesh) — présent",
                 "они читал (oni chital)"
               ],
-              "correctAnswers": [0]
+              "question": "« Ты (ty) » au passé masculin « tu lisais » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dialogue : — Когда (kogda) ? — …",
+              "correctAnswers": [0],
               "explanation": "Réponse temporelle d'hier.",
+              "id": "q9",
               "options": [
                 "— Вчера (vchera).",
                 "— Дома (doma).",
                 "— Хорошо (khorosho).",
                 "— Привет (privet)."
               ],
-              "correctAnswers": [0]
+              "question": "Dialogue : — Когда (kogda) ? — …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Résumer la leçon « Raconter hier » :",
+              "correctAnswers": [0],
               "explanation": "Trois piliers : marqueur, sujet, passé.",
+              "id": "q10",
               "options": [
                 "Вчera + sujet + verbe au passé (-л / -ла / -ли)",
                 "Présent + завтра (zavtra)",
                 "Uniquement l'infinitif",
                 "Pas de marqueur de temps"
               ],
-              "correctAnswers": [0]
+              "question": "Résumer la leçon « Raconter hier » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases forment un mini-récit d'hier cohérent ?",
+              "correctAnswers": [0, 1],
               "explanation": "Enchaîner passé + вчera.",
+              "id": "q1",
               "options": [
                 "Вчера (vchera) он читал (chital). Потом (potom) он играл (igral).",
                 "Вчера (vchera) она слушала (slushala) музыку (muzyku).",
                 "Завтра (zavtra) он читал (chital).",
                 "Сегодня (segodnya) она слушает (slushaet)."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases forment un mini-récit d'hier cohérent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Début de récit : « Hier, le matin… » (aperçu — détail en u2) :",
+              "correctAnswers": [0],
               "explanation": "Вчera peut ouvrir le récit avant d'autres marqueurs.",
+              "id": "q2",
               "options": [
                 "Вчера (vchera)…",
                 "Только (tol'ko) завтра (zavtra)…",
                 "Без (bez) sujet…",
                 "Présent seul…"
               ],
-              "correctAnswers": [0]
+              "question": "Début de récit : « Hier, le matin… » (aperçu — détail en u2) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Hier, il a lu puis il a joué (sans potom pour l'instant) :",
+              "correctAnswers": [0],
               "explanation": "Deux phrases au passé avec вчera.",
+              "id": "q3",
               "options": [
                 "Вчера (vchera) он читал (chital). Вчера (vchera) он играл (igral).",
                 "Вчера (vchera) он читает (chitaet). Он играет (igraet).",
                 "Завтра (zavtra) он читал (chital).",
                 "Он читал (chital) без (bez) temps."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, il a lu puis il a joué (sans potom pour l'instant) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Elle : lecture hier, amie : jeu hier :",
+              "correctAnswers": [0],
               "explanation": "Deux sujets féminins / masculins au passé.",
+              "id": "q4",
               "options": [
                 "Вчера (vchera) она читала (chitala). Вчера (vchera) друг (drug) играл (igral).",
                 "Вчера (vchera) она читал (chital). Вчера (vchera) друг (drug) играла (igrala).",
                 "Сегодня (segodnya) она читала (chitala).",
                 "Вчera (vchera) она читает (chitaet)."
               ],
-              "correctAnswers": [0]
+              "question": "Elle : lecture hier, amie : jeu hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Nous hier à l'école :",
+              "correctAnswers": [0],
               "explanation": "Мы + учились (uchilis') + вчera + в школе.",
+              "id": "q5",
               "options": [
                 "Вчера (vchera) в школе (v shkole) мы учились (uchilis').",
                 "Вчера (vchera) в школе (v shkole) мы учимся (uchimsya).",
                 "Завтра (zavtra) мы учились (uchilis').",
                 "Вчera (vchera) я учились (uchilis')."
               ],
-              "correctAnswers": [0]
+              "question": "Nous hier à l'école :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase la plus complète sur hier :",
+              "correctAnswers": [0],
               "explanation": "Temps + sujet + lieu + passé.",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) дома (doma) папа (papa) читал (chital) газету (gazetu).",
                 "Дома (doma) читал (chital) без (bez) sujet.",
                 "Папа (papa) читает (chitaet) газету (gazetu).",
                 "Вчera (vchera) только (tol'ko) « да » (da)."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase la plus complète sur hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ils ne travaillaient pas hier :",
+              "correctAnswers": [0],
               "explanation": "Не + passé pluriel.",
+              "id": "q7",
               "options": [
                 "Вчера (vchera) они не работали (ne rabotali).",
                 "Вчера (vchera) они работали (rabotali).",
                 "Сегодня (segodnya) они не работали (ne rabotali).",
                 "Вчera (vchera) он не работали (ne rabotali)."
               ],
-              "correctAnswers": [0]
+              "question": "Ils ne travaillaient pas hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Je (fille) hier :",
+              "correctAnswers": [0],
               "explanation": "Я + читала + вчera.",
+              "id": "q8",
               "options": [
                 "Вчера (vchera) я читала (chitala) письмо (pis'mo).",
                 "Вчera (vchera) я читал (chital) письмо (pis'mo).",
                 "Вчera (vchera) я читаю (chitayu) письмо (pis'mo).",
                 "Завтра (zavtra) я читала (chitala) письмо (pis'mo)."
               ],
-              "correctAnswers": [0]
+              "question": "Je (fille) hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Vocabulaire passé : « il dormait » hier :",
+              "correctAnswers": [0],
               "explanation": "Спал (spal) avec вчera.",
+              "id": "q9",
               "options": [
                 "Вчera (vchera) он спал (spal) долго (dolgo).",
                 "Вчera (vchera) он спит (spit) долго (dolgo).",
                 "Сегодня (segodnya) он спал (spal).",
                 "Вчera (vchera) она спал (spal)."
               ],
-              "correctAnswers": [0]
+              "question": "Vocabulaire passé : « il dormait » hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bilan u1 — pour raconter hier tu as surtout besoin de :",
+              "correctAnswers": [0],
               "explanation": "Marqueur вчera et passé accordé au sujet.",
+              "id": "q10",
               "options": [
                 "вчera (vchera) et des formes en -л / -ла / -ли",
                 "uniquement le présent",
                 "seulement потom (potom)",
                 "aucun verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan u1 — pour raconter hier tu as surtout besoin de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Raconter hier"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Marqueurs de temps",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots indiquent un moment de la journée passée ?",
+              "correctAnswers": [0, 1],
               "explanation": "Утром (utrom) et вчera (vchera) situent l'action dans le passé.",
+              "id": "q1",
               "options": [
                 "утром (utrom)",
                 "вчера (vchera)",
                 "завтра (zavtra)",
                 "сейчас (seychas)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots indiquent un moment de la journée passée ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Le matin » (quand l'action est passée) se dit souvent :",
+              "correctAnswers": [0],
               "explanation": "Утром (utrom) répond à « quand ? » pour le matin.",
+              "id": "q2",
               "options": [
                 "утром (utrom)",
                 "потом (potom)",
                 "вечером (vecherom)",
                 "ночью (noch'yu)"
               ],
-              "correctAnswers": [0]
+              "question": "« Le matin » (quand l'action est passée) se dit souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Утром (utrom) он читал (chital) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Passé + marqueur du matin.",
+              "id": "q3",
               "options": [
                 "Le matin, il lisait.",
                 "Le soir, il lisait.",
                 "Demain matin, il lira.",
                 "Maintenant, il lit."
               ],
-              "correctAnswers": [0]
+              "question": "« Утром (utrom) он читал (chital) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Утром (utrom) она играла (igrala) » :",
+              "correctAnswers": [0],
               "explanation": "Accord féminin avec marqueur matinal.",
+              "id": "q4",
               "options": [
                 "Le matin, elle jouait.",
                 "Le matin, il jouait.",
                 "Hier soir, elle jouait.",
                 "Elle joue le matin (présent)."
               ],
-              "correctAnswers": [0]
+              "question": "« Утром (utrom) она играла (igrala) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Où place-t-on « утром (utrom) » dans une phrase simple ?",
+              "correctAnswers": [0],
               "explanation": "Comme вчera, le marqueur de temps ouvre souvent la phrase.",
+              "id": "q5",
               "options": [
                 "En début de phrase ou avant le verbe",
                 "Toujours à la fin seule",
                 "Jamais avec un sujet",
                 "Après le verbe obligatoirement"
               ],
-              "correctAnswers": [0]
+              "question": "Où place-t-on « утром (utrom) » dans une phrase simple ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Hier matin, je (garçon) mangeais :",
+              "correctAnswers": [0],
               "explanation": "Вчera + утrom + я + passé.",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) утром (utrom) я завтракал (zavtrakal).",
                 "Сегодня (segodnya) утром (utrom) я завтракал (zavtrakal).",
                 "Вчера (vchera) вечером (vecherom) я завтракал (zavtrakal).",
                 "Вчера (vchera) утром (utrom) я завтракаю (zavtrakayu)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier matin, je (garçon) mangeais :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Différence : « вчера (vchera) » vs « утром (utrom) » ?",
+              "correctAnswers": [0],
               "explanation": "Вчera = jour entier hier ; утrom = moment du matin.",
+              "id": "q7",
               "options": [
                 "Вчera = hier ; утrom = le matin",
                 "Les deux signifient demain",
                 "Utrom = hier soir",
                 "Vchera = maintenant"
               ],
-              "correctAnswers": [0]
+              "question": "Différence : « вчера (vchera) » vs « утром (utrom) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
+              "correctAnswers": [0],
               "explanation": "Marqueur + sujet + passé masculin.",
+              "id": "q8",
               "options": [
                 "Утром (utrom) папа (papa) работал (rabotal).",
                 "Утром (utrom) папа (papa) работает (rabotaet).",
                 "Утром (utrom) папа (papa) будет (budet) работать.",
                 "Папа (papa) утром (utrom) — sans verbe."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Мы (my) утром (utrom) » au passé :",
+              "correctAnswers": [0],
               "explanation": "Pluriel : вставали (vstavali) ou similaire.",
+              "id": "q9",
               "options": [
                 "Утром (utrom) мы вставали (vstavali).",
                 "Утром (utrom) мы встаём (vstayom).",
                 "Вечером (vecherom) мы вставали (vstavali) — autre moment.",
                 "Утром (utrom) я вставали (vstavali)."
               ],
-              "correctAnswers": [0]
+              "question": "« Мы (my) утром (utrom) » au passé :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Traduction : « Le matin, les enfants allaient à l'école » (passé) :",
+              "correctAnswers": [0],
               "explanation": "Утrom + они + passé.",
+              "id": "q10",
               "options": [
                 "Утром (utrom) дети (deti) шли (shli) в школу (v shkolu).",
                 "Утром (utrom) дети (deti) идут (idut).",
                 "Вчера (vchera) только (tol'ko) « да » (da).",
                 "Потом (potom) дети (deti) шли (shli) — autre marqueur."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Le matin, les enfants allaient à l'école » (passé) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots signifient « ensuite / après » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Потом (potom) enchaîne deux actions passées.",
+              "id": "q1",
               "options": [
                 "потом (potom)",
                 "затем (zatem) — même idée en 5e",
                 "сейчас (seychas)",
                 "рано (rano)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots signifient « ensuite / après » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Потом (potom) » sert à :",
+              "correctAnswers": [0],
               "explanation": "Ordre des événements dans un récit.",
+              "id": "q2",
               "options": [
                 "Enchaîner une action après une autre",
                 "Dire bonjour",
                 "Nier une phrase",
                 "Former le futur"
               ],
-              "correctAnswers": [0]
+              "question": "« Потом (potom) » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Он читал (chital). Потом (potom) он играл (igral). » :",
+              "correctAnswers": [0],
               "explanation": "Lecture puis jeu, tous deux au passé.",
+              "id": "q3",
               "options": [
                 "Il lisait, puis il jouait.",
                 "Il lit, puis il joue.",
                 "Il jouait, puis demain il lira.",
                 "Puis = hier seulement."
               ],
-              "correctAnswers": [0]
+              "question": "« Он читал (chital). Потом (potom) он играл (igral). » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Потом (potom) она слушала (slushala) » :",
+              "correctAnswers": [0],
               "explanation": "Deuxième action au passé féminin.",
+              "id": "q4",
               "options": [
                 "Ensuite, elle écoutait.",
                 "Avant, elle écoutait.",
                 "Demain, elle écoute.",
                 "Elle n'écoute pas."
               ],
-              "correctAnswers": [0]
+              "question": "« Потом (potom) она слушала (slushala) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Où place-t-on « потом (potom) » ?",
+              "correctAnswers": [0],
               "explanation": "Entre deux propositions ou en tête de la deuxième.",
+              "id": "q5",
               "options": [
                 "Entre deux actions ou au début de la 2e phrase",
                 "Uniquement en fin de texte",
                 "Jamais avec passé",
                 "Avant « вчera » obligatoirement"
               ],
-              "correctAnswers": [0]
+              "question": "Où place-t-on « потом (potom) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Récit : hier, d'abord école, ensuite maison :",
+              "correctAnswers": [0],
               "explanation": "Потom marque la seconde étape.",
+              "id": "q6",
               "options": [
                 "Вчера (vchera) мы были (byli) в школе (v shkole). Потом (potom) мы были (byli) дома (doma).",
                 "Потом (potom) вчера (vchera) мы в школе (v shkole).",
                 "Вчera (vchera) мы будем (budem) дома (doma).",
                 "Сегодня (segodnya) потом (potom) школа (shkola)."
               ],
-              "correctAnswers": [0]
+              "question": "Récit : hier, d'abord école, ensuite maison :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Потом (potom) » accompagne surtout :",
+              "correctAnswers": [0],
               "explanation": "Deux verbes au passé dans un récit.",
+              "id": "q7",
               "options": [
                 "Des verbes au passé",
                 "L'impératif seul",
                 "Le futur uniquement",
                 "Des noms sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "« Потом (potom) » accompagne surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase modèle avec потom :",
+              "correctAnswers": [0],
               "explanation": "Passé + потом + passé.",
+              "id": "q8",
               "options": [
                 "Я обедал (obedal). Потом (potom) я гулял (gulyal).",
                 "Я обедаю (obedayu). Потом (potom) гуляю (gulyayu).",
                 "Потom (potom) завтра (zavtra) я обедал (obedal).",
                 "Потom (potom) без (bez) verbe."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle avec потom :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ils ont mangé, puis ils ont joué (passé 5e) :",
+              "correctAnswers": [0],
               "explanation": "Они + ели (yeli) + потом + играли (igrali).",
+              "id": "q9",
               "options": [
                 "Они ели (yeli). Потом (potom) они играли (igrali).",
                 "Они едят (edyat). Потom (potom) играют (igrayut).",
                 "Потom (potom) они ели (yeli) завтра (zavtra).",
                 "Они ели (yeli) без (bez) потom."
               ],
-              "correctAnswers": [0]
+              "question": "Ils ont mangé, puis ils ont joué (passé 5e) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ensuite » dans un récit d'hier, mot russe clé :",
+              "correctAnswers": [0],
               "explanation": "Потom (potom) est le marqueur visé en 5e.",
+              "id": "q10",
               "options": [
                 "потом (potom)",
                 "утром (utrom)",
                 "где (gde)",
                 "кто (kto)"
               ],
-              "correctAnswers": [0]
+              "question": "« Ensuite » dans un récit d'hier, mot russe clé :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases combinent « hier » et « le matin » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Вчera et утrom se cumulent pour préciser le moment.",
+              "id": "q1",
               "options": [
                 "Вчера (vchera) утром (utrom) я читал (chital).",
                 "Вчера (vchera) утром (utrom) она пила (pila) чай (chay).",
                 "Завтра (zavtra) утром (utrom) я читал (chital).",
                 "Сегодня (segodnya) утром (utrom) я читал (chital)."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases combinent « hier » et « le matin » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Вчера (vchera) утром (utrom) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Hier, dans la matinée.",
+              "id": "q2",
               "options": [
                 "Hier matin",
                 "Demain matin",
                 "Aujourd'hui matin",
                 "Hier soir"
               ],
-              "correctAnswers": [0]
+              "question": "« Вчера (vchera) утром (utrom) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ordre fréquent des marqueurs :",
+              "correctAnswers": [0],
               "explanation": "Jour (вчera) puis moment (утrom).",
+              "id": "q3",
               "options": [
                 "Вчera (vchera) puis утrom (utrom)",
                 "Utrom puis zavtra",
                 "Potom puis vchera seul",
                 "Sans ordre fixe en 5e — mais jour avant moment est courant"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre fréquent des marqueurs :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Hier matin, il prenait son petit-déjeuner :",
+              "correctAnswers": [0],
               "explanation": "Три marqueurs + passé masculin.",
+              "id": "q4",
               "options": [
                 "Вчера (vchera) утром (utrom) он завтракал (zavtrakal).",
                 "Вчера (vchera) вечером (vecherom) он завтракал (zavtrakal).",
                 "Сегодня (segodnya) утром (utrom) он завтракал (zavtrakal).",
                 "Вчera (vchera) утром (utrom) он завтракает (zavtrakayet)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier matin, il prenait son petit-déjeuner :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Hier matin, nous nous levions :",
+              "correctAnswers": [0],
               "explanation": "Мы + вставали (vstavali).",
+              "id": "q5",
               "options": [
                 "Вчера (vchera) утром (utrom) мы вставали (vstavali).",
                 "Вчera (vchera) утром (utrom) мы встаём (vstayom).",
                 "Потom (potom) утром (utrom) мы вставали (vstavali) sans (bez) вчera.",
                 "Вчera (vchera) вечером (vecherom) мы вставали (vstavali)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier matin, nous nous levions :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase incorrecte :",
+              "correctAnswers": [0],
               "explanation": "Présent avec вчera est incohérent.",
+              "id": "q6",
               "options": [
                 "Вчera (vchera) утром (utrom) она читает (chitaet).",
                 "Вчera (vchera) утром (utrom) она читала (chitala).",
                 "Вчera (vchera) утром (utrom) он читал (chital).",
                 "Вчera (vchera) утром (utrom) они читали (chitali)."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase incorrecte :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse à « Quand as-tu lu ? — Hier matin » :",
+              "correctAnswers": [0],
               "explanation": "Formule compacte avec les deux marqueurs.",
+              "id": "q7",
               "options": [
                 "Вчera (vchera) утром (utrom).",
                 "Потom (potom).",
                 "Дома (doma).",
                 "Привет (privet)."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse à « Quand as-tu lu ? — Hier matin » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Elle a travaillé hier matin :",
+              "correctAnswers": [0],
               "explanation": "Она + работала (rabotala).",
+              "id": "q8",
               "options": [
                 "Вчera (vchera) утром (utrom) она работала (rabotala).",
                 "Вчera (vchera) утром (utrom) она работает (rabotaet).",
                 "Вчera (vchera) потом (potom) утром (utrom) — ordre bizarre pour début.",
                 "Сегодня (segodnya) утром (utrom) она работала (rabotala)."
               ],
-              "correctAnswers": [0]
+              "question": "Elle a travaillé hier matin :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Les marqueurs вчera + утrom précisent :",
+              "correctAnswers": [0],
               "explanation": "Jour passé et partie de la journée.",
+              "id": "q9",
               "options": [
                 "Le jour d'hier et le moment matinal",
                 "Seulement le futur",
                 "La négation",
                 "Le pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "Les marqueurs вчera + утrom précisent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mini-récit : hier matin, puis…",
+              "correctAnswers": [0],
               "explanation": "Enchaîner вчera утrom puis потom.",
+              "id": "q10",
               "options": [
                 "Вчera (vchera) утром (utrom) я читал (chital). Потom (potom) я играл (igral).",
                 "Вчera (vchera) я читаю (chitayu). Потom (potom) играю (igrayu).",
                 "Utrom (utrom) завтра (zavtra) я читал (chital).",
                 "Potom (potom) seul sans (bez) verbe."
               ],
-              "correctAnswers": [0]
+              "question": "Mini-récit : hier matin, puis…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles suites « matin → ensuite » sont correctes au passé ?",
+              "correctAnswers": [0, 1],
               "explanation": "Utrom puis potom enchaînent deux actions passées.",
+              "id": "q1",
               "options": [
                 "Утром (utrom) я ел (yel). Потom (potom) я шёл (shyol) в школу (v shkolu).",
                 "Утром (utrom) она рисовала (risovala). Потom (potom) она отдыхала (otdykhala).",
                 "Утром (utrom) я ем (yem). Потom (potom) иду (idu).",
                 "Потom (potom) утром (utrom) я ел (yel) — ordre incohérent pour ce modèle."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles suites « matin → ensuite » sont correctes au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le matin il lisait, ensuite il écrivait :",
+              "correctAnswers": [0],
               "explanation": "Deux passés masculins liés par потom.",
+              "id": "q2",
               "options": [
                 "Утром (utrom) он читал (chital). Потom (potom) он писал (pisal).",
                 "Утром (utrom) он читает (chitaet). Потom (potom) пишет (pishet).",
                 "Потom (potom) утrom (utrom) он читал (chital).",
                 "Utrom (utrom) он писал (pisal) без (bez) première action."
               ],
-              "correctAnswers": [0]
+              "question": "Le matin il lisait, ensuite il écrivait :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Потом (potom) » vient en général :",
+              "correctAnswers": [0],
               "explanation": "Après la première action racontée.",
+              "id": "q3",
               "options": [
                 "Après la première action",
                 "Avant « утром » toujours",
                 "Uniquement avec le futur",
                 "Seulement à la fin du livre"
               ],
-              "correctAnswers": [0]
+              "question": "« Потом (potom) » vient en général :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Hier : matin à l'école, ensuite à la maison :",
+              "correctAnswers": [0],
               "explanation": "Вчera peut encadrer tout le récit ; potom enchaîne.",
+              "id": "q4",
               "options": [
                 "Вчera (vchera) утром (utrom) мы были (byli) в школе (v shkole). Потom (potom) мы были (byli) дома (doma).",
                 "Вчera (vchera) потom (potom) утrom (utrom) школа (shkola).",
                 "Сегодня (segodnya) утrom (utrom) потom (potom) дом (dom).",
                 "Utrom (utrom) завтра (zavtra) потom (potom) дом (dom)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier : matin à l'école, ensuite à la maison :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Elle a chanté le matin, puis dansé :",
+              "correctAnswers": [0],
               "explanation": "Passé féminin + потom + passé.",
+              "id": "q5",
               "options": [
                 "Утром (utrom) она пела (pela). Потom (potom) она танцевала (tantsevala).",
                 "Utrom (utrom) она поёт (poyot). Потom (potom) танцует (tanttsuet).",
                 "Potom (potom) утrom (utrom) она пела (pela).",
                 "Utrom (utrom) она танцевала (tantsevala) sans (bez) potom."
               ],
-              "correctAnswers": [0]
+              "question": "Elle a chanté le matin, puis dansé :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Combien de verbes au passé dans : « Утром … Потom … » ?",
+              "correctAnswers": [0],
               "explanation": "Deux actions passées distinctes.",
+              "id": "q6",
               "options": ["Deux", "Un seul", "Zéro", "Quatre obligatoires"],
-              "correctAnswers": [0]
+              "question": "Combien de verbes au passé dans : « Утром … Потom … » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Потom (potom) мы обедали (obedali) » suit logiquement :",
+              "correctAnswers": [0],
               "explanation": "Une action matinale ou antérieure au passé.",
+              "id": "q7",
               "options": [
                 "Une phrase au passé avant (souvent с утром ou вчera)",
                 "Un impératif",
                 "Une question",
                 "Un adjectif seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Потom (potom) мы обедали (obedali) » suit logiquement :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase à éviter :",
+              "correctAnswers": [0],
               "explanation": "Présent + potom + passé sans cohérence temporelle en 5e.",
+              "id": "q8",
               "options": [
                 "Утром (utrom) я бегаю (begayu). Потom (potom) я бегал (begal).",
                 "Утром (utrom) я бегал (begal). Потom (potom) я отдыхал (otdykhal).",
                 "Вчera (vchera) утrom (utrom) я бегал (begal). Потom (potom) я пил (pil) чай (chay).",
                 "Utrom (utrom) они играли (igrali). Потom (potom) они учились (uchilis')."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase à éviter :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ils ont joué, puis ils ont lu :",
+              "correctAnswers": [0],
               "explanation": "Они + passé + potom + passé.",
+              "id": "q9",
               "options": [
                 "Они играли (igrali). Потom (potom) они читали (chitali).",
                 "Они играют (igrayut). Потom (potom) читают (chitayut).",
                 "Potom (potom) они играли (igrali) без (bez) contexte.",
                 "Они играли (igrali) без (bez) potom obligatoire — mais phrase correcte = avec potom en récit."
               ],
-              "correctAnswers": [0]
+              "question": "Ils ont joué, puis ils ont lu :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Enchaînement typique en 5e :",
+              "correctAnswers": [0],
               "explanation": "Moment (утrom) + action + potom + action.",
+              "id": "q10",
               "options": [
                 "Утром (utrom) + passé, puis потom + passé",
                 "Potom + présent seul",
                 "Utrom + futur",
                 "Sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Enchaînement typique en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent « потом » entre deux faits passés ?",
+              "correctAnswers": [0, 1],
               "explanation": "Potom relie deux événements déjà terminés.",
+              "id": "q1",
               "options": [
                 "Он обедал (obedal). Потom (potom) он спал (spal).",
                 "Мы учились (uchilis'). Потom (potom) мы играли (igrali).",
                 "Он обедает (obedaet). Потom (potom) спит (spit).",
                 "Potom (potom) завтра (zavtra) он спал (spal)."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases utilisent « потом » entre deux faits passés ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Вчera (vchera) » peut introduire toute la journée ; « потom (potom) » :",
+              "correctAnswers": [0],
               "explanation": "Potom ordonne les étapes à l'intérieur du récit.",
+              "id": "q2",
               "options": [
                 "Ordre des étapes dans le récit",
                 "Remplace toujours вчera",
                 "Indique le futur",
                 "Est une négation"
               ],
-              "correctAnswers": [0]
+              "question": "« Вчera (vchera) » peut introduire toute la journée ; « потom (potom) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Hier, le matin j'ai lu, ensuite j'ai joué :",
+              "correctAnswers": [0],
               "explanation": "Тrois marqueurs + deux passés.",
+              "id": "q3",
               "options": [
                 "Вчera (vchera) утром (utrom) я читал (chital). Потom (potom) я играл (igral).",
                 "Вчera (vchera) потom (potom) утrom (utrom) я читал (chital).",
                 "Я читаю (chitayu). Потom (potom) играю (igrayu).",
                 "Utrom (utrom) завтра (zavtra) potom (potom) играл (igral)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier, le matin j'ai lu, ensuite j'ai joué :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Сегодня (segodnya) » vs « вчera (vchera) » dans un récit passé :",
+              "correctAnswers": [0],
               "explanation": "Récit d'hier exige вчera, pas сегодня.",
+              "id": "q4",
               "options": [
                 "Вчera pour hier ; сегодня pour aujourd'hui",
                 "Les deux signifient hier",
                 "Сегодня = hier matin",
                 "Vchera = demain"
               ],
-              "correctAnswers": [0]
+              "question": "« Сегодня (segodnya) » vs « вчera (vchera) » dans un récit passé :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Où met-on « вчera (vchera) » quand on ajoute « утrom » et « потom » ?",
+              "correctAnswers": [0],
               "explanation": "Souvent en tête du paragraphe ou de la première phrase.",
+              "id": "q5",
               "options": [
                 "En tête du récit ou de la 1re phrase",
                 "Uniquement après potom",
                 "Jamais avec utrom",
                 "Entre deux verbes au présent"
               ],
-              "correctAnswers": [0]
+              "question": "Où met-on « вчera (vchera) » quand on ajoute « утrom » et « потom » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase complète de journée d'hier :",
+              "correctAnswers": [0],
               "explanation": "Combinaison des marqueurs du chapitre.",
+              "id": "q6",
               "options": [
                 "Вчera (vchera) утром (utrom) она училась (uchilas'). Потom (potom) она гуляла (gulyala).",
                 "Вчera (vchera) она учится (uchitsya). Потom (potom) гуляет (gulyaet).",
                 "Utrom (utrom) завтra (zavtra) она училась (uchilas').",
                 "Potom (potom) seul."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complète de journée d'hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Потom (potom) » peut-il commencer une phrase ?",
+              "correctAnswers": [0],
               "explanation": "Oui, pour enchaîner après une phrase précédente.",
+              "id": "q7",
               "options": [
                 "Oui, pour la deuxième action",
                 "Non, jamais",
                 "Seulement avec le futur",
                 "Seulement à l'oral anglais"
               ],
-              "correctAnswers": [0]
+              "question": "« Потom (potom) » peut-il commencer une phrase ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Marqueur du matin dans un récit d'hier :",
+              "correctAnswers": [0],
               "explanation": "Utrom précise la matinée de ce jour passé.",
+              "id": "q8",
               "options": [
                 "утром (utrom)",
                 "завтра (zavtra)",
                 "сейчас (seychas)",
                 "почему (pochemu)"
               ],
-              "correctAnswers": [0]
+              "question": "Marqueur du matin dans un récit d'hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Nous avons travaillé, puis nous avons ri (passé) :",
+              "correctAnswers": [0],
               "explanation": "Мы + passé + potom + passé.",
+              "id": "q9",
               "options": [
                 "Мы работали (rabotali). Потom (potom) мы смеялись (smeyalis').",
                 "Мы работаем (rabotaem). Потom (potom) смеёмся (smeyomsya).",
                 "Potom (potom) мы работали (rabotali) вчera (vchera) seul en fin.",
                 "Мы смеялись (smeyalis') sans (bez) potom."
               ],
-              "correctAnswers": [0]
+              "question": "Nous avons travaillé, puis nous avons ri (passé) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Trois marqueurs clés de ce chapitre :",
+              "correctAnswers": [0],
               "explanation": "Vchera, utrom, potom structurent le passé raconté.",
+              "id": "q10",
               "options": [
                 "вчera (vchera), утrom (utrom), потom (potom)",
                 "только (tol'ko) привет (privet) и (i)",
                 "где (gde) кто (kto) когда (kogda) sans (bez) passé",
                 "завтра (zavtra) сейчас (seychas) никогда (nikogda)"
               ],
-              "correctAnswers": [0]
+              "question": "Trois marqueurs clés de ce chapitre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes de temps vont avec le passé raconté ?",
+              "correctAnswers": [0, 1],
               "explanation": "Vchera, utrom et potom accompagnent des formes en -л / -ла / -ли.",
+              "id": "q1",
               "options": [
                 "вчera (vchera)",
                 "утром (utrom)",
                 "завтра (zavtra) avec passé incohérent",
                 "сейчас (seychas) avec passé d'hier"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels adverbes de temps vont avec le passé raconté ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Утром (utrom) » répond à la question :",
+              "correctAnswers": [0],
               "explanation": "Complète « quand ? » pour le matin.",
+              "id": "q2",
               "options": ["Quand (le matin) ?", "Où ?", "Qui ?", "Combien ?"],
-              "correctAnswers": [0]
+              "question": "« Утром (utrom) » répond à la question :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Потom (potom) » répond plutôt à :",
+              "correctAnswers": [0],
               "explanation": "Ordre : que s'est-il passé après ?",
+              "id": "q3",
               "options": [
                 "Et après ? / ensuite ?",
                 "Où habites-tu ?",
                 "Quel âge as-tu ?",
                 "Comment t'appelles-tu ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Потom (potom) » répond plutôt à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Contraste : aujourd'hui le matin (présent) vs hier le matin (passé) :",
+              "correctAnswers": [0],
               "explanation": "Сегодня утrom + présent ; вчera утrom + passé.",
+              "id": "q4",
               "options": [
                 "Сегодня (segodnya) утром (utrom) я читаю (chitayu). / Вчera (vchera) утром (utrom) я читал (chital).",
                 "Вчera (vchera) утром (utrom) я читаю (chitayu).",
                 "Сегодня (segodnya) утром (utrom) я читал (chital) pour aujourd'hui.",
                 "Zavtra (zavtra) utrom (utrom) ya chital (chital)."
               ],
-              "correctAnswers": [0]
+              "question": "Contraste : aujourd'hui le matin (présent) vs hier le matin (passé) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase : hier, ensuite au parc :",
+              "correctAnswers": [0],
               "explanation": "Vchera + passé ; potom + lieu + passé.",
+              "id": "q5",
               "options": [
                 "Вчera (vchera) мы дома (doma) обедали (obedali). Потom (potom) мы гуляли (gulyali) в парке (v parke).",
                 "Вчera (vchera) мы обедаем (obedaem). Потom (potom) гуляем (gulyayem).",
                 "Potom (potom) вчera (vchera) парк (park) без (bez) verbe.",
                 "Utrom (utrom) potom (potom) zavtra (zavtra)."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : hier, ensuite au parc :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Вечером (vecherom) » hier — même logique que утrom :",
+              "correctAnswers": [0],
               "explanation": "Autre moment de la journée + passé.",
+              "id": "q6",
               "options": [
                 "Вчera (vchera) вечером (vecherom) он смотрел (smotrel) телевизор (televizor).",
                 "Вчera (vchera) вечером (vecherom) он смотрит (smotrit).",
                 "Zavtra (zavtra) vecherom (vecherom) on smotrel (smotrel).",
                 "Vecherom (vecherom) seul sans (bez) passé ni jour."
               ],
-              "correctAnswers": [0]
+              "question": "« Вечером (vecherom) » hier — même logique que утrom :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Erreur : « потom (potom) » avec le futur seul :",
+              "correctAnswers": [0],
               "explanation": "En 5e on l'attache au passé raconté.",
+              "id": "q7",
               "options": [
                 "Потom (potom) я буду ( budu) читать (chitat') — pas le modèle passé du chapitre",
                 "Потom (potom) я читал (chital) — modèle passé",
                 "Utrom (utrom) ya chital (chital) potom (potom) igral (igral)",
                 "Vchera (vchera) utrom (utrom) on chital (chital)"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur : « потom (potom) » avec le futur seul :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Les marqueurs de temps ne remplacent pas :",
+              "correctAnswers": [0],
               "explanation": "Il faut toujours un verbe au passé conjugué.",
+              "id": "q8",
               "options": [
                 "La conjugaison au passé du verbe",
                 "Le sujet",
                 "L'alphabet",
                 "La ponctuation"
               ],
-              "correctAnswers": [0]
+              "question": "Les marqueurs de temps ne remplacent pas :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Hier matin, papa travaillait ; ensuite maman cuisinait :",
+              "correctAnswers": [0],
               "explanation": "Deux personnes, passé + potom.",
+              "id": "q9",
               "options": [
                 "Вчera (vchera) утром (utrom) папа (papa) работал (rabotal). Потom (potom) мама (mama) готовила (gotovila).",
                 "Vchera (vchera) papa (papa) rabotaet (rabotaet).",
                 "Utrom (utrom) potom (potom) bez (bez) glagolov.",
                 "Segodnya (segodnya) utrom (utrom) mama (mama) gotovila (gotovila)."
               ],
-              "correctAnswers": [0]
+              "question": "Hier matin, papa travaillait ; ensuite maman cuisinait :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour situer une action passée dans la matinée d'hier :",
+              "correctAnswers": [0],
               "explanation": "Coupler вчera et утrom.",
+              "id": "q10",
               "options": [
                 "Вчera (vchera) утром (utrom)",
                 "Только (tol'ko) potom (potom)",
                 "Только (tol'ko) kto (kto)",
                 "Bez (bez) marqueurs"
               ],
-              "correctAnswers": [0]
+              "question": "Pour situer une action passée dans la matinée d'hier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases opposent correctement « aujourd'hui » et « hier » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Segodnya + présent ; vchera + passé.",
+              "id": "q1",
               "options": [
                 "Сегодня (segodnya) я читаю (chitayu). Вчera (vchera) я читал (chital).",
                 "Сегодня (segodnya) она играет (igraet). Вчera (vchera) она играла (igrala).",
                 "Сегодня (segodnya) я читал (chital).",
                 "Вчera (vchera) я читаю (chitayu)."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases opposent correctement « aujourd'hui » et « hier » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Сегодня (segodnya) утром (utrom) » vs hier matin :",
+              "correctAnswers": [0],
               "explanation": "Aujourd'hui matin peut être présent ; hier matin = passé.",
+              "id": "q2",
               "options": [
                 "Сегодня (segodnya) утром (utrom) — souvent présent ; вчera утrom — passé",
                 "Les deux exigent le futur",
                 "Vchera utrom — présent",
                 "Segodnya utrom — toujours passé en 5e"
               ],
-              "correctAnswers": [0]
+              "question": "« Сегодня (segodnya) утром (utrom) » vs hier matin :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "On ne dit pas pour un fait d'hier :",
+              "correctAnswers": [0],
               "explanation": "Présent + вчera est contradictoire.",
+              "id": "q3",
               "options": [
                 "Вчera (vchera) он играет (igraet).",
                 "Вчera (vchera) он играл (igral).",
                 "Vchera (vchera) utrom (utrom) on igral (igral).",
                 "Vchera (vchera) ona chitala (chitala)."
               ],
-              "correctAnswers": [0]
+              "question": "On ne dit pas pour un fait d'hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Завтра (zavtra) » avec passé est :",
+              "correctAnswers": [0],
               "explanation": "Demain ne combine pas avec un récit passé terminé.",
+              "id": "q4",
               "options": [
                 "Incohérent pour raconter hier",
                 "Obligatoire",
                 "Comme vchera",
                 "Comme utrom"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра (zavtra) » avec passé est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Choisir la phrase « aujourd'hui » :",
+              "correctAnswers": [0],
               "explanation": "Segodnya + présent.",
+              "id": "q5",
               "options": [
                 "Сегодня (segodnya) мы учимся (uchimsya).",
                 "Вчera (vchera) мы учимся (uchimsya).",
                 "Vchera (vchera) мы учились (uchilis').",
                 "Utrom (utrom) zavtra (zavtra) uchimsya (uchimsya)."
               ],
-              "correctAnswers": [0]
+              "question": "Choisir la phrase « aujourd'hui » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Choisir la phrase « hier » :",
+              "correctAnswers": [0],
               "explanation": "Vchera + passé.",
+              "id": "q6",
               "options": [
                 "Вчera (vchera) мы учились (uchilis').",
                 "Сегодня (segodnya) мы учились (uchilis').",
                 "Segodnya (segodnya) uchimsya (uchimsya).",
                 "Zavtra (zavtra) uchilis' (uchilis')."
               ],
-              "correctAnswers": [0]
+              "question": "Choisir la phrase « hier » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Potom dans un récit d'hier indique :",
+              "correctAnswers": [0],
               "explanation": "La suite chronologique des événements passés.",
+              "id": "q7",
               "options": [
                 "La suite des événements passés",
                 "Le matin seulement",
                 "Demain",
                 "Une question"
               ],
-              "correctAnswers": [0]
+              "question": "Potom dans un récit d'hier indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Utrom seul (sans вчera) peut décrire :",
+              "correctAnswers": [0],
               "explanation": "Une habitude ou un matin avec passé si le contexte est passé.",
+              "id": "q8",
               "options": [
                 "Le matin avec verbe au passé si le contexte est raconté",
                 "Uniquement le futur",
                 "Jamais avec passé",
                 "Remplace le sujet"
               ],
-              "correctAnswers": [0]
+              "question": "Utrom seul (sans вчera) peut décrire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Tableau mental 5e : passé + marqueurs =",
+              "correctAnswers": [0],
               "explanation": "Raconter ce qui s'est passé avec vchera / utrom / potom.",
+              "id": "q9",
               "options": [
                 "Récit au passé situé dans le temps",
                 "Description du futur",
                 "Liste de vocabulaire seule",
                 "Accord des adjectifs seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Tableau mental 5e : passé + marqueurs =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase mixte correcte :",
+              "correctAnswers": [0],
               "explanation": "Opposition aujourd'hui / hier bien formée.",
+              "id": "q10",
               "options": [
                 "Сегодня (segodnya) я устаю (ustayu). Вчera (vchera) я устал (ustal).",
                 "Vchera (vchera) ya ustayu (ustayu).",
                 "Segodnya (segodnya) ya ustal (ustal) pour « aujourd'hui je suis fatigué maintenant » — possible mais ici paire logique présent/passé.",
                 "Utrom (utrom) segodnya (segodnya) ustal (ustal) vchera (vchera)."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase mixte correcte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases placent le marqueur de temps en tête ?",
+              "correctAnswers": [0, 1],
               "explanation": "Position initiale fréquente en russe scolaire.",
+              "id": "q1",
               "options": [
                 "Вчera (vchera) он спал (spal).",
                 "Утром (utrom) она пила (pila) чай (chay).",
                 "Спал (spal) он вчera (vchera) seulement en fin — moins modèle.",
                 "Чай (chay) утrom (utrom) без (bez) structure."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases placent le marqueur de temps en tête ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Он вчera (vchera) читал (chital) » vs « Вчera (vchera) он читал (chital) » :",
+              "correctAnswers": [0],
               "explanation": "Les deux existent ; en 5e on privilégie le marqueur en tête.",
+              "id": "q2",
               "options": [
                 "Les deux sont possibles ; le cours met souvent вчera en tête",
                 "Interdit de mettre vchera en tête",
                 "Seule la fin est correcte",
                 "Présent obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "« Он вчera (vchera) читал (chital) » vs « Вчera (vchera) он читал (chital) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Après « Потom (potom) », le verbe est :",
+              "correctAnswers": [0],
               "explanation": "Au passé dans les récits du chapitre.",
+              "id": "q3",
               "options": [
                 "Au passé",
                 "Toujours au futur",
                 "Toujours à l'infinitif seul",
                 "Absent"
               ],
-              "correctAnswers": [0]
+              "question": "Après « Потom (potom) », le verbe est :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Утром (utrom) » peut précéder :",
+              "correctAnswers": [0],
               "explanation": "Sujet + verbe au passé.",
+              "id": "q4",
               "options": [
                 "Sujet + verbe au passé",
                 "Uniquement un nom",
                 "Le futur sans verbe",
                 "Une préposition seule"
               ],
-              "correctAnswers": [0]
+              "question": "« Утром (utrom) » peut précéder :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase : Potom, ils sont rentrés :",
+              "correctAnswers": [0],
               "explanation": "Potom en tête de la deuxième proposition.",
+              "id": "q5",
               "options": [
                 "Потom (potom) они вернулись (verнулись) домой (domoy).",
                 "Potom (potom) oni vozvrashchayutsya (vozvrashchayutsya).",
                 "Utrom (utrom) potom (potom) bez (bez) glagola.",
                 "Vchera (vchera) zavtra (zavtra)."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : Potom, ils sont rentrés :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ne pas séparer le marqueur du verbe par :",
+              "correctAnswers": [0],
               "explanation": "Le sujet se place entre marqueur et verbe, pas un autre temps contradictoire.",
+              "id": "q6",
               "options": [
                 "Un autre marqueur de jour contradictoire (вчera + zavtra)",
                 "Le sujet",
                 "L'objet",
                 "Rien — sujet entre temps et verbe est normal"
               ],
-              "correctAnswers": [0]
+              "question": "Ne pas séparer le marqueur du verbe par :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Récit structuré :",
+              "correctAnswers": [0],
               "explanation": "Vchera → utrom → action → potom → action.",
+              "id": "q7",
               "options": [
                 "Вчera (vchera) утром (utrom) … Потom (potom) …",
                 "Potom (potom) vchera (vchera) utrom (utrom) — ordre confus",
                 "Segodnya (segodnya) utrom (utrom) vchera (vchera)",
                 "Bez (bez) structure"
               ],
-              "correctAnswers": [0]
+              "question": "Récit structuré :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Домой (domoy) » après « вернулись (verнулись) » :",
+              "correctAnswers": [0],
               "explanation": "Complément de direction après le verbe passé.",
+              "id": "q8",
               "options": [
                 "Indique « vers la maison »",
                 "Remplace potom",
                 "Est un marqueur de temps",
                 "Est « hier »"
               ],
-              "correctAnswers": [0]
+              "question": "« Домой (domoy) » après « вернулись (verнулись) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Position de « вчera (vchera) » avec « потom (potom) » :",
+              "correctAnswers": [0],
               "explanation": "Vchera cadre le jour ; potom enchaîne à l'intérieur.",
+              "id": "q9",
               "options": [
                 "Vchera ouvre le jour ; potom enchaîne les actions",
                 "Potom remplace vchera",
                 "Vchera vient toujours après potom",
                 "Un seul marqueur autorisé"
               ],
-              "correctAnswers": [0]
+              "question": "Position de « вчera (vchera) » avec « потom (potom) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Modèle de phrase en 5e :",
+              "correctAnswers": [0],
               "explanation": "Marqueur + sujet + verbe passé (+ compléments).",
+              "id": "q10",
               "options": [
                 "Marqueur + sujet + passé",
                 "Passé + impératif + futur",
                 "Infinitif seul",
                 "Adjectif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Modèle de phrase en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles mini-histoires utilisent les trois marqueurs du chapitre ?",
+              "correctAnswers": [0, 1],
               "explanation": "Vchera, utrom, potom ensemble.",
+              "id": "q1",
               "options": [
                 "Вчera (vchera) утром (utrom) я читал (chital). Потom (potom) я играл (igral).",
                 "Вчera (vchera) утром (utrom) она училась (uchilas'). Потom (potom) она отдыхала (otdykhala).",
                 "Zavtra (zavtra) utrom (utrom) potom (potom) bez (bez) passé.",
                 "Segodnya (segodnya) seul."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles mini-histoires utilisent les trois marqueurs du chapitre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Journée d'hier racontée en deux étapes :",
+              "correctAnswers": [0],
               "explanation": "Deux phrases passé + potom.",
+              "id": "q2",
               "options": [
                 "Вчera (vchera) мы ходили (khodili) в музей (v muzey). Потom (potom) мы ели (yeli) мороженое (morozhenoye).",
                 "My khodim (khodim) v muzey (v muzey).",
                 "Vchera (vchera) budem (budem) v muzee (v muzee).",
                 "Potom (potom) zavtra (zavtra)."
               ],
-              "correctAnswers": [0]
+              "question": "Journée d'hier racontée en deux étapes :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Hier matin à l'école, ensuite sport :",
+              "correctAnswers": [0],
               "explanation": "Vchera utrom + passé + potom + passé.",
+              "id": "q3",
               "options": [
                 "Вчera (vchera) утром (utrom) мы были (byli) в школе (v shkole). Потom (potom) мы играли (igrali) в футбол (v futbol).",
                 "Utrom (utrom) segodnya (segodnya) shkola (shkola).",
                 "Vchera (vchera) my igraem (igraem).",
                 "Potom (potom) utrom (utrom) vchera (vchera) — ordre inversé confus."
               ],
-              "correctAnswers": [0]
+              "question": "Hier matin à l'école, ensuite sport :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Il dormait hier matin, puis il a déjeuné :",
+              "correctAnswers": [0],
               "explanation": "Passé masculin + marqueurs.",
+              "id": "q4",
               "options": [
                 "Вчera (vchera) утром (utrom) он спал (spal). Потom (potom) он завтракал (zavtrakal).",
                 "On spit (spit) utrom (utrom).",
                 "Vchera (vchera) on zavtrakayet (zavtrakayet).",
                 "Potom (potom) on budet (budet) spat' (spat')."
               ],
-              "correctAnswers": [0]
+              "question": "Il dormait hier matin, puis il a déjeuné :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Elle a dessiné, puis elle a chanté (hier) :",
+              "correctAnswers": [0],
               "explanation": "Contexte vchera implicite ou explicite + potom.",
+              "id": "q5",
               "options": [
                 "Вчera (vchera) она рисовала (risovala). Потom (potom) она пела (pela).",
                 "Ona risuet (risuet) potom (potom) poyot (poyot).",
                 "Vchera (vchera) ona budet (budet) pet' (pet').",
                 "Utrom (utrom) zavtra (zavtra)."
               ],
-              "correctAnswers": [0]
+              "question": "Elle a dessiné, puis elle a chanté (hier) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Question : « Что (chto) ты делал (delal) вчera (vchera) утром (utrom) ? »",
+              "correctAnswers": [0],
               "explanation": "Demande une action passée hier matin.",
+              "id": "q6",
               "options": [
                 "Réponse au passé : « Я читал (chital) » etc.",
                 "Réponse au futur",
                 "Réponse sans verbe",
                 "Réponse « да » (da) seule"
               ],
-              "correctAnswers": [0]
+              "question": "Question : « Что (chto) ты делал (delal) вчera (vchera) утром (utrom) ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse avec potom :",
+              "correctAnswers": [0],
               "explanation": "Enchaîner deux activités passées.",
+              "id": "q7",
               "options": [
                 "Я читал (chital). Потom (potom) я гулял (gulyal).",
                 "Ya chitayu (chitayu). Potom (potom) gulyayu (gulyayu).",
                 "Potom (potom) zavtra (zavtra).",
                 "Bez (bez) passé."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse avec potom :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Négation hier matin :",
+              "correctAnswers": [0],
               "explanation": "Ne + passé avec marqueurs.",
+              "id": "q8",
               "options": [
                 "Вчera (vchera) утром (utrom) я не читал (ne chital).",
                 "Vchera (vchera) utrom (utrom) ya chitayu (chitayu).",
                 "Ya ne chitayu (chitayu) vchera (vchera).",
                 "Utrom (utrom) ne (ne) bez (bez) glagola."
               ],
-              "correctAnswers": [0]
+              "question": "Négation hier matin :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pluriel hier : matin, puis après-midi jeu :",
+              "correctAnswers": [0],
               "explanation": "Oni/my + passé + potom.",
+              "id": "q9",
               "options": [
                 "Вчera (vchera) утром (utrom) они учились (uchilis'). Потom (potom) они играли (igrali).",
                 "Oni uchatsya (uchatsya).",
                 "Vchera (vchera) oni igrayut (igrayut).",
                 "Potom (potom) utrom (utrom) oni."
               ],
-              "correctAnswers": [0]
+              "question": "Pluriel hier : matin, puis après-midi jeu :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Histoire complète la plus riche pour ce chapitre :",
+              "correctAnswers": [0],
               "explanation": "Combine marqueurs et passés variés.",
+              "id": "q10",
               "options": [
                 "Вчera (vchera) утром (utrom) папа (papa) работал (rabotal). Потom (potom) мы все (vse) обедали (obedali).",
                 "Privet (privet) kak (kak) dela (dela).",
                 "Tol'ko (tol'ko) zavtra (zavtra).",
                 "Bez (bez) russkikh slov."
               ],
-              "correctAnswers": [0]
+              "question": "Histoire complète la plus riche pour ce chapitre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments résument « Le passé en russe » en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "Passé en -л / -ла / -ли plus marqueurs de temps.",
+              "id": "q1",
               "options": [
                 "Formes en -л / -ла / -ли",
                 "вчera (vchera), утrom (utrom), потom (potom)",
                 "Aspect perfectif avancé — hors 5e",
                 "Uniquement le présent"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels éléments résument « Le passé en russe » en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Hier, il lisait » — mot et forme :",
+              "correctAnswers": [0],
               "explanation": "Vchera + on chital.",
+              "id": "q2",
               "options": [
                 "Вчera (vchera) + он читал (on chital)",
                 "Utrom (utrom) + on chitaet (chitaet)",
                 "Potom (potom) + on budet (budet)",
                 "Segodnya (segodnya) + on chital (chital)"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier, il lisait » — mot et forme :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Hier, elle lisait » :",
+              "correctAnswers": [0],
               "explanation": "Vchera + ona chitala.",
+              "id": "q3",
               "options": [
                 "Вчera (vchera) она читала (ona chitala)",
                 "Vchera (vchera) ona chital (chital)",
                 "Utrom (utrom) ona chitaet (chitaet)",
                 "Potom (potom) on chital (chital)"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier, elle lisait » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Le matin » (passé) :",
+              "correctAnswers": [0],
               "explanation": "Utrom + verbe passé.",
+              "id": "q4",
               "options": [
                 "Утром (utrom) + passé",
                 "Potom (potom) seul",
                 "Zavtra (zavtra) + passé pour hier",
                 "Nikogda (nikogda) + présent"
               ],
-              "correctAnswers": [0]
+              "question": "« Le matin » (passé) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ensuite » dans un récit passé :",
+              "correctAnswers": [0],
               "explanation": "Potom entre deux actions passées.",
+              "id": "q5",
               "options": [
                 "Потom (potom)",
                 "Gde (gde)",
                 "Kto (kto)",
                 "Pochemu (pochemu)"
               ],
-              "correctAnswers": [0]
+              "question": "« Ensuite » dans un récit passé :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase bilan :",
+              "correctAnswers": [0],
               "explanation": "Tous les outils du chapitre.",
+              "id": "q6",
               "options": [
                 "Вчera (vchera) утром (utrom) я читал (chital). Потom (potom) я играл (igral).",
                 "Ya chitayu (chitayu) segodnya (segodnya).",
                 "Zavtra (zavtra) utrom (utrom) budu (budu).",
                 "Bez (bez) passé."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase bilan :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ce chapitre n'enseigne pas :",
+              "correctAnswers": [0],
               "explanation": "L'aspect verbal avancé est hors programme 5e.",
+              "id": "q7",
               "options": [
                 "Les nuances d'aspect perfectif / imperfectif du lycée",
                 "Le passé en -л / -ла",
                 "Vchera et utrom",
                 "Potom dans un récit"
               ],
-              "correctAnswers": [0]
+              "question": "Ce chapitre n'enseigne pas :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Accord : ils lisaient hier :",
+              "correctAnswers": [0],
               "explanation": "Oni chitali + vchera.",
+              "id": "q8",
               "options": [
                 "Вчera (vchera) они читали (oni chitali).",
                 "Vchera (vchera) oni chital (chital).",
                 "Vchera (vchera) on chitali (chitali).",
                 "Oni chitayut (chitayut) vchera (vchera)."
               ],
-              "correctAnswers": [0]
+              "question": "Accord : ils lisaient hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour réviser : tu relies toujours marqueur et :",
+              "correctAnswers": [0],
               "explanation": "Temps + mode passé conjugué.",
+              "id": "q9",
               "options": [
                 "Verbe au passé accordé",
                 "Infinitif seul",
                 "Adjectif seul",
                 "Interjection"
               ],
-              "correctAnswers": [0]
+              "question": "Pour réviser : tu relies toujours marqueur et :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Message final du chapitre 5 :",
+              "correctAnswers": [0],
               "explanation": "Raconter hier avec passé simple et marqueurs utrom / potom.",
+              "id": "q10",
               "options": [
                 "Raconter ce qui s'est passé avec вчera, passé (-л/-ла/-ли), утrom et потom",
                 "Parler seulement du futur",
                 "Oublier les marqueurs",
                 "Utiliser seulement le présent"
               ],
-              "correctAnswers": [0]
+              "question": "Message final du chapitre 5 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Marqueurs de temps"
     }
-  ]
+  ],
+  "year": "5e"
 }

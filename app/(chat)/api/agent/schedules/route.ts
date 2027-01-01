@@ -3,9 +3,14 @@ import {
   isValidIanaTimezone,
   scheduleIntentSchema,
 } from "@/lib/agent/contracts";
-import { checkAgentAccess } from "@/lib/agent/gate";
+import { checkAgentAccess, checkAgentWeeklyQuota } from "@/lib/agent/gate";
 import { nextOccurrenceFromRule } from "@/lib/agent/scheduler/occurrence";
 import { resolveOnceDueAt } from "@/lib/agent/scheduler/once";
+import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedJson,
+} from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { authenticateChatRequest, enforceChatRateLimit } from "@/lib/chat/auth";
@@ -59,7 +64,17 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   let body: unknown;
   try {
-    body = await request.json();
+    const bodyResult = await readBoundedJson(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      if (bodyResult.reason === "too_large") {
+        return payloadTooLargeResponse();
+      }
+      throw new SyntaxError("Corps JSON invalide.");
+    }
+    body = bodyResult.data;
   } catch {
     return errorResponse("invalid_request", {
       message: "Requête invalide.",
@@ -86,6 +101,10 @@ export async function POST(request: Request) {
   if (!access.allowed) {
     return access.response;
   }
+  const quotaError = await checkAgentWeeklyQuota(auth);
+  if (quotaError) {
+    return quotaError;
+  }
 
   // Les références sont validées DÈS la création, pas à la première exécution :
   // un `agentId` ou un `projectId` d'un tiers était accepté puis échouait à
@@ -96,7 +115,9 @@ export async function POST(request: Request) {
       userId: auth.userId,
     });
     if (!ownedAgent) {
-      return errorResponse("not_found", { message: "Bot introuvable." });
+      return errorResponse("not_found", {
+        message: "Modèle d'agent introuvable.",
+      });
     }
   }
   if (intent.projectId) {

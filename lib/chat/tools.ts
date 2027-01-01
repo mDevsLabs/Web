@@ -4,30 +4,44 @@ import { askUser } from "@/lib/ai/tools/ask-user";
 import { audioGenerate } from "@/lib/ai/tools/audio-generate";
 import { audioPodcast } from "@/lib/ai/tools/audio-podcast";
 import { calculator } from "@/lib/ai/tools/calculator";
-import { calendarReminder } from "@/lib/ai/tools/calendar-reminder";
+import { createCalendarReminderTool } from "@/lib/ai/tools/calendar-reminder";
 import { codeExecution } from "@/lib/ai/tools/code-execution";
 import { createDocument } from "@/lib/ai/tools/create-document";
 import { cryptoTools } from "@/lib/ai/tools/crypto-tools";
 import { currencyConverter } from "@/lib/ai/tools/currency-converter";
+import { dataTableAnalyzer } from "@/lib/ai/tools/data-table-analyzer";
 import { dateTime } from "@/lib/ai/tools/datetime";
+import { designColorTools } from "@/lib/ai/tools/design-color-tools";
+import { devToolbox } from "@/lib/ai/tools/dev-toolbox";
 import { documentParser } from "@/lib/ai/tools/document-parser";
 import { editDocument } from "@/lib/ai/tools/edit-document";
+import { financeCalculator } from "@/lib/ai/tools/finance-calculator";
 import { generateChart } from "@/lib/ai/tools/generate-chart";
 import { generateDiagram } from "@/lib/ai/tools/generate-diagram";
+import { getAccountProfileTool } from "@/lib/ai/tools/get-account-profile";
 import { getAccountUsage } from "@/lib/ai/tools/get-account-usage";
+import { getConversationsByDateTool } from "@/lib/ai/tools/get-conversations-by-date";
 import { getUsageStatsTool } from "@/lib/ai/tools/get-usage-stats";
 import { searchGithub } from "@/lib/ai/tools/github-search";
+import { httpNetworkToolbox } from "@/lib/ai/tools/http-network-toolbox";
 import { imageGenerate } from "@/lib/ai/tools/image-generate";
+import { maiMusicTool } from "@/lib/ai/tools/mai-music";
+import { markdownToolbox } from "@/lib/ai/tools/markdown-toolbox";
 import { memory } from "@/lib/ai/tools/memory";
 import { note } from "@/lib/ai/tools/note";
 import { qrCodeGenerator } from "@/lib/ai/tools/qr-code-generator";
+import { createQuizzlyChatTools } from "@/lib/ai/tools/quizzly";
 import { readUrl } from "@/lib/ai/tools/read-url";
 import { requestSuggestions } from "@/lib/ai/tools/request-suggestions";
+import { schemaFormatToolbox } from "@/lib/ai/tools/schema-format-toolbox";
+import { unitFormatConverter } from "@/lib/ai/tools/unit-format-converter";
 import { updateAccountProfile } from "@/lib/ai/tools/update-account-profile";
 import { updateDocument } from "@/lib/ai/tools/update-document";
 import { updateProfilePicture } from "@/lib/ai/tools/update-profile-picture";
+import { createVibeChatTools } from "@/lib/ai/tools/vibe";
 import { webCapture } from "@/lib/ai/tools/web-capture";
 import { webSearch } from "@/lib/ai/tools/web-search";
+import { createWorkspaceChatTools } from "@/lib/ai/tools/workspace";
 import type { MaiUser } from "@/lib/auth/session";
 import { guardNativeChatTools } from "@/lib/chat/native-tool-guard";
 import {
@@ -64,6 +78,8 @@ export type ChatToolDeps = {
    * les appelants qui filtrent déjà leur plateau.
    */
   toolsSupported?: boolean;
+  /** Fuseau IANA fiable de l'utilisateur (repli Europe/Paris). */
+  userTimezone?: string | null;
 };
 
 /**
@@ -194,7 +210,9 @@ export function createChatTools(
         session: userSessionWithToken,
       }),
       calculator,
-      calendarReminder,
+      calendarReminder: createCalendarReminderTool({
+        userTimezone: deps.userTimezone,
+      }),
       codeExecution,
       createDocument: createDocument({
         dataStream,
@@ -203,19 +221,47 @@ export function createChatTools(
       }),
       cryptoTools,
       currencyConverter,
+      dataTableAnalyzer,
       dateTime,
+      designColorTools,
+      devToolbox,
       documentParser,
       editDocument: editDocument({
         dataStream,
         session: userSession,
       }),
+      financeCalculator,
       generateChart,
       generateDiagram,
+      httpNetworkToolbox,
+      markdownToolbox,
+      schemaFormatToolbox,
+      getAccountProfile: getAccountProfileTool({ maiUser }),
       getAccountUsage: getAccountUsage({ maiUser, sessionToken }),
+      getConversationsByDate: getConversationsByDateTool({
+        userId: isGhostMode ? null : userId,
+      }),
       getUsageStats: getUsageStatsTool({
         userEmail,
         userId: isGhostMode ? null : userId,
       }),
+      ...(isGhostMode
+        ? {}
+        : createQuizzlyChatTools({
+            avatarUrl: maiUser.avatarUrl,
+            userId,
+            username: maiUser.username,
+          })),
+      ...(isGhostMode
+        ? {}
+        : createVibeChatTools({
+            email: userEmail,
+            userId,
+            username: maiUser.username,
+          })),
+      ...(isGhostMode ? {} : createWorkspaceChatTools({ userId })),
+      ...(isGhostMode ? {} : { maiMusic: maiMusicTool({ userId }) }),
+      unitFormatConverter,
       imageGenerate: imageGenerate({
         dataStream,
         session: userSessionWithToken,

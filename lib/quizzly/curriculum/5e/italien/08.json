@@ -1,2218 +1,2279 @@
 {
+  "flashcards": [
+    {
+      "answer": "treno / autobus",
+      "hint": "« Treno » signifie train et « autobus » signifie bus.",
+      "id": "5e-italien-08-fc-1",
+      "question": "Quels mots italiens désignent un moyen de transport en commun sur rails ou sur route ?"
+    },
+    {
+      "answer": "andare / treno",
+      "hint": "« Andare » (aller) et « treno » (train) entrent dans ce thème.",
+      "id": "5e-italien-08-fc-2",
+      "question": "Quels mots peuvent servir à parler d'un déplacement en ville ?"
+    },
+    {
+      "answer": "biglietto / autobus",
+      "hint": "« Biglietto » (billet) et « autobus » (bus) vont ensemble dans ce contexte.",
+      "id": "5e-italien-08-fc-3",
+      "question": "Quels termes sont liés à l'achat ou à l'usage d'un transport ?"
+    },
+    {
+      "answer": "autobus / treno",
+      "hint": "« Autobus » et « treno » nomment des véhicules de transport.",
+      "id": "5e-italien-08-fc-4",
+      "question": "Quels mots italiens sont des noms de transport ?"
+    }
+  ],
   "id": "5e-italien-08",
-  "year": "5e",
-  "subject": "italien",
-  "title": "Voyage et ville en l'italien",
   "order": 8,
+  "subject": "italien",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Se déplacer » et « Demander son chemin »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Se déplacer",
+      "Unité 2 — Demander son chemin",
+      "« Treno » signifie train et « autobus » signifie bus.",
+      "« Andare » (aller) et « treno » (train) entrent dans ce thème.",
+      "« Biglietto » (billet) et « autobus » (bus) vont ensemble dans ce contexte."
+    ],
+    "summary": "Synthèse de Italien (5e) sur « Voyage et ville en l'italien » : Se déplacer et Demander son chemin.",
+    "title": "Voyage et ville en l'italien"
+  },
+  "title": "Voyage et ville en l'italien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Se déplacer",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots italiens désignent un moyen de transport en commun sur rails ou sur route ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Treno » signifie train et « autobus » signifie bus.",
+              "id": "q1",
               "options": ["treno", "biglietto", "autobus", "sinistra"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots italiens désignent un moyen de transport en commun sur rails ou sur route ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « le billet » en italien ?",
+              "correctAnswers": [0],
               "explanation": "« Biglietto » est le mot pour un ticket de transport.",
+              "id": "q2",
               "options": ["biglietto", "fermata", "stazione", "orario"],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « le billet » en italien ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Que signifie « autobus » ?",
+              "correctAnswers": [0],
               "explanation": "« Autobus » est un emprunt proche du français pour le bus.",
+              "id": "q3",
               "options": ["le bus", "le train", "le métro", "le taxi"],
-              "correctAnswers": [0]
+              "question": "Que signifie « autobus » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Que signifie « treno » ?",
+              "correctAnswers": [0],
               "explanation": "« Treno » correspond au train.",
+              "id": "q4",
               "options": ["le train", "le bateau", "l'avion", "le vélo"],
-              "correctAnswers": [0]
+              "question": "Que signifie « treno » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Où achète-t-on un « biglietto » ?",
+              "correctAnswers": [0],
               "explanation": "On achète un billet pour voyager en transport.",
+              "id": "q5",
               "options": [
                 "pour voyager",
                 "pour manger",
                 "pour dormir",
                 "pour étudier"
               ],
-              "correctAnswers": [0]
+              "question": "Où achète-t-on un « biglietto » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Comment dit-on « la gare » en italien courant ?",
+              "correctAnswers": [0],
               "explanation": "« Stazione » désigne la gare ou la station.",
+              "id": "q6",
               "options": ["stazione", "piazza", "strada", "ponte"],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « la gare » en italien courant ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Que signifie « fermata » ?",
+              "correctAnswers": [0],
               "explanation": "« Fermata » est l'arrêt d'un bus ou d'un tram.",
+              "id": "q7",
               "options": ["l'arrêt", "la porte", "le siège", "le quai"],
-              "correctAnswers": [0]
+              "question": "Que signifie « fermata » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot italien correspond à « prendre » (un moyen de transport) ?",
+              "correctAnswers": [0],
               "explanation": "« Prendere » veut dire prendre, par exemple « prendere l'autobus ».",
+              "id": "q8",
               "options": ["prendere", "mangiare", "dormire", "scrivere"],
-              "correctAnswers": [0]
+              "question": "Quel mot italien correspond à « prendre » (un moyen de transport) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Comment dit-on « aller » en italien ?",
+              "correctAnswers": [0],
               "explanation": "« Andare » est le verbe aller.",
+              "id": "q9",
               "options": ["andare", "venire", "restare", "tornare"],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « aller » en italien ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Dans « Vado in autobus », que signifie « in autobus » ?",
+              "correctAnswers": [0],
               "explanation": "« In autobus » indique le moyen de transport : en bus.",
+              "id": "q10",
               "options": ["en bus", "à pied", "en voiture", "en train"],
-              "correctAnswers": [0]
+              "question": "Dans « Vado in autobus », que signifie « in autobus » ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots peuvent servir à parler d'un déplacement en ville ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Andare » (aller) et « treno » (train) entrent dans ce thème.",
+              "id": "q1",
               "options": ["andare", "treno", "mela", "libro"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots peuvent servir à parler d'un déplacement en ville ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « metro » en italien (métro) ?",
+              "correctAnswers": [0],
               "explanation": "On dit souvent « metropolitana » ou « metro » pour le métro.",
+              "id": "q2",
               "options": ["le métro", "le musée", "le marché", "le parc"],
-              "correctAnswers": [0]
+              "question": "Que signifie « metro » en italien (métro) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Comment traduire « Je vais à la gare » : « Vado ___ stazione » ?",
+              "correctAnswers": [0],
               "explanation": "Devant un nom féminin comme « stazione », on utilise « alla ».",
+              "id": "q3",
               "options": ["alla", "al", "in", "da"],
-              "correctAnswers": [0]
+              "question": "Comment traduire « Je vais à la gare » : « Vado ___ stazione » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Prendo il treno » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Prendo il treno » = je prends le train.",
+              "id": "q4",
               "options": [
                 "Je prends le train",
                 "Je perds le train",
                 "Je vois le train",
                 "J'attends le train"
               ],
-              "correctAnswers": [0]
+              "question": "« Prendo il treno » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Où attend-on le « treno » ?",
+              "correctAnswers": [0],
               "explanation": "Le train part en général de la gare (stazione).",
+              "id": "q5",
               "options": ["à la stazione", "in cucina", "a scuola", "in bagno"],
-              "correctAnswers": [0]
+              "question": "Où attend-on le « treno » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un « biglietto » peut être :",
+              "correctAnswers": [0],
               "explanation": "Un billet sert à monter dans un transport payant.",
+              "id": "q6",
               "options": [
                 "validé pour monter",
                 "un fruit",
                 "une couleur",
                 "un animal"
               ],
-              "correctAnswers": [0]
+              "question": "Un « biglietto » peut être :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Que signifie « orario » dans un contexte de voyage ?",
+              "correctAnswers": [0],
               "explanation": "« Orario » désigne l'horaire des départs.",
+              "id": "q7",
               "options": ["l'horaire", "le prix", "le siège", "le sac"],
-              "correctAnswers": [0]
+              "question": "Que signifie « orario » dans un contexte de voyage ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« L'autobus » en italien s'écrit :",
+              "correctAnswers": [0],
               "explanation": "On utilise l'article « l' » devant « autobus » : l'autobus.",
+              "id": "q8",
               "options": [
                 "l'autobus",
                 "il autobus",
                 "la autobus",
                 "lo autobus"
               ],
-              "correctAnswers": [0]
+              "question": "« L'autobus » en italien s'écrit :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour dire « le train », on dit :",
+              "correctAnswers": [0],
               "explanation": "Le train se dit « il treno ».",
+              "id": "q9",
               "options": ["il treno", "la treno", "il trena", "lo treno"],
-              "correctAnswers": [0]
+              "question": "Pour dire « le train », on dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Aspetto l'autobus » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Aspettare » = attendre ; « aspetto l'autobus » = j'attends le bus.",
+              "id": "q10",
               "options": [
                 "J'attends le bus",
                 "Je prends le bus",
                 "Je rate le bus",
                 "Je vois le bus"
               ],
-              "correctAnswers": [0]
+              "question": "« Aspetto l'autobus » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes sont liés à l'achat ou à l'usage d'un transport ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Biglietto » (billet) et « autobus » (bus) vont ensemble dans ce contexte.",
+              "id": "q1",
               "options": ["biglietto", "autobus", "destra", "ciao"],
-              "correctAnswers": [0, 1]
+              "question": "Quels termes sont liés à l'achat ou à l'usage d'un transport ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « arrêt de bus » en italien ?",
+              "correctAnswers": [0],
               "explanation": "« Fermata dell'autobus » ou « fermata » pour l'arrêt.",
+              "id": "q2",
               "options": [
                 "fermata dell'autobus",
                 "stazione del treno",
                 "piazza grande",
                 "via Roma"
               ],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « arrêt de bus » en italien ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Vado in treno » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« In treno » = en train.",
+              "id": "q3",
               "options": [
                 "Je vais en train",
                 "Je vais en bus",
                 "Je vais à pied",
                 "Je vais en vélo"
               ],
-              "correctAnswers": [0]
+              "question": "« Vado in treno » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le contraire de « arrivare » (arriver) est souvent :",
+              "correctAnswers": [0],
               "explanation": "« Partire » signifie partir.",
+              "id": "q4",
               "options": ["partire", "andare", "prendere", "comprare"],
-              "correctAnswers": [0]
+              "question": "Le contraire de « arrivare » (arriver) est souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Compro un biglietto » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Comprare » = acheter.",
+              "id": "q5",
               "options": [
                 "J'achète un billet",
                 "Je perds un billet",
                 "Je donne un billet",
                 "Je cherche un billet"
               ],
-              "correctAnswers": [0]
+              "question": "« Compro un biglietto » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot désigne « la rue » ?",
+              "correctAnswers": [0],
               "explanation": "« Via » ou « strada » désignent la rue.",
+              "id": "q6",
               "options": ["via", "treno", "biglietto", "autobus"],
-              "correctAnswers": [0]
+              "question": "Quel mot désigne « la rue » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Il binario » à la gare, c'est :",
+              "correctAnswers": [0],
               "explanation": "« Binario » = le quai / la voie du train.",
+              "id": "q7",
               "options": ["le quai", "le billet", "l'arrêt", "le pont"],
-              "correctAnswers": [0]
+              "question": "« Il binario » à la gare, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour voyager, il faut souvent un :",
+              "correctAnswers": [0],
               "explanation": "Sans « biglietto », on ne monte pas toujours légalement.",
+              "id": "q8",
               "options": ["biglietto", "giornale", "telefono", "zaino"],
-              "correctAnswers": [0]
+              "question": "Pour voyager, il faut souvent un :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Scendo dall'autobus » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Scendere da » = descendre de.",
+              "id": "q9",
               "options": [
                 "Je descends du bus",
                 "Je monte dans le bus",
                 "Je conduis le bus",
                 "Je répare le bus"
               ],
-              "correctAnswers": [0]
+              "question": "« Scendo dall'autobus » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Salgo sul treno » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Salire su » = monter dans / sur.",
+              "id": "q10",
               "options": [
                 "Je monte dans le train",
                 "Je descends du train",
                 "Je rate le train",
                 "Je vois le train"
               ],
-              "correctAnswers": [0]
+              "question": "« Salgo sul treno » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots italiens sont des noms de transport ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Autobus » et « treno » nomment des véhicules de transport.",
+              "id": "q1",
               "options": ["autobus", "treno", "sinistra", "grazie"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots italiens sont des noms de transport ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Partenza » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Partenza » = le départ.",
+              "id": "q2",
               "options": ["le départ", "l'arrivée", "l'arrêt", "le retour"],
-              "correctAnswers": [0]
+              "question": "« Partenza » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Arrivo » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Arrivo » = l'arrivée.",
+              "id": "q3",
               "options": ["l'arrivée", "le départ", "la sortie", "l'entrée"],
-              "correctAnswers": [0]
+              "question": "« Arrivo » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Où trouve-t-on un « orario dei treni » ?",
+              "correctAnswers": [0],
               "explanation": "C'est le tableau des horaires des trains, en gare.",
+              "id": "q4",
               "options": [
                 "à la stazione",
                 "in biblioteca",
                 "in piscina",
                 "in chiesa"
               ],
-              "correctAnswers": [0]
+              "question": "Où trouve-t-on un « orario dei treni » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Un biglietto di andata » est :",
+              "correctAnswers": [0],
               "explanation": "« Andata » = aller simple (aller seulement).",
+              "id": "q5",
               "options": [
                 "un billet aller simple",
                 "un billet retour",
                 "un abonnement",
                 "une carte"
               ],
-              "correctAnswers": [0]
+              "question": "« Un biglietto di andata » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Andata e ritorno » correspond à :",
+              "correctAnswers": [0],
               "explanation": "Aller et retour = round trip.",
+              "id": "q6",
               "options": [
                 "aller-retour",
                 "aller simple",
                 "une correspondance",
                 "un retard"
               ],
-              "correctAnswers": [0]
+              "question": "« Andata e ritorno » correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le verbe « viaggiare » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Viaggiare » = voyager.",
+              "id": "q7",
               "options": ["voyager", "courir", "nager", "dormir"],
-              "correctAnswers": [0]
+              "question": "Le verbe « viaggiare » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Cambio » dans un contexte de transport, c'est :",
+              "correctAnswers": [0],
               "explanation": "« Cambio » = correspondance / changement de ligne.",
+              "id": "q8",
               "options": [
                 "une correspondance",
                 "un billet",
                 "un arrêt",
                 "une rue"
               ],
-              "correctAnswers": [0]
+              "question": "« Cambio » dans un contexte de transport, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ritardo » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Ritardo » = retard.",
+              "id": "q9",
               "options": ["retard", "heure", "place", "vitesse"],
-              "correctAnswers": [0]
+              "question": "« Ritardo » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour aller en ville, Marco « prende » souvent :",
+              "correctAnswers": [0],
               "explanation": "« Prendere l'autobus » est une phrase typique.",
+              "id": "q10",
               "options": ["l'autobus", "il libro", "la mela", "il quaderno"],
-              "correctAnswers": [0]
+              "question": "Pour aller en ville, Marco « prende » souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions utilisent un moyen de transport italien ?",
+              "correctAnswers": [0, 1],
               "explanation": "« In treno » et « in autobus » indiquent comment on se déplace.",
+              "id": "q1",
               "options": ["in treno", "in autobus", "a sinistra", "buongiorno"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles expressions utilisent un moyen de transport italien ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« La fermata del bus » est :",
+              "correctAnswers": [0],
               "explanation": "« Fermata del bus » = l'arrêt du bus.",
+              "id": "q2",
               "options": ["l'arrêt du bus", "la gare", "le billet", "le quai"],
-              "correctAnswers": [0]
+              "question": "« La fermata del bus » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dit-on « je voyage » ?",
+              "correctAnswers": [0],
               "explanation": "« Viaggio » vient de « viaggiare ».",
+              "id": "q3",
               "options": ["Viaggio", "Mangio", "Studio", "Gioco"],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « je voyage » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Dove è la stazione? » demande :",
+              "correctAnswers": [0],
               "explanation": "« Dove è » = où est.",
+              "id": "q4",
               "options": [
                 "Où est la gare ?",
                 "Où est l'arrêt ?",
                 "Où est le billet ?",
                 "Où est la rue ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Dove è la stazione? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un « passeggero » est :",
+              "correctAnswers": [0],
               "explanation": "« Passeggero » = passager / voyageur.",
+              "id": "q5",
               "options": [
                 "un passager",
                 "un conducteur",
                 "un billet",
                 "un quai"
               ],
-              "correctAnswers": [0]
+              "question": "Un « passeggero » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Il biglietto, per favore » sert à :",
+              "correctAnswers": [0],
               "explanation": "On demande poliment un billet.",
+              "id": "q6",
               "options": [
                 "demander un billet",
                 "demander l'heure",
                 "demander la direction",
                 "demander à manger"
               ],
-              "correctAnswers": [0]
+              "question": "« Il biglietto, per favore » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« A che ora parte il treno? » porte sur :",
+              "correctAnswers": [0],
               "explanation": "On demande l'heure de départ du train.",
+              "id": "q7",
               "options": [
                 "l'heure de départ",
                 "le prix",
                 "la place",
                 "la ligne"
               ],
-              "correctAnswers": [0]
+              "question": "« A che ora parte il treno? » porte sur :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« L'autobus numero 12 » désigne :",
+              "correctAnswers": [0],
               "explanation": "C'est la ligne ou le numéro du bus.",
+              "id": "q8",
               "options": [
                 "le bus numéro 12",
                 "le train 12",
                 "la rue 12",
                 "l'heure 12"
               ],
-              "correctAnswers": [0]
+              "question": "« L'autobus numero 12 » désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Validare il biglietto » signifie :",
+              "correctAnswers": [0],
               "explanation": "Composter / valider le billet avant ou en montant.",
+              "id": "q9",
               "options": [
                 "composter le billet",
                 "jeter le billet",
                 "perdre le billet",
                 "offrir le billet"
               ],
-              "correctAnswers": [0]
+              "question": "« Validare il biglietto » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Zaino » est utile quand on :",
+              "correctAnswers": [0],
               "explanation": "« Zaino » = sac à dos, pratique pour voyager.",
+              "id": "q10",
               "options": [
                 "voyage avec ses affaires",
                 "dort à la maison",
                 "mange au restaurant",
                 "nage à la piscine"
               ],
-              "correctAnswers": [0]
+              "question": "« Zaino » est utile quand on :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots appartiennent au thème « se déplacer en ville » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Stazione » (gare) et « fermata » (arrêt) structurent les trajets.",
+              "id": "q1",
               "options": ["stazione", "fermata", "pizza", "computer"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots appartiennent au thème « se déplacer en ville » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Prendere la metropolitana » signifie :",
+              "correctAnswers": [0],
               "explanation": "Prendre le métro.",
+              "id": "q2",
               "options": [
                 "Prendre le métro",
                 "Prendre le bus",
                 "Prendre le taxi",
                 "Prendre l'avion"
               ],
-              "correctAnswers": [0]
+              "question": "« Prendere la metropolitana » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Corriera » peut désigner :",
+              "correctAnswers": [0],
               "explanation": "En contexte scolaire/voyage, une navette ou car.",
+              "id": "q3",
               "options": [
                 "un car / navette",
                 "un train",
                 "un bateau",
                 "un vélo"
               ],
-              "correctAnswers": [0]
+              "question": "« Corriera » peut désigner :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ticket » en italien courant pour le transport, c'est souvent :",
+              "correctAnswers": [0],
               "explanation": "On dit « biglietto » plutôt que ticket.",
+              "id": "q4",
               "options": ["biglietto", "foglio", "tavolo", "sedia"],
-              "correctAnswers": [0]
+              "question": "« Ticket » en italien courant pour le transport, c'est souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Sono in ritardo » signifie :",
+              "correctAnswers": [0],
               "explanation": "« In ritardo » = en retard.",
+              "id": "q5",
               "options": [
                 "Je suis en retard",
                 "Je suis à l'heure",
                 "Je suis arrivé",
                 "Je suis parti"
               ],
-              "correctAnswers": [0]
+              "question": "« Sono in ritardo » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« La linea dell'autobus » est :",
+              "correctAnswers": [0],
               "explanation": "La ligne de bus (itinéraire).",
+              "id": "q6",
               "options": ["la ligne de bus", "le billet", "la gare", "le quai"],
-              "correctAnswers": [0]
+              "question": "« La linea dell'autobus » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Entrata » dans un véhicule ou une gare, c'est :",
+              "correctAnswers": [0],
               "explanation": "« Entrata » = entrée.",
+              "id": "q7",
               "options": ["l'entrée", "la sortie", "le siège", "le toit"],
-              "correctAnswers": [0]
+              "question": "« Entrata » dans un véhicule ou une gare, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Uscita » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Uscita » = sortie.",
+              "id": "q8",
               "options": ["la sortie", "l'entrée", "l'arrêt", "le départ"],
-              "correctAnswers": [0]
+              "question": "« Uscita » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Vado al centro in autobus » : le déplacement se fait :",
+              "correctAnswers": [0],
               "explanation": "« In autobus » précise le mode de transport.",
+              "id": "q9",
               "options": ["en bus", "en train", "à pied", "en bateau"],
-              "correctAnswers": [0]
+              "question": "« Vado al centro in autobus » : le déplacement se fait :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Il controllore » dans le bus vérifie parfois :",
+              "correctAnswers": [0],
               "explanation": "Le contrôleur vérifie le billet.",
+              "id": "q10",
               "options": ["le biglietto", "il tempo", "il cibo", "il libro"],
-              "correctAnswers": [0]
+              "question": "« Il controllore » dans le bus vérifie parfois :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes servent à parler de déplacement ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Andare » (aller) et « prendere » (prendre un transport) sont centraux.",
+              "id": "q1",
               "options": ["andare", "prendere", "dormire", "cantare"],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes servent à parler de déplacement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« A piedi » signifie :",
+              "correctAnswers": [0],
               "explanation": "« A piedi » = à pied.",
+              "id": "q2",
               "options": ["à pied", "en bus", "en train", "en voiture"],
-              "correctAnswers": [0]
+              "question": "« A piedi » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« In bicicletta » signifie :",
+              "correctAnswers": [0],
               "explanation": "« In bicicletta » = à vélo.",
+              "id": "q3",
               "options": ["à vélo", "en bus", "en métro", "en bateau"],
-              "correctAnswers": [0]
+              "question": "« In bicicletta » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Quanto costa il biglietto? » demande :",
+              "correctAnswers": [0],
               "explanation": "« Quanto costa » = combien coûte.",
+              "id": "q4",
               "options": [
                 "le prix du billet",
                 "l'heure du train",
                 "la direction",
                 "la distance"
               ],
-              "correctAnswers": [0]
+              "question": "« Quanto costa il biglietto? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Un posto a sedere » en italien simple :",
+              "correctAnswers": [0],
               "explanation": "« Posto » = place ; « sedere » = s'asseoir.",
+              "id": "q5",
               "options": [
                 "un posto",
                 "un biglietto",
                 "un binario",
                 "un orario"
               ],
-              "correctAnswers": [0]
+              "question": "« Un posto a sedere » en italien simple :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Il treno è pieno » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Pieno » = plein.",
+              "id": "q6",
               "options": [
                 "Le train est plein",
                 "Le train est vide",
                 "Le train part",
                 "Le train arrive"
               ],
-              "correctAnswers": [0]
+              "question": "« Il treno è pieno » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« L'autobus è in orario » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« In orario » = à l'heure.",
+              "id": "q7",
               "options": [
                 "Le bus est à l'heure",
                 "Le bus a du retard",
                 "Le bus est cassé",
                 "Le bus est plein"
               ],
-              "correctAnswers": [0]
+              "question": "« L'autobus è in orario » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Scendere alla prossima fermata » :",
+              "correctAnswers": [0],
               "explanation": "Descendre au prochain arrêt.",
+              "id": "q8",
               "options": [
                 "descendre au prochain arrêt",
                 "monter au prochain arrêt",
                 "acheter un billet",
                 "changer de train"
               ],
-              "correctAnswers": [0]
+              "question": "« Scendere alla prossima fermata » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Prossima fermata » annonce :",
+              "correctAnswers": [0],
               "explanation": "Annonce du prochain arrêt.",
+              "id": "q9",
               "options": [
                 "le prochain arrêt",
                 "la fin du voyage",
                 "le prix",
                 "le quai"
               ],
-              "correctAnswers": [0]
+              "question": "« Prossima fermata » annonce :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour aller de Rome à Milan, on prend souvent :",
+              "correctAnswers": [0],
               "explanation": "Longue distance : le train est courant.",
+              "id": "q10",
               "options": ["il treno", "il libro", "il gelato", "il quaderno"],
-              "correctAnswers": [0]
+              "question": "Pour aller de Rome à Milan, on prend souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont indispensables pour acheter un trajet ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Biglietto » et le moyen (« treno » ou « autobus ») forment la base.",
+              "id": "q1",
               "options": ["biglietto", "treno", "sinistra", "martedì"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont indispensables pour acheter un trajet ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Biglietteria » est :",
+              "correctAnswers": [0],
               "explanation": "Le guichet / la billetterie.",
+              "id": "q2",
               "options": ["la billetterie", "la gare", "l'arrêt", "la rue"],
-              "correctAnswers": [0]
+              "question": "« Biglietteria » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Macchina » dans la rue, c'est souvent :",
+              "correctAnswers": [0],
               "explanation": "« Macchina » = voiture (familier).",
+              "id": "q3",
               "options": ["la voiture", "le bus", "le train", "le vélo"],
-              "correctAnswers": [0]
+              "question": "« Macchina » dans la rue, c'est souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Taxi » en italien :",
+              "correctAnswers": [0],
               "explanation": "On dit « taxi » comme en français.",
+              "id": "q4",
               "options": ["taxi", "treno", "autobus", "metro"],
-              "correctAnswers": [0]
+              "question": "« Taxi » en italien :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Prendo un taxi » signifie :",
+              "correctAnswers": [0],
               "explanation": "Je prends un taxi.",
+              "id": "q5",
               "options": [
                 "Je prends un taxi",
                 "Je prends un train",
                 "Je prends un bus",
                 "Je prends un vélo"
               ],
-              "correctAnswers": [0]
+              "question": "« Prendo un taxi » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« La fermata è qui » signifie :",
+              "correctAnswers": [0],
               "explanation": "L'arrêt est ici.",
+              "id": "q6",
               "options": [
                 "L'arrêt est ici",
                 "La gare est loin",
                 "Le train part",
                 "Le billet est cher"
               ],
-              "correctAnswers": [0]
+              "question": "« La fermata è qui » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Il autista » conduit :",
+              "correctAnswers": [0],
               "explanation": "« Autista » = chauffeur.",
+              "id": "q7",
               "options": [
                 "l'autobus ou la voiture",
                 "le train",
                 "l'avion",
                 "le bateau"
               ],
-              "correctAnswers": [0]
+              "question": "« Il autista » conduit :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Viaggiare in treno » c'est :",
+              "correctAnswers": [0],
               "explanation": "Voyager en train.",
+              "id": "q8",
               "options": [
                 "voyager en train",
                 "voyager en bus",
                 "marcher",
                 "nager"
               ],
-              "correctAnswers": [0]
+              "question": "« Viaggiare in treno » c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Domani vado in treno » parle de :",
+              "correctAnswers": [0],
               "explanation": "Demain je vais en train.",
+              "id": "q9",
               "options": [
                 "un déplacement futur en train",
                 "un repas",
                 "un devoir",
                 "un match"
               ],
-              "correctAnswers": [0]
+              "question": "« Domani vado in treno » parle de :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« L'ultimo autobus » est :",
+              "correctAnswers": [0],
               "explanation": "« Ultimo » = dernier.",
+              "id": "q10",
               "options": [
                 "le dernier bus",
                 "le premier bus",
                 "le bus numéro 1",
                 "le bus rapide"
               ],
-              "correctAnswers": [0]
+              "question": "« L'ultimo autobus » est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles paires mot / sens sont correctes pour se déplacer ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Autobus » = bus et « stazione » = gare.",
+              "id": "q1",
               "options": [
                 "autobus → bus",
                 "stazione → gare",
                 "treno → pomme",
                 "biglietto → chaussure"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles paires mot / sens sont correctes pour se déplacer ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Il primo treno » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Primo » = premier.",
+              "id": "q2",
               "options": [
                 "le premier train",
                 "le dernier train",
                 "le train lent",
                 "le train plein"
               ],
-              "correctAnswers": [0]
+              "question": "« Il primo treno » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Abbonamento » pour les transports, c'est :",
+              "correctAnswers": [0],
               "explanation": "Un abonnement (pass mensuel, etc.).",
+              "id": "q3",
               "options": [
                 "un abonnement",
                 "un billet unique",
                 "un arrêt",
                 "une rue"
               ],
-              "correctAnswers": [0]
+              "question": "« Abbonamento » pour les transports, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Fermata successiva » =",
+              "correctAnswers": [0],
               "explanation": "L'arrêt suivant.",
+              "id": "q4",
               "options": [
                 "l'arrêt suivant",
                 "l'arrêt précédent",
                 "la gare",
                 "le quai"
               ],
-              "correctAnswers": [0]
+              "question": "« Fermata successiva » =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Dove prendo l'autobus? » demande :",
+              "correctAnswers": [0],
               "explanation": "Où est-ce que je prends le bus ?",
+              "id": "q5",
               "options": [
                 "où prendre le bus",
                 "combien coûte le bus",
                 "quand part le bus",
                 "pourquoi le bus"
               ],
-              "correctAnswers": [0]
+              "question": "« Dove prendo l'autobus? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« La valigia » est utile pour :",
+              "correctAnswers": [0],
               "explanation": "« Valigia » = valise.",
+              "id": "q6",
               "options": [
                 "voyager avec des bagages",
                 "manger",
                 "dormir en classe",
                 "jouer au foot"
               ],
-              "correctAnswers": [0]
+              "question": "« La valigia » est utile pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Parto alle otto » signifie :",
+              "correctAnswers": [0],
               "explanation": "Je pars à huit heures.",
+              "id": "q7",
               "options": [
                 "Je pars à huit heures",
                 "J'arrive à huit heures",
                 "Je mange à huit heures",
                 "Je dors à huit heures"
               ],
-              "correctAnswers": [0]
+              "question": "« Parto alle otto » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Arrivo alle nove » signifie :",
+              "correctAnswers": [0],
               "explanation": "J'arrive à neuf heures.",
+              "id": "q8",
               "options": [
                 "J'arrive à neuf heures",
                 "Je pars à neuf heures",
                 "Je travaille à neuf heures",
                 "Je nage à neuf heures"
               ],
-              "correctAnswers": [0]
+              "question": "« Arrivo alle nove » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Corridoio » dans le train, c'est :",
+              "correctAnswers": [0],
               "explanation": "« Corridoio » = couloir.",
+              "id": "q9",
               "options": ["le couloir", "le siège", "le toit", "le moteur"],
-              "correctAnswers": [0]
+              "question": "« Corridoio » dans le train, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Finestrino » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Finestrino » = hublot / petite fenêtre (train, bus).",
+              "id": "q10",
               "options": [
                 "le hublot / la fenêtre",
                 "la porte",
                 "le billet",
                 "le quai"
               ],
-              "correctAnswers": [0]
+              "question": "« Finestrino » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes résument le chapitre « Se déplacer » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Autobus », « treno » et « biglietto » sont les piliers du thème.",
+              "id": "q1",
               "options": ["autobus", "biglietto", "destra", "sinistra"],
-              "correctAnswers": [0, 1]
+              "question": "Quels termes résument le chapitre « Se déplacer » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Phrase correcte pour « Je vais en bus » :",
+              "correctAnswers": [0],
               "explanation": "Structure standard : « Vado in autobus ».",
+              "id": "q2",
               "options": [
                 "Vado in autobus",
                 "Vado il autobus",
                 "Vado la autobus",
                 "Vado autobus in"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte pour « Je vais en bus » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase correcte pour « J'achète un billet » :",
+              "correctAnswers": [0],
               "explanation": "« Compro un biglietto ».",
+              "id": "q3",
               "options": [
                 "Compro un biglietto",
                 "Mangio un biglietto",
                 "Leggo un biglietto",
                 "CantO un biglietto"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte pour « J'achète un billet » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Siamo alla stazione » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Siamo » = nous sommes.",
+              "id": "q4",
               "options": [
                 "Nous sommes à la gare",
                 "Nous sommes à l'arrêt",
                 "Nous sommes en retard",
                 "Nous sommes à la maison"
               ],
-              "correctAnswers": [0]
+              "question": "« Siamo alla stazione » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Il treno parte » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Partire » = partir.",
+              "id": "q5",
               "options": [
                 "Le train part",
                 "Le train arrive",
                 "Le train dort",
                 "Le train mange"
               ],
-              "correctAnswers": [0]
+              "question": "« Il treno parte » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« L'autobus arriva » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Arrivare » = arriver.",
+              "id": "q6",
               "options": [
                 "Le bus arrive",
                 "Le bus part",
                 "Le bus disparaît",
                 "Le bus coûte cher"
               ],
-              "correctAnswers": [0]
+              "question": "« L'autobus arriva » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour un voyage scolaire, la classe prend souvent :",
+              "correctAnswers": [0],
               "explanation": "Bus ou train selon le trajet ; « autobus » est fréquent.",
+              "id": "q7",
               "options": ["l'autobus", "il pesce", "la pizza", "il computer"],
-              "correctAnswers": [0]
+              "question": "Pour un voyage scolaire, la classe prend souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Non ho il biglietto » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Non ho » = je n'ai pas.",
+              "id": "q8",
               "options": [
                 "Je n'ai pas le billet",
                 "J'ai le billet",
                 "Je perds le billet",
                 "Je donne le billet"
               ],
-              "correctAnswers": [0]
+              "question": "« Non ho il biglietto » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ho il biglietto » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Ho » = j'ai.",
+              "id": "q9",
               "options": [
                 "J'ai le billet",
                 "Je n'ai pas le billet",
                 "Je veux le billet",
                 "Je cherche le billet"
               ],
-              "correctAnswers": [0]
+              "question": "« Ho il biglietto » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Révision : « treno » + « biglietto » servent à :",
+              "correctAnswers": [0],
               "explanation": "On achète un billet pour prendre le train.",
+              "id": "q10",
               "options": ["voyager en train", "cuisiner", "dormir", "jouer"],
-              "correctAnswers": [0]
+              "question": "Révision : « treno » + « biglietto » servent à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Se déplacer"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Demander son chemin",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots indiquent une direction en italien ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Sinistra » = gauche et « destra » = droite.",
+              "id": "q1",
               "options": ["sinistra", "destra", "treno", "biglietto"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots indiquent une direction en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « sinistra » ?",
+              "correctAnswers": [0],
               "explanation": "« Sinistra » correspond à gauche.",
+              "id": "q2",
               "options": ["gauche", "droite", "tout droit", "derrière"],
-              "correctAnswers": [0]
+              "question": "Que signifie « sinistra » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Que signifie « destra » ?",
+              "correctAnswers": [0],
               "explanation": "« Destra » = droite.",
+              "id": "q3",
               "options": ["droite", "gauche", "devant", "haut"],
-              "correctAnswers": [0]
+              "question": "Que signifie « destra » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Sempre dritto » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Sempre » = toujours ; « dritto » = tout droit.",
+              "id": "q4",
               "options": ["tout droit", "à gauche", "à droite", "en arrière"],
-              "correctAnswers": [0]
+              "question": "« Sempre dritto » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour « toujours tout droit », on dit :",
+              "correctAnswers": [0],
               "explanation": "Expression fixe : « sempre dritto ».",
+              "id": "q5",
               "options": [
                 "sempre dritto",
                 "sempre sinistra",
                 "sempre destra",
                 "mai dritto"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « toujours tout droit », on dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Gira a sinistra » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Girare a sinistra » = tourner à gauche.",
+              "id": "q6",
               "options": [
                 "Tourne à gauche",
                 "Tourne à droite",
                 "Va tout droit",
                 "Recule"
               ],
-              "correctAnswers": [0]
+              "question": "« Gira a sinistra » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Gira a destra » signifie :",
+              "correctAnswers": [0],
               "explanation": "Tourner à droite.",
+              "id": "q7",
               "options": [
                 "Tourne à droite",
                 "Tourne à gauche",
                 "Traverse",
                 "Monte"
               ],
-              "correctAnswers": [0]
+              "question": "« Gira a destra » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Dov'è la stazione? » est une question pour :",
+              "correctAnswers": [0],
               "explanation": "Demander où se trouve la gare.",
+              "id": "q8",
               "options": [
                 "demander son chemin",
                 "commander un plat",
                 "acheter un livre",
                 "demander l'heure exacte du film"
               ],
-              "correctAnswers": [0]
+              "question": "« Dov'è la stazione? » est une question pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Scusi » sert à :",
+              "correctAnswers": [0],
               "explanation": "Politesse pour interrompre ou demander.",
+              "id": "q9",
               "options": [
                 "attirer poliment l'attention",
                 "insulter",
                 "dire au revoir",
                 "refuser"
               ],
-              "correctAnswers": [0]
+              "question": "« Scusi » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Per favore » dans une demande de direction :",
+              "correctAnswers": [0],
               "explanation": "« Per favore » = s'il vous plaît.",
+              "id": "q10",
               "options": [
                 "rend la demande polie",
                 "annule la question",
                 "change la direction",
                 "finit la conversation"
               ],
-              "correctAnswers": [0]
+              "question": "« Per favore » dans une demande de direction :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles consignes orientent un piéton dans la rue ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Sempre dritto » et « a destra » guident le trajet.",
+              "id": "q1",
               "options": ["sempre dritto", "a destra", "biglietto", "mangiare"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles consignes orientent un piéton dans la rue ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« A sinistra » signifie :",
+              "correctAnswers": [0],
               "explanation": "Préposition « a » + direction.",
+              "id": "q2",
               "options": ["à gauche", "à droite", "tout droit", "en haut"],
-              "correctAnswers": [0]
+              "question": "« A sinistra » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« A destra » signifie :",
+              "correctAnswers": [0],
               "explanation": "À droite.",
+              "id": "q3",
               "options": ["à droite", "à gauche", "devant", "loin"],
-              "correctAnswers": [0]
+              "question": "« A destra » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Dritto » seul peut signifier :",
+              "correctAnswers": [0],
               "explanation": "« Dritto » = tout droit (direction).",
+              "id": "q4",
               "options": ["tout droit", "à gauche", "à droite", "en cercle"],
-              "correctAnswers": [0]
+              "question": "« Dritto » seul peut signifier :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Come si arriva in piazza? » demande :",
+              "correctAnswers": [0],
               "explanation": "Comment arrive-t-on sur la place ?",
+              "id": "q5",
               "options": [
                 "comment arriver sur la place",
                 "quelle heure il est",
                 "combien coûte le billet",
                 "où est le restaurant"
               ],
-              "correctAnswers": [0]
+              "question": "« Come si arriva in piazza? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Piazza » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Piazza » = place (publique).",
+              "id": "q6",
               "options": ["place", "rue", "pont", "gare"],
-              "correctAnswers": [0]
+              "question": "« Piazza » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Vicino » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Vicino » = proche / près de.",
+              "id": "q7",
               "options": ["proche", "loin", "grand", "petit"],
-              "correctAnswers": [0]
+              "question": "« Vicino » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Lontano » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Lontano » = loin.",
+              "id": "q8",
               "options": ["loin", "proche", "ici", "là-bas seulement"],
-              "correctAnswers": [0]
+              "question": "« Lontano » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« È vicino » dans une réponse :",
+              "correctAnswers": [0],
               "explanation": "C'est proche (pas loin).",
+              "id": "q9",
               "options": [
                 "C'est proche",
                 "C'est loin",
                 "C'est fermé",
                 "C'est cher"
               ],
-              "correctAnswers": [0]
+              "question": "« È vicino » dans une réponse :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« È lontano » signifie :",
+              "correctAnswers": [0],
               "explanation": "C'est loin.",
+              "id": "q10",
               "options": [
                 "C'est loin",
                 "C'est proche",
                 "C'est ici",
                 "C'est facile"
               ],
-              "correctAnswers": [0]
+              "question": "« È lontano » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots aident à indiquer un virage ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Sinistra » et « destra » marquent les côtés.",
+              "id": "q1",
               "options": ["sinistra", "destra", "autobus", "gelato"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots aident à indiquer un virage ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« All'angolo » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Angolo » = angle / coin de rue.",
+              "id": "q2",
               "options": ["au coin", "au milieu", "en haut", "en bas"],
-              "correctAnswers": [0]
+              "question": "« All'angolo » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Al semaforo » indique :",
+              "correctAnswers": [0],
               "explanation": "« Semaforo » = feu de circulation.",
+              "id": "q3",
               "options": ["au feu rouge", "à la gare", "au musée", "à l'école"],
-              "correctAnswers": [0]
+              "question": "« Al semaforo » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Attraversa la strada » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Attraversare » = traverser.",
+              "id": "q4",
               "options": [
                 "Traverse la rue",
                 "Longe la rue",
                 "Ferme la rue",
                 "Construis la rue"
               ],
-              "correctAnswers": [0]
+              "question": "« Attraversa la strada » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« La strada » est :",
+              "correctAnswers": [0],
               "explanation": "« Strada » = rue / route.",
+              "id": "q5",
               "options": ["la rue", "le billet", "le train", "le sac"],
-              "correctAnswers": [0]
+              "question": "« La strada » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Il ponte » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Ponte » = pont.",
+              "id": "q6",
               "options": ["le pont", "la place", "la gare", "l'arrêt"],
-              "correctAnswers": [0]
+              "question": "« Il ponte » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Dopo il ponte, gira a sinistra » : après le pont, on :",
+              "correctAnswers": [0],
               "explanation": "Séquence directionnelle classique.",
+              "id": "q7",
               "options": [
                 "tourne à gauche",
                 "tourne à droite",
                 "va tout droit sans fin",
                 "s'arrête"
               ],
-              "correctAnswers": [0]
+              "question": "« Dopo il ponte, gira a sinistra » : après le pont, on :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Prima » dans « prima della piazza » =",
+              "correctAnswers": [0],
               "explanation": "« Prima » = avant.",
+              "id": "q8",
               "options": ["avant", "après", "pendant", "jamais"],
-              "correctAnswers": [0]
+              "question": "« Prima » dans « prima della piazza » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Dopo » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Dopo » = après.",
+              "id": "q9",
               "options": ["après", "avant", "sous", "sur"],
-              "correctAnswers": [0]
+              "question": "« Dopo » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Di fronte a » signifie :",
+              "correctAnswers": [0],
               "explanation": "En face de.",
+              "id": "q10",
               "options": ["en face de", "derrière", "à côté de", "loin de"],
-              "correctAnswers": [0]
+              "question": "« Di fronte a » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions disent « continue sans tourner » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Dritto » et « sempre dritto » maintiennent la direction.",
+              "id": "q1",
               "options": ["dritto", "sempre dritto", "a sinistra", "a destra"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles expressions disent « continue sans tourner » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Dove si trova il museo? » demande :",
+              "correctAnswers": [0],
               "explanation": "Où se trouve le musée ?",
+              "id": "q2",
               "options": [
                 "Où est le musée ?",
                 "Combien coûte le musée ?",
                 "Quand ferme le musée ?",
                 "Pourquoi le musée ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Dove si trova il museo? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Mi può aiutare? » signifie :",
+              "correctAnswers": [0],
               "explanation": "Pouvez-vous m'aider ?",
+              "id": "q3",
               "options": [
                 "Pouvez-vous m'aider ?",
                 "Pouvez-vous me suivre ?",
                 "Pouvez-vous payer ?",
                 "Pouvez-vous courir ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Mi può aiutare? » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Sono perso / persa » exprime :",
+              "correctAnswers": [0],
               "explanation": "Je suis perdu(e).",
+              "id": "q4",
               "options": [
                 "être perdu",
                 "être en retard",
                 "être content",
                 "être à la maison"
               ],
-              "correctAnswers": [0]
+              "question": "« Sono perso / persa » exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« La mappa » ou « la cartina » est :",
+              "correctAnswers": [0],
               "explanation": "Une carte (plan).",
+              "id": "q5",
               "options": ["une carte", "un billet", "un bus", "un train"],
-              "correctAnswers": [0]
+              "question": "« La mappa » ou « la cartina » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Indicazioni » signifie :",
+              "correctAnswers": [0],
               "explanation": "Des indications / directions.",
+              "id": "q6",
               "options": [
                 "des indications",
                 "des billets",
                 "des horaires",
                 "des repas"
               ],
-              "correctAnswers": [0]
+              "question": "« Indicazioni » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Segui quella strada » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Seguire » = suivre.",
+              "id": "q7",
               "options": [
                 "Suis cette rue",
                 "Ferme cette rue",
                 "Traverse cette rue",
                 "Ignore cette rue"
               ],
-              "correctAnswers": [0]
+              "question": "« Segui quella strada » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« All'inizio della via » =",
+              "correctAnswers": [0],
               "explanation": "Au début de la rue.",
+              "id": "q8",
               "options": [
                 "au début de la rue",
                 "à la fin de la rue",
                 "au milieu",
                 "sous le pont"
               ],
-              "correctAnswers": [0]
+              "question": "« All'inizio della via » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Alla fine della via » =",
+              "correctAnswers": [0],
               "explanation": "À la fin de la rue.",
+              "id": "q9",
               "options": [
                 "à la fin de la rue",
                 "au début",
                 "à gauche immédiatement",
                 "en haut"
               ],
-              "correctAnswers": [0]
+              "question": "« Alla fine della via » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Qui » dans « è qui » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Qui » = ici.",
+              "id": "q10",
               "options": ["ici", "là-bas", "loin", "haut"],
-              "correctAnswers": [0]
+              "question": "« Qui » dans « è qui » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels repères urbains reviennent quand on demande son chemin ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Piazza » (place) et « stazione » (gare) sont des destinations fréquentes.",
+              "id": "q1",
               "options": ["piazza", "stazione", "biglietto", "treno"],
-              "correctAnswers": [0, 1]
+              "question": "Quels repères urbains reviennent quand on demande son chemin ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Quanto dista? » demande :",
+              "correctAnswers": [0],
               "explanation": "Quelle est la distance ?",
+              "id": "q2",
               "options": ["la distance", "le prix", "l'heure", "le nom"],
-              "correctAnswers": [0]
+              "question": "« Quanto dista? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Cinque minuti a piedi » signifie :",
+              "correctAnswers": [0],
               "explanation": "Cinq minutes en marchant.",
+              "id": "q3",
               "options": [
                 "cinq minutes à pied",
                 "cinq minutes en bus",
                 "cinq heures",
                 "cinq kilomètres exacts"
               ],
-              "correctAnswers": [0]
+              "question": "« Cinque minuti a piedi » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« A piedi » pour rejoindre un lieu :",
+              "correctAnswers": [0],
               "explanation": "On y va en marchant.",
+              "id": "q4",
               "options": ["en marchant", "en train", "en avion", "en dormant"],
-              "correctAnswers": [0]
+              "question": "« A piedi » pour rejoindre un lieu :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Girare » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Girare » = tourner (virage).",
+              "id": "q5",
               "options": ["tourner", "manger", "écrire", "nager"],
-              "correctAnswers": [0]
+              "question": "« Girare » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Instruction : « Vai dritto per due strade » :",
+              "correctAnswers": [0],
               "explanation": "Avance tout droit sur deux rues / deux blocks.",
+              "id": "q6",
               "options": [
                 "va tout droit sur deux rues",
                 "tourne deux fois",
                 "recule",
                 "monte"
               ],
-              "correctAnswers": [0]
+              "question": "Instruction : « Vai dritto per due strade » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« La seconda strada a destra » : on compte les rues depuis :",
+              "correctAnswers": [0],
               "explanation": "On prend la deuxième rue à droite.",
+              "id": "q7",
               "options": [
                 "la position actuelle en avançant",
                 "la gare uniquement",
                 "le ciel",
                 "hier"
               ],
-              "correctAnswers": [0]
+              "question": "« La seconda strada a destra » : on compte les rues depuis :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« La prima strada a sinistra » =",
+              "correctAnswers": [0],
               "explanation": "La première rue à gauche.",
+              "id": "q8",
               "options": [
                 "la première rue à gauche",
                 "la dernière rue à droite",
                 "tout droit",
                 "le pont"
               ],
-              "correctAnswers": [0]
+              "question": "« La prima strada a sinistra » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Accanto a » signifie :",
+              "correctAnswers": [0],
               "explanation": "À côté de.",
+              "id": "q9",
               "options": ["à côté de", "loin de", "sous", "dans"],
-              "correctAnswers": [0]
+              "question": "« Accanto a » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Dietro » signifie :",
+              "correctAnswers": [0],
               "explanation": "Derrière.",
+              "id": "q10",
               "options": ["derrière", "devant", "à gauche", "à droite"],
-              "correctAnswers": [0]
+              "question": "« Dietro » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots répondent à « dans quelle direction ? »",
+              "correctAnswers": [0, 1],
               "explanation": "Gauche et droite : « sinistra », « destra ».",
+              "id": "q1",
               "options": ["sinistra", "destra", "grazie", "ciao"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots répondent à « dans quelle direction ? »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Davanti » signifie :",
+              "correctAnswers": [0],
               "explanation": "Devant.",
+              "id": "q2",
               "options": ["devant", "derrière", "gauche", "droite"],
-              "correctAnswers": [0]
+              "question": "« Davanti » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Sopra » / « sotto » en contexte simple :",
+              "correctAnswers": [0],
               "explanation": "Sopra = au-dessus ; sotto = en dessous.",
+              "id": "q3",
               "options": [
                 "haut / bas",
                 "gauche / droite",
                 "bus / train",
                 "jour / nuit"
               ],
-              "correctAnswers": [0]
+              "question": "« Sopra » / « sotto » en contexte simple :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Salire » dans « sali le scale » :",
+              "correctAnswers": [0],
               "explanation": "Monter les escaliers.",
+              "id": "q4",
               "options": ["monter", "descendre", "tourner", "traverser"],
-              "correctAnswers": [0]
+              "question": "« Salire » dans « sali le scale » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Scendere » signifie :",
+              "correctAnswers": [0],
               "explanation": "Descendre.",
+              "id": "q5",
               "options": ["descendre", "monter", "courir", "sauter"],
-              "correctAnswers": [0]
+              "question": "« Scendere » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Le scale » sont :",
+              "correctAnswers": [0],
               "explanation": "« Scale » = escaliers.",
+              "id": "q6",
               "options": [
                 "les escaliers",
                 "les rues",
                 "les ponts",
                 "les billets"
               ],
-              "correctAnswers": [0]
+              "question": "« Le scale » sont :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« L'uscita » sur un panneau indique souvent :",
+              "correctAnswers": [0],
               "explanation": "La sortie.",
+              "id": "q7",
               "options": ["la sortie", "l'entrée", "la gauche", "la droite"],
-              "correctAnswers": [0]
+              "question": "« L'uscita » sur un panneau indique souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Entrata » sur un panneau :",
+              "correctAnswers": [0],
               "explanation": "L'entrée.",
+              "id": "q8",
               "options": ["l'entrée", "la sortie", "le quai", "le retard"],
-              "correctAnswers": [0]
+              "question": "« Entrata » sur un panneau :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Dove è l'uscita? » demande :",
+              "correctAnswers": [0],
               "explanation": "Où est la sortie ?",
+              "id": "q9",
               "options": [
                 "Où est la sortie ?",
                 "Où est le billet ?",
                 "Où est le train ?",
                 "Où est la nourriture ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Dove è l'uscita? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour remercier après une indication :",
+              "correctAnswers": [0],
               "explanation": "« Grazie » = merci.",
+              "id": "q10",
               "options": [
                 "Grazie",
                 "Ciao",
                 "Prego seul comme salut",
                 "Scusi encore"
               ],
-              "correctAnswers": [0]
+              "question": "Pour remercier après une indication :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases contiennent une direction claire ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Gira a sinistra » et « sempre dritto » orientent le marcheur.",
+              "id": "q1",
               "options": [
                 "Gira a sinistra",
                 "Sempre dritto",
                 "Compro il pane",
                 "Studio italiano"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases contiennent une direction claire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Prego » après « Grazie » répond :",
+              "correctAnswers": [0],
               "explanation": "« Prego » = de rien / je vous en prie.",
+              "id": "q2",
               "options": ["De rien", "Bonjour", "Au revoir", "Excusez-moi"],
-              "correctAnswers": [0]
+              "question": "« Prego » après « Grazie » répond :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Non capisco » signifie :",
+              "correctAnswers": [0],
               "explanation": "Je ne comprends pas.",
+              "id": "q3",
               "options": [
                 "Je ne comprends pas",
                 "Je comprends tout",
                 "Je parle italien",
                 "Je suis italien"
               ],
-              "correctAnswers": [0]
+              "question": "« Non capisco » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Può ripetere, per favore? » demande :",
+              "correctAnswers": [0],
               "explanation": "Pouvez-vous répéter ?",
+              "id": "q4",
               "options": ["de répéter", "de courir", "de payer", "de partir"],
-              "correctAnswers": [0]
+              "question": "« Può ripetere, per favore? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Lentamente » pour des indications :",
+              "correctAnswers": [0],
               "explanation": "Lentement (parlez lentement).",
+              "id": "q5",
               "options": ["lentement", "vite", "fort", "haut"],
-              "correctAnswers": [0]
+              "question": "« Lentamente » pour des indications :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Il centro » désigne souvent :",
+              "correctAnswers": [0],
               "explanation": "Le centre-ville.",
+              "id": "q6",
               "options": [
                 "le centre-ville",
                 "la campagne",
                 "la mer",
                 "la montagne"
               ],
-              "correctAnswers": [0]
+              "question": "« Il centro » désigne souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Verso il centro » signifie :",
+              "correctAnswers": [0],
               "explanation": "Vers le centre.",
+              "id": "q7",
               "options": [
                 "vers le centre",
                 "loin du centre",
                 "sous le centre",
                 "sans centre"
               ],
-              "correctAnswers": [0]
+              "question": "« Verso il centro » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Fuori centro » =",
+              "correctAnswers": [0],
               "explanation": "Hors du centre / périphérie.",
+              "id": "q8",
               "options": [
                 "hors centre",
                 "au centre exact",
                 "dans le train",
                 "sur le pont"
               ],
-              "correctAnswers": [0]
+              "question": "« Fuori centro » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« La fermata dell'autobus è lì » : l'arrêt est :",
+              "correctAnswers": [0],
               "explanation": "« Lì » = là.",
+              "id": "q9",
               "options": ["là", "ici", "nulle part", "hier"],
-              "correctAnswers": [0]
+              "question": "« La fermata dell'autobus è lì » : l'arrêt est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« È di qua » indique :",
+              "correctAnswers": [0],
               "explanation": "Par ici (de ce côté).",
+              "id": "q10",
               "options": ["par ici", "par là-bas", "en l'air", "sous terre"],
-              "correctAnswers": [0]
+              "question": "« È di qua » indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots opposent deux directions latérales ?",
+              "correctAnswers": [0, 1],
               "explanation": "Sinistra vs destra.",
+              "id": "q1",
               "options": ["sinistra", "destra", "sempre", "dritto"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots opposent deux directions latérales ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Scénario : après la banque, « sempre dritto » puis « a destra » : d'abord :",
+              "correctAnswers": [0],
               "explanation": "On continue tout droit avant de tourner.",
+              "id": "q2",
               "options": [
                 "on continue tout droit",
                 "on tourne tout de suite",
                 "on s'arrête",
                 "on recule"
               ],
-              "correctAnswers": [0]
+              "question": "Scénario : après la banque, « sempre dritto » puis « a destra » : d'abord :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Il parco » comme destination :",
+              "correctAnswers": [0],
               "explanation": "« Parco » = parc.",
+              "id": "q3",
               "options": [
                 "le parc",
                 "le parking seulement",
                 "le port",
                 "le pain"
               ],
-              "correctAnswers": [0]
+              "question": "« Il parco » comme destination :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Dove è il parco? » =",
+              "correctAnswers": [0],
               "explanation": "Où est le parc ?",
+              "id": "q4",
               "options": [
                 "Où est le parc ?",
                 "Où est le bus ?",
                 "Où est le billet ?",
                 "Où est la gare ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Dove è il parco? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« L'ospedale » est :",
+              "correctAnswers": [0],
               "explanation": "« Ospedale » = hôpital.",
+              "id": "q5",
               "options": ["l'hôpital", "l'hôtel", "l'école", "l'église"],
-              "correctAnswers": [0]
+              "question": "« L'ospedale » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« La chiesa » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Chiesa » = église.",
+              "id": "q6",
               "options": ["l'église", "la gare", "la mer", "la rue"],
-              "correctAnswers": [0]
+              "question": "« La chiesa » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Il supermercato » pour demander son chemin :",
+              "correctAnswers": [0],
               "explanation": "Supermarché = lieu courant.",
+              "id": "q7",
               "options": [
                 "le supermarché",
                 "le supertrain",
                 "le superbillet",
                 "le superbus"
               ],
-              "correctAnswers": [0]
+              "question": "« Il supermercato » pour demander son chemin :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Tra » dans « tra due palazzi » =",
+              "correctAnswers": [0],
               "explanation": "Entre deux immeubles.",
+              "id": "q8",
               "options": ["entre", "sur", "sous", "contre"],
-              "correctAnswers": [0]
+              "question": "« Tra » dans « tra due palazzi » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Palazzo » ici signifie plutôt :",
+              "correctAnswers": [0],
               "explanation": "Bâtiment / immeuble (souvent grand).",
+              "id": "q9",
               "options": [
                 "immeuble",
                 "palais royal uniquement",
                 "train",
                 "billet"
               ],
-              "correctAnswers": [0]
+              "question": "« Palazzo » ici signifie plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Roba » n'est pas un mot de direction ; « roba » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Roba » = trucs / affaires (hors thème direction).",
+              "id": "q10",
               "options": [
                 "des affaires / des trucs",
                 "gauche",
                 "droite",
                 "tout droit"
               ],
-              "correctAnswers": [0]
+              "question": "« Roba » n'est pas un mot de direction ; « roba » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses aident un touriste perdu ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Sempre dritto » et « vicino » informent sur trajet et distance.",
+              "id": "q1",
               "options": ["Sempre dritto", "È vicino", "Il treno", "La pizza"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses aident un touriste perdu ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Mi scusi, dov'è la stazione? » contient :",
+              "correctAnswers": [0],
               "explanation": "Excuse + où est la gare.",
+              "id": "q2",
               "options": [
                 "politesse et question de lieu",
                 "une commande au restaurant",
                 "un prix",
                 "une heure de cours"
               ],
-              "correctAnswers": [0]
+              "question": "« Mi scusi, dov'è la stazione? » contient :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse : « Gira a destra e poi sempre dritto » : ordre :",
+              "correctAnswers": [0],
               "explanation": "D'abord à droite, puis tout droit.",
+              "id": "q3",
               "options": [
                 "droite puis tout droit",
                 "tout droit puis droite immédiate",
                 "gauche puis arrêt",
                 "reculer"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse : « Gira a destra e poi sempre dritto » : ordre :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Poi » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Poi » = puis / ensuite.",
+              "id": "q4",
               "options": ["puis", "avant", "jamais", "sous"],
-              "correctAnswers": [0]
+              "question": "« Poi » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Fino a » dans « fino alla piazza » =",
+              "correctAnswers": [0],
               "explanation": "Jusqu'à la place.",
+              "id": "q5",
               "options": ["jusqu'à", "loin de", "sans", "contre"],
-              "correctAnswers": [0]
+              "question": "« Fino a » dans « fino alla piazza » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Rimani » (impératif) peut signifier :",
+              "correctAnswers": [0],
               "explanation": "Reste (sur cette route).",
+              "id": "q6",
               "options": ["reste", "pars", "mange", "dors"],
-              "correctAnswers": [0]
+              "question": "« Rimani » (impératif) peut signifier :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Vai » à l'impératif signifie :",
+              "correctAnswers": [0],
               "explanation": "Va ! (marche dans cette direction).",
+              "id": "q7",
               "options": ["va", "viens", "reste", "écris"],
-              "correctAnswers": [0]
+              "question": "« Vai » à l'impératif signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Non è lontano » rassure :",
+              "correctAnswers": [0],
               "explanation": "Ce n'est pas loin.",
+              "id": "q8",
               "options": [
                 "ce n'est pas loin",
                 "c'est très loin",
                 "c'est fermé",
                 "c'est interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« Non è lontano » rassure :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« È facile da trovare » signifie :",
+              "correctAnswers": [0],
               "explanation": "C'est facile à trouver.",
+              "id": "q9",
               "options": [
                 "facile à trouver",
                 "impossible à trouver",
                 "interdit",
                 "payant"
               ],
-              "correctAnswers": [0]
+              "question": "« È facile da trovare » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Incrocio » désigne :",
+              "correctAnswers": [0],
               "explanation": "Un carrefour / croisement.",
+              "id": "q10",
               "options": [
                 "un carrefour",
                 "un billet",
                 "un bus",
                 "un pont seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Incrocio » désigne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes clés du chapitre « Demander son chemin » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Sinistra, destra et l'idée de « sempre dritto ».",
+              "id": "q1",
               "options": ["sinistra", "sempre dritto", "autobus", "biglietto"],
-              "correctAnswers": [0, 1]
+              "question": "Quels termes clés du chapitre « Demander son chemin » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Associe : « destra » →",
+              "correctAnswers": [0],
               "explanation": "Destra = droite.",
+              "id": "q2",
               "options": ["droite", "gauche", "tout droit", "derrière"],
-              "correctAnswers": [0]
+              "question": "Associe : « destra » →",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase pour demander le chemin de la gare :",
+              "correctAnswers": [0],
               "explanation": "« Dove è la stazione? » est la formule de base.",
+              "id": "q3",
               "options": [
                 "Dove è la stazione?",
                 "Quanto costa la stazione?",
                 "Mangio la stazione?",
                 "Leggo la stazione?"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase pour demander le chemin de la gare :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Indication : « Prima dritto, poi a sinistra » :",
+              "correctAnswers": [0],
               "explanation": "D'abord tout droit, ensuite à gauche.",
+              "id": "q4",
               "options": [
                 "droit puis gauche",
                 "gauche puis droit",
                 "arrêt immédiat",
                 "retour"
               ],
-              "correctAnswers": [0]
+              "question": "Indication : « Prima dritto, poi a sinistra » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Sinistra » dans « la banca è a sinistra » : la banque est :",
+              "correctAnswers": [0],
               "explanation": "À gauche.",
+              "id": "q5",
               "options": ["à gauche", "à droite", "tout droit", "en haut"],
-              "correctAnswers": [0]
+              "question": "« Sinistra » dans « la banca è a sinistra » : la banque est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Destra » dans « l'hotel è a destra » :",
+              "correctAnswers": [0],
               "explanation": "L'hôtel est à droite.",
+              "id": "q6",
               "options": ["à droite", "à gauche", "loin", "fermé"],
-              "correctAnswers": [0]
+              "question": "« Destra » dans « l'hotel è a destra » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour ne pas tourner, on dit souvent :",
+              "correctAnswers": [0],
               "explanation": "« Sempre dritto » ou « dritto ».",
+              "id": "q7",
               "options": [
                 "sempre dritto",
                 "sempre sinistra",
                 "mai avanti",
                 "sempre indietro"
               ],
-              "correctAnswers": [0]
+              "question": "Pour ne pas tourner, on dit souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Arrivederci » après l'aide :",
+              "correctAnswers": [0],
               "explanation": "Au revoir poli.",
+              "id": "q8",
               "options": ["au revoir", "bonjour", "merci seul", "excusez-moi"],
-              "correctAnswers": [0]
+              "question": "« Arrivederci » après l'aide :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Lien avec u1 : pour aller à la gare on peut demander « dove » puis prendre :",
+              "correctAnswers": [0],
               "explanation": "Après l'indication, on peut prendre bus ou train selon le conseil.",
+              "id": "q9",
               "options": [
                 "l'autobus ou il treno",
                 "solo il libro",
                 "la mela",
                 "il quaderno"
               ],
-              "correctAnswers": [0]
+              "question": "Lien avec u1 : pour aller à la gare on peut demander « dove » puis prendre :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Révision globale chapitre 08 : voyage + ville =",
+              "correctAnswers": [0],
               "explanation": "Transports (u1) et directions (u2) forment le thème du chapitre.",
+              "id": "q10",
               "options": [
                 "se déplacer et demander son chemin",
                 "cuisiner et dormir",
                 "chanter et danser",
                 "lire et écrire seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Révision globale chapitre 08 : voyage + ville =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Demander son chemin"
     }
-  ]
+  ],
+  "year": "5e"
 }

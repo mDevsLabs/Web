@@ -3,7 +3,7 @@ import { GlobalSearchClient } from "@/components/chat/global-search-client";
 
 export const metadata: Metadata = {
   description:
-    "Recherchez dans vos discussions, vos Skills, vos serveurs MCP, vos bots, vos modèles, vos images, vos audios et vos statistiques.",
+    "Recherchez dans vos discussions, vos Skills, vos serveurs MCP, vos modèles d'agents, vos modèles, vos images, vos audios et vos statistiques.",
   title: "Recherche globale | mAI",
 };
 

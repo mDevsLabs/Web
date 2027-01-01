@@ -110,7 +110,7 @@ export default function AgentsClient() {
   const handleStartChatWithAgent = useCallback(
     (a: Agent) => {
       setActiveAgent(a);
-      toast.success(`Bot activé : ${a.name}`);
+      toast.success(`Modèle d'agent activé : ${a.name}`);
       router.push("/");
     },
     [router, setActiveAgent]
@@ -219,13 +219,14 @@ export default function AgentsClient() {
     e.preventDefault();
     setSaveError(null);
     if (!formName.trim()) {
-      const msg = "Nom du bot requis";
+      const msg = "Nom du modèle d'agent requis";
       setSaveError(msg);
       toast.error(msg);
       return;
     }
     if (!formInstructions.trim()) {
-      const msg = "Instructions requises pour définir le comportement du bot";
+      const msg =
+        "Instructions requises pour définir le comportement du modèle d'agent";
       setSaveError(msg);
       toast.error(msg);
       return;
@@ -271,11 +272,14 @@ export default function AgentsClient() {
       const data = await res.json();
       if (!res.ok) {
         throw new Error(
-          extractApiErrorMessage(data) || "Erreur lors de la sauvegarde du bot"
+          extractApiErrorMessage(data) ||
+            "Erreur lors de la sauvegarde du modèle d'agent"
         );
       }
       toast.success(
-        editingAgent ? "Bot mis à jour avec succès !" : "Bot créé avec succès !"
+        editingAgent
+          ? "Modèle d'agent mis à jour avec succès !"
+          : "Modèle d'agent créé avec succès !"
       );
       await mutate();
       setIsEditorOpen(false);
@@ -299,7 +303,7 @@ export default function AgentsClient() {
       toast.error("Suppression échouée");
       return;
     }
-    toast.success(`Bot "${agentToDelete.name}" supprimé`);
+    toast.success(`Modèle d'agent "${agentToDelete.name}" supprimé`);
     setAgentToDelete(null);
     await mutate();
     if (activeAgent?.id === agentToDelete.id) {
@@ -322,7 +326,9 @@ export default function AgentsClient() {
 
   const handleActivate = (a: Agent) => {
     setActiveAgent(a);
-    toast.success(`Bot activé : ${a.name} — modèle ${a.defaultModelId}`);
+    toast.success(
+      `Modèle d'agent activé : ${a.name} — modèle ${a.defaultModelId}`
+    );
   };
 
   const handleTogglePin = async (a: Agent) => {
@@ -337,7 +343,9 @@ export default function AgentsClient() {
         throw new Error("Erreur épinglage");
       }
       toast.success(
-        next ? `Bot "${a.name}" épinglé` : `Bot "${a.name}" désépinglé`
+        next
+          ? `Modèle d'agent "${a.name}" épinglé`
+          : `Modèle d'agent "${a.name}" désépinglé`
       );
       await mutate();
     } catch (err: any) {
@@ -356,7 +364,7 @@ export default function AgentsClient() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
+    <div className="flex flex-col min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-20 flex flex-col gap-4 border-b border-border/40 bg-background/95 backdrop-blur-md px-4 py-3 sm:px-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
@@ -365,10 +373,11 @@ export default function AgentsClient() {
               <BotAvatar size={36} />
               <div>
                 <h1 className="text-lg font-bold tracking-tight sm:text-xl">
-                  Bots IA
+                  Modèles d&apos;Agents
                 </h1>
                 <p className="text-xs text-muted-foreground">
-                  {agents.length}/{agentLimit ?? "∞"} bots • Sélection globale •{" "}
+                  {agents.length}/{agentLimit ?? "∞"} modèles d&apos;agents •
+                  Sélection globale •{" "}
                   <span className="font-mono text-[10px]">
                     Instructions : 5 000 caractères maximum
                   </span>
@@ -382,12 +391,12 @@ export default function AgentsClient() {
             onClick={() => handleNewAgent()}
             title={
               isAtAgentLimit
-                ? `Limite du forfait atteinte (${agentLimit} bots)`
+                ? `Limite du forfait atteinte (${agentLimit} modèles d'agents)`
                 : undefined
             }
           >
             <PlusIcon className="size-3.5" />
-            <span>Créer un bot</span>
+            <span>Créer un modèle d&apos;agent</span>
           </Button>
         </div>
         <div className="flex flex-col gap-3 pt-1">
@@ -404,7 +413,7 @@ export default function AgentsClient() {
               type="button"
             >
               <BotGlyph className="size-3.5" />
-              <span>Mes bots ({agents.length})</span>
+              <span>Mes modèles d&apos;agents ({agents.length})</span>
             </button>
             <button
               aria-pressed={activeTab === "templates"}
@@ -418,7 +427,7 @@ export default function AgentsClient() {
               type="button"
             >
               <LayoutGridIcon className="size-3.5" />
-              <span>Types de bots ({templates.length})</span>
+              <span>Types de modèles d&apos;agents ({templates.length})</span>
             </button>
             <button
               aria-pressed={activeTab === "stats"}
@@ -441,10 +450,10 @@ export default function AgentsClient() {
               <div className="relative w-full sm:w-64">
                 <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 z-10 -translate-y-1/2 size-3.5 text-muted-foreground" />
                 <Input
-                  aria-label="Rechercher un bot"
+                  aria-label="Rechercher un modèle d'agent"
                   className="h-8 pl-8 text-xs bg-muted/40"
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Rechercher un bot..."
+                  placeholder="Rechercher un modèle d'agent..."
                   value={searchQuery}
                 />
               </div>
@@ -458,7 +467,7 @@ export default function AgentsClient() {
                   />{" "}
                   Actif : {activeAgent.name}
                   <button
-                    aria-label="Désactiver le bot sélectionné"
+                    aria-label="Désactiver le modèle d'agent sélectionné"
                     className="ml-1 rounded-full p-0.5 hover:bg-primary/20"
                     onClick={() => clearActiveAgent()}
                   >
@@ -506,11 +515,13 @@ export default function AgentsClient() {
             ) : agents.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-center max-w-2xl mx-auto">
                 <BotAvatar className="mb-4" size={64} />
-                <h2 className="text-xl font-bold mb-2">Aucun bot créé</h2>
+                <h2 className="text-xl font-bold mb-2">
+                  Aucun modèle d&apos;agent créé
+                </h2>
                 <p className="text-sm text-muted-foreground mb-6">
-                  Parcourez les types de bots prêts à l'emploi ou créez un bot
-                  personnalisé : instructions système, modèle, skills, MCP et
-                  fichiers.
+                  Parcourez les types de modèles d&apos;agents prêts à
+                  l&apos;emploi ou créez un modèle d&apos;agent personnalisé :
+                  instructions système, modèle, skills, MCP et fichiers.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   <Button
@@ -527,13 +538,13 @@ export default function AgentsClient() {
                     onClick={() => handleNewAgent()}
                   >
                     <PlusIcon className="size-4" />
-                    Créer mon premier bot
+                    Créer mon premier modèle d&apos;agent
                   </Button>
                 </div>
               </div>
             ) : filteredAgents.length === 0 ? (
               <div className="py-12 text-center text-muted-foreground text-sm">
-                Aucun bot ne correspond à “{searchQuery}”.
+                Aucun modèle d&apos;agent ne correspond à “{searchQuery}”.
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

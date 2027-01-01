@@ -60,11 +60,13 @@ describe("seedCache — la graine sert au getter sans réseau", () => {
   });
 
   it("une purge (écriture, changement de session) chasse la graine", async () => {
-    const fetchSpy = vi.fn(async () => ({
-      json: async () => ({ fresh: true, posts: [], profile: null }),
-      ok: true,
-      status: 200,
-    }));
+    const fetchSpy = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({ fresh: true, posts: [], profile: null }),
+          { status: 200 }
+        )
+    );
     vi.stubGlobal("fetch", fetchSpy);
     ApiService.seedCache(ApiService.profileEndpoint("marie"), {
       posts: [],

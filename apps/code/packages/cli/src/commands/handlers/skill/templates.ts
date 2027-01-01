@@ -1,18 +1,23 @@
 import { EOL } from "node:os"
-import { fetchMaiSkills } from "@mdevs/mai-auth"
+import { buildFallbackSkillsSnapshot, fetchMaiSkills, isMaiCodeLocalDevEnv } from "@mdevs/mai-auth"
 import { Effect, Option } from "effect"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
-import { requireMaiCliSession, unwrapMaiApi } from "../auth/mai-extensions"
+import { requireMaiCliSession, resolveOptionalMaiCliSession, unwrapMaiApi } from "../auth/mai-extensions"
 import { formatSkillTemplatesTable } from "./shared"
 
 export default Runtime.handler(
   Commands.commands.skill.commands.templates,
   Effect.fn("cli.skill.templates")(function* (input) {
-    const { session } = yield* requireMaiCliSession()
-    const snapshot = yield* Effect.promise(() => fetchMaiSkills(session.token)).pipe(
-      Effect.flatMap((res) => unwrapMaiApi(res, session)),
-    )
+    const resolved = resolveOptionalMaiCliSession()
+    if (!resolved && !isMaiCodeLocalDevEnv()) {
+      yield* requireMaiCliSession()
+    }
+    const snapshot = resolved
+      ? yield* Effect.promise(() => fetchMaiSkills(resolved.session.token)).pipe(
+          Effect.flatMap((res) => unwrapMaiApi(res, resolved.session)),
+        )
+      : buildFallbackSkillsSnapshot()
     const categoryQuery = Option.getOrUndefined(input.category)?.trim().toLowerCase()
     const filtered = categoryQuery
       ? snapshot.templates.filter(

@@ -26,6 +26,7 @@ export const { use: useSessionTerminals, provider: SessionTerminalsProvider } = 
     let check = initial.promise
     const storage = useStorage()
     const [store, update] = storage.store<SessionTerminalsState>("session-terminal-selection", {
+      perServer: true,
       initial: { sessions: {} },
     })
     const [terminals, updateTerminals] = storage.memory<Record<string, PersistentPtyInfo[]>>("session-terminals", {
@@ -80,7 +81,7 @@ export const { use: useSessionTerminals, provider: SessionTerminalsProvider } = 
           })
           .catch((error) => {
             setAvailable(false)
-            console.error("Failed to read server terminal support", error)
+            console.error("Échec de la lecture de la prise en charge des terminaux du serveur", error)
           })
           .finally(initial.resolve)
       }),

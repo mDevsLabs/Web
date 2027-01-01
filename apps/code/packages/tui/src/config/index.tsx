@@ -48,9 +48,9 @@ export type MiniWorkSpinner = Schema.Schema.Type<typeof MiniWorkSpinner>
 export const Plugin = Schema.Union([
   Schema.String,
   Schema.Struct({
-    package: Schema.String.annotate({ description: "Plugin package name or path" }),
+    package: Schema.String.annotate({ description: "Nom ou chemin du paquet du plugin" }),
     options: Schema.optional(Schema.Record(Schema.String, Schema.Any)).annotate({
-      description: "Options passed to the plugin",
+      description: "Options transmises au plugin",
     }),
   }),
 ])
@@ -58,207 +58,239 @@ export const Plugin = Schema.Union([
 export const DiffSource = Schema.Union([Vcs.Mode, Schema.Literal("turn")])
 export type DiffSource = Schema.Schema.Type<typeof DiffSource>
 
+export const CopyMode = Schema.Literals(["manual", "select", "primary", "both"])
+export type CopyMode = Schema.Schema.Type<typeof CopyMode>
+
+export function copyMode(config: Pick<Info, "terminal">): CopyMode {
+  if (config.terminal?.copy) return config.terminal.copy
+  if (process.platform === "win32") return "manual"
+  return process.platform === "linux" ? "both" : "select"
+}
+
 export const Cursor = Schema.Struct({
   style: Schema.optional(Schema.Literals(["block", "underline", "line", "default"])).annotate({
-    description: "Cursor shape. Use 'default' to preserve the terminal setting",
+    description: "Forme du curseur. Utilisez 'default' pour conserver le réglage du terminal",
   }),
   blinking: Schema.optional(Schema.Boolean).annotate({
-    description: "Whether the cursor blinks. Has no effect when style is 'default'",
+    description: "Indique si le curseur clignote. Sans effet quand style vaut 'default'",
   }),
-}).annotate({ description: "Terminal cursor settings" })
+}).annotate({ description: "Réglages du curseur du terminal" })
 
 export const Info = Schema.Struct({
   theme: Schema.optional(
     Schema.Struct({
-      name: Schema.optional(Schema.String).annotate({ description: "Theme name" }),
+      name: Schema.optional(Schema.String).annotate({ description: "Nom du thème" }),
       mode: Schema.optional(Schema.Literals(["system", "dark", "light"])).annotate({
-        description: "Color mode; 'system' follows the terminal",
+        description: "Mode de couleur ; 'system' suit le terminal",
       }),
     }),
-  ).annotate({ description: "Color theme settings" }),
-  keybinds: Schema.optional(TuiKeybind.KeybindOverrides).annotate({ description: "Custom key bindings" }),
+  ).annotate({ description: "Réglages du thème de couleurs" }),
+  keybinds: Schema.optional(TuiKeybind.KeybindOverrides).annotate({ description: "Raccourcis clavier personnalisés" }),
   plugins: Schema.optional(Schema.Array(Plugin)).annotate({
-    description: "Ordered plugin enablement directives and external package declarations",
+    description: "Directives d'activation des plugins et déclarations de paquets externes, dans l'ordre",
   }),
   leader: Schema.optional(
     Schema.Struct({
       timeout: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))).annotate({
-        description: "Time in milliseconds to wait for a key after the leader key",
+        description: "Temps d'attente en millisecondes d'une touche après la touche leader",
       }),
     }),
-  ).annotate({ description: "Leader key behavior" }),
+  ).annotate({ description: "Comportement de la touche leader" }),
   scroll: Schema.optional(
     Schema.Struct({
       speed: Schema.optional(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0.001))).annotate({
-        description: "Distance scrolled per input tick",
+        description: "Distance de défilement par cycle d'entrée",
       }),
       acceleration: Schema.optional(Schema.Boolean).annotate({
-        description: "Accelerate scrolling from repeated input",
+        description: "Accélérer le défilement en cas d'entrée répétée",
       }),
     }),
-  ).annotate({ description: "Scrolling behavior" }),
+  ).annotate({ description: "Comportement du défilement" }),
   attention: Schema.optional(
     Schema.Struct({
-      notifications: Schema.optional(Schema.Boolean).annotate({ description: "Show system notifications" }),
-      sound: Schema.optional(Schema.Boolean).annotate({ description: "Play attention sounds" }),
+      notifications: Schema.optional(Schema.Boolean).annotate({ description: "Afficher les notifications système" }),
+      sound: Schema.optional(Schema.Boolean).annotate({ description: "Jouer les sons d'attention" }),
       volume: Schema.optional(
         Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(1)),
-      ).annotate({ description: "Attention sound volume from 0 to 1" }),
-      sound_pack: Schema.optional(Schema.String).annotate({ description: "Active attention sound pack ID" }),
+      ).annotate({ description: "Volume des sons d'attention, de 0 à 1" }),
+      sound_pack: Schema.optional(Schema.String).annotate({
+        description: "Identifiant du pack de sons d'attention actif",
+      }),
       sounds: Schema.optional(Schema.Record(AttentionSoundName, Schema.optionalKey(Schema.String))).annotate({
-        description: "Sound file overrides by attention event",
+        description: "Fichiers de sons remplacés par événement d'attention",
       }),
     }),
-  ).annotate({ description: "System notification and sound settings" }),
+  ).annotate({ description: "Réglages des notifications système et des sons" }),
   diffs: Schema.optional(
     Schema.Struct({
       source: Schema.optional(DiffSource).annotate({
         description:
-          "Initial diff source; defaults to 'branch' (branch and uncommitted changes). 'turn' shows the session's last turn and falls back to 'branch' outside a session",
+          "Source initiale du diff ; 'branch' par défaut (branche et modifications non validées). 'turn' montre le dernier tour de la session et revient à 'branch' hors session",
       }),
       wrap: Schema.optional(Schema.Literals(["word", "none"])).annotate({
-        description: "Line wrapping behavior in diff output",
+        description: "Comportement de retour à la ligne dans le diff",
       }),
-      tree: Schema.optional(Schema.Boolean).annotate({ description: "Show the diff file tree" }),
-      single: Schema.optional(Schema.Boolean).annotate({ description: "Show only the selected file patch" }),
+      tree: Schema.optional(Schema.Boolean).annotate({ description: "Afficher l'arborescence des fichiers du diff" }),
+      single: Schema.optional(Schema.Boolean).annotate({
+        description: "Afficher uniquement le correctif du fichier sélectionné",
+      }),
       fullscreen: Schema.optional(Schema.Boolean).annotate({
-        description: "Open the diff side panel full screen; remembers the last full screen toggle",
+        description: "Ouvrir le panneau latéral du diff en plein écran ; mémorise le dernier choix plein écran",
       }),
       view: Schema.optional(Schema.Literals(["auto", "split", "unified"])).annotate({
-        description: "Diff layout; 'auto' selects a layout from the available width",
+        description: "Disposition du diff ; 'auto' choisit une disposition selon la largeur disponible",
       }),
     }),
-  ).annotate({ description: "Diff presentation settings" }),
+  ).annotate({ description: "Réglages de présentation du diff" }),
   terminal: Schema.optional(
     Schema.Struct({
-      title: Schema.optional(Schema.Boolean).annotate({ description: "Update the terminal window title" }),
-      copy: Schema.optional(Schema.Literals(["manual", "select"])).annotate({
-        description: "Copy text manually or immediately after selecting it",
+      title: Schema.optional(Schema.Boolean).annotate({
+        description: "Mettre à jour le titre de la fenêtre du terminal",
+      }),
+      copy: Schema.optional(CopyMode).annotate({
+        description:
+          "Copier le texte manuellement, ou à la sélection vers le presse-papiers ('select'), la sélection primaire pour coller au clic du milieu ('primary'), ou les deux",
       }),
     }),
-  ).annotate({ description: "Terminal integration settings" }),
+  ).annotate({ description: "Réglages d'intégration du terminal" }),
   prompt: Schema.optional(
     Schema.Struct({
       editor: Schema.optional(Schema.Boolean).annotate({
-        description: "Include the active editor file or selection as prompt context",
+        description: "Inclure le fichier ou la sélection de l'éditeur actif dans le contexte du prompt",
       }),
       paste: Schema.optional(Schema.Literals(["compact", "full"])).annotate({
-        description: "Display large pastes as compact placeholders or full text",
+        description: "Afficher les gros collages comme des espaces réservés compacts ou en texte complet",
       }),
       image_preview: Schema.optional(Schema.Boolean).annotate({
-        description: "Show image attachment previews above the prompt input",
+        description: "Afficher les aperçus des pièces jointes image au-dessus de la saisie",
       }),
       hints: Schema.optional(Schema.Boolean).annotate({
-        description: "Show the agent and command palette shortcut hints under the prompt input",
+        description: "Afficher les indications de raccourcis de la palette d'agents et de commandes sous la saisie",
       }),
     }),
-  ).annotate({ description: "Prompt input behavior" }),
+  ).annotate({ description: "Comportement de la saisie des prompts" }),
   session: Schema.optional(
     Schema.Struct({
       sidebar: Schema.optional(Schema.Literals(["auto", "hide"])).annotate({
-        description: "Session sidebar visibility; 'auto' shows it when space permits",
+        description: "Visibilité de la barre latérale des sessions ; 'auto' l'affiche quand la place le permet",
       }),
-      scrollbar: Schema.optional(Schema.Boolean).annotate({ description: "Show the session transcript scrollbar" }),
+      scrollbar: Schema.optional(Schema.Boolean).annotate({
+        description: "Afficher la barre de défilement de la transcription de la session",
+      }),
       submit_scroll: Schema.optional(Schema.Literals(["bottom", "keep"])).annotate({
-        description: "Jump to the latest message when sending a prompt, or keep the current transcript position",
+        description:
+          "Aller au dernier message lors de l'envoi d'un prompt, ou garder la position actuelle dans la transcription",
       }),
       thinking: Schema.optional(Schema.Literals(["show", "hide"])).annotate({
-        description: "Show or hide model reasoning by default",
+        description: "Afficher ou masquer le raisonnement du modèle par défaut",
       }),
       grouping: Schema.optional(Schema.Literals(["auto", "none"])).annotate({
-        description: "Group related transcript items automatically or render each item separately",
+        description: "Grouper automatiquement les éléments liés de la transcription ou les afficher séparément",
       }),
       verbosity: Schema.optional(Schema.Literals(["low", "medium", "high"])).annotate({
         description:
-          "Transcript detail level: low summarizes each run of tools and thoughts, high opens exploration and instruction groups",
+          "Niveau de détail de la transcription : low résume chaque suite d'outils et de pensées, high ouvre les groupes d'exploration et d'instructions",
       }),
       image_preview: Schema.optional(Schema.Boolean).annotate({
-        description: "Show user attachment and tool-result images in the session transcript",
+        description:
+          "Afficher les images des pièces jointes utilisateur et des résultats d'outils dans la transcription",
       }),
       tps: Schema.optional(Schema.Boolean).annotate({
-        description: "Show output tokens per second while the model streams",
+        description: "Afficher les jetons de sortie par seconde pendant le flux du modèle",
       }),
       markdown: Schema.optional(Schema.Literals(["source", "rendered"])).annotate({
-        description: "Show Markdown syntax markers or conceal them in rendered transcript content",
+        description: "Afficher les marqueurs Markdown ou les masquer dans le contenu rendu de la transcription",
+      }),
+      default_mode: Schema.optional(Schema.Literals(["build", "chat", "plan"])).annotate({
+        description: "Mode par défaut des nouvelles sessions (Agent, Chat ou Plan)",
       }),
       new_location: Schema.optional(Schema.Literals(["launch", "inherit"])).annotate({
-        description: "Start new sessions in the TUI launch directory or inherit the active session location",
+        description:
+          "Démarrer les nouvelles sessions dans le répertoire de lancement de la TUI ou hériter de l'emplacement de la session active",
       }),
       permissions: Schema.optional(Schema.Literals(["prompt", "autoaccept"])).annotate({
-        description: "Prompt for permission requests or accept them automatically",
+        description: "Demander confirmation pour les permissions ou les accepter automatiquement",
       }),
     }),
-  ).annotate({ description: "Session transcript presentation settings" }),
+  ).annotate({ description: "Réglages de présentation de la transcription des sessions" }),
   tabs: Schema.optional(
     Schema.Struct({
       mode: Schema.optional(Schema.Literals(["auto", "on", "off"])).annotate({
-        description: "Use session tabs always, never, or when the terminal environment supports them",
+        description:
+          "Utiliser les onglets de session toujours, jamais, ou quand l'environnement du terminal les prend en charge",
       }),
       enabled: Schema.optional(Schema.Boolean).annotate({
-        description: "Legacy tab toggle; use mode instead",
+        description: "Ancien bouton d'onglets ; utilisez plutôt mode",
       }),
       scope: Schema.optional(Schema.Literals(["global", "cwd"])).annotate({
-        description: "Share tabs globally or keep a separate set for each working directory",
+        description: "Partager les onglets globalement ou garder un ensemble distinct par répertoire de travail",
       }),
       layout: Schema.optional(Schema.Literals(["horizontal", "vertical"])).annotate({
-        description: "Show tabs in a horizontal strip or vertical sidebar",
+        description: "Afficher les onglets dans une bande horizontale ou une barre latérale verticale",
       }),
       indicators: Schema.optional(Schema.Literals(["status", "numbers"])).annotate({
-        description: "Show status icons or always show tab numbers",
+        description: "Afficher les icônes de statut ou toujours afficher les numéros d'onglet",
       }),
     }),
-  ).annotate({ description: "Tab strip settings" }),
+  ).annotate({ description: "Réglages de la bande d'onglets" }),
   mini: Schema.optional(
     Schema.Struct({
       thinking: Schema.optional(Schema.Literals(["show", "hide"])).annotate({
-        description: "Show or hide model reasoning",
+        description: "Afficher ou masquer le raisonnement du modèle",
       }),
       tools: Schema.optional(Schema.Literals(["show", "hide"])).annotate({
-        description: "Show or hide tool calls and the assistant text that precedes them",
+        description: "Afficher ou masquer les appels d'outils et le texte de l'assistant qui les précède",
       }),
       shell_output: Schema.optional(Schema.Literals(["show", "hide"])).annotate({
-        description: "Show or hide raw shell tool output",
+        description: "Afficher ou masquer la sortie brute de l'outil shell",
       }),
       turn_summary: Schema.optional(Schema.Literals(["show", "hide"])).annotate({
-        description: "Show or hide the agent, model, and duration summary in scrollback",
+        description: "Afficher ou masquer le résumé de l'agent, du modèle et de la durée dans l'historique",
       }),
       footer: Schema.optional(Schema.Literals(["show", "hide"])).annotate({
-        description: "Show or hide persistent activity, model, usage, and context details in the footer",
+        description:
+          "Afficher ou masquer les détails persistants d'activité, de modèle, d'usage et de contexte dans le pied de page",
       }),
       splash: Schema.optional(Schema.Literals(["show", "hide"])).annotate({
-        description: "Show or hide the entry and exit splash banners",
+        description: "Afficher ou masquer les bannières d'entrée et de sortie",
       }),
       work_spinner: Schema.optional(MiniWorkSpinner).annotate({
-        description: "Work spinner animation in the Mini footer (default: block-soft-slide)",
+        description: "Animation de l'indicateur de travail dans le pied de page Mini (par défaut : block-soft-slide)",
       }),
       mono: Schema.optional(Schema.Boolean).annotate({
-        description: "Use monochrome ASCII output",
+        description: "Utiliser une sortie ASCII monochrome",
       }),
       replay: Schema.optional(Schema.Boolean).annotate({
-        description: "Restore session history on resume and terminal resize",
+        description: "Restaurer l'historique de session à la reprise et au redimensionnement du terminal",
       }),
       replay_limit: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))).annotate({
-        description: "Maximum number of newest messages restored during replay",
+        description: "Nombre maximal de messages récents restaurés pendant la relecture",
       }),
     }),
-  ).annotate({ description: "Mini transcript presentation settings" }),
+  ).annotate({ description: "Réglages de présentation de la transcription Mini" }),
   debug: Schema.optional(
     Schema.Struct({
-      devtools: Schema.optional(Schema.Boolean).annotate({ description: "Show the DevTools debug bar" }),
-      timing: Schema.optional(Schema.Boolean).annotate({ description: "Show time-to-first-draw diagnostics" }),
+      devtools: Schema.optional(Schema.Boolean).annotate({ description: "Afficher la barre de débogage DevTools" }),
+      timing: Schema.optional(Schema.Boolean).annotate({
+        description: "Afficher les diagnostics du délai du premier affichage",
+      }),
       turn_tokens: Schema.optional(Schema.Union([Schema.Boolean, Schema.Literal("verbose")])).annotate({
-        description: "Show per-turn token usage diagnostics, optionally with tool call inputs",
+        description:
+          "Afficher les diagnostics d'usage des jetons par tour, éventuellement avec les entrées des appels d'outils",
       }),
     }),
-  ).annotate({ description: "Debugging settings" }),
+  ).annotate({ description: "Réglages de débogage" }),
   experimental: Schema.optional(Schema.Record(Schema.String, Schema.Boolean)).annotate({
-    description: "Experimental features that may change or be removed at any time",
+    description: "Fonctionnalités expérimentales susceptibles de changer ou d'être supprimées à tout moment",
   }),
-  animations: Schema.optional(Schema.Boolean).annotate({ description: "Enable interface animations" }),
+  animations: Schema.optional(Schema.Boolean).annotate({ description: "Activer les animations de l'interface" }),
+  spinner_style: Schema.optional(
+    Schema.Literals(["braille", "pulse", "orbit", "wave", "prism", "sparkle", "bounce", "blocks"]),
+  ).annotate({ description: "Style d'indicateur animé dans la TUI" }),
   highlights: Schema.optional(Schema.Boolean).annotate({
-    description: "Show the release highlights once after mAI Code updates",
+    description: "Afficher une fois les nouveautés de la version après une mise à jour de mAICLI",
   }),
-  mouse: Schema.optional(Schema.Boolean).annotate({ description: "Enable terminal mouse capture" }),
+  mouse: Schema.optional(Schema.Boolean).annotate({ description: "Activer la capture de la souris par le terminal" }),
   cursor: Schema.optional(Cursor),
 })
 export type Info = Schema.Schema.Type<typeof Info>
@@ -278,7 +310,8 @@ export type Resolved = Omit<Info, "attention" | "cursor" | "keybinds" | "leader"
     style: "block" | "underline" | "line" | "default"
     blinking: boolean
   }
-  session: Omit<NonNullable<Info["session"]>, "new_location" | "permissions" | "tps"> & {
+  session: Omit<NonNullable<Info["session"]>, "default_mode" | "new_location" | "permissions" | "tps"> & {
+    default_mode: "build" | "chat" | "plan"
     new_location: "launch" | "inherit"
     permissions: "prompt" | "autoaccept"
     tps: boolean
@@ -329,6 +362,7 @@ export function resolve(
     },
     session: {
       ...input.session,
+      default_mode: input.session?.default_mode ?? "build",
       new_location: input.session?.new_location ?? "launch",
       permissions: input.session?.permissions ?? "prompt",
       tps: input.session?.tps ?? true,
@@ -362,11 +396,28 @@ export function ConfigProvider(props: {
   const host = props.service
   const apply = (info: Info) => setConfig(reconcile(resolve(info, props.options ?? { terminalSuspend: true })))
   let pending: Promise<unknown> = Promise.resolve()
+  // Saves run in order, but only the newest queued save applies its result: applying a superseded one would show
+  // an intermediate state (e.g. a theme preview the user moved past) until the queue drains.
+  let latest = 0
+  // The newest successful result that was skipped. If the newest save then fails, this is what the file holds.
+  let skipped: Info | undefined
+  const settle = (id: number, info: Info) => {
+    if (id !== latest) {
+      skipped = info
+      return
+    }
+    skipped = undefined
+    apply(info)
+  }
   const update: Interface["update"] = async (update) => {
-    if (!host) throw new Error("Config updates are not available")
+    if (!host) throw new Error("Les mises à jour de configuration ne sont pas disponibles")
+    const id = ++latest
     const save = pending.then(async () => {
-      const info = await host.update(update)
-      apply(info)
+      const info = await host.update(update).catch((error) => {
+        if (id === latest && skipped) settle(id, skipped)
+        throw error
+      })
+      settle(id, info)
       return info
     })
     pending = save.catch(() => {})
@@ -374,9 +425,11 @@ export function ConfigProvider(props: {
   }
   const watchers = host?.path
     ? watchFile(host.path, () => {
+        const id = latest
         pending = pending
           .then(() => host.get())
-          .then(apply)
+          // A save queued after this reload applies a newer state that already includes the file's contents.
+          .then((info) => settle(id, info))
           .catch(() => {})
       })
     : []
@@ -425,6 +478,12 @@ export function useNewDesigns() {
 export function useSessionFindExperiment() {
   const config = useConfig()
   return () => config.data.experimental?.["session-find"] === true
+}
+
+/** Reactive accessor for the temporary "compaction_fold" experiment. */
+export function useCompactionFoldExperiment() {
+  const config = useConfig()
+  return () => config.data.experimental?.compaction_fold === true
 }
 
 /** Reactive accessor for the temporary "client-mcp" experiment. */

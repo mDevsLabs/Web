@@ -272,7 +272,7 @@ export async function pullUpstream(
   const mergePrefix =
     authorCheck.code === 0 && authorCheck.stdout.trim()
       ? []
-      : ["-c", "user.name=mAI Code Dev", "-c", "user.email=dev@mdevslabs.com"]
+      : ["-c", "user.name=mAICLI Dev", "-c", "user.email=dev@mdevslabs.com"]
   const mergeRes = await runGit(gitRoot, [...mergePrefix, ...mergeArgs])
   const nextState = await getDevUpstreamStatus(repoDir, { remote: remoteName, branch: upstreamBranch })
   const prompt = buildUpstreamConflictPrompt({

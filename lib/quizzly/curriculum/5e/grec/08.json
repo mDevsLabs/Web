@@ -1,2573 +1,2634 @@
 {
+  "flashcards": [
+    {
+      "answer": "ὁδός (hodos) / εἰς (eis)",
+      "hint": "ὁδός (hodos) désigne la route et εἰς (eis) indique le mouvement vers un lieu.",
+      "id": "5e-grec-08-fc-1",
+      "question": "Quels mots grecs servent à parler d'une direction ou d'une route ?"
+    },
+    {
+      "answer": "εἰς (eis) / ἐν (en)",
+      "hint": "εἰς (eis) et ἐν (en) sont deux prépositions de lieu très fréquentes en 5e.",
+      "id": "5e-grec-08-fc-2",
+      "question": "Quels termes désignent une préposition utile au déplacement ?"
+    },
+    {
+      "answer": "ἀγορά (agora) / ναός (naos)",
+      "hint": "On va εἰς l'agora ou εἰς le naos ; ce sont des lieux de la cité.",
+      "id": "5e-grec-08-fc-3",
+      "question": "Quels mots peuvent être une destination après εἰς (eis) ?"
+    },
+    {
+      "answer": "hodos / agora",
+      "hint": "hodos et agora transcrivent ὁδός et ἀγορά.",
+      "id": "5e-grec-08-fc-4",
+      "question": "Quelles transcriptions sont correctes pour des mots de ce chapitre ?"
+    }
+  ],
   "id": "5e-grec-08",
-  "year": "5e",
-  "subject": "grec",
-  "title": "Voyage et ville en grec ancien",
   "order": 8,
+  "subject": "grec",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Se déplacer » et « Demander son chemin »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Se déplacer",
+      "Unité 2 — Demander son chemin",
+      "ὁδός (hodos) désigne la route et εἰς (eis) indique le mouvement vers un lieu.",
+      "εἰς (eis) et ἐν (en) sont deux prépositions de lieu très fréquentes en 5e.",
+      "On va εἰς l'agora ou εἰς le naos ; ce sont des lieux de la cité."
+    ],
+    "summary": "Synthèse de Grec (5e) sur « Voyage et ville en grec ancien » : Se déplacer et Demander son chemin.",
+    "title": "Voyage et ville en grec ancien"
+  },
+  "title": "Voyage et ville en grec ancien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Se déplacer",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots grecs servent à parler d'une direction ou d'une route ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁδός (hodos) désigne la route et εἰς (eis) indique le mouvement vers un lieu.",
+              "id": "q1",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ἐν (en)",
                 "ναός (naos)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots grecs servent à parler d'une direction ou d'une route ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie ὁδός (hodos) ?",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos) est le mot grec courant pour désigner la route ou le chemin.",
+              "id": "q2",
               "options": [
                 "la route",
                 "le temple",
                 "où est",
                 "la place du marché"
               ],
-              "correctAnswers": [0]
+              "question": "Que signifie ὁδός (hodos) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle préposition grecque exprime « vers » un lieu ?",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) accompagne souvent un nom pour indiquer la direction du déplacement.",
+              "id": "q3",
               "options": ["εἰς (eis)", "ἐν (en)", "ποῦ (pou)", "ναός (naos)"],
-              "correctAnswers": [0]
+              "question": "Quelle préposition grecque exprime « vers » un lieu ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Comment dit-on « dans » ou « à l'intérieur de » en grec ancien ?",
+              "correctAnswers": [0],
               "explanation": "ἐν (en) indique qu'on se trouve à l'intérieur d'un lieu, sans idée de direction.",
+              "id": "q4",
               "options": [
                 "ἐν (en)",
                 "εἰς (eis)",
                 "ὁδός (hodos)",
                 "ἀγορά (agora)"
               ],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « dans » ou « à l'intérieur de » en grec ancien ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Je marche sur la route : quel mot grec correspond à « route » ?",
+              "correctAnswers": [0],
               "explanation": "Pour parler du chemin emprunté, on emploie ὁδός (hodos).",
+              "id": "q5",
               "options": [
                 "ὁδός (hodos)",
                 "ἀγορά (agora)",
                 "ποῦ ἐστι (pou esti)",
                 "ναός (naos)"
               ],
-              "correctAnswers": [0]
+              "question": "Je marche sur la route : quel mot grec correspond à « route » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Je vais vers le temple » : quelle préposition convient pour « vers » ?",
+              "correctAnswers": [0],
               "explanation": "Le mouvement vers un lieu se formule avec εἰς (eis) suivi du nom de destination.",
+              "id": "q6",
               "options": [
                 "εἰς (eis)",
                 "ἐν (en)",
                 "ὁδός (hodos)",
                 "ἀγορά (agora)"
               ],
-              "correctAnswers": [0]
+              "question": "« Je vais vers le temple » : quelle préposition convient pour « vers » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Je suis dans l'agora » : quelle préposition signifie « dans » ?",
-              "explanation": "Quand on est déjà sur place, on utilise ἐν (en) et non εἰς (eis).",
-              "options": ["ἐν (en)", "εἰς (eis)", "ποῦ (pou)", "ὁδός (hodos)"],
-              "correctAnswers": [0]
-            },
-            {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle transcription correspond au mot grec ὁδός ?",
-              "explanation": "ὁδός se lit hodos et désigne la route.",
-              "options": ["hodos", "agora", "eis", "naos"],
-              "correctAnswers": [0]
-            },
-            {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle transcription correspond à εἰς ?",
-              "explanation": "εἰς se prononce eis et marque le mouvement vers un lieu.",
               "correctAnswers": [0],
-              "options": ["eis", "en", "esti", "hodos"]
+              "explanation": "Quand on est déjà sur place, on utilise ἐν (en) et non εἰς (eis).",
+              "id": "q7",
+              "options": ["ἐν (en)", "εἰς (eis)", "ποῦ (pou)", "ὁδός (hodos)"],
+              "question": "« Je suis dans l'agora » : quelle préposition signifie « dans » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour aller quelque part, on choisit plutôt…",
+              "correctAnswers": [0],
+              "explanation": "ὁδός se lit hodos et désigne la route.",
+              "id": "q8",
+              "options": ["hodos", "agora", "eis", "naos"],
+              "question": "Quelle transcription correspond au mot grec ὁδός ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "εἰς se prononce eis et marque le mouvement vers un lieu.",
+              "id": "q9",
+              "options": ["eis", "en", "esti", "hodos"],
+              "question": "Quelle transcription correspond à εἰς ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) exprime l'aller vers ; ἐν (en) exprime la présence dans un lieu.",
+              "id": "q10",
               "options": [
                 "εἰς (eis) pour « vers »",
                 "ἐν (en) pour « vers »",
                 "ὁδός (hodos) pour « vers »",
                 "ναός (naos) pour « vers »"
               ],
-              "correctAnswers": [0]
+              "question": "Pour aller quelque part, on choisit plutôt…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes désignent une préposition utile au déplacement ?",
+              "correctAnswers": [0, 1],
               "explanation": "εἰς (eis) et ἐν (en) sont deux prépositions de lieu très fréquentes en 5e.",
+              "id": "q1",
               "options": [
                 "εἰς (eis)",
                 "ἐν (en)",
                 "ναός (naos)",
                 "ὁδός (hodos)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels termes désignent une préposition utile au déplacement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Quelle est la transcription de ἐν ?",
+              "correctAnswers": [0],
               "explanation": "ἐν se lit en et signifie « dans ».",
+              "id": "q2",
               "options": ["en", "eis", "pou", "agora"],
-              "correctAnswers": [0]
+              "question": "Quelle est la transcription de ἐν ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un voyageur emprunte une…",
+              "correctAnswers": [0],
               "explanation": "L'ὁδός (hodos) est le chemin par lequel on se déplace.",
+              "id": "q3",
               "options": [
                 "ὁδός (hodos)",
                 "ποῦ ἐστι (pou esti)",
                 "ἀγορά (agora) seule",
                 "ναός (naos) seule"
               ],
-              "correctAnswers": [0]
+              "question": "Un voyageur emprunte une…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Vers l'agora » commence le plus souvent par…",
+              "correctAnswers": [0],
               "explanation": "La direction vers l'agora se dit avec εἰς (eis) et le nom ἀγορά (agora).",
+              "id": "q4",
               "options": ["εἰς (eis)", "ἐν (en)", "ποῦ (pou)", "ὁδός (hodos)"],
-              "correctAnswers": [0]
+              "question": "« Vers l'agora » commence le plus souvent par…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le mot grec pour « temple » est…",
+              "correctAnswers": [0],
               "explanation": "ναός (naos) désigne le temple, souvent une destination de visite en ville.",
+              "id": "q5",
               "options": [
                 "ναός (naos)",
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ἐν (en)"
               ],
-              "correctAnswers": [0]
+              "question": "Le mot grec pour « temple » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quelle paire oppose correctement sens et mot ?",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora) est la place du marché, lieu de rencontre en cité grecque.",
+              "id": "q6",
               "options": [
                 "ἀγορά (agora) = place du marché",
                 "ὁδός (hodos) = temple",
                 "εἰς (eis) = dans",
                 "ἐν (en) = vers"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle paire oppose correctement sens et mot ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Je ne bouge pas : je reste… le temple. Quelle préposition ?",
+              "correctAnswers": [0],
               "explanation": "La position stable dans un lieu se dit avec ἐν (en).",
+              "id": "q7",
               "options": ["ἐν (en)", "εἰς (eis)", "ὁδός (hodos)", "ποῦ (pou)"],
-              "correctAnswers": [0]
+              "question": "Je ne bouge pas : je reste… le temple. Quelle préposition ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La transcription naos correspond à…",
+              "correctAnswers": [0],
               "explanation": "ναός (naos) signifie le temple.",
+              "id": "q8",
               "options": [
                 "ναός (naos)",
                 "ὁδός (hodos)",
                 "ἀγορά (agora)",
                 "εἰς (eis)"
               ],
-              "correctAnswers": [0]
+              "question": "La transcription naos correspond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour dire « je vais au temple », la préposition de direction est…",
+              "correctAnswers": [0],
               "explanation": "L'aller vers le ναός (naos) se construit avec εἰς (eis).",
+              "id": "q9",
               "options": [
                 "εἰς (eis)",
                 "ἐν (en)",
                 "ποῦ ἐστι (pou esti)",
                 "ὁδός (hodos)"
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire « je vais au temple », la préposition de direction est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas une préposition ?",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos) est un nom ; εἰς et ἐν sont des prépositions.",
+              "id": "q10",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ἐν (en)",
                 "— aucune, les trois sont des prépositions"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas une préposition ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots peuvent être une destination après εἰς (eis) ?",
+              "correctAnswers": [0, 1],
               "explanation": "On va εἰς l'agora ou εἰς le naos ; ce sont des lieux de la cité.",
+              "id": "q1",
               "options": [
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "ὁδός (hodos) comme préposition",
                 "ποῦ (pou)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots peuvent être une destination après εἰς (eis) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ἀγορά (agora) signifie…",
+              "correctAnswers": [0],
               "explanation": "L'agora est la grande place où l'on commerce et se rencontre.",
+              "id": "q2",
               "options": ["la place du marché", "la route", "où est", "vers"],
-              "correctAnswers": [0]
+              "question": "ἀγορά (agora) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Sur une carte mentale de la polis, l'ὁδός (hodos) relie…",
+              "correctAnswers": [0],
               "explanation": "Les routes relient les quartiers et mènent vers les lieux publics.",
+              "id": "q3",
               "options": [
                 "les lieux entre eux",
                 "uniquement les temples",
                 "uniquement les questions",
                 "rien du tout"
               ],
-              "correctAnswers": [0]
+              "question": "Sur une carte mentale de la polis, l'ὁδός (hodos) relie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Dans la route » serait une erreur : on dit plutôt « sur la route » avec le nom…",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos) est le nom « route » ; ἐν (en) s'emploie avec d'autres lieux clos.",
+              "id": "q4",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ποῦ (pou)",
                 "ἀγορά (agora)"
               ],
-              "correctAnswers": [0]
+              "question": "« Dans la route » serait une erreur : on dit plutôt « sur la route » avec le nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle transcription est celle de ἀγορά ?",
+              "correctAnswers": [0],
               "explanation": "ἀγορά se lit agora.",
+              "id": "q5",
               "options": ["agora", "hodos", "esti", "eis"],
-              "correctAnswers": [0]
+              "question": "Quelle transcription est celle de ἀγορά ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "εἰς (eis) + ἀγορά (agora) exprime…",
+              "correctAnswers": [0],
               "explanation": "C'est l'idée d'aller vers l'agora.",
+              "id": "q6",
               "options": [
                 "un déplacement vers l'agora",
                 "une position dans l'agora",
                 "une question",
                 "le nom « route »"
               ],
-              "correctAnswers": [0]
+              "question": "εἰς (eis) + ἀγορά (agora) exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ἐν (en) + ἀγορά (agora) exprime…",
+              "correctAnswers": [0],
               "explanation": "On est déjà dans l'agora, sans mouvement.",
+              "id": "q7",
               "options": [
                 "être dans l'agora",
                 "aller vers l'agora",
                 "demander où est l'agora",
                 "marcher sur une route"
               ],
-              "correctAnswers": [0]
+              "question": "ἐν (en) + ἀγορά (agora) exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un élève confond « vers » et « dans » : il doit distinguer…",
+              "correctAnswers": [0],
               "explanation": "εἰς = direction ; ἐν = présence à l'intérieur.",
+              "id": "q8",
               "options": [
                 "εἰς (eis) et ἐν (en)",
                 "ὁδός (hodos) et ναός (naos) seulement",
                 "ποῦ (pou) et ἐν (en)",
                 "ναός (naos) et ἀγορά (agora) seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Un élève confond « vers » et « dans » : il doit distinguer…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le déplacement vers un ναός (naos) utilise…",
+              "correctAnswers": [0],
               "explanation": "Comme pour l'agora, la direction se marque avec εἰς (eis).",
+              "id": "q9",
               "options": [
                 "εἰς (eis)",
                 "ἐν (en) pour « vers »",
                 "ὁδός (hodos) seul",
                 "ποῦ ἐστι (pou esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Le déplacement vers un ναός (naos) utilise…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel mot grec désigne un lieu de culte ?",
+              "correctAnswers": [0],
               "explanation": "Le ναός (naos) est le temple.",
+              "id": "q10",
               "options": [
                 "ναός (naos)",
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ἐν (en)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot grec désigne un lieu de culte ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles transcriptions sont correctes pour des mots de ce chapitre ?",
+              "correctAnswers": [0, 1],
               "explanation": "hodos et agora transcrivent ὁδός et ἀγορά.",
+              "id": "q1",
               "options": [
                 "hodos",
                 "agora",
                 "pou esti pour ὁδός",
                 "eis pour ναός"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles transcriptions sont correctes pour des mots de ce chapitre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Pour parler du chemin parcouru à pied, le vocabulaire clé est…",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos) désigne la route empruntée.",
+              "id": "q2",
               "options": [
                 "ὁδός (hodos)",
                 "ποῦ ἐστι (pou esti)",
                 "εἰς (eis) seul",
                 "ἐν (en) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pour parler du chemin parcouru à pied, le vocabulaire clé est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "εἰς (eis) répond à l'idée française…",
+              "correctAnswers": [0],
               "explanation": "εἰς marque le but du déplacement.",
+              "id": "q3",
               "options": [
                 "vers / au sens de direction",
                 "dedans sans mouvement",
                 "où est",
                 "sur la route comme nom"
               ],
-              "correctAnswers": [0]
+              "question": "εἰς (eis) répond à l'idée française…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ἐν (en) répond à l'idée française…",
+              "correctAnswers": [0],
               "explanation": "ἐν indique qu'on se trouve dans un lieu.",
+              "id": "q4",
               "options": [
                 "dans / à l'intérieur de",
                 "vers un lieu",
                 "la route",
                 "le marché uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "ἐν (en) répond à l'idée française…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel mot grec n'indique pas un lieu concret de la ville ?",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) est une préposition, pas un bâtiment ou une place.",
+              "id": "q5",
               "options": [
                 "εἰς (eis)",
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "ὁδός (hodos)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot grec n'indique pas un lieu concret de la ville ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Je suis sur la route » met l'accent sur le nom…",
+              "correctAnswers": [0],
               "explanation": "La route se dit ὁδός (hodos).",
+              "id": "q6",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ποῦ (pou)",
                 "ναός (naos)"
               ],
-              "correctAnswers": [0]
+              "question": "« Je suis sur la route » met l'accent sur le nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Aller εἰς (eis) + ναός (naos), c'est…",
+              "correctAnswers": [0],
               "explanation": "C'est se diriger vers le temple.",
+              "id": "q7",
               "options": [
                 "aller au temple",
                 "être déjà dans le temple",
                 "demander où est le temple",
                 "nommer la route"
               ],
-              "correctAnswers": [0]
+              "question": "Aller εἰς (eis) + ναός (naos), c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Rester ἐν (en) + ναός (naos), c'est…",
+              "correctAnswers": [0],
               "explanation": "ἐν marque la présence dans le temple.",
+              "id": "q8",
               "options": [
                 "être dans le temple",
                 "courir vers le temple",
                 "indiquer la route",
                 "parler du marché"
               ],
-              "correctAnswers": [0]
+              "question": "Rester ἐν (en) + ναός (naos), c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle option liste uniquement des noms de lieux ?",
+              "correctAnswers": [0],
               "explanation": "ἀγορά, ναός et ὁδός sont des noms ; εἰς est une préposition.",
+              "id": "q9",
               "options": [
                 "ἀγορά (agora), ναός (naos), ὁδός (hodos)",
                 "εἰς (eis), ἐν (en), ποῦ (pou)",
                 "εἰς (eis), ἀγορά (agora), ἐν (en)",
                 "ποῦ (pou), εἰς (eis), ἐν (en)"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle option liste uniquement des noms de lieux ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le thème « Se déplacer » associe surtout…",
+              "correctAnswers": [0],
               "explanation": "Route, prépositions de direction et de position structurent le déplacement.",
+              "id": "q10",
               "options": [
                 "ὁδός (hodos), εἰς (eis), ἐν (en)",
                 "ποῦ ἐστι (pou esti) seulement",
                 "uniquement les cas du lycée",
                 "uniquement l'alphabet"
               ],
-              "correctAnswers": [0]
+              "question": "Le thème « Se déplacer » associe surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples grec–français sont exacts ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁδός = route et εἰς = vers (préposition).",
+              "id": "q1",
               "options": [
                 "ὁδός (hodos) = route",
                 "εἰς (eis) = vers",
                 "ἐν (en) = vers",
                 "ναός (naos) = route"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels couples grec–français sont exacts ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un marchand va vers l'agora : la préposition est…",
+              "correctAnswers": [0],
               "explanation": "Le mouvement vers l'agora prend εἰς (eis).",
+              "id": "q2",
               "options": ["εἰς (eis)", "ἐν (en)", "ὁδός (hodos)", "ποῦ (pou)"],
-              "correctAnswers": [0]
+              "question": "Un marchand va vers l'agora : la préposition est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le pèlerin est déjà dans le temple : la préposition est…",
+              "correctAnswers": [0],
               "explanation": "La présence dans le ναός s'exprime avec ἐν (en).",
+              "id": "q3",
               "options": [
                 "ἐν (en)",
                 "εἰς (eis)",
                 "ἀγορά (agora)",
                 "ὁδός (hodos)"
               ],
-              "correctAnswers": [0]
+              "question": "Le pèlerin est déjà dans le temple : la préposition est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quel mot permet de nommer le chemin urbain ?",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos) signifie la route.",
+              "id": "q4",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ποῦ ἐστι (pou esti)",
                 "ἐν (en)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot permet de nommer le chemin urbain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La place du marché en grec est…",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora) est la place centrale de la cité.",
+              "id": "q5",
               "options": [
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "ὁδός (hodos)",
                 "εἰς (eis)"
               ],
-              "correctAnswers": [0]
+              "question": "La place du marché en grec est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour résumer : εἰς (eis) accompagne surtout…",
+              "correctAnswers": [0],
               "explanation": "εἰς introduit la destination du mouvement.",
+              "id": "q6",
               "options": [
                 "un lieu vers lequel on va",
                 "une question",
                 "un adjectif",
                 "un verbe « être » seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pour résumer : εἰς (eis) accompagne surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour résumer : ἐν (en) accompagne surtout…",
+              "correctAnswers": [0],
               "explanation": "ἐν introduit le lieu où l'on se trouve déjà.",
+              "id": "q7",
               "options": [
                 "un lieu où l'on est",
                 "une direction",
                 "le mot route",
                 "l'expression où est"
               ],
-              "correctAnswers": [0]
+              "question": "Pour résumer : ἐν (en) accompagne surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle forme est un nom féminin de lieu ?",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora) et ὁδός (hodos) sont des noms ; en 5e on les reconnaît comme lieux.",
+              "id": "q8",
               "options": ["ἀγορά (agora)", "εἰς (eis)", "ἐν (en)", "ποῦ (pou)"],
-              "correctAnswers": [0]
+              "question": "Quelle forme est un nom féminin de lieu ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ναός (naos) est la transcription du mot signifiant…",
+              "correctAnswers": [0],
               "explanation": "Ναός = temple.",
+              "id": "q9",
               "options": ["temple", "route", "marché", "où"],
-              "correctAnswers": [0]
+              "question": "ναός (naos) est la transcription du mot signifiant…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sans εἰς (eis), difficile d'exprimer clairement…",
+              "correctAnswers": [0],
               "explanation": "εἰς sert à indiquer vers où l'on se déplace.",
+              "id": "q10",
               "options": [
                 "la direction du voyage",
                 "la couleur du temple",
                 "le nombre de routes",
                 "l'heure"
               ],
-              "correctAnswers": [0]
+              "question": "Sans εἰς (eis), difficile d'exprimer clairement…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots grecs de la leçon sont des noms de lieux en ville ?",
+              "correctAnswers": [0, 1],
               "explanation": "ἀγορά, ναός et ὁδός nomment des espaces urbains.",
+              "id": "q1",
               "options": [
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ἐν (en)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots grecs de la leçon sont des noms de lieux en ville ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La route mène εἰς (eis) l'…",
+              "correctAnswers": [0],
               "explanation": "On rejoint l'agora ou le temple via une ὁδός (hodos).",
+              "id": "q2",
               "options": [
                 "ἀγορά (agora) ou le ναός (naos)",
                 "ποῦ (pou) seulement",
                 "préposition ἐν (en) seule",
                 "mot « esti » seul"
               ],
-              "correctAnswers": [0]
+              "question": "La route mène εἰς (eis) l'…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle préposition ne convient pas pour « je vais vers » ?",
+              "correctAnswers": [0],
               "explanation": "ἐν (en) exprime la position, pas l'aller vers.",
+              "id": "q3",
               "options": [
                 "ἐν (en)",
                 "εἰς (eis)",
                 "— εἰς convient toujours pour « vers »",
                 "— les deux conviennent pour « vers »"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle préposition ne convient pas pour « je vais vers » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ὁδός (hodos) : genre et sens usuels en 5e…",
+              "correctAnswers": [0],
               "explanation": "On retient surtout le sens « route / chemin ».",
+              "id": "q4",
               "options": [
                 "route, chemin",
                 "préposition vers",
                 "question où est",
                 "verbe marcher"
               ],
-              "correctAnswers": [0]
+              "question": "ὁδός (hodos) : genre et sens usuels en 5e…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Du centre vers le temple : on lit souvent εἰς (eis) +…",
+              "correctAnswers": [0],
               "explanation": "Le destination est le ναός (naos).",
+              "id": "q5",
               "options": [
                 "ναός (naos)",
                 "ποῦ (pou)",
                 "ὁδός (hodos) comme préposition",
                 "ἐν (en) pour vers"
               ],
-              "correctAnswers": [0]
+              "question": "Du centre vers le temple : on lit souvent εἰς (eis) +…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Dans l'agora, les citoyens sont ἐν (en) +…",
+              "correctAnswers": [0],
               "explanation": "ἐν (en) + ἀγορά (agora) = dans l'agora.",
+              "id": "q6",
               "options": [
                 "ἀγορά (agora)",
                 "εἰς (eis)",
                 "ὁδός (hodos)",
                 "ποῦ ἐστι (pou esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Dans l'agora, les citoyens sont ἐν (en) +…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Identifier εἰς (eis) : c'est…",
+              "correctAnswers": [0],
               "explanation": "εἰς est une préposition de direction.",
+              "id": "q7",
               "options": [
                 "une préposition",
                 "un temple",
                 "une route",
                 "une question"
               ],
-              "correctAnswers": [0]
+              "question": "Identifier εἰς (eis) : c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Identifier ἐν (en) : c'est…",
+              "correctAnswers": [0],
               "explanation": "ἐν est une préposition de position.",
+              "id": "q8",
               "options": ["une préposition", "le marché", "la route", "où est"],
-              "correctAnswers": [0]
+              "question": "Identifier ἐν (en) : c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le voyageur quitte l'ὁδός (hodos) pour entrer εἰς (eis) l'…",
+              "correctAnswers": [0],
               "explanation": "Il peut entrer vers l'agora ou le temple selon son but.",
+              "id": "q9",
               "options": [
                 "ἀγορά (agora)",
                 "ποῦ (pou)",
                 "préposition ἐν seule",
                 "mot esti"
               ],
-              "correctAnswers": [0]
+              "question": "Le voyageur quitte l'ὁδός (hodos) pour entrer εἰς (eis) l'…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En 5e, on retient surtout pour se déplacer…",
+              "correctAnswers": [0],
               "explanation": "C'est le triplet route + vers + dans au niveau introductif.",
+              "id": "q10",
               "options": [
                 "ὁδός (hodos), εἰς (eis), ἐν (en)",
                 "les cas locatifs avancés",
                 "ποῦ ἐστι (pou esti) uniquement",
                 "aucun vocabulaire grec"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, on retient surtout pour se déplacer…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions contiennent une préposition de lieu ?",
+              "correctAnswers": [0, 1],
               "explanation": "εἰς (eis) et ἐν (en) sont des prépositions de lieu en grec.",
+              "id": "q1",
               "options": [
                 "εἰς (eis) + ἀγορά (agora)",
                 "ἐν (en) + ναός (naos)",
                 "ὁδός (hodos) seul",
                 "ναός (naos) seul sans préposition"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles expressions contiennent une préposition de lieu ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vers la route » n'est pas l'usage le plus naturel : on marche sur…",
+              "correctAnswers": [0],
               "explanation": "On emprunte une ὁδός (hodos).",
+              "id": "q2",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis) seul",
                 "ποῦ (pou)",
                 "ἐν (en) comme nom"
               ],
-              "correctAnswers": [0]
+              "question": "« Vers la route » n'est pas l'usage le plus naturel : on marche sur…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quel mot complète : « aller εἰς (eis) … » pour le marché ?",
+              "correctAnswers": [0],
               "explanation": "Le marché est l'ἀγορά (agora).",
+              "id": "q3",
               "options": [
                 "ἀγορά (agora)",
                 "ὁδός (hodos)",
                 "ποῦ (pou)",
                 "ἐν (en)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot complète : « aller εἰς (eis) … » pour le marché ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quel mot complète : « être ἐν (en) … » dans le sanctuaire ?",
+              "correctAnswers": [0],
               "explanation": "Le sanctuaire est le ναός (naos).",
+              "id": "q4",
               "options": [
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ὁδός (hodos)",
                 "ποῦ ἐστι (pou esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot complète : « être ἐν (en) … » dans le sanctuaire ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Transcription de ποῦ dans ποῦ ἐστι (pou esti) : le chapitre « chemin » l'utilise surtout en u2, ici on retient que ποῦ signifie…",
+              "correctAnswers": [0],
               "explanation": "ποῦ veut dire « où » ; ποῦ ἐστι = où est.",
+              "id": "q5",
               "options": ["où", "vers", "dans", "route"],
-              "correctAnswers": [0]
+              "question": "Transcription de ποῦ dans ποῦ ἐστι (pou esti) : le chapitre « chemin » l'utilise surtout en u2, ici on retient que ποῦ signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Contrastes : mouvement = … ; position = …",
+              "correctAnswers": [0],
               "explanation": "εἰς pour aller vers ; ἐν pour être dans.",
+              "id": "q6",
               "options": [
                 "εἰς (eis) ; ἐν (en)",
                 "ἐν (en) ; εἰς (eis)",
                 "ὁδός ; ναός",
                 "ἀγορά ; ποῦ"
               ],
-              "correctAnswers": [0]
+              "question": "Contrastes : mouvement = … ; position = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un lieu public de commerce s'appelle…",
+              "correctAnswers": [0],
               "explanation": "C'est l'ἀγορά (agora).",
+              "id": "q7",
               "options": [
                 "ἀγορά (agora)",
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ἐν (en)"
               ],
-              "correctAnswers": [0]
+              "question": "Un lieu public de commerce s'appelle…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le mot « esti » dans ποῦ ἐστι (pou esti) correspond à…",
+              "correctAnswers": [0],
               "explanation": "ἐστι est la forme « est » du verbe être.",
+              "id": "q8",
               "options": ["est", "va", "marche", "dans"],
-              "correctAnswers": [0]
+              "question": "Le mot « esti » dans ποῦ ἐστι (pou esti) correspond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour nommer où l'on marche en ville :…",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos) = la route.",
+              "id": "q9",
               "options": [
                 "ὁδός (hodos)",
                 "ποῦ ἐστι (pou esti)",
                 "εἰς (eis) seul",
                 "ἀγορά (agora) comme préposition"
               ],
-              "correctAnswers": [0]
+              "question": "Pour nommer où l'on marche en ville :…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "εἰς (eis) et ἐν (en) se traduisent le plus souvent par…",
+              "correctAnswers": [0],
               "explanation": "Vers / dans en français approximatif en 5e.",
+              "id": "q10",
               "options": [
                 "vers ; dans",
                 "dans ; vers",
                 "route ; temple",
                 "où ; est"
               ],
-              "correctAnswers": [0]
+              "question": "εἰς (eis) et ἐν (en) se traduisent le plus souvent par…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots permettent de décrire un trajet urbain simple ?",
+              "correctAnswers": [0, 1],
               "explanation": "On emprunte une ὁδός (hodos) et l'on va εἰς (eis) un lieu.",
+              "id": "q1",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ποῦ (pou) seul",
                 "— aucun"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots permettent de décrire un trajet urbain simple ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Quelle option est une fausse traduction ?",
+              "correctAnswers": [0],
               "explanation": "ἐν (en) ne signifie pas « vers ».",
+              "id": "q2",
               "options": [
                 "ἐν (en) = vers",
                 "εἰς (eis) = vers",
                 "ὁδός (hodos) = route",
                 "ναός (naos) = temple"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle option est une fausse traduction ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle option est une vraie traduction ?",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora) = place du marché.",
+              "id": "q3",
               "options": [
                 "ἀγορά (agora) = place du marché",
                 "εἰς (eis) = dans",
                 "ὁδός (hodos) = temple",
                 "ἐν (en) = vers"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle option est une vraie traduction ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Après une ὁδός (hodos), destination fréquente :…",
+              "correctAnswers": [0],
               "explanation": "L'agora et le temple sont des buts classiques en cité.",
+              "id": "q4",
               "options": [
                 "ἀγορά (agora) ou ναός (naos)",
                 "ποῦ (pou) uniquement",
                 "εἰς (eis) sans nom",
                 "ἐν (en) sans nom"
               ],
-              "correctAnswers": [0]
+              "question": "Après une ὁδός (hodos), destination fréquente :…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le grec ancien distingue « aller vers » et « être dans » avec…",
+              "correctAnswers": [0],
               "explanation": "εἰς vs ἐν est le couple fondamental en 5e.",
+              "id": "q5",
               "options": [
                 "εἰς (eis) et ἐν (en)",
                 "ὁδός (hodos) et ναός (naos) seulement",
                 "ποῦ et esti seulement",
                 "deux verbes français"
               ],
-              "correctAnswers": [0]
+              "question": "Le grec ancien distingue « aller vers » et « être dans » avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel élément n'est pas indispensable pour dire « route » ?",
+              "correctAnswers": [0],
               "explanation": "ὁδός suffit ; pas besoin de ποῦ ἐστι.",
+              "id": "q6",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "ὁδός (hodos)",
                 "contexte de voyage",
                 "nom grec"
               ],
-              "correctAnswers": [0]
+              "question": "Quel élément n'est pas indispensable pour dire « route » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "εἰς (eis) se place en grec…",
+              "correctAnswers": [0],
               "explanation": "Comme en français, la préposition précède le nom de lieu.",
+              "id": "q7",
               "options": [
                 "avant le nom de destination",
                 "après le verbe français seulement",
                 "jamais avec un nom",
                 "uniquement en fin de phrase grecque"
               ],
-              "correctAnswers": [0]
+              "question": "εἰς (eis) se place en grec…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ἐν (en) se place en grec…",
+              "correctAnswers": [0],
               "explanation": "ἐν précède aussi le nom du lieu où l'on se trouve.",
+              "id": "q8",
               "options": [
                 "avant le nom de lieu",
                 "uniquement après ναός",
                 "sans nom",
                 "comme question"
               ],
-              "correctAnswers": [0]
+              "question": "ἐν (en) se place en grec…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un touriste grec antique va εἰς (eis) + ἀγορά (agora) pour…",
+              "correctAnswers": [0],
               "explanation": "L'agora est le cœur des échanges.",
+              "id": "q9",
               "options": [
                 "acheter et rencontrer",
                 "dormir dans le temple uniquement",
                 "nommer la route",
                 "demander ποῦ ἐστι seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Un touriste grec antique va εἰς (eis) + ἀγορά (agora) pour…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Révision u1 : le nom « route » s'écrit…",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q10",
               "options": [
                 "ὁδός (hodos)",
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "εἰς (eis)"
               ],
-              "correctAnswers": [0]
+              "question": "Révision u1 : le nom « route » s'écrit…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes associent lieu et mot grec correct ?",
+              "correctAnswers": [0, 1],
               "explanation": "ναός = temple et ὁδός = route.",
+              "id": "q1",
               "options": [
                 "ναός (naos) — temple",
                 "ὁδός (hodos) — route",
                 "εἰς (eis) — marché",
                 "ἐν (en) — agora comme traduction unique"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels termes associent lieu et mot grec correct ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Je me déplace : j'utilise surtout la préposition…",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) marque la direction.",
+              "id": "q2",
               "options": [
                 "εἰς (eis) pour vers",
                 "ἐν (en) pour vers",
                 "ὁδός (hodos) pour vers",
                 "ποῦ pour vers"
               ],
-              "correctAnswers": [0]
+              "question": "Je me déplace : j'utilise surtout la préposition…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Je suis arrivé et je reste sur place : …",
+              "correctAnswers": [0],
               "explanation": "ἐν (en) convient pour la position.",
+              "id": "q3",
               "options": [
                 "ἐν (en)",
                 "εἰς (eis)",
                 "ὁδός (hodos)",
                 "ποῦ ἐστι (pou esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Je suis arrivé et je reste sur place : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle série est entièrement en transcription correcte ?",
+              "correctAnswers": [0],
               "explanation": "hodos, agora, naos, eis, en sont les transcriptions usuelles.",
+              "id": "q4",
               "options": [
                 "hodos, agora, naos",
                 "pou, esti, hodos, eis",
                 "agora, en, vers, route",
                 "naos, eis, en, pou esti"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle série est entièrement en transcription correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "L'ἀγορά (agora) se trouve souvent…",
+              "correctAnswers": [0],
               "explanation": "On y accède par une ὁδός (hodos).",
+              "id": "q5",
               "options": [
                 "au bout d'une route urbaine",
                 "uniquement dans le ναός",
                 "sans lien avec ὁδός",
                 "hors de la cité toujours"
               ],
-              "correctAnswers": [0]
+              "question": "L'ἀγορά (agora) se trouve souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le ναός (naos) est souvent une…",
+              "correctAnswers": [0],
               "explanation": "Destination de visite, pas une préposition.",
+              "id": "q6",
               "options": [
                 "destination de déplacement",
                 "préposition",
                 "question",
                 "route"
               ],
-              "correctAnswers": [0]
+              "question": "Le ναός (naos) est souvent une…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« eis » en lettres grecques s'écrit…",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis).",
+              "id": "q7",
               "options": [
                 "εἰς (eis)",
                 "ἐν (en)",
                 "ὁδός (hodos)",
                 "ἀγορά (agora)"
               ],
-              "correctAnswers": [0]
+              "question": "« eis » en lettres grecques s'écrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« en » pour « dans » en grec s'écrit…",
+              "correctAnswers": [0],
               "explanation": "ἐν (en).",
+              "id": "q8",
               "options": ["ἐν (en)", "εἰς (eis)", "ναός (naos)", "ποῦ (pou)"],
-              "correctAnswers": [0]
+              "question": "« en » pour « dans » en grec s'écrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour relier deux lieux en marchant, on emploie d'abord…",
+              "correctAnswers": [0],
               "explanation": "La route est ὁδός (hodos).",
+              "id": "q9",
               "options": [
                 "ὁδός (hodos)",
                 "ποῦ ἐστι (pou esti)",
                 "εἰς (eis) sans nom",
                 "ἐν (en) sans nom"
               ],
-              "correctAnswers": [0]
+              "question": "Pour relier deux lieux en marchant, on emploie d'abord…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif u1 : maîtriser le déplacement avec…",
+              "correctAnswers": [0],
               "explanation": "Route + εἰς + ἐν au programme 5e de ce chapitre.",
+              "id": "q10",
               "options": [
                 "ὁδός (hodos), εἰς (eis), ἐν (en)",
                 "cas locatifs du lycée",
                 "recopie de 6e",
                 "sans vocabulaire"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif u1 : maîtriser le déplacement avec…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots clôturent l'unité « Se déplacer » ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁδός, εἰς et ἐν sont les piliers du déplacement en 5e.",
+              "id": "q1",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ἐν (en)",
                 "ποῦ ἐστι (pou esti) comme seul outil de déplacement"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots clôturent l'unité « Se déplacer » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Bilan : « route » = …",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q2",
               "options": [
                 "ὁδός (hodos)",
                 "ναός (naos)",
                 "ἀγορά (agora)",
                 "εἰς (eis)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « route » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Bilan : « vers » = …",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis).",
+              "id": "q3",
               "options": ["εἰς (eis)", "ἐν (en)", "ποῦ (pou)", "ὁδός (hodos)"],
-              "correctAnswers": [0]
+              "question": "Bilan : « vers » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Bilan : « dans » = …",
+              "correctAnswers": [0],
               "explanation": "ἐν (en).",
+              "id": "q4",
               "options": [
                 "ἐν (en)",
                 "εἰς (eis)",
                 "ἀγορά (agora)",
                 "ναός (naos)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « dans » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Bilan : « place du marché » = …",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora).",
+              "id": "q5",
               "options": [
                 "ἀγορά (agora)",
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ποῦ (pou)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « place du marché » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Bilan : « temple » = …",
+              "correctAnswers": [0],
               "explanation": "ναός (naos).",
+              "id": "q6",
               "options": [
                 "ναός (naos)",
                 "ἀγορά (agora)",
                 "ὁδός (hodos)",
                 "ἐν (en)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « temple » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase-type : marcher sur l'ὁδός (hodos) puis aller εἰς (eis) l'…",
+              "correctAnswers": [0],
               "explanation": "L'agora est une destination typique.",
+              "id": "q7",
               "options": [
                 "ἀγορά (agora)",
                 "ποῦ (pou)",
                 "préposition ἐν seule",
                 "mot esti"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase-type : marcher sur l'ὁδός (hodos) puis aller εἰς (eis) l'…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase-type : être ἐν (en) + … quand on est déjà sur la place",
+              "correctAnswers": [0],
               "explanation": "ἐν (en) + ἀγορά (agora).",
+              "id": "q8",
               "options": [
                 "ἀγορά (agora)",
                 "εἰς (eis)",
                 "ὁδός (hodos)",
                 "ποῦ ἐστι (pou esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase-type : être ἐν (en) + … quand on est déjà sur la place",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Erreur fréquente à éviter : traduire εἰς (eis) par…",
+              "correctAnswers": [0],
               "explanation": "εἰς n'est pas « dans » au sens de position stable.",
+              "id": "q9",
               "options": [
                 "« dans » au lieu de « vers »",
                 "« vers »",
                 "« route »",
                 "« temple »"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur fréquente à éviter : traduire εἰς (eis) par…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Erreur fréquente à éviter : traduire ἐν (en) par…",
+              "correctAnswers": [0],
               "explanation": "ἐν n'exprime pas l'idée de direction vers un lieu.",
+              "id": "q10",
               "options": [
                 "« vers » au lieu de « dans »",
                 "« dans »",
                 "« où »",
                 "« marché »"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur fréquente à éviter : traduire ἐν (en) par…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Se déplacer"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Demander son chemin",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formules servent à localiser un lieu en ville ?",
+              "correctAnswers": [0, 1],
               "explanation": "ποῦ ἐστι (pou esti) demande où se trouve quelque chose ; les noms ἀγορά, ναός, ὁδός désignent des repères.",
+              "id": "q1",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "ἀγορά (agora) comme nom de lieu",
                 "εἰς (eis) seul comme question",
                 "ὁδός (hodos) comme verbe"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formules servent à localiser un lieu en ville ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie ποῦ ἐστι (pou esti) ?",
+              "correctAnswers": [0],
               "explanation": "C'est la question « où est ? ».",
+              "id": "q2",
               "options": [
                 "où est ?",
                 "vers où ?",
                 "dans le temple",
                 "sur la route"
               ],
-              "correctAnswers": [0]
+              "question": "Que signifie ποῦ ἐστι (pou esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Pour demander où est l'agora, on peut dire : ποῦ ἐστι (pou esti) …",
+              "correctAnswers": [0],
               "explanation": "On ajoute le nom du lieu après la question.",
+              "id": "q3",
               "options": [
                 "ἡ ἀγορά (agora)",
                 "εἰς (eis) seul",
                 "ἐν (en) seul",
                 "ὁδός (hodos) comme interjection"
               ],
-              "correctAnswers": [0]
+              "question": "Pour demander où est l'agora, on peut dire : ποῦ ἐστι (pou esti) …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ποῦ (pou) correspond à…",
+              "correctAnswers": [0],
               "explanation": "Ποῦ = où (interrogatif).",
+              "id": "q4",
               "options": ["où", "vers", "dans", "est"],
-              "correctAnswers": [0]
+              "question": "ποῦ (pou) correspond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "ἐστι (esti) dans ποῦ ἐστι (pou esti) signifie…",
+              "correctAnswers": [0],
               "explanation": "ἐστι = « est » (3e personne du singulier).",
+              "id": "q5",
               "options": ["est", "va", "marche", "route"],
-              "correctAnswers": [0]
+              "question": "ἐστι (esti) dans ποῦ ἐστι (pou esti) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour demander où est le temple, le repère est…",
+              "correctAnswers": [0],
               "explanation": "Le temple est le ναός (naos).",
+              "id": "q6",
               "options": [
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ἐν (en) seul",
                 "ὁδός (hodos) comme question"
               ],
-              "correctAnswers": [0]
+              "question": "Pour demander où est le temple, le repère est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel lieu public demande-t-on souvent avec ποῦ ἐστι (pou esti) ?",
+              "correctAnswers": [0],
               "explanation": "L'ἀγορά (agora) est un repère central.",
+              "id": "q7",
               "options": [
                 "ἡ ἀγορά (agora)",
                 "la préposition εἰς (eis)",
                 "le mot « vers »",
                 "un cas du lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Quel lieu public demande-t-on souvent avec ποῦ ἐστι (pou esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Réponse simple : « L'agora est là » repose sur le nom…",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora) identifie le lieu.",
+              "id": "q8",
               "options": [
                 "ἀγορά (agora)",
                 "ποῦ (pou) seul",
                 "εἰς (eis) seul",
                 "ὁδός (hodos) comme particule"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse simple : « L'agora est là » repose sur le nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Demander son chemin, c'est surtout employer…",
+              "correctAnswers": [0],
               "explanation": "ποῦ ἐστι (pou esti) est la formule clé de l'unité.",
+              "id": "q9",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "uniquement εἰς (eis)",
                 "uniquement ἐν (en)",
                 "les cas locatifs avancés"
               ],
-              "correctAnswers": [0]
+              "question": "Demander son chemin, c'est surtout employer…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quelle transcription correspond à « où est » ?",
+              "correctAnswers": [0],
               "explanation": "pou esti transcrit ποῦ ἐστι.",
+              "id": "q10",
               "options": ["pou esti", "eis en", "hodos agora", "naos esti"],
-              "correctAnswers": [0]
+              "question": "Quelle transcription correspond à « où est » ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels noms peuvent suivre ποῦ ἐστι (pou esti) ?",
+              "correctAnswers": [0, 1],
               "explanation": "On localise l'agora, le temple ou la route.",
+              "id": "q1",
               "options": [
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ἐν (en) seuls"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels noms peuvent suivre ποῦ ἐστι (pou esti) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ποῦ ἐστι (pou esti) + ὁδός (hodos) demande…",
+              "correctAnswers": [0],
               "explanation": "Où est la route ?",
+              "id": "q2",
               "options": [
                 "où est la route ?",
                 "vers la route",
                 "dans la route",
                 "le temple"
               ],
-              "correctAnswers": [0]
+              "question": "ποῦ ἐστι (pou esti) + ὁδός (hodos) demande…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un étranger à Athènes cherche le marché : il demande ποῦ ἐστι (pou esti) l'…",
+              "correctAnswers": [0],
               "explanation": "Le marché est l'ἀγορά (agora).",
+              "id": "q3",
               "options": [
                 "ἀγορά (agora)",
                 "ναός (naos) obligatoirement",
                 "εἰς (eis)",
                 "ἐν (en)"
               ],
-              "correctAnswers": [0]
+              "question": "Un étranger à Athènes cherche le marché : il demande ποῦ ἐστι (pou esti) l'…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Après avoir demandé ποῦ ἐστι (pou esti), on peut indiquer la direction avec…",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) sert à dire « vers » le lieu.",
+              "id": "q4",
               "options": [
                 "εἰς (eis)",
                 "ποῦ (pou) encore",
                 "ὁδός (hodos) comme préposition",
                 "— impossible en grec"
               ],
-              "correctAnswers": [0]
+              "question": "Après avoir demandé ποῦ ἐστι (pou esti), on peut indiquer la direction avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le repère « temple » en grec est…",
+              "correctAnswers": [0],
               "explanation": "ναός (naos).",
+              "id": "q5",
               "options": [
                 "ναός (naos)",
                 "ἀγορά (agora)",
                 "ποῦ (pou)",
                 "εἰς (eis)"
               ],
-              "correctAnswers": [0]
+              "question": "Le repère « temple » en grec est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le repère « route » en grec est…",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q6",
               "options": [
                 "ὁδός (hodos)",
                 "ἐν (en)",
                 "ποῦ ἐστι (pou esti)",
                 "ἀγορά (agora)"
               ],
-              "correctAnswers": [0]
+              "question": "Le repère « route » en grec est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle question est correctement formulée en esprit 5e ?",
+              "correctAnswers": [0],
               "explanation": "Où est l'agora ? = ποῦ ἐστι (pou esti) … ἀγορά (agora).",
+              "id": "q7",
               "options": [
                 "Où est l'agora ?",
                 "Vers est l'agora ?",
                 "Dans est le temple ?",
                 "Route est où ?"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle question est correctement formulée en esprit 5e ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ποῦ ἐστι (pou esti) ne signifie pas…",
+              "correctAnswers": [0],
               "explanation": "Ce n'est pas « vers » ni « dans ».",
+              "id": "q8",
               "options": [
                 "vers le temple",
                 "où est",
                 "où se trouve",
                 "question de localisation"
               ],
-              "correctAnswers": [0]
+              "question": "ποῦ ἐστι (pou esti) ne signifie pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour réorienter quelqu'un, on combine souvent ποῦ ἐστι (pou esti) et le nom…",
+              "correctAnswers": [0],
               "explanation": "Les noms de lieux servent de repères.",
+              "id": "q9",
               "options": [
                 "d'un lieu (agora, naos, hodos)",
                 "d'une préposition seule",
                 "d'un cas du lycée",
                 "d'un verbe français"
               ],
-              "correctAnswers": [0]
+              "question": "Pour réorienter quelqu'un, on combine souvent ποῦ ἐστι (pou esti) et le nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "La syllabe « pou » appartient à…",
+              "correctAnswers": [0],
               "explanation": "ποῦ (pou) dans ποῦ ἐστι (pou esti).",
+              "id": "q10",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "εἰς (eis)",
                 "ἐν (en)",
                 "ὁδός (hodos)"
               ],
-              "correctAnswers": [0]
+              "question": "La syllabe « pou » appartient à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels repères urbains aide-t-on à trouver avec ποῦ ἐστι (pou esti) ?",
+              "correctAnswers": [0, 1],
               "explanation": "ἀγορά et ναός sont des monuments repères.",
+              "id": "q1",
               "options": [
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ἐν (en) comme question"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels repères urbains aide-t-on à trouver avec ποῦ ἐστι (pou esti) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction de « Où est le temple ? » en structure 5e :…",
+              "correctAnswers": [0],
               "explanation": "On utilise ποῦ ἐστι (pou esti) + ναός (naos).",
+              "id": "q2",
               "options": [
                 "ποῦ ἐστι (pou esti) … ναός (naos)",
                 "εἰς (eis) … ναός (naos) seulement",
                 "ἐν (en) … ναός (naos) seulement",
                 "ὁδός (hodos) … ποῦ (pou)"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction de « Où est le temple ? » en structure 5e :…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quel mot interrogatif commence ποῦ ἐστι (pou esti) ?",
+              "correctAnswers": [0],
               "explanation": "ποῦ (pou) = où.",
+              "id": "q3",
               "options": ["ποῦ (pou)", "εἰς (eis)", "ἐν (en)", "ὁδός (hodos)"],
-              "correctAnswers": [0]
+              "question": "Quel mot interrogatif commence ποῦ ἐστι (pou esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "On ne demande pas son chemin avec…",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) indique une direction, ce n'est pas la formule « où est ».",
+              "id": "q4",
               "options": [
                 "εἰς (eis) seul comme « où est ? »",
                 "ποῦ ἐστι (pou esti)",
                 "un nom de lieu",
                 "des repères connus"
               ],
-              "correctAnswers": [0]
+              "question": "On ne demande pas son chemin avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "L'ἀγορά (agora) est un bon repère parce que…",
+              "correctAnswers": [0],
               "explanation": "C'est un lieu connu au centre de la vie civique.",
+              "id": "q5",
               "options": [
                 "c'est un lieu central connu",
                 "c'est une préposition",
                 "c'est « vers »",
                 "c'est un cas du lycée"
               ],
-              "correctAnswers": [0]
+              "question": "L'ἀγορά (agora) est un bon repère parce que…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le ναός (naos) sert de repère pour…",
+              "correctAnswers": [0],
               "explanation": "On demande où est le temple.",
+              "id": "q6",
               "options": [
                 "localiser un sanctuaire",
                 "remplacer ποῦ (pou)",
                 "signifier « dans »",
                 "nommer la route uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "Le ναός (naos) sert de repère pour…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ὁδός (hodos) comme repère permet de demander…",
+              "correctAnswers": [0],
               "explanation": "Où est la route / le chemin ?",
+              "id": "q7",
               "options": [
                 "où est le chemin",
                 "vers le chemin sans question",
                 "dans le chemin",
                 "est le chemin sans ποῦ"
               ],
-              "correctAnswers": [0]
+              "question": "ὁδός (hodos) comme repère permet de demander…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Dans ποῦ ἐστι (pou esti), l'ordre des idées est…",
+              "correctAnswers": [0],
               "explanation": "Où + est (ἐστι).",
+              "id": "q8",
               "options": [
                 "où + est",
                 "est + vers",
                 "dans + où",
                 "route + temple"
               ],
-              "correctAnswers": [0]
+              "question": "Dans ποῦ ἐστι (pou esti), l'ordre des idées est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour aider un voyageur, on lui indique d'abord … puis la direction.",
+              "correctAnswers": [0],
               "explanation": "On répond où se trouve le lieu, souvent avec εἰς (eis) ensuite.",
+              "id": "q9",
               "options": [
                 "où est le lieu (ποῦ ἐστι / réponse)",
                 "uniquement ἐν (en)",
                 "un cas locatif",
                 "rien"
               ],
-              "correctAnswers": [0]
+              "question": "Pour aider un voyageur, on lui indique d'abord … puis la direction.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription « pou » = … en grec",
+              "correctAnswers": [0],
               "explanation": "ποῦ (pou).",
+              "id": "q10",
               "options": ["ποῦ (pou)", "εἰς (eis)", "ἐν (en)", "ἀγορά (agora)"],
-              "correctAnswers": [0]
+              "question": "Transcription « pou » = … en grec",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions appartiennent à l'unité « Demander son chemin » ?",
+              "correctAnswers": [0, 1],
               "explanation": "ποῦ ἐστι et les noms de repères ἀγορά, ναός, ὁδός.",
+              "id": "q1",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "ἀγορά (agora)",
                 "εἰς (eis) comme unique question",
                 "ἐν (en) comme unique question"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles expressions appartiennent à l'unité « Demander son chemin » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Où est la route ? » met en jeu le nom…",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q2",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ποῦ (pou) seul sans ἐστι",
                 "ναός (naos) obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "« Où est la route ? » met en jeu le nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse possible après ποῦ ἐστι (pou esti) : le lieu est … l'agora (idée de position).",
+              "correctAnswers": [0],
               "explanation": "On peut répondre avec ἐν (en) pour « dans / à ».",
+              "id": "q3",
               "options": [
                 "ἐν (en) + ἀγορά (agora)",
                 "εἰς (eis) pour « est là » sans mouvement",
                 "ποῦ (pou) seul",
                 "ὁδός (hodos) comme verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse possible après ποῦ ἐστι (pou esti) : le lieu est … l'agora (idée de position).",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour indiquer « allez vers le temple », on emploie plutôt…",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) + ναός (naos).",
+              "id": "q4",
               "options": [
                 "εἰς (eis) + ναός (naos)",
                 "ποῦ ἐστι (pou esti) seul",
                 "ἐν (en) pour « allez vers »",
                 "ὁδός (hodos) comme impératif"
               ],
-              "correctAnswers": [0]
+              "question": "Pour indiquer « allez vers le temple », on emploie plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel triplet résume le chapitre entier (u1+u2) ?",
+              "correctAnswers": [0],
               "explanation": "Vocabulaire de lieux, prépositions, question où est.",
+              "id": "q5",
               "options": [
                 "ὁδός, ἀγορά, ναός, εἰς, ἐν, ποῦ ἐστι",
                 "cas locatifs du lycée",
                 "6e recopiée",
                 "aucun grec"
               ],
-              "correctAnswers": [0]
+              "question": "Quel triplet résume le chapitre entier (u1+u2) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Demander ποῦ ἐστι (pou esti) l'ἀγορά (agora), c'est chercher…",
+              "correctAnswers": [0],
               "explanation": "La place du marché.",
+              "id": "q6",
               "options": [
                 "la place du marché",
                 "une préposition",
                 "la route comme verbe",
                 "un cas grammatical avancé"
               ],
-              "correctAnswers": [0]
+              "question": "Demander ποῦ ἐστι (pou esti) l'ἀγορά (agora), c'est chercher…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Demander ποῦ ἐστι (pou esti) le ναός (naos), c'est chercher…",
+              "correctAnswers": [0],
               "explanation": "Le temple.",
+              "id": "q7",
               "options": [
                 "le temple",
                 "le marché uniquement",
                 "εἰς (eis)",
                 "ἐν (en) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Demander ποῦ ἐστι (pou esti) le ναός (naos), c'est chercher…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle option mélange question et repère correctement ?",
+              "correctAnswers": [0],
               "explanation": "ποῦ ἐστι + nom de lieu.",
+              "id": "q8",
               "options": [
                 "ποῦ ἐστι (pou esti) + ἀγορά (agora)",
                 "εἰς (eis) + ποῦ (pou)",
                 "ἐν (en) + esti seul",
                 "naos + eis sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle option mélange question et repère correctement ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le mot grec pour « place du marché » aide à répondre à…",
+              "correctAnswers": [0],
               "explanation": "On identifie l'ἀγορά (agora).",
+              "id": "q9",
               "options": [
                 "ποῦ ἐστι (pou esti) concernant le marché",
                 "εἰς (eis) comme question",
                 "ὁδός (hodos) comme interrogatif",
                 "cas du lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Le mot grec pour « place du marché » aide à répondre à…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "esti se prononce et correspond à…",
+              "correctAnswers": [0],
               "explanation": "ἐστι = est.",
+              "id": "q10",
               "options": ["est", "où", "vers", "dans"],
-              "correctAnswers": [0]
+              "question": "esti se prononce et correspond à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots peuvent compléter « ποῦ ἐστι (pou esti) … ? »",
+              "correctAnswers": [0, 1],
               "explanation": "ὁδός, ἀγορά, ναός sont des noms de lieux.",
+              "id": "q1",
               "options": [
                 "ὁδός (hodos)",
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ποῦ (pou) encore"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots peuvent compléter « ποῦ ἐστι (pou esti) … ? »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un passant indique : « Le temple, c'est par là » — le repère nommé est…",
+              "correctAnswers": [0],
               "explanation": "ναός (naos).",
+              "id": "q2",
               "options": [
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ποῦ (pou) seul",
                 "ἐν (en) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Un passant indique : « Le temple, c'est par là » — le repère nommé est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Scène : perdre l'agora — question adaptée…",
+              "correctAnswers": [0],
               "explanation": "ποῦ ἐστι (pou esti) … ἀγορά (agora).",
+              "id": "q3",
               "options": [
                 "Où est l'agora ?",
                 "Vers est l'agora ?",
                 "Dans est agora ?",
                 "Route agora est ?"
               ],
-              "correctAnswers": [0]
+              "question": "Scène : perdre l'agora — question adaptée…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Scène : trouver la route — on peut demander ποῦ ἐστι (pou esti) …",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q4",
               "options": [
                 "ὁδός (hodos)",
                 "εἰς (eis) seul",
                 "ἐν (en) comme interrogatif",
                 "ναός (naos) obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Scène : trouver la route — on peut demander ποῦ ἐστι (pou esti) …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La formule ποῦ ἐστι (pou esti) contient combien de mots grecs usuels en 5e ?",
+              "correctAnswers": [0],
               "explanation": "Deux : ποῦ et ἐστι.",
+              "id": "q5",
               "options": ["deux", "quatre", "aucun", "six"],
-              "correctAnswers": [0]
+              "question": "La formule ποῦ ἐστι (pou esti) contient combien de mots grecs usuels en 5e ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quelle préposition aide à DONNER un chemin après la localisation ?",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) pour « vers ».",
+              "id": "q6",
               "options": [
                 "εἰς (eis)",
                 "ποῦ (pou)",
                 "ἀγορά (agora) seule",
                 "ὁδός (hodos) comme particule interrogative"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle préposition aide à DONNER un chemin après la localisation ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle préposition décrit où l'on EST quand on a trouvé le lieu ?",
+              "correctAnswers": [0],
               "explanation": "ἐν (en) pour « dans / à ».",
+              "id": "q7",
               "options": [
                 "ἐν (en)",
                 "εἰς (eis) pour position",
                 "ποῦ (pou)",
                 "ναός (naos)"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle préposition décrit où l'on EST quand on a trouvé le lieu ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Repère : ἀγορά (agora) — transcription…",
+              "correctAnswers": [0],
               "explanation": "agora.",
+              "id": "q8",
               "options": ["agora", "pou esti", "hodos", "eis"],
-              "correctAnswers": [0]
+              "question": "Repère : ἀγορά (agora) — transcription…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Repère : ναός (naos) — transcription…",
+              "correctAnswers": [0],
               "explanation": "naos.",
+              "id": "q9",
               "options": ["naos", "en", "pou", "agora"],
-              "correctAnswers": [0]
+              "question": "Repère : ναός (naos) — transcription…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Repère : ὁδός (hodos) — transcription…",
+              "correctAnswers": [0],
               "explanation": "hodos.",
+              "id": "q10",
               "options": ["hodos", "esti", "pou esti", "eis"],
-              "correctAnswers": [0]
+              "question": "Repère : ὁδός (hodos) — transcription…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles paires question / lieu sont cohérentes ?",
+              "correctAnswers": [0, 1],
               "explanation": "On demande où est l'agora ou le temple.",
+              "id": "q1",
               "options": [
                 "ποῦ ἐστι (pou esti) — ἀγορά (agora)",
                 "ποῦ ἐστι (pou esti) — ναός (naos)",
                 "εἰς (eis) — « où est »",
                 "ἐν (en) — « où est » seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles paires question / lieu sont cohérentes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Pour ne pas confondre u1 et u2 : u2 insiste sur…",
+              "correctAnswers": [0],
               "explanation": "La formule ποῦ ἐστι (pou esti).",
+              "id": "q2",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "uniquement ὁδός (hodos)",
                 "cas du lycée",
                 "alphabet seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pour ne pas confondre u1 et u2 : u2 insiste sur…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quel mot N'est PAS dans ποῦ ἐστι (pou esti) ?",
+              "correctAnswers": [0],
               "explanation": "ἀγορά n'est pas dans la formule, c'est un repère séparé.",
+              "id": "q3",
               "options": [
                 "ἀγορά (agora)",
                 "ποῦ (pou)",
                 "ἐστι (esti)",
                 "— ποῦ et ἐστι sont dans la formule"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot N'est PAS dans ποῦ ἐστι (pou esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quel repère correspond au sanctuaire ?",
+              "correctAnswers": [0],
               "explanation": "ναός (naos).",
+              "id": "q4",
               "options": [
                 "ναός (naos)",
                 "ἀγορά (agora)",
                 "εἰς (eis)",
                 "ποῦ (pou)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel repère correspond au sanctuaire ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel repère correspond au chemin urbain ?",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q5",
               "options": [
                 "ὁδός (hodos)",
                 "ναός (naos)",
                 "ποῦ ἐστι (pou esti)",
                 "εἰς (eis)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel repère correspond au chemin urbain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Après « ποῦ ἐστι (pou esti) ; », une aide peut répondre « … τὸν ναόν (naos) » (le temple).",
+              "correctAnswers": [0],
               "explanation": "Le repère temple est le ναός (naos).",
+              "id": "q6",
               "options": [
                 "ναός (naos)",
                 "εἰς (eis) seul",
                 "ἐν (en) sans nom",
                 "ποῦ (pou) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Après « ποῦ ἐστι (pou esti) ; », une aide peut répondre « … τὸν ναόν (naos) » (le temple).",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "L'expression « pou esti » sans grec désigne…",
+              "correctAnswers": [0],
               "explanation": "La transcription de ποῦ ἐστι.",
+              "id": "q7",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "εἰς (eis)",
                 "ὁδός (hodos)",
                 "ἀγορά (agora)"
               ],
-              "correctAnswers": [0]
+              "question": "L'expression « pou esti » sans grec désigne…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Demander son chemin exclut en 5e…",
+              "correctAnswers": [0],
               "explanation": "Pas les cas de lieu du lycée à ce stade.",
+              "id": "q8",
               "options": [
                 "les cas locatifs du lycée",
                 "ποῦ ἐστι (pou esti)",
                 "ἀγορά (agora)",
                 "ναός (naos)"
               ],
-              "correctAnswers": [0]
+              "question": "Demander son chemin exclut en 5e…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Si l'agora est loin, on combine repère … et direction …",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora) et εἰς (eis) pour indiquer vers où aller.",
+              "id": "q9",
               "options": [
                 "ἀγορά (agora) ; εἰς (eis)",
                 "εἰς (eis) ; ποῦ (pou) comme réponse unique",
                 "ἐν (en) ; ποῦ (pou) comme direction",
                 "ὁδός (hodos) ; ναός (naos) seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Si l'agora est loin, on combine repère … et direction …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "La question « où est » en grec antique commence par…",
+              "correctAnswers": [0],
               "explanation": "ποῦ (pou).",
+              "id": "q10",
               "options": ["ποῦ (pou)", "εἰς (eis)", "ἐν (en)", "ὁδός (hodos)"],
-              "correctAnswers": [0]
+              "question": "La question « où est » en grec antique commence par…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments d'une scène « perdus en ville » sont au programme ?",
+              "correctAnswers": [0, 1],
               "explanation": "ποῦ ἐστι, repères ἀγορά/ναός/ὁδός, puis εἰς/ἐν pour orienter.",
+              "id": "q1",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "ἀγορά (agora) ou ναός (naos)",
                 "cas locatif lycée",
                 "verbe latin"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels éléments d'une scène « perdus en ville » sont au programme ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Quelle réponse oriente vers le marché ?",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) + ἀγορά (agora).",
+              "id": "q2",
               "options": [
                 "εἰς (eis) + ἀγορά (agora)",
                 "ποῦ ἐστι (pou esti) seul",
                 "ἐν (en) pour « allez vers »",
                 "ὁδός (hodos) comme adverbe français"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle réponse oriente vers le marché ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle réponse indique que le marché est ici (position) ?",
+              "correctAnswers": [0],
               "explanation": "ἐν (en) + ἀγορά (agora).",
+              "id": "q3",
               "options": [
                 "ἐν (en) + ἀγορά (agora)",
                 "εἰς (eis) pour « est ici » sans mouvement",
                 "ποῦ (pou)",
                 "ναός (naos) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle réponse indique que le marché est ici (position) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le voyageur demande ποῦ ἐστι (pou esti) : il veut savoir…",
+              "correctAnswers": [0],
               "explanation": "La localisation d'un lieu.",
+              "id": "q4",
               "options": [
                 "où se trouve un lieu",
                 "comment conjuguer ἐστι",
                 "un cas du lycée",
                 "l'alphabet seul"
               ],
-              "correctAnswers": [0]
+              "question": "Le voyageur demande ποῦ ἐστι (pou esti) : il veut savoir…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "ὁδός (hodos) dans une question de chemin sert à…",
+              "correctAnswers": [0],
               "explanation": "Repérer la route.",
+              "id": "q5",
               "options": [
                 "nommer la route",
                 "remplacer ποῦ (pou)",
                 "signifier « est »",
                 "être une préposition"
               ],
-              "correctAnswers": [0]
+              "question": "ὁδός (hodos) dans une question de chemin sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "ναός (naos) dans une question sert à…",
+              "correctAnswers": [0],
               "explanation": "Repérer le temple.",
+              "id": "q6",
               "options": [
                 "nommer le temple",
                 "signifier « où »",
                 "être ἐστι",
                 "être εἰς (eis)"
               ],
-              "correctAnswers": [0]
+              "question": "ναός (naos) dans une question sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ἀγορά (agora) dans une question sert à…",
+              "correctAnswers": [0],
               "explanation": "Repérer l'agora.",
+              "id": "q7",
               "options": [
                 "nommer l'agora",
                 "signifier « vers »",
                 "remplacer ἐν (en)",
                 "être ποῦ (pou)"
               ],
-              "correctAnswers": [0]
+              "question": "ἀγορά (agora) dans une question sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "En français, ποῦ ἐστι (pou esti) se dit le plus naturellement…",
+              "correctAnswers": [0],
               "explanation": "Où est … ?",
+              "id": "q8",
               "options": [
                 "Où est … ?",
                 "Vers est … ?",
                 "Dans est … ?",
                 "Route est … ?"
               ],
-              "correctAnswers": [0]
+              "question": "En français, ποῦ ἐστι (pou esti) se dit le plus naturellement…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle combinaison aide quelqu'un qui cherche le temple ?",
+              "correctAnswers": [0],
               "explanation": "Question ποῦ ἐστι + repère ναός, réponse avec εἰς ou ἐn selon le cas.",
+              "id": "q9",
               "options": [
                 "ποῦ ἐστι (pou esti) + ναός (naos)",
                 "εἰς (eis) seul comme question « où »",
                 "ὁδός (hodos) seul comme question « où »",
                 "cas du lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle combinaison aide quelqu'un qui cherche le temple ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le chapitre « Voyage et ville » lie déplacement (u1) et…",
+              "correctAnswers": [0],
               "explanation": "Demander son chemin avec ποῦ ἐστι en u2.",
+              "id": "q10",
               "options": [
                 "demander son chemin (u2)",
                 "cas locatifs avancés",
                 "6e identique",
                 "sans repères"
               ],
-              "correctAnswers": [0]
+              "question": "Le chapitre « Voyage et ville » lie déplacement (u1) et…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots grecs d'un dialogue de rue peut-on entendre ?",
+              "correctAnswers": [0, 1],
               "explanation": "ποῦ ἐστι, ἀγορά, ναός, ὁδός, εἰς, ἐν.",
+              "id": "q1",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "ἀγορά (agora)",
                 "cas du lycée obligatoire",
                 "latin"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots grecs d'un dialogue de rue peut-on entendre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Erreur : utiliser εἰς (eis) pour poser « où est ? » — il faut…",
+              "correctAnswers": [0],
               "explanation": "ποῦ ἐστι (pou esti) pour interroger la position.",
+              "id": "q2",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "ἐν (en) seul",
                 "ὁδός (hodos) seul",
                 "ναός (naos) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur : utiliser εἰς (eis) pour poser « où est ? » — il faut…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Vrai : après avoir localisé, on peut dire « va εἰς (eis) … »",
+              "correctAnswers": [0],
               "explanation": "εἰς indique la direction à suivre.",
+              "id": "q3",
               "options": [
                 "vrai",
                 "faux",
                 "impossible en grec",
                 "réservé au lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Vrai : après avoir localisé, on peut dire « va εἰς (eis) … »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Vrai : ποῦ (pou) et ἐστι (esti) forment une question de lieu.",
+              "correctAnswers": [0],
               "explanation": "ποῦ ἐστι = où est.",
+              "id": "q4",
               "options": [
                 "vrai",
                 "faux",
                 "esti signifie route",
                 "pou signifie vers"
               ],
-              "correctAnswers": [0]
+              "question": "Vrai : ποῦ (pou) et ἐστι (esti) forment une question de lieu.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel repère est une « place » plutôt qu'un édifice religieux ?",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora).",
+              "id": "q5",
               "options": [
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ποῦ (pou)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel repère est une « place » plutôt qu'un édifice religieux ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel repère est un édifice religieux ?",
+              "correctAnswers": [0],
               "explanation": "ναός (naos).",
+              "id": "q6",
               "options": [
                 "ναός (naos)",
                 "ὁδός (hodos)",
                 "εἰς (eis)",
                 "ποῦ (pou)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel repère est un édifice religieux ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel repère est un tracé pour marcher ?",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q7",
               "options": [
                 "ὁδός (hodos)",
                 "ἀγορά (agora)",
                 "ἐν (en)",
                 "ποῦ ἐστι (pou esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel repère est un tracé pour marcher ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mini-dialogue : « — ποῦ ἐστι (pou esti) … ; — … εἰς (eis) … » montre…",
+              "correctAnswers": [0],
               "explanation": "Question de lieu puis indication de direction.",
+              "id": "q8",
               "options": [
                 "question puis direction",
                 "cas du lycée",
                 "recopie 6e",
                 "sans grec"
               ],
-              "correctAnswers": [0]
+              "question": "Mini-dialogue : « — ποῦ ἐστι (pou esti) … ; — … εἰς (eis) … » montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mini-dialogue : « — … ; — ἐν (en) … ἀγορά (agora) » montre…",
+              "correctAnswers": [0],
               "explanation": "Réponse de position : dans / à l'agora.",
+              "id": "q9",
               "options": [
                 "réponse de position",
                 "question « vers »",
                 "nom de route seul",
                 "cas locatif lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Mini-dialogue : « — … ; — ἐν (en) … ἀγορά (agora) » montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif u2 : savoir demander … avec ποῦ ἐστι (pou esti).",
+              "correctAnswers": [0],
               "explanation": "Où se trouvent les repères de la cité.",
+              "id": "q10",
               "options": [
                 "où sont les lieux",
                 "uniquement conjuguer",
                 "les cas du lycée",
                 "copier la 6e"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif u2 : savoir demander … avec ποῦ ἐστι (pou esti).",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions en français correspondent au programme u2 ?",
+              "correctAnswers": [0, 1],
               "explanation": "Où est l'agora / le temple ?",
+              "id": "q1",
               "options": [
                 "Où est l'agora ?",
                 "Où est le temple ?",
                 "Où est vers ?",
                 "Où est dans ?"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles questions en français correspondent au programme u2 ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ποῦ ἐστι (pou esti) + repère : le repère peut être…",
+              "correctAnswers": [0],
               "explanation": "ὁδός, ἀγορά ou ναός.",
+              "id": "q2",
               "options": [
                 "ὁδός (hodos), ἀγορά (agora) ou ναός (naos)",
                 "εἰς (eis) seul",
                 "ἐν (en) seul",
                 "un cas du lycée"
               ],
-              "correctAnswers": [0]
+              "question": "ποῦ ἐστι (pou esti) + repère : le repère peut être…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle traduction de repère est fausse ?",
+              "correctAnswers": [0],
               "explanation": "εἰς n'est pas « agora ».",
+              "id": "q3",
               "options": [
                 "εἰς (eis) = agora",
                 "ἀγορά (agora) = marché",
                 "ναός (naos) = temple",
                 "ὁδός (hodos) = route"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle traduction de repère est fausse ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle traduction de formule est vraie ?",
+              "correctAnswers": [0],
               "explanation": "ποῦ ἐστι = où est.",
+              "id": "q4",
               "options": [
                 "ποῦ ἐστι (pou esti) = où est",
                 "εἰς (eis) = où est",
                 "ἐν (en) = où est",
                 "ὁδός (hodos) = où est"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle traduction de formule est vraie ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour retrouver un ami à l'agora, question utile…",
+              "correctAnswers": [0],
               "explanation": "Où est l'agora ?",
+              "id": "q5",
               "options": [
                 "ποῦ ἐστι (pou esti) … ἀγορά (agora)",
                 "εἰς (eis) … ἀγορά (agora) comme question « où »",
                 "ἐν (en) … ἀγορά (agora) comme question « où »",
                 "ὁδός (hodos) sans ποῦ"
               ],
-              "correctAnswers": [0]
+              "question": "Pour retrouver un ami à l'agora, question utile…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour visiter le temple, question utile…",
+              "correctAnswers": [0],
               "explanation": "Où est le temple ?",
+              "id": "q6",
               "options": [
                 "ποῦ ἐστι (pou esti) … ναός (naos)",
                 "ποῦ (pou) sans ἐστι obligatoirement en 5e",
                 "εἰς (eis) comme « où est »",
                 "cas du lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Pour visiter le temple, question utile…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Indiquer « la route est ici » repose sur le nom…",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q7",
               "options": [
                 "ὁδός (hodos)",
                 "ποῦ (pou)",
                 "εἰς (eis) seul",
                 "ἀγορά (agora) obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Indiquer « la route est ici » repose sur le nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "En u2, les prépositions εἰς (eis) et ἐν (en) servent surtout à…",
+              "correctAnswers": [0],
               "explanation": "Répondre : vers / dans après la question.",
+              "id": "q8",
               "options": [
                 "répondre et orienter",
                 "poser « où est »",
                 "remplacer ποῦ (pou)",
                 "cas du lycée"
               ],
-              "correctAnswers": [0]
+              "question": "En u2, les prépositions εἰς (eis) et ἐν (en) servent surtout à…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le vocabulaire 5e du chapitre inclut…",
+              "correctAnswers": [0],
               "explanation": "Les six items du programme : hodos, agora, naos, pou esti, eis, en.",
+              "id": "q9",
               "options": [
                 "ὁδός, ἀγορά, ναός, ποῦ ἐστι, εἰς, ἐν",
                 "cas locatifs seuls",
                 "6e recopiée",
                 "aucun mot grec"
               ],
-              "correctAnswers": [0]
+              "question": "Le vocabulaire 5e du chapitre inclut…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription complète de « où est » en grec de ce chapitre :…",
+              "correctAnswers": [0],
               "explanation": "pou esti.",
+              "id": "q10",
               "options": ["pou esti", "eis en", "hodos naos", "agora esti"],
-              "correctAnswers": [0]
+              "question": "Transcription complète de « où est » en grec de ce chapitre :…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bilan u2 : quelles formules et repères retenir ?",
+              "correctAnswers": [0, 1],
               "explanation": "ποῦ ἐστι avec ἀγορά, ναός, ὁδός.",
+              "id": "q1",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "ἀγορά (agora)",
                 "εἰς (eis) comme question « où est »",
                 "ἐν (en) comme question « où est »"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Bilan u2 : quelles formules et repères retenir ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Bilan chapitre : « où est » = …",
+              "correctAnswers": [0],
               "explanation": "ποῦ ἐστι (pou esti).",
+              "id": "q2",
               "options": [
                 "ποῦ ἐστι (pou esti)",
                 "εἰς (eis)",
                 "ἐν (en)",
                 "ὁδός (hodos)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan chapitre : « où est » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Bilan : repère marché = …",
+              "correctAnswers": [0],
               "explanation": "ἀγορά (agora).",
+              "id": "q3",
               "options": [
                 "ἀγορά (agora)",
                 "ναός (naos)",
                 "εἰς (eis)",
                 "ποῦ (pou)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : repère marché = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Bilan : repère temple = …",
+              "correctAnswers": [0],
               "explanation": "ναός (naos).",
+              "id": "q4",
               "options": [
                 "ναός (naos)",
                 "ὁδός (hodos)",
                 "ἐν (en)",
                 "ποῦ ἐστι (pou esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : repère temple = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Bilan : repère route = …",
+              "correctAnswers": [0],
               "explanation": "ὁδός (hodos).",
+              "id": "q5",
               "options": [
                 "ὁδός (hodos)",
                 "ἀγορά (agora)",
                 "εἰς (eis)",
                 "ποῦ (pou)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : repère route = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Bilan : orienter « vers » = …",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis).",
+              "id": "q6",
               "options": ["εἰς (eis)", "ἐν (en)", "ποῦ (pou)", "ἀγορά (agora)"],
-              "correctAnswers": [0]
+              "question": "Bilan : orienter « vers » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Bilan : dire « dans / à » = …",
+              "correctAnswers": [0],
               "explanation": "ἐν (en).",
+              "id": "q7",
               "options": [
                 "ἐν (en)",
                 "εἰς (eis)",
                 "ναός (naos)",
                 "ποῦ ἐστι (pou esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : dire « dans / à » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Scène finale : touriste perdu — première phrase grecque 5e :…",
+              "correctAnswers": [0],
               "explanation": "ποῦ ἐστι (pou esti) + nom du lieu.",
+              "id": "q8",
               "options": [
                 "ποῦ ἐστι (pou esti) + repère",
                 "cas locatif",
                 "6e recopiée",
                 "sans grec"
               ],
-              "correctAnswers": [0]
+              "question": "Scène finale : touriste perdu — première phrase grecque 5e :…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Scène finale : citoyen répond — peut ajouter … pour la direction.",
+              "correctAnswers": [0],
               "explanation": "εἰς (eis) + lieu.",
+              "id": "q9",
               "options": [
                 "εἰς (eis) + lieu",
                 "ποῦ (pou) seul",
                 "ὁδός (hodos) comme verbe « est »",
                 "latin"
               ],
-              "correctAnswers": [0]
+              "question": "Scène finale : citoyen répond — peut ajouter … pour la direction.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Ce chapitre 5e évite volontairement…",
+              "correctAnswers": [0],
               "explanation": "Les cas de lieu du lycée ne sont pas au programme ici.",
+              "id": "q10",
               "options": [
                 "les cas locatifs du lycée",
                 "ποῦ ἐστι (pou esti)",
                 "ὁδός (hodos)",
                 "ἀγορά (agora)"
               ],
-              "correctAnswers": [0]
+              "question": "Ce chapitre 5e évite volontairement…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Demander son chemin"
     }
-  ]
+  ],
+  "year": "5e"
 }

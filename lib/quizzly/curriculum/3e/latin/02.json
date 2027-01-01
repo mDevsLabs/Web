@@ -1,2743 +1,2259 @@
 {
+  "flashcards": [
+    {
+      "answer": "pater / mater",
+      "hint": "Pater et mater ; magister = maître, servus = esclave.",
+      "id": "3e-latin-02-fc-1",
+      "question": "Quels mots désignent père et mère ?"
+    },
+    {
+      "answer": "filia / soror",
+      "hint": "Filia, soror.",
+      "id": "3e-latin-02-fc-2",
+      "question": "Mots féminins :"
+    },
+    {
+      "answer": "ludus / discipulus",
+      "hint": "Ludus, discipulus.",
+      "id": "3e-latin-02-fc-3",
+      "question": "Vocabulaire école :"
+    },
+    {
+      "answer": "scribit / legunt",
+      "hint": "Scribit, legunt présent ; autres passés.",
+      "id": "3e-latin-02-fc-4",
+      "question": "Formes au présent :"
+    }
+  ],
   "id": "3e-latin-02",
-  "year": "3e",
-  "subject": "latin",
-  "title": "Le quotidien",
   "order": 2,
+  "subject": "latin",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Famille, école et loisirs » et « Décrire et raconter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Famille, école et loisirs",
+      "Unité 2 — Décrire et raconter",
+      "Pater et mater ; magister = maître, servus = esclave.",
+      "Filia, soror.",
+      "Ludus, discipulus."
+    ],
+    "summary": "Synthèse de Latin (3e) sur « Le quotidien » : Famille, école et loisirs et Décrire et raconter.",
+    "title": "Le quotidien"
+  },
+  "title": "Le quotidien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Famille, école et loisirs",
       "quizzes": [
         {
           "id": "q01",
-          "title": "La domus et la famille",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Pater et mater ; magister = maître, servus = esclave.",
               "id": "q1",
+              "options": ["pater", "magister", "mater", "servus"],
               "question": "Quels mots désignent père et mère ?",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "pater" },
-                { "id": "b", "text": "magister" },
-                { "id": "c", "text": "mater" },
-                { "id": "d", "text": "servus" }
-              ],
-              "correctAnswers": ["a", "c"],
-              "explanation": "Pater et mater ; magister = maître, servus = esclave."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Frater = frère.",
               "id": "q2",
+              "options": ["soror", "frater", "filius", "avus"],
               "question": "Frère en latin :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "soror" },
-                { "id": "b", "text": "frater" },
-                { "id": "c", "text": "filius" },
-                { "id": "d", "text": "avus" }
-              ],
-              "correctAnswers": ["b"],
-              "explanation": "Frater = frère."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Autorité sur la domus.",
               "id": "q3",
+              "options": [
+                "le chef de la famille",
+                "un gladiateur",
+                "un esclave",
+                "un prêtre grec"
+              ],
               "question": "Le paterfamilias est",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "le chef de la famille" },
-                { "id": "b", "text": "un gladiateur" },
-                { "id": "c", "text": "un esclave" },
-                { "id": "d", "text": "un prêtre grec" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Autorité sur la domus."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Ludit = joue.",
               "id": "q4",
+              "options": ["lit", "joue", "mange", "combat"],
               "question": "Filius cum sorore ludit :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "lit" },
-                { "id": "b", "text": "joue" },
-                { "id": "c", "text": "mange" },
-                { "id": "d", "text": "combat" }
-              ],
-              "correctAnswers": ["b"],
-              "explanation": "Ludit = joue."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Domus = maison.",
               "id": "q5",
+              "options": ["ludus", "domus", "via", "pontus"],
               "question": "Maison / foyer :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ludus" },
-                { "id": "b", "text": "domus" },
-                { "id": "c", "text": "via" },
-                { "id": "d", "text": "pontus" }
-              ],
-              "correctAnswers": ["b"],
-              "explanation": "Domus = maison."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin nominatif.",
               "id": "q6",
+              "options": [
+                "mater",
+                "verbe",
+                "toujours neutre",
+                "accusatif seul"
+              ],
               "question": "Mater bona : bona s'accorde avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "mater" },
-                { "id": "b", "text": "verbe" },
-                { "id": "c", "text": "toujours neutre" },
-                { "id": "d", "text": "accusatif seul" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Féminin nominatif."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e pers. sg. amat.",
               "id": "q7",
+              "options": ["amat", "amant", "amavi", "amem"],
               "question": "1re conj. présent : amo, amas,",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "amat" },
-                { "id": "b", "text": "amant" },
-                { "id": "c", "text": "amavi" },
-                { "id": "d", "text": "amem" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "3e pers. sg. amat."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avia + vetusta (fém.).",
               "id": "q8",
+              "options": [
+                "grand-mère vieille",
+                "grand-père jeune",
+                "mère belle",
+                "sœur grande"
+              ],
               "question": "Avia vetusta :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "grand-mère vieille" },
-                { "id": "b", "text": "grand-père jeune" },
-                { "id": "c", "text": "mère belle" },
-                { "id": "d", "text": "sœur grande" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Avia + vetusta (fém.)."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Culina = cuisine.",
               "id": "q9",
+              "options": ["cuisine", "école", "temple", "mer"],
               "question": "Servi in culina laborant : lieu",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "cuisine" },
-                { "id": "b", "text": "école" },
-                { "id": "c", "text": "temple" },
-                { "id": "d", "text": "mer" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Culina = cuisine."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin parva.",
               "id": "q10",
-              "question": "Accord correct :",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "puella parva" },
-                { "id": "b", "text": "puella parvus" },
-                { "id": "c", "text": "puer parva" },
-                { "id": "d", "text": "soror parvus" }
+                "puella parva",
+                "puella parvus",
+                "puer parva",
+                "soror parvus"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Féminin parva."
+              "question": "Accord correct :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La domus et la famille"
         },
         {
           "id": "q02",
-          "title": "Enfants et parents",
           "questions": [
             {
+              "correctAnswers": [1, 3],
+              "explanation": "Filia, soror.",
               "id": "q1",
+              "options": ["filius", "filia", "nepos", "soror"],
               "question": "Mots féminins :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "filius" },
-                { "id": "b", "text": "filia" },
-                { "id": "c", "text": "nepos" },
-                { "id": "d", "text": "soror" }
-              ],
-              "correctAnswers": ["b", "d"],
-              "explanation": "Filia, soror."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Amant = aiment.",
               "id": "q2",
+              "options": [
+                "parents aiment enfants",
+                "enfants punissent",
+                "esclaves fuient",
+                "maître dort"
+              ],
               "question": "Parentes liberos amant :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "parents aiment enfants" },
-                { "id": "b", "text": "enfants punissent" },
-                { "id": "c", "text": "esclaves fuient" },
-                { "id": "d", "text": "maître dort" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Amant = aiment."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Patris.",
               "id": "q3",
+              "options": ["patris", "patri", "patrem", "patrum"],
               "question": "Gén. sg. pater :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "patris" },
-                { "id": "b", "text": "patri" },
-                { "id": "c", "text": "patrem" },
-                { "id": "d", "text": "patrum" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Patris."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Altus = grand.",
               "id": "q4",
+              "options": [
+                "frère grand",
+                "sœur petite",
+                "père vieux",
+                "fils jeune"
+              ],
               "question": "Frater meus altus :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "frère grand" },
-                { "id": "b", "text": "sœur petite" },
-                { "id": "c", "text": "père vieux" },
-                { "id": "d", "text": "fils jeune" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Altus = grand."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mea fém.",
               "id": "q5",
+              "options": [
+                "soror mea",
+                "soror meus",
+                "frater mea",
+                "filia meus"
+              ],
               "question": "Ma sœur :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "soror mea" },
-                { "id": "b", "text": "soror meus" },
-                { "id": "c", "text": "frater mea" },
-                { "id": "d", "text": "filia meus" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Mea fém."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re pers. habeo.",
               "id": "q6",
+              "options": ["habeo", "habes", "habet", "habent"],
               "question": "J'ai (habeo) :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "habeo" },
-                { "id": "b", "text": "habes" },
-                { "id": "c", "text": "habet" },
-                { "id": "d", "text": "habent" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "1re pers. habeo."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Acc. fém.",
               "id": "q7",
+              "options": ["picturam", "puella seulement", "verbe", "rien"],
               "question": "Picturam pulchram : pulchram avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "picturam" },
-                { "id": "b", "text": "puella seulement" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "rien" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Acc. fém."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Petit enfant.",
               "id": "q8",
+              "options": [
+                "très jeune enfant",
+                "sénateur",
+                "soldat",
+                "magister"
+              ],
               "question": "Infans =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "très jeune enfant" },
-                { "id": "b", "text": "sénateur" },
-                { "id": "c", "text": "soldat" },
-                { "id": "d", "text": "magister" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Petit enfant."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Présent video.",
               "id": "q9",
+              "options": ["video", "vides", "videt", "vidi"],
               "question": "Je vois :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "video" },
-                { "id": "b", "text": "vides" },
-                { "id": "c", "text": "videt" },
-                { "id": "d", "text": "vidi" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Présent video."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif filium.",
               "id": "q10",
+              "options": ["filium", "pater", "laudat", "null"],
               "question": "Pater filium laudat : COD",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "filium" },
-                { "id": "b", "text": "pater" },
-                { "id": "c", "text": "laudat" },
-                { "id": "d", "text": "null" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Accusatif filium."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Enfants et parents"
         },
         {
           "id": "q03",
-          "title": "Le ludus",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Ludus, discipulus.",
               "id": "q1",
+              "options": ["ludus", "discipulus", "thermae", "navis"],
               "question": "Vocabulaire école :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "ludus" },
-                { "id": "b", "text": "discipulus" },
-                { "id": "c", "text": "thermae" },
-                { "id": "d", "text": "navis" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Ludus, discipulus."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Base litterae.",
               "id": "q2",
+              "options": [
+                "lire écrire compter",
+                "naviguer seul",
+                "faire la loi",
+                "combattre en arène"
+              ],
               "question": "Au ludus on apprend",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "lire écrire compter" },
-                { "id": "b", "text": "naviguer seul" },
-                { "id": "c", "text": "faire la loi" },
-                { "id": "d", "text": "combattre en arène" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Base litterae."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tabula + scriptas.",
               "id": "q3",
+              "options": ["tablettes écrites", "épées", "chevaux", "statues"],
               "question": "Tabulas scriptas habent :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "tablettes écrites" },
-                { "id": "b", "text": "épées" },
-                { "id": "c", "text": "chevaux" },
-                { "id": "d", "text": "statues" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Tabula + scriptas."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e pl. legunt.",
               "id": "q4",
+              "options": ["legunt", "legit", "legi", "legent"],
               "question": "Ils lisent (legere) :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "legunt" },
-                { "id": "b", "text": "legit" },
-                { "id": "c", "text": "legi" },
-                { "id": "d", "text": "legent" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "3e pl. legunt."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Magister = maître.",
               "id": "q5",
+              "options": [
+                "maître d'école",
+                "cuisinier seul",
+                "consul toujours",
+                "esclave de ferme"
+              ],
               "question": "Magister est",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "maître d'école" },
-                { "id": "b", "text": "cuisinier seul" },
-                { "id": "c", "text": "consul toujours" },
-                { "id": "d", "text": "esclave de ferme" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Magister = maître."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Interrogat présent.",
               "id": "q6",
+              "options": ["interroge élèves", "dort", "nage", "vend"],
               "question": "Magister discipulos interrogat :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "interroge élèves" },
-                { "id": "b", "text": "dort" },
-                { "id": "c", "text": "nage" },
-                { "id": "d", "text": "vend" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Interrogat présent."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stylet sur cire.",
               "id": "q7",
+              "options": ["écrire", "coudre", "pêcher", "voter"],
               "question": "Stilus sert à",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "écrire" },
-                { "id": "b", "text": "coudre" },
-                { "id": "c", "text": "pêcher" },
-                { "id": "d", "text": "voter" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Stylet sur cire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Consciencieux.",
               "id": "q8",
+              "options": ["appliqué", "paresseux", "furieux", "muet"],
               "question": "Discipulus diligens : diligens =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "appliqué" },
-                { "id": "b", "text": "paresseux" },
-                { "id": "c", "text": "furieux" },
-                { "id": "d", "text": "muet" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Consciencieux."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Non + présent.",
               "id": "q9",
-              "question": "Pueri non respondent :",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "ne répondent pas" },
-                { "id": "b", "text": "répondent vite" },
-                { "id": "c", "text": "chantent" },
-                { "id": "d", "text": "partent" }
+                "ne répondent pas",
+                "répondent vite",
+                "chantent",
+                "partent"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Non + présent."
+              "question": "Pueri non respondent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Libéri = enfants libres.",
               "id": "q10",
+              "options": ["enfants", "livres seulement", "esclaves", "soldats"],
               "question": "Liberi (nom) peut signifier",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "enfants" },
-                { "id": "b", "text": "livres seulement" },
-                { "id": "c", "text": "esclaves" },
-                { "id": "d", "text": "soldats" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Libéri = enfants libres."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le ludus"
         },
         {
           "id": "q04",
-          "title": "Matin à l'école",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Scribit, legunt présent ; autres passés.",
               "id": "q1",
+              "options": ["scribit", "legunt", "amavit", "portaverunt"],
               "question": "Formes au présent :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "scribit" },
-                { "id": "b", "text": "legunt" },
-                { "id": "c", "text": "amavit" },
-                { "id": "d", "text": "portaverunt" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Scribit, legunt présent ; autres passés."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mane = matin.",
               "id": "q2",
+              "options": ["le matin", "le soir", "hier", "demain"],
               "question": "Mane discipuli veniunt : mane =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "le matin" },
-                { "id": "b", "text": "le soir" },
-                { "id": "c", "text": "hier" },
-                { "id": "d", "text": "demain" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Mane = matin."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Scribit = écrit.",
               "id": "q3",
+              "options": [
+                "fille écrit lettres",
+                "fille lit livres",
+                "garçon court",
+                "maître dort"
+              ],
               "question": "Puella litteras scribit :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fille écrit lettres" },
-                { "id": "b", "text": "fille lit livres" },
-                { "id": "c", "text": "garçon court" },
-                { "id": "d", "text": "maître dort" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Scribit = écrit."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Genre et cas du nom.",
               "id": "q4",
+              "options": [
+                "avec le nom",
+                "jamais",
+                "avec verbe",
+                "toujours neutre"
+              ],
               "question": "Magna schola / magnus ludus : magn- s'accorde",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "avec le nom" },
-                { "id": "b", "text": "jamais" },
-                { "id": "c", "text": "avec verbe" },
-                { "id": "d", "text": "toujours neutre" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Genre et cas du nom."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Amo 1re conj.",
               "id": "q5",
+              "options": [
+                "1re conj.",
+                "2e conj. seulement",
+                "4e décl.",
+                "participe"
+              ],
               "question": "Nos (we) au présent amamus : am- est",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "1re conj." },
-                { "id": "b", "text": "2e conj. seulement" },
-                { "id": "c", "text": "4e décl." },
-                { "id": "d", "text": "participe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Amo 1re conj."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sedere = s'asseoir.",
               "id": "q6",
+              "options": [
+                "s'asseyent sur bancs",
+                "courent au forum",
+                "nagent",
+                "dorment chez eux"
+              ],
               "question": "Sedent in subselliis :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "s'asseyent sur bancs" },
-                { "id": "b", "text": "courent au forum" },
-                { "id": "c", "text": "nagent" },
-                { "id": "d", "text": "dorment chez eux" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Sedere = s'asseoir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Multa acc. pl. neutre.",
               "id": "q7",
+              "options": [
+                "beaucoup de mots (neutre pl.)",
+                "un mot",
+                "aucun mot",
+                "verbe"
+              ],
               "question": "Multa verba discunt : multa =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "beaucoup de mots (neutre pl.)" },
-                { "id": "b", "text": "un mot" },
-                { "id": "c", "text": "aucun mot" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Multa acc. pl. neutre."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Appeler quelqu'un → acc.",
               "id": "q8",
+              "options": [
+                "acc. maître",
+                "nom. maître",
+                "gén. maître",
+                "abl. maître"
+              ],
               "question": "Clamant magistrum : magistrum =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "acc. maître" },
-                { "id": "b", "text": "nom. maître" },
-                { "id": "c", "text": "gén. maître" },
-                { "id": "d", "text": "abl. maître" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Appeler quelqu'un → acc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adj. masc. pl. nom.",
               "id": "q9",
-              "question": "Taciti student : taciti =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "silencieux (masc. pl.)" },
-                { "id": "b", "text": "bruyants" },
-                { "id": "c", "text": "fatigués" },
-                { "id": "d", "text": "heureux fém." }
+                "silencieux (masc. pl.)",
+                "bruyants",
+                "fatigués",
+                "heureux fém."
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Adj. masc. pl. nom."
+              "question": "Taciti student : taciti =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Redeunt = reviennent.",
               "id": "q10",
-              "question": "Post meridiem redeunt :",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "reviennent l'après-midi" },
-                { "id": "b", "text": "partent la nuit" },
-                { "id": "c", "text": "restent à Rome année entière" },
-                { "id": "d", "text": "vont au circus matin" }
+                "reviennent l'après-midi",
+                "partent la nuit",
+                "restent à Rome année entière",
+                "vont au circus matin"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Redeunt = reviennent."
+              "question": "Post meridiem redeunt :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Matin à l'école"
         },
         {
           "id": "q05",
-          "title": "Loisirs romains",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Balle et osselets ; loi/armée = adultes.",
               "id": "q1",
+              "options": [
+                "ludere pilam",
+                "ludere talis",
+                "condere legem",
+                "ducere exercitum"
+              ],
               "question": "Loisirs d'enfants possibles :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "ludere pilam" },
-                { "id": "b", "text": "ludere talis" },
-                { "id": "c", "text": "condere legem" },
-                { "id": "d", "text": "ducere exercitum" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Balle et osselets ; loi/armée = adultes."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Verbe loisir.",
               "id": "q2",
+              "options": ["jouer", "lire", "punir", "dormir"],
               "question": "Ludere =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "jouer" },
-                { "id": "b", "text": "lire" },
-                { "id": "c", "text": "punir" },
-                { "id": "d", "text": "dormir" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Verbe loisir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Currere = courir.",
               "id": "q3",
+              "options": [
+                "courent au jardin",
+                "lisent au ludus",
+                "cuisinent",
+                "naviguent"
+              ],
               "question": "Pueri in horto currunt :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "courent au jardin" },
-                { "id": "b", "text": "lisent au ludus" },
-                { "id": "c", "text": "cuisinent" },
-                { "id": "d", "text": "naviguent" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Currere = courir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pila fém. → rotunda.",
               "id": "q4",
+              "options": ["pila", "pueri", "est", "parva"],
               "question": "Pila parva est rotunda : rotunda avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "pila" },
-                { "id": "b", "text": "pueri" },
-                { "id": "c", "text": "est" },
-                { "id": "d", "text": "parva" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Pila fém. → rotunda."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cum amicis = avec amis.",
               "id": "q5",
+              "options": ["avec", "sans", "contre toujours", "pour de"],
               "question": "Cum amicis ludunt : cum + abl. =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "avec" },
-                { "id": "b", "text": "sans" },
-                { "id": "c", "text": "contre toujours" },
-                { "id": "d", "text": "pour de" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Cum amicis = avec amis."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vespere = soir.",
               "id": "q6",
+              "options": ["le soir", "à l'aube", "à midi exact", "jamais"],
               "question": "Vespere parentes redeunt : vespere =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "le soir" },
-                { "id": "b", "text": "à l'aube" },
-                { "id": "c", "text": "à midi exact" },
-                { "id": "d", "text": "jamais" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Vespere = soir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cantare = chanter.",
               "id": "q7",
+              "options": [
+                "chante un chant",
+                "mange pain",
+                "bat soldat",
+                "ferme porte seule"
+              ],
               "question": "Puella carmen cantat :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "chante un chant" },
-                { "id": "b", "text": "mange pain" },
-                { "id": "c", "text": "bat soldat" },
-                { "id": "d", "text": "ferme porte seule" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Cantare = chanter."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masc. laetus.",
               "id": "q8",
+              "options": [
+                "puer laetus",
+                "puer laeta",
+                "puella laetus",
+                "puella laetum"
+              ],
               "question": "Laetus laeta laetum : laetus garçon au nom.",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "puer laetus" },
-                { "id": "b", "text": "puer laeta" },
-                { "id": "c", "text": "puella laetus" },
-                { "id": "d", "text": "puella laetum" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Masc. laetus."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Spectare = regarder.",
               "id": "q9",
-              "question": "Spectant aves in caelo :",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "regardent oiseaux ciel" },
-                { "id": "b", "text": "entendent musique" },
-                { "id": "c", "text": "écrivent poème" },
-                { "id": "d", "text": "dorment" }
+                "regardent oiseaux ciel",
+                "entendent musique",
+                "écrivent poème",
+                "dorment"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Spectare = regarder."
+              "question": "Spectant aves in caelo :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Otium = loisir.",
               "id": "q10",
-              "question": "Otium est",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "temps libre / loisir" },
-                { "id": "b", "text": "guerre" },
-                { "id": "c", "text": "travail forcé esclave" },
-                { "id": "d", "text": "vote" }
+                "temps libre / loisir",
+                "guerre",
+                "travail forcé esclave",
+                "vote"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Otium = loisir."
+              "question": "Otium est",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Loisirs romains"
         },
         {
           "id": "q06",
-          "title": "Présent 1re conjugaison",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Amo, paro en -are ; doceo -ere, video -ere.",
               "id": "q1",
+              "options": ["amo", "doceo", "paro", "video"],
               "question": "Verbes 1re conj. :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "amo" },
-                { "id": "b", "text": "doceo" },
-                { "id": "c", "text": "paro" },
-                { "id": "d", "text": "video" }
-              ],
-              "correctAnswers": ["a", "c"],
-              "explanation": "Amo, paro en -are ; doceo -ere, video -ere."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e pers. amas.",
               "id": "q2",
+              "options": ["amas", "amat", "amant", "amamus"],
               "question": "Tu aimes (amo) :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "amas" },
-                { "id": "b", "text": "amat" },
-                { "id": "c", "text": "amant" },
-                { "id": "d", "text": "amamus" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "2e pers. amas."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re pl. présent.",
               "id": "q3",
+              "options": [
+                "nous racontons",
+                "tu racontes",
+                "ils racontent",
+                "je racontai"
+              ],
               "question": "Narramus fabulam : narramus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "nous racontons" },
-                { "id": "b", "text": "tu racontes" },
-                { "id": "c", "text": "ils racontent" },
-                { "id": "d", "text": "je racontai" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "1re pl. présent."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Parare = préparer.",
               "id": "q4",
+              "options": ["je prépare", "je punis", "je vois", "j'ai eu"],
               "question": "Paro cenam : paro =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "je prépare" },
-                { "id": "b", "text": "je punis" },
-                { "id": "c", "text": "je vois" },
-                { "id": "d", "text": "j'ai eu" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Parare = préparer."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e pl.",
               "id": "q5",
+              "options": ["ils louent", "nous louons", "je loue", "tu loues"],
               "question": "Laudant parentes filios : laudant =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ils louent" },
-                { "id": "b", "text": "nous louons" },
-                { "id": "c", "text": "je loue" },
-                { "id": "d", "text": "tu loues" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "3e pl."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Acc. fém. cenam.",
               "id": "q6",
+              "options": ["cenam", "parat", "servus", "bonam seule"],
               "question": "Cenam bonam parat : bonam avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "cenam" },
-                { "id": "b", "text": "parat" },
-                { "id": "c", "text": "servus" },
-                { "id": "d", "text": "bonam seule" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Acc. fém. cenam."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Superlatif adverbe.",
               "id": "q7",
+              "options": ["très bien", "mal", "hier", "demain"],
               "question": "Optime (adv.) souvent =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "très bien" },
-                { "id": "b", "text": "mal" },
-                { "id": "c", "text": "hier" },
-                { "id": "d", "text": "demain" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Superlatif adverbe."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nom. pl. fém.",
               "id": "q8",
+              "options": ["puellae", "rosas", "amant", "rosas amant"],
               "question": "Puellae rosas amant : sujet",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "puellae" },
-                { "id": "b", "text": "rosas" },
-                { "id": "c", "text": "amant" },
-                { "id": "d", "text": "rosas amant" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Nom. pl. fém."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Laborare = travailler.",
               "id": "q9",
+              "options": ["je travaille", "je joue", "je dors", "je vends"],
               "question": "Non laboro hodie : laboro =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "je travaille" },
-                { "id": "b", "text": "je joue" },
-                { "id": "c", "text": "je dors" },
-                { "id": "d", "text": "je vends" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Laborare = travailler."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Terminaison -o.",
               "id": "q10",
+              "options": ["amo paro", "sum es", "vidi", "eram"],
               "question": "I portant -o en 1re pers. sg. :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "amo paro" },
-                { "id": "b", "text": "sum es" },
-                { "id": "c", "text": "vidi" },
-                { "id": "d", "text": "eram" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Terminaison -o."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Présent 1re conjugaison"
         },
         {
           "id": "q07",
-          "title": "Présent 2e et 3e conj.",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Habes, vident présent ; habuisti passé.",
               "id": "q1",
+              "options": ["habes", "habet", "habuisti", "vident"],
               "question": "Présent indicatif :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "habes" },
-                { "id": "b", "text": "habet" },
-                { "id": "c", "text": "habuisti" },
-                { "id": "d", "text": "vident" }
-              ],
-              "correctAnswers": ["a", "d"],
-              "explanation": "Habes, vident présent ; habuisti passé."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e conj. -eo.",
               "id": "q2",
+              "options": ["j'ai", "tu as", "ils ont", "j'avais"],
               "question": "Habeo librum : habeo =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "j'ai" },
-                { "id": "b", "text": "tu as" },
-                { "id": "c", "text": "ils ont" },
-                { "id": "d", "text": "j'avais" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "2e conj. -eo."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Videmus 1re pl.",
               "id": "q3",
+              "options": [
+                "nous voyons le maître",
+                "tu vois",
+                "il vit seul",
+                "vous aviez vu"
+              ],
               "question": "Videmus magistrum :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "nous voyons le maître" },
-                { "id": "b", "text": "tu vois" },
-                { "id": "c", "text": "il vit seul" },
-                { "id": "d", "text": "vous aviez vu" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Videmus 1re pl."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e conj. docere.",
               "id": "q4",
+              "options": [
+                "il/elle enseigne",
+                "nous enseignons",
+                "j'ai enseigné",
+                "enseignez impératif"
+              ],
               "question": "Docet pueros : docet =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "il/elle enseigne" },
-                { "id": "b", "text": "nous enseignons" },
-                { "id": "c", "text": "j'ai enseigné" },
-                { "id": "d", "text": "enseignez impératif" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "2e conj. docere."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e pl. 3e conj.",
               "id": "q5",
+              "options": [
+                "vous écrivez",
+                "ils écrivent",
+                "j'écris",
+                "tu écris"
+              ],
               "question": "Scribitis nomina : scribitis =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "vous écrivez" },
-                { "id": "b", "text": "ils écrivent" },
-                { "id": "c", "text": "j'écris" },
-                { "id": "d", "text": "tu écris" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "2e pl. 3e conj."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masc. nom. bonus.",
               "id": "q6",
+              "options": [
+                "puer",
+                "agit",
+                "bonus toujours fém.",
+                "accusatif seul"
+              ],
               "question": "Agit puer bonus : bonus avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "puer" },
-                { "id": "b", "text": "agit" },
-                { "id": "c", "text": "bonus toujours fém." },
-                { "id": "d", "text": "accusatif seul" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Masc. nom. bonus."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e conj. facere.",
               "id": "q7",
+              "options": ["ils font", "nous faisons", "je fais", "fais (imp.)"],
               "question": "Faciunt multa : faciunt =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ils font" },
-                { "id": "b", "text": "nous faisons" },
-                { "id": "c", "text": "je fais" },
-                { "id": "d", "text": "fais (imp.)" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "3e conj. facere."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dicere 3e conj.",
               "id": "q8",
+              "options": ["il dit", "nous disons", "disais", "dira"],
               "question": "Dicit verum : dicit =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "il dit" },
-                { "id": "b", "text": "nous disons" },
-                { "id": "c", "text": "disais" },
-                { "id": "d", "text": "dira" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Dicere 3e conj."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Posse irrégulier.",
               "id": "q9",
-              "question": "Potes legere : potes =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "tu peux" },
-                { "id": "b", "text": "je peux" },
-                { "id": "c", "text": "ils peuvent" },
-                { "id": "d", "text": "pouvoir infinitif" }
+                "tu peux",
+                "je peux",
+                "ils peuvent",
+                "pouvoir infinitif"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Posse irrégulier."
+              "question": "Potes legere : potes =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Regere = diriger.",
               "id": "q10",
-              "question": "Regit domum pater : regit =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "dirige / gouverne" },
-                { "id": "b", "text": "détruit" },
-                { "id": "c", "text": "oublie" },
-                { "id": "d", "text": "achète toujours" }
+                "dirige / gouverne",
+                "détruit",
+                "oublie",
+                "achète toujours"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Regere = diriger."
+              "question": "Regit domum pater : regit =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Présent 2e et 3e conj."
         },
         {
           "id": "q08",
-          "title": "Adjectifs -us -a -um",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Bonus et parvus en 3 formes.",
               "id": "q1",
+              "options": [
+                "bonus bona bonum",
+                "parvus parva parvum",
+                "pater mater",
+                "servus serva"
+              ],
               "question": "Trois genres même adjectif :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "bonus bona bonum" },
-                { "id": "b", "text": "parvus parva parvum" },
-                { "id": "c", "text": "pater mater" },
-                { "id": "d", "text": "servus serva" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Bonus et parvus en 3 formes."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord fém.",
               "id": "q2",
+              "options": [
+                "petite fém.",
+                "petit masc.",
+                "grand fém.",
+                "neutre seul"
+              ],
               "question": "Puella parva : parva =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "petite fém." },
-                { "id": "b", "text": "petit masc." },
-                { "id": "c", "text": "grand fém." },
-                { "id": "d", "text": "neutre seul" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Accord fém."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Templum neut. → sacrum.",
               "id": "q3",
+              "options": [
+                "neutre sacré",
+                "fém. sacrée",
+                "masc. toujours",
+                "verbe"
+              ],
               "question": "Templum sacrum : sacrum =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "neutre sacré" },
-                { "id": "b", "text": "fém. sacrée" },
-                { "id": "c", "text": "masc. toujours" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Templum neut. → sacrum."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plusieurs élèves masc.",
               "id": "q4",
+              "options": [
+                "masc. pl. nom.",
+                "fém. pl.",
+                "neutre sg.",
+                "acc. fém."
+              ],
               "question": "Multi discipuli : multi =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "masc. pl. nom." },
-                { "id": "b", "text": "fém. pl." },
-                { "id": "c", "text": "neutre sg." },
-                { "id": "d", "text": "acc. fém." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Plusieurs élèves masc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Toga fém. → nova.",
               "id": "q5",
+              "options": ["toga fém.", "puer", "verbe", "toujours masc."],
               "question": "Nova toga : nova avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "toga fém." },
-                { "id": "b", "text": "puer" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "toujours masc." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Toga fém. → nova."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adjectif liber libre.",
               "id": "q6",
+              "options": ["libre", "livre", "enfant toujours", "esclave"],
               "question": "Liber liber (adj.) masc. =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "libre" },
-                { "id": "b", "text": "livre" },
-                { "id": "c", "text": "enfant toujours" },
-                { "id": "d", "text": "esclave" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Adjectif liber libre."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Domum fém. acc.",
               "id": "q7",
+              "options": [
+                "acc. fém. grande",
+                "nom. masc.",
+                "neutre pl.",
+                "verbe"
+              ],
               "question": "Magnam domum vident : magnam",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "acc. fém. grande" },
-                { "id": "b", "text": "nom. masc." },
-                { "id": "c", "text": "neutre pl." },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Domum fém. acc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adj. ethnique masc.",
               "id": "q8",
+              "options": [
+                "romain masc.",
+                "romaine fém.",
+                "Rome ville",
+                "empire seul"
+              ],
               "question": "Romanus puer : Romanus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "romain masc." },
-                { "id": "b", "text": "romaine fém." },
-                { "id": "c", "text": "Rome ville" },
-                { "id": "d", "text": "empire seul" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Adj. ethnique masc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pomum neut. → malum.",
               "id": "q9",
-              "question": "Malum pomum : malum =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "mauvais neutre" },
-                { "id": "b", "text": "bon fém." },
-                { "id": "c", "text": "grand masc." },
-                { "id": "d", "text": "petit verbe" }
+                "mauvais neutre",
+                "bon fém.",
+                "grand masc.",
+                "petit verbe"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Pomum neut. → malum."
+              "question": "Malum pomum : malum =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ablatif voce fém.",
               "id": "q10",
-              "question": "Clara voce clamat : clara avec",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "voce fém. abl." },
-                { "id": "b", "text": "clamat verbe" },
-                { "id": "c", "text": "masc. nom." },
-                { "id": "d", "text": "neutre acc." }
+                "voce fém. abl.",
+                "clamat verbe",
+                "masc. nom.",
+                "neutre acc."
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Ablatif voce fém."
+              "question": "Clara voce clamat : clara avec",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Adjectifs -us -a -um"
         },
         {
           "id": "q09",
-          "title": "Accorder l'adjectif",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Filius parvus et filia parva ; filia parvus est incorrect.",
               "id": "q1",
+              "options": [
+                "filius parvus",
+                "filia parva",
+                "filia parvus",
+                "templum parvum"
+              ],
               "question": "Accords corrects :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "filius parvus" },
-                { "id": "b", "text": "filia parva" },
-                { "id": "c", "text": "filia parvus" },
-                { "id": "d", "text": "templum parvum" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Filius parvus et filia parva ; filia parvus est incorrect."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iuvenis jeune avec soror.",
               "id": "q2",
+              "options": [
+                "adjectif jeune fém.",
+                "toujours verbe",
+                "accusatif",
+                "pluriel"
+              ],
               "question": "Soror mea iuvenis est : iuvenis ici",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "adjectif jeune fém." },
-                { "id": "b", "text": "toujours verbe" },
-                { "id": "c", "text": "accusatif" },
-                { "id": "d", "text": "pluriel" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Iuvenis jeune avec soror."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sorores fém. pl.",
               "id": "q3",
+              "options": ["fém. pl. nom.", "masc. sg.", "neutre", "acc. masc."],
               "question": "Duae sorores bonae : bonae =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fém. pl. nom." },
-                { "id": "b", "text": "masc. sg." },
-                { "id": "c", "text": "neutre" },
-                { "id": "d", "text": "acc. masc." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Sorores fém. pl."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pater masc. → iratus.",
               "id": "q4",
+              "options": [
+                "masc. nom. en colère",
+                "fém. irata seulement",
+                "verbe",
+                "adv."
+              ],
               "question": "Pater iratus est : iratus",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "masc. nom. en colère" },
-                { "id": "b", "text": "fém. irata seulement" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "adv." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Pater masc. → iratus."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mater → irata.",
               "id": "q5",
+              "options": [
+                "fém. nom. mère en colère",
+                "masc.",
+                "neutre pl.",
+                "infinitif"
+              ],
               "question": "Mater irata filium vocat : irata",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fém. nom. mère en colère" },
-                { "id": "b", "text": "masc." },
-                { "id": "c", "text": "neutre pl." },
-                { "id": "d", "text": "infinitif" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Mater → irata."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Servi masc. pl. nom.",
               "id": "q6",
+              "options": [
+                "fatigués masc. pl.",
+                "fatiguée fém.",
+                "joyeux",
+                "verbe"
+              ],
               "question": "Servi fessi laborant : fessi =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fatigués masc. pl." },
-                { "id": "b", "text": "fatiguée fém." },
-                { "id": "c", "text": "joyeux" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Servi masc. pl. nom."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Via fém.",
               "id": "q7",
+              "options": [
+                "fém. longue",
+                "masc. longus",
+                "neutre longum",
+                "verbe"
+              ],
               "question": "Longa via : longa",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fém. longue" },
-                { "id": "b", "text": "masc. longus" },
-                { "id": "c", "text": "neutre longum" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Via fém."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comparatif de altus.",
               "id": "q8",
+              "options": [
+                "comparatif plus grand",
+                "superlatif",
+                "négation",
+                "pronom"
+              ],
               "question": "Altior puer : altior =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "comparatif plus grand" },
-                { "id": "b", "text": "superlatif" },
-                { "id": "c", "text": "négation" },
-                { "id": "d", "text": "pronom" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Comparatif de altus."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rana fém. nominatif.",
               "id": "q9",
+              "options": ["rana fém.", "stagno", "in", "verbe caché"],
               "question": "Rana parva in stagno : parva avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "rana fém." },
-                { "id": "b", "text": "stagno" },
-                { "id": "c", "text": "in" },
-                { "id": "d", "text": "verbe caché" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Rana fém. nominatif."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Libéri masc. pl. → laeti.",
               "id": "q10",
-              "question": "Omnes liberi laeti : laeti",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "masc. pl. joyeux" },
-                { "id": "b", "text": "fém. laetae seulement ici" },
-                { "id": "c", "text": "neutre" },
-                { "id": "d", "text": "singulier" }
+                "masc. pl. joyeux",
+                "fém. laetae seulement ici",
+                "neutre",
+                "singulier"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Libéri masc. pl. → laeti."
+              "question": "Omnes liberi laeti : laeti",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Accorder l'adjectif"
         },
         {
           "id": "q10",
-          "title": "Révision famille école loisirs",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Domus, ludus ; sénatus moins quotidien enfant.",
               "id": "q1",
+              "options": ["domus", "ludus", "senatus consultum seul", "otium"],
               "question": "Mots du quotidien :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "domus" },
-                { "id": "b", "text": "ludus" },
-                { "id": "c", "text": "senatus consultum seul" },
-                { "id": "d", "text": "otium" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Domus, ludus ; sénatus moins quotidien enfant."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hodie = aujourd'hui ; eunt = vont.",
               "id": "q2",
+              "options": [
+                "aujourd'hui vont à l'école",
+                "hier restent",
+                "demain dorment",
+                "jamais lisent"
+              ],
               "question": "Hodie pueri ad ludum eunt :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "aujourd'hui vont à l'école" },
-                { "id": "b", "text": "hier restent" },
-                { "id": "c", "text": "demain dorment" },
-                { "id": "d", "text": "jamais lisent" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Hodie = aujourd'hui ; eunt = vont."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Puer masc. → fessus.",
               "id": "q3",
+              "options": ["garçon fatigué masc.", "fille", "pluriel", "verbe"],
               "question": "Fessus puer cenam edit : fessus",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "garçon fatigué masc." },
-                { "id": "b", "text": "fille" },
-                { "id": "c", "text": "pluriel" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Puer masc. → fessus."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ambulare = marcher.",
               "id": "q4",
+              "options": [
+                "filles marchent avec mère",
+                "pères courent",
+                "maîtres punissent",
+                "esclaves vendent"
+              ],
               "question": "Puellae cum matre ambulant :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "filles marchent avec mère" },
-                { "id": "b", "text": "pères courent" },
-                { "id": "c", "text": "maîtres punissent" },
-                { "id": "d", "text": "esclaves vendent" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Ambulare = marcher."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Laetus = joyeux.",
               "id": "q5",
+              "options": ["heureux", "triste", "sale", "lent"],
               "question": "Laetus domum redit : laetus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "heureux" },
-                { "id": "b", "text": "triste" },
-                { "id": "c", "text": "sale" },
-                { "id": "d", "text": "lent" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Laetus = joyeux."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bonus avec magister masc.",
               "id": "q6",
+              "options": [
+                "bon maître aime élèves",
+                "élèves punissent maître",
+                "parents vendent école",
+                "enfants nagent"
+              ],
               "question": "Magister bonus discipulos amat :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "bon maître aime élèves" },
-                { "id": "b", "text": "élèves punissent maître" },
-                { "id": "c", "text": "parents vendent école" },
-                { "id": "d", "text": "enfants nagent" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Bonus avec magister masc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Loisir du soir.",
               "id": "q7",
+              "options": ["le soir ils jouent", "matin", "hiver", "guerre"],
               "question": "Vespere ludunt : vespere",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "le soir ils jouent" },
-                { "id": "b", "text": "matin" },
-                { "id": "c", "text": "hiver" },
-                { "id": "d", "text": "guerre" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Loisir du soir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fabulae fém. pl.",
               "id": "q8",
+              "options": [
+                "fém. pl. nom. beaucoup",
+                "masc. sg.",
+                "neutre",
+                "verbe"
+              ],
               "question": "Multae fabulae : multae =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fém. pl. nom. beaucoup" },
-                { "id": "b", "text": "masc. sg." },
-                { "id": "c", "text": "neutre" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Fabulae fém. pl."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Locatif domi.",
               "id": "q9",
-              "question": "Serva domi manet : domi =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "à la maison" },
-                { "id": "b", "text": "au forum toujours" },
-                { "id": "c", "text": "à l'école" },
-                { "id": "d", "text": "en mer" }
+                "à la maison",
+                "au forum toujours",
+                "à l'école",
+                "en mer"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Locatif domi."
+              "question": "Serva domi manet : domi =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Présent 3e sg.",
               "id": "q10",
-              "question": "Familia Romana habitat in domo : habitat =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "habite (présent)" },
-                { "id": "b", "text": "habitait imparfait" },
-                { "id": "c", "text": "habitera futur" },
-                { "id": "d", "text": "impératif" }
+                "habite (présent)",
+                "habitait imparfait",
+                "habitera futur",
+                "impératif"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Présent 3e sg."
+              "question": "Familia Romana habitat in domo : habitat =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision famille école loisirs"
         }
-      ]
+      ],
+      "title": "Famille, école et loisirs"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Décrire et raconter",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Décrire une personne",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Altus, parvus adj. ; lego, curro verbes.",
               "id": "q1",
+              "options": ["altus", "parvus", "lego", "curro"],
               "question": "Adjectifs description :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "altus" },
-                { "id": "b", "text": "parvus" },
-                { "id": "c", "text": "lego" },
-                { "id": "d", "text": "curro" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Altus, parvus adj. ; lego, curro verbes."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Alta fém. avec puella.",
               "id": "q2",
+              "options": [
+                "fille est grande",
+                "garçon petit",
+                "maison vieille",
+                "chien rapide"
+              ],
               "question": "Puella alta est :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fille est grande" },
-                { "id": "b", "text": "garçon petit" },
-                { "id": "c", "text": "maison vieille" },
-                { "id": "d", "text": "chien rapide" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Alta fém. avec puella."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adjectif en -is.",
               "id": "q3",
+              "options": ["fort (masc.)", "faible", "verbe", "adv. toujours"],
               "question": "Puer fortis : fortis =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fort (masc.)" },
-                { "id": "b", "text": "faible" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "adv. toujours" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Adjectif en -is."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Capillos masc. acc. pl.",
               "id": "q4",
+              "options": [
+                "acc. pl. masc. noirs",
+                "nom. fém.",
+                "neutre sg.",
+                "verbe"
+              ],
               "question": "Capillos nigros habet : nigros",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "acc. pl. masc. noirs" },
-                { "id": "b", "text": "nom. fém." },
-                { "id": "c", "text": "neutre sg." },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Capillos masc. acc. pl."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Caerulei masc. pl.",
               "id": "q5",
+              "options": [
+                "yeux bleus",
+                "cheveux noirs",
+                "mains petites",
+                "pieds lents"
+              ],
               "question": "Oculi caerulei sunt :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "yeux bleus" },
-                { "id": "b", "text": "cheveux noirs" },
-                { "id": "c", "text": "mains petites" },
-                { "id": "d", "text": "pieds lents" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Caerulei masc. pl."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Senex = vieux.",
               "id": "q6",
+              "options": ["vieux homme", "jeune fille", "livre", "route"],
               "question": "Avus senex est : senex =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "vieux homme" },
-                { "id": "b", "text": "jeune fille" },
-                { "id": "c", "text": "livre" },
-                { "id": "d", "text": "route" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Senex = vieux."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord soror.",
               "id": "q7",
+              "options": ["belle fém.", "beau masc.", "petit neutre", "verbe"],
               "question": "Soror mea est pulchra : pulchra",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "belle fém." },
-                { "id": "b", "text": "beau masc." },
-                { "id": "c", "text": "petit neutre" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Accord soror."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Strictus sévère.",
               "id": "q8",
+              "options": [
+                "sévère",
+                "gentil seulement adv.",
+                "enfant",
+                "maison"
+              ],
               "question": "Magister strictus : strictus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "sévère" },
-                { "id": "b", "text": "gentil seulement adv." },
-                { "id": "c", "text": "enfant" },
-                { "id": "d", "text": "maison" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Strictus sévère."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plorare = pleurer.",
               "id": "q9",
+              "options": ["pleure", "rit toujours", "court", "lit passé"],
               "question": "Infans plorat : plorat =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "pleure" },
-                { "id": "b", "text": "rit toujours" },
-                { "id": "c", "text": "court" },
-                { "id": "d", "text": "lit passé" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Plorare = pleurer."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elegans fém. elegans.",
               "id": "q10",
-              "question": "Elegans toga : elegans",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "s'accorde avec toga fém." },
-                { "id": "b", "text": "masc. toujours" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "neutre seul" }
+                "s'accorde avec toga fém.",
+                "masc. toujours",
+                "verbe",
+                "neutre seul"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Elegans fém. elegans."
+              "question": "Elegans toga : elegans",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire une personne"
         },
         {
           "id": "q02",
-          "title": "Couleurs et taille",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Niger et albus ; video, sum verbes.",
               "id": "q1",
+              "options": [
+                "niger nigra nigrum",
+                "albus alba album",
+                "video",
+                "sum"
+              ],
               "question": "Couleurs latines :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "niger nigra nigrum" },
-                { "id": "b", "text": "albus alba album" },
-                { "id": "c", "text": "video" },
-                { "id": "d", "text": "sum" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Niger et albus ; video, sum verbes."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Alba avec toga.",
               "id": "q2",
+              "options": ["blanche fém.", "noire", "verte masc.", "verbe"],
               "question": "Toga alba : alba =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "blanche fém." },
-                { "id": "b", "text": "noire" },
-                { "id": "c", "text": "verte masc." },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Alba avec toga."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ruber rouge.",
               "id": "q3",
+              "options": ["rouge masc.", "bleu fém.", "gris neutre", "adv."],
               "question": "Murex ruber : ruber =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "rouge masc." },
-                { "id": "b", "text": "bleu fém." },
-                { "id": "c", "text": "gris neutre" },
-                { "id": "d", "text": "adv." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Ruber rouge."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pueri masc. pl.",
               "id": "q4",
+              "options": [
+                "petits masc. pl.",
+                "grandes fém.",
+                "verbe",
+                "acc. fém. sg."
+              ],
               "question": "Parvi pueri : parvi =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "petits masc. pl." },
-                { "id": "b", "text": "grandes fém." },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "acc. fém. sg." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Pueri masc. pl."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stagnum neut.",
               "id": "q5",
+              "options": [
+                "neutre grand",
+                "fém. magna seulement",
+                "verbe",
+                "pluriel masc."
+              ],
               "question": "Stagnum magnum : magnum",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "neutre grand" },
-                { "id": "b", "text": "fém. magna seulement" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "pluriel masc." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Stagnum neut."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Longus masc.",
               "id": "q6",
+              "options": [
+                "long homme masc.",
+                "courte femme",
+                "petit enfant",
+                "verbe courir"
+              ],
               "question": "Vir longus : longus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "long homme masc." },
-                { "id": "b", "text": "courte femme" },
-                { "id": "c", "text": "petit enfant" },
-                { "id": "d", "text": "verbe courir" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Longus masc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Flavus jaune.",
               "id": "q7",
+              "options": [
+                "jaunes masc. pl.",
+                "noirs",
+                "verbe",
+                "singulier fém."
+              ],
               "question": "Flores flavi : flavi =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "jaunes masc. pl." },
-                { "id": "b", "text": "noirs" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "singulier fém." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Flavus jaune."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Minimum superlatif.",
               "id": "q8",
+              "options": [
+                "superlatif plus petite fém.",
+                "comparatif seul masc.",
+                "verbe",
+                "adv. toujours"
+              ],
               "question": "Minima puella : minima =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "superlatif plus petite fém." },
-                { "id": "b", "text": "comparatif seul masc." },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "adv. toujours" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Minimum superlatif."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Umbra fém.",
               "id": "q9",
+              "options": ["umbra fém.", "puer", "verbe", "neutre"],
               "question": "Umbra longa : longa avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "umbra fém." },
-                { "id": "b", "text": "puer" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "neutre" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Umbra fém."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Celer rapide.",
               "id": "q10",
+              "options": ["rapide masc.", "lent fém.", "petit neutre", "verbe"],
               "question": "Equus celer : celer =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "rapide masc." },
-                { "id": "b", "text": "lent fém." },
-                { "id": "c", "text": "petit neutre" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Celer rapide."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Couleurs et taille"
         },
         {
           "id": "q03",
-          "title": "Raconter sa journée",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Hodie, nunc = maintenant/aujourd'hui ; heri/cras autres jours.",
               "id": "q1",
+              "options": ["hodie", "nunc", "heri", "cras"],
               "question": "Mots de temps présent :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "hodie" },
-                { "id": "b", "text": "nunc" },
-                { "id": "c", "text": "heri" },
-                { "id": "d", "text": "cras" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Hodie, nunc = maintenant/aujourd'hui ; heri/cras autres jours."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re pl. surgere.",
               "id": "q2",
+              "options": [
+                "nous levons",
+                "ils dorment",
+                "tu manges",
+                "j'ai levé"
+              ],
               "question": "Mané surgimus : surgimus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "nous levons" },
-                { "id": "b", "text": "ils dorment" },
-                { "id": "c", "text": "tu manges" },
-                { "id": "d", "text": "j'ai levé" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "1re pl. surgere."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deinde = puis.",
               "id": "q3",
+              "options": ["ensuite", "avant", "jamais", "hier"],
               "question": "Deinde cenam sumimus : deinde =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ensuite" },
-                { "id": "b", "text": "avant" },
-                { "id": "c", "text": "jamais" },
-                { "id": "d", "text": "hier" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Deinde = puis."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re sg. ambulare.",
               "id": "q4",
+              "options": [
+                "je me promène",
+                "nous courons",
+                "ils lisent",
+                "vous dormez"
+              ],
               "question": "Post cenam ambulo : ambulo =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "je me promène" },
-                { "id": "b", "text": "nous courons" },
-                { "id": "c", "text": "ils lisent" },
-                { "id": "d", "text": "vous dormez" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "1re sg. ambulare."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tandem = enfin.",
               "id": "q5",
+              "options": ["enfin", "tôt matin", "souvent guerre", "devant"],
               "question": "Tandem dormio : tandem =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "enfin" },
-                { "id": "b", "text": "tôt matin" },
-                { "id": "c", "text": "souvent guerre" },
-                { "id": "d", "text": "devant" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Tandem = enfin."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Présent narrare.",
               "id": "q6",
+              "options": [
+                "il/elle raconte",
+                "nous avons raconté",
+                "raconter inf.",
+                "silence"
+              ],
               "question": "Narrat quid faciat : narrat =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "il/elle raconte" },
-                { "id": "b", "text": "nous avons raconté" },
-                { "id": "c", "text": "raconter inf." },
-                { "id": "d", "text": "silence" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Présent narrare."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intramus = entrons.",
               "id": "q7",
+              "options": [
+                "première heure entrons école",
+                "soir sortons",
+                "nuit dormons",
+                "midi nageons"
+              ],
               "question": "Prima hora ludum intramus :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "première heure entrons école" },
-                { "id": "b", "text": "soir sortons" },
-                { "id": "c", "text": "nuit dormons" },
-                { "id": "d", "text": "midi nageons" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Intramus = entrons."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Multa complément.",
               "id": "q8",
+              "options": [
+                "beaucoup de choses acc. neut. pl.",
+                "un mot masc.",
+                "verbe",
+                "jamais"
+              ],
               "question": "Multa narras : multa =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "beaucoup de choses acc. neut. pl." },
-                { "id": "b", "text": "un mot masc." },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "jamais" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Multa complément."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Saepe = souvent.",
               "id": "q9",
+              "options": ["souvent", "rarement", "demain", "hier"],
               "question": "Saepe fabulas legimus : saepe =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "souvent" },
-                { "id": "b", "text": "rarement" },
-                { "id": "c", "text": "demain" },
-                { "id": "d", "text": "hier" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Saepe = souvent."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ablatif de temps.",
               "id": "q10",
+              "options": ["la nuit (abl.)", "matin", "midi", "verbe"],
               "question": "Nocte stellae lucent : nocte =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "la nuit (abl.)" },
-                { "id": "b", "text": "matin" },
-                { "id": "c", "text": "midi" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Ablatif de temps."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Raconter sa journée"
         },
         {
           "id": "q04",
-          "title": "Verbes du quotidien",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Edo = manger, lavo = laver (actions du quotidien).",
               "id": "q1",
+              "options": ["edo", "dormio", "vinco (passé sens)", "lavo"],
               "question": "Verbes action quotidienne :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "edo" },
-                { "id": "b", "text": "dormio" },
-                { "id": "c", "text": "vinco (passé sens)" },
-                { "id": "d", "text": "lavo" }
-              ],
-              "correctAnswers": ["a", "d"],
-              "explanation": "Edo = manger, lavo = laver (actions du quotidien)."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Edere manger.",
               "id": "q2",
+              "options": ["je mange", "je dors", "je vends", "je combats"],
               "question": "Edo panem : edo =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "je mange" },
-                { "id": "b", "text": "je dors" },
-                { "id": "c", "text": "je vends" },
-                { "id": "d", "text": "je combats" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Edere manger."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e pl. dormire.",
               "id": "q3",
+              "options": ["ils dorment", "nous mangeons", "tu lis", "je cours"],
               "question": "Dormiunt liberi : dormiunt =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ils dorment" },
-                { "id": "b", "text": "nous mangeons" },
-                { "id": "c", "text": "tu lis" },
-                { "id": "d", "text": "je cours" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "3e pl. dormire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lavare laver.",
               "id": "q4",
+              "options": ["je lave", "je casse", "j'oublie", "je gagne"],
               "question": "Lavo manus : lavo =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "je lave" },
-                { "id": "b", "text": "je casse" },
-                { "id": "c", "text": "j'oublie" },
-                { "id": "d", "text": "je gagne" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Lavare laver."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Audire entendre.",
               "id": "q5",
+              "options": ["j'entends", "je vois", "je parle seul", "je cours"],
               "question": "Audio vocem matris : audio =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "j'entends" },
-                { "id": "b", "text": "je vois" },
-                { "id": "c", "text": "je parle seul" },
-                { "id": "d", "text": "je cours" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Audire entendre."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e sg.",
               "id": "q6",
+              "options": [
+                "tu réponds",
+                "ils répondent",
+                "je réponds",
+                "répondez imp."
+              ],
               "question": "Respondes magistro : respondes =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "tu réponds" },
-                { "id": "b", "text": "ils répondent" },
-                { "id": "c", "text": "je réponds" },
-                { "id": "d", "text": "répondez imp." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "2e sg."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intrare entrer.",
               "id": "q7",
+              "options": ["ils entrent", "nous sortons", "tu dors", "je mange"],
               "question": "Intrant in cubiculum : intrant =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ils entrent" },
-                { "id": "b", "text": "nous sortons" },
-                { "id": "c", "text": "tu dors" },
-                { "id": "d", "text": "je mange" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Intrare entrer."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exire sortir.",
               "id": "q8",
+              "options": [
+                "ils sortent",
+                "ils entrent",
+                "nous lisons",
+                "vous chantez"
+              ],
               "question": "Exiunt e domo : exiunt =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ils sortent" },
-                { "id": "b", "text": "ils entrent" },
-                { "id": "c", "text": "nous lisons" },
-                { "id": "d", "text": "vous chantez" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Exire sortir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Spectare regarder.",
               "id": "q9",
+              "options": ["je regarde", "je ferme", "je casse", "j'achète"],
               "question": "Specto fenestram : specto =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "je regarde" },
-                { "id": "b", "text": "je ferme" },
-                { "id": "c", "text": "je casse" },
-                { "id": "d", "text": "j'achète" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Spectare regarder."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Claudere fermer.",
               "id": "q10",
+              "options": ["je ferme", "j'ouvre", "je brûle", "je nage"],
               "question": "Claudo ianuam : claudo =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "je ferme" },
-                { "id": "b", "text": "j'ouvre" },
-                { "id": "c", "text": "je brûle" },
-                { "id": "d", "text": "je nage" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Claudere fermer."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Verbes du quotidien"
         },
         {
           "id": "q05",
-          "title": "Hodie cras heri",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Hodie aujourd'hui, cras demain.",
               "id": "q1",
+              "options": ["hodie", "cras", "heri", "semper passé"],
               "question": "Aujourd'hui et demain :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "hodie" },
-                { "id": "b", "text": "cras" },
-                { "id": "c", "text": "heri" },
-                { "id": "d", "text": "semper passé" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Hodie aujourd'hui, cras demain."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Heri = hier.",
               "id": "q2",
+              "options": ["hier", "demain", "maintenant", "toujours futur"],
               "question": "Heri lusi : heri =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "hier" },
-                { "id": "b", "text": "demain" },
-                { "id": "c", "text": "maintenant" },
-                { "id": "d", "text": "toujours futur" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Heri = hier."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cras = demain.",
               "id": "q3",
+              "options": ["demain", "hier", "ce soir passé", "jamais"],
               "question": "Cras ad ludum ibimus : cras =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "demain" },
-                { "id": "b", "text": "hier" },
-                { "id": "c", "text": "ce soir passé" },
-                { "id": "d", "text": "jamais" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Cras = demain."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nunc = now.",
               "id": "q4",
+              "options": [
+                "maintenant",
+                "autrefois seul",
+                "bientôt cras",
+                "hier"
+              ],
               "question": "Nunc studet : nunc =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "maintenant" },
-                { "id": "b", "text": "autrefois seul" },
-                { "id": "c", "text": "bientôt cras" },
-                { "id": "d", "text": "hier" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Nunc = now."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iam = déjà.",
               "id": "q5",
+              "options": [
+                "déjà / maintenant",
+                "pas encore neg.",
+                "jamais",
+                "hier"
+              ],
               "question": "Iam cenat : iam =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "déjà / maintenant" },
-                { "id": "b", "text": "pas encore neg." },
-                { "id": "c", "text": "jamais" },
-                { "id": "d", "text": "hier" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Iam = déjà."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mane matin.",
               "id": "q6",
+              "options": ["le matin", "la nuit", "l'année", "le siècle"],
               "question": "Mane legimus : mane =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "le matin" },
-                { "id": "b", "text": "la nuit" },
-                { "id": "c", "text": "l'année" },
-                { "id": "d", "text": "le siècle" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Mane matin."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Interdiu de jour.",
               "id": "q7",
+              "options": ["pendant le jour", "la nuit", "sous terre", "en mer"],
               "question": "Interdiu laborat : interdiu =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "pendant le jour" },
-                { "id": "b", "text": "la nuit" },
-                { "id": "c", "text": "sous terre" },
-                { "id": "d", "text": "en mer" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Interdiu de jour."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Saepe souvent.",
               "id": "q8",
+              "options": ["souvent", "une fois hier seul", "demain", "jamais"],
               "question": "Saepe erras : saepe =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "souvent" },
-                { "id": "b", "text": "une fois hier seul" },
-                { "id": "c", "text": "demain" },
-                { "id": "d", "text": "jamais" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Saepe souvent."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Raro = rarement.",
               "id": "q9",
+              "options": ["rarement", "toujours", "vite", "fort"],
               "question": "Raro taces : raro =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "rarement" },
-                { "id": "b", "text": "toujours" },
-                { "id": "c", "text": "vite" },
-                { "id": "d", "text": "fort" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Raro = rarement."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Quotidie = quotidiennement.",
               "id": "q10",
-              "question": "Quotidie puer scribit : quotidie =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "chaque jour" },
-                { "id": "b", "text": "une fois an" },
-                { "id": "c", "text": "jamais" },
-                { "id": "d", "text": "la nuit seule" }
+                "chaque jour",
+                "une fois an",
+                "jamais",
+                "la nuit seule"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Quotidie = quotidiennement."
+              "question": "Quotidie puer scribit : quotidie =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hodie cras heri"
         },
         {
           "id": "q06",
-          "title": "Phrases au présent",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Currit, cantat présent ; c mélange, d faux.",
               "id": "q1",
+              "options": [
+                "puer currit",
+                "puella cantat",
+                "puer currit amavit",
+                "est sum"
+              ],
               "question": "Phrases présent correct :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "puer currit" },
-                { "id": "b", "text": "puella cantat" },
-                { "id": "c", "text": "puer currit amavit" },
-                { "id": "d", "text": "est sum" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Currit, cantat présent ; c mélange, d faux."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Présent venire.",
               "id": "q2",
+              "options": ["vient", "venait", "viendra", "venez imp."],
               "question": "Quis venit ? venit =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "vient" },
-                { "id": "b", "text": "venait" },
-                { "id": "c", "text": "viendra" },
-                { "id": "d", "text": "venez imp." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Présent venire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ubi = où.",
               "id": "q3",
+              "options": ["où", "quand cras", "pourquoi", "comment"],
               "question": "Ubi est mater ? ubi =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "où" },
-                { "id": "b", "text": "quand cras" },
-                { "id": "c", "text": "pourquoi" },
-                { "id": "d", "text": "comment" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Ubi = où."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e sg. facere.",
               "id": "q4",
+              "options": ["tu fais", "ils font", "je fais", "faites"],
               "question": "Quid facis ? facis =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "tu fais" },
-                { "id": "b", "text": "ils font" },
-                { "id": "c", "text": "je fais" },
-                { "id": "d", "text": "faites" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "2e sg. facere."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ridere rire.",
               "id": "q5",
+              "options": [
+                "tu ris",
+                "je pleure",
+                "ils dorment",
+                "nous mangeons"
+              ],
               "question": "Cur rides ? rides =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "tu ris" },
-                { "id": "b", "text": "je pleure" },
-                { "id": "c", "text": "ils dorment" },
-                { "id": "d", "text": "nous mangeons" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Ridere rire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ire irrégulier.",
               "id": "q6",
+              "options": ["va (présent)", "allait", "ira", "aller inf."],
               "question": "It ad forum pater : it =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "va (présent)" },
-                { "id": "b", "text": "allait" },
-                { "id": "c", "text": "ira" },
-                { "id": "d", "text": "aller inf." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": " Ire irrégulier."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stare être debout.",
               "id": "q7",
+              "options": [
+                "nous sommes debout",
+                "tu es assis",
+                "ils courent",
+                "je dors"
+              ],
               "question": "Stamus iuxta domum : stamus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "nous sommes debout" },
-                { "id": "b", "text": "tu es assis" },
-                { "id": "c", "text": "ils courent" },
-                { "id": "d", "text": "je dors" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Stare être debout."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sedere s'asseoir.",
               "id": "q8",
+              "options": ["est assis", "court", "nous parlons", "vous partez"],
               "question": "Sedet sub arbore : sedet =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "est assis" },
-                { "id": "b", "text": "court" },
-                { "id": "c", "text": "nous parlons" },
-                { "id": "d", "text": "vous partez" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Sedere s'asseoir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "SVO latin flexible.",
               "id": "q9",
-              "question": "Parat cenam bona mater : ordre sens",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "bonne mère prépare repas" },
-                { "id": "b", "text": "enfant mange école" },
-                { "id": "c", "text": "maître vend livre" },
-                { "id": "d", "text": "chien lit poème" }
+                "bonne mère prépare repas",
+                "enfant mange école",
+                "maître vend livre",
+                "chien lit poème"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "SVO latin flexible."
+              "question": "Parat cenam bona mater : ordre sens",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paratus prêt.",
               "id": "q10",
-              "question": "Sum paratus : paratus =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "prêt masc." },
-                { "id": "b", "text": "fatiguée fém." },
-                { "id": "c", "text": "verbe manger" },
-                { "id": "d", "text": "adv. hier" }
+                "prêt masc.",
+                "fatiguée fém.",
+                "verbe manger",
+                "adv. hier"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Paratus prêt."
+              "question": "Sum paratus : paratus =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases au présent"
         },
         {
           "id": "q07",
-          "title": "De la maison à l'école",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Maison école ; via aussi mais 2 réponses a,b.",
               "id": "q1",
+              "options": ["domus", "ludus", "via", "oceanus lointain"],
               "question": "Lieux trajet :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "domus" },
-                { "id": "b", "text": "ludus" },
-                { "id": "c", "text": "via" },
-                { "id": "d", "text": "oceanus lointain" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Maison école ; via aussi mais 2 réponses a,b."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ad ludum vers école.",
               "id": "q2",
+              "options": [
+                "marche maison → école",
+                "nage mer → temple",
+                "vole ciel",
+                "dort forum"
+              ],
               "question": "E domo ad ludum ambulat :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "marche maison → école" },
-                { "id": "b", "text": "nage mer → temple" },
-                { "id": "c", "text": "vole ciel" },
-                { "id": "d", "text": "dort forum" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Ad ludum vers école."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Via = rue.",
               "id": "q3",
+              "options": [
+                "dans rue beaucoup gens",
+                "dans école silence",
+                "mer poissons",
+                "ciel étoiles seules"
+              ],
               "question": "In via multae personae sunt :",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "dans rue beaucoup gens" },
-                { "id": "b", "text": "dans école silence" },
-                { "id": "c", "text": "mer poissons" },
-                { "id": "d", "text": "ciel étoiles seules" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Via = rue."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Porta fém. → aperta.",
               "id": "q4",
+              "options": ["fém. ouverte", "masc. fermé", "verbe", "pl. masc."],
               "question": "Porta domus aperta est : aperta",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fém. ouverte" },
-                { "id": "b", "text": "masc. fermé" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "pl. masc." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Porta fém. → aperta."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adverbe vitesse.",
               "id": "q5",
+              "options": ["vite (adv.)", "lentement", "hier", "demain"],
               "question": "Celeriter currit puer : celeriter =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "vite (adv.)" },
-                { "id": "b", "text": "lentement" },
-                { "id": "c", "text": "hier" },
-                { "id": "d", "text": "demain" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Adverbe vitesse."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tardus en retard.",
               "id": "q6",
+              "options": [
+                "en retard / lent masc.",
+                "premier",
+                "fém. tardive",
+                "verbe"
+              ],
               "question": "Tardus puer venit : tardus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "en retard / lent masc." },
-                { "id": "b", "text": "premier" },
-                { "id": "c", "text": "fém. tardive" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Tardus en retard."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ante + acc.",
               "id": "q7",
+              "options": [
+                "devant / avant",
+                "derrière toujours",
+                "dans",
+                "sans"
+              ],
               "question": "Ante ludum expectat : ante =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "devant / avant" },
-                { "id": "b", "text": "derrière toujours" },
-                { "id": "c", "text": "dans" },
-                { "id": "d", "text": "sans" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Ante + acc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Redire revenir.",
               "id": "q8",
+              "options": [
+                "revient",
+                "part définitif",
+                "dort école",
+                "mange rue"
+              ],
               "question": "Post scholam redit : redit =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "revient" },
-                { "id": "b", "text": "part définitif" },
-                { "id": "c", "text": "dort école" },
-                { "id": "d", "text": "mange rue" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Redire revenir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prope + acc.",
               "id": "q9",
+              "options": ["près de", "loin", "sous eau", "contre guerre"],
               "question": "Prope domum habitat : prope =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "près de" },
-                { "id": "b", "text": "loin" },
-                { "id": "c", "text": "sous eau" },
-                { "id": "d", "text": "contre guerre" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Prope + acc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Via longue.",
               "id": "q10",
+              "options": ["via fém.", "est verbe seul", "masc.", "neutre pl."],
               "question": "Longa est via : longa avec",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "via fém." },
-                { "id": "b", "text": "est verbe seul" },
-                { "id": "c", "text": "masc." },
-                { "id": "d", "text": "neutre pl." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Via longue."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "De la maison à l'école"
         },
         {
           "id": "q08",
-          "title": "Sports et jeux",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Balle et osselets.",
               "id": "q1",
+              "options": ["pila", "tali", "senatus", "comitia vote"],
               "question": "Jeux romains :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "pila" },
-                { "id": "b", "text": "tali" },
-                { "id": "c", "text": "senatus" },
-                { "id": "d", "text": "comitia vote" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Balle et osselets."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iacere lancer.",
               "id": "q2",
+              "options": ["lance / jette", "mange", "lit livre", "dort"],
               "question": "Pilam iactat : iactat =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "lance / jette" },
-                { "id": "b", "text": "mange" },
-                { "id": "c", "text": "lit livre" },
-                { "id": "d", "text": "dort" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Iacere lancer."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Superlatif velox.",
               "id": "q3",
+              "options": [
+                "superlatif très rapide",
+                "comparatif",
+                "lent",
+                "verbe"
+              ],
               "question": "Cursor velocissimus : velocissimus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "superlatif très rapide" },
-                { "id": "b", "text": "comparatif" },
-                { "id": "c", "text": "lent" },
-                { "id": "d", "text": "verbe" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Superlatif velox."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Campus terrain.",
               "id": "q4",
+              "options": ["terrain / champ", "mer", "cuisine", "prison"],
               "question": "In campo ludunt : campus =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "terrain / champ" },
-                { "id": "b", "text": "mer" },
-                { "id": "c", "text": "cuisine" },
-                { "id": "d", "text": "prison" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Campus terrain."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vincere gagner.",
               "id": "q5",
+              "options": ["gagne / vainc", "perd toujours", "dort", "pleure"],
               "question": "Vincit amicus : vincit =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "gagne / vainc" },
-                { "id": "b", "text": "perd toujours" },
-                { "id": "c", "text": "dort" },
-                { "id": "d", "text": "pleure" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Vincere gagner."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Certare rivaliser.",
               "id": "q6",
+              "options": [
+                "ils rivalisent",
+                "ils dorment",
+                "nous lisons",
+                "tu chantes"
+              ],
               "question": "Certant pueri : certant =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ils rivalisent" },
-                { "id": "b", "text": "ils dorment" },
-                { "id": "c", "text": "nous lisons" },
-                { "id": "d", "text": "tu chantes" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Certare rivaliser."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adverbe fortiter.",
               "id": "q7",
+              "options": ["courageusement", "faiblement", "hier", "demain"],
               "question": "Fortiter pugnant : fortiter =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "courageusement" },
-                { "id": "b", "text": "faiblement" },
-                { "id": "c", "text": "hier" },
-                { "id": "d", "text": "demain" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Adverbe fortiter."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Placere plaire.",
               "id": "q8",
+              "options": ["plaît", "déplaît toujours", "mange", "fuit"],
               "question": "Ludus pilae placet : placet =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "plaît" },
-                { "id": "b", "text": "déplaît toujours" },
-                { "id": "c", "text": "mange" },
-                { "id": "d", "text": "fuit" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Placere plaire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fruī loisir.",
               "id": "q9",
-              "question": "Otio fruor : fruor =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "je profite / jouis" },
-                { "id": "b", "text": "je hais" },
-                { "id": "c", "text": "je vends" },
-                { "id": "d", "text": "je casse" }
+                "je profite / jouis",
+                "je hais",
+                "je vends",
+                "je casse"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Fruī loisir."
+              "question": "Otio fruor : fruor =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Laeti joyeux.",
               "id": "q10",
-              "question": "Laeti post ludum : laeti =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "heureux masc. pl." },
-                { "id": "b", "text": "tristes fém." },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "acc. sg." }
+                "heureux masc. pl.",
+                "tristes fém.",
+                "verbe",
+                "acc. sg."
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Laeti joyeux."
+              "question": "Laeti post ludum : laeti =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sports et jeux"
         },
         {
           "id": "q09",
-          "title": "Récit au présent",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Dicit, videt présent ; dixit, vidit passé.",
               "id": "q1",
+              "options": ["dicit", "videt", "dixit", "vidit"],
               "question": "Verbes récit présent :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "dicit" },
-                { "id": "b", "text": "videt" },
-                { "id": "c", "text": "dixit" },
-                { "id": "d", "text": "vidit" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Dicit, videt présent ; dixit, vidit passé."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ecce présenter.",
               "id": "q2",
+              "options": ["voici", "adieu", "silence", "hier"],
               "question": "Ecce magister ! ecce =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "voici" },
-                { "id": "b", "text": "adieu" },
-                { "id": "c", "text": "silence" },
-                { "id": "d", "text": "hier" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Ecce présenter."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Subito soudain.",
               "id": "q3",
+              "options": ["soudain", "lentement", "demain", "souvent hier"],
               "question": "Subito clamat : subito =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "soudain" },
-                { "id": "b", "text": "lentement" },
-                { "id": "c", "text": "demain" },
-                { "id": "d", "text": "souvent hier" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Subito soudain."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Omnes tous.",
               "id": "q4",
+              "options": ["tous masc. pl.", "une fille", "verbe", "neutre sg."],
               "question": "Omnes pueri audiunt : omnes =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "tous masc. pl." },
-                { "id": "b", "text": "une fille" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "neutre sg." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Omnes tous."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tum alors.",
               "id": "q5",
+              "options": ["alors", "avant", "jamais", "loin"],
               "question": "Tum ridet : tum =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "alors" },
-                { "id": "b", "text": "avant" },
-                { "id": "c", "text": "jamais" },
-                { "id": "d", "text": "loin" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Tum alors."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fabula fém.",
               "id": "q6",
+              "options": ["agréable fém.", "triste masc.", "verbe", "adv."],
               "question": "Fabula iucunda est : iucunda =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "agréable fém." },
-                { "id": "b", "text": "triste masc." },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "adv." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Fabula fém."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Monere avertir.",
               "id": "q7",
+              "options": ["avertit / conseille", "oublie", "dort", "nage"],
               "question": "Pueros monet : monet =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "avertit / conseille" },
-                { "id": "b", "text": "oublie" },
-                { "id": "c", "text": "dort" },
-                { "id": "d", "text": "nage" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Monere avertir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tacere se taire.",
               "id": "q8",
+              "options": ["se taisent", "crient", "mangent", "partent mer"],
               "question": "Tacent discipuli : tacent =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "se taisent" },
-                { "id": "b", "text": "crient" },
-                { "id": "c", "text": "mangent" },
-                { "id": "d", "text": "partent mer" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Tacere se taire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iterum encore.",
               "id": "q9",
-              "question": "Iterum narrat : iterum =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "de nouveau" },
-                { "id": "b", "text": "jamais plus" },
-                { "id": "c", "text": "hier seul" },
-                { "id": "d", "text": "demain cras" }
+                "de nouveau",
+                "jamais plus",
+                "hier seul",
+                "demain cras"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Iterum encore."
+              "question": "Iterum narrat : iterum =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Participium finita.",
               "id": "q10",
-              "question": "Finita fabula : finita =",
-              "type": "single_choice",
               "options": [
-                { "id": "a", "text": "terminée fém." },
-                { "id": "b", "text": "commencée masc." },
-                { "id": "c", "text": "verbe présent" },
-                { "id": "d", "text": "adv. vite" }
+                "terminée fém.",
+                "commencée masc.",
+                "verbe présent",
+                "adv. vite"
               ],
-              "correctAnswers": ["a"],
-              "explanation": "Participium finita."
+              "question": "Finita fabula : finita =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Récit au présent"
         },
         {
           "id": "q10",
-          "title": "Décrire et raconter — synthèse",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Adj. + présent pour niveau 3e.",
               "id": "q1",
+              "options": [
+                "adjectifs",
+                "présent indicatif",
+                "ablatif absolu seul 3e",
+                "génitif seul sans nom"
+              ],
               "question": "Outils décrire raconter :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "a", "text": "adjectifs" },
-                { "id": "b", "text": "présent indicatif" },
-                { "id": "c", "text": "ablatif absolu seul 3e" },
-                { "id": "d", "text": "génitif seul sans nom" }
-              ],
-              "correctAnswers": ["a", "b"],
-              "explanation": "Adj. + présent pour niveau 3e."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Impératif describe.",
               "id": "q2",
+              "options": [
+                "décris ta sœur",
+                "je décris",
+                "ils décrivaient",
+                "décrivez passé"
+              ],
               "question": "Describe sororem : impératif =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "décris ta sœur" },
-                { "id": "b", "text": "je décris" },
-                { "id": "c", "text": "ils décrivaient" },
-                { "id": "d", "text": "décrivez passé" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Impératif describe."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Relative quae fém.",
               "id": "q3",
+              "options": [
+                "fille qui chante",
+                "garçon qui dort",
+                "maison qui brûle",
+                "chien qui vend"
+              ],
               "question": "Puella quae cantat : sens",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "fille qui chante" },
-                { "id": "b", "text": "garçon qui dort" },
-                { "id": "c", "text": "maison qui brûle" },
-                { "id": "d", "text": "chien qui vend" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Relative quae fém."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fabulam fém. acc.",
               "id": "q4",
+              "options": ["acc. fém. entière", "nom. masc.", "verbe", "adv."],
               "question": "Hodie totam fabulam narramus : totam",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "acc. fém. entière" },
-                { "id": "b", "text": "nom. masc." },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "adv." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Fabulam fém. acc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Laeta avec puella.",
               "id": "q5",
+              "options": ["joyeuse fém.", "triste masc.", "verbe", "neutre"],
               "question": "Laeta puella ridet : laeta =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "joyeuse fém." },
-                { "id": "b", "text": "triste masc." },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "neutre" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Laeta avec puella."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Abl. voce.",
               "id": "q6",
+              "options": [
+                "garçon crie grande voix",
+                "maître dort",
+                "mère mange",
+                "chien lit"
+              ],
               "question": "Magna voce clamat puer : sens",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "garçon crie grande voix" },
-                { "id": "b", "text": "maître dort" },
-                { "id": "c", "text": "mère mange" },
-                { "id": "d", "text": "chien lit" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Abl. voce."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comme quotidie.",
               "id": "q7",
+              "options": ["chaque jour", "jamais", "hier", "une heure"],
               "question": "Cottidie haec facio : cottidie ≈",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "chaque jour" },
-                { "id": "b", "text": "jamais" },
-                { "id": "c", "text": "hier" },
-                { "id": "d", "text": "une heure" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Comme quotidie."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intellegere comprendre.",
               "id": "q8",
+              "options": ["je comprends", "j'oublie", "je cours", "je vends"],
               "question": "Intellego fabulam : intellego =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "je comprends" },
-                { "id": "b", "text": "j'oublie" },
-                { "id": "c", "text": "je cours" },
-                { "id": "d", "text": "je vends" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Intellegere comprendre."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Brevis court.",
               "id": "q9",
+              "options": ["court (jour)", "longue nuit", "verbe", "pl. masc."],
               "question": "Brevis est dies : brevis =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "court (jour)" },
-                { "id": "b", "text": "longue nuit" },
-                { "id": "c", "text": "verbe" },
-                { "id": "d", "text": "pl. masc." }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Brevis court."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sic = ainsi.",
               "id": "q10",
+              "options": ["ainsi", "non", "demain", "avant hier"],
               "question": "Sic vitam narrat : sic =",
-              "type": "single_choice",
-              "options": [
-                { "id": "a", "text": "ainsi" },
-                { "id": "b", "text": "non" },
-                { "id": "c", "text": "demain" },
-                { "id": "d", "text": "avant hier" }
-              ],
-              "correctAnswers": ["a"],
-              "explanation": "Sic = ainsi."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire et raconter — synthèse"
         }
-      ]
+      ],
+      "title": "Décrire et raconter"
     }
-  ]
+  ],
+  "year": "3e"
 }

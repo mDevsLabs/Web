@@ -1,4 +1,5 @@
 import type { UsageLimitsBudget, UsageLimitsInfo } from "@mdevs/mai-client"
+import type { GoRefusal } from "@mdevs/mai-schema/go-refusal"
 
 /** A model as the usage limits read it: its MaiCode IDs, its price and context window, and its provider. */
 export type LimitedModel = {
@@ -88,6 +89,32 @@ export function formatReset(at: number) {
   if (date.toDateString() === new Date().toDateString()) return `${time} aujourd’hui`
   const day = date.toLocaleDateString("fr-FR", { month: "short", day: "numeric" })
   return date.getHours() === 0 && date.getMinutes() === 0 ? day : `${day}, ${time}`
+}
+
+/** A day as limits read it, such as "Dec 20". */
+export function formatDay(at: number) {
+  return new Date(at).toLocaleDateString("fr-FR", { month: "short", day: "numeric" })
+}
+
+/** A Go usage window as people say it: 5-hour, weekly or monthly. */
+export function goWindowName(limitName: string | undefined) {
+  if (limitName === "5 hour") return "5 heures"
+  if (limitName === "weekly") return "hebdomadaire"
+  if (limitName === "monthly") return "mensuelle"
+  return limitName
+}
+
+/** The label for a next step MaiCode Console offers on a Go refusal, naming `plan` where it renews or resumes. */
+export function goActionLabel(kind: GoRefusal.ActionKind, plan = "Go") {
+  return {
+    renew: `Renouveler ${plan}`,
+    pay: "Payer le mois prochain",
+    update_payment: "Mettre à jour le moyen de paiement",
+    resume: `Reprendre ${plan}`,
+    extra_usage: "Activer l’utilisation du solde",
+    upgrade: "Passer à Go Plus",
+    add_balance: "Recharger le solde",
+  }[kind]
 }
 
 /** When a refused request's limit resets: MaiCode Console names it `resetsAt` in every protocol's error envelope. */

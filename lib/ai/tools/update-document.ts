@@ -37,7 +37,7 @@ export const updateDocument = ({
         session.user?.id ||
         (session.user as unknown as { email?: string })?.email;
       if (!sessionUserId) {
-        return { error: "Forbidden" };
+        return { error: "Accès refusé" };
       }
 
       const document = await getDocumentById({
@@ -53,7 +53,7 @@ export const updateDocument = ({
         document.userId !== sessionUserId &&
         document.userId !== session.user?.id
       ) {
-        return { error: "Forbidden" };
+        return { error: "Accès refusé" };
       }
 
       const effectiveDescription = (

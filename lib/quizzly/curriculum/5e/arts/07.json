@@ -1,2683 +1,2744 @@
 {
+  "flashcards": [
+    {
+      "answer": "Le timbre / Le registre (aigu ou grave)",
+      "hint": "Le timbre et le registre aident à identifier qui ou quoi produit le son.",
+      "id": "5e-arts-07-fc-1",
+      "question": "Quels éléments permettent de reconnaître une voix ou un instrument ?"
+    },
+    {
+      "answer": "Lent / Rapide",
+      "hint": "Lent et rapide qualifient la vitesse de la musique.",
+      "id": "5e-arts-07-fc-2",
+      "question": "Quels mots décrivent un tempo ?"
+    },
+    {
+      "answer": "Trompette / Harpe",
+      "hint": "Trompette et harpe n'ont ni la même famille ni la même couleur sonore.",
+      "id": "5e-arts-07-fc-3",
+      "question": "Quels instruments ont des timbres très différents ?"
+    },
+    {
+      "answer": "Tapoter en cadence / Marcher en suivant la musique",
+      "hint": "Tapoter et marcher en mesure ancrent la pulsation dans le corps.",
+      "id": "5e-arts-07-fc-4",
+      "question": "Quelles actions entraînent le sens du rythme ?"
+    }
+  ],
   "id": "5e-arts-07",
-  "year": "5e",
-  "subject": "arts",
-  "title": "Écouter et reconnaître",
   "order": 7,
+  "subject": "arts",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « Timbre et rythme » et « Styles et époques »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Timbre et rythme",
+      "Unité 2 — Styles et époques",
+      "Le timbre et le registre aident à identifier qui ou quoi produit le son.",
+      "Lent et rapide qualifient la vitesse de la musique.",
+      "Trompette et harpe n'ont ni la même famille ni la même couleur sonore."
+    ],
+    "summary": "Synthèse de Arts (5e) sur « Écouter et reconnaître » : Timbre et rythme et Styles et époques.",
+    "title": "Écouter et reconnaître"
+  },
+  "title": "Écouter et reconnaître",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Timbre et rythme",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments permettent de reconnaître une voix ou un instrument ?",
+              "correctAnswers": [0, 2],
               "explanation": "Le timbre et le registre aident à identifier qui ou quoi produit le son.",
+              "id": "q1",
               "options": [
                 "Le timbre",
                 "La couleur des cheveux du musicien",
                 "Le registre (aigu ou grave)",
                 "La taille de la salle"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels éléments permettent de reconnaître une voix ou un instrument ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le timbre, c'est :",
+              "correctAnswers": [1],
               "explanation": "Le timbre décrit la « couleur » sonore qui distingue deux sources.",
+              "id": "q2",
               "options": [
                 "La couleur visuelle d'un instrument",
                 "La qualité du son qui le rend reconnaissable",
                 "Le volume maximum possible",
                 "Le nombre de musiciens"
               ],
-              "correctAnswers": [1]
+              "question": "Le timbre, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un tempo lent signifie que la musique :",
+              "correctAnswers": [1],
               "explanation": "Le tempo indique la vitesse ; lent veut dire peu rapide.",
+              "id": "q3",
               "options": [
                 "Va vite",
                 "Va lentement",
                 "N'a pas de rythme",
                 "Est toujours forte"
               ],
-              "correctAnswers": [1]
+              "question": "Un tempo lent signifie que la musique :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le rythme, c'est surtout :",
+              "correctAnswers": [0],
               "explanation": "Le rythme organise la durée et la répétition des sons dans le temps.",
+              "id": "q4",
               "options": [
                 "L'organisation des sons dans le temps",
                 "La hauteur des notes seulement",
                 "Le prix du billet de concert",
                 "La langue du chanteur"
               ],
-              "correctAnswers": [0]
+              "question": "Le rythme, c'est surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Une voix d'enfant est souvent plus :",
+              "correctAnswers": [1],
               "explanation": "Les voix jeunes produisent en général des sons plus aigus.",
+              "id": "q5",
               "options": [
                 "Grave que celle d'un adulte",
                 "Aiguë que celle d'un adulte",
                 "Silencieuse qu'un piano",
                 "Basse qu'un contrebasse"
               ],
-              "correctAnswers": [1]
+              "question": "Une voix d'enfant est souvent plus :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour distinguer un violon d'une flûte, on écoute surtout :",
+              "correctAnswers": [0],
               "explanation": "Chaque instrument a un timbre propre même à hauteur égale.",
+              "id": "q6",
               "options": [
                 "Leur timbre",
                 "La marque de l'archet",
                 "La couleur du pupitre",
                 "Le nombre de pages de la partition"
               ],
-              "correctAnswers": [0]
+              "question": "Pour distinguer un violon d'une flûte, on écoute surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Accélérer le tempo, c'est :",
+              "correctAnswers": [0],
               "explanation": "Accélérer augmente la vitesse du pulse musical.",
+              "id": "q7",
               "options": [
                 "Jouer plus vite",
                 "Jouer plus bas",
                 "Changer de langue",
                 "Éteindre les lumières"
               ],
-              "correctAnswers": [0]
+              "question": "Accélérer le tempo, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une pulsation régulière sert à :",
+              "correctAnswers": [0],
               "explanation": "La pulsation donne un repère stable pour le rythme.",
+              "id": "q8",
               "options": [
                 "Sentir un battement régulier",
                 "Mesurer la température",
                 "Compter les places assises",
                 "Choisir les paroles"
               ],
-              "correctAnswers": [0]
+              "question": "Une pulsation régulière sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un tambour frappe surtout des :",
+              "correctAnswers": [1],
               "explanation": "Les percussions marquent souvent le rythme par des frappes.",
+              "id": "q9",
               "options": [
                 "Accords tenus très longs",
                 "Impulsions rythmiques",
                 "Silences complets",
                 "Images projetées"
               ],
-              "correctAnswers": [1]
+              "question": "Un tambour frappe surtout des :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Écouter attentivement le timbre aide à :",
+              "correctAnswers": [0],
               "explanation": "Reconnaître le timbre permet d'identifier voix et instruments.",
+              "id": "q10",
               "options": [
                 "Nommer qui joue ou chante",
                 "Lire un roman sans musique",
                 "Calculer une division",
                 "Dessiner un paysage"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter attentivement le timbre aide à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots décrivent un tempo ?",
+              "correctAnswers": [0, 2],
               "explanation": "Lent et rapide qualifient la vitesse de la musique.",
+              "id": "q1",
               "options": ["Lent", "Bleu", "Rapide", "Carré"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots décrivent un tempo ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une guitare et un piano jouant la même note peuvent sonner différemment à cause :",
+              "correctAnswers": [0],
               "explanation": "Le timbre change même si la hauteur de la note est identique.",
+              "id": "q2",
               "options": [
                 "Du timbre",
                 "De l'heure du concert",
                 "Du prénom du compositeur",
                 "De la météo"
               ],
-              "correctAnswers": [0]
+              "question": "Une guitare et un piano jouant la même note peuvent sonner différemment à cause :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Chanter « en rythme », c'est :",
+              "correctAnswers": [0],
               "explanation": "Être en rythme, c'est respecter la durée et les accents prévus.",
+              "id": "q3",
               "options": [
                 "Respecter le placement des syllabes dans le temps",
                 "Parler sans musique",
                 "Changer de voix à chaque mot",
                 "Ignorer la mélodie"
               ],
-              "correctAnswers": [0]
+              "question": "Chanter « en rythme », c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un tempo rapide donne souvent une impression de :",
+              "correctAnswers": [0],
               "explanation": "La vitesse influence l'énergie perçue de la musique.",
+              "id": "q4",
               "options": [
                 "Mouvement et énergie",
                 "Sommeil forcé",
                 "Immobilité totale",
                 "Silence absolu"
               ],
-              "correctAnswers": [0]
+              "question": "Un tempo rapide donne souvent une impression de :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La voix grave est plutôt :",
+              "correctAnswers": [0],
               "explanation": "Grave désigne des sons bas, aigu des sons hauts.",
+              "id": "q5",
               "options": ["Basse", "Très aiguë", "Invisible", "Sans vibration"],
-              "correctAnswers": [0]
+              "question": "La voix grave est plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Les cymbales font surtout entendre un son :",
+              "correctAnswers": [0],
               "explanation": "Les cymbales ont un timbre métallique et brillant.",
+              "id": "q6",
               "options": [
                 "Métallique et brillant",
                 "Comme un murmure",
                 "Comme une flûte douce",
                 "Sans aucun son"
               ],
-              "correctAnswers": [0]
+              "question": "Les cymbales font surtout entendre un son :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ralentir le tempo, c'est :",
+              "correctAnswers": [0],
               "explanation": "Ralentir diminue la vitesse du rythme.",
+              "id": "q7",
               "options": [
                 "Jouer plus lentement",
                 "Jouer plus fort uniquement",
                 "Supprimer la mélodie",
                 "Doubler le nombre d'instruments"
               ],
-              "correctAnswers": [0]
+              "question": "Ralentir le tempo, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Clapper des mains en cadence, c'est reproduire :",
+              "correctAnswers": [0],
               "explanation": "La cadence reprend une pulsation ou un motif rythmique.",
+              "id": "q8",
               "options": [
                 "Un rythme ou une pulsation",
                 "Une couleur",
                 "Une odeur",
                 "Une carte géographique"
               ],
-              "correctAnswers": [0]
+              "question": "Clapper des mains en cadence, c'est reproduire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le saxophone a un timbre souvent décrit comme :",
+              "correctAnswers": [0],
               "explanation": "Le saxophone produit un son chaud et expressif.",
+              "id": "q9",
               "options": [
                 "Chaud et expressif",
                 "Identique à un triangle seul",
                 "Toujours silencieux",
                 "Comme du papier froissé"
               ],
-              "correctAnswers": [0]
+              "question": "Le saxophone a un timbre souvent décrit comme :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour entraîner l'oreille au rythme, on peut :",
+              "correctAnswers": [0],
               "explanation": "Frapper ou marcher en mesure renforce le sens du rythme.",
+              "id": "q10",
               "options": [
                 "Marcher ou taper en suivant la pulsation",
                 "Fermer les yeux et ne rien faire",
                 "Lire sans écouter",
                 "Changer d'instrument chaque seconde"
               ],
-              "correctAnswers": [0]
+              "question": "Pour entraîner l'oreille au rythme, on peut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels instruments ont des timbres très différents ?",
+              "correctAnswers": [0, 2],
               "explanation": "Trompette et harpe n'ont ni la même famille ni la même couleur sonore.",
+              "id": "q1",
               "options": [
                 "Trompette",
                 "Deux clones identiques",
                 "Harpe",
                 "Deux notes identiques au synthé"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels instruments ont des timbres très différents ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le tempo se ressent en :",
+              "correctAnswers": [0],
               "explanation": "On perçoit le tempo en suivant le battement régulier.",
+              "id": "q2",
               "options": [
                 "Écoutant la vitesse du battement",
                 "Regardant la couverture du CD",
                 "Comptant les musiciens assis",
                 "Mesurant la hauteur du plafond"
               ],
-              "correctAnswers": [0]
+              "question": "Le tempo se ressent en :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une mélodie chantée a un timbre lié à :",
+              "correctAnswers": [0],
               "explanation": "Chaque voix humaine a une couleur sonore personnelle.",
+              "id": "q3",
               "options": [
                 "La personne qui chante",
                 "La couleur du micro",
                 "Le nombre de projecteurs",
                 "La taille du public"
               ],
-              "correctAnswers": [0]
+              "question": "Une mélodie chantée a un timbre lié à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Jouer staccato, c'est :",
+              "correctAnswers": [0],
               "explanation": "Staccato signifie des notes courtes et détachées dans le rythme.",
+              "id": "q4",
               "options": [
                 "Des notes courtes et séparées",
                 "Des notes infiniment longues",
                 "Sans aucun son",
                 "Uniquement des silences"
               ],
-              "correctAnswers": [0]
+              "question": "Jouer staccato, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un métronome aide à :",
+              "correctAnswers": [0],
               "explanation": "Le métronome marque un tempo régulier pour s'entraîner.",
+              "id": "q5",
               "options": [
                 "Garder un tempo stable",
                 "Changer le timbre",
                 "Peindre la scène",
                 "Traduire les paroles"
               ],
-              "correctAnswers": [0]
+              "question": "Un métronome aide à :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "La contrebasse produit des sons plutôt :",
+              "correctAnswers": [0],
               "explanation": "Les cordes longues et épaisses sonnent plus graves.",
+              "id": "q6",
               "options": [
                 "Graves",
                 "Très aigus comme un piccolo",
                 "Sans hauteur",
                 "Uniquement des claquements"
               ],
-              "correctAnswers": [0]
+              "question": "La contrebasse produit des sons plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Syncoper, c'est :",
+              "correctAnswers": [0],
               "explanation": "La syncope déplace un accent sur un temps faible ou inattendu.",
+              "id": "q7",
               "options": [
                 "Placer un accent sur un temps inattendu",
                 "Supprimer tout rythme",
                 "Doubler le volume en permanence",
                 "Changer de langue"
               ],
-              "correctAnswers": [0]
+              "question": "Syncoper, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Écouter deux enregistrements du même morceau peut montrer :",
+              "correctAnswers": [0],
               "explanation": "Interprètes et instruments changent le timbre global.",
+              "id": "q8",
               "options": [
                 "Des timbres différents",
                 "La même couleur de mur",
                 "Le même plat de cantine",
                 "Identité visuelle seule"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter deux enregistrements du même morceau peut montrer :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un tempo modéré est :",
+              "correctAnswers": [0],
               "explanation": "Modéré se situe entre très lent et très rapide.",
+              "id": "q9",
               "options": [
                 "Ni très lent ni très rapide",
                 "Toujours extrême",
                 "Sans pulsation",
                 "Impossible à entendre"
               ],
-              "correctAnswers": [0]
+              "question": "Un tempo modéré est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le triangle a un timbre :",
+              "correctAnswers": [0],
               "explanation": "Le triangle émet un son clair et métallique bref.",
+              "id": "q10",
               "options": [
                 "Clair et métallique",
                 "Comme une grosse caisse seule",
                 "Comme une voix basse",
                 "Totalement étouffé"
               ],
-              "correctAnswers": [0]
+              "question": "Le triangle a un timbre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles actions entraînent le sens du rythme ?",
+              "correctAnswers": [0, 2],
               "explanation": "Tapoter et marcher en mesure ancrent la pulsation dans le corps.",
+              "id": "q1",
               "options": [
                 "Tapoter en cadence",
                 "Ignorer la musique",
                 "Marcher en suivant la musique",
                 "Lire un journal sans son"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles actions entraînent le sens du rythme ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un chœur mêle plusieurs timbres de :",
+              "correctAnswers": [0],
               "explanation": "Plusieurs voix créent une richesse de timbres ensemble.",
+              "id": "q2",
               "options": [
                 "Voix humaines",
                 "Projecteurs",
                 "Chaises",
                 "Partitions vides"
               ],
-              "correctAnswers": [0]
+              "question": "Un chœur mêle plusieurs timbres de :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Plus le tempo est rapide, plus les battements :",
+              "correctAnswers": [0],
               "explanation": "Un tempo rapide rapproche les battements dans le temps.",
+              "id": "q3",
               "options": [
                 "Se succèdent vite",
                 "Disparaissent totalement",
                 "Ralentissent",
                 "Devienent visuels"
               ],
-              "correctAnswers": [0]
+              "question": "Plus le tempo est rapide, plus les battements :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La flûte traversière sonne plutôt :",
+              "correctAnswers": [0],
               "explanation": "La flûte a un timbre léger et aéré.",
+              "id": "q4",
               "options": [
                 "Légère et aérée",
                 "Comme un gong géant",
                 "Comme un moteur",
                 "Toujours très grave"
               ],
-              "correctAnswers": [0]
+              "question": "La flûte traversière sonne plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dans une fanfare, les cuivres ont un timbre :",
+              "correctAnswers": [0],
               "explanation": "Trompettes et trombones sonnent puissants et brillants.",
+              "id": "q5",
               "options": [
                 "Puissant et brillant",
                 "Toujours chuchoté",
                 "Identique au silence",
                 "Comme du tissu"
               ],
-              "correctAnswers": [0]
+              "question": "Dans une fanfare, les cuivres ont un timbre :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une ostinato rythmique, c'est :",
+              "correctAnswers": [0],
               "explanation": "Un ostinato répète un motif rythmique plusieurs fois.",
+              "id": "q6",
               "options": [
                 "Un motif rythmique qui revient",
                 "Une note unique tenue",
                 "L'absence de pulsation",
                 "Un changement de langue"
               ],
-              "correctAnswers": [0]
+              "question": "Une ostinato rythmique, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Chuchoter une mélodie change surtout :",
+              "correctAnswers": [0],
               "explanation": "Chuchoter modifie l'intensité mais garde souvent le même timbre de voix.",
+              "id": "q7",
               "options": [
                 "L'intensité du son",
                 "La famille de l'instrument",
                 "Le nombre de mesures visuelles",
                 "La couleur du rideau"
               ],
-              "correctAnswers": [0]
+              "question": "Chuchoter une mélodie change surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Reconnaître un instrument à l'aveugle, c'est reconnaître :",
+              "correctAnswers": [0],
               "explanation": "Sans regarder, on s'appuie sur le timbre caractéristique.",
+              "id": "q8",
               "options": [
                 "Son timbre",
                 "La couleur de sa housse",
                 "Le prénom du luthier",
                 "La date du concert"
               ],
-              "correctAnswers": [0]
+              "question": "Reconnaître un instrument à l'aveugle, c'est reconnaître :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un silence dans la musique fait partie :",
+              "correctAnswers": [0],
               "explanation": "Les silences rythmiques structurent aussi la musique.",
+              "id": "q9",
               "options": [
                 "Du rythme et de la forme",
                 "Uniquement du décor",
                 "Du programme de mathématiques",
                 "De l'éclairage"
               ],
-              "correctAnswers": [0]
+              "question": "Un silence dans la musique fait partie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Deux frères avec des voix différentes montrent que le timbre :",
+              "correctAnswers": [0],
               "explanation": "Même famille, timbres vocaux personnels distincts.",
+              "id": "q10",
               "options": [
                 "Varie d'une personne à l'autre",
                 "Est identique pour tous",
                 "N'existe pas",
                 "Dépend du prénom écrit"
               ],
-              "correctAnswers": [0]
+              "question": "Deux frères avec des voix différentes montrent que le timbre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes parlent de hauteur de voix ou de son ?",
+              "correctAnswers": [0, 2],
               "explanation": "Aigu et grave décrivent la hauteur, proche du registre.",
+              "id": "q1",
               "options": ["Aigu", "Carré", "Grave", "Triangulaire"],
-              "correctAnswers": [0, 2]
+              "question": "Quels termes parlent de hauteur de voix ou de son ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La grosse caisse marque souvent :",
+              "correctAnswers": [0],
               "explanation": "La grosse caisse renforce les temps forts du rythme.",
+              "id": "q2",
               "options": [
                 "Les temps forts",
                 "Les paroles seulement",
                 "La lumière rouge",
                 "La météo"
               ],
-              "correctAnswers": [0]
+              "question": "La grosse caisse marque souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un solo de violon met en avant :",
+              "correctAnswers": [0],
               "explanation": "Le solo laisse entendre clairement le timbre du violon.",
+              "id": "q3",
               "options": [
                 "Le timbre du violon",
                 "Le nombre de pages",
                 "La couleur des murs",
                 "Le prix des billets"
               ],
-              "correctAnswers": [0]
+              "question": "Un solo de violon met en avant :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Jouer en accelerando, c'est :",
+              "correctAnswers": [0],
               "explanation": "Accelerando signifie progressivement plus rapide.",
+              "id": "q4",
               "options": [
                 "Accélérer peu à peu",
                 "Ralentir peu à peu",
                 "Rester immobile",
                 "Couper le son"
               ],
-              "correctAnswers": [0]
+              "question": "Jouer en accelerando, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La clarinette a un timbre souvent perçu comme :",
+              "correctAnswers": [0],
               "explanation": "La clarinette peut sonner rond et chaleureux.",
+              "id": "q5",
               "options": [
                 "Rond et chaleureux",
                 "Comme un marteau seul",
                 "Sans vibration",
                 "Comme du verre cassé toujours"
               ],
-              "correctAnswers": [0]
+              "question": "La clarinette a un timbre souvent perçu comme :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Compter « 1, 2, 3, 4 » en musique populaire aide à :",
+              "correctAnswers": [0],
               "explanation": "Compter suit la pulsation en quatre temps.",
+              "id": "q6",
               "options": [
                 "Suivre la pulsation",
                 "Changer le timbre",
                 "Lire une carte",
                 "Peindre"
               ],
-              "correctAnswers": [0]
+              "question": "Compter « 1, 2, 3, 4 » en musique populaire aide à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un orchestre réunit des timbres :",
+              "correctAnswers": [0],
               "explanation": "Chaque famille d'instruments apporte une couleur différente.",
+              "id": "q7",
               "options": [
                 "Variés",
                 "Tous identiques",
                 "Silencieux",
                 "Visuels seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Un orchestre réunit des timbres :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ralentir peu à peu s'appelle souvent :",
+              "correctAnswers": [0],
               "explanation": "Ritardando indique un ralentissement progressif.",
+              "id": "q8",
               "options": [
                 "Ritardando",
                 "Accelerando",
                 "Staccato",
                 "Forte seul"
               ],
-              "correctAnswers": [0]
+              "question": "Ralentir peu à peu s'appelle souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Frapper des mains sur les temps faibles crée :",
+              "correctAnswers": [0],
               "explanation": "Accentuer les temps faibles produit une syncope ressentie.",
+              "id": "q9",
               "options": [
                 "Un effet rythmique décalé",
                 "Un changement de timbre de piano",
                 "Une nouvelle langue",
                 "Un décor"
               ],
-              "correctAnswers": [0]
+              "question": "Frapper des mains sur les temps faibles crée :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le hautbois se distingue par un timbre :",
+              "correctAnswers": [0],
               "explanation": "Le hautbois a une couleur nasillarde et expressive.",
+              "id": "q10",
               "options": [
                 "Nasillard et expressif",
                 "Comme une caisse claire seule",
                 "Totalement identique au silence",
                 "Comme un basson bas uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "Le hautbois se distingue par un timbre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments font partie de l'écoute active ?",
+              "correctAnswers": [0, 2],
               "explanation": "Repérer timbre et tempo demande une écoute attentive.",
+              "id": "q1",
               "options": [
                 "Repérer le timbre",
                 "Ignorer les sons",
                 "Sentir le tempo",
                 "Regarder son téléphone"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels éléments font partie de l'écoute active ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une voix en falsetto est plutôt :",
+              "correctAnswers": [0],
               "explanation": "Le falsetto utilise une partie aiguë de la voix.",
+              "id": "q2",
               "options": ["Aiguë", "Très grave", "Silencieuse", "Sans air"],
-              "correctAnswers": [0]
+              "question": "Une voix en falsetto est plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le rythme ternaire se compte souvent :",
+              "correctAnswers": [0],
               "explanation": "Le ternaire organise la pulsation par groupes de trois.",
+              "id": "q3",
               "options": [
                 "Par trois",
                 "Par dix-sept",
                 "Sans nombre",
                 "Par couleur"
               ],
-              "correctAnswers": [0]
+              "question": "Le rythme ternaire se compte souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un piano frappé fort et un piano frappé doucement :",
+              "correctAnswers": [0],
               "explanation": "L'intensité change, le timbre du piano reste reconnaissable.",
+              "id": "q4",
               "options": [
                 "Ont le même timbre de base",
                 "Changent de famille",
                 "Devienent une flûte",
                 "Perdent tout son"
               ],
-              "correctAnswers": [0]
+              "question": "Un piano frappé fort et un piano frappé doucement :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La caisse claire dans la batterie :",
+              "correctAnswers": [0],
               "explanation": "La caisse claire accentue le rythme avec des frappes nettes.",
+              "id": "q5",
               "options": [
                 "Trace un rythme net",
                 "Ne sert jamais",
                 "Remplace la voix",
                 "Éclaire la scène"
               ],
-              "correctAnswers": [0]
+              "question": "La caisse claire dans la batterie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un morceau très lent peut être décrit comme :",
+              "correctAnswers": [0],
               "explanation": "Lent qualifie un tempo bas.",
+              "id": "q6",
               "options": ["Lent", "Fulminant", "Sans durée", "Invisible"],
-              "correctAnswers": [0]
+              "question": "Un morceau très lent peut être décrit comme :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le ukulélé a un timbre :",
+              "correctAnswers": [0],
               "explanation": "Le ukulélé sonne léger et ensoleillé.",
+              "id": "q7",
               "options": [
                 "Léger et ensoleillé",
                 "Comme une tuba seule",
                 "Comme un orage",
                 "Toujours très lourd"
               ],
-              "correctAnswers": [0]
+              "question": "Le ukulélé a un timbre :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Danser en suivant la musique, c'est suivre :",
+              "correctAnswers": [0],
               "explanation": "La danse épouse le rythme et le tempo.",
+              "id": "q8",
               "options": [
                 "Le rythme et le tempo",
                 "La couleur du costume seule",
                 "Le nombre de pages",
                 "La météo"
               ],
-              "correctAnswers": [0]
+              "question": "Danser en suivant la musique, c'est suivre :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Deux notes jouées l'une après l'autre forment :",
+              "correctAnswers": [0],
               "explanation": "Une succession de notes crée une ligne mélodique rythmée.",
+              "id": "q9",
               "options": [
                 "Une ligne mélodique",
                 "Un timbre unique fixe",
                 "Un décor",
                 "Un silence total"
               ],
-              "correctAnswers": [0]
+              "question": "Deux notes jouées l'une après l'autre forment :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le cor d'harmonie a un timbre :",
+              "correctAnswers": [0],
               "explanation": "Le cor sonne rond et lointain.",
+              "id": "q10",
               "options": [
                 "Rond et lointain",
                 "Comme un triangle minuscule",
                 "Sans harmoniques",
                 "Comme du papier"
               ],
-              "correctAnswers": [0]
+              "question": "Le cor d'harmonie a un timbre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples décrivent bien le rythme ?",
+              "correctAnswers": [0, 2],
               "explanation": "Pulsation et durée des sons construisent le rythme.",
+              "id": "q1",
               "options": [
                 "Pulsation régulière",
                 "Couleur des yeux",
                 "Durée des sons",
                 "Taille du chapeau"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels couples décrivent bien le rythme ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un beatbox imite des :",
+              "correctAnswers": [0],
               "explanation": "Le beatbox reproduit des percussions et des timbres avec la voix.",
+              "id": "q2",
               "options": [
                 "Sons percussifs avec la bouche",
                 "Images fixes",
                 "Paroles sans rythme",
                 "Instruments silencieux"
               ],
-              "correctAnswers": [0]
+              "question": "Un beatbox imite des :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Tempo identique signifie :",
+              "correctAnswers": [0],
               "explanation": "Même tempo veut dire même vitesse de pulsation.",
+              "id": "q3",
               "options": [
                 "Même vitesse",
                 "Même timbre obligatoire",
                 "Même paroles",
                 "Même décor"
               ],
-              "correctAnswers": [0]
+              "question": "Tempo identique signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La voix parlée et la voix chantée :",
+              "correctAnswers": [0],
               "explanation": "On reconnaît la même personne grâce au timbre vocal.",
+              "id": "q4",
               "options": [
                 "Partagent un timbre reconnaissable",
                 "N'ont aucun lien",
                 "Changent de personne",
                 "Perdent le rythme"
               ],
-              "correctAnswers": [0]
+              "question": "La voix parlée et la voix chantée :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un motif rythmique court qui revient est :",
+              "correctAnswers": [0],
               "explanation": "Un motif répété structure le rythme du morceau.",
+              "id": "q5",
               "options": [
                 "Une cellule rythmique",
                 "Un timbre unique",
                 "Une lumière",
                 "Un texte"
               ],
-              "correctAnswers": [0]
+              "question": "Un motif rythmique court qui revient est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le xylophone a un timbre :",
+              "correctAnswers": [0],
               "explanation": "Le xylophone sonne sec et clair.",
+              "id": "q6",
               "options": [
                 "Sec et clair",
                 "Comme une voix basse",
                 "Comme un basson",
                 "Toujours étouffé"
               ],
-              "correctAnswers": [0]
+              "question": "Le xylophone a un timbre :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Jouer en legato lie les notes :",
+              "correctAnswers": [0],
               "explanation": "Legato adoucit le rythme en reliant les sons.",
+              "id": "q7",
               "options": [
                 "De façon fluide",
                 "Par coups très secs",
                 "Sans son",
                 "En silence total"
               ],
-              "correctAnswers": [0]
+              "question": "Jouer en legato lie les notes :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un tempo très rapide convient parfois à :",
+              "correctAnswers": [0],
               "explanation": "Certaines danses rapides demandent un tempo vif.",
+              "id": "q8",
               "options": [
                 "Une danse énergique",
                 "Une sieste",
                 "Une lecture silencieuse",
                 "Un film muet seul"
               ],
-              "correctAnswers": [0]
+              "question": "Un tempo très rapide convient parfois à :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Les cordes frottées au violon produisent un timbre :",
+              "correctAnswers": [0],
               "explanation": "L'archet fait chanter les cordes de façon continue.",
+              "id": "q9",
               "options": [
                 "Continu et chantant",
                 "Comme un tambour seul",
                 "Sans hauteur",
                 "Comme un clavier"
               ],
-              "correctAnswers": [0]
+              "question": "Les cordes frottées au violon produisent un timbre :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Écouter le même morceau en version lente et rapide change surtout :",
+              "correctAnswers": [0],
               "explanation": "Deux tempi différents modifient la vitesse perçue.",
+              "id": "q10",
               "options": [
                 "Le tempo",
                 "La couleur des murs",
                 "Le nombre de musiciens obligatoire",
                 "La langue du pays"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter le même morceau en version lente et rapide change surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels instruments sont des percussions ?",
+              "correctAnswers": [0, 2],
               "explanation": "Tambour et maracas frappent ou secouent pour le rythme.",
+              "id": "q1",
               "options": ["Tambour", "Violon", "Maracas", "Flûte"],
-              "correctAnswers": [0, 2]
+              "question": "Quels instruments sont des percussions ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le timbre d'une voix cassée par l'émotion reste :",
+              "correctAnswers": [0],
               "explanation": "On reconnaît toujours la personne malgré l'émotion.",
+              "id": "q2",
               "options": [
                 "Reconnaissable",
                 "Celle d'un autre adulte",
                 "Silencieuse",
                 "Un piano"
               ],
-              "correctAnswers": [0]
+              "question": "Le timbre d'une voix cassée par l'émotion reste :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un tempo « allegro » suggère :",
+              "correctAnswers": [0],
               "explanation": "Allegro indique un mouvement assez vif.",
+              "id": "q3",
               "options": [
                 "Assez rapide",
                 "Très lent",
                 "Sans rythme",
                 "Sans son"
               ],
-              "correctAnswers": [0]
+              "question": "Un tempo « allegro » suggère :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La batterie électronique peut imiter :",
+              "correctAnswers": [0],
               "explanation": "Les pads numériques reproduisent divers timbres percussifs.",
+              "id": "q4",
               "options": [
                 "Des timbres percussifs variés",
                 "Uniquement le silence",
                 "Des odeurs",
                 "Des cartes"
               ],
-              "correctAnswers": [0]
+              "question": "La batterie électronique peut imiter :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Chanter en canon, c'est :",
+              "correctAnswers": [0],
               "explanation": "Le canon décale les entrées tout en gardant le rythme.",
+              "id": "q5",
               "options": [
                 "Entrer à des moments décalés",
                 "Changer de timbre en silence",
                 "Supprimer la pulsation",
                 "Lire un livre"
               ],
-              "correctAnswers": [0]
+              "question": "Chanter en canon, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le basson sonne plutôt :",
+              "correctAnswers": [0],
               "explanation": "Le basson appartient aux registres graves des bois.",
+              "id": "q6",
               "options": [
                 "Grave",
                 "Comme un piccolo",
                 "Comme un triangle seul",
                 "Sans air"
               ],
-              "correctAnswers": [0]
+              "question": "Le basson sonne plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un rubato donne une impression de :",
+              "correctAnswers": [0],
               "explanation": "Rubato assouplit légèrement le tempo expressif.",
+              "id": "q7",
               "options": [
                 "Liberté dans le tempo",
                 "Rythme mécanique fixe",
                 "Silence total",
                 "Changement de langue"
               ],
-              "correctAnswers": [0]
+              "question": "Un rubato donne une impression de :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Les castagnettes accentuent :",
+              "correctAnswers": [0],
               "explanation": "Les castagnettes claquent sur des temps précis.",
+              "id": "q8",
               "options": [
                 "Le rythme",
                 "La couleur du ciel",
                 "Les paroles écrites",
                 "Le prix du billet"
               ],
-              "correctAnswers": [0]
+              "question": "Les castagnettes accentuent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un whistle (sifflet) a un timbre :",
+              "correctAnswers": [0],
               "explanation": "Le sifflet produit un son aigu et perçant.",
+              "id": "q9",
               "options": [
                 "Aigu et perçant",
                 "Grave comme un tuba",
                 "Comme une grosse caisse",
                 "Muet"
               ],
-              "correctAnswers": [0]
+              "question": "Un whistle (sifflet) a un timbre :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour comparer deux tempi, on écoute :",
+              "correctAnswers": [0],
               "explanation": "La vitesse du pulse permet de comparer les tempi.",
+              "id": "q10",
               "options": [
                 "Quel pulse est plus rapide",
                 "La couleur des costumes",
                 "Le nombre de lumières",
                 "La taille de la salle"
               ],
-              "correctAnswers": [0]
+              "question": "Pour comparer deux tempi, on écoute :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels gestes aident à sentir la pulsation ?",
+              "correctAnswers": [0, 2],
               "explanation": "Balancer le corps ou taper le pied suit le battement.",
+              "id": "q1",
               "options": [
                 "Balancer le corps",
                 "Fermer les oreilles",
                 "Taper le pied",
                 "Lire sans écouter"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels gestes aident à sentir la pulsation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une note tenue longtemps affecte surtout :",
+              "correctAnswers": [0],
               "explanation": "La durée est un aspect du rythme.",
+              "id": "q2",
               "options": [
                 "La durée rythmique",
                 "Le timbre de la lune",
                 "La couleur du pupitre",
                 "Le prénom du chef"
               ],
-              "correctAnswers": [0]
+              "question": "Une note tenue longtemps affecte surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le trombone a un timbre :",
+              "correctAnswers": [0],
               "explanation": "Le trombone peut être puissant et cuivré.",
+              "id": "q3",
               "options": [
                 "Cuivré et puissant",
                 "Comme une harpe seule",
                 "Comme un chuchotement",
                 "Toujours aigu"
               ],
-              "correctAnswers": [0]
+              "question": "Le trombone a un timbre :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un morceau en 3 temps se danse parfois en :",
+              "correctAnswers": [0],
               "explanation": "La valse suit une pulsation ternaire.",
+              "id": "q4",
               "options": [
                 "Valsant",
                 "Silence complet",
                 "Sans mouvement",
                 "Lecture seule"
               ],
-              "correctAnswers": [0]
+              "question": "Un morceau en 3 temps se danse parfois en :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Mélanger voix et instruments enrichit :",
+              "correctAnswers": [0],
               "explanation": "Plus de sources sonores créent plus de timbres.",
+              "id": "q5",
               "options": [
                 "La palette de timbres",
                 "Le nombre de chaises",
                 "La météo",
                 "Les mathématiques seules"
               ],
-              "correctAnswers": [0]
+              "question": "Mélanger voix et instruments enrichit :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un tempo « adagio » est plutôt :",
+              "correctAnswers": [0],
               "explanation": "Adagio indique un tempo lent.",
+              "id": "q6",
               "options": [
                 "Lent",
                 "Très rapide",
                 "Sans pulsation",
                 "Sans instruments"
               ],
-              "correctAnswers": [0]
+              "question": "Un tempo « adagio » est plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La voix soprano est généralement :",
+              "correctAnswers": [0],
               "explanation": "Soprano désigne une voix aiguë féminine ou enfant.",
+              "id": "q7",
               "options": [
                 "Aiguë",
                 "Très grave",
                 "Silencieuse",
                 "Un instrument à vent"
               ],
-              "correctAnswers": [0]
+              "question": "La voix soprano est généralement :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un break rythmique, c'est :",
+              "correctAnswers": [0],
               "explanation": "Un break suspend ou change le motif rythmique habituel.",
+              "id": "q8",
               "options": [
                 "Un moment où le rythme change ou s'arrête",
                 "Un changement de couleur de rideau",
                 "Une nouvelle langue",
                 "Un décor neuf"
               ],
-              "correctAnswers": [0]
+              "question": "Un break rythmique, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "L'accordéon combine souvent :",
+              "correctAnswers": [0],
               "explanation": "L'accordéon mêle anche et clavier pour un timbre reconnaissable.",
+              "id": "q9",
               "options": [
                 "Vent et clavier",
                 "Uniquement percussion",
                 "Silence",
                 "Lumière"
               ],
-              "correctAnswers": [0]
+              "question": "L'accordéon combine souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Écouter le timbre aide à deviner :",
+              "correctAnswers": [0],
               "explanation": "Le timbre révèle la famille ou l'instrument.",
+              "id": "q10",
               "options": [
                 "Quel instrument joue",
                 "La date de naissance du public",
                 "La couleur des murs",
                 "Le menu de cantine"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter le timbre aide à deviner :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots décrivent une musique vive ?",
+              "correctAnswers": [0, 2],
               "explanation": "Vif et rapide évoquent un tempo énergique.",
+              "id": "q1",
               "options": ["Vif", "Immobile", "Rapide", "Silencieux"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots décrivent une musique vive ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le rythme rapproché des paroles en rap montre :",
+              "correctAnswers": [0],
               "explanation": "Le flow place les syllabes sur le rythme.",
+              "id": "q2",
               "options": [
                 "Un placement rythmique des mots",
                 "Un changement de timbre de violon",
                 "Une absence de tempo",
                 "Un décor"
               ],
-              "correctAnswers": [0]
+              "question": "Le rythme rapproché des paroles en rap montre :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un ensemble de percussions a surtout des timbres :",
+              "correctAnswers": [0],
               "explanation": "Chaque percussion frappe avec une couleur différente.",
+              "id": "q3",
               "options": [
                 "Percussifs variés",
                 "Uniquement graves",
                 "Identiques au silence",
                 "Visuels"
               ],
-              "correctAnswers": [0]
+              "question": "Un ensemble de percussions a surtout des timbres :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ralentir à la fin d'un morceau crée :",
+              "correctAnswers": [0],
               "explanation": "Un ralentissement final est un effet expressif de tempo.",
+              "id": "q4",
               "options": [
                 "Un effet de conclusion",
                 "Un timbre de flûte obligatoire",
                 "Une absence de rythme",
                 "Un texte"
               ],
-              "correctAnswers": [0]
+              "question": "Ralentir à la fin d'un morceau crée :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La voix de poitrine est plutôt :",
+              "correctAnswers": [0],
               "explanation": "La voix de poitrine utilise le registre naturel, souvent plus grave.",
+              "id": "q5",
               "options": [
                 "Plus pleine et grave",
                 "Toujours falsetto",
                 "Silencieuse",
                 "Un instrument"
               ],
-              "correctAnswers": [0]
+              "question": "La voix de poitrine est plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un shaker (hochement) ajoute :",
+              "correctAnswers": [0],
               "explanation": "Le shaker remplit l'espace rythmique par un froissement régulier.",
+              "id": "q6",
               "options": [
                 "Une trame rythmique légère",
                 "Une mélodie sans rythme",
                 "Un décor",
                 "Une lumière"
               ],
-              "correctAnswers": [0]
+              "question": "Un shaker (hochement) ajoute :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Deux morceaux au même tempo ont :",
+              "correctAnswers": [0],
               "explanation": "Le tempo peut être identique avec des timbres différents.",
+              "id": "q7",
               "options": [
                 "La même vitesse de pulse",
                 "Le même timbre obligatoire",
                 "Les mêmes paroles",
                 "Le même décor"
               ],
-              "correctAnswers": [0]
+              "question": "Deux morceaux au même tempo ont :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le piccolo est un instrument :",
+              "correctAnswers": [0],
               "explanation": "Le piccolo produit des sons très aigus.",
+              "id": "q8",
               "options": [
                 "Très aigu",
                 "Très grave",
                 "Sans son",
                 "Uniquement visuel"
               ],
-              "correctAnswers": [0]
+              "question": "Le piccolo est un instrument :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Imiter le cri d'un oiseau avec la voix joue sur :",
+              "correctAnswers": [0],
               "explanation": "Imiter change le timbre et la hauteur de la voix.",
+              "id": "q9",
               "options": [
                 "Le timbre et la hauteur",
                 "Le prix du billet",
                 "La couleur du sol",
                 "Le nombre de pages"
               ],
-              "correctAnswers": [0]
+              "question": "Imiter le cri d'un oiseau avec la voix joue sur :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bien entraîner timbre et rythme, c'est :",
+              "correctAnswers": [0],
               "explanation": "L'écoute répétée affine la reconnaissance des sons.",
+              "id": "q10",
               "options": [
                 "Écouter et reproduire des motifs",
                 "Ignorer la musique",
                 "Ne regarder que la scène",
                 "Lire sans son"
               ],
-              "correctAnswers": [0]
+              "question": "Bien entraîner timbre et rythme, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Timbre et rythme"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Styles et époques",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels exemples opposent musique ancienne et actuelle ?",
+              "correctAnswers": [0, 1],
               "explanation": "Chant grégorien et pop moderne appartiennent à des époques différentes.",
+              "id": "q1",
               "options": [
                 "Chant grégorien médiéval",
                 "Pop actuelle au synthé",
                 "Deux morceaux identiques du même jour",
                 "Silence"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels exemples opposent musique ancienne et actuelle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une musique « ancienne » peut désigner :",
+              "correctAnswers": [0],
               "explanation": "Ancienne renvoie à des siècles passés, pas à hier seulement.",
+              "id": "q2",
               "options": [
                 "Des musiques de périodes lointaines",
                 "Uniquement la musique d'hier",
                 "Un bruit de rue",
                 "Un film muet"
               ],
-              "correctAnswers": [0]
+              "question": "Une musique « ancienne » peut désigner :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "La musique actuelle inclut souvent :",
+              "correctAnswers": [0],
               "explanation": "Aujourd'hui on entend pop, rap, électro entre autres.",
+              "id": "q3",
               "options": [
                 "Pop, rap ou électro",
                 "Uniquement du chant grégorien",
                 "Seulement des instruments du Moyen Âge",
                 "Aucun son amplifié"
               ],
-              "correctAnswers": [0]
+              "question": "La musique actuelle inclut souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un disque vinyle et un streaming montrent :",
+              "correctAnswers": [0],
               "explanation": "Les supports changent avec le temps sans effacer les styles.",
+              "id": "q4",
               "options": [
                 "Des façons différentes d'écouter",
                 "Le même instrument obligatoire",
                 "La fin de la musique",
                 "Uniquement du silence"
               ],
-              "correctAnswers": [0]
+              "question": "Un disque vinyle et un streaming montrent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La musique de film accompagne :",
+              "correctAnswers": [0],
               "explanation": "La musique de film soutient l'image et l'émotion.",
+              "id": "q5",
               "options": [
                 "Les images à l'écran",
                 "Uniquement les mathématiques",
                 "Le menu de cantine",
                 "La météo seule"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de film accompagne :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le jazz est né aux alentours du :",
+              "correctAnswers": [0],
               "explanation": "Le jazz se développe au début du XXe siècle aux États-Unis.",
+              "id": "q6",
               "options": [
                 "XXe siècle",
                 "Moyen Âge strict",
                 "Préhistoire sans instruments",
                 "XXIe siècle seulement hier"
               ],
-              "correctAnswers": [0]
+              "question": "Le jazz est né aux alentours du :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Une chanson traditionnelle transmet :",
+              "correctAnswers": [0],
               "explanation": "Les traditions se transmettent oralement ou par répétition.",
+              "id": "q7",
               "options": [
                 "Un patrimoine culturel",
                 "Uniquement des images",
                 "Des formules de chimie",
                 "Des cartes routières"
               ],
-              "correctAnswers": [0]
+              "question": "Une chanson traditionnelle transmet :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La musique baroque utilise souvent :",
+              "correctAnswers": [0],
               "explanation": "Baroque met en valeur clavecin, cordes et orchestres plus petits.",
+              "id": "q8",
               "options": [
                 "Clavecin et cordes",
                 "Uniquement des synthés actuels",
                 "Silence complet",
                 "Des enceintes de plage seules"
               ],
-              "correctAnswers": [0]
+              "question": "La musique baroque utilise souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Une BO de jeu vidéo est :",
+              "correctAnswers": [0],
               "explanation": "BO signifie bande originale créée pour le jeu.",
+              "id": "q9",
               "options": [
                 "Une musique composée pour le jeu",
                 "Un livre de cuisine",
                 "Une carte IGN",
                 "Un tableau"
               ],
-              "correctAnswers": [0]
+              "question": "Une BO de jeu vidéo est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Comparer deux époques, c'est observer :",
+              "correctAnswers": [0],
               "explanation": "Instruments, styles et contextes évoluent avec le temps.",
+              "id": "q10",
               "options": [
                 "Des différences de son et de contexte",
                 "La même couleur de chaises",
                 "Le même plat",
                 "Uniquement le silence"
               ],
-              "correctAnswers": [0]
+              "question": "Comparer deux époques, c'est observer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels styles sont plutôt actuels ?",
+              "correctAnswers": [0, 2],
               "explanation": "Hip-hop et électro sont très présents aujourd'hui.",
+              "id": "q1",
               "options": [
                 "Hip-hop",
                 "Plain-chant du XIe siècle",
                 "Électro dance",
                 "Troubadour seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels styles sont plutôt actuels ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La musique classique occidentale désigne surtout :",
+              "correctAnswers": [0],
               "explanation": "Classique couvre des périodes comme baroque et romantique.",
+              "id": "q2",
               "options": [
                 "Des œuvres de concert écrites",
                 "Uniquement la pop radio",
                 "Du bruit de ville",
                 "Un jeu sans son"
               ],
-              "correctAnswers": [0]
+              "question": "La musique classique occidentale désigne surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Au Moyen Âge, la musique religieuse était importante car :",
+              "correctAnswers": [0],
               "explanation": "L'Église était un grand lieu de pratique musicale.",
+              "id": "q3",
               "options": [
                 "Elle accompagnait le culte",
                 "Il n'y avait aucun son",
                 "Elle remplaçait l'école de mathématiques",
                 "Elle était interdite partout"
               ],
-              "correctAnswers": [0]
+              "question": "Au Moyen Âge, la musique religieuse était importante car :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une chanson du Top 50 aujourd'hui est :",
+              "correctAnswers": [0],
               "explanation": "Le hit parade reflète la musique populaire actuelle.",
+              "id": "q4",
               "options": [
                 "De la musique actuelle populaire",
                 "Toujours du Moyen Âge",
                 "Toujours du baroque",
                 "Silencieuse"
               ],
-              "correctAnswers": [0]
+              "question": "Une chanson du Top 50 aujourd'hui est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le rock est apparu surtout au :",
+              "correctAnswers": [0],
               "explanation": "Le rock se développe dans la seconde moitié du XXe siècle.",
+              "id": "q5",
               "options": [
                 "XXe siècle",
                 "XIIe siècle",
                 "Antiquité grecque seule",
                 "Sans instruments"
               ],
-              "correctAnswers": [0]
+              "question": "Le rock est apparu surtout au :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une musique du monde peut venir :",
+              "correctAnswers": [0],
               "explanation": "Chaque région a ses styles et instruments.",
+              "id": "q6",
               "options": [
                 "D'Afrique, d'Asie ou d'Amérique latine",
                 "Uniquement d'un seul village",
                 "Du silence",
                 "D'uniquement la Lune"
               ],
-              "correctAnswers": [0]
+              "question": "Une musique du monde peut venir :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un morceau enregistré en studio diffère d'un live par :",
+              "correctAnswers": [0],
               "explanation": "Le studio permet montage et prises multiples.",
+              "id": "q7",
               "options": [
                 "La fabrication enregistrée",
                 "La couleur des murs obligatoire",
                 "L'absence de son",
                 "Le même décor toujours"
               ],
-              "correctAnswers": [0]
+              "question": "Un morceau enregistré en studio diffère d'un live par :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La musique de la Renaissance favorise :",
+              "correctAnswers": [0],
               "explanation": "Renaissance développe polyphonie et instruments comme la lute.",
+              "id": "q8",
               "options": [
                 "Polyphonie et luth",
                 "Uniquement synthé trap",
                 "Silence liturgique seul",
                 "Enceintes Bluetooth"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de la Renaissance favorise :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Une pub télé utilise souvent une musique :",
+              "correctAnswers": [0],
               "explanation": "Les publicités choisissent des musiques courtes et accrocheuses.",
+              "id": "q9",
               "options": [
                 "Courte et mémorable",
                 "Du Moyen Âge strict",
                 "Sans rythme",
                 "Toujours baroque"
               ],
-              "correctAnswers": [0]
+              "question": "Une pub télé utilise souvent une musique :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Reconnaître une époque à l'oreille, c'est repérer :",
+              "correctAnswers": [0],
               "explanation": "Timbres, instruments et style datent la musique.",
+              "id": "q10",
               "options": [
                 "Des indices sonores typiques",
                 "La couleur du pull",
                 "Le prénom du chef",
                 "Le menu"
               ],
-              "correctAnswers": [0]
+              "question": "Reconnaître une époque à l'oreille, c'est repérer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels instruments évoquent plutôt une musique ancienne ?",
+              "correctAnswers": [0, 2],
               "explanation": "Luth et vielle à roue sont associés aux périodes passées.",
+              "id": "q1",
               "options": [
                 "Luth",
                 "Synthétiseur dance",
                 "Vielle à roue",
                 "Enceinte Bluetooth"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels instruments évoquent plutôt une musique ancienne ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La pop actuelle met souvent en avant :",
+              "correctAnswers": [0],
               "explanation": "La pop recentre mélodie, voix et production moderne.",
+              "id": "q2",
               "options": [
                 "Chant et production moderne",
                 "Uniquement chant grégorien",
                 "Orchestre du XVIIIe seul",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "La pop actuelle met souvent en avant :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un concert symphonique joue surtout :",
+              "correctAnswers": [0],
               "explanation": "L'orchestre symphonique interprète un répertoire varié, souvent classique.",
+              "id": "q3",
               "options": [
                 "De la musique d'orchestre",
                 "Uniquement du rap",
                 "Uniquement du silence",
                 "Des images sans son"
               ],
-              "correctAnswers": [0]
+              "question": "Un concert symphonique joue surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La musique romantique du XIXe siècle cherche souvent :",
+              "correctAnswers": [0],
               "explanation": "Romantique exprime des émotions intenses.",
+              "id": "q4",
               "options": [
                 "L'expression des émotions",
                 "Uniquement des formules",
                 "Le silence total",
                 "Des cartes"
               ],
-              "correctAnswers": [0]
+              "question": "La musique romantique du XIXe siècle cherche souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le reggae vient surtout de :",
+              "correctAnswers": [0],
               "explanation": "Le reggae naît à Jamaïque au XXe siècle.",
+              "id": "q5",
               "options": [
                 "Jamaïque",
                 "Moyen Âge europe",
                 "Antarctique",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Le reggae vient surtout de :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une musique ancienne peut être rejouée aujourd'hui par :",
+              "correctAnswers": [0],
               "explanation": "Les interprètes modernes recréent les œuvres anciennes.",
+              "id": "q6",
               "options": [
                 "Des musiciens actuels",
                 "Personne jamais",
                 "Uniquement des robots sans son",
                 "Des projecteurs"
               ],
-              "correctAnswers": [0]
+              "question": "Une musique ancienne peut être rejouée aujourd'hui par :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La techno est un style :",
+              "correctAnswers": [0],
               "explanation": "Techno est une musique électronique de danse récente.",
+              "id": "q7",
               "options": [
                 "Électronique récent",
                 "Grégorien",
                 "Troubadour",
                 "Silencieux"
               ],
-              "correctAnswers": [0]
+              "question": "La techno est un style :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un opéra mêle :",
+              "correctAnswers": [0],
               "explanation": "Opéra combine chant, théâtre et orchestre.",
+              "id": "q8",
               "options": [
                 "Chant, théâtre et orchestre",
                 "Uniquement des percussions seules",
                 "Silence et lumière seule",
                 "Mathématiques"
               ],
-              "correctAnswers": [0]
+              "question": "Un opéra mêle :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La musique folklorique raconte :",
+              "correctAnswers": [0],
               "explanation": "Le folklore reflète la vie d'une communauté.",
+              "id": "q9",
               "options": [
                 "La vie d'un peuple ou d'une région",
                 "Uniquement l'espace",
                 "Des formules",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "La musique folklorique raconte :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Entendre une harpe en concert peut rappeler :",
+              "correctAnswers": [0],
               "explanation": "La harpe est utilisée depuis longtemps, y compris en musique ancienne.",
+              "id": "q10",
               "options": [
                 "Des répertoires anciens ou classiques",
                 "Uniquement le futur",
                 "Le silence",
                 "Uniquement le rap"
               ],
-              "correctAnswers": [0]
+              "question": "Entendre une harpe en concert peut rappeler :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels médias diffusent surtout la musique actuelle ?",
+              "correctAnswers": [0, 2],
               "explanation": "Streaming et radio populaire portent les hits récents.",
+              "id": "q1",
               "options": [
                 "Streaming en ligne",
                 "Parchemin du XIIe seul",
                 "Radio musicale",
                 "Sans aucun appareil"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels médias diffusent surtout la musique actuelle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le plain-chant se caractérise par :",
+              "correctAnswers": [0],
               "explanation": "Plain-chant est une mélodie vocale monophonique ancienne.",
+              "id": "q2",
               "options": [
                 "Une ligne vocale simple",
                 "Une basse trap",
                 "Un synthé dance",
                 "Un film muet"
               ],
-              "correctAnswers": [0]
+              "question": "Le plain-chant se caractérise par :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une bande-son de dessin animé aide à :",
+              "correctAnswers": [0],
               "explanation": "La musique souligne l'action et les personnages.",
+              "id": "q3",
               "options": [
                 "Soutenir l'histoire",
                 "Remplacer les dialogues toujours",
                 "Effacer les images",
                 "Changer la météo"
               ],
-              "correctAnswers": [0]
+              "question": "Une bande-son de dessin animé aide à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La musique du baroque est antérieure à :",
+              "correctAnswers": [0],
               "explanation": "Baroque précède classique et romantique.",
+              "id": "q4",
               "options": [
                 "La pop du XXIe siècle",
                 "Toute musique",
                 "Le son lui-même",
                 "Les instruments"
               ],
-              "correctAnswers": [0]
+              "question": "La musique du baroque est antérieure à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le rap met en avant :",
+              "correctAnswers": [0],
               "explanation": "Le rap articule des paroles rythmées sur une base.",
+              "id": "q5",
               "options": [
                 "Paroles rythmées",
                 "Uniquement orgue grégorien",
                 "Silence",
                 "Orchestre seul"
               ],
-              "correctAnswers": [0]
+              "question": "Le rap met en avant :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un festival de musique actuelle propose :",
+              "correctAnswers": [0],
               "explanation": "Les festivals réunissent des artistes populaires récents.",
+              "id": "q6",
               "options": [
                 "Des artistes récents",
                 "Uniquement du Moyen Âge",
                 "Aucun son",
                 "Des examens"
               ],
-              "correctAnswers": [0]
+              "question": "Un festival de musique actuelle propose :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La musique de chambre se joue :",
+              "correctAnswers": [0],
               "explanation": "Chambre signifie petit ensemble, souvent en salon ou salle modeste.",
+              "id": "q7",
               "options": [
                 "En petit groupe",
                 "Dans un stade vide",
                 "Sans musiciens",
                 "Uniquement au cinéma"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de chambre se joue :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un sample dans un morceau actuel, c'est :",
+              "correctAnswers": [0],
               "explanation": "Sampler réutilise un extrait enregistré.",
+              "id": "q8",
               "options": [
                 "Un extrait réutilisé",
                 "Un instrument du Moyen Âge seul",
                 "Un silence obligatoire",
                 "Une carte"
               ],
-              "correctAnswers": [0]
+              "question": "Un sample dans un morceau actuel, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La musique militaire avec fanfare évoque :",
+              "correctAnswers": [0],
               "explanation": "Fanfares marches et cérémonies avec cuivres et percussions.",
+              "id": "q9",
               "options": [
                 "Marches et cérémonies",
                 "Uniquement techno",
                 "Silence",
                 "Opéra seul"
               ],
-              "correctAnswers": [0]
+              "question": "La musique militaire avec fanfare évoque :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Distinguer ancien et actuel sans dates précises, on écoute :",
+              "correctAnswers": [0],
               "explanation": "Instruments, production et style donnent des indices.",
+              "id": "q10",
               "options": [
                 "Le type de son et de production",
                 "La couleur des chaises",
                 "Le prénom du public",
                 "Le menu"
               ],
-              "correctAnswers": [0]
+              "question": "Distinguer ancien et actuel sans dates précises, on écoute :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels genres sont associés au XXe siècle ?",
+              "correctAnswers": [0, 2],
               "explanation": "Jazz et rock se développent au XXe siècle.",
+              "id": "q1",
               "options": [
                 "Jazz",
                 "Chant grégorien strict",
                 "Rock",
                 "Trouvère seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels genres sont associés au XXe siècle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La musique sacrée ancienne se chantait souvent :",
+              "correctAnswers": [0],
               "explanation": "Chœurs et monastères transmettaient le répertoire.",
+              "id": "q2",
               "options": [
                 "Dans des lieux de culte",
                 "Dans des discothèques actuelles",
                 "Sans voix",
                 "Avec synthé trap"
               ],
-              "correctAnswers": [0]
+              "question": "La musique sacrée ancienne se chantait souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une playlist personnalisée reflète :",
+              "correctAnswers": [0],
               "explanation": "Chacun choisit des morceaux selon ses goûts actuels.",
+              "id": "q3",
               "options": [
                 "Des goûts actuels",
                 "Uniquement le Moyen Âge",
                 "Aucun son",
                 "Des devoirs de maths"
               ],
-              "correctAnswers": [0]
+              "question": "Une playlist personnalisée reflète :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le blues est une racine du :",
+              "correctAnswers": [0],
               "explanation": "Blues influence jazz, rock et R&B.",
+              "id": "q4",
               "options": [
                 "Jazz et du rock",
                 "Plain-chant seul",
                 "Silence",
                 "Opéra baroque seul"
               ],
-              "correctAnswers": [0]
+              "question": "Le blues est une racine du :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un morceau avec guitare électrique distordue évoque plutôt :",
+              "correctAnswers": [0],
               "explanation": "La distorsion est typique du rock et métal modernes.",
+              "id": "q5",
               "options": [
                 "Rock ou métal récents",
                 "Chant grégorien",
                 "Musique de troubadour seule",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Un morceau avec guitare électrique distordue évoque plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "La musique de danse du XVIIIe siècle inclut :",
+              "correctAnswers": [0],
               "explanation": "Menuets et contredanses animaient les bals.",
+              "id": "q6",
               "options": [
                 "Menuets et contredanses",
                 "Trap et drill",
                 "Techno minimale",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de danse du XVIIIe siècle inclut :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Une chanson en langue locale peut être :",
+              "correctAnswers": [0],
               "explanation": "Traditions et pop locale coexistent aujourd'hui.",
+              "id": "q7",
               "options": [
                 "Traditionnelle ou actuelle",
                 "Toujours silencieuse",
                 "Toujours baroque",
                 "Interdite"
               ],
-              "correctAnswers": [0]
+              "question": "Une chanson en langue locale peut être :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le clavecin appartient surtout à :",
+              "correctAnswers": [0],
               "explanation": "Clavecin est emblématique du baroque.",
+              "id": "q8",
               "options": [
                 "Périodes baroque et classique",
                 "Uniquement le rap",
                 "Techno actuelle",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Le clavecin appartient surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La K-pop est un phénomène :",
+              "correctAnswers": [0],
               "explanation": "K-pop est une pop coréenne très médiatisée aujourd'hui.",
+              "id": "q9",
               "options": [
                 "Actuel et mondial",
                 "Du Moyen Âge",
                 "Silencieux",
                 "Uniquement orchestral"
               ],
-              "correctAnswers": [0]
+              "question": "La K-pop est un phénomène :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Écouter une compilation « hits 80 » présente :",
+              "correctAnswers": [0],
               "explanation": "Les compilations thématiques montrent une époque récente du XXe siècle.",
+              "id": "q10",
               "options": [
                 "Des musiques d'une décennie passée",
                 "Uniquement du chant grégorien",
                 "Aucun son",
                 "Des tableaux"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter une compilation « hits 80 » présente :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels lieux accueillent musique ancienne et actuelle ?",
+              "correctAnswers": [0, 2],
               "explanation": "Églises et salles de concert accueillent des répertoires variés.",
+              "id": "q1",
               "options": [
                 "Église ou cathédrale",
                 "Uniquement la Lune",
                 "Salle de concert",
                 "Silence absolu"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels lieux accueillent musique ancienne et actuelle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La musique minimaliste récente utilise :",
+              "correctAnswers": [0],
               "explanation": "Minimalisme répète des motifs avec peu de changements.",
+              "id": "q2",
               "options": [
                 "Motifs répétés simples",
                 "Uniquement orgue médiéval",
                 "Silence total",
                 "Cartes géographiques"
               ],
-              "correctAnswers": [0]
+              "question": "La musique minimaliste récente utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un troubadour médiéval était :",
+              "correctAnswers": [0],
               "explanation": "Troubadours composaient et chantaient pour les cours.",
+              "id": "q3",
               "options": [
                 "Poète-musicien itinérant",
                 "DJ de club actuel",
                 "Producteur de techno",
                 "Silencieux"
               ],
-              "correctAnswers": [0]
+              "question": "Un troubadour médiéval était :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La musique de pub actuelle dure souvent :",
+              "correctAnswers": [0],
               "explanation": "Les spots sont courts pour capter l'attention.",
+              "id": "q4",
               "options": [
                 "Quelques secondes",
                 "Trois heures",
                 "Une semaine",
                 "Sans son"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de pub actuelle dure souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un orchestre philharmonique interprète souvent :",
+              "correctAnswers": [0],
               "explanation": "Répertoire classique et romantique est au cœur du programme.",
+              "id": "q5",
               "options": [
                 "Œuvres classiques et romantiques",
                 "Uniquement rap",
                 "Silence",
                 "Jeux vidéo sans son"
               ],
-              "correctAnswers": [0]
+              "question": "Un orchestre philharmonique interprète souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "La musique électronique actuelle se produit avec :",
+              "correctAnswers": [0],
               "explanation": "Ordinateurs et synthés fabriquent les sons.",
+              "id": "q6",
               "options": [
                 "Ordinateurs et synthés",
                 "Uniquement vielle à roue",
                 "Silence",
                 "Parchemin"
               ],
-              "correctAnswers": [0]
+              "question": "La musique électronique actuelle se produit avec :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le madrigal Renaissance est :",
+              "correctAnswers": [0],
               "explanation": "Madrigal est une forme vocale polyphonique de la Renaissance.",
+              "id": "q7",
               "options": [
                 "Chant polyphonique ancien",
                 "Trap moderne",
                 "Techno",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Le madrigal Renaissance est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une reprise modernise parfois :",
+              "correctAnswers": [0],
               "explanation": "Reprendre un ancien morceau avec des sons actuels le rend accessible.",
+              "id": "q8",
               "options": [
                 "Une chanson plus ancienne",
                 "Le silence",
                 "Une carte",
                 "Un devoir"
               ],
-              "correctAnswers": [0]
+              "question": "Une reprise modernise parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La musique de cirque mélange souvent :",
+              "correctAnswers": [0],
               "explanation": "Fanfare et melodies entraînantes accompagnent les numéros.",
+              "id": "q9",
               "options": [
                 "Fanfare et mélodies vives",
                 "Uniquement grégorien",
                 "Silence",
                 "Opéra seul"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de cirque mélange souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Comparer un vinyl de Beatles et un morceau d'aujourd'hui montre :",
+              "correctAnswers": [0],
               "explanation": "Deux époques du XXe-XXIe siècle avec production différente.",
+              "id": "q10",
               "options": [
                 "Des styles et productions différents",
                 "La même œuvre obligatoire",
                 "Aucun son",
                 "Le même instrument seul"
               ],
-              "correctAnswers": [0]
+              "question": "Comparer un vinyl de Beatles et un morceau d'aujourd'hui montre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels indices signalent une musique très récente ?",
+              "correctAnswers": [0, 2],
               "explanation": "Production numérique et sons synthétiques sont typiques aujourd'hui.",
+              "id": "q1",
               "options": [
                 "Production numérique",
                 "Uniquement luth",
                 "Sons de synthé",
                 "Parchemin"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels indices signalent une musique très récente ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La musique impressionniste (Debussy) date du :",
+              "correctAnswers": [0],
               "explanation": "Impressionnisme musical est fin XIXe – début XXe siècle.",
+              "id": "q2",
               "options": [
                 "Fin XIXe – début XXe",
                 "Moyen Âge",
                 "Préhistoire",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "La musique impressionniste (Debussy) date du :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un hymne national se chante lors :",
+              "correctAnswers": [0],
               "explanation": "Hymnes accompagnent cérémonies officielles.",
+              "id": "q3",
               "options": [
                 "De cérémonies officielles",
                 "De silences obligatoires",
                 "De cours de gym seulement",
                 "Sans paroles"
               ],
-              "correctAnswers": [0]
+              "question": "Un hymne national se chante lors :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La salsa est un rythme dansé né en :",
+              "correctAnswers": [0],
               "explanation": "Salsa combine influences caribéennes au XXe siècle.",
+              "id": "q4",
               "options": [
                 "Caraïbes / Amérique latine",
                 "Moyen Âge",
                 "Antarctique",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "La salsa est un rythme dansé né en :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Musique ancienne enregistrée aujourd'hui bénéficie :",
+              "correctAnswers": [0],
               "explanation": "Micros modernes capturent des interprétations historiques.",
+              "id": "q5",
               "options": [
                 "De la technologie d'enregistrement actuelle",
                 "Du silence seul",
                 "D'aucun musicien",
                 "De cartes"
               ],
-              "correctAnswers": [0]
+              "question": "Musique ancienne enregistrée aujourd'hui bénéficie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le metal est un dérivé du :",
+              "correctAnswers": [0],
               "explanation": "Metal pousse à l'extrême l'énergie du rock.",
+              "id": "q6",
               "options": ["Rock", "Plain-chant", "Silence", "Menuet seul"],
-              "correctAnswers": [0]
+              "question": "Le metal est un dérivé du :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Une comédie musicale mêle :",
+              "correctAnswers": [0],
               "explanation": "Chansons et dialogues racontent l'histoire sur scène.",
+              "id": "q7",
               "options": [
                 "Chansons et dialogues",
                 "Silence et images seules",
                 "Uniquement orgue",
                 "Cartes"
               ],
-              "correctAnswers": [0]
+              "question": "Une comédie musicale mêle :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La musique de cour au XVIIe siècle servait :",
+              "correctAnswers": [0],
               "explanation": "Cour signifie divertissement pour rois et nobles.",
+              "id": "q8",
               "options": [
                 "Divertissement aristocratique",
                 "Uniquement discothèque",
                 "Silence",
                 "École"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de cour au XVIIe siècle servait :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le son d'une boîte à musique mécanique évoque :",
+              "correctAnswers": [0],
               "explanation": "Boîtes à musique rappellent objets du passé.",
+              "id": "q9",
               "options": [
                 "Un objet du passé",
                 "Uniquement futur",
                 "Silence",
                 "Rap"
               ],
-              "correctAnswers": [0]
+              "question": "Le son d'une boîte à musique mécanique évoque :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Reconnaître un style, c'est repérer :",
+              "correctAnswers": [0],
               "explanation": "Style regroupe rythme, instruments et ambiance typiques.",
+              "id": "q10",
               "options": [
                 "Des habitudes sonores communes",
                 "La couleur du pull",
                 "Le menu",
                 "Le silence"
               ],
-              "correctAnswers": [0]
+              "question": "Reconnaître un style, c'est repérer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels exemples mélangent traditions et modernité ?",
+              "correctAnswers": [0, 2],
               "explanation": "Reprises electro de folklore ou rap avec instruments traditionnels.",
+              "id": "q1",
               "options": [
                 "Folk remixé en club",
                 "Grégorien strict sans changement",
                 "Rap avec tambours traditionnels",
                 "Silence"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels exemples mélangent traditions et modernité ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La musique de ballet classique accompagne :",
+              "correctAnswers": [0],
               "explanation": "Ballet lie danse classique et musique orchestrale.",
+              "id": "q2",
               "options": [
                 "Danse classique en scène",
                 "Uniquement rap",
                 "Silence",
                 "Jeux sans image"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de ballet classique accompagne :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un hit TikTok est généralement :",
+              "correctAnswers": [0],
               "explanation": "Les tendances sociales propulsent des morceaux récents.",
+              "id": "q3",
               "options": [
                 "Très actuel",
                 "Du XIIe siècle",
                 "Silencieux",
                 "Baroque seul"
               ],
-              "correctAnswers": [0]
+              "question": "Un hit TikTok est généralement :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Orgue dans une cathédrale évoque :",
+              "correctAnswers": [0],
               "explanation": "Grand orgue est lié à liturgie et grands espaces.",
+              "id": "q4",
               "options": [
                 "Musique sacrée ou classique",
                 "Trap uniquement",
                 "Silence",
                 "Techno seule"
               ],
-              "correctAnswers": [0]
+              "question": "Orgue dans une cathédrale évoque :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La chanson française des années 60 est :",
+              "correctAnswers": [0],
               "explanation": "Sixties sont une époque du XXe siècle, pas actuelle stricto sensu.",
+              "id": "q5",
               "options": [
                 "Musique du XXe siècle",
                 "Musique d'hier seulement",
                 "Moyen Âge",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "La chanson française des années 60 est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le disco des années 70 prépare :",
+              "correctAnswers": [0],
               "explanation": "Disco influence dance et électro.",
+              "id": "q6",
               "options": [
                 "Musiques de danse électroniques",
                 "Plain-chant",
                 "Silence",
                 "Opéra seul"
               ],
-              "correctAnswers": [0]
+              "question": "Le disco des années 70 prépare :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Musique de Noël inclut :",
+              "correctAnswers": [0],
               "explanation": "Chants traditionnels et versions pop récentes coexistent.",
+              "id": "q7",
               "options": [
                 "Traditions et versions actuelles",
                 "Uniquement silence",
                 "Uniquement baroque",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Musique de Noël inclut :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un DJ en club joue surtout :",
+              "correctAnswers": [0],
               "explanation": "DJ enchaîne morceaux dance actuels ou récents.",
+              "id": "q8",
               "options": [
                 "Musiques de danse récentes",
                 "Grégorien seul",
                 "Silence",
                 "Menuets seuls"
               ],
-              "correctAnswers": [0]
+              "question": "Un DJ en club joue surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La musique de mariage peut mêler :",
+              "correctAnswers": [0],
               "explanation": "Classiques, jazz et pop selon les goûts.",
+              "id": "q9",
               "options": [
                 "Classique et pop",
                 "Silence obligatoire",
                 "Uniquement metal",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de mariage peut mêler :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Entendre un luth seul peut évoquer :",
+              "correctAnswers": [0],
               "explanation": "Luth est associé à musiques anciennes ou folk.",
+              "id": "q10",
               "options": [
                 "Musique ancienne ou folk",
                 "Uniquement techno",
                 "Silence",
                 "Metal"
               ],
-              "correctAnswers": [0]
+              "question": "Entendre un luth seul peut évoquer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels styles sont des musiques du monde ?",
+              "correctAnswers": [0, 2],
               "explanation": "Flamenco espagnol et reggae jamaïcain sont des styles régionaux.",
+              "id": "q1",
               "options": [
                 "Flamenco",
                 "Opéra italien seul comme style du monde",
                 "Reggae",
                 "Silence"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels styles sont des musiques du monde ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La musique de documentaire peut être :",
+              "correctAnswers": [0],
               "explanation": "Compositeurs créent des bandes pour films documentaires.",
+              "id": "q2",
               "options": [
                 "Composée pour l'image",
                 "Toujours grégorienne",
                 "Silencieuse",
                 "Un devoir"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de documentaire peut être :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un concert de musiques actuelles se tient plutôt :",
+              "correctAnswers": [0],
               "explanation": "Scènes, clubs et festivals accueillent la pop moderne.",
+              "id": "q3",
               "options": [
                 "En salle ou festival moderne",
                 "Uniquement en monastère",
                 "Sans public",
                 "Sans son"
               ],
-              "correctAnswers": [0]
+              "question": "Un concert de musiques actuelles se tient plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La musique de l'époque baroque est antérieure à :",
+              "correctAnswers": [0],
               "explanation": "Baroque précède la pop du XXIe siècle de plusieurs siècles.",
+              "id": "q4",
               "options": [
                 "La pop du XXIe siècle",
                 "Toute musique",
                 "Le son",
                 "Les voix"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de l'époque baroque est antérieure à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le soul est lié à :",
+              "correctAnswers": [0],
               "explanation": "Soul développe chants expressifs afro-américains au XXe siècle.",
+              "id": "q5",
               "options": [
                 "Chants expressifs du XXe",
                 "Plain-chant",
                 "Silence",
                 "Menuet"
               ],
-              "correctAnswers": [0]
+              "question": "Le soul est lié à :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une mélodie simple de comptine est :",
+              "correctAnswers": [0],
               "explanation": "Comptines transmettent des mélodies faciles aux enfants.",
+              "id": "q6",
               "options": [
                 "Tradition orale accessible",
                 "Toujours baroque",
                 "Silencieuse",
                 "Techno"
               ],
-              "correctAnswers": [0]
+              "question": "Une mélodie simple de comptine est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La musique de pub ancienne (radio début XXe) diffère par :",
+              "correctAnswers": [0],
               "explanation": "Supports et esthétiques sonores ont changé.",
+              "id": "q7",
               "options": [
                 "Son et support différents",
                 "Couleur des murs",
                 "Menu",
                 "Silence identique"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de pub ancienne (radio début XXe) diffère par :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le film muet utilisait :",
+              "correctAnswers": [0],
               "explanation": "Pianistes ou orchestres improvisaient ou jouaient des partitions.",
+              "id": "q8",
               "options": [
                 "Musique live au cinéma",
                 "Uniquement rap",
                 "Silence total obligatoire",
                 "Synthé trap"
               ],
-              "correctAnswers": [0]
+              "question": "Le film muet utilisait :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La funk met l'accent sur :",
+              "correctAnswers": [0],
               "explanation": "Ligne de basse syncopée et groove rythme la funk.",
+              "id": "q9",
               "options": [
                 "Groove et basse",
                 "Plain-chant",
                 "Silence",
                 "Orgue seul"
               ],
-              "correctAnswers": [0]
+              "question": "La funk met l'accent sur :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour situer une musique dans le temps, on combine :",
+              "correctAnswers": [0],
               "explanation": "Contexte, instruments et style aident au repérage.",
+              "id": "q10",
               "options": [
                 "Style, instruments et contexte",
                 "Couleur des chaises",
                 "Prénom du chef",
                 "Menu"
               ],
-              "correctAnswers": [0]
+              "question": "Pour situer une musique dans le temps, on combine :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels contrastes opposent clairement époques ?",
+              "correctAnswers": [0, 1],
               "explanation": "Clavecin baroque et beat électro actuel illustrent deux mondes sonores.",
+              "id": "q1",
               "options": [
                 "Clavecin baroque",
                 "Beat électro actuel",
                 "Deux morceaux identiques",
                 "Silence"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels contrastes opposent clairement époques ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La musique de jeu rétro imite parfois :",
+              "correctAnswers": [0],
               "explanation": "Chiptune imite consoles des années 80-90.",
+              "id": "q2",
               "options": [
                 "Sons 8-bit des anciennes consoles",
                 "Orgue grégorien seul",
                 "Silence",
                 "Opéra seul"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de jeu rétro imite parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un concert historique avec costumes vise :",
+              "correctAnswers": [0],
               "explanation": "Costumes et instruments d'époque recréent le passé.",
+              "id": "q3",
               "options": [
                 "Recréer une époque passée",
                 "Jouer uniquement du rap",
                 "Silence",
                 "Effacer l'histoire"
               ],
-              "correctAnswers": [0]
+              "question": "Un concert historique avec costumes vise :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La pop d'aujourd'hui est diffusée surtout via :",
+              "correctAnswers": [0],
               "explanation": "Plateformes numériques et radios pop.",
+              "id": "q4",
               "options": [
                 "Internet et radios",
                 "Parchemins",
                 "Silence",
                 "Cartes"
               ],
-              "correctAnswers": [0]
+              "question": "La pop d'aujourd'hui est diffusée surtout via :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "La musique sacrée byzantine est :",
+              "correctAnswers": [0],
               "explanation": "Chant byzantin est une tradition ancienne orthodoxe.",
+              "id": "q5",
               "options": [
                 "Ancienne et liturgique",
                 "Trap actuelle",
                 "Silence",
                 "Techno seule"
               ],
-              "correctAnswers": [0]
+              "question": "La musique sacrée byzantine est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une playlist « relax » actuelle contient :",
+              "correctAnswers": [0],
               "explanation": "Morceaux récents choisis pour calmer.",
+              "id": "q6",
               "options": [
                 "Titres récents apaisants",
                 "Uniquement grégorien",
                 "Silence",
                 "Examens"
               ],
-              "correctAnswers": [0]
+              "question": "Une playlist « relax » actuelle contient :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le swing est un jazz :",
+              "correctAnswers": [0],
               "explanation": "Swing anime les big bands du XXe siècle.",
+              "id": "q7",
               "options": [
                 "Dansant du XXe siècle",
                 "Moyen Âge",
                 "Silence",
                 "Baroque seul"
               ],
-              "correctAnswers": [0]
+              "question": "Le swing est un jazz :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Musique de rue (busker) peut être :",
+              "correctAnswers": [0],
               "explanation": "Artistes jouent classique, pop ou jazz selon les villes.",
+              "id": "q8",
               "options": [
                 "Classique ou pop selon l'artiste",
                 "Toujours silencieuse",
                 "Toujours baroque",
                 "Interdite partout"
               ],
-              "correctAnswers": [0]
+              "question": "Musique de rue (busker) peut être :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La musique de pub ancienne à la radio diffère de Spotify par :",
+              "correctAnswers": [0],
               "explanation": "Accès et habitudes d'écoute ont évolué.",
+              "id": "q9",
               "options": [
                 "Mode d'écoute et catalogue",
                 "Couleur du micro",
                 "Menu",
                 "Silence identique"
               ],
-              "correctAnswers": [0]
+              "question": "La musique de pub ancienne à la radio diffère de Spotify par :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bien écouter styles et époques, c'est :",
+              "correctAnswers": [0],
               "explanation": "Comparer des extraits entraîne l'oreille historique simple.",
+              "id": "q10",
               "options": [
                 "Comparer des extraits variés",
                 "Ignorer les sons",
                 "Ne regarder que la pochette",
                 "Lire sans écouter"
               ],
-              "correctAnswers": [0]
+              "question": "Bien écouter styles et époques, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Styles et époques"
     }
-  ]
+  ],
+  "year": "5e"
 }

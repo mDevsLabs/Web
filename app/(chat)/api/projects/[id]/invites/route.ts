@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { requireUser } from "@/lib/auth/require-user";
 import {
   createProjectInvite,
@@ -17,6 +18,8 @@ const postSchema = z.object({
   // Durée de validité en jours (défaut 7, max 90). null = sans expiration.
   expiresInDays: z.number().int().min(1).max(90).nullable().optional(),
   maxUses: z.number().int().min(1).max(1000).nullable().optional(),
+  regenerate: z.boolean().optional(),
+  role: z.enum(["editor", "viewer"]).optional().default("editor"),
 });
 
 export async function GET(
@@ -76,14 +79,28 @@ export async function POST(
   }
 
   try {
-    const body = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = postSchema.parse(body);
 
-    // Une seule invitation active par projet (index unique partiel) : on
-    // renvoie l'existante plutôt que d'en créer une nouvelle.
+    // Une seule invitation active par projet (index unique partiel) : si
+    // `regenerate` est demandé, on révoque l'ancienne avant d'en créer une
+    // nouvelle avec le rôle / expiration / limite choisis.
     const existing = await getActiveProjectInvite({ projectId: id });
     if (existing) {
-      return Response.json({ invite: existing });
+      if (!parsed.regenerate) {
+        return Response.json({ invite: existing });
+      }
+      await revokeProjectInvites({ projectId: id });
     }
 
     const expiresAt = parsed.expiresInDays
@@ -94,6 +111,7 @@ export async function POST(
       expiresAt,
       maxUses: parsed.maxUses ?? null,
       projectId: id,
+      role: parsed.role,
     });
     return Response.json({ invite });
   } catch (error) {
@@ -103,7 +121,7 @@ export async function POST(
     if (error instanceof z.ZodError) {
       return new ChatbotError("bad_request:api", error.message).toResponse();
     }
-    console.error("Create invite error:", error);
+    console.error("Erreur de création de l'invitation :", error);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }

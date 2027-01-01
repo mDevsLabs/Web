@@ -1,12 +1,14 @@
 import { describe, expect } from "bun:test"
 import { Bus } from "@mdevs/mai-core/bus"
 import { Config } from "@mdevs/mai-core/config"
+import { ConfigIntegration } from "@mdevs/mai-core/config/integration"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
 import { Image } from "@mdevs/mai-core/image"
 import { Plugin } from "@mdevs/mai-core/plugin"
 import { PluginHost } from "@mdevs/mai-core/plugin/host"
 import { ConfigObservers } from "@mdevs/mai-core/config/plugin/observers"
 import { Document, Event, Info, type Entry } from "@mdevs/mai-schema/config"
+import { Integration } from "@mdevs/mai-schema/integration"
 import { Effect, Layer, Schema, Stream } from "effect"
 import { waitUntil } from "../lib/eventually"
 import { testEffect } from "../lib/effect"
@@ -22,6 +24,25 @@ const content = {
 }
 
 describe("ConfigObservers.image", () => {
+  it.effect("local image limits replace Console's media settings", () =>
+    Effect.gen(function* () {
+      const config = yield* Config.Test
+      const image = yield* Image.Service
+      const plugins = yield* Plugin.Service
+      yield* config.setEntries([
+        ConfigIntegration.make({
+          integrationID: Integration.ID.make("mai"),
+          connection: { type: "env", name: "TEST_KEY" },
+          info: Schema.decodeUnknownSync(ConfigIntegration.Remote)({ media: { image: { max_width: 512 } } }),
+        }),
+        document({ auto_resize: false, max_height: 900, max_base64_bytes: 1 }),
+      ])
+      yield* ConfigObservers.image.effect(yield* PluginHost.make(plugins, "test"))
+
+      expect(yield* limits(image)).toEqual({ maxWidth: 2_000, maxHeight: 900, maxBytes: 1 })
+    }),
+  )
+
   it.live("merges image limits and reloads changed config", () =>
     Effect.gen(function* () {
       const image = yield* Image.Service

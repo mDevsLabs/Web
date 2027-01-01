@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useSettings } from "@/hooks/use-settings";
+import { markInFlightChat } from "@/lib/chat/in-flight";
 import {
   CHAT_HOME_SUGGESTIONS,
   type ChatSuggestionCategory,
@@ -271,6 +272,7 @@ function PureSuggestedActions({ chatId, sendMessage }: SuggestedActionsProps) {
         return;
       }
       saveRecentLocalPrompt(suggestion);
+      markInFlightChat(chatId);
       window.history.pushState(
         {},
         "",

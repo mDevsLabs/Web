@@ -1,15 +1,23 @@
 "use server";
 
-import { neon } from "@neondatabase/serverless";
+import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
 import bcrypt from "bcryptjs";
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { isAdminUser } from "@/lib/auth/admin-policy";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
-import { invalidatePersistedTierAsync } from "@/lib/db/users";
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
+import { applyAdminTierChange } from "@/lib/auth/server/plans";
+import { revokeAllCliSessionsAfterAccountChange } from "@/lib/code/cli-session-service";
+import {
+  renderAccountSecurityAlertEmailHtml,
+  renderAccountUpdateEmailHtml,
+} from "@/lib/email/templates";
 import { sendHtmlEmail } from "@/lib/site/email";
 import { getSessionIdentityStrict } from "@/lib/site/session-auth";
 
 export type UserTier = "Free" | "Plus" | "Pro" | "Max";
+
+const AUDIT_REASON_MAX_LENGTH = 500;
 
 export interface UpdateUserAdminParams {
   email?: string;
@@ -44,116 +52,13 @@ export interface UpdateUserAdminResult {
   };
 }
 
-function escapeHtml(str: any): string {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
 function buildAccountUpdateEmailHtml(params: {
   username: string;
   changes: UserChangeItem[];
   newTier?: string | null;
   tempPassword?: string | null;
 }) {
-  const { username, changes, newTier, tempPassword } = params;
-
-  const changesListHtml = changes
-    .map((item) => {
-      const icon = item.icon || "";
-      const oldStr = item.oldValue
-        ? `<span style="color:#94a3b8; text-decoration:line-through; margin-right:6px;">${escapeHtml(item.oldValue)}</span>➔ `
-        : "";
-      return `
-        <li style="margin-bottom:12px; font-size:14px; line-height:1.6; color:#e2e8f0; list-style:none; padding-left:0;">
-          <span style="display:inline-block; margin-right:8px; font-size:16px;">${icon}</span>
-          <strong style="color:#cbd5e1;">${escapeHtml(item.label)}:</strong>
-          ${oldStr}<strong style="color:#c084fc;">${escapeHtml(item.newValue)}</strong>
-        </li>
-      `;
-    })
-    .join("");
-
-  const tierLimitsMap: Record<string, string> = {
-    Free: "500 req/mois API • 10M tokens mAI • 10 GB Cloud Storage",
-    Max: "7 500 req/mois API • 50M tokens mAI • 60 GB Cloud Storage",
-    Plus: "1 500 req/mois API • 20M tokens mAI • 20 GB Cloud Storage",
-    Pro: "3 000 req/mois API • 30M tokens mAI • 40 GB Cloud Storage",
-  };
-
-  const tierBadgeHtml = newTier
-    ? `
-      <div style="background:linear-gradient(180deg, #131d31 0%, #0c1322 100%); border:1px solid #334155; border-radius:16px; padding:20px; text-align:center; margin:22px 0;">
-        <span style="display:inline-block; background:rgba(168,85,247,0.15); color:#c084fc; border:1px solid rgba(168,85,247,0.35); font-weight:800; font-size:14px; padding:6px 20px; border-radius:100px; text-transform:uppercase; letter-spacing:0.5px;">
-          Forfait Actuel: ${escapeHtml(newTier)}
-        </span>
-        <p style="font-size:13px; color:#94a3b8; margin:10px 0 0 0;">
-          ${tierLimitsMap[newTier] || "Vos nouveaux quotas étendus sont immédiatement disponibles."}
-        </p>
-      </div>
-    `
-    : "";
-
-  const passwordBoxHtml = tempPassword
-    ? `
-      <div style="background:rgba(234,179,8,0.1); border:1px solid rgba(234,179,8,0.3); border-radius:12px; padding:16px; margin:18px 0; color:#fef08a; font-size:14px;">
-         <strong>Nouveau mot de passe temporaire:</strong>
-        <code style="background:#0f172a; padding:4px 10px; border-radius:6px; color:#fbbf24; font-family:monospace; font-size:15px; user-select:all;">${escapeHtml(tempPassword)}</code>
-        <br><span style="font-size:12px; color:#cbd5e1; margin-top:8px; display:inline-block;">Nous vous recommandons de le modifier dès votre prochaine connexion dans vos paramètres de compte.</span>
-      </div>
-    `
-    : "";
-
-  return `
-    <!DOCTYPE html>
-    <html lang="fr">
-    <head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Mise à jour de votre compte mAI</title>
-    </head>
-    <body style="margin:0; padding:0; background-color:#080c14; font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#f1f5f9; -webkit-font-smoothing:antialiased;">
-      <div style="max-width:560px; margin:40px auto; background:#0f172a; border:1px solid #1e293b; border-radius:24px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.85);">
-
-        <div style="background:linear-gradient(135deg, #1e1b4b 0%, #31104b 50%, #0f172a 100%); padding:36px 24px 28px 24px; text-align:center; border-bottom:1px solid #2e1065;">
-          <img src="https://upload.fs.fr/azq3C6GLea.png" alt="mAI Logo" style="height:44px; width:auto; max-width:180px; object-fit:contain; display:inline-block;" />
-          <h1 style="color:#ffffff; font-size:20px; font-weight:800; margin:16px 0 0 0; letter-spacing:-0.5px;">Mise à jour de votre compte mAI</h1>
-        </div>
-
-        <div style="padding:32px 28px; line-height:1.7; font-size:15px; color:#cbd5e1;">
-          <p style="margin-top:0; font-size:16px; font-weight:600; color:#ffffff;">Bonjour <strong>${escapeHtml(username)}</strong>,</p>
-          <p>Un administrateur de la plateforme mAI a apporté des modifications aux informations de votre compte:</p>
-
-          <div style="background:rgba(255,255,255,0.03); border:1px solid #1e293b; border-radius:14px; padding:18px 20px; margin:18px 0;">
-            <ul style="margin:0; padding:0;">
-              ${changesListHtml}
-            </ul>
-          </div>
-
-          ${tierBadgeHtml}
-          ${passwordBoxHtml}
-
-          <div style="background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); border-radius:12px; padding:14px 18px; margin:18px 0; color:#93c5fd; font-size:14px;">
-             <strong>Prise d'effet immédiate:</strong> Vos nouveaux droits et informations sont effectifs dès à présent sur l'ensemble de vos accès mAI.
-          </div>
-
-          <p style="font-size:13px; color:#94a3b8; margin-top:24px;">
-            Si vous n'êtes pas à l'origine de cette demande ou si vous avez des questions, notre support est à votre disposition à <a href="mailto:mprojectsofficiel@gmail.com" style="color:#a855f7;">mprojectsofficiel@gmail.com</a>.
-          </p>
-        </div>
-
-        <div style="background-color:#070a12; padding:20px 24px; text-align:center; border-top:1px solid #1e293b; font-size:12px; color:#64748b;">
-          <p style="margin:0 0 4px 0; font-weight:600; color:#94a3b8;">© 2026 mAI — Plateforme d'IA &amp; APIs Souveraines</p>
-          <p style="margin:0; font-size:11px;">Données sécurisées dans l'UE • Priorité Zero Data Retention (ZDR)</p>
-        </div>
-
-      </div>
-    </body>
-    </html>
-  `;
+  return renderAccountUpdateEmailHtml(params);
 }
 
 function buildAccountSecurityAlertEmailHtml(params: {
@@ -161,32 +66,10 @@ function buildAccountSecurityAlertEmailHtml(params: {
   oldEmail: string;
   newEmail: string;
 }) {
-  return `
-    <!DOCTYPE html>
-    <html lang="fr">
-    <head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Alerte de sécurité - Changement d'adresse e-mail mAI</title>
-    </head>
-    <body style="margin:0; padding:0; background-color:#080c14; font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#f1f5f9;">
-      <div style="max-width:560px; margin:40px auto; background:#0f172a; border:1px solid #1e293b; border-radius:24px; overflow:hidden;">
-        <div style="background:linear-gradient(135deg, #7f1d1d 0%, #31104b 100%); padding:28px 24px; text-align:center; border-bottom:1px solid #991b1b;">
-          <h1 style="color:#ffffff; font-size:20px; font-weight:800; margin:0;"> Alerte de sécurité mAI</h1>
-        </div>
-        <div style="padding:28px; line-height:1.7; font-size:15px; color:#cbd5e1;">
-          <p>Bonjour <strong>${escapeHtml(params.username)}</strong>,</p>
-          <p>L'adresse e-mail associée à votre compte mAI a été modifiée par un administrateur:</p>
-          <div style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:12px; padding:14px; margin:16px 0; color:#fca5a5; font-size:14px;">
-            Nouvelle adresse e-mail: <strong>${escapeHtml(params.newEmail)}</strong>
-          </div>
-          <p>Si vous êtes à l'origine de cette demande, aucune action supplémentaire n'est requise.</p>
-          <p style="color:#ef4444; font-weight:600;">Si vous n'avez pas sollicité cette modification, contactez immédiatement notre équipe: <a href="mailto:mprojectsofficiel@gmail.com" style="color:#f87171;">mprojectsofficiel@gmail.com</a>.</p>
-        </div>
-      </div>
-    </body>
-    </html>
-  `;
+  return renderAccountSecurityAlertEmailHtml({
+    newEmail: params.newEmail,
+    username: params.username,
+  });
 }
 
 /**
@@ -206,7 +89,25 @@ function buildAccountSecurityAlertEmailHtml(params: {
  * Ces comptes doivent recevoir un nouveau mot de passe (via cette même action
  * d'administration), qui écrira cette fois un hash bcrypt vérifiable.
  */
-async function hashPassword(plainText: string): Promise<string> {
+async function hashPassword(
+  plainText: string,
+  sqlClient?: NeonQueryFunction<false, false>
+): Promise<string> {
+  // Déporte le calcul bcrypt coûteux sur PostgreSQL (`pgcrypto`) quand dispo,
+  // avec repli identique sur `bcrypt.hash(plainText, BCRYPT_ROUNDS)`.
+  if (sqlClient) {
+    try {
+      const rows = (await sqlClient`
+        SELECT crypt(${plainText}, gen_salt('bf', ${BCRYPT_ROUNDS})) AS hash
+      `) as Array<{ hash?: unknown }>;
+      const pgHash = rows[0]?.hash;
+      if (typeof pgHash === "string" && pgHash.startsWith("$2")) {
+        return pgHash;
+      }
+    } catch {
+      // Repli transparent vers bcryptjs ci-dessous si pgcrypto est absent.
+    }
+  }
   const hash = await bcrypt.hash(plainText, BCRYPT_ROUNDS);
   if (!(typeof hash === "string" && hash.startsWith("$2"))) {
     throw new Error(
@@ -378,17 +279,30 @@ export async function updateUserByAdmin(
     }
   }
 
-  let targetHash: string | null = null;
-  if (params.password) {
-    if (params.password.length < 6) {
+  let cleanedReason = "";
+  if (params.reason !== undefined) {
+    cleanedReason = String(params.reason).trim();
+    if (cleanedReason.length > AUDIT_REASON_MAX_LENGTH) {
       return {
         changes: [],
-        error: "Le mot de passe doit comporter au moins 6 caractères.",
+        error: `Le motif ne doit pas dépasser ${AUDIT_REASON_MAX_LENGTH} caractères.`,
+        success: false,
+      };
+    }
+  }
+
+  let targetHash: string | null = null;
+  if (params.password !== undefined && params.password !== "") {
+    const passwordError = checkPasswordPolicy(params.password);
+    if (passwordError) {
+      return {
+        changes: [],
+        error: passwordError,
         success: false,
       };
     }
     try {
-      targetHash = await hashPassword(params.password);
+      targetHash = await hashPassword(params.password, sql);
     } catch (err) {
       console.error("[admin-users] hachage bcrypt impossible:", err);
       return {
@@ -400,7 +314,8 @@ export async function updateUserByAdmin(
     changes.push({
       icon: "",
       label: "Mot de passe",
-      newValue: "Nouveau mot de passe défini par l'administrateur",
+      newValue:
+        "Réinitialisé par l'administrateur — modifiez-le dès votre prochaine connexion",
       oldValue: "••••••••",
     });
   }
@@ -416,11 +331,21 @@ export async function updateUserByAdmin(
 
   // Application en base de données
   if (targetTier) {
-    await sql`UPDATE users SET tier = ${targetTier} WHERE id = ${user.id};`;
-    // F-07 : invalider le cache de forfait local + Redis et incrémenter
-    // `token_version` afin qu'une rétrogradation prenne effet immédiatement.
-    await invalidatePersistedTierAsync(String(user.id));
-    await bumpAccountTokenVersion(String(user.id));
+    // R-08c : toute mutation de `users.tier` passe par `lib/auth/server/plans.ts`
+    // (mise à jour `mprojects_api_keys.plan`, invalidation cache local + Redis,
+    // gel/dégel May et incrément `token_version`).
+    const tierOutcome = await applyAdminTierChange({
+      email: user.email,
+      tier: targetTier,
+      userId: String(user.id),
+    });
+    if (!tierOutcome.success) {
+      return {
+        changes: [],
+        error: tierOutcome.error || "Impossible de mettre à jour le forfait.",
+        success: false,
+      };
+    }
   }
 
   if (targetUsername) {
@@ -442,22 +367,29 @@ export async function updateUserByAdmin(
 
   if (targetHash) {
     await sql`UPDATE users SET password_hash = ${targetHash} WHERE id = ${user.id};`;
-    // Un mot de passe imposé par un administrateur doit fermer les sessions
+  }
+
+  if (targetHash || targetEmail || targetUsername) {
+    // Un identifiant imposé par un administrateur doit fermer les sessions
     // ouvertes : sans incrément de `token_version` (et publication Redis), le
     // porteur d'un jeton volé gardait l'accès jusqu'à son expiration.
     await bumpAccountTokenVersion(String(user.id));
+    await revokeAllCliSessionsAfterAccountChange(String(user.id));
   }
 
-  // Journalisation d'audit
+  // Journalisation d'audit (motif borné à AUDIT_REASON_MAX_LENGTH)
   const auditReason =
-    params.reason ||
-    `Modification via Server Action: ${changes.map((c) => c.label).join(", ")}`;
+    cleanedReason ||
+    `Modification via Server Action: ${changes.map((c) => c.label).join(", ")}`.slice(
+      0,
+      AUDIT_REASON_MAX_LENGTH
+    );
   await sql`
     INSERT INTO user_account_actions (user_id, action, reason)
     VALUES (${user.id}::text, 'update', ${auditReason});
   `.catch(() => {});
 
-  // Envoi email confirmation
+  // Envoi email confirmation (le mot de passe n'est jamais transmis en clair)
   let emailSent = false;
   if (params.notify !== false) {
     const notifyRecipient = targetEmail || user.email;
@@ -466,7 +398,7 @@ export async function updateUserByAdmin(
       newTier:
         targetTier ||
         (changes.some((c) => c.label.includes("Plan")) ? targetTier : null),
-      tempPassword: params.password || null,
+      tempPassword: null,
       username: targetUsername || user.username,
     });
 

@@ -31,6 +31,10 @@ import {
 import { useActiveChat } from "@/hooks/use-active-chat";
 import { useProjects } from "@/hooks/use-projects";
 import { groupChatsByDate } from "@/lib/chat/history-groups";
+import {
+  type ChatHistory,
+  getChatHistoryPaginationKey,
+} from "@/lib/chat/history-pagination";
 import type { Chat } from "@/lib/db/schema";
 import { forceUnlockDOM, forceUnlockDOMSchedule } from "@/lib/ui/unlock-dom";
 import { fetcher } from "@/lib/utils";
@@ -38,37 +42,7 @@ import { LoaderIcon } from "./icons";
 import { SecureConversationDialog } from "./secure-conversation-dialog";
 import { ChatItem } from "./sidebar-history-item";
 
-export type ChatHistory = {
-  chats: Chat[];
-  hasMore: boolean;
-};
-
-const PAGE_SIZE = 20;
-
-export function getChatHistoryPaginationKey(
-  pageIndex: number,
-  previousPageData: ChatHistory | null
-) {
-  if (
-    previousPageData &&
-    (previousPageData.hasMore === false ||
-      !Array.isArray(previousPageData.chats))
-  ) {
-    return null;
-  }
-
-  if (pageIndex === 0) {
-    return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/history?limit=${PAGE_SIZE}`;
-  }
-
-  const firstChatFromPage = previousPageData?.chats?.at(-1);
-
-  if (!firstChatFromPage) {
-    return null;
-  }
-
-  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/history?ending_before=${firstChatFromPage.id}&limit=${PAGE_SIZE}`;
-}
+export { type ChatHistory, getChatHistoryPaginationKey };
 
 export function SidebarHistory({
   hasDeadSession,
@@ -495,7 +469,7 @@ export function SidebarHistory({
             <AlertDialogTitle>Supprimer cette discussion ?</AlertDialogTitle>
             <AlertDialogDescription>
               Cette action est irréversible. La discussion sera définitivement
-              effacée de nos serveurs.
+              supprimée.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

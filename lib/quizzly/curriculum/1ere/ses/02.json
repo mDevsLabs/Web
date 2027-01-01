@@ -1,2763 +1,2785 @@
 {
+  "flashcards": [
+    {
+      "answer": "Elle débute dès la naissance / La famille y joue un rôle central",
+      "hint": "La socialisation primaire commence très tôt ; la famille transmet les premières normes et identités.",
+      "id": "1ere-ses-02-fc-1",
+      "question": "Quels énoncés caractérisent la socialisation primaire ?"
+    },
+    {
+      "answer": "La famille / L'école",
+      "hint": "Famille et école transmettent valeurs, savoirs et rôles.",
+      "id": "1ere-ses-02-fc-2",
+      "question": "Quels agents relèvent classiquement de la socialisation ?"
+    },
+    {
+      "answer": "La valeur exprime un idéal / La norme encadre une conduite attendue",
+      "hint": "Les valeurs orientent le désirable ; les normes précisent ce qui est permis ou exigé au quotidien.",
+      "id": "1ere-ses-02-fc-3",
+      "question": "Quels énoncés opposent correctement valeurs et normes ?"
+    },
+    {
+      "answer": "Le sentiment d'appartenance à des groupes / Des rôles occupés",
+      "hint": "Appartenances et positions sociales composent l'identité.",
+      "id": "1ere-ses-02-fc-4",
+      "question": "L'identité sociale inclut :"
+    }
+  ],
   "id": "1ere-ses-02",
-  "year": "1ere",
-  "subject": "ses",
-  "title": "Sociologie",
   "order": 2,
+  "subject": "ses",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Croire que les banques commerciales prêtent l'épargne déjà déposée : en réalité, « les crédits font les dépôts ».",
+      "Confondre monnaie fiduciaire (billets et pièces, < 10%) et monnaie scripturale (écritures bancaires, > 90%)."
+    ],
+    "formulaOrRule": "Création monétaire = Octroi d'un crédit bancaire par une banque commerciale",
+    "keyPoints": [
+      "Les trois fonctions de la monnaie : unité de compte, intermédiaire des échanges et réserve de valeur.",
+      "La création monétaire est réalisée par les banques commerciales lors de l'octroi de crédits à l'économie.",
+      "La Banque centrale contrôle et régule la masse monétaire via ses taux directeurs pour stabiliser l'inflation."
+    ],
+    "mnemonic": "Les crédits font les dépôts : la banque crée la monnaie en prêtant !",
+    "summary": "La monnaie remplit des fonctions économiques indispensables et sa création par le système bancaire alimente le financement de la croissance économique.",
+    "title": "Monnaie, Banques & Financement de l'économie"
+  },
+  "title": "Sociologie",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Socialisation",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Définitions et enjeux",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quels énoncés caractérisent la socialisation primaire ?",
+              "correctAnswers": [0, 2],
+              "explanation": "La socialisation primaire commence très tôt ; la famille transmet les premières normes et identités.",
+              "id": "q1",
               "options": [
                 "Elle débute dès la naissance",
                 "Elle se limite à l'école",
                 "La famille y joue un rôle central",
                 "Elle n'intervient qu'à l'adolescence"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "La socialisation primaire commence très tôt ; la famille transmet les premières normes et identités."
+              "question": "Quels énoncés caractérisent la socialisation primaire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "La socialisation désigne surtout :",
+              "correctAnswers": [0],
+              "explanation": "C'est le processus par lequel l'individu intériorise les règles du groupe.",
+              "id": "q2",
               "options": [
                 "L'apprentissage des rôles et des normes sociales",
                 "La biologie héréditaire seule",
                 "Le vote aux élections",
                 "La croissance économique"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est le processus par lequel l'individu intériorise les règles du groupe."
+              "question": "La socialisation désigne surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Durkheim associe la socialisation à :",
+              "correctAnswers": [0],
+              "explanation": "L'individu devient membre du corps social par l'éducation et les normes communes.",
+              "id": "q3",
               "options": [
                 "L'intégration dans la société",
                 "La lutte des classes seule",
                 "Le marché libre",
                 "L'isolement volontaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'individu devient membre du corps social par l'éducation et les normes communes."
+              "question": "Durkheim associe la socialisation à :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Un agent de socialisation est :",
+              "correctAnswers": [0],
+              "explanation": "Famille, école, pairs, médias sont des agents classiques.",
+              "id": "q4",
               "options": [
                 "Un groupe ou une instance qui transmet des valeurs",
                 "Un gène comportemental",
                 "Un indicateur économique",
                 "Un type de sondage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Famille, école, pairs, médias sont des agents classiques."
+              "question": "Un agent de socialisation est :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "La resocialisation vise à :",
+              "correctAnswers": [0],
+              "explanation": "Elle intervient après un changement de statut ou une institution totalitaire.",
+              "id": "q5",
               "options": [
                 "Modifier des comportements déjà acquis",
                 "Répéter uniquement l'enfance",
                 "Supprimer toute norme",
                 "Éviter tout apprentissage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle intervient après un changement de statut ou une institution totalitaire."
+              "question": "La resocialisation vise à :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Le « moi » chez Mead se forme par :",
+              "correctAnswers": [0],
+              "explanation": "Mead montre que l'identité émerge des échanges symboliques.",
+              "id": "q6",
               "options": [
                 "L'interaction et le regard de l'autre",
                 "L'hérédité exclusive",
                 "L'absence de communication",
                 "Le hasard biologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mead montre que l'identité émerge des échanges symboliques."
+              "question": "Le « moi » chez Mead se forme par :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Une norme sociale est :",
+              "correctAnswers": [0],
+              "explanation": "Les normes orientent ce qui est permis, attendu ou interdit.",
+              "id": "q7",
               "options": [
                 "Une règle partagée guidant les conduites",
                 "Une loi physique",
                 "Un revenu médian",
                 "Un sondage d'opinion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les normes orientent ce qui est permis, attendu ou interdit."
+              "question": "Une norme sociale est :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "La socialisation secondaire intervient surtout :",
+              "correctAnswers": [0],
+              "explanation": "Elle complète la primaire via des institutions spécialisées.",
+              "id": "q8",
               "options": [
                 "À l'école et dans les organisations",
                 "Uniquement à la maternité",
                 "Jamais après 3 ans",
                 "Seulement en prison"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle complète la primaire via des institutions spécialisées."
+              "question": "La socialisation secondaire intervient surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Internaliser une norme signifie :",
+              "correctAnswers": [0],
+              "explanation": "L'obéissance devient autonomie morale ou habitus.",
+              "id": "q9",
               "options": [
                 "La faire sienne sans contrôle extérieur",
                 "La rejeter systématiquement",
                 "L'ignorer en public",
                 "La copier sans comprendre"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'obéissance devient autonomie morale ou habitus."
+              "question": "Internaliser une norme signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Le habitus chez Bourdieu désigne :",
+              "correctAnswers": [0],
+              "explanation": "Schemes incorporés qui orientent perceptions et pratiques.",
+              "id": "q10",
               "options": [
                 "Des dispositions durables acquises par socialisation",
                 "Un contrat de travail",
                 "Un quota statistique",
                 "Un parti politique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Schemes incorporés qui orientent perceptions et pratiques."
+              "question": "Le habitus chez Bourdieu désigne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Définitions et enjeux"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Agents de socialisation",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quels agents relèvent classiquement de la socialisation ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Famille et école transmettent valeurs, savoirs et rôles.",
+              "id": "q1",
               "options": [
                 "La famille",
                 "Le marché boursier seul",
                 "L'école",
                 "L'atome"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Famille et école transmettent valeurs, savoirs et rôles."
+              "question": "Quels agents relèvent classiquement de la socialisation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "La famille transmet surtout :",
+              "correctAnswers": [0],
+              "explanation": "C'est le noyau de la socialisation primaire.",
+              "id": "q2",
               "options": [
                 "Les premières identités et émotions",
                 "Les statistiques officielles",
                 "Les prix mondiaux",
                 "Les cartes géologiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est le noyau de la socialisation primaire."
+              "question": "La famille transmet surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "L'école socialise notamment par :",
+              "correctAnswers": [0],
+              "explanation": "Elle légitime des compétences et une culture scolaire.",
+              "id": "q3",
               "options": [
                 "L'apprentissage des savoirs et du vivre-ensemble",
                 "La suppression des règles",
                 "L'absence de hiérarchie",
                 "L'isolement total"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle légitime des compétences et une culture scolaire."
+              "question": "L'école socialise notamment par :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Le groupe de pairs désigne :",
+              "correctAnswers": [0],
+              "explanation": "Les pairs influencent codes, consommations et identités.",
+              "id": "q4",
               "options": [
                 "Les individus du même âge ou statut proche",
                 "Les ministres uniquement",
                 "Les ancêtres lointains",
                 "Les machines"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les pairs influencent codes, consommations et identités."
+              "question": "Le groupe de pairs désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Les médias agissent comme agents car ils :",
+              "correctAnswers": [0],
+              "explanation": "Ils formatent imaginaires et comportements symboliques.",
+              "id": "q5",
               "options": [
                 "Diffusent modèles et représentations",
                 "Fixent le PIB",
                 "Remplacent la biologie",
                 "Suppriment les normes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ils formatent imaginaires et comportements symboliques."
+              "question": "Les médias agissent comme agents car ils :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Une institution totalitaire au sens de Goffman :",
+              "correctAnswers": [0],
+              "explanation": "Prisons, casernes ou asiles imposent resocialisation stricte.",
+              "id": "q6",
               "options": [
                 "Contrôle fortement la vie quotidienne des membres",
                 "Est un marché libre",
                 "N'a aucune règle",
                 "Est toujours familiale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prisons, casernes ou asiles imposent resocialisation stricte."
+              "question": "Une institution totalitaire au sens de Goffman :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "La socialisation professionnelle concerne :",
+              "correctAnswers": [0],
+              "explanation": "Formation, stages et culture d'entreprise transmettent des normes.",
+              "id": "q7",
               "options": [
                 "L'entrée dans un métier et ses codes",
                 "La petite enfance seule",
                 "Les jeux infantiles",
                 "Les phénomènes astronomiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formation, stages et culture d'entreprise transmettent des normes."
+              "question": "La socialisation professionnelle concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Conflit entre agents signifie souvent :",
+              "correctAnswers": [0],
+              "explanation": "Famille et école peuvent transmettre des attentes différentes.",
+              "id": "q8",
               "options": [
                 "Des normes ou valeurs qui se contredisent",
                 "L'absence totale de normes",
                 "Un accord parfait",
                 "Une loi physique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Famille et école peuvent transmettre des attentes différentes."
+              "question": "Conflit entre agents signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "La socialisation de genre se manifeste par :",
+              "correctAnswers": [0],
+              "explanation": "Les sociétés construisent des attentes masculines/féminines.",
+              "id": "q9",
               "options": [
                 "Des rôles et activités différenciés selon le sexe",
                 "L'absence de stéréotypes",
                 "Uniquement des gènes",
                 "Des lois naturelles fixes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les sociétés construisent des attentes masculines/féminines."
+              "question": "La socialisation de genre se manifeste par :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Internet comme agent de socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Réseaux et algorithmes orientent pratiques et identités numériques.",
+              "id": "q10",
               "options": [
                 "Produit des communautés et des normes en ligne",
                 "N'a aucun effet social",
                 "Remplace toute loi",
                 "Supprime la famille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réseaux et algorithmes orientent pratiques et identités numériques."
+              "question": "Internet comme agent de socialisation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Agents de socialisation"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Normes et valeurs",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quels énoncés opposent correctement valeurs et normes ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Les valeurs orientent le désirable ; les normes précisent ce qui est permis ou exigé au quotidien.",
+              "id": "q1",
               "options": [
                 "La valeur exprime un idéal",
                 "La norme est toujours une loi",
                 "La norme encadre une conduite attendue",
                 "La valeur se réduit à une amende"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Les valeurs orientent le désirable ; les normes précisent ce qui est permis ou exigé au quotidien."
+              "question": "Quels énoncés opposent correctement valeurs et normes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Une sanction sociale est :",
+              "correctAnswers": [0],
+              "explanation": "Réprobation, moquerie ou punition formalisent le respect des règles.",
+              "id": "q2",
               "options": [
                 "Une réaction à la transgression d'une norme",
                 "Un salaire minimum",
                 "Un type de sondage",
                 "Une mutation génétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réprobation, moquerie ou punition formalisent le respect des règles."
+              "question": "Une sanction sociale est :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Une norme formelle est :",
+              "correctAnswers": [0],
+              "explanation": "Lois et règlements appartiennent à cette catégorie.",
+              "id": "q3",
               "options": [
                 "Écrite et juridiquement contraignante",
                 "Invisible et informelle",
                 "Toujours morale",
                 "Toujours religieuse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lois et règlements appartiennent à cette catégorie."
+              "question": "Une norme formelle est :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Une norme informelle :",
+              "correctAnswers": [0],
+              "explanation": "Politesse ou codes vestimentaires relèvent souvent du informel.",
+              "id": "q4",
               "options": [
                 "Repose sur les usages et la coutume",
                 "Est toujours inscrite au code pénal",
                 "N'existe pas en société",
                 "Est identique à une loi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politesse ou codes vestimentaires relèvent souvent du informel."
+              "question": "Une norme informelle :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "La déviance désigne :",
+              "correctAnswers": [0],
+              "explanation": "Elle est définie relationnellement par rapport aux attentes.",
+              "id": "q5",
               "options": [
                 "Un écart par rapport aux normes du groupe",
                 "La moyenne statistique",
                 "Le consensus total",
                 "La croissance du PIB"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle est définie relationnellement par rapport aux attentes."
+              "question": "La déviance désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Durkheim distingue conscience :",
+              "correctAnswers": [0],
+              "explanation": "La conscience collective lie les membres d'une société.",
+              "id": "q6",
               "options": [
                 "Collective et individuelle",
                 "Économique et politique uniquement",
                 "Biologique et chimique",
                 "Planétaire et stellaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "La conscience collective lie les membres d'une société."
+              "question": "Durkheim distingue conscience :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Socialisation répressive (Durkheim) :",
+              "correctAnswers": [0],
+              "explanation": "Elle met l'accent sur l'obéissance aux interdits.",
+              "id": "q7",
               "options": [
                 "Insiste sur la contrainte et la punition",
                 "Ignore toute règle",
                 "Repose sur le jeu seul",
                 "Exclut l'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle met l'accent sur l'obéissance aux interdits."
+              "question": "Socialisation répressive (Durkheim) :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Socialisation permissive met l'accent sur :",
+              "correctAnswers": [0],
+              "explanation": "Elle valorise l'expression individuelle dans un cadre souple.",
+              "id": "q8",
               "options": [
                 "L'autonomie et l'initiative",
                 "La contrainte physique",
                 "L'isolement",
                 "La peur systématique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle valorise l'expression individuelle dans un cadre souple."
+              "question": "Socialisation permissive met l'accent sur :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Un rituel de passage marque :",
+              "correctAnswers": [0],
+              "explanation": "Mariage, diplôme ou retraite symbolisent un changement identitaire.",
+              "id": "q9",
               "options": [
                 "Une transition de statut social",
                 "Un calcul comptable",
                 "Une loi fiscale",
                 "Un hasard climatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mariage, diplôme ou retraite symbolisent un changement identitaire."
+              "question": "Un rituel de passage marque :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "La socialisation politique transmet :",
+              "correctAnswers": [0],
+              "explanation": "Famille, médias et expériences électorales façonnent l'opinion.",
+              "id": "q10",
               "options": [
                 "Des représentations du pouvoir et de la citoyenneté",
                 "Des formules chimiques",
                 "Des cartes routières",
                 "Des recettes culinaires seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Famille, médias et expériences électorales façonnent l'opinion."
+              "question": "La socialisation politique transmet :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Normes et valeurs"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Identité et rôles",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "L'identité sociale inclut :",
+              "correctAnswers": [0, 2],
+              "explanation": "Appartenances et positions sociales composent l'identité.",
+              "id": "q1",
               "options": [
                 "Le sentiment d'appartenance à des groupes",
                 "Uniquement l'ADN",
                 "Des rôles occupés",
                 "L'altitude géographique"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Appartenances et positions sociales composent l'identité."
+              "question": "L'identité sociale inclut :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Un rôle social est :",
+              "correctAnswers": [0],
+              "explanation": "Mère, élève, salarié impliquent des scripts de conduite.",
+              "id": "q2",
               "options": [
                 "Un ensemble de comportements attendus liés à un statut",
                 "Un hasard individuel",
                 "Une loi physique",
                 "Un indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mère, élève, salarié impliquent des scripts de conduite."
+              "question": "Un rôle social est :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Un statut désigne :",
+              "correctAnswers": [0],
+              "explanation": "Statuts peuvent être ascrits ou acquis.",
+              "id": "q3",
               "options": [
                 "Une position reconnue dans la société",
                 "Une émotion passagère",
                 "Un type de nuage",
                 "Un algorithme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statuts peuvent être ascrits ou acquis."
+              "question": "Un statut désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Conflit de rôles survient quand :",
+              "correctAnswers": [0],
+              "explanation": "Concilier travail et famille illustre ce conflit.",
+              "id": "q4",
               "options": [
                 "Deux rôles imposent des exigences incompatibles",
                 "Toutes les normes concordent",
                 "Aucun rôle n'existe",
                 "Les statuts sont identiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concilier travail et famille illustre ce conflit."
+              "question": "Conflit de rôles survient quand :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Le « generalized other » chez Mead :",
+              "correctAnswers": [0],
+              "explanation": "Permet d'adopter le point de vue collectif.",
+              "id": "q5",
               "options": [
                 "Une image intériorisée de la société",
                 "Un parent biologique",
                 "Un outil statistique",
                 "Un ministère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Permet d'adopter le point de vue collectif."
+              "question": "Le « generalized other » chez Mead :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Socialisation et identité de genre :",
+              "correctAnswers": [0],
+              "explanation": "Les sociétés transmettent des modèles masculins/féminins.",
+              "id": "q6",
               "options": [
                 "Construisent des comportements genrés",
                 "Sont purement innés et fixes",
                 "N'existent pas en sociologie",
                 "Ignorent les stéréotypes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les sociétés transmettent des modèles masculins/féminins."
+              "question": "Socialisation et identité de genre :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "L'identité professionnelle se forme par :",
+              "correctAnswers": [0],
+              "explanation": "Codes, savoir-faire et fierté métier structurent l'identité.",
+              "id": "q7",
               "options": [
                 "Formation et expérience du métier",
                 "Seulement la naissance",
                 "L'absence de normes",
                 "Des lois naturelles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Codes, savoir-faire et fierté métier structurent l'identité."
+              "question": "L'identité professionnelle se forme par :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Socialisation réussie signifie souvent :",
+              "correctAnswers": [0],
+              "explanation": "Sans intégration minimale, la vie collective devient difficile.",
+              "id": "q8",
               "options": [
                 "Intégration aux attentes du groupe",
                 "Isolement complet",
                 "Rejet de toute règle",
                 "Absence de communication"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sans intégration minimale, la vie collective devient difficile."
+              "question": "Socialisation réussie signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "L'auto-socialisation désigne :",
+              "correctAnswers": [0],
+              "explanation": "L'individu choisit parfois ses influences et identités.",
+              "id": "q9",
               "options": [
                 "Un travail réflexif sur sa propre formation",
                 "L'absence d'agents",
                 "La génétique seule",
                 "Un sondage IFOP"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'individu choisit parfois ses influences et identités."
+              "question": "L'auto-socialisation désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Stigmate (Goffman) :",
+              "correctAnswers": [0],
+              "explanation": "Certaines caractéristiques dévalorisent aux yeux d'autrui.",
+              "id": "q10",
               "options": [
                 "Un attribut discréditant en interaction",
                 "Un diplôme honorifique",
                 "Un salaire élevé",
                 "Une norme universelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certaines caractéristiques dévalorisent aux yeux d'autrui."
+              "question": "Stigmate (Goffman) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Identité et rôles"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Théories classiques",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Durkheim et la socialisation insistent sur :",
+              "correctAnswers": [0, 2],
+              "explanation": "Durkheim lie éducation, morale collective et solidarité.",
+              "id": "q1",
               "options": [
                 "L'intégration au groupe",
                 "L'individualisme méthodologique pur",
                 "La cohésion sociale",
                 "L'absence de règles"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Durkheim lie éducation, morale collective et solidarité."
+              "question": "Durkheim et la socialisation insistent sur :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Parsons voit la socialisation familiale comme :",
+              "correctAnswers": [0],
+              "explanation": "La famille prépare à des rôles adultes complémentaires.",
+              "id": "q2",
               "options": [
                 "Stabilisation des personnalités et des rôles",
                 "Destruction des normes",
                 "Processus purement économique",
                 "Phénomène biologique seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "La famille prépare à des rôles adultes complémentaires."
+              "question": "Parsons voit la socialisation familiale comme :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Mead place au centre :",
+              "correctAnswers": [0],
+              "explanation": "L'enfant internalise l'autre par le jeu et la conversation.",
+              "id": "q3",
               "options": [
                 "Le jeu et le langage symbolique",
                 "Les prix du marché",
                 "Les lois fiscales",
                 "La météorologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'enfant internalise l'autre par le jeu et la conversation."
+              "question": "Mead place au centre :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Bourdieu parle de capital culturel pour :",
+              "correctAnswers": [0],
+              "explanation": "Goûts, langage et savoirs favorisent la réussite scolaire.",
+              "id": "q4",
               "options": [
                 "Des ressources scolaires transmises par la socialisation",
                 "Des actions en bourse",
                 "Des ressources pétrolières",
                 "Des phénomènes météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Goûts, langage et savoirs favorisent la réussite scolaire."
+              "question": "Bourdieu parle de capital culturel pour :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "École républicaine et socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Transmet savoirs communs et valeurs civiques.",
+              "id": "q5",
               "options": [
                 "Vise l'universalité et la citoyenneté",
                 "Rejette tout enseignement",
                 "N'a aucun effet identitaire",
                 "Supprime la laïcité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transmet savoirs communs et valeurs civiques."
+              "question": "École républicaine et socialisation :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Goffman analyse surtout :",
+              "correctAnswers": [0],
+              "explanation": "Interactions face-à-face et dramaturgie sociale.",
+              "id": "q6",
               "options": [
                 "La vie quotidienne et la mise en scène de soi",
                 "Les équations physiques",
                 "La macro-économie seule",
                 "Les fossiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interactions face-à-face et dramaturgie sociale."
+              "question": "Goffman analyse surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Socialisation et inégalités :",
+              "correctAnswers": [0],
+              "explanation": "Origine sociale influence ressources symboliques transmises.",
+              "id": "q7",
               "options": [
                 "Reproduisent parfois les avantages de classe",
                 "Les effacent toujours",
                 "N'ont aucun lien",
                 "Concernent uniquement la biologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Origine sociale influence ressources symboliques transmises."
+              "question": "Socialisation et inégalités :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Freud et la socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Le surmoi intériorise interdits parentaux.",
+              "id": "q8",
               "options": [
                 "Met en jeu surmoi et identifications",
                 "Ignore la famille",
                 "Rejette toute norme",
                 "Se limite au marché"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le surmoi intériorise interdits parentaux."
+              "question": "Freud et la socialisation :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Interactionnisme symbolique :",
+              "correctAnswers": [0],
+              "explanation": "Acteurs négocient sens par signes partagés.",
+              "id": "q9",
               "options": [
                 "Étudie sens et identités construites en situation",
                 "Nie toute interaction",
                 "Est une théorie économique",
                 "Ignore les symboles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acteurs négocient sens par signes partagés."
+              "question": "Interactionnisme symbolique :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Fonctionnalisme et socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Chaque institution contribuerait à l'équilibre social.",
+              "id": "q10",
               "options": [
                 "Voit des besoins sociaux satisfaits par l'éducation",
                 "Rejette toute institution",
                 "Ignore la famille",
                 "N'existe pas en SES"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque institution contribuerait à l'équilibre social."
+              "question": "Fonctionnalisme et socialisation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Théories classiques"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Socialisation et école",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "L'école contribue à la socialisation en :",
+              "correctAnswers": [0, 2],
+              "explanation": "Instruction et évaluation orientent parcours et identités scolaires.",
+              "id": "q1",
               "options": [
                 "Transmettant des savoirs légitimes",
                 "Supprimant toute autorité",
                 "Évaluant et classant les élèves",
                 "Ignorant les règles collectives"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Instruction et évaluation orientent parcours et identités scolaires."
+              "question": "L'école contribue à la socialisation en :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "La « culture scolaire » désigne :",
+              "correctAnswers": [0],
+              "explanation": "Assiduité, respect des règles et goûts légitimes y sont transmis.",
+              "id": "q2",
               "options": [
                 "Des codes et valeurs propres à l'institution",
                 "Uniquement les mathématiques",
                 "Le climat météo",
                 "Les cours de sport seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Assiduité, respect des règles et goûts légitimes y sont transmis."
+              "question": "La « culture scolaire » désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "La réussite scolaire dépend aussi :",
+              "correctAnswers": [0],
+              "explanation": "Bourdieu montre une adéquation entre codes familiaux et codes scolaires.",
+              "id": "q3",
               "options": [
                 "Du capital culturel familial",
                 "Du hasard génétique seul",
                 "De l'absence d'évaluation",
                 "Du nombre de chaînes TV"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bourdieu montre une adéquation entre codes familiaux et codes scolaires."
+              "question": "La réussite scolaire dépend aussi :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "La mixité sociale à l'école vise à :",
+              "correctAnswers": [0],
+              "explanation": "La fréquentation de pairs diversifiés modifie les représentations.",
+              "id": "q4",
               "options": [
                 "Réduire la reproduction des inégalités",
                 "Supprimer l'enseignement",
                 "Éliminer les normes",
                 "Interdire la socialisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fréquentation de pairs diversifiés modifie les représentations."
+              "question": "La mixité sociale à l'école vise à :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Le collège unique en France illustre :",
+              "correctAnswers": [0],
+              "explanation": "Tronc commun et orientation structurent les trajectoires.",
+              "id": "q5",
               "options": [
                 "Une socialisation commune avant orientation",
                 "Une fin de la socialisation",
                 "Un marché sans règles",
                 "L'absence de programmes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tronc commun et orientation structurent les trajectoires."
+              "question": "Le collège unique en France illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "La violence scolaire relève aussi de :",
+              "correctAnswers": [0],
+              "explanation": "Rituels d'intégration, harcèlement et codes de pairs interviennent.",
+              "id": "q6",
               "options": [
                 "Des dynamiques de groupe et de normes",
                 "La physique quantique",
                 "L'absence de socialisation",
                 "Des lois naturelles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rituels d'intégration, harcèlement et codes de pairs interviennent."
+              "question": "La violence scolaire relève aussi de :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "La laïcité à l'école concerne :",
+              "correctAnswers": [0],
+              "explanation": "Elle encadre l'expression des convictions dans l'espace public scolaire.",
+              "id": "q7",
               "options": [
                 "Neutralité et vivre-ensemble",
                 "Suppression de toute règle",
                 "Fin de la socialisation",
                 "Remplacement par le marché"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle encadre l'expression des convictions dans l'espace public scolaire."
+              "question": "La laïcité à l'école concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Orientation scolaire précoce peut :",
+              "correctAnswers": [0],
+              "explanation": "Les filières transmettent des attentes de statut et de métier.",
+              "id": "q8",
               "options": [
                 "Canaliser différemment la socialisation",
                 "Garantir l'égalité parfaite",
                 "Supprimer les inégalités sociales",
                 "Éliminer les normes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les filières transmettent des attentes de statut et de métier."
+              "question": "Orientation scolaire précoce peut :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Les « violences symboliques » scolaires :",
+              "correctAnswers": [0],
+              "explanation": "Mépris implicite de l'origine ou du langage stigmatise.",
+              "id": "q9",
               "options": [
                 "Dévalorisent certaines cultures ou parlers",
                 "N'existent pas",
                 "Sont des phénomènes physiques",
                 "Concernent seulement le sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mépris implicite de l'origine ou du langage stigmatise."
+              "question": "Les « violences symboliques » scolaires :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "L'école comme agent de socialisation politique :",
+              "correctAnswers": [0],
+              "explanation": "Délégués, règlement intérieur et EMC transmettent des normes civiques.",
+              "id": "q10",
               "options": [
                 "Initie aux règles démocratiques et à la citoyenneté",
                 "Interdit toute règle",
                 "Remplace les familles",
                 "Supprime les élections"
               ],
-              "correctAnswers": [0],
-              "explanation": "Délégués, règlement intérieur et EMC transmettent des normes civiques."
+              "question": "L'école comme agent de socialisation politique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Socialisation et école"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Genre et socialisation",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "La socialisation de genre implique :",
+              "correctAnswers": [0, 2],
+              "explanation": "Les sociétés transmettent des modèles genrés dès l'enfance.",
+              "id": "q1",
               "options": [
                 "Des activités différenciées selon le sexe",
                 "L'absence de stéréotypes",
                 "Des représentations masculines/féminines",
                 "Un déterminisme biologique total"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Les sociétés transmettent des modèles genrés dès l'enfance."
+              "question": "La socialisation de genre implique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Un stéréotype de genre est :",
+              "correctAnswers": [0],
+              "explanation": "Il réduit la diversité des individus à des traits supposés communs.",
+              "id": "q2",
               "options": [
                 "Une image simplifiée attribuée aux hommes ou aux femmes",
                 "Une loi écrite",
                 "Un indice économique",
                 "Une mesure scientifique neutre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il réduit la diversité des individus à des traits supposés communs."
+              "question": "Un stéréotype de genre est :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Les jouets genrés illustrent :",
+              "correctAnswers": [0],
+              "explanation": "Couleurs, activités et messages orientent les identités.",
+              "id": "q3",
               "options": [
                 "Une socialisation différenciée dès le jeune âge",
                 "L'absence de normes",
                 "Un phénomène purement biologique",
                 "L'inexistence de la famille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couleurs, activités et messages orientent les identités."
+              "question": "Les jouets genrés illustrent :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Division sexuelle du travail :",
+              "correctAnswers": [0],
+              "explanation": "Apprentissages différenciés préparent aux rôles économiques.",
+              "id": "q4",
               "options": [
                 "Répartit tâches domestiques et professionnelles selon le genre",
                 "N'a aucun lien avec la socialisation",
                 "Est identique dans toutes les époques sans changement",
                 "Supprime les rôles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprentissages différenciés préparent aux rôles économiques."
+              "question": "Division sexuelle du travail :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "La socialisation « faite » des filles peut inclure :",
+              "correctAnswers": [0],
+              "explanation": "Les attentes domestiques restent genrées dans de nombreuses familles.",
+              "id": "q5",
               "options": [
                 "Entretien du foyer et écoute émotionnelle",
                 "Pilotage exclusif d'avions de chasse",
                 "Absence de toute norme",
                 "Rejet de toute éducation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les attentes domestiques restent genrées dans de nombreuses familles."
+              "question": "La socialisation « faite » des filles peut inclure :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Masculinité hégémonique désigne :",
+              "correctAnswers": [0],
+              "explanation": "Certains traits masculins sont normativement exaltés.",
+              "id": "q6",
               "options": [
                 "Un modèle dominant de virilité valorisée",
                 "Une loi fiscale",
                 "Un type de nuage",
                 "Un indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certains traits masculins sont normativement exaltés."
+              "question": "Masculinité hégémonique désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Féminisme et socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Il vise à déconstruire stéréotypes et violences genrées.",
+              "id": "q7",
               "options": [
                 "Critiquent les inégalités transmises par l'éducation",
                 "Nient toute socialisation",
                 "Rejettent toute norme",
                 "Ignorent l'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il vise à déconstruire stéréotypes et violences genrées."
+              "question": "Féminisme et socialisation :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Parité à l'école vise à :",
+              "correctAnswers": [0],
+              "explanation": "Manuels et exemples peuvent reproduire ou combattre les stéréotypes.",
+              "id": "q8",
               "options": [
                 "Corriger des représentations genrées dans les savoirs",
                 "Supprimer l'enseignement",
                 "Interdire la socialisation",
                 "Éliminer les sciences"
               ],
-              "correctAnswers": [0],
-              "explanation": "Manuels et exemples peuvent reproduire ou combattre les stéréotypes."
+              "question": "Parité à l'école vise à :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Socialisation de genre et orientation scolaire :",
+              "correctAnswers": [0],
+              "explanation": "STEM vs lettres restent genrées statistiquement.",
+              "id": "q9",
               "options": [
                 "Orientent parfois filles et garçons vers filières différentes",
                 "Sont sans effet",
                 "Concernent uniquement l'université",
                 "Suppriment les choix individuels"
               ],
-              "correctAnswers": [0],
-              "explanation": "STEM vs lettres restent genrées statistiquement."
+              "question": "Socialisation de genre et orientation scolaire :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Identité de genre :",
+              "correctAnswers": [0],
+              "explanation": "Genre vécu et expression se construisent aussi socialement.",
+              "id": "q10",
               "options": [
                 "Peut s'écarter du sexe assigné à la naissance",
                 "Est toujours fixée biologiquement sans socialisation",
                 "N'existe pas socialement",
                 "Ignore les interactions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre vécu et expression se construisent aussi socialement."
+              "question": "Identité de genre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Genre et socialisation"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Déviance et contrôle",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "La déviance est définie :",
+              "correctAnswers": [0, 2],
+              "explanation": "Un acte n'est déviant que dans un contexte normatif et culturel donné.",
+              "id": "q1",
               "options": [
                 "Par rapport aux normes d'un groupe",
                 "Par une loi physique",
                 "Selon le contexte culturel",
                 "Comme une constante biologique universelle"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Un acte n'est déviant que dans un contexte normatif et culturel donné."
+              "question": "La déviance est définie :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Contrôle social désigne :",
+              "correctAnswers": [0],
+              "explanation": "Sanctions informelles et formelles encadrent les comportements.",
+              "id": "q2",
               "options": [
                 "Ensemble de mécanismes qui maintiennent l'ordre",
                 "Absence de règles",
                 "Croissance économique",
                 "Mesure du PIB"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sanctions informelles et formelles encadrent les comportements."
+              "question": "Contrôle social désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Étiquetage (labeling) :",
+              "correctAnswers": [0],
+              "explanation": "Être qualifié de « délinquant » peut renforcer la déviance.",
+              "id": "q3",
               "options": [
                 "Attribue une identité déviante à un individu",
                 "Supprime toute norme",
                 "Mesure la température",
                 "Fixe les taux d'intérêt"
               ],
-              "correctAnswers": [0],
-              "explanation": "Être qualifié de « délinquant » peut renforcer la déviance."
+              "question": "Étiquetage (labeling) :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Déviance primaire :",
+              "correctAnswers": [0],
+              "explanation": "L'individu ne s'identifie pas encore comme hors norme.",
+              "id": "q4",
               "options": [
                 "Acte isolé sans acceptation du statut de déviant",
                 "Carrière déviante installée",
                 "Loi naturelle",
                 "Indicateur économique"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'individu ne s'identifie pas encore comme hors norme."
+              "question": "Déviance primaire :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Déviance secondaire :",
+              "correctAnswers": [0],
+              "explanation": "Après stigmatisation, l'individu peut adopter le rôle déviant.",
+              "id": "q5",
               "options": [
                 "Intégration d'une identité déviante",
                 "Premier écart sans conséquence",
                 "Phénomène météo",
                 "Absence de normes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Après stigmatisation, l'individu peut adopter le rôle déviant."
+              "question": "Déviance secondaire :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Merton et anomie :",
+              "correctAnswers": [0],
+              "explanation": "Certaines conduites illicites répondent à des tensions structurelles.",
+              "id": "q6",
               "options": [
                 "Écart entre buts culturels et moyens légitimes",
                 "Théorie du climat",
                 "Loi de l'offre seule",
                 "Absence de socialisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certaines conduites illicites répondent à des tensions structurelles."
+              "question": "Merton et anomie :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Panique morale :",
+              "correctAnswers": [0],
+              "explanation": "L'opinion exagère une menace pour renforcer des normes.",
+              "id": "q7",
               "options": [
                 "Amplification médiatique d'une déviance supposée",
                 "Consensus scientifique",
                 "Loi fiscale",
                 "Indice de prix"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'opinion exagère une menace pour renforcer des normes."
+              "question": "Panique morale :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Délinquance et classe sociale :",
+              "correctAnswers": [0],
+              "explanation": "Surreprésentation des classes populaires dans certaines statistiques.",
+              "id": "q8",
               "options": [
                 "Statistiquement liées mais interprétations débattues",
                 "Sans aucun lien empirique",
                 "Identiques pour tous",
                 "Purement génétiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surreprésentation des classes populaires dans certaines statistiques."
+              "question": "Délinquance et classe sociale :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Répression et resocialisation en prison :",
+              "correctAnswers": [0],
+              "explanation": "Institution totalitaire au sens de Goffman.",
+              "id": "q9",
               "options": [
                 "Tentent de réinsérer par contrainte et programmes",
                 "N'ont aucun effet normatif",
                 "Suppriment la société",
                 "Éliminent les agents"
               ],
-              "correctAnswers": [0],
-              "explanation": "Institution totalitaire au sens de Goffman."
+              "question": "Répression et resocialisation en prison :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Conformisme :",
+              "correctAnswers": [0],
+              "explanation": "Asch montre la pression du groupe sur les jugements.",
+              "id": "q10",
               "options": [
                 "Adhésion aux normes du groupe",
                 "Rejet systématique de toute règle",
                 "Loi physique",
                 "Hasard biologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Asch montre la pression du groupe sur les jugements."
+              "question": "Conformisme :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Déviance et contrôle"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Socialisation et culture",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "La culture au sens sociologique inclut :",
+              "correctAnswers": [0, 2],
+              "explanation": "Langage, rituels et goûts composent une culture.",
+              "id": "q1",
               "options": [
                 "Symboles et pratiques partagées",
                 "Uniquement l'ADN",
                 "Modes de vie transmis",
                 "Lois physiques"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Langage, rituels et goûts composent une culture."
+              "question": "La culture au sens sociologique inclut :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Acculturation désigne :",
+              "correctAnswers": [0],
+              "explanation": "Migrations et médias favorisent les échanges culturels.",
+              "id": "q2",
               "options": [
                 "Adoption d'éléments d'une autre culture",
                 "Rejet total de toute norme",
                 "Loi du marché",
                 "Phénomène géologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Migrations et médias favorisent les échanges culturels."
+              "question": "Acculturation désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Choc culturel :",
+              "correctAnswers": [0],
+              "explanation": "Découvrir d'autres codes peut déstabiliser temporairement.",
+              "id": "q3",
               "options": [
                 "Désorientation face à des normes étrangères",
                 "Accord parfait entre cultures",
                 "Loi fiscale",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Découvrir d'autres codes peut déstabiliser temporairement."
+              "question": "Choc culturel :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Multiculturalisme :",
+              "correctAnswers": [0],
+              "explanation": "Débat sur intégration, identité nationale et différences.",
+              "id": "q4",
               "options": [
                 "Reconnaissance de plusieurs cultures dans une société",
                 "Suppression de toute règle",
                 "Uniformité forcée",
                 "Absence de socialisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat sur intégration, identité nationale et différences."
+              "question": "Multiculturalisme :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Culture dominante :",
+              "correctAnswers": [0],
+              "explanation": "Elle structure parfois les institutions et les médias.",
+              "id": "q5",
               "options": [
                 "Ensemble de valeurs majoritaires ou légitimes",
                 "Culture sans influence",
                 "Loi naturelle",
                 "Indicateur économique seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle structure parfois les institutions et les médias."
+              "question": "Culture dominante :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Sous-cultures :",
+              "correctAnswers": [0],
+              "explanation": "Jeunes, fans ou communautés créent leurs codes.",
+              "id": "q6",
               "options": [
                 "Groupes aux normes distinctes au sein de la société",
                 "N'existent pas",
                 "Lois physiques",
                 "Marchés financiers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jeunes, fans ou communautés créent leurs codes."
+              "question": "Sous-cultures :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Socialisation et langage :",
+              "correctAnswers": [0],
+              "explanation": "Sapir-Whorf et sociolinguistique soulignent cette dimension.",
+              "id": "q7",
               "options": [
                 "Le langage transmet catégories et visions du monde",
                 "Sont indépendants",
                 "Le langage n'a pas de normes",
                 "Ignorent la famille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sapir-Whorf et sociolinguistique soulignent cette dimension."
+              "question": "Socialisation et langage :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Médias globaux et socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Séries, musiques et réseaux homogénéisent parfois les pratiques.",
+              "id": "q8",
               "options": [
                 "Diffusent des modèles culturels transnationaux",
                 "N'ont aucun effet",
                 "Suppriment les familles",
                 "Remplacent la biologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séries, musiques et réseaux homogénéisent parfois les pratiques."
+              "question": "Médias globaux et socialisation :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Patrimoine culturel :",
+              "correctAnswers": [0],
+              "explanation": "Musées, école et traditions socialisent à l'histoire commune.",
+              "id": "q9",
               "options": [
                 "Héritage transmis et valorisé collectivement",
                 "Indice de chômage",
                 "Loi pénale seule",
                 "Phénomène météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Musées, école et traditions socialisent à l'histoire commune."
+              "question": "Patrimoine culturel :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Contre-culture :",
+              "correctAnswers": [0],
+              "explanation": "Mouvements contestataires proposent d'autres modes de vie.",
+              "id": "q10",
               "options": [
                 "Rejette ou inverse les valeurs dominantes",
                 "Reproduit sans changement les normes",
                 "Est une loi physique",
                 "N'a pas de lien social"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mouvements contestataires proposent d'autres modes de vie."
+              "question": "Contre-culture :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Socialisation et culture"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse socialisation",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "La socialisation est :",
+              "correctAnswers": [0, 2],
+              "explanation": "Famille, école, pairs et médias agissent à différents âges.",
+              "id": "q1",
               "options": [
                 "Un processus continu tout au long de la vie",
                 "Limitée à la petite enfance",
                 "Le résultat de multiples agents",
                 "Un phénomène purement individuel sans société"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Famille, école, pairs et médias agissent à différents âges."
+              "question": "La socialisation est :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Socialisation et liberté :",
+              "correctAnswers": [0],
+              "explanation": "Agir « librement » s'inscrit souvent dans des dispositions acquises.",
+              "id": "q2",
               "options": [
                 "L'intériorisation des normes structure aussi les choix",
                 "Suppriment toute autonomie",
                 "N'ont aucun rapport",
                 "Interdisent toute règle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agir « librement » s'inscrit souvent dans des dispositions acquises."
+              "question": "Socialisation et liberté :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Échec scolaire peut refléter :",
+              "correctAnswers": [0],
+              "explanation": "Bourdieu parle de mal-adaptation symbolique à l'école.",
+              "id": "q3",
               "options": [
                 "Un décalage entre habitus familial et codes scolaires",
                 "Uniquement la paresse innée",
                 "L'absence de socialisation",
                 "Des lois naturelles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bourdieu parle de mal-adaptation symbolique à l'école."
+              "question": "Échec scolaire peut refléter :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Socialisation et changement social :",
+              "correctAnswers": [0],
+              "explanation": "Mouvements sociaux proposent de nouvelles valeurs.",
+              "id": "q4",
               "options": [
                 "Les normes évoluent avec les générations",
                 "Restent figées pour toujours",
                 "N'influencent jamais les mouvements sociaux",
                 "Concernent seulement la biologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mouvements sociaux proposent de nouvelles valeurs."
+              "question": "Socialisation et changement social :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Recherche en socialisation utilise :",
+              "correctAnswers": [0],
+              "explanation": "Monographies et statistiques documentent les processus.",
+              "id": "q5",
               "options": [
                 "Enquêtes, observations et entretiens",
                 "Uniquement des expériences en labo physiques",
                 "Aucune méthode empirique",
                 "Seulement des textes anciens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Monographies et statistiques documentent les processus."
+              "question": "Recherche en socialisation utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Différenciation sociale et socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Goûts et ambitions diffèrent selon l'origine.",
+              "id": "q6",
               "options": [
                 "Transmettent des positions inégales",
                 "Effacent toutes les inégalités",
                 "Sont indépendantes",
                 "Concernent le climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Goûts et ambitions diffèrent selon l'origine."
+              "question": "Différenciation sociale et socialisation :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Socialisation numérique récente :",
+              "correctAnswers": [0],
+              "explanation": "Influenceurs, modération et codes web structurent les pratiques.",
+              "id": "q7",
               "options": [
                 "Ajoute des communautés et des normes en ligne",
                 "Supprime toute socialisation",
                 "Remplace entièrement la famille",
                 "N'a aucun effet identitaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Influenceurs, modération et codes web structurent les pratiques."
+              "question": "Socialisation numérique récente :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Objectif pédagogique du chapitre socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Relier théories, agents et inégalités.",
+              "id": "q8",
               "options": [
                 "Comprendre comment on devient membre de la société",
                 "Calculer le PIB",
                 "Étudier les atomes",
                 "Ignorer les normes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relier théories, agents et inégalités."
+              "question": "Objectif pédagogique du chapitre socialisation :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Lien socialisation / lien social :",
+              "correctAnswers": [0],
+              "explanation": "Apprentissage de la coopération et de la conflictualité.",
+              "id": "q9",
               "options": [
                 "La socialisation prépare aux relations avec autrui",
                 "Sont sans rapport",
                 "La socialisation empêche tout lien",
                 "Concernent seulement l'économie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprentissage de la coopération et de la conflictualité."
+              "question": "Lien socialisation / lien social :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Critique du fonctionnalisme sur la socialisation :",
+              "correctAnswers": [0],
+              "explanation": "Marxisme et féminisme rappellent les rapports de force.",
+              "id": "q10",
               "options": [
                 "Peut sous-estimer conflits et domination",
                 "N'existe pas en sociologie",
                 "Rejette toute institution",
                 "Ignore l'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marxisme et féminisme rappellent les rapports de force."
+              "question": "Critique du fonctionnalisme sur la socialisation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse socialisation"
         }
-      ]
+      ],
+      "title": "Socialisation"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Liens sociaux",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Types de liens",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Un lien social se caractérise par :",
+              "correctAnswers": [0, 2],
+              "explanation": "Les liens reposent sur échanges et dépendance mutuelle perçue.",
+              "id": "q1",
               "options": [
                 "Une interaction durable ou répétée",
                 "L'absence totale de règles",
                 "Un sentiment d'interdépendance",
                 "Une loi physique"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Les liens reposent sur échanges et dépendance mutuelle perçue."
+              "question": "Un lien social se caractérise par :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Lien primaire désigne :",
+              "correctAnswers": [0],
+              "explanation": "Famille et amitié proche impliquent forte proximité.",
+              "id": "q2",
               "options": [
                 "Relations intimes et émotionnelles",
                 "Contrats anonymes de marché",
                 "Lois fiscales",
                 "Phénomènes météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Famille et amitié proche impliquent forte proximité."
+              "question": "Lien primaire désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Lien secondaire :",
+              "correctAnswers": [0],
+              "explanation": "Relations professionnelles ou administratives.",
+              "id": "q3",
               "options": [
                 "Relation plus formelle et segmentée",
                 "Relation uniquement biologique",
                 "Absence de norme",
                 "Loi naturelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relations professionnelles ou administratives."
+              "question": "Lien secondaire :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Capital social (Bourdieu) :",
+              "correctAnswers": [0],
+              "explanation": "Relations mobilisables pour obtenir des ressources.",
+              "id": "q4",
               "options": [
                 "Réseau de relations utiles",
                 "Capital financier seul",
                 "Indice boursier",
                 "Ressource pétrolière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relations mobilisables pour obtenir des ressources."
+              "question": "Capital social (Bourdieu) :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Capital social (Coleman/Putnam) insiste sur :",
+              "correctAnswers": [0],
+              "explanation": "Tissu associatif renforce la coopération.",
+              "id": "q5",
               "options": [
                 "Confiance et participation civique",
                 "Uniquement la fortune",
                 "Lois physiques",
                 "Absence de coopération"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tissu associatif renforce la coopération."
+              "question": "Capital social (Coleman/Putnam) insiste sur :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Solidarité mécanique (Durkheim) :",
+              "correctAnswers": [0],
+              "explanation": "Sociétés segmentaires partagent les mêmes croyances.",
+              "id": "q6",
               "options": [
                 "Cohésion par ressemblance des consciences",
                 "Division du travail complexe",
                 "Marché sans règles",
                 "Isolement individuel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sociétés segmentaires partagent les mêmes croyances."
+              "question": "Solidarité mécanique (Durkheim) :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Solidarité organique :",
+              "correctAnswers": [0],
+              "explanation": "Chacun dépend des fonctions spécialisées des autres.",
+              "id": "q7",
               "options": [
                 "Interdépendance par spécialisation des rôles",
                 "Identité totale sans différences",
                 "Absence de liens",
                 "Loi du plus fort seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chacun dépend des fonctions spécialisées des autres."
+              "question": "Solidarité organique :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Réseau personnel :",
+              "correctAnswers": [0],
+              "explanation": "Granovetter distingue liens forts et faibles.",
+              "id": "q8",
               "options": [
                 "Ensemble de contacts entretenant des liens",
                 "Liste de lois",
                 "Carte géologique",
                 "Indice de chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Granovetter distingue liens forts et faibles."
+              "question": "Réseau personnel :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Lien faible :",
+              "correctAnswers": [0],
+              "explanation": "Les connaissances lointaines ouvrent des opportunités.",
+              "id": "q9",
               "options": [
                 "Contact peu fréquent mais utile pour l'information",
                 "Lien uniquement familial",
                 "Absence de relation",
                 "Loi pénale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les connaissances lointaines ouvrent des opportunités."
+              "question": "Lien faible :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Lien fort :",
+              "correctAnswers": [0],
+              "explanation": "Proches apportent affectif et aide matérielle.",
+              "id": "q10",
               "options": [
                 "Relation dense en confiance et soutien",
                 "Relation purement anonyme",
                 "Phénomène astronomique",
                 "Contrat sans échange"
               ],
-              "correctAnswers": [0],
-              "explanation": "Proches apportent affectif et aide matérielle."
+              "question": "Lien fort :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Types de liens"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Famille et couple",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "La famille contemporaine se caractérise par :",
+              "correctAnswers": [0, 2],
+              "explanation": "Structures familiales varient tout en restant un lien central.",
+              "id": "q1",
               "options": [
                 "Diversité des formes (monoparentale, recomposée)",
                 "Uniformité totale du modèle nucléaire",
                 "Importance du rôle socialisateur",
                 "Disparition de tout lien"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Structures familiales varient tout en restant un lien central."
+              "question": "La famille contemporaine se caractérise par :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Famille nucléaire :",
+              "correctAnswers": [0],
+              "explanation": "Modèle dominant mais non exclusif.",
+              "id": "q2",
               "options": [
                 "Parents et enfants dans un même foyer",
                 "Tous les cousins d'un village",
                 "Entreprise multinationale",
                 "Assemblée nationale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle dominant mais non exclusif."
+              "question": "Famille nucléaire :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Famille recomposée :",
+              "correctAnswers": [0],
+              "explanation": "Step-parentalité crée des rôles et normes spécifiques.",
+              "id": "q3",
               "options": [
                 "Union formant un nouveau foyer avec enfants d'unions antérieures",
                 "Absence de lien",
                 "Marché financier",
                 "Collectivité sans enfants"
               ],
-              "correctAnswers": [0],
-              "explanation": "Step-parentalité crée des rôles et normes spécifiques."
+              "question": "Famille recomposée :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Divorce et liens :",
+              "correctAnswers": [0],
+              "explanation": "Garde, pension et beaux-parents reconfigurent les liens.",
+              "id": "q4",
               "options": [
                 "Transforme les réseaux familiaux et obligations",
                 "Supprime toute parenté",
                 "N'a aucun effet social",
                 "Interdit la socialisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Garde, pension et beaux-parents reconfigurent les liens."
+              "question": "Divorce et liens :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "PACS et mariage :",
+              "correctAnswers": [0],
+              "explanation": "Cadre juridique stabilise le couple.",
+              "id": "q5",
               "options": [
                 "Institutions formalisant l'union et des droits",
                 "Lois physiques",
                 "Types de contrats commerciaux seuls",
                 "Absence de reconnaissance sociale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre juridique stabilise le couple."
+              "question": "PACS et mariage :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Travail domestique :",
+              "correctAnswers": [0],
+              "explanation": "Soins, entretien et éducation maintiennent le foyer.",
+              "id": "q6",
               "options": [
                 "Tâches assurant la reproduction du lien familial",
                 "Activité sans rapport aux liens",
                 "Indice boursier",
                 "Phénomène météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soins, entretien et éducation maintiennent le foyer."
+              "question": "Travail domestique :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Violences conjugales :",
+              "correctAnswers": [0],
+              "explanation": "Phénomène structurel analysé par le genre et le droit.",
+              "id": "q7",
               "options": [
                 "Rompent le lien par domination et peur",
                 "Renforcent toujours la confiance",
                 "N'ont pas de dimension sociale",
                 "Sont des lois naturelles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phénomène structurel analysé par le genre et le droit."
+              "question": "Violences conjugales :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Solidarité intergénérationnelle :",
+              "correctAnswers": [0],
+              "explanation": "Garde des petits-enfants, héritages et soutien financier.",
+              "id": "q8",
               "options": [
                 "Entraide entre parents, enfants et grands-parents",
                 "Absence de transmission",
                 "Marché sans échange",
                 "Loi fiscale seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Garde des petits-enfants, héritages et soutien financier."
+              "question": "Solidarité intergénérationnelle :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Célibat et solitude :",
+              "correctAnswers": [0],
+              "explanation": "Statut marital diffère du capital relationnel.",
+              "id": "q9",
               "options": [
                 "Ne se confondent pas : on peut être seul sans être isolé",
                 "Sont identiques",
                 "N'existent pas en sociologie",
                 "Suppriment les réseaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statut marital diffère du capital relationnel."
+              "question": "Célibat et solitude :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Politiques familiales :",
+              "correctAnswers": [0],
+              "explanation": "Congés, crèches et allocations structurent les choix.",
+              "id": "q10",
               "options": [
                 "Influencent fertilité, garde et inégalités de genre",
                 "N'ont aucun effet",
                 "Concernent seulement l'école",
                 "Remplacent les liens amicaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Congés, crèches et allocations structurent les choix."
+              "question": "Politiques familiales :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Famille et couple"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Amitié et pairs",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "L'amitié se distingue souvent de la parenté par :",
+              "correctAnswers": [0, 2],
+              "explanation": "On choisit ses amis ; souvent profils sociaux proches.",
+              "id": "q1",
               "options": [
                 "Choix plus volontaire du lien",
                 "Absence totale de confiance",
                 "Homogamie sociale possible",
                 "Obligation juridique identique"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "On choisit ses amis ; souvent profils sociaux proches."
+              "question": "L'amitié se distingue souvent de la parenté par :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Homophilie :",
+              "correctAnswers": [0],
+              "explanation": "Classe, âge ou goûts convergent dans les réseaux.",
+              "id": "q2",
               "options": [
                 "Tendance à lier avec des semblables",
                 "Loi fiscale",
                 "Phénomène biologique seul",
                 "Rejet de toute interaction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Classe, âge ou goûts convergent dans les réseaux."
+              "question": "Homophilie :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Groupe de pairs à l'adolescence :",
+              "correctAnswers": [0],
+              "explanation": "Codes vestimentaires, consommations et transgressions.",
+              "id": "q3",
               "options": [
                 "Influence identité et normes propres",
                 "N'existe pas",
                 "Remplace toute famille sans effet",
                 "Est une loi physique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Codes vestimentaires, consommations et transgressions."
+              "question": "Groupe de pairs à l'adolescence :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Solitude subie :",
+              "correctAnswers": [0],
+              "explanation": "Risque pour santé mentale et intégration.",
+              "id": "q4",
               "options": [
                 "Manque de liens ressenti négativement",
                 "Choix délibéré de retrait",
                 "Indice économique",
                 "Loi naturelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Risque pour santé mentale et intégration."
+              "question": "Solitude subie :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Réseaux sociaux numériques et amitié :",
+              "correctAnswers": [0],
+              "explanation": "Likes et messagerie maintiennent des contacts distants.",
+              "id": "q5",
               "options": [
                 "Étendent ou simulent des liens faibles",
                 "Suppriment toute interaction",
                 "Remplacent la biologie",
                 "N'ont aucun effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Likes et messagerie maintiennent des contacts distants."
+              "question": "Réseaux sociaux numériques et amitié :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Confiance dans l'amitié :",
+              "correctAnswers": [0],
+              "explanation": "Sans confiance, le lien se fragilise.",
+              "id": "q6",
               "options": [
                 "Base de l'échange personnel et du secret",
                 "Interdit toute norme",
                 "Mesure le PIB",
                 "Phénomène météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sans confiance, le lien se fragilise."
+              "question": "Confiance dans l'amitié :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Amitié et genre :",
+              "correctAnswers": [0],
+              "explanation": "Intimité émotionnelle plus stigmatisée entre hommes dans certaines cultures.",
+              "id": "q7",
               "options": [
                 "Modèles masculins/féminins différenciés historiquement",
                 "Identiques dans toutes les cultures sans variation",
                 "Sans objet sociologique",
                 "Lois physiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intimité émotionnelle plus stigmatisée entre hommes dans certaines cultures."
+              "question": "Amitié et genre :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Mobilité géographique :",
+              "correctAnswers": [0],
+              "explanation": "Distance et nouveaux contextes transforment les fréquentations.",
+              "id": "q8",
               "options": [
                 "Peut distendre les liens d'amitié",
                 "Les renforce toujours",
                 "N'a aucun effet",
                 "Supprime la famille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distance et nouveaux contextes transforment les fréquentations."
+              "question": "Mobilité géographique :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Clubs et associations amicales :",
+              "correctAnswers": [0],
+              "explanation": "Sport, loisirs ou causes fédèrent.",
+              "id": "q9",
               "options": [
                 "Créent des liens autour d'intérêts communs",
                 "Interdisent la socialisation",
                 "Sont des marchés",
                 "N'existent pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sport, loisirs ou causes fédèrent."
+              "question": "Clubs et associations amicales :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Amitié au travail :",
+              "correctAnswers": [0],
+              "explanation": "Collègues proches deviennent parfois amis hors bureau.",
+              "id": "q10",
               "options": [
                 "Mêle lien secondaire et parfois lien primaire",
                 "Impossible par définition",
                 "Loi pénale",
                 "Sans effet sur l'organisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Collègues proches deviennent parfois amis hors bureau."
+              "question": "Amitié au travail :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Amitié et pairs"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Travail et organisations",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Au travail, les liens sociaux incluent :",
+              "correctAnswers": [0, 2],
+              "explanation": "Organigramme et couloirs structurent aussi les échanges.",
+              "id": "q1",
               "options": [
                 "Hiérarchie et coopération",
                 "Absence de toute règle",
                 "Réseaux informels",
                 "Uniquement des contrats sans interaction"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Organigramme et couloirs structurent aussi les échanges."
+              "question": "Au travail, les liens sociaux incluent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Division du travail :",
+              "correctAnswers": [0],
+              "explanation": "Durkheim y voit source de solidarité organique.",
+              "id": "q2",
               "options": [
                 "Spécialise les tâches et crée interdépendance",
                 "Isole totalement sans lien",
                 "Loi météo",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Durkheim y voit source de solidarité organique."
+              "question": "Division du travail :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Conflits collectifs du travail :",
+              "correctAnswers": [0],
+              "explanation": "Grèves et négociations relient groupes et employeurs.",
+              "id": "q3",
               "options": [
                 "Expriment des tensions dans les relations salariales",
                 "N'ont pas de dimension sociale",
                 "Suppriment les organisations",
                 "Lois physiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grèves et négociations relient groupes et employeurs."
+              "question": "Conflits collectifs du travail :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Syndicat :",
+              "correctAnswers": [0],
+              "explanation": "Lien secondaire mais mobilisateur.",
+              "id": "q4",
               "options": [
                 "Organise la défense collective des salariés",
                 "Entreprise commerciale seule",
                 "Phénomène naturel",
                 "Absence de lien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien secondaire mais mobilisateur."
+              "question": "Syndicat :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Télétravail :",
+              "correctAnswers": [0],
+              "explanation": "Visio remplace parfois le lien informel du bureau.",
+              "id": "q5",
               "options": [
                 "Modifie fréquence des interactions face-à-face",
                 "Supprime toute organisation",
                 "N'a aucun effet relationnel",
                 "Interdit les normes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Visio remplace parfois le lien informel du bureau."
+              "question": "Télétravail :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Culture d'entreprise :",
+              "correctAnswers": [0],
+              "explanation": "Rituels, jargon et valeurs managériales.",
+              "id": "q6",
               "options": [
                 "Ensemble de normes partagées au travail",
                 "Loi fiscale",
                 "Indice de chômage",
                 "Phénomène astronomique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rituels, jargon et valeurs managériales."
+              "question": "Culture d'entreprise :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Burn-out :",
+              "correctAnswers": [0],
+              "explanation": "Surcharge et faible soutien social au travail.",
+              "id": "q7",
               "options": [
                 "Épuisement lié à conditions de travail et isolement",
                 "Simple maladie génétique",
                 "Indicateur économique",
                 "Loi naturelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surcharge et faible soutien social au travail."
+              "question": "Burn-out :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Réseau professionnel (networking) :",
+              "correctAnswers": [0],
+              "explanation": "Stages, alumni et salons créent des opportunités.",
+              "id": "q8",
               "options": [
                 "Mobilise des contacts pour carrière",
                 "Sans lien avec le capital social",
                 "Interdit en sociologie",
                 "Loi pénale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stages, alumni et salons créent des opportunités."
+              "question": "Réseau professionnel (networking) :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Précariat :",
+              "correctAnswers": [0],
+              "explanation": "Turn-over limite la construction de solidarités durables.",
+              "id": "q9",
               "options": [
                 "Emplois instables affaiblissant parfois les liens",
                 "Garantit des carrières stables",
                 "N'existe pas",
                 "Mesure la température"
               ],
-              "correctAnswers": [0],
-              "explanation": "Turn-over limite la construction de solidarités durables."
+              "question": "Précariat :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Coopération vs compétition interne :",
+              "correctAnswers": [0],
+              "explanation": "Management peut valoriser entraide ou rivalité.",
+              "id": "q10",
               "options": [
                 "Façonnent climat social de l'organisation",
                 "Sans effet",
                 "Lois physiques",
                 "Suppriment la hiérarchie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Management peut valoriser entraide ou rivalité."
+              "question": "Coopération vs compétition interne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Travail et organisations"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Intégration et exclusion",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "L'intégration sociale suppose :",
+              "correctAnswers": [0, 2],
+              "explanation": "Travail, école, droit de vote et réseaux marquent l'intégration.",
+              "id": "q1",
               "options": [
                 "Participation aux institutions communes",
                 "Isolement volontaire permanent",
                 "Accès à certains droits et rôles",
                 "Absence de normes"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Travail, école, droit de vote et réseaux marquent l'intégration."
+              "question": "L'intégration sociale suppose :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Exclusion sociale :",
+              "correctAnswers": [0],
+              "explanation": "Pauvreté, chômage long et isolement cumulés.",
+              "id": "q2",
               "options": [
                 "Processus de rupture des liens et des ressources",
                 "Simple richesse",
                 "Loi physique",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pauvreté, chômage long et isolement cumulés."
+              "question": "Exclusion sociale :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Précarité :",
+              "correctAnswers": [0],
+              "explanation": "Vulnerabilité relationnelle et matérielle.",
+              "id": "q3",
               "options": [
                 "Instabilité menaçant emploi, logement et liens",
                 "Garantie de statut",
                 "Phénomène météo",
                 "Absence de politique publique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vulnerabilité relationnelle et matérielle."
+              "question": "Précarité :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Ghetto urbain :",
+              "correctAnswers": [0],
+              "explanation": "Ségrégation spatiale renforce faible capital social.",
+              "id": "q4",
               "options": [
                 "Concentration de populations défavorisées",
                 "Parc naturel",
                 "Marché financier",
                 "Institution scolaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ségrégation spatiale renforce faible capital social."
+              "question": "Ghetto urbain :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Discrimination :",
+              "correctAnswers": [0],
+              "explanation": "Origine, genre ou handicap peuvent bloquer l'accès.",
+              "id": "q5",
               "options": [
                 "Traitement inégal limitant l'intégration",
                 "Loi naturelle",
                 "Indicateur économique neutre",
                 "Renforce toujours les liens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Origine, genre ou handicap peuvent bloquer l'accès."
+              "question": "Discrimination :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Policies d'intégration :",
+              "correctAnswers": [0],
+              "explanation": "État et associations tentent de recréer des attaches.",
+              "id": "q6",
               "options": [
                 "RSA, emploi aidé, logement social",
                 "Suppression de toute aide",
                 "Lois physiques",
                 "Fin des liens sociaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "État et associations tentent de recréer des attaches."
+              "question": "Policies d'intégration :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Sans-abri :",
+              "correctAnswers": [0],
+              "explanation": "Perte de domicile et de réseaux.",
+              "id": "q7",
               "options": [
                 "Figure extrême de rupture des liens stabilisateurs",
                 "Statut envié",
                 "Phénomène biologique seul",
                 "Indice de croissance"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perte de domicile et de réseaux."
+              "question": "Sans-abri :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Stigmatisation des quartiers :",
+              "correctAnswers": [0],
+              "explanation": "Etiquettes négatives détournent opportunités.",
+              "id": "q8",
               "options": [
                 "Renforce préjugés et isolement",
                 "Efface les inégalités",
                 "Loi fiscale",
                 "Sans effet médiatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Etiquettes négatives détournent opportunités."
+              "question": "Stigmatisation des quartiers :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Insertion par l'économique :",
+              "correctAnswers": [0],
+              "explanation": "Activité professionnelle recrée routine et contacts.",
+              "id": "q9",
               "options": [
                 "Emploi comme levier de nouveaux liens",
                 "Impossible par définition",
                 "Remplace toute éducation",
                 "Loi naturelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Activité professionnelle recrée routine et contacts."
+              "question": "Insertion par l'économique :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Cohesion sociale :",
+              "correctAnswers": [0],
+              "explanation": "Indicateurs composites mesurent confiance et participation.",
+              "id": "q10",
               "options": [
                 "Capacité d'une société à associer liberté et solidarité",
                 "Absence de conflit total",
                 "Loi physique",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Indicateurs composites mesurent confiance et participation."
+              "question": "Cohesion sociale :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Intégration et exclusion"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Associations et civisme",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Une association :",
+              "correctAnswers": [0, 2],
+              "explanation": "Bénévolat et adhésion tissent le lien social civique.",
+              "id": "q1",
               "options": [
                 "Regroupe des individus autour d'un objet commun",
                 "Est toujours lucrative",
                 "Crée des liens secondaires engagés",
                 "Supprime toute norme"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Bénévolat et adhésion tissent le lien social civique."
+              "question": "Une association :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Engagement associatif :",
+              "correctAnswers": [0],
+              "explanation": "Putnam lie engagement local et démocratie.",
+              "id": "q2",
               "options": [
                 "Renforce participation et confiance",
                 "Interdit la socialisation",
                 "Loi météo",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Putnam lie engagement local et démocratie."
+              "question": "Engagement associatif :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Bénévolat :",
+              "correctAnswers": [0],
+              "explanation": "Solidarité non marchande.",
+              "id": "q3",
               "options": [
                 "Travail gratuit au service d'autrui",
                 "Contrat salarié obligatoire",
                 "Phénomène biologique",
                 "Absence de lien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Solidarité non marchande."
+              "question": "Bénévolat :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Militantisme :",
+              "correctAnswers": [0],
+              "explanation": "Syndicats, partis et ONG mobilisent des réseaux.",
+              "id": "q4",
               "options": [
                 "Action collective pour transformer les normes",
                 "Rejet de toute interaction",
                 "Loi fiscale",
                 "Indice de chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Syndicats, partis et ONG mobilisent des réseaux."
+              "question": "Militantisme :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Désengagement civique :",
+              "correctAnswers": [0],
+              "explanation": "Individualisme et défiance envers institutions.",
+              "id": "q5",
               "options": [
                 "Baisse de participation électorale ou associative",
                 "Augmente toujours la confiance",
                 "Loi naturelle",
                 "Sans cause sociologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Individualisme et défiance envers institutions."
+              "question": "Désengagement civique :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Loi 1901 en France :",
+              "correctAnswers": [0],
+              "explanation": "Cadre juridique du tissu associatif.",
+              "id": "q6",
               "options": [
                 "Facilite la création d'associations",
                 "Interdit les liens sociaux",
                 "Réglemente le marché boursier",
                 "Supprime le bénévolat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre juridique du tissu associatif."
+              "question": "Loi 1901 en France :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Sport amateur :",
+              "correctAnswers": [0],
+              "explanation": "Clubs créent identités locales.",
+              "id": "q7",
               "options": [
                 "Lieu de sociabilité et de règles collectives",
                 "Activité sans interaction",
                 "Loi pénale seule",
                 "Marché financier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clubs créent identités locales."
+              "question": "Sport amateur :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Religion et lien social :",
+              "correctAnswers": [0],
+              "explanation": "Rituels et entraide paroissiale ou communautaire.",
+              "id": "q8",
               "options": [
                 "Communautés de foi créent solidarités",
                 "N'ont jamais d'effet social",
                 "Remplacent la laïcité partout",
                 "Lois physiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rituels et entraide paroissiale ou communautaire."
+              "question": "Religion et lien social :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Crowdfunding solidaire :",
+              "correctAnswers": [0],
+              "explanation": "Lien faible mais massif via Internet.",
+              "id": "q9",
               "options": [
                 "Mobilise réseaux numériques pour financer des causes",
                 "Supprime les associations",
                 "Loi naturelle",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien faible mais massif via Internet."
+              "question": "Crowdfunding solidaire :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Service civique :",
+              "correctAnswers": [0],
+              "explanation": "Jeuneses servent associations ou collectivités.",
+              "id": "q10",
               "options": [
                 "Engagement temporaire renforçant liens intergénérationnels",
                 "Contrat commercial",
                 "Phénomène météo",
                 "Absence d'intérêt public"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jeuneses servent associations ou collectivités."
+              "question": "Service civique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Associations et civisme"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Vie locale et quartier",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Le lien de voisinage repose sur :",
+              "correctAnswers": [0, 2],
+              "explanation": "La rue et l'immeuble structurent des contacts faibles.",
+              "id": "q1",
               "options": [
                 "Proximité spatiale",
                 "Absence de toute interaction",
                 "Entraide occasionnelle",
                 "Lois physiques"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "La rue et l'immeuble structurent des contacts faibles."
+              "question": "Le lien de voisinage repose sur :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Communauté de communes :",
+              "correctAnswers": [0],
+              "explanation": "Services partagés créent liens institutionnels locaux.",
+              "id": "q2",
               "options": [
                 "Coopération entre municipalités",
                 "Entreprise privée seule",
                 "Loi naturelle",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Services partagés créent liens institutionnels locaux."
+              "question": "Communauté de communes :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Gentrification :",
+              "correctAnswers": [0],
+              "explanation": "Transformations économiques et relationnelles.",
+              "id": "q3",
               "options": [
                 "Arrivée de populations aisées modifiant le quartier",
                 "Phénomène météo",
                 "Loi pénale",
                 "Absence de lien social"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transformations économiques et relationnelles."
+              "question": "Gentrification :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Sentiment d'appartenance locale :",
+              "correctAnswers": [0],
+              "explanation": "Fierté ou stigmatisation du quartier.",
+              "id": "q4",
               "options": [
                 "Identité liée au territoire vécu",
                 "Indice de chômage",
                 "Loi fiscale",
                 "Phénomène biologique seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fierté ou stigmatisation du quartier."
+              "question": "Sentiment d'appartenance locale :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Espaces publics :",
+              "correctAnswers": [0],
+              "explanation": "Places, parcs et transports favorisent la sociabilité.",
+              "id": "q5",
               "options": [
                 "Lieux de rencontre et de régulation sociale",
                 "Sans fonction sociale",
                 "Marchés financiers",
                 "Atomes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Places, parcs et transports favorisent la sociabilité."
+              "question": "Espaces publics :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Participation habitants :",
+              "correctAnswers": [0],
+              "explanation": "Co-construction des politiques locales.",
+              "id": "q6",
               "options": [
                 "Conseils de quartier et budgets participatifs",
                 "Interdit toute démocratie",
                 "Loi naturelle",
                 "Supprime les élus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Co-construction des politiques locales."
+              "question": "Participation habitants :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Insécurité ressentie :",
+              "correctAnswers": [0],
+              "explanation": "Peur modifie pratiques spatiales.",
+              "id": "q7",
               "options": [
                 "Peut réduire fréquentation et liens de voisinage",
                 "Augmente toujours la confiance",
                 "Sans lien au territoire",
                 "Loi physique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peur modifie pratiques spatiales."
+              "question": "Insécurité ressentie :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Ruralité et liens :",
+              "correctAnswers": [0],
+              "explanation": "Entraide et connaissance mutuelle persistantes.",
+              "id": "q8",
               "options": [
                 "Réseaux souvent denses par proximité",
                 "Absence totale de solidarité",
                 "Identiques à la mégapole sans différence",
                 "Lois physiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entraide et connaissance mutuelle persistantes."
+              "question": "Ruralité et liens :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Métropolisation :",
+              "correctAnswers": [0],
+              "explanation": "Nouveaux réseaux en périphérie et centres.",
+              "id": "q9",
               "options": [
                 "Concentre activités et migre populations",
                 "Supprime les liens",
                 "Loi fiscale seule",
                 "Phénomène biologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nouveaux réseaux en périphérie et centres."
+              "question": "Métropolisation :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Commerce de proximité :",
+              "correctAnswers": [0],
+              "explanation": "Boulangerie, café et marché animent sociabilité.",
+              "id": "q10",
               "options": [
                 "Maintient interactions répétées locales",
                 "N'a aucun rôle social",
                 "Remplace la famille",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Boulangerie, café et marché animent sociabilité."
+              "question": "Commerce de proximité :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vie locale et quartier"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Globalisation des liens",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "La globalisation affecte les liens par :",
+              "correctAnswers": [0, 2],
+              "explanation": "Distance compressée par transport et Internet.",
+              "id": "q1",
               "options": [
                 "Migrations et diasporas",
                 "Coupe totalement toute communication",
                 "Réseaux numériques transnationaux",
                 "Lois physiques"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Distance compressée par transport et Internet."
+              "question": "La globalisation affecte les liens par :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Diaspora :",
+              "correctAnswers": [0],
+              "explanation": "Transferts d'argent et culture transnationale.",
+              "id": "q2",
               "options": [
                 "Communauté dispersée maintenant des liens avec l'origine",
                 "Loi fiscale",
                 "Indice boursier",
                 "Phénomène météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transferts d'argent et culture transnationale."
+              "question": "Diaspora :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Migration et famille transnationale :",
+              "correctAnswers": [0],
+              "explanation": "Appels et envois de fonds maintiennent le lien.",
+              "id": "q3",
               "options": [
                 "Entretien de liens à distance via technologies",
                 "Supprime toute parenté",
                 "Loi naturelle",
                 "Absence de norme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Appels et envois de fonds maintiennent le lien."
+              "question": "Migration et famille transnationale :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Cosmopolitisme :",
+              "correctAnswers": [0],
+              "explanation": "Villes globales concentrent populations mobiles.",
+              "id": "q4",
               "options": [
                 "Ouverture à plusieurs cultures et réseaux",
                 "Rejet de toute interaction",
                 "Loi pénale",
                 "Isolement forcé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Villes globales concentrent populations mobiles."
+              "question": "Cosmopolitisme :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Communautarisme :",
+              "correctAnswers": [0],
+              "explanation": "Débat sur cohésion nationale vs identités.",
+              "id": "q5",
               "options": [
                 "Retrait sur un groupe fermé",
                 "Intégration parfaite sans tension",
                 "Loi physique",
                 "Indice de croissance"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat sur cohésion nationale vs identités."
+              "question": "Communautarisme :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "ONG internationales :",
+              "correctAnswers": [0],
+              "explanation": "Humanitaires mobilisent donateurs et bénévoles.",
+              "id": "q6",
               "options": [
                 "Créent solidarités planétaires",
                 "Marchés financiers",
                 "Sans lien social",
                 "Lois naturelles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Humanitaires mobilisent donateurs et bénévoles."
+              "question": "ONG internationales :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Chaînes migratoires :",
+              "correctAnswers": [0],
+              "explanation": "Réseau familial réduit coûts et incertitudes.",
+              "id": "q7",
               "options": [
                 "Un migrant facilite le départ de proches",
                 "Interdisent tout lien",
                 "Loi météo",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réseau familial réduit coûts et incertitudes."
+              "question": "Chaînes migratoires :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Xénophobie :",
+              "correctAnswers": [0],
+              "explanation": "Discours hostile cible les minorités.",
+              "id": "q8",
               "options": [
                 "Rejet de l'étranger affaiblissant le lien social",
                 "Renforce toujours la confiance",
                 "Sans objet sociologique",
                 "Loi naturelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discours hostile cible les minorités."
+              "question": "Xénophobie :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Accords d'intégration :",
+              "correctAnswers": [0],
+              "explanation": "Cours de langue et valeurs républicaines.",
+              "id": "q9",
               "options": [
                 "Contrats d'apprentissage des normes du pays d'accueil",
                 "Suppression du droit",
                 "Phénomène astronomique",
                 "Fin des associations"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cours de langue et valeurs républicaines."
+              "question": "Accords d'intégration :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Ville monde (Sassen) :",
+              "correctAnswers": [0],
+              "explanation": "Métropoles concentrent flux et élites connectées.",
+              "id": "q10",
               "options": [
                 "Nœud global de finance et de migrations",
                 "Village isolé",
                 "Loi fiscale",
                 "Sans réseau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métropoles concentrent flux et élites connectées."
+              "question": "Ville monde (Sassen) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Globalisation des liens"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Santé et lien social",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Le capital relationnel influence la santé car :",
+              "correctAnswers": [0, 1],
+              "explanation": "Études montrent corrélations entre réseau et mortalité.",
+              "id": "q1",
               "options": [
                 "Soutien affectif réduit le stress",
                 "Isolament augmente certains risques",
                 "Lois physiques guérissent",
                 "Le PIB remplace les amis"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Études montrent corrélations entre réseau et mortalité."
+              "question": "Le capital relationnel influence la santé car :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Anomie (Durkheim) :",
+              "correctAnswers": [0],
+              "explanation": "Suicide et désorientation dans les transitions.",
+              "id": "q2",
               "options": [
                 "Affaiblissement des normes liant l'individu",
                 "Excès de règles seulement",
                 "Indice boursier",
                 "Loi météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Suicide et désorientation dans les transitions."
+              "question": "Anomie (Durkheim) :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Groupes de parole :",
+              "correctAnswers": [0],
+              "explanation": "Santé mentale et addictions utilisent l'entraide.",
+              "id": "q3",
               "options": [
                 "Recréent liens par partage d'expériences",
                 "Suppriment toute interaction",
                 "Lois physiques",
                 "Marchés financiers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Santé mentale et addictions utilisent l'entraide."
+              "question": "Groupes de parole :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Personnes âgées et isolement :",
+              "correctAnswers": [0],
+              "explanation": "Policies de maintien à domicile visent les liens.",
+              "id": "q4",
               "options": [
                 "Risque accru sans visite ou réseau",
                 "Toujours entourées sans effort social",
                 "Loi naturelle",
                 "Indice de croissance"
               ],
-              "correctAnswers": [0],
-              "explanation": "Policies de maintien à domicile visent les liens."
+              "question": "Personnes âgées et isolement :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Médiation familiale :",
+              "correctAnswers": [0],
+              "explanation": "Professionnels facilitent négociation.",
+              "id": "q5",
               "options": [
                 "Restaure communication dans les conflits",
                 "Interdit toute famille",
                 "Loi pénale seule",
                 "Phénomène météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Professionnels facilitent négociation."
+              "question": "Médiation familiale :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Sport collectif et santé :",
+              "correctAnswers": [0],
+              "explanation": "Équipe et club augmentent régularité.",
+              "id": "q6",
               "options": [
                 "Combine activité physique et lien social",
                 "Sans interaction",
                 "Indice boursier",
                 "Loi fiscale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Équipe et club augmentent régularité."
+              "question": "Sport collectif et santé :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Harcèlement scolaire :",
+              "correctAnswers": [0],
+              "explanation": "Victime isolée et stigmatisée.",
+              "id": "q7",
               "options": [
                 "Atteint lien social par violence répétée",
                 "Renforce toujours l'amitié",
                 "Loi physique",
                 "Sans effet identitaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Victime isolée et stigmatisée."
+              "question": "Harcèlement scolaire :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Epidémies et solidarité :",
+              "correctAnswers": [0],
+              "explanation": "Entraide voisinale vs défiance.",
+              "id": "q8",
               "options": [
                 "Mobilisent ou testent entraide locale",
                 "Suppriment les normes",
                 "Loi du marché seule",
                 "Fin des associations"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entraide voisinale vs défiance."
+              "question": "Epidémies et solidarité :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Psychiatrie communautaire :",
+              "correctAnswers": [0],
+              "explanation": "Sortir l'individu de l'isolement thérapeutique.",
+              "id": "q9",
               "options": [
                 "Traite en reliant patient à son environnement",
                 "Ignore les réseaux",
                 "Loi naturelle",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sortir l'individu de l'isolement thérapeutique."
+              "question": "Psychiatrie communautaire :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Tabac et pairs :",
+              "correctAnswers": [0],
+              "explanation": "Pression normative adolescente.",
+              "id": "q10",
               "options": [
                 "Groupe peut normaliser ou décourager la consommation",
                 "Sans effet social",
                 "Loi météo",
                 "Indice de chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression normative adolescente."
+              "question": "Tabac et pairs :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Santé et lien social"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse liens sociaux",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Les liens sociaux sont essentiels pour :",
+              "correctAnswers": [0, 2],
+              "explanation": "Solidarités et opportunités passent par autrui.",
+              "id": "q1",
               "options": [
                 "Cohesion et reproduction des sociétés",
                 "Supprimer toute règle",
                 "Accès aux ressources via réseaux",
                 "Lois physiques"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Solidarités et opportunités passent par autrui."
+              "question": "Les liens sociaux sont essentiels pour :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Individualisme contemporain :",
+              "correctAnswers": [0],
+              "explanation": "Tension entre liberté individuelle et besoin de lien.",
+              "id": "q2",
               "options": [
                 "Valorise autonomie tout en fragilisant parfois les liens",
                 "Supprime toute société",
                 "Loi naturelle",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tension entre liberté individuelle et besoin de lien."
+              "question": "Individualisme contemporain :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Sociologie des liens sociaux en première :",
+              "correctAnswers": [0],
+              "explanation": "Articuler réseaux, institutions et inégalités.",
+              "id": "q3",
               "options": [
                 "Relie micro-interactions et structures",
                 "Ignore Durkheim",
                 "Se limite à l'économie",
                 "Rejette les enquêtes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Articuler réseaux, institutions et inégalités."
+              "question": "Sociologie des liens sociaux en première :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Métaphore du tissu social :",
+              "correctAnswers": [0],
+              "explanation": "Trous du tissu symbolisent exclusions.",
+              "id": "q4",
               "options": [
                 "Évoque entrelacs de relations plus ou moins denses",
                 "Loi fiscale",
                 "Phénomène météo",
                 "Indice de chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trous du tissu symbolisent exclusions."
+              "question": "Métaphore du tissu social :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Politiques publiques de lien :",
+              "correctAnswers": [0],
+              "explanation": "État tente de recoudre le social.",
+              "id": "q5",
               "options": [
                 "Urbanisme, sport, culture et emploi",
                 "Sans effet sur les relations",
                 "Lois physiques",
                 "Fin de la démocratie"
               ],
-              "correctAnswers": [0],
-              "explanation": "État tente de recoudre le social."
+              "question": "Politiques publiques de lien :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Crise du lien chez les jeunes :",
+              "correctAnswers": [0],
+              "explanation": "Enquêtes jeunes et santé mentale alimentent le débat.",
+              "id": "q6",
               "options": [
                 "Débat sur écrans, anxiété et solitude",
                 "Consensus sans recherche",
                 "Loi naturelle",
                 "Indice boursier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enquêtes jeunes et santé mentale alimentent le débat."
+              "question": "Crise du lien chez les jeunes :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Lien social et démocratie :",
+              "correctAnswers": [0],
+              "explanation": "Défiance affaiblit la légitimité des institutions.",
+              "id": "q7",
               "options": [
                 "Confiance et participation stabilisent le politique",
                 "Sans rapport",
                 "Loi météo",
                 "Supprime les élections"
               ],
-              "correctAnswers": [0],
-              "explanation": "Défiance affaiblit la légitimité des institutions."
+              "question": "Lien social et démocratie :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Inégalités de capital social :",
+              "correctAnswers": [0],
+              "explanation": "Réseaux des classes supérieures ouvrent des portes.",
+              "id": "q8",
               "options": [
                 "Reproduisent parfois inégalités économiques",
                 "Les effacent toujours",
                 "N'existent pas",
                 "Lois physiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réseaux des classes supérieures ouvrent des portes."
+              "question": "Inégalités de capital social :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Recherche sur les liens utilise :",
+              "correctAnswers": [0],
+              "explanation": "Sociométrie et entretiens cartographient les relations.",
+              "id": "q9",
               "options": [
                 "Analyse de réseaux et enquêtes",
                 "Uniquement des équations physiques",
                 "Aucune donnée",
                 "Seulement des textes sacrés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sociométrie et entretiens cartographient les relations."
+              "question": "Recherche sur les liens utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Objectif du chapitre liens sociaux :",
+              "correctAnswers": [0],
+              "explanation": "Articuler types de liens, intégration et changements.",
+              "id": "q10",
               "options": [
                 "Comprendre comment les individus s'associent",
                 "Calculer des dérivées",
                 "Étudier les atomes",
                 "Ignorer la famille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Articuler types de liens, intégration et changements."
+              "question": "Objectif du chapitre liens sociaux :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse liens sociaux"
         }
-      ]
+      ],
+      "title": "Liens sociaux"
     }
-  ]
+  ],
+  "year": "1ere"
 }

@@ -84,8 +84,8 @@ export function composeDailyBriefingMarkdown(inputs: BriefingInputs): string {
   }
   sections.push("");
 
-  // 2. Veilles mAI Search
-  sections.push("## Nouveautés des veilles mAI Search");
+  // 2. Veilles Search
+  sections.push("## Nouveautés des veilles Search");
   const withNews = inputs.alerts.filter((a) => a.preview.length > 0);
   if (withNews.length === 0) {
     sections.push("- Aucune nouveauté récente sur vos veilles actives.");

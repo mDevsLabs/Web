@@ -104,10 +104,6 @@ export function DialogSkill(props: DialogSkillProps) {
   }
 
   const toggleOrInstallTemplate = async (tpl: MaiSkillTemplateItem) => {
-    if (maiUnauthenticated()) {
-      openMaiConnect()
-      return
-    }
     const key = `${SKILL_TPL_PREFIX}${tpl.id}`
     if (busyKeys().has(key)) return
     setBusy(key, true)

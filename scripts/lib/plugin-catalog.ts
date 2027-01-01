@@ -92,7 +92,8 @@ export const manifestSchema = z
     name: z.string().min(1),
     permissions: permissionsSchema,
     tags: z.array(z.string().min(1)).default([]),
-    tools: z.array(pluginToolSchema).min(1).max(24),
+    // Limite portée à 30 pour couvrir les connecteurs complets sur une carte unique (ex. GitHub).
+    tools: z.array(pluginToolSchema).min(1).max(30),
     version: z.string().regex(/^\d+\.\d+\.\d+/),
   })
   .refine(

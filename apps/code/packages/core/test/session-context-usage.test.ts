@@ -8,7 +8,9 @@ import { Location } from "@mdevs/mai-core/location"
 import { Project } from "@mdevs/mai-core/project"
 import { ProjectTable } from "@mdevs/mai-core/project/sql"
 import { AbsolutePath } from "@mdevs/mai-core/schema"
+import { BlobStore } from "@mdevs/mai-core/blob-store"
 import { SessionBlob } from "@mdevs/mai-core/session/blob"
+import { BlobV2Table } from "@mdevs/mai-core/blob-store/sql"
 import { SessionCompaction } from "@mdevs/mai-core/session/compaction"
 import { SessionContext } from "@mdevs/mai-core/session/context"
 import { SessionContextUsage } from "@mdevs/mai-core/session/context-usage"
@@ -17,7 +19,6 @@ import { SessionMessage } from "@mdevs/mai-core/session/message"
 import { SessionSchema } from "@mdevs/mai-core/session/schema"
 import {
   BlobRefTable,
-  BlobTable,
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
@@ -87,16 +88,27 @@ const seedBlob = (
 ) =>
   Effect.gen(function* () {
     const raw = Buffer.from(`blob-${mime}-${bytes}-${seq}`)
-    const hash = SessionBlob.hashBytes(raw)
+    const { hash } = BlobStore.Bytes.of(raw)
+    const blobID = BlobStore.ID.create()
     yield* db
-      .insert(BlobTable)
-      .values({ hash, mime, bytes, width: dims?.width ?? null, height: dims?.height ?? null, data: raw })
+      .insert(BlobV2Table)
+      .values({
+        id: blobID,
+        session_id: sessionID,
+        hash,
+        mime,
+        bytes,
+        width: dims?.width ?? null,
+        height: dims?.height ?? null,
+        time_created: 0,
+        time_updated: 0,
+      })
       .onConflictDoNothing()
       .run()
       .pipe(Effect.orDie)
     yield* db
       .insert(BlobRefTable)
-      .values({ session_id: sessionID, message_id: messageID, hash, seq })
+      .values({ session_id: sessionID, message_id: messageID, blob_id: blobID, seq })
       .onConflictDoNothing()
       .run()
       .pipe(Effect.orDie)

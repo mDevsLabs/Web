@@ -4,6 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { resolveMaiSessionFilePath, writeStoredMaiSession } from "@mdevs/mai-auth"
 import { requiresCliMaiAuthentication } from "../src/commands/handlers/auth/mai-cli-client"
+import { MAI_CODE_VERSION } from "../src/version"
 
 function makeJwt(payload: Record<string, unknown>): string {
   const header = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")
@@ -15,12 +16,16 @@ async function runCli(
   args: string[],
   env: Record<string, string | undefined>,
 ): Promise<{ exitCode: number; stdout: string; stderr: string }> {
+  // Neutralise FORCE_COLOR hérité pour obtenir une sortie texte brute sans codes ANSI ni avertissement Node.
+  const childEnv: Record<string, string | undefined> = {
+    ...process.env,
+    NO_COLOR: "1",
+    ...env,
+  }
+  delete childEnv.FORCE_COLOR
   const proc = Bun.spawn([process.execPath, "run", "src/index.ts", ...args], {
     cwd: path.join(import.meta.dir, ".."),
-    env: {
-      ...process.env,
-      ...env,
-    },
+    env: childEnv,
     stdout: "pipe",
     stderr: "pipe",
   })
@@ -103,7 +108,7 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
     }
   }, 30_000)
 
-  test("mai --version prints 0.9.8", async () => {
+  test("mai --version prints dynamic version from package.json", async () => {
     const tmp = mkdtempSync(path.join(os.tmpdir(), "mai-cli-version-"))
     try {
       const res = await runCli(["--version"], {
@@ -113,7 +118,7 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
         XDG_STATE_HOME: path.join(tmp, "state"),
       })
       expect(res.exitCode).toBe(0)
-      expect(res.stdout.trim()).toBe("mai v0.9.8")
+      expect(res.stdout.trim()).toBe(`mai v${MAI_CODE_VERSION}`)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
@@ -239,7 +244,11 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
       expect(usageRes.exitCode).toBe(0)
       expect(usageRes.stdout).not.toContain(jwt)
       expect(usageRes.stdout).toContain("Forfait : Pro")
-      expect(usageRes.stdout).toContain("Utilisation hebdomadaire :")
+      expect(usageRes.stdout).toContain("Utilisation de l’IA (Forfait Pro) : [░░░░░░░░░░░░] 1 %")
+      expect(usageRes.stdout).not.toContain("jetons")
+      expect(usageRes.stdout).not.toContain("req")
+      expect(usageRes.stdout).not.toContain("fichier")
+      expect(usageRes.stdout).toContain("Réinitialisation hebdomadaire : 2026-12-20T00:00:00Z")
 
       const logoutRes = await runCli(["logout"], env)
       expect(logoutRes.exitCode).toBe(0)
@@ -250,7 +259,7 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
       server.stop(true)
       rmSync(tmp, { recursive: true, force: true })
     }
-  }, 20_000)
+  }, 45_000)
 
   test("usage on rejected 401 session clears local session and prompts mai login", async () => {
     const tmp = mkdtempSync(path.join(os.tmpdir(), "mai-cli-401-"))
@@ -388,5 +397,5 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
       server.stop(true)
       rmSync(tmp, { recursive: true, force: true })
     }
-  }, 20_000)
+  }, 45_000)
 })

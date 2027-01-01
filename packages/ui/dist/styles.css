@@ -7,10 +7,28 @@
   font-display: swap;
   src: url('./fonts/inter-variable.woff2') format('woff2');
 }
+/* JetBrains Mono, Copyright The JetBrains Mono Project Authors, SIL OFL 1.1; see LICENSE-JETBRAINS-MONO.txt. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./fonts/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 @layer mdevs {
   .md-root {
     --md-icon-color: currentColor;
     --md-font: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --md-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --md-accent: #09090b;
     --md-accent-ink: #ffffff;
     --md-bg: #ffffff;
@@ -194,7 +212,7 @@
   h6.md-heading, .md-heading[data-level="6"] {font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; font-weight: 500; color: var(--md-muted); line-height: 1.5;}
   .md-paragraph {max-width: 65ch; line-height: 1.65; color: var(--md-text); font-size: .925rem; letter-spacing: -.008em; font-weight: 400;}
   .md-text {color: var(--md-text);}
-  .md-code, .md-kbd {font: .85em ui-monospace, SFMono-Regular, Consolas, monospace; background: color-mix(in srgb, var(--md-text) 4%, transparent); color: var(--md-text); padding: .15em .45em; border-radius: 6px; border: 1px solid var(--md-border);}
+  .md-code, .md-kbd {font-family: var(--md-font-mono); font-size: .85em; background: color-mix(in srgb, var(--md-text) 4%, transparent); color: var(--md-text); padding: .15em .45em; border-radius: 6px; border: 1px solid var(--md-border);}
   .md-kbd {box-shadow: 0 1px 0 var(--md-border);}
   .md-link {color: var(--md-text); text-decoration: underline; text-decoration-color: var(--md-border); text-underline-offset: 4px; transition: text-decoration-color var(--md-motion);}
   .md-link:hover {text-decoration-color: var(--md-text);}
@@ -487,7 +505,7 @@
   .md-scroll-area {overflow: auto; overscroll-behavior: contain; min-width: 0; min-height: 0; scrollbar-gutter: stable;}
   .md-code-block {margin: 0; border: 1px solid var(--md-border); border-radius: 16px; overflow: hidden; background: var(--md-solid);}
   .md-code-block figcaption {display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: 1rem;}
-  .md-code-block pre {margin: 0; padding: 1rem; overflow: auto; font: .875rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; background: color-mix(in srgb,var(--md-text) 4%,var(--md-solid));}
+  .md-code-block pre {margin: 0; padding: 1rem; overflow: auto; font-family: var(--md-font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace); font-size: .875rem; line-height: 1.6; background: color-mix(in srgb,var(--md-text) 4%,var(--md-solid));}
   .md-code-block p {padding-inline: 1rem;}
   .md-image-gallery {display: grid; gap: 1rem;}
   .md-image-gallery figure {margin: 0; display: grid; gap: .75rem;}

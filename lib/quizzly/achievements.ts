@@ -12,6 +12,8 @@ export type CategorieSucces =
 
 export type MesureSucces =
   | "bonnes_reponses"
+  | "cours_importes"
+  | "examens_reussis"
   | "ligue"
   | "matieres"
   | "niveau"
@@ -19,6 +21,7 @@ export type MesureSucces =
   | "quiz_parfaits"
   | "quiz_reussis"
   | "serie"
+  | "srs_revisions"
   | "xp";
 
 export type SuccesDefinition = {
@@ -34,12 +37,15 @@ export type SuccesDefinition = {
 
 export type ContexteSucces = {
   bonnesReponses: number;
+  coursImportes?: number;
+  examensReussis?: number;
   ligue: LeagueId;
   matieresSuivies: number;
   niveau: number;
   quizParfaits: number;
   quizReussis: number;
   serieRecord: number;
+  srsRevisions?: number;
   totalReponses: number;
   xp: number;
 };
@@ -192,6 +198,126 @@ export const CATALOGUE_SUCCES: readonly SuccesDefinition[] = [
     mesure: "ligue",
     titre: "Ligue Argent",
   },
+  {
+    categorie: "volume",
+    cible: 100,
+    description: "Valider cent quiz au total.",
+    id: "cent-quiz",
+    mesure: "quiz_reussis",
+    titre: "Centurion",
+  },
+  {
+    categorie: "maitrise",
+    cible: 15,
+    description: "Réussir quinze quiz sans aucune erreur.",
+    id: "sans-faute-quinze",
+    mesure: "quiz_parfaits",
+    titre: "Perfectionniste",
+  },
+  {
+    categorie: "volume",
+    cible: 500,
+    description: "Donner cinq cents bonnes réponses.",
+    id: "cinq-cents-reponses",
+    mesure: "bonnes_reponses",
+    titre: "Esprit vif",
+  },
+  {
+    categorie: "volume",
+    cible: 1000,
+    description: "Donner mille bonnes réponses.",
+    id: "mille-bonnes-reponses",
+    mesure: "bonnes_reponses",
+    titre: "Encyclopédie",
+  },
+  {
+    categorie: "progression",
+    cible: 3000,
+    description: "Cumuler 3 000 XP.",
+    id: "xp-trois-mille",
+    mesure: "xp",
+    titre: "Trois mille XP",
+  },
+  {
+    categorie: "progression",
+    cible: 10_000,
+    description: "Cumuler 10 000 XP.",
+    id: "xp-dix-mille",
+    mesure: "xp",
+    titre: "Dix mille XP",
+  },
+  {
+    categorie: "serie",
+    cible: 60,
+    description: "Réviser soixante jours de suite.",
+    id: "serie-soixante",
+    mesure: "serie",
+    titre: "Deux mois d'élan",
+  },
+  {
+    categorie: "serie",
+    cible: 100,
+    description: "Réviser cent jours de suite.",
+    id: "serie-cent",
+    mesure: "serie",
+    titre: "Flamme éternelle",
+  },
+  {
+    categorie: "progression",
+    cible: 15,
+    description: "Atteindre le niveau 15.",
+    id: "niveau-quinze",
+    mesure: "niveau",
+    titre: "Niveau 15",
+  },
+  {
+    categorie: "exploration",
+    cible: 6,
+    description: "Pratiquer au moins six matières distinctes.",
+    id: "six-matieres",
+    mesure: "matieres",
+    titre: "Polyvalent",
+  },
+  {
+    categorie: "exploration",
+    cible: 1,
+    description: "Générer un quiz depuis un cours personnel.",
+    id: "cours-importe",
+    mesure: "cours_importes",
+    titre: "Cours sur mesure",
+  },
+  {
+    categorie: "maitrise",
+    cible: 25,
+    description: "Réviser 25 cartes espacées FSRS.",
+    id: "srs-assidu",
+    mesure: "srs_revisions",
+    titre: "Mémoire d'éléphant",
+  },
+  {
+    categorie: "maitrise",
+    cible: 1,
+    description: "Réussir un examen blanc ou quiz de rattrapage.",
+    id: "examen-valide",
+    mesure: "examens_reussis",
+    titre: "Prêt pour l'épreuve",
+  },
+  {
+    categorie: "progression",
+    cible: 3,
+    description: "Atteindre la ligue Or.",
+    id: "ligue-or",
+    mesure: "ligue",
+    titre: "Ligue Or",
+  },
+  {
+    categorie: "progression",
+    cible: 5,
+    description: "Atteindre la ligue Diamant.",
+    id: "ligue-diamant",
+    mesure: "ligue",
+    titre: "Ligue Diamant",
+  },
 ];
 
 export function succesParId(id: string): SuccesDefinition | null {
@@ -205,12 +331,18 @@ function valeurMesure(
   switch (succes.mesure) {
     case "bonnes_reponses":
       return contexte.bonnesReponses;
+    case "cours_importes":
+      return contexte.coursImportes ?? 0;
+    case "examens_reussis":
+      return contexte.examensReussis ?? 0;
     case "quiz_reussis":
       return contexte.quizReussis;
     case "quiz_parfaits":
       return contexte.quizParfaits;
     case "serie":
       return contexte.serieRecord;
+    case "srs_revisions":
+      return contexte.srsRevisions ?? 0;
     case "niveau":
       return contexte.niveau;
     case "xp":

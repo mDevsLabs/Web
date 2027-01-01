@@ -173,10 +173,10 @@ export function keptVideoExtension(mime: string) {
 
 async function readFileBounded(file: string, maxBytes: number) {
   const source = Bun.file(file)
-  if (!(await source.exists())) throw new Error("Attachment does not exist")
-  if (source.size > maxBytes) throw new Error("Attachment exceeds the local file limit")
+  if (!(await source.exists())) throw new Error("La pièce jointe n'existe pas")
+  if (source.size > maxBytes) throw new Error("La pièce jointe dépasse la limite de fichier locale")
   const content = Buffer.from(await source.slice(0, maxBytes + 1).arrayBuffer())
-  if (content.byteLength > maxBytes) throw new Error("Attachment exceeds the local file limit")
+  if (content.byteLength > maxBytes) throw new Error("La pièce jointe dépasse la limite de fichier locale")
   return content
 }
 

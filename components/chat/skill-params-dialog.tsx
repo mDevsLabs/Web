@@ -189,8 +189,8 @@ export function SkillParamsDialog({
                     value={values[parameter.name] ?? ""}
                   >
                     <option value="">— Choisir —</option>
-                    <option value="true">true</option>
-                    <option value="false">false</option>
+                    <option value="true">Vrai</option>
+                    <option value="false">Faux</option>
                   </select>
                 ) : (
                   <Input

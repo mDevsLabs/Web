@@ -18,7 +18,7 @@ export async function POST(
   const userId = user.id || user.email;
   const existing = await getAgentsByUserId({ userId });
   // Quota d'agents : Free 8 / Plus 15 / Pro 25 / Max illimité (null = pas de contrôle).
-  const agentLimit = getTierAgentLimit(user.tier);
+  const agentLimit = getTierAgentLimit(guard.tier);
   if (agentLimit !== null && existing.length >= agentLimit) {
     return errorResponse("quota_exceeded", {
       details: { limit: agentLimit, used: existing.length },

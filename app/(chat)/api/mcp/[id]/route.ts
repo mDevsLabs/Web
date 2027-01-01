@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import {
@@ -152,7 +153,14 @@ export async function PATCH(
   const { id } = await params;
 
   try {
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody<Record<string, any>>(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
 
     // 1. Bascule d'activation rapide
     if (json.toggleEnabled) {
@@ -433,7 +441,7 @@ export async function PATCH(
     if (json && typeof json === "object" && Object.hasOwn(json, "toolsCache")) {
       return errorResponse("invalid_request", {
         message:
-          "Le cache d'outils est découvert côté serveur et ne peut pas être modifié par le client.",
+          "La liste des outils est automatique et ne peut pas être modifiée manuellement.",
       });
     }
     const parsed = updateMcpSchema.parse(json);
@@ -451,7 +459,7 @@ export async function PATCH(
     if (inlineSecretCount > 0 && !isEncryptionConfigured()) {
       return errorResponse("service_unavailable", {
         message:
-          "Chiffrement des secrets MCP non configuré sur ce serveur (MCP_ENCRYPTION_KEY absente) : aucune valeur secrète n'a été enregistrée.",
+          "L'enregistrement des secrets est momentanément indisponible. Aucune valeur n'a été enregistrée.",
       });
     }
     // Les colonnes JSON sensibles sont vidées dans la ligne : les valeurs

@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-recommender.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
@@ -12,7 +8,7 @@
  * Moteur de scoring hybride du fil « Pour Vous».
  * Toutes les fonctions de signaux et la classe HybridRecommender sont
  * regroupées ici à la racine pour assurer la compatibilité avec l'environnement
- * d'exécution et de déploiement (Val Town / Deno / Node).
+ * d'exécution et de déploiement Node / Next.js.
  * ============================================================================
  */
 

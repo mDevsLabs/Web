@@ -107,7 +107,7 @@ describe("buildMePayload()", () => {
     const payload = buildMePayload(row, "12", "1");
     expect(payload.quotas.tier).toBe("Plus");
     expect(payload.quotas.weeklyTokens).toEqual({
-      limit: 20_000_000,
+      limit: 40_000_000,
       percent: 0,
       used: 12,
     });

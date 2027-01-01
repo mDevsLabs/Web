@@ -94,7 +94,7 @@ test("affiche uniquement le Compte mAI sans integrationID (sans fournisseurs tie
   try {
     const frame = await app.waitForFrame((value) => value.includes("Compte mAI") && value.includes("bob@mai.dev"))
     expect(usageCount).toBeGreaterThanOrEqual(1)
-    expect(frame).toContain("Forfait : Pro")
+    expect(frame).toContain("Forfait Pro")
     expect(frame).not.toContain("OPENAI_API_KEY")
     expect(frame).not.toContain("Anthropic")
   } finally {

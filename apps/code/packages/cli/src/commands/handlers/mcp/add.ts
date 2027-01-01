@@ -6,6 +6,7 @@ import { applyEdits, modify } from "jsonc-parser"
 import { Global } from "@mdevs/mai-util/global"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
+import { notifyRunningMaiServerReload } from "../auth/mai-extensions"
 
 export default Runtime.handler(
   Commands.commands.mcp.commands.add,
@@ -34,6 +35,7 @@ export default Runtime.handler(
     const global = yield* Global.Service
     const configPath = yield* Effect.promise(() => resolveConfigPath(input.global ? global.config : process.cwd()))
     yield* Effect.promise(() => write(configPath, input.name, server))
+    yield* notifyRunningMaiServerReload()
     process.stdout.write(`Serveur MCP « ${input.name} » ajouté dans ${configPath}` + EOL)
   }),
 )

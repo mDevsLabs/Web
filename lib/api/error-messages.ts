@@ -9,7 +9,7 @@ export const DEFAULT_MESSAGES_FR: Record<ApiErrorCode, string> = {
     "Accès refusé. Veuillez réessayer depuis un navigateur standard.",
   conflict: "Cette ressource existe déjà.",
   database_error:
-    "Une erreur est survenue lors de l'accès à la base de données.",
+    "Le service est momentanément indisponible. Veuillez réessayer.",
   internal_error: "Une erreur inattendue est survenue. Veuillez réessayer.",
   invalid_credentials: "Identifiants invalides.",
   invalid_request:
@@ -29,11 +29,11 @@ export const DEFAULT_MESSAGES_FR: Record<ApiErrorCode, string> = {
   rate_limited:
     "Trop de tentatives. Veuillez réessayer dans quelques instants.",
   service_unavailable:
-    "Impossible de joindre le serveur mAI. Veuillez vérifier votre connexion.",
+    "Le service est momentanément indisponible. Veuillez vérifier votre connexion et réessayer.",
   unsupported_media_type:
     "Type de fichier non pris en charge (image, PDF ou texte uniquement).",
   upstream_error:
-    "Le service mAI a rencontré une erreur. Veuillez réessayer plus tard.",
+    "Le service est momentanément indisponible. Veuillez réessayer plus tard.",
 };
 
 export function messageForApiCode(code: ApiErrorCode): string {

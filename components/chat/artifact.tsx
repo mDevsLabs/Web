@@ -1,5 +1,6 @@
 import type { UseChatHelpers } from "@ai-sdk/react";
 import { formatDistance } from "date-fns";
+import { fr } from "date-fns/locale";
 import equal from "fast-deep-equal";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -11,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { useWindowSize } from "usehooks-ts";
 import { codeArtifact } from "@/artifacts/code/client";
@@ -129,13 +131,24 @@ function PureArtifact({
     el.scrollTo({ top: el.scrollHeight });
   }, [artifact.status]);
 
+  const lastDocIdRef = useRef<string | null>(null);
+  const lastDocCountRef = useRef(0);
   useEffect(() => {
     if (documents && documents.length > 0) {
       const mostRecentDocument = documents.at(-1);
 
       if (mostRecentDocument) {
+        const docChanged = lastDocIdRef.current !== mostRecentDocument.id;
+        const grew = documents.length > lastDocCountRef.current;
+        lastDocIdRef.current = mostRecentDocument.id;
+        lastDocCountRef.current = documents.length;
         setDocument(mostRecentDocument);
-        setCurrentVersionIndex(documents.length - 1);
+        // BUG-60c : ne ramener à la dernière version que lors d'un changement
+        // de document ou de l'ajout d'une nouvelle version, jamais sur simple
+        // revalidation alors que l'utilisateur consulte un historique.
+        if (docChanged || grew) {
+          setCurrentVersionIndex(documents.length - 1);
+        }
         if (artifact.status === "streaming" || !isContentDirty) {
           setArtifact((currentArtifact) => ({
             ...currentArtifact,
@@ -177,7 +190,7 @@ function PureArtifact({
             return currentDocuments;
           }
 
-          await fetch(
+          const res = await fetch(
             `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/document?id=${artifact.documentId}`,
             {
               body: JSON.stringify({
@@ -189,6 +202,15 @@ function PureArtifact({
               method: "POST",
             }
           );
+
+          // BUG-21 : vérifier res.ok avant de marquer enregistré / mettre à jour le cache.
+          if (!res.ok) {
+            setIsContentDirty(true);
+            toast.error(
+              "Échec de l'enregistrement du document. Vos modifications restent non enregistrées."
+            );
+            throw new Error(`Échec HTTP ${res.status} lors de la sauvegarde`);
+          }
 
           setIsContentDirty(false);
 
@@ -312,7 +334,7 @@ function PureArtifact({
   );
 
   if (!artifactDefinition) {
-    throw new Error("Artifact definition not found!");
+    throw new Error("Définition d'artefact introuvable !");
   }
 
   useEffect(() => {
@@ -359,18 +381,18 @@ function PureArtifact({
                 {isContentDirty ? (
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <div className="size-1.5 animate-pulse rounded-full bg-warning" />
-                    Saving...
+                    Enregistrement...
                   </div>
                 ) : document ? (
                   <div className="text-xs text-muted-foreground">
-                    {`Updated ${formatDistance(new Date(document.createdAt), new Date(), { addSuffix: true })}`}
+                    {`Mis à jour ${formatDistance(new Date(document.createdAt), new Date(), { addSuffix: true, locale: fr })}`}
                   </div>
                 ) : artifact.status === "streaming" ? (
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <div className="animate-spin">
                       <LoaderIcon size={12} />
                     </div>
-                    Generating...
+                    Génération...
                   </div>
                 ) : (
                   <div className="h-3 w-24 animate-pulse rounded bg-muted-foreground/10" />

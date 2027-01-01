@@ -34,6 +34,7 @@ async function createIsolatedEnv(prefix: string) {
     MAI_CODE_CONFIG_DIR: path.join(home, ".config", "mai"),
     MAI_CODE_CONFIG: undefined,
     MAI_CODE_CONFIG_CONTENT: undefined,
+    MAI_CODE_FLAGS: undefined,
     TMPDIR: temporary,
     ...(process.platform === "win32" ? { USERPROFILE: home, TMP: temporary, TEMP: temporary } : {}),
   }

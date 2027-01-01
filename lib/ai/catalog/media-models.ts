@@ -1,14 +1,14 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
-import type { AudioResponseFormat } from "@/lib/audio/format";
-import { isPaidTier } from "@/lib/auth/plan";
-import { getHttpSql } from "@/lib/db/queries/connection";
 import {
   getModelCatalog,
   type SqlClient,
   type StoredModel,
-} from "@/openrouter-models";
+} from "@/lib/ai/openrouter-models";
+import type { AudioResponseFormat } from "@/lib/audio/format";
+import { isPaidTier } from "@/lib/auth/plan";
+import { getHttpSql } from "@/lib/db/queries/connection";
 import {
   buildCometImageCatalog,
   buildSpeechCatalog,

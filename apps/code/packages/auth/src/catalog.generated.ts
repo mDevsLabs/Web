@@ -153,6 +153,11 @@ export const MAI_CODE_PLUGIN_CATEGORIES: readonly MaiPluginCategory[] = [
     "id": "food",
     "label": "Alimentation",
     "name": "Alimentation"
+  },
+  {
+    "id": "education",
+    "label": "Éducation & Orientation",
+    "name": "Éducation & Orientation"
   }
 ]
 
@@ -210,42 +215,6 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "research",
-    "categoryLabel": "Recherche & Savoir",
-    "description": "Recherchez et consultez les prépublications scientifiques d'arXiv (sans clé API) : informatique, IA, mathématiques, physique et biologie quantitative.",
-    "id": "arxiv",
-    "integration": null,
-    "name": "arXiv",
-    "permissions": {
-      "network": "read-only",
-      "readsUserData": false,
-      "requiresApproval": false,
-      "writesUserData": false
-    },
-    "tags": [
-      "arxiv",
-      "préprints",
-      "recherche",
-      "ia",
-      "sciences",
-      "public"
-    ],
-    "tools": [
-      {
-        "description": "Recherche des préprints arXiv par mots-clés, auteur ou catégorie.",
-        "id": "arxivSearchPapers",
-        "name": "Rechercher sur arXiv"
-      },
-      {
-        "description": "Récupère les métadonnées et le résumé complet d'un article arXiv par son identifiant.",
-        "id": "arxivGetPaper",
-        "name": "Fiche préprint arXiv"
-      }
-    ],
-    "version": "1.0.0"
-  },
-  {
-    "author": "mAI",
     "category": "productivite",
     "categoryLabel": "Productivité & Projets",
     "description": "Reliez Asana par jeton personnel : l'IA liste vos espaces et vos tâches. Dans l'Agent, avec votre accord, elle peut créer une tâche.",
@@ -292,90 +261,12 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "data",
-    "categoryLabel": "Données & Analytics",
-    "description": "Données publiques sur les pays et indicateurs économiques et sociaux.",
-    "id": "world-bank",
-    "integration": null,
-    "name": "Banque mondiale",
-    "permissions": {
-      "network": "read-only",
-      "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
-    },
-    "tags": [
-      "pays",
-      "indicateurs",
-      "économie",
-      "démographie",
-      "données",
-      "Banque mondiale"
-    ],
-    "tools": [
-      {
-        "description": "Pays, régions et niveaux de revenu.",
-        "id": "listWorldBankCountries",
-        "name": "Pays"
-      },
-      {
-        "description": "Recherche des indicateurs Banque mondiale.",
-        "id": "searchWorldBankIndicators",
-        "name": "Indicateurs"
-      },
-      {
-        "description": "Série d'un indicateur dans un pays.",
-        "id": "getWorldBankSeries",
-        "name": "Série chronologique"
-      },
-      {
-        "description": "Compare un indicateur entre plusieurs pays.",
-        "id": "compareWorldBankCountries",
-        "name": "Comparer des pays"
-      }
-    ],
-    "version": "1.0.0"
-  },
-  {
-    "author": "mAI",
     "category": "dev",
     "categoryLabel": "Développement",
-    "description": "Valider, formater, minifier, comparer, explorer, extraire, aplatir, fusionner, projeter et décrire un document JSON. 100 % local, aucune donnée envoyée à l'extérieur.",
-    "id": "json-toolbox",
+    "description": "Utilitaires locaux 100 % hors réseau : validation, formatage, diff, extraction et stats JSON, analyse d'URL, regex sûres, inspection JWT, encodage/hash (Base64, URL, SHA-256) et parsing CSV.",
+    "id": "dev-web-toolbox",
     "integration": null,
-    "name": "Boîte à outils JSON",
-    "permissions": {
-      "network": "none",
-      "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
-    },
-    "tags": [
-      "json",
-      "validation",
-      "formatage",
-      "diff",
-      "requête",
-      "transformation",
-      "local"
-    ],
-    "tools": [
-      {
-        "description": "Valider, formater, minifier, comparer, explorer, extraire, aplatir, fusionner, projeter et décrire un JSON.",
-        "id": "jsonToolbox",
-        "name": "Boîte à outils JSON"
-      }
-    ],
-    "version": "1.1.0"
-  },
-  {
-    "author": "mAI",
-    "category": "web",
-    "categoryLabel": "Web & Utilitaires",
-    "description": "Boîte à outils Web et développeur 100 % locale : analyser une URL, tester une regex, décoder un JWT, convertir en Base64/URL/SHA-256 et parser un CSV sans rien envoyer sur le réseau.",
-    "id": "web-toolbox",
-    "integration": null,
-    "name": "Boîte à outils Web",
+    "name": "Boîte à outils Dev & Web",
     "permissions": {
       "network": "none",
       "readsUserData": false,
@@ -383,6 +274,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "writesUserData": false
     },
     "tags": [
+      "json",
       "url",
       "regex",
       "jwt",
@@ -390,9 +282,15 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "hash",
       "csv",
       "local",
+      "dev",
       "web"
     ],
     "tools": [
+      {
+        "description": "Valider, formater, minifier, comparer, explorer, extraire, aplatir, fusionner, projeter et décrire un JSON.",
+        "id": "jsonToolbox",
+        "name": "Boîte à outils JSON"
+      },
       {
         "description": "Analyse et normalise une URL (protocole, hôte, chemin, paramètres de requête, ancre) ou modifie ses paramètres.",
         "id": "webParseUrl",
@@ -561,46 +459,217 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "research",
-    "categoryLabel": "Recherche & Savoir",
-    "description": "Métadonnées ouvertes de publications scientifiques, DOI et revues.",
-    "id": "crossref",
+    "category": "culture",
+    "categoryLabel": "Culture & Médias",
+    "description": "Catalogues culturels ouverts sans clé API : livres, auteurs et ISBN (Open Library), musique, artistes et albums (MusicBrainz), séries, épisodes et grilles TV (TVmaze).",
+    "id": "culture-oeuvres",
     "integration": null,
-    "name": "Crossref",
+    "name": "Culture & Œuvres",
     "permissions": {
       "network": "read-only",
       "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
+      "requiresApproval": false,
+      "writesUserData": false
     },
     "tags": [
-      "science",
-      "recherche",
-      "publications",
-      "DOI",
-      "revues",
-      "articles"
+      "culture",
+      "livres",
+      "open library",
+      "isbn",
+      "musique",
+      "musicbrainz",
+      "séries",
+      "tvmaze",
+      "public"
     ],
     "tools": [
       {
-        "description": "Recherche bibliographique Crossref.",
-        "id": "searchPublications",
-        "name": "Rechercher des publications"
+        "description": "Recherche dans le catalogue Open Library.",
+        "id": "searchBooks",
+        "name": "Rechercher des livres"
       },
       {
-        "description": "Métadonnées d'une publication par DOI.",
-        "id": "getPublicationByDoi",
-        "name": "Chercher un DOI"
+        "description": "Trouver une édition avec ISBN-10 ou ISBN-13.",
+        "id": "searchBookByIsbn",
+        "name": "Recherche ISBN"
       },
       {
-        "description": "Publications Crossref associées à un auteur.",
-        "id": "searchAuthorPublications",
-        "name": "Publications d'un auteur"
+        "description": "Fiche descriptive d'une œuvre Open Library.",
+        "id": "getBookWork",
+        "name": "Détails d'une œuvre"
       },
       {
-        "description": "Recherche des journaux et revues académiques.",
-        "id": "searchJournals",
-        "name": "Rechercher des revues"
+        "description": "Ouvrages associés à un auteur.",
+        "id": "getAuthorBooks",
+        "name": "Livres d'un auteur"
+      },
+      {
+        "description": "Recherche des artistes et groupes sur MusicBrainz.",
+        "id": "searchMusicArtists",
+        "name": "Rechercher des artistes"
+      },
+      {
+        "description": "Recherche des albums et sorties musicales sur MusicBrainz.",
+        "id": "searchMusicReleases",
+        "name": "Rechercher des albums"
+      },
+      {
+        "description": "Recherche des enregistrements et morceaux avec durée et artistes.",
+        "id": "searchMusicRecordings",
+        "name": "Rechercher des titres"
+      },
+      {
+        "description": "Recherche dans le catalogue TVmaze.",
+        "id": "searchTvShows",
+        "name": "Rechercher des séries"
+      },
+      {
+        "description": "Détails, genres, diffusion et note d'une série.",
+        "id": "getTvShow",
+        "name": "Fiche série"
+      },
+      {
+        "description": "Épisodes associés à une série.",
+        "id": "listTvEpisodes",
+        "name": "Épisodes"
+      },
+      {
+        "description": "Programme TV à une date donnée.",
+        "id": "getTvSchedule",
+        "name": "Programmes diffusés"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "data",
+    "categoryLabel": "Données & Analytics",
+    "description": "Portail ouvert de l'État français (data.gouv.fr) et API Géo (INSEE) sans clé API : recherche de jeux de données publics, ressources téléchargeables, communes, départements et régions.",
+    "id": "data-gouv-geo",
+    "integration": null,
+    "name": "data.gouv & Géo API",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "requiresApproval": false,
+      "writesUserData": false
+    },
+    "tags": [
+      "data.gouv",
+      "open data",
+      "france",
+      "communes",
+      "départements",
+      "régions",
+      "insee",
+      "public"
+    ],
+    "tools": [
+      {
+        "description": "Recherche des jeux de données publics sur data.gouv.fr (producteur, licence, formats et date de mise à jour).",
+        "id": "searchDataGouvDatasets",
+        "name": "Chercher sur data.gouv.fr"
+      },
+      {
+        "description": "Consulte la fiche détaillée et les ressources téléchargeables d'un jeu de données data.gouv.fr.",
+        "id": "getDataGouvDataset",
+        "name": "Fiche jeu data.gouv.fr"
+      },
+      {
+        "description": "Recherche des communes françaises par nom, code postal, département, région ou coordonnées GPS via geo.api.gouv.fr.",
+        "id": "searchFrenchCommunes",
+        "name": "Chercher une commune"
+      },
+      {
+        "description": "Consulte la fiche complète d'une commune française à partir de son code INSEE.",
+        "id": "getFrenchCommune",
+        "name": "Fiche commune (INSEE)"
+      },
+      {
+        "description": "Liste les régions, les départements (tous ou d'une région) ou les principales communes d'un département.",
+        "id": "listFrenchTerritories",
+        "name": "Régions & départements"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "dev",
+    "categoryLabel": "Développement",
+    "description": "Écosystème développeur public sans clé API : projets, issues, releases et fichiers GitLab publics, registres PyPI et Crates.io, questions Stack Exchange et veille Hacker News.",
+    "id": "dev-opensource",
+    "integration": null,
+    "name": "Dev Open Source & Veille",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "requiresApproval": false,
+      "writesUserData": false
+    },
+    "tags": [
+      "open source",
+      "gitlab",
+      "pypi",
+      "crates",
+      "rust",
+      "python",
+      "stack overflow",
+      "hacker news",
+      "veille",
+      "public"
+    ],
+    "tools": [
+      {
+        "description": "Résumé public d’un projet GitLab.",
+        "id": "getGitlabProjectSummary",
+        "name": "Résumé d’un projet"
+      },
+      {
+        "description": "Issues publiques récentes d’un projet GitLab.",
+        "id": "listGitlabIssues",
+        "name": "Issues"
+      },
+      {
+        "description": "Releases publiques d’un projet GitLab.",
+        "id": "listGitlabReleases",
+        "name": "Releases"
+      },
+      {
+        "description": "Lit un fichier texte d’un projet GitLab public.",
+        "id": "readGitlabFile",
+        "name": "Lire un fichier"
+      },
+      {
+        "description": "Consulte la fiche, la dernière version, la licence et les dépendances d'un paquet Python sur PyPI.",
+        "id": "getPypiPackage",
+        "name": "Fiche paquet PyPI"
+      },
+      {
+        "description": "Consulte la fiche d'une bibliothèque Rust sur Crates.io (version, téléchargements, dépôt).",
+        "id": "getCratesPackage",
+        "name": "Fiche crate Rust"
+      },
+      {
+        "description": "Recherche des questions Stack Exchange par mots-clés et site.",
+        "id": "searchStackExchange",
+        "name": "Rechercher une question"
+      },
+      {
+        "description": "Lit une question Stack Exchange et ses meilleures réponses.",
+        "id": "getStackExchangeQuestion",
+        "name": "Lire une question"
+      },
+      {
+        "description": "Récupère les articles actuellement en une de Hacker News.",
+        "id": "getHackerNewsFrontPage",
+        "name": "Une de Hacker News"
+      },
+      {
+        "description": "Recherche des discussions, annonces et articles techniques sur Hacker News.",
+        "id": "searchHackerNews",
+        "name": "Rechercher sur Hacker News"
       }
     ],
     "version": "1.0.0"
@@ -719,48 +788,6 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "data",
-    "categoryLabel": "Données & Analytics",
-    "description": "Données et métadonnées publiques des statistiques européennes d’Eurostat, avec comparaison de pays sur un indicateur.",
-    "id": "eurostat",
-    "integration": null,
-    "name": "Eurostat",
-    "permissions": {
-      "network": "read-only",
-      "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
-    },
-    "tags": [
-      "eurostat",
-      "Europe",
-      "statistiques",
-      "données",
-      "économie",
-      "démographie",
-      "comparaison"
-    ],
-    "tools": [
-      {
-        "description": "Observations Eurostat bornées pour un jeu et des filtres, avec détail des dimensions réductible.",
-        "id": "getEurostatData",
-        "name": "Lire des données"
-      },
-      {
-        "description": "Nom, description, couverture et licence d’un jeu Eurostat.",
-        "id": "getEurostatDatasetMetadata",
-        "name": "Métadonnées d’un jeu"
-      },
-      {
-        "description": "Compare un indicateur Eurostat entre deux à dix pays, avec rang et écart au leader.",
-        "id": "compareEurostatCountries",
-        "name": "Comparer des pays"
-      }
-    ],
-    "version": "1.1.0"
-  },
-  {
-    "author": "mAI",
     "category": "finance",
     "categoryLabel": "Finance & Devises",
     "description": "Reliez ExchangeRate-API par clé : l'IA lit les derniers taux et convertit un montant. Elle ne passe aucun ordre.",
@@ -796,6 +823,49 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Convertit un montant d'une devise vers une autre.",
         "id": "exchangeConvert",
         "name": "Convertir un montant"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "culture",
+    "categoryLabel": "Culture & Médias",
+    "description": "Bibliothèque numérique Gallica (BnF) sans clé API : recherche de sources historiques et littéraires, manuscrits, revues anciennes, cartes, notices Dublin Core et recherche plein texte OCR.",
+    "id": "gallica",
+    "integration": null,
+    "name": "Gallica (BnF)",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "requiresApproval": false,
+      "writesUserData": false
+    },
+    "tags": [
+      "gallica",
+      "bnf",
+      "histoire",
+      "lettres",
+      "patrimoine",
+      "manuscrits",
+      "archives",
+      "public"
+    ],
+    "tools": [
+      {
+        "description": "Recherche des ouvrages, manuscrits, revues, cartes et archives dans Gallica (BnF) avec filtres par champ, auteur, type, langue et période.",
+        "id": "searchGallicaDocuments",
+        "name": "Chercher sur Gallica"
+      },
+      {
+        "description": "Consulte la notice Dublin Core détaillée d'un document Gallica via son identifiant ARK.",
+        "id": "getGallicaDocument",
+        "name": "Notice ARK Gallica"
+      },
+      {
+        "description": "Recherche des mots ou expressions exactes dans le texte OCR numérisé des sources de Gallica.",
+        "id": "searchGallicaFullText",
+        "name": "Plein texte Gallica"
       }
     ],
     "version": "1.0.0"
@@ -912,52 +982,164 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Ouvre une pull request entre deux branches.",
         "id": "createGithubPullRequest",
         "name": "Ouvrir une pull request"
+      },
+      {
+        "description": "Détail complet d'une pull request (statut, branches, fichiers, auteurs).",
+        "id": "getGithubPullRequest",
+        "name": "Détail d'une PR"
+      },
+      {
+        "description": "Diff unifié borné d'une pull request GitHub.",
+        "id": "getGithubPullRequestDiff",
+        "name": "Diff d'une PR"
+      },
+      {
+        "description": "Checks CI (statut et conclusion) du dernier commit d'une PR.",
+        "id": "listGithubPullRequestChecks",
+        "name": "Checks d'une PR"
+      },
+      {
+        "description": "Revues et validations d'une pull request GitHub.",
+        "id": "listGithubPullRequestReviews",
+        "name": "Revues d'une PR"
+      },
+      {
+        "description": "Liste les releases d'un dépôt GitHub.",
+        "id": "listGithubReleases",
+        "name": "Releases d'un dépôt"
+      },
+      {
+        "description": "Lit le détail et les notes d'une release GitHub par tag.",
+        "id": "getGithubRelease",
+        "name": "Détail d'une release"
+      },
+      {
+        "description": "Liste les workflows GitHub Actions d'un dépôt.",
+        "id": "listGithubWorkflows",
+        "name": "Workflows Actions"
+      },
+      {
+        "description": "Liste les exécutions récentes GitHub Actions d'un dépôt.",
+        "id": "listGithubWorkflowRuns",
+        "name": "Runs Actions"
+      },
+      {
+        "description": "Liste les jobs et étapes d'une exécution GitHub Actions.",
+        "id": "listGithubWorkflowJobs",
+        "name": "Jobs d'un run Actions"
+      },
+      {
+        "description": "Extrait les derniers logs bornés d'un job GitHub Actions.",
+        "id": "getGithubWorkflowLogs",
+        "name": "Logs d'un job Actions"
       }
     ],
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   {
     "author": "mAI",
-    "category": "dev",
-    "categoryLabel": "Développement",
-    "description": "Lecture seule des projets, issues, releases et fichiers publics GitLab.",
-    "id": "gitlab-public",
-    "integration": null,
-    "name": "GitLab public",
+    "category": "productivite",
+    "categoryLabel": "Productivité & Projets",
+    "description": "Connexion Google unique avec trois services activables séparément (consentement incrémental) : Gmail (lecture et brouillons uniquement), Google Agenda et Google Drive.",
+    "id": "google",
+    "integration": {
+      "fields": [],
+      "helpUrl": "https://console.cloud.google.com/apis/credentials",
+      "label": "Google",
+      "placeholder": "Connexion OAuth Google",
+      "providerId": "google"
+    },
+    "name": "Google",
     "permissions": {
-      "network": "read-only",
-      "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
+      "network": "read-write",
+      "readsUserData": true,
+      "requiresApproval": true,
+      "writesUserData": true
     },
     "tags": [
-      "gitlab",
-      "code",
-      "projet",
-      "issues",
-      "releases",
-      "développement"
+      "google",
+      "gmail",
+      "agenda",
+      "calendar",
+      "drive",
+      "oauth",
+      "productivité"
     ],
     "tools": [
       {
-        "description": "Résumé public d’un projet GitLab.",
-        "id": "getGitlabProjectSummary",
-        "name": "Résumé d’un projet"
+        "description": "Recherche des e-mails dans Gmail (métadonnées et extraits bornés).",
+        "id": "gmailSearchMessages",
+        "name": "Chercher dans Gmail"
       },
       {
-        "description": "Issues publiques récentes d’un projet GitLab.",
-        "id": "listGitlabIssues",
-        "name": "Issues"
+        "description": "Lit un fil de discussion Gmail et liste ses pièces jointes.",
+        "id": "gmailGetThread",
+        "name": "Lire un fil Gmail"
       },
       {
-        "description": "Releases publiques d’un projet GitLab.",
-        "id": "listGitlabReleases",
-        "name": "Releases"
+        "description": "Liste les pièces jointes d'un message Gmail.",
+        "id": "gmailListAttachments",
+        "name": "Pièces jointes Gmail"
       },
       {
-        "description": "Lit un fichier texte d’un projet GitLab public.",
-        "id": "readGitlabFile",
-        "name": "Lire un fichier"
+        "description": "Crée un brouillon Gmail sans jamais l'envoyer.",
+        "id": "gmailCreateDraft",
+        "name": "Créer un brouillon Gmail"
+      },
+      {
+        "description": "Met à jour un brouillon Gmail existant sans l'envoyer.",
+        "id": "gmailUpdateDraft",
+        "name": "Modifier un brouillon Gmail"
+      },
+      {
+        "description": "Liste les agendas Google du compte.",
+        "id": "calendarListCalendars",
+        "name": "Agendas Google"
+      },
+      {
+        "description": "Liste les événements d'un agenda Google sur une période.",
+        "id": "calendarListEvents",
+        "name": "Événements Agenda"
+      },
+      {
+        "description": "Consulte les créneaux occupés/libres de l'agenda principal.",
+        "id": "calendarFindFreeSlots",
+        "name": "Disponibilités Agenda"
+      },
+      {
+        "description": "Crée un événement Google Agenda avec approbation.",
+        "id": "calendarCreateEvent",
+        "name": "Créer un événement"
+      },
+      {
+        "description": "Modifie un événement Google Agenda avec approbation.",
+        "id": "calendarUpdateEvent",
+        "name": "Modifier un événement"
+      },
+      {
+        "description": "Recherche des fichiers dans Google Drive.",
+        "id": "driveSearchFiles",
+        "name": "Chercher dans Drive"
+      },
+      {
+        "description": "Lit les métadonnées d'un fichier Google Drive.",
+        "id": "driveGetFileMetadata",
+        "name": "Métadonnées Drive"
+      },
+      {
+        "description": "Lit le contenu textuel borné d'un fichier Drive/Docs/Sheets.",
+        "id": "driveReadFile",
+        "name": "Lire un fichier Drive"
+      },
+      {
+        "description": "Crée un fichier texte/Markdown sur Google Drive sans partage externe.",
+        "id": "driveCreateFile",
+        "name": "Créer un fichier Drive"
+      },
+      {
+        "description": "Met à jour un fichier texte Drive existant.",
+        "id": "driveUpdateFile",
+        "name": "Mettre à jour un fichier Drive"
       }
     ],
     "version": "1.0.0"
@@ -1017,13 +1199,19 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "research",
     "categoryLabel": "Recherche & Savoir",
-    "description": "Explorez les modèles et jeux de données publics de Hugging Face (sans clé API) : téléchargements, likes, tâche, bibliothèques et fiche détaillée.",
+    "description": "Reliez Hugging Face via OAuth 2.0 (+ PKCE) ou jeton personnel (hf_…), ou explorez librement le Hub public : modèles, datasets, Spaces privés et publics, licences et fiches détaillées en lecture seule.",
     "id": "huggingface",
-    "integration": null,
+    "integration": {
+      "fields": [],
+      "helpUrl": "https://huggingface.co/settings/tokens",
+      "label": "Hugging Face",
+      "placeholder": "Jeton d'accès Hugging Face (hf_…)",
+      "providerId": "huggingface"
+    },
     "name": "Hugging Face",
     "permissions": {
       "network": "read-only",
-      "readsUserData": false,
+      "readsUserData": true,
       "requiresApproval": false,
       "writesUserData": false
     },
@@ -1031,18 +1219,30 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "huggingface",
       "modèles",
       "datasets",
+      "spaces",
       "ia",
       "machine learning",
-      "public"
+      "oauth",
+      "jeton"
     ],
     "tools": [
       {
-        "description": "Recherche des modèles publics Hugging Face par nom, tâche ou bibliothèque.",
+        "description": "Lit le profil et les organisations du compte Hugging Face connecté.",
+        "id": "huggingfaceWhoAmI",
+        "name": "Profil Hugging Face"
+      },
+      {
+        "description": "Liste les modèles, datasets ou Spaces du compte Hugging Face connecté (y compris privés).",
+        "id": "huggingfaceListMyRepos",
+        "name": "Mes dépôts Hugging Face"
+      },
+      {
+        "description": "Recherche des modèles Hugging Face par nom, auteur, tâche ou bibliothèque.",
         "id": "searchHuggingFaceModels",
         "name": "Rechercher des modèles"
       },
       {
-        "description": "Recherche des jeux de données publics Hugging Face.",
+        "description": "Recherche des jeux de données Hugging Face.",
         "id": "searchHuggingFaceDatasets",
         "name": "Rechercher des datasets"
       },
@@ -1052,7 +1252,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "name": "Fiche d'un modèle"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -1167,7 +1367,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "dev",
     "categoryLabel": "Développement",
-    "description": "Reliez Linear par clé API personnelle : l'IA liste vos équipes, lit et recherche vos issues, et peut créer un ticket dans l'Agent après votre approbation.",
+    "description": "Reliez Linear via OAuth 2.0 (+ PKCE) ou clé API personnelle : l'IA liste vos équipes, lit et recherche vos issues, et peut créer un ticket dans l'Agent après votre approbation.",
     "id": "linear",
     "integration": {
       "fields": [],
@@ -1188,6 +1388,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "issues",
       "roadmap",
       "projet",
+      "oauth",
       "jeton"
     ],
     "tools": [
@@ -1317,23 +1518,25 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "meteo",
     "categoryLabel": "Météo & Environnement",
-    "description": "Météo actuelle et prévisions de 1 à 7 jours pour une ville ou des coordonnées, en Celsius ou Fahrenheit, avec historique, unités de vent au choix et comparaison de villes.",
-    "id": "weather",
+    "description": "Prévisions météo mondiales (1 à 7 jours, historique, comparaison de villes) et qualité de l'air (EAQI, polluants, pollens et conseils) via Open-Meteo, sans clé API.",
+    "id": "meteo",
     "integration": null,
-    "name": "Météo",
+    "name": "Météo & Qualité de l'air",
     "permissions": {
       "network": "read-only",
       "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
+      "requiresApproval": false,
+      "writesUserData": false
     },
     "tags": [
       "météo",
       "prévisions",
+      "qualité de l'air",
+      "pollution",
+      "pollen",
       "climat",
-      "température",
-      "vent",
-      "comparaison"
+      "santé",
+      "public"
     ],
     "tools": [
       {
@@ -1345,34 +1548,44 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Comparaison de la météo actuelle de deux à cinq villes, avec classement.",
         "id": "compareWeather",
         "name": "Comparer des villes"
+      },
+      {
+        "description": "Indice de qualité de l'air, polluants et pollen, avec niveau, polluant dominant et conseils de santé.",
+        "id": "getAirQuality",
+        "name": "Qualité de l'air"
+      },
+      {
+        "description": "Prévision de la pollution jour par jour et meilleure fenêtre pour une activité en extérieur.",
+        "id": "getAirQualityOutlook",
+        "name": "Prévision de pollution"
       }
     ],
-    "version": "1.2.0"
+    "version": "1.0.0"
   },
   {
     "author": "mAI",
     "category": "mobilite",
     "categoryLabel": "Mobilité & Cartes",
-    "description": "Explore les données publiques françaises de transports en commun, mobilité partagée, vélo, recharge électrique, stationnement et trafic ; affiche les sources et leur fraîcheur.",
-    "id": "mobilite-fr",
+    "description": "Transports publics et géocodage ouverts sans clé API : exploration des jeux de données transport.data.gouv.fr et géocodage mondial OpenStreetMap / Nominatim.",
+    "id": "mobilite-cartes",
     "integration": null,
-    "name": "Mobilité France",
+    "name": "Mobilité & Cartes ouvertes",
     "permissions": {
       "network": "read-only",
       "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
+      "requiresApproval": false,
+      "writesUserData": false
     },
     "tags": [
       "mobilité",
       "transport",
-      "vélo",
-      "trottinette",
-      "recharge électrique",
-      "stationnement",
-      "trafic",
-      "covoiturage",
-      "données publiques"
+      "france",
+      "openstreetmap",
+      "nominatim",
+      "géocodage",
+      "cartes",
+      "adresses",
+      "public"
     ],
     "tools": [
       {
@@ -1384,6 +1597,51 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Affiche les ressources, formats et dates de mise à jour d’un jeu de données du PAN.",
         "id": "getMobilityDatasetDetails",
         "name": "Détails d’un jeu mobilité"
+      },
+      {
+        "description": "Trouve les coordonnées GPS et l'adresse d'un lieu via Nominatim.",
+        "id": "geocodeOsmPlace",
+        "name": "Géocoder un lieu"
+      },
+      {
+        "description": "Identifie l'adresse et la ville correspondant à des coordonnées GPS.",
+        "id": "reverseGeocodeOsm",
+        "name": "Géocodage inversé"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "research",
+    "categoryLabel": "Recherche & Savoir",
+    "description": "Archives publiques de la NASA : médiathèque spatiale (images/vidéos) et actualités astronomiques.",
+    "id": "nasa",
+    "integration": null,
+    "name": "NASA Espace",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "espace",
+      "astronomie",
+      "nasa",
+      "planètes",
+      "science"
+    ],
+    "tools": [
+      {
+        "description": "Recherche photos, missions et archives publiques dans la bibliothèque NASA.",
+        "id": "searchNasaLibrary",
+        "name": "Rechercher la médiathèque NASA"
+      },
+      {
+        "description": "Récupère l'image astronomique du jour (APOD) de la NASA et son explication.",
+        "id": "getNasaApod",
+        "name": "Image astronomique du jour"
       }
     ],
     "version": "1.0.0"
@@ -1392,7 +1650,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
-    "description": "Reliez Neon par clé API : l'IA liste vos projets et leurs branches. Dans l'Agent, avec votre accord, elle peut créer une branche, ce qui peut consommer du calcul.",
+    "description": "Reliez Neon par clé API : l'IA liste vos projets, branches, bases de données, endpoints compute et opérations récentes. Dans l'Agent, avec votre accord, elle peut créer une branche, ce qui peut consommer du calcul.",
     "id": "neon",
     "integration": {
       "fields": [],
@@ -1427,12 +1685,27 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "name": "Branches Neon"
       },
       {
+        "description": "Liste les bases de données d'une branche Neon.",
+        "id": "neonListDatabases",
+        "name": "Bases de données Neon"
+      },
+      {
+        "description": "Liste les endpoints compute (actifs ou en veille) d'un projet Neon.",
+        "id": "neonListEndpoints",
+        "name": "Endpoints Neon"
+      },
+      {
+        "description": "Liste les dernières opérations exécutées sur un projet Neon.",
+        "id": "neonListOperations",
+        "name": "Opérations Neon"
+      },
+      {
         "description": "Crée une branche Neon. Cela peut consommer du calcul sur le projet.",
         "id": "neonCreateBranch",
         "name": "Créer une branche"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -1489,9 +1762,14 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Ajoute des paragraphes à la fin d'une page Notion existante.",
         "id": "notionAppendBlocks",
         "name": "Ajouter du contenu à une page"
+      },
+      {
+        "description": "Met à jour le titre ou l'archivage d'une page Notion accessible (approbation obligatoire).",
+        "id": "notionUpdatePage",
+        "name": "Mettre à jour une page Notion"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -1587,91 +1865,48 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "culture",
-    "categoryLabel": "Culture & Médias",
-    "description": "Catalogue public de livres, ISBN, œuvres et auteurs.",
-    "id": "open-library",
+    "category": "education",
+    "categoryLabel": "Éducation & Orientation",
+    "description": "Données ouvertes de l'orientation et de l'enseignement en France (sans clé API) : formations et statistiques d'admission Parcoursup, et annuaire officiel des écoles, collèges et lycées.",
+    "id": "orientation",
     "integration": null,
-    "name": "Open Library",
+    "name": "Orientation & Établissements",
     "permissions": {
       "network": "read-only",
       "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
+      "requiresApproval": false,
+      "writesUserData": false
     },
     "tags": [
-      "livres",
-      "lecture",
-      "ISBN",
-      "bibliothèque",
-      "auteurs"
+      "orientation",
+      "parcoursup",
+      "établissements",
+      "lycées",
+      "collèges",
+      "écoles",
+      "enseignement supérieur",
+      "public"
     ],
     "tools": [
       {
-        "description": "Recherche dans le catalogue Open Library.",
-        "id": "searchBooks",
-        "name": "Rechercher des livres"
+        "description": "Recherche des formations post-bac dans Parcoursup (filière, ville, département, sélectivité, taux d'accès et capacité).",
+        "id": "searchParcoursupFormations",
+        "name": "Chercher sur Parcoursup"
       },
       {
-        "description": "Trouver une édition avec ISBN-10 ou ISBN-13.",
-        "id": "searchBookByIsbn",
-        "name": "Recherche ISBN"
+        "description": "Consulte les statistiques détaillées d'admission Parcoursup (taux d'accès, origine du bac, mentions, boursiers) par code UAI ou mot-clé.",
+        "id": "getParcoursupFormationStats",
+        "name": "Statistiques Parcoursup"
       },
       {
-        "description": "Fiche descriptive d'une œuvre Open Library.",
-        "id": "getBookWork",
-        "name": "Détails d'une œuvre"
+        "description": "Recherche des écoles, collèges, lycées, EREA et CIO ouverts dans l'annuaire officiel de l'Éducation nationale.",
+        "id": "searchEducationEstablishments",
+        "name": "Annuaire des établissements"
       },
       {
-        "description": "Ouvrages associés à un auteur.",
-        "id": "getAuthorBooks",
-        "name": "Livres d'un auteur"
-      }
-    ],
-    "version": "1.0.0"
-  },
-  {
-    "author": "mAI",
-    "category": "research",
-    "categoryLabel": "Recherche & Savoir",
-    "description": "Index scientifique ouvert de travaux, auteurs, citations et accès libre.",
-    "id": "openalex",
-    "integration": null,
-    "name": "OpenAlex",
-    "permissions": {
-      "network": "read-only",
-      "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
-    },
-    "tags": [
-      "openalex",
-      "recherche",
-      "scientifique",
-      "articles",
-      "auteurs",
-      "citations"
-    ],
-    "tools": [
-      {
-        "description": "Travaux scientifiques OpenAlex avec auteurs et citations.",
-        "id": "searchOpenAlexWorks",
-        "name": "Rechercher des travaux"
-      },
-      {
-        "description": "Fiche d’un travail OpenAlex à partir de W ou DOI.",
-        "id": "getOpenAlexWork",
-        "name": "Lire un travail"
-      },
-      {
-        "description": "Auteurs et institutions indexés par OpenAlex.",
-        "id": "searchOpenAlexAuthors",
-        "name": "Rechercher des auteurs"
-      },
-      {
-        "description": "Profil public d’un auteur OpenAlex.",
-        "id": "getOpenAlexAuthor",
-        "name": "Profil d’un auteur"
+        "description": "Lit la fiche complète d'un établissement scolaire français à partir de son code UAI.",
+        "id": "getEducationEstablishment",
+        "name": "Fiche établissement (UAI)"
       }
     ],
     "version": "1.0.0"
@@ -1732,40 +1967,115 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "meteo",
-    "categoryLabel": "Météo & Environnement",
-    "description": "Indice de qualité de l'air, polluants et pollen d'une ville ou de coordonnées, avec polluant dominant, conseils de santé et prévision jour par jour.",
-    "id": "air-quality",
+    "category": "research",
+    "categoryLabel": "Recherche & Savoir",
+    "description": "Moteur bibliographique multi-sources sans clé API : PubMed (santé & biologie), arXiv, OpenAlex, Crossref et Semantic Scholar (recherche, fiches, résumés, DOI et citations).",
+    "id": "recherche-scientifique",
     "integration": null,
-    "name": "Qualité de l'air",
+    "name": "Recherche scientifique",
     "permissions": {
       "network": "read-only",
       "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
+      "requiresApproval": false,
+      "writesUserData": false
     },
     "tags": [
-      "qualité de l'air",
-      "pollution",
-      "pollen",
-      "pollens",
-      "allergènes",
+      "recherche",
+      "science",
+      "pubmed",
+      "biologie",
       "santé",
-      "prévisions"
+      "arxiv",
+      "openalex",
+      "crossref",
+      "semantic scholar",
+      "doi",
+      "citations",
+      "public"
     ],
     "tools": [
       {
-        "description": "Indice de qualité de l'air, polluants et pollen, avec niveau, polluant dominant et conseils de santé.",
-        "id": "getAirQuality",
-        "name": "Qualité de l'air"
+        "description": "Recherche des préprints arXiv par mots-clés, auteur ou catégorie.",
+        "id": "arxivSearchPapers",
+        "name": "Rechercher sur arXiv"
       },
       {
-        "description": "Prévision de la pollution jour par jour et meilleure fenêtre pour une activité en extérieur.",
-        "id": "getAirQualityOutlook",
-        "name": "Prévision de pollution"
+        "description": "Récupère les métadonnées et le résumé complet d'un article arXiv par son identifiant.",
+        "id": "arxivGetPaper",
+        "name": "Fiche préprint arXiv"
+      },
+      {
+        "description": "Recherche bibliographique Crossref.",
+        "id": "searchPublications",
+        "name": "Rechercher des publications"
+      },
+      {
+        "description": "Métadonnées d'une publication par DOI.",
+        "id": "getPublicationByDoi",
+        "name": "Chercher un DOI"
+      },
+      {
+        "description": "Publications Crossref associées à un auteur.",
+        "id": "searchAuthorPublications",
+        "name": "Publications d'un auteur"
+      },
+      {
+        "description": "Recherche des journaux et revues académiques.",
+        "id": "searchJournals",
+        "name": "Rechercher des revues"
+      },
+      {
+        "description": "Travaux scientifiques OpenAlex avec auteurs et citations.",
+        "id": "searchOpenAlexWorks",
+        "name": "Rechercher des travaux"
+      },
+      {
+        "description": "Fiche d’un travail OpenAlex à partir de W ou DOI.",
+        "id": "getOpenAlexWork",
+        "name": "Lire un travail"
+      },
+      {
+        "description": "Auteurs et institutions indexés par OpenAlex.",
+        "id": "searchOpenAlexAuthors",
+        "name": "Rechercher des auteurs"
+      },
+      {
+        "description": "Profil public d’un auteur OpenAlex.",
+        "id": "getOpenAlexAuthor",
+        "name": "Profil d’un auteur"
+      },
+      {
+        "description": "Recherche des articles scientifiques avec année, auteurs, citations et identifiants.",
+        "id": "searchSemanticScholarPapers",
+        "name": "Rechercher des articles"
+      },
+      {
+        "description": "Fiche d'un article Semantic Scholar par DOI, arXiv ou identifiant CorpusId.",
+        "id": "getSemanticScholarPaper",
+        "name": "Fiche d'un article"
+      },
+      {
+        "description": "Liste les articles qui citent un article donné.",
+        "id": "getSemanticScholarCitations",
+        "name": "Articles citants"
+      },
+      {
+        "description": "Recherche des articles biomédicaux et de santé dans PubMed (NCBI E-utilities) avec filtres de dates et tri par pertinence ou récence.",
+        "id": "searchPubmedArticles",
+        "name": "Chercher sur PubMed"
+      },
+      {
+        "description": "Récupère la fiche détaillée et le résumé complet (abstract, MeSH, DOI, auteurs) d'un article PubMed par PMID.",
+        "id": "getPubmedArticle",
+        "name": "Article PubMed (abstract)"
+      },
+      {
+        "description": "Trouve des articles scientifiques similaires à un PMID donné via NCBI ELink.",
+        "id": "getPubmedRelatedArticles",
+        "name": "Articles similaires PubMed"
       }
     ],
-    "version": "1.1.0"
+    "version": "1.0.0"
   },
   {
     "author": "mAI",
@@ -1811,47 +2121,6 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       }
     ],
     "version": "1.1.0"
-  },
-  {
-    "author": "mAI",
-    "category": "research",
-    "categoryLabel": "Recherche & Savoir",
-    "description": "Recherchez des articles scientifiques, lisez leur fiche et leurs citations via Semantic Scholar (sans clé, quota anonyme limité).",
-    "id": "semantic-scholar",
-    "integration": null,
-    "name": "Semantic Scholar",
-    "permissions": {
-      "network": "read-only",
-      "readsUserData": false,
-      "requiresApproval": false,
-      "writesUserData": false
-    },
-    "tags": [
-      "semantic scholar",
-      "articles",
-      "citations",
-      "recherche",
-      "sciences",
-      "public"
-    ],
-    "tools": [
-      {
-        "description": "Recherche des articles scientifiques avec année, auteurs, citations et identifiants.",
-        "id": "searchSemanticScholarPapers",
-        "name": "Rechercher des articles"
-      },
-      {
-        "description": "Fiche d'un article Semantic Scholar par DOI, arXiv ou identifiant CorpusId.",
-        "id": "getSemanticScholarPaper",
-        "name": "Fiche d'un article"
-      },
-      {
-        "description": "Liste les articles qui citent un article donné.",
-        "id": "getSemanticScholarCitations",
-        "name": "Articles citants"
-      }
-    ],
-    "version": "1.0.0"
   },
   {
     "author": "mAI",
@@ -1906,57 +2175,6 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "communication",
-    "categoryLabel": "Communication",
-    "description": "Reliez un bot Slack par jeton (xoxb-…) : l'IA liste vos salons, lit les messages et fils de discussion, et peut envoyer un message dans l'Agent après votre approbation.",
-    "id": "slack",
-    "integration": {
-      "fields": [],
-      "helpUrl": "https://api.slack.com/apps",
-      "label": "Slack",
-      "placeholder": "Jeton Bot Slack (xoxb-…)",
-      "providerId": "slack"
-    },
-    "name": "Slack",
-    "permissions": {
-      "network": "read-write",
-      "readsUserData": true,
-      "requiresApproval": true,
-      "writesUserData": true
-    },
-    "tags": [
-      "slack",
-      "messagerie",
-      "salons",
-      "équipe",
-      "jeton"
-    ],
-    "tools": [
-      {
-        "description": "Liste les salons publics et privés Slack accessibles au bot.",
-        "id": "slackListChannels",
-        "name": "Salons Slack"
-      },
-      {
-        "description": "Lit les derniers messages d'un salon Slack.",
-        "id": "slackReadMessages",
-        "name": "Messages Slack"
-      },
-      {
-        "description": "Lit les réponses d'un fil de discussion Slack.",
-        "id": "slackGetThread",
-        "name": "Fil de discussion Slack"
-      },
-      {
-        "description": "Envoie un message dans un salon Slack (Agent uniquement, approbation requise).",
-        "id": "slackSendMessage",
-        "name": "Envoyer un message Slack"
-      }
-    ],
-    "version": "1.0.0"
-  },
-  {
-    "author": "mAI",
     "category": "dev",
     "categoryLabel": "Développement",
     "description": "Reliez SonarCloud par jeton utilisateur : l'IA liste vos projets et vos issues. Dans l'Agent, avec votre accord, elle peut commenter une issue.",
@@ -2003,12 +2221,12 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "dev",
-    "categoryLabel": "Développement",
-    "description": "Cherchez des questions et réponses sur Stack Overflow et les sites Stack Exchange (sans clé, quota anonyme limité) pour résoudre un problème de code.",
-    "id": "stack-exchange",
+    "category": "data",
+    "categoryLabel": "Données & Analytics",
+    "description": "Données macroéconomiques et démographiques publiques sans clé API : séries et métadonnées Eurostat (Europe) et Banque mondiale (monde), avec comparaison de pays.",
+    "id": "statistiques",
     "integration": null,
-    "name": "Stack Exchange",
+    "name": "Statistiques (Eurostat & Banque mondiale)",
     "permissions": {
       "network": "read-only",
       "readsUserData": false,
@@ -2016,23 +2234,50 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "writesUserData": false
     },
     "tags": [
-      "stack overflow",
-      "questions",
-      "réponses",
-      "développement",
-      "debug",
+      "statistiques",
+      "eurostat",
+      "banque mondiale",
+      "économie",
+      "démographie",
+      "pays",
+      "données",
       "public"
     ],
     "tools": [
       {
-        "description": "Recherche des questions Stack Exchange par mots-clés et site.",
-        "id": "searchStackExchange",
-        "name": "Rechercher une question"
+        "description": "Observations Eurostat bornées pour un jeu et des filtres, avec détail des dimensions réductible.",
+        "id": "getEurostatData",
+        "name": "Lire des données"
       },
       {
-        "description": "Lit une question Stack Exchange et ses meilleures réponses.",
-        "id": "getStackExchangeQuestion",
-        "name": "Lire une question"
+        "description": "Nom, description, couverture et licence d’un jeu Eurostat.",
+        "id": "getEurostatDatasetMetadata",
+        "name": "Métadonnées d’un jeu"
+      },
+      {
+        "description": "Compare un indicateur Eurostat entre deux à dix pays, avec rang et écart au leader.",
+        "id": "compareEurostatCountries",
+        "name": "Comparer des pays"
+      },
+      {
+        "description": "Pays, régions et niveaux de revenu.",
+        "id": "listWorldBankCountries",
+        "name": "Pays"
+      },
+      {
+        "description": "Recherche des indicateurs Banque mondiale.",
+        "id": "searchWorldBankIndicators",
+        "name": "Indicateurs"
+      },
+      {
+        "description": "Série d'un indicateur dans un pays.",
+        "id": "getWorldBankSeries",
+        "name": "Série chronologique"
+      },
+      {
+        "description": "Compare un indicateur entre plusieurs pays.",
+        "id": "compareWorldBankCountries",
+        "name": "Comparer des pays"
       }
     ],
     "version": "1.0.0"
@@ -2098,7 +2343,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
-    "description": "Reliez Supabase par jeton d'accès personnel : l'IA liste vos organisations et vos projets via l'API de gestion. La création d'un projet n'est pas exposée.",
+    "description": "Reliez Supabase via OAuth 2.0 ou jeton d'accès personnel : l'IA liste vos organisations, projets, branches, Edge Functions et vérifie l'état de santé via l'API de gestion. Aucun mot de passe ni clé service_role n'est jamais exposé.",
     "id": "supabase",
     "integration": {
       "fields": [],
@@ -2119,6 +2364,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "postgres",
       "projets",
       "gestion",
+      "oauth",
       "jeton"
     ],
     "tools": [
@@ -2136,51 +2382,78 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Détail d'un projet Supabase : nom, région et état.",
         "id": "supabaseGetProject",
         "name": "Détail d'un projet"
+      },
+      {
+        "description": "Liste les branches de prévisualisation d'un projet Supabase.",
+        "id": "supabaseListBranches",
+        "name": "Branches Supabase"
+      },
+      {
+        "description": "Liste les Edge Functions déployées sur un projet Supabase.",
+        "id": "supabaseListFunctions",
+        "name": "Edge Functions"
+      },
+      {
+        "description": "Vérifie l'état de santé des services d'un projet Supabase (base, auth, storage, realtime).",
+        "id": "supabaseGetProjectHealth",
+        "name": "Santé du projet"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
-    "category": "culture",
-    "categoryLabel": "Culture & Médias",
-    "description": "Informations ouvertes sur les séries, leurs épisodes et les programmes diffusés.",
-    "id": "tvmaze",
-    "integration": null,
-    "name": "TVmaze",
+    "category": "productivite",
+    "categoryLabel": "Productivité & Projets",
+    "description": "Reliez Todoist via OAuth 2.0 ou jeton personnel : l'IA liste vos projets et tâches actives, lit une tâche et peut en créer ou en terminer dans l'Agent après votre approbation.",
+    "id": "todoist",
+    "integration": {
+      "fields": [],
+      "helpUrl": "https://app.todoist.com/app/settings/integrations/developer",
+      "label": "Todoist",
+      "placeholder": "Jeton API personnel Todoist",
+      "providerId": "todoist"
+    },
+    "name": "Todoist",
     "permissions": {
-      "network": "read-only",
-      "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
+      "network": "read-write",
+      "readsUserData": true,
+      "requiresApproval": true,
+      "writesUserData": true
     },
     "tags": [
-      "séries",
-      "télévision",
-      "épisodes",
-      "programmes",
-      "diffusion"
+      "todoist",
+      "tâches",
+      "productivité",
+      "projets",
+      "oauth",
+      "jeton"
     ],
     "tools": [
       {
-        "description": "Recherche dans le catalogue TVmaze.",
-        "id": "searchTvShows",
-        "name": "Rechercher des séries"
+        "description": "Liste les projets Todoist du compte.",
+        "id": "todoistListProjects",
+        "name": "Projets Todoist"
       },
       {
-        "description": "Détails, genres, diffusion et note d'une série.",
-        "id": "getTvShow",
-        "name": "Fiche série"
+        "description": "Liste les tâches actives Todoist, filtrables par projet ou requête Todoist (ex. today, overdue).",
+        "id": "todoistListTasks",
+        "name": "Tâches Todoist"
       },
       {
-        "description": "Épisodes associés à une série.",
-        "id": "listTvEpisodes",
-        "name": "Épisodes"
+        "description": "Lit le détail complet d'une tâche Todoist par identifiant.",
+        "id": "todoistGetTask",
+        "name": "Détail d'une tâche Todoist"
       },
       {
-        "description": "Programme TV à une date donnée.",
-        "id": "getTvSchedule",
-        "name": "Programmes diffusés"
+        "description": "Crée une tâche Todoist (Agent uniquement, approbation requise).",
+        "id": "todoistCreateTask",
+        "name": "Créer une tâche Todoist"
+      },
+      {
+        "description": "Marque une tâche Todoist comme terminée (Agent uniquement, approbation requise).",
+        "id": "todoistCompleteTask",
+        "name": "Terminer une tâche Todoist"
       }
     ],
     "version": "1.0.0"
@@ -2290,7 +2563,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
-    "description": "Reliez votre compte Vercel par jeton personnel : l'IA liste vos projets, suit l'état de vos déploiements et lit leurs journaux de construction. Le plugin ne modifie rien chez Vercel, et le jeton se révoque depuis votre compte Vercel.",
+    "description": "Reliez votre compte Vercel : l'IA liste vos projets, suit l'état de vos déploiements, lit leurs journaux bornés et vos domaines, et peut — uniquement avec votre approbation dans Agent ou May opt-in — relancer un redéploiement. Aucune variable d'environnement n'est jamais lue ni modifiée.",
     "id": "vercel",
     "integration": {
       "fields": [],
@@ -2301,10 +2574,10 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     },
     "name": "Vercel",
     "permissions": {
-      "network": "read-only",
+      "network": "read-write",
       "readsUserData": true,
-      "requiresApproval": false,
-      "writesUserData": false
+      "requiresApproval": true,
+      "writesUserData": true
     },
     "tags": [
       "vercel",
@@ -2341,46 +2614,16 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Extrait les derniers journaux de construction d'un déploiement Vercel.",
         "id": "vercelDeploymentLogs",
         "name": "Journaux d'un déploiement"
-      }
-    ],
-    "version": "1.0.0"
-  },
-  {
-    "author": "mAI",
-    "category": "research",
-    "categoryLabel": "Recherche & Savoir",
-    "description": "Recherche et lecture d’entités, propriétés et liens de Wikidata, avec résolution des identifiants P et Q en libellés lisibles.",
-    "id": "wikidata",
-    "integration": null,
-    "name": "Wikidata",
-    "permissions": {
-      "network": "read-only",
-      "readsUserData": false,
-      "writesUserData": false,
-      "requiresApproval": false
-    },
-    "tags": [
-      "wikidata",
-      "knowledge graph",
-      "entités",
-      "encyclopédie",
-      "données"
-    ],
-    "tools": [
-      {
-        "description": "Recherche des entités publiques de Wikidata.",
-        "id": "searchWikidataEntities",
-        "name": "Rechercher une entité"
       },
       {
-        "description": "Libellés, alias, propriétés et liens d’une entité Wikidata, identifiants traduits.",
-        "id": "getWikidataEntity",
-        "name": "Lire une entité"
+        "description": "Liste les domaines associés à un projet Vercel (lecture seule).",
+        "id": "vercelListDomains",
+        "name": "Domaines d'un projet"
       },
       {
-        "description": "Lit jusqu’à dix entités Wikidata en une requête pour les comparer.",
-        "id": "getWikidataEntities",
-        "name": "Comparer des entités"
+        "description": "Déclenche un redéploiement Vercel depuis un déploiement existant (approbation obligatoire, jamais automatique).",
+        "id": "vercelRedeploy",
+        "name": "Redéployer un projet"
       }
     ],
     "version": "1.1.0"
@@ -2389,10 +2632,10 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "research",
     "categoryLabel": "Recherche & Savoir",
-    "description": "Consultez Wikipédia en français ou dans d'autres langues (sans clé API) : recherche d'articles, résumés encyclopédiques et lecture des sections.",
-    "id": "wikipedia",
+    "description": "Suite encyclopédique et linguistique ouverte sans clé API : articles Wikipédia, graphe de connaissances Wikidata (avec résolution P/Q) et définitions multilingues du Wiktionnaire.",
+    "id": "wikimedia",
     "integration": null,
-    "name": "Wikipédia",
+    "name": "Wikimedia (Wikipédia, Wikidata & Wiktionnaire)",
     "permissions": {
       "network": "read-only",
       "readsUserData": false,
@@ -2401,9 +2644,12 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     },
     "tags": [
       "wikipédia",
+      "wikidata",
+      "wiktionnaire",
+      "wikimedia",
       "encyclopédie",
+      "dictionnaire",
       "savoir",
-      "articles",
       "public"
     ],
     "tools": [
@@ -2421,6 +2667,26 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Extrait l'introduction et les sections principales d'un article Wikipédia.",
         "id": "wikipediaGetArticleContent",
         "name": "Contenu d'article Wikipédia"
+      },
+      {
+        "description": "Recherche des entités publiques de Wikidata.",
+        "id": "searchWikidataEntities",
+        "name": "Rechercher une entité"
+      },
+      {
+        "description": "Libellés, alias, propriétés et liens d’une entité Wikidata, identifiants traduits.",
+        "id": "getWikidataEntity",
+        "name": "Lire une entité"
+      },
+      {
+        "description": "Lit jusqu’à dix entités Wikidata en une requête pour les comparer.",
+        "id": "getWikidataEntities",
+        "name": "Comparer des entités"
+      },
+      {
+        "description": "Récupère les définitions et exemples d'un mot sur le Wiktionnaire.",
+        "id": "defineWiktionaryTerm",
+        "name": "Définir un mot"
       }
     ],
     "version": "1.0.0"
@@ -2544,7 +2810,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "categoryLabel": "Données & DB",
     "credentials": [
       {
-        "helpText": "Créez un Personal Access Token Airtable depuis https://airtable.com/create/tokens, limitez-le aux bases accessibles et aux scopes data.records:read, data.records:write et schema.bases:read (ajoutez les scopes nécessaires aux commentaires ou au schéma). Copiez le jeton Bearer dans le champ « Jeton d'accès Airtable » de la fiche MCP ; il est chiffré côté serveur et n'est jamais renvoyé au navigateur.",
+        "helpText": "Créez un Personal Access Token Airtable depuis https://airtable.com/create/tokens, limitez-le aux bases accessibles et aux scopes data.records:read, data.records:write et schema.bases:read (ajoutez les scopes nécessaires aux commentaires ou au schéma). Copiez le jeton Bearer dans le champ « Jeton d'accès Airtable » de la fiche MCP ; il est protégé et n'est jamais réexposé.",
         "key": "token",
         "label": "Jeton d'accès Airtable (Bearer)",
         "required": true,
@@ -2583,7 +2849,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "categoryLabel": "Web & API",
     "credentials": [
       {
-        "helpText": "Inscrivez-vous sur le tableau de bord Brave Search, choisissez l'offre « Data for Search » (palier gratuit disponible), puis « API Keys » → « Create Key » et copiez la clé. Renseignez-la dans le champ « Clé API Brave Search » de la fiche du serveur : elle est chiffrée côté serveur et injectée uniquement au moment de l'appel.",
+        "helpText": "Inscrivez-vous sur le tableau de bord Brave Search, choisissez l'offre « Data for Search » (palier gratuit disponible), puis « API Keys » → « Create Key » et copiez la clé. Renseignez-la dans le champ « Clé API Brave Search » de la fiche du serveur : elle est protégée et utilisée uniquement au moment de l'appel.",
         "key": "token",
         "label": "Clé API Brave Search",
         "required": true,
@@ -2603,7 +2869,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
       "2. Menu « API Keys » → « Create Key », nommez la clé (ex : mAI Web).",
       "3. Copiez la valeur affichée : elle ne sera plus visible ensuite.",
       "4. Installez ce modèle, puis renseignez la clé dans la fiche du serveur (champ « Clé API Brave Search »).",
-      "5. La clé est chiffrée côté serveur (AES-256-GCM) et n'est jamais exposée au navigateur."
+      "5. La clé est protégée et n'est jamais exposée."
     ],
     "tags": [
       "Recherche",
@@ -2621,7 +2887,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "categoryLabel": "DevOps & monitoring",
     "credentials": [
       {
-        "helpText": "GitLab → User settings → Personal access tokens → Create personal access token. Donnez une expiration courte, limitez les projets et les scopes aux opérations nécessaires (notamment read_api et api si vous autorisez des écritures). Copiez le jeton dans le champ « Token d'accès personnel GitLab » de la fiche MCP ; il sera chiffré côté serveur et ne sera pas renvoyé au navigateur.",
+        "helpText": "GitLab → User settings → Personal access tokens → Create personal access token. Donnez une expiration courte, limitez les projets et les scopes aux opérations nécessaires (notamment read_api et api si vous autorisez des écritures). Copiez le jeton dans le champ « Token d'accès personnel GitLab » de la fiche MCP ; il sera protégé et ne sera jamais réexposé.",
         "key": "token",
         "label": "Token d'accès personnel GitLab",
         "required": true,
@@ -2670,7 +2936,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "setupInstructions": [
       "1. Linear expose un serveur MCP distant authentifié (https://mcp.linear.app/mcp), documenté sur https://linear.app/docs/mcp.",
       "2. Cliquez sur « Connecter avec OAuth 2.0 » pour autoriser mAI Web via le flux OAuth 2.0 + PKCE officiel (aucun identifiant client à saisir).",
-      "3. Vos jetons OAuth (accès et rafraîchissement) sont chiffrés côté serveur avec AES-256-GCM et peuvent être révoqués à tout moment."
+      "3. Vos jetons OAuth (accès et rafraîchissement) sont protégés et peuvent être révoqués à tout moment."
     ],
     "tags": [
       "Linear",
@@ -2747,44 +3013,6 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "verifiedAt": "2026-12-10"
   },
   {
-    "activation": "ready",
-    "author": "mAI",
-    "authType": "bearer",
-    "category": "collab",
-    "categoryLabel": "Collaboration",
-    "credentials": [
-      {
-        "helpText": "Ouvrez https://api.slack.com/apps, sélectionnez ou créez votre application Slack → « OAuth & Permissions », ajoutez les scopes Bot Token nécessaires (channels:read, channels:history, groups:read, groups:history, chat:write), installez l'application sur votre espace de travail et copiez le « Bot User OAuth Token » (xoxb-…) dans le champ ci-dessous.",
-        "key": "token",
-        "label": "Jeton Bot OAuth Slack (xoxb-…)",
-        "required": true,
-        "secret": true
-      }
-    ],
-    "description": "Rechercher dans Slack, lire les canaux et envoyer des messages via le serveur MCP distant officiel de Slack.",
-    "docsUrl": "https://docs.slack.dev/ai/slack-mcp-server",
-    "id": "slack",
-    "minTier": "free",
-    "name": "Slack",
-    "oauthSupported": false,
-    "readOnly": false,
-    "requireApproval": "write_only",
-    "setupInstructions": [
-      "1. Ouvrez https://api.slack.com/apps et créez ou sélectionnez une application pour votre espace de travail.",
-      "2. Dans « OAuth & Permissions », accordez les scopes Bot Token (channels:read, channels:history, groups:read, groups:history, chat:write).",
-      "3. Installez l'application sur votre workspace et copiez le « Bot User OAuth Token » (xoxb-…).",
-      "4. Installez ce modèle MCP puis collez le jeton dans la fiche du serveur (chiffré AES-256-GCM côté serveur).",
-      "5. Les lectures de canaux et fils sont automatiques ; l'envoi de messages demande votre approbation."
-    ],
-    "tags": [
-      "Slack",
-      "Messages",
-      "Équipe"
-    ],
-    "transport": "http",
-    "verifiedAt": "2026-09-25"
-  },
-  {
     "activation": "requires_vetted_stdio",
     "author": "mAI",
     "authType": "bearer",
@@ -2810,9 +3038,9 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "setupInstructions": [
       "1. Ouvrez https://dashboard.stripe.com/apikeys (mode test de préférence pour commencer).",
       "2. Créez une clé restreinte (« + Create restricted key ») limitée aux ressources utiles (Customers, PaymentIntents, Invoices).",
-      "3. Installez ce modèle, puis renseignez la clé dans la fiche du serveur : la variable STRIPE_SECRET_KEY est injectée côté serveur, chiffrée au repos.",
+      "3. Installez ce modèle, puis renseignez la clé dans la fiche du serveur : la clé est protégée.",
       "4. Toute opération financière demande votre approbation explicite dans la conversation (politique « ask_permission »).",
-      "5. Ne recopiez jamais cette clé ailleurs : elle ne transite jamais par le navigateur après la saisie."
+      "5. Ne recopiez jamais cette clé ailleurs."
     ],
     "tags": [
       "Stripe",
@@ -3143,7 +3371,7 @@ export const MAI_CODE_SKILL_TEMPLATES: readonly BundledSkillTemplateEntry[] = [
       }
     ],
     "pluginIds": [
-      "wikidata"
+      "wikimedia"
     ],
     "strictMcp": true,
     "tags": [
@@ -3277,22 +3505,22 @@ export const MAI_CODE_SKILL_TEMPLATES: readonly BundledSkillTemplateEntry[] = [
     "category": "ops",
     "categoryLabel": "Opérations & MCP",
     "color": "#f59e0b",
-    "description": "Résumer les demandes Slack, rédiger les réponses et suivre le suivi.",
+    "description": "Résumer les demandes Linear, rédiger les réponses et suivre le suivi.",
     "icon": {
       "name": "MessageSquare",
       "type": "lucide"
     },
     "id": "support-pilot",
-    "instructions": "Tu es un responsable support. lis les derniers messages des canaux Slack via les outils MCP disponibles, identifie les demandes ouvertes, propose des réponses claires et empathiques, et rédige un résumé quotidien des tickets avec leur statut.",
+    "instructions": "Tu es un responsable support. Lis les derniers tickets Linear via les outils MCP disponibles, identifie les demandes ouvertes, propose des réponses claires et empathiques, et rédige un résumé quotidien des tickets avec leur statut.",
     "mcpServerNames": [
-      "Slack"
+      "Linear"
     ],
     "minTier": "plus",
-    "name": "Pilote Support Slack",
+    "name": "Pilote Support Linear",
     "parameters": [
       {
-        "description": "Canal Slack à surveiller",
-        "name": "canal",
+        "description": "Équipe ou file Linear à surveiller",
+        "name": "equipe",
         "required": false,
         "type": "string"
       }
@@ -3300,7 +3528,7 @@ export const MAI_CODE_SKILL_TEMPLATES: readonly BundledSkillTemplateEntry[] = [
     "pluginIds": [],
     "strictMcp": false,
     "tags": [
-      "Slack",
+      "Linear",
       "Support",
       "Communication"
     ],
@@ -3375,7 +3603,7 @@ export const MAI_CODE_SKILL_TEMPLATES: readonly BundledSkillTemplateEntry[] = [
       }
     ],
     "pluginIds": [
-      "gitlab-public"
+      "dev-opensource"
     ],
     "strictMcp": true,
     "tags": [
@@ -3516,7 +3744,7 @@ export const MAI_CODE_SKILL_TEMPLATES: readonly BundledSkillTemplateEntry[] = [
       }
     ],
     "pluginIds": [
-      "eurostat"
+      "statistiques"
     ],
     "strictMcp": false,
     "tags": [
@@ -3569,7 +3797,7 @@ export const MAI_CODE_SKILL_TEMPLATES: readonly BundledSkillTemplateEntry[] = [
       }
     ],
     "pluginIds": [
-      "openalex"
+      "recherche-scientifique"
     ],
     "strictMcp": false,
     "tags": [

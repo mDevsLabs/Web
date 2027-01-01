@@ -1,5 +1,6 @@
 import { Agent } from "@mdevs/mai-schema/agent"
 import { VideoID } from "@mdevs/mai-schema/generate"
+import { ShellPersistent } from "@mdevs/mai-schema/shell-persistent"
 import { Tool } from "@mdevs/mai-schema/tool"
 import { Schema } from "effect"
 import { Environment } from "../environment/index.js"
@@ -11,6 +12,7 @@ const Shell = Schema.Struct({
   sessionID: SessionSchema.ID,
   shellID: Schema.String,
   command: Schema.String,
+  ...ShellPersistent.fields,
 })
 const Image = Schema.Struct({
   kind: Schema.Literal("image"),
@@ -62,6 +64,8 @@ export const RecoverySchema = Schema.Union([
     ...subagent,
     parentSessionID: SessionSchema.ID,
     outstanding: Schema.optionalKey(Schema.Array(OutstandingItem)),
+    /** Report cursor: only turns after this sequence belong to a held subagent's next report. */
+    afterSeq: Schema.optionalKey(Schema.Number),
   }),
 ])
 

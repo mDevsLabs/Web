@@ -1,16 +1,12 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-dms-groups.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — DMs : GROUPES (vibe-dms-groups.ts)
  * Création/gestion des groupes, masquage local des messages et traductions
- * mémorisées. Scindé de vibe-dms.ts (limite de taille Val Town).
+ * mémorisées. Scindé de vibe-dms.ts (découpage modulaire historique).
  * ============================================================================
  */
 

@@ -1,0 +1,97 @@
+{
+  "author": "mAI",
+  "category": "culture",
+  "description": "Catalogues culturels ouverts sans clé API : livres, auteurs et ISBN (Open Library), musique, artistes et albums (MusicBrainz), séries, épisodes et grilles TV (TVmaze).",
+  "icon": {
+    "name": "Video",
+    "type": "lucide"
+  },
+  "id": "culture-oeuvres",
+  "name": "Culture & Œuvres",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "culture",
+    "livres",
+    "open library",
+    "isbn",
+    "musique",
+    "musicbrainz",
+    "séries",
+    "tvmaze",
+    "public"
+  ],
+  "tools": [
+    {
+      "id": "searchBooks",
+      "label": "Rechercher des livres",
+      "description": "Recherche dans le catalogue Open Library.",
+      "systemHint": "searchBooks (recherche d'ouvrages par titre, sujet ou terme)"
+    },
+    {
+      "id": "searchBookByIsbn",
+      "label": "Recherche ISBN",
+      "description": "Trouver une édition avec ISBN-10 ou ISBN-13.",
+      "systemHint": "searchBookByIsbn (trouve un livre à partir d'un ISBN)"
+    },
+    {
+      "id": "getBookWork",
+      "label": "Détails d'une œuvre",
+      "description": "Fiche descriptive d'une œuvre Open Library.",
+      "systemHint": "getBookWork (détails d'une œuvre à partir de son OLID)"
+    },
+    {
+      "id": "getAuthorBooks",
+      "label": "Livres d'un auteur",
+      "description": "Ouvrages associés à un auteur.",
+      "systemHint": "getAuthorBooks (recherche les ouvrages associés au nom d'un auteur)"
+    },
+    {
+      "id": "searchMusicArtists",
+      "label": "Rechercher des artistes",
+      "description": "Recherche des artistes et groupes sur MusicBrainz.",
+      "systemHint": "searchMusicArtists (recherche d'artistes, pays, période d'activité et tags MusicBrainz)"
+    },
+    {
+      "id": "searchMusicReleases",
+      "label": "Rechercher des albums",
+      "description": "Recherche des albums et sorties musicales sur MusicBrainz.",
+      "systemHint": "searchMusicReleases (albums, dates de sortie, pays et nombre de pistes)"
+    },
+    {
+      "id": "searchMusicRecordings",
+      "label": "Rechercher des titres",
+      "description": "Recherche des enregistrements et morceaux avec durée et artistes.",
+      "systemHint": "searchMusicRecordings (titres, artistes, albums associés et durée)"
+    },
+    {
+      "id": "searchTvShows",
+      "label": "Rechercher des séries",
+      "description": "Recherche dans le catalogue TVmaze.",
+      "systemHint": "searchTvShows (recherche des séries et émissions)"
+    },
+    {
+      "id": "getTvShow",
+      "label": "Fiche série",
+      "description": "Détails, genres, diffusion et note d'une série.",
+      "systemHint": "getTvShow (fiche détaillée à partir d'un identifiant TVmaze)"
+    },
+    {
+      "id": "listTvEpisodes",
+      "label": "Épisodes",
+      "description": "Épisodes associés à une série.",
+      "systemHint": "listTvEpisodes (liste les épisodes triés par diffusion)"
+    },
+    {
+      "id": "getTvSchedule",
+      "label": "Programmes diffusés",
+      "description": "Programme TV à une date donnée.",
+      "systemHint": "getTvSchedule (émissions programmées dans un pays et à une date)"
+    }
+  ],
+  "version": "1.0.0"
+}

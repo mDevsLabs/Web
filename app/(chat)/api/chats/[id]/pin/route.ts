@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import {
@@ -66,7 +67,7 @@ export async function POST(
 
   try {
     const chat = await getChatById({ id });
-    if (!chat) {
+    if (!chat || chat.mode === "may") {
       return errorResponse("not_found", {
         message: "Conversation introuvable.",
       });
@@ -94,11 +95,21 @@ export async function POST(
     if (!isChatUnlockConfigured()) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
 
-    const body = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = saveSchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -158,7 +169,7 @@ export async function POST(
     if (!cookieSet) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
 
@@ -167,7 +178,7 @@ export async function POST(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("POST chat pin error:", error);
+    console.error("Erreur d'épinglage du chat :", error);
     return errorResponse("database_error");
   }
 }
@@ -189,7 +200,7 @@ export async function DELETE(
 
   try {
     const chat = await getChatById({ id });
-    if (!chat) {
+    if (!chat || chat.mode === "may") {
       return errorResponse("not_found", {
         message: "Conversation introuvable.",
       });
@@ -211,7 +222,17 @@ export async function DELETE(
       return Response.json({ isSecure: false, secured: false });
     }
 
-    const body = await request.json().catch(() => null);
+    const bodyResult2 = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult2.ok) {
+      return bodyResult2.response;
+    }
+    const body = bodyResult2.data;
     const parsed = removeSchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -240,7 +261,7 @@ export async function DELETE(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("DELETE chat pin error:", error);
+    console.error("Erreur de désépinglage du chat :", error);
     return errorResponse("database_error");
   }
 }

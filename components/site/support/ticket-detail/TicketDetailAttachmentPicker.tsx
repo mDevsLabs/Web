@@ -47,26 +47,17 @@ export function TicketDetailAttachmentPicker({
         </span>
       </div>
       <div
-        className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-4 text-xs transition-all hover:border-purple-300 hover:bg-white sm:flex-row"
+        className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-4 text-xs transition-all hover:border-zinc-300 hover:bg-white sm:flex-row"
         onDragLeave={(event) =>
-          event.currentTarget.classList.remove(
-            "border-purple-400",
-            "bg-purple-50"
-          )
+          event.currentTarget.classList.remove("border-zinc-500", "bg-zinc-50")
         }
         onDragOver={(event) => {
           event.preventDefault();
-          event.currentTarget.classList.add(
-            "border-purple-400",
-            "bg-purple-50"
-          );
+          event.currentTarget.classList.add("border-zinc-500", "bg-zinc-50");
         }}
         onDrop={(event) => {
           event.preventDefault();
-          event.currentTarget.classList.remove(
-            "border-purple-400",
-            "bg-purple-50"
-          );
+          event.currentTarget.classList.remove("border-zinc-500", "bg-zinc-50");
           void onFilesSelected(event.dataTransfer.files);
         }}
       >
@@ -80,7 +71,7 @@ export function TicketDetailAttachmentPicker({
           type="file"
         />
         <button
-          className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-purple-300 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-zinc-300 disabled:cursor-not-allowed disabled:opacity-40"
           disabled={!canUploadMore || uploading}
           onClick={() => fileInputRef.current?.click()}
           type="button"
@@ -88,10 +79,10 @@ export function TicketDetailAttachmentPicker({
           {uploading ? (
             <Loader2
               aria-hidden="true"
-              className="h-4 w-4 animate-spin text-purple-600"
+              className="h-4 w-4 animate-spin text-zinc-900"
             />
           ) : (
-            <ImageIcon aria-hidden="true" className="h-4 w-4 text-purple-600" />
+            <ImageIcon aria-hidden="true" className="h-4 w-4 text-zinc-900" />
           )}
           {uploading ? "Envoi en cours…" : "Choisir ou déposer des fichiers"}
         </button>
@@ -103,7 +94,7 @@ export function TicketDetailAttachmentPicker({
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {attachments.map((attachment) => (
             <div
-              className="flex items-center gap-2 rounded-xl border border-purple-200 bg-purple-50 p-2 text-xs"
+              className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2 text-xs"
               key={attachment.id}
             >
               <div className="min-w-0 flex-1">
@@ -116,7 +107,7 @@ export function TicketDetailAttachmentPicker({
                 ) : (
                   <FileText
                     aria-hidden="true"
-                    className="mb-1 h-5 w-5 shrink-0 text-purple-600"
+                    className="mb-1 h-5 w-5 shrink-0 text-zinc-900"
                   />
                 )}
                 <p className="truncate font-bold">{attachment.file_name}</p>

@@ -1,2558 +1,2619 @@
 {
+  "flashcards": [
+    {
+      "answer": "Voy a estudiar esta tarde. / Voy a llamar a mi amiga.",
+      "hint": "« Voy a + infinitif » annonce une intention pour bientôt.",
+      "id": "5e-espagnol-06-fc-1",
+      "question": "Quelles phrases expriment un projet proche avec « voy a » ?"
+    },
+    {
+      "answer": "mañana / el próximo viernes",
+      "hint": "Mañana et próximo situent l'action dans le futur.",
+      "id": "5e-espagnol-06-fc-2",
+      "question": "Quels mots indiquent un moment futur proche ?"
+    },
+    {
+      "answer": "Vamos a jugar. / Voy a nadar.",
+      "hint": "Infinitif après la forme conjuguée de ir.",
+      "id": "5e-espagnol-06-fc-3",
+      "question": "Quelles réponses utilisent bien « voy a / vamos a » ?"
+    },
+    {
+      "answer": "Mañana voy a nadar. / Mañana voy a nadar en la piscina.",
+      "hint": "Mañana + voy a + infinitif nadar.",
+      "id": "5e-espagnol-06-fc-4",
+      "question": "Choisis les traductions correctes de « demain je vais nager »."
+    }
+  ],
   "id": "5e-espagnol-06",
-  "year": "5e",
-  "subject": "espagnol",
-  "title": "L'avenir et les projets en l'espagnol",
   "order": 6,
+  "subject": "espagnol",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Dire ce qu'on va faire » et « Invitations »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Dire ce qu'on va faire",
+      "Unité 2 — Invitations",
+      "« Voy a + infinitif » annonce une intention pour bientôt.",
+      "Mañana et próximo situent l'action dans le futur.",
+      "Infinitif après la forme conjuguée de ir."
+    ],
+    "summary": "Synthèse de Espagnol (5e) sur « L'avenir et les projets en l'espagnol » : Dire ce qu'on va faire et Invitations.",
+    "title": "L'avenir et les projets en l'espagnol"
+  },
+  "title": "L'avenir et les projets en l'espagnol",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Dire ce qu'on va faire",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment un projet proche avec « voy a » ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Voy a + infinitif » annonce une intention pour bientôt.",
+              "id": "q1",
               "options": [
                 "Voy a estudiar esta tarde.",
                 "Ayer fui al cine.",
                 "Voy a llamar a mi amiga.",
                 "Me gusta el fútbol."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases expriment un projet proche avec « voy a » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « demain » en espagnol ?",
+              "correctAnswers": [0],
               "explanation": "« Mañana » signifie demain.",
+              "id": "q2",
               "options": ["mañana", "ayer", "hoy", "ahora"],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « demain » en espagnol ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Voy a practicar deporte » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Voy a » + infinitif = je vais faire.",
+              "id": "q3",
               "options": [
                 "Je vais faire du sport.",
                 "Je fais du sport.",
                 "J'ai fait du sport.",
                 "Je faisais du sport."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a practicar deporte » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle phrase parle du samedi prochain ?",
+              "correctAnswers": [0],
               "explanation": "« El próximo sábado » désigne le samedi qui arrive.",
+              "id": "q4",
               "options": [
                 "El próximo sábado voy al parque.",
                 "El sábado pasado fui al parque.",
                 "Todos los sábados voy al parque.",
                 "Hoy es sábado."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase parle du samedi prochain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Après « voy a », on met :",
+              "correctAnswers": [0],
               "explanation": "L'infinitif suit toujours « ir a » / « voy a ».",
+              "id": "q5",
               "options": [
                 "un infinitif",
                 "un participe passé",
                 "« que » + subjonctif",
                 "un adverbe seul"
               ],
-              "correctAnswers": [0]
+              "question": "Après « voy a », on met :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Traduis : « Mañana voy a leer un libro. »",
+              "correctAnswers": [0],
               "explanation": "Mañana = demain ; voy a leer = je vais lire.",
+              "id": "q6",
               "options": [
                 "Demain je vais lire un livre.",
                 "Hier j'ai lu un livre.",
                 "Je lis un livre.",
                 "Demain je lisais un livre."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Mañana voy a leer un libro. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Esta noche voy a ver la tele » : quand ?",
+              "correctAnswers": [0],
               "explanation": "« Esta noche » = ce soir.",
+              "id": "q7",
               "options": [
                 "Ce soir",
                 "Cette nuit dernière",
                 "Demain matin",
                 "Tous les soirs seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Esta noche voy a ver la tele » : quand ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle forme est correcte ?",
+              "correctAnswers": [0],
               "explanation": "On conjugue « ir » : yo voy a + infinitif.",
+              "id": "q8",
               "options": [
                 "Yo voy a cocinar.",
                 "Yo va a cocinar.",
                 "Yo voy cocinar.",
                 "Yo voy a cocino."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle forme est correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« El próximo lunes » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Próximo » indique le prochain jour de la semaine.",
+              "id": "q9",
               "options": [
                 "Lundi prochain",
                 "Lundi dernier",
                 "Chaque lundi",
                 "Un lundi au hasard"
               ],
-              "correctAnswers": [0]
+              "question": "« El próximo lunes » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour parler de tes projets, tu peux dire :",
+              "correctAnswers": [0],
               "explanation": "« Voy a + infinitif » est la structure de base en 5e.",
+              "id": "q10",
               "options": [
                 "Voy a + infinitif",
                 "Quiero + participe",
                 "Ayer + futur",
                 "Soy + infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "Pour parler de tes projets, tu peux dire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots indiquent un moment futur proche ?",
+              "correctAnswers": [0, 2],
               "explanation": "Mañana et próximo situent l'action dans le futur.",
+              "id": "q1",
               "options": ["mañana", "ayer", "el próximo viernes", "anoche"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots indiquent un moment futur proche ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Tú vas a cantar » : qui parle ?",
+              "correctAnswers": [0],
               "explanation": "« Tú vas » = tu vas (2e personne du singulier).",
+              "id": "q2",
               "options": [
                 "On parle de « tu »",
                 "On parle de « je »",
                 "On parle de « nous »",
                 "On parle de « ils »"
               ],
-              "correctAnswers": [0]
+              "question": "« Tú vas a cantar » : qui parle ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduis : « Nous allons manger des tacos. »",
+              "correctAnswers": [0],
               "explanation": "Nous → nosotros ; allons → vamos a.",
+              "id": "q3",
               "options": [
                 "Nosotros vamos a comer tacos.",
                 "Nosotros comemos tacos.",
                 "Ellos van a comer tacos.",
                 "Vosotros vais a comer tacos."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Nous allons manger des tacos. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Pasado mañana » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Expression courante pour après-demain.",
+              "id": "q4",
               "options": ["Après-demain", "Demain", "Hier", "Ce matin"],
-              "correctAnswers": [0]
+              "question": "« Pasado mañana » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle phrase est au futur proche ?",
+              "correctAnswers": [0],
               "explanation": "« Van a visitar » = ils vont visiter.",
+              "id": "q5",
               "options": [
                 "Ellos van a visitar Madrid.",
                 "Ellos visitaron Madrid.",
                 "Ellos visitan Madrid.",
                 "Ellos visitaban Madrid."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est au futur proche ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Voy a hacer los deberes » : l'action est :",
+              "correctAnswers": [0],
               "explanation": "Projet annoncé, pas encore faite.",
+              "id": "q6",
               "options": [
                 "Prévue pour bientôt",
                 "Terminée hier",
                 "Impossible",
                 "En cours maintenant seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a hacer los deberes » : l'action est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Comment dire « je vais écouter de la musique » ?",
+              "correctAnswers": [0],
               "explanation": "Voy a + infinitif escuchar.",
+              "id": "q7",
               "options": [
                 "Voy a escuchar música.",
                 "Escucho música mañana ayer.",
                 "Voy escuchar música.",
                 "Voy a escucho música."
               ],
-              "correctAnswers": [0]
+              "question": "Comment dire « je vais écouter de la musique » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Esta tarde » correspond à :",
+              "correctAnswers": [0],
               "explanation": "Tarde = après-midi ; esta = cet/cette.",
+              "id": "q8",
               "options": [
                 "Cet après-midi",
                 "Cette nuit",
                 "Le matin",
                 "La semaine dernière"
               ],
-              "correctAnswers": [0]
+              "question": "« Esta tarde » correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Elle dit : « Voy a bailar en la fiesta. » Où ?",
+              "correctAnswers": [0],
               "explanation": "En la fiesta = à la fête.",
+              "id": "q9",
               "options": [
                 "À la fête",
                 "À l'école seulement",
                 "À la maison hier",
                 "Au supermarché"
               ],
-              "correctAnswers": [0]
+              "question": "Elle dit : « Voy a bailar en la fiesta. » Où ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ir a » au présent de « yo » :",
+              "correctAnswers": [0],
               "explanation": "Yo voy = je vais.",
+              "id": "q10",
               "options": ["voy", "vas", "va", "van"],
-              "correctAnswers": [0]
+              "question": "« Ir a » au présent de « yo » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses utilisent bien « voy a / vamos a » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Infinitif après la forme conjuguée de ir.",
+              "id": "q1",
               "options": [
                 "Vamos a jugar.",
                 "Voy a nadar.",
                 "Voy a nadando.",
                 "Va a come."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses utilisent bien « voy a / vamos a » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Mañana no voy a trabajar » : demain il/elle :",
+              "correctAnswers": [0],
               "explanation": "Négation : no + voy a + infinitif.",
+              "id": "q2",
               "options": [
                 "Ne va pas travailler",
                 "Va travailler",
                 "A travaillé",
                 "Travaille toujours"
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana no voy a trabajar » : demain il/elle :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduis : « Le samedi prochain je vais voyager. »",
+              "correctAnswers": [0],
               "explanation": "Próximo sábado + voy a viajar.",
+              "id": "q3",
               "options": [
                 "El próximo sábado voy a viajar.",
                 "El sábado pasado viajo.",
                 "Mañana viajé.",
                 "Voy viajar el sábado."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Le samedi prochain je vais voyager. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ¿Qué vas a hacer mañana? » est :",
+              "correctAnswers": [0],
               "explanation": "Question sur les projets de demain.",
+              "id": "q4",
               "options": [
                 "Qu'est-ce que tu vas faire demain ?",
                 "Qu'as-tu fait hier ?",
                 "Que fais-tu maintenant ?",
                 "Où habites-tu ?"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Qué vas a hacer mañana? » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Réponse logique : « ¿Qué vas a hacer esta tarde? » —",
+              "correctAnswers": [0],
               "explanation": "Répondre avec voy a + activité.",
+              "id": "q5",
               "options": [
                 "Voy a hacer deporte.",
                 "Ayer hice deporte.",
                 "Me llamo Ana.",
                 "Tengo quince años."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse logique : « ¿Qué vas a hacer esta tarde? » —",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ellas van a estudiar » : le sujet est :",
+              "correctAnswers": [0],
               "explanation": "Ellas = elles ; van = vont.",
+              "id": "q6",
               "options": ["Elles", "Ils (masculin)", "Tu", "Nous"],
-              "correctAnswers": [0]
+              "question": "« Ellas van a estudiar » : le sujet est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Próximo » s'accorde avec :",
+              "correctAnswers": [0],
               "explanation": "En espagnol próximo peut précéder le nom de jour.",
+              "id": "q7",
               "options": [
                 "Le jour ou l'événement qui suit",
                 "Toujours le passé",
                 "Seulement « ayer »",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "« Próximo » s'accorde avec :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Voy a comprar un regalo » : corrige l'erreur.",
+              "correctAnswers": [0],
               "explanation": "Infinitif : comprar (pas comprar mal conjugué).",
+              "id": "q8",
               "options": [
                 "Voy a comprar un regalo.",
                 "Voy a compro un regalo.",
                 "Voy comprar un regalo.",
                 "Va a comprar un regalo."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a comprar un regalo » : corrige l'erreur.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Después de clase voy a… » : quand ?",
+              "correctAnswers": [0],
               "explanation": "Después de clase = après les cours.",
+              "id": "q9",
               "options": [
                 "Après les cours",
                 "Avant les cours",
                 "Pendant la nuit dernière",
                 "Jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Después de clase voy a… » : quand ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour « vous allez » (espagnol d'Espagne, vosotros) :",
+              "correctAnswers": [0],
               "explanation": "Vosotros vais a + infinitif.",
+              "id": "q10",
               "options": ["Vais a", "Van a", "Voy a", "Va a"],
-              "correctAnswers": [0]
+              "question": "Pour « vous allez » (espagnol d'Espagne, vosotros) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis les traductions correctes de « demain je vais nager ».",
+              "correctAnswers": [0, 2],
               "explanation": "Mañana + voy a + infinitif nadar.",
+              "id": "q1",
               "options": [
                 "Mañana voy a nadar.",
                 "Mañana nado ayer.",
                 "Mañana voy a nadar en la piscina.",
                 "Ayer voy a nadar."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Choisis les traductions correctes de « demain je vais nager ».",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Usted va a llegar tarde » : ton :",
+              "correctAnswers": [0],
               "explanation": "Usted = vous de politesse.",
+              "id": "q2",
               "options": ["Formel (vous)", "Entre amis (tu)", "Nous", "Ils"],
-              "correctAnswers": [0]
+              "question": "« Usted va a llegar tarde » : ton :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« El domingo próximo » =",
+              "correctAnswers": [0],
               "explanation": "Même idée que el próximo domingo.",
+              "id": "q3",
               "options": [
                 "Dimanche prochain",
                 "Dimanche passé",
                 "Chaque dimanche passé",
                 "Aujourd'hui"
               ],
-              "correctAnswers": [0]
+              "question": "« El domingo próximo » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Négation : « No voy a salir » signifie :",
+              "correctAnswers": [0],
               "explanation": "No + voy a + infinitif.",
+              "id": "q4",
               "options": [
                 "Je ne vais pas sortir.",
                 "Je sors.",
                 "Je suis sorti.",
                 "Sors !"
               ],
-              "correctAnswers": [0]
+              "question": "Négation : « No voy a salir » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Vamos a cenar a las ocho » : heure ?",
+              "correctAnswers": [0],
               "explanation": "A las ocho = à huit heures.",
+              "id": "q5",
               "options": [
                 "À 20 h",
                 "À 8 h du matin seulement",
                 "Hier",
                 "Sans heure"
               ],
-              "correctAnswers": [0]
+              "question": "« Vamos a cenar a las ocho » : heure ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Projet avec un ami : « ___ a montar en bicicleta. »",
+              "correctAnswers": [0],
               "explanation": "Nous → vamos a.",
+              "id": "q6",
               "options": ["Vamos", "Voy", "Va", "Van"],
-              "correctAnswers": [0]
+              "question": "Projet avec un ami : « ___ a montar en bicicleta. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ¿Vas a venir a mi casa? » : réponse positive courte :",
+              "correctAnswers": [0],
               "explanation": "Sí, voy a venir / Sí, voy.",
+              "id": "q7",
               "options": [
                 "Sí, voy a venir.",
                 "No, ayer fui.",
                 "Me llamo Luis.",
                 "Gracias, adiós."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vas a venir a mi casa? » : réponse positive courte :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Hacer la compra » dans une phrase future :",
+              "correctAnswers": [0],
               "explanation": "Voy a hacer la compra.",
+              "id": "q8",
               "options": [
                 "Voy a hacer la compra.",
                 "Voy a hago la compra.",
                 "Hice la compra mañana.",
                 "Voy la compra."
               ],
-              "correctAnswers": [0]
+              "question": "« Hacer la compra » dans une phrase future :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Mañana por la mañana » :",
+              "correctAnswers": [0],
               "explanation": "Demain matin.",
+              "id": "q9",
               "options": [
                 "Demain matin",
                 "Demain soir seulement",
                 "Ce soir",
                 "Hier matin"
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana por la mañana » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le verbe « ir » avec « a » sert à :",
+              "correctAnswers": [0],
               "explanation": "Futur proche = ir a + infinitif.",
+              "id": "q10",
               "options": [
                 "Exprimer le futur proche",
                 "Parler du passé",
                 "Décrire la météo d'hier",
                 "Compter"
               ],
-              "correctAnswers": [0]
+              "question": "Le verbe « ir » avec « a » sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions portent sur les projets ?",
+              "correctAnswers": [0, 2],
               "explanation": "¿Qué vas/van a hacer? = que vas-tu/vont-ils faire.",
+              "id": "q1",
               "options": [
                 "¿Qué vas a hacer mañana?",
                 "¿Dónde vives?",
                 "¿Qué van a hacer el sábado?",
                 "¿Cuántos años tienes?"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles questions portent sur les projets ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Yo ___ a escribir un mensaje. »",
+              "correctAnswers": [0],
               "explanation": "Yo → voy.",
+              "id": "q2",
               "options": ["voy", "vas", "vamos", "van"],
-              "correctAnswers": [0]
+              "question": "« Yo ___ a escribir un mensaje. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduis : « Ils vont regarder un film ce soir. »",
+              "correctAnswers": [0],
               "explanation": "Ellos van a + ver ; esta noche.",
+              "id": "q3",
               "options": [
                 "Esta noche ellos van a ver una película.",
                 "Ayer ellos ven una película.",
                 "Ellos vieron mañana.",
                 "Ellos van ver ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Ils vont regarder un film ce soir. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« El próximo mes » :",
+              "correctAnswers": [0],
               "explanation": "Mois prochain.",
+              "id": "q4",
               "options": [
                 "Le mois prochain",
                 "Le mois dernier",
                 "Cette semaine",
                 "Chaque jour"
               ],
-              "correctAnswers": [0]
+              "question": "« El próximo mes » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Voy a descansar » après une semaine d'école :",
+              "correctAnswers": [0],
               "explanation": "Descansar = se reposer.",
+              "id": "q5",
               "options": [
                 "Je vais me reposer.",
                 "Je cours.",
                 "Je dors hier.",
                 "Je mange maintenant seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a descansar » après une semaine d'école :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ¿Vais a ir al cine? » (vosotros) :",
+              "correctAnswers": [0],
               "explanation": "Question : allez-vous au ciné ?",
+              "id": "q6",
               "options": [
                 "Allez-vous aller au ciné ?",
                 "Es-tu au ciné ?",
                 "Sont-ils au ciné hier ?",
                 "Où est le ciné ?"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vais a ir al cine? » (vosotros) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ordre des mots habituel :",
+              "correctAnswers": [0],
               "explanation": "Sujet + ir conjugué + a + infinitif.",
+              "id": "q7",
               "options": [
                 "Mañana voy a estudiar.",
                 "Voy estudiar a mañana.",
                 "A estudiar voy mañana voy.",
                 "Estudiar voy a mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Ordre des mots habituel :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Visitar a mis abuelos » : phrase future :",
+              "correctAnswers": [0],
               "explanation": "Voy a visitar a mis abuelos.",
+              "id": "q8",
               "options": [
                 "Voy a visitar a mis abuelos.",
                 "Visito ayer a mis abuelos.",
                 "Voy visitar mis abuelos.",
                 "Voy a visito abuelos."
               ],
-              "correctAnswers": [0]
+              "question": "« Visitar a mis abuelos » : phrase future :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Practicar español » demain :",
+              "correctAnswers": [0],
               "explanation": "Mañana voy a practicar español.",
+              "id": "q9",
               "options": [
                 "Mañana voy a practicar español.",
                 "Practico español ayer.",
                 "Voy practicar español ayer.",
                 "Mañana practiqué."
               ],
-              "correctAnswers": [0]
+              "question": "« Practicar español » demain :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Van a + infinitif » avec sujet « mis amigos » :",
+              "correctAnswers": [0],
               "explanation": "Mis amigos = ils → van.",
+              "id": "q10",
               "options": [
                 "Mis amigos van a venir.",
                 "Mis amigos voy a venir.",
                 "Mis amigos va a venir.",
                 "Mis amigos vamos a venir."
               ],
-              "correctAnswers": [0]
+              "question": "« Van a + infinitif » avec sujet « mis amigos » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Repère les expressions de temps futur.",
+              "correctAnswers": [0, 2],
               "explanation": "Mañana, esta tarde, próximo indiquent l'avenir.",
+              "id": "q1",
               "options": [
                 "esta tarde",
                 "anoche",
                 "el próximo jueves",
                 "el año pasado"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Repère les expressions de temps futur.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« No vamos a perder el autobús » :",
+              "correctAnswers": [0],
               "explanation": "Nous ne allons pas manquer le bus.",
+              "id": "q2",
               "options": [
                 "Nous ne allons pas rater le bus.",
                 "Nous ratons le bus hier.",
                 "Le bus est petit.",
                 "Perdre = trouver"
               ],
-              "correctAnswers": [0]
+              "question": "« No vamos a perder el autobús » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« ¿Qué va a hacer Pablo? » : réponse :",
+              "correctAnswers": [0],
               "explanation": "Réponse avec va a + infinitif.",
+              "id": "q3",
               "options": [
                 "Va a jugar al baloncesto.",
                 "Hace frío.",
                 "Es alto.",
                 "Vive en París."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Qué va a hacer Pablo? » : réponse :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Salir con amigos » :",
+              "correctAnswers": [0],
               "explanation": "Voy a salir con amigos.",
+              "id": "q4",
               "options": [
                 "Voy a salir con amigos.",
                 "Salgo ayer con amigos.",
                 "Voy salir amigos.",
                 "Voy a salgo amigos."
               ],
-              "correctAnswers": [0]
+              "question": "« Salir con amigos » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Mañana es lunes » + projet :",
+              "correctAnswers": [0],
               "explanation": "On peut enchaîner avec voy a + activité scolaire.",
+              "id": "q5",
               "options": [
                 "Mañana voy a ir al instituto.",
                 "Mañana fui al instituto.",
                 "Ayer es lunes.",
                 "Mañana soy lunes."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana es lunes » + projet :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Tú ___ a ayudar en casa. »",
+              "correctAnswers": [0],
               "explanation": "Tú → vas.",
+              "id": "q6",
               "options": ["vas", "voy", "va", "van"],
-              "correctAnswers": [0]
+              "question": "« Tú ___ a ayudar en casa. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Traduis : « Après-demain nous allons nager. »",
+              "correctAnswers": [0],
               "explanation": "Pasado mañana + vamos a nadar.",
+              "id": "q7",
               "options": [
                 "Pasado mañana vamos a nadar.",
                 "Mañana nadamos ayer.",
                 "Vamos nadar pasado.",
                 "Pasado mañana nadamos ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Après-demain nous allons nager. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« El fin de semana próximo » :",
+              "correctAnswers": [0],
               "explanation": "Week-end prochain.",
+              "id": "q8",
               "options": [
                 "Le week-end prochain",
                 "Le week-end dernier",
                 "En classe",
                 "À midi aujourd'hui"
               ],
-              "correctAnswers": [0]
+              "question": "« El fin de semana próximo » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Deux activités : « Voy a ___ y ___ . »",
+              "correctAnswers": [0],
               "explanation": "Deux infinitifs : estudiar y descansar.",
+              "id": "q9",
               "options": [
                 "estudiar … descansar",
                 "estudio … descanso",
                 "estudiando … descansando",
                 "estudié … descansé"
               ],
-              "correctAnswers": [0]
+              "question": "Deux activités : « Voy a ___ y ___ . »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour dire « bientôt » simplement en 5e, on peut dire :",
+              "correctAnswers": [0],
               "explanation": "Mañana ou esta tarde selon le contexte.",
+              "id": "q10",
               "options": [
                 "mañana / esta tarde",
                 "ayer",
                 "nunca",
                 "siempre ayer"
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire « bientôt » simplement en 5e, on peut dire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont grammaticalement correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Forme conjuguée + a + infinitif.",
+              "id": "q1",
               "options": [
                 "Ella va a cocinar.",
                 "Ella va a cocina.",
                 "Nosotros vamos a viajar.",
                 "Nosotros vamos viajar."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases sont grammaticalement correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Vas a estar en casa? » : sens ?",
+              "correctAnswers": [0],
               "explanation": "Futur proche avec estar.",
+              "id": "q2",
               "options": [
                 "Tu vas être à la maison ?",
                 "Tu es à la maison hier ?",
                 "Tu habites où ?",
                 "Tu as faim ?"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vas a estar en casa? » : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Limpiar mi habitación » demain :",
+              "correctAnswers": [0],
               "explanation": "Mañana voy a limpiar mi habitación.",
+              "id": "q3",
               "options": [
                 "Mañana voy a limpiar mi habitación.",
                 "Limpié mañana.",
                 "Voy limpiar ayer.",
                 "Mañana limpio ayer."
               ],
-              "correctAnswers": [0]
+              "question": "« Limpiar mi habitación » demain :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ir » à la 3e personne du singulier :",
+              "correctAnswers": [0],
               "explanation": "Él/ella/usted → va.",
+              "id": "q4",
               "options": ["va", "voy", "vas", "vamos"],
-              "correctAnswers": [0]
+              "question": "« Ir » à la 3e personne du singulier :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« El próximo verano » : projet typique :",
+              "correctAnswers": [0],
               "explanation": "Voy a ir a la playa / de vacaciones.",
+              "id": "q5",
               "options": [
                 "Voy a ir de vacaciones.",
                 "Fui de vacaciones ayer.",
                 "Soy vacaciones.",
                 "Vacaciones ayer mañana."
               ],
-              "correctAnswers": [0]
+              "question": "« El próximo verano » : projet typique :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Question : « ¿Qué ___ a hacer tú esta noche? »",
+              "correctAnswers": [0],
               "explanation": "Tú vas a hacer (vas après qué en question courante).",
+              "id": "q6",
               "options": ["vas", "voy", "van", "va"],
-              "correctAnswers": [0]
+              "question": "Question : « ¿Qué ___ a hacer tú esta noche? »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Aprender una canción » :",
+              "correctAnswers": [0],
               "explanation": "Voy a aprender una canción.",
+              "id": "q7",
               "options": [
                 "Voy a aprender una canción.",
                 "Aprendo ayer una canción.",
                 "Voy aprender canción.",
                 "Voy a aprendo."
               ],
-              "correctAnswers": [0]
+              "question": "« Aprender una canción » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Mañana tengo examen » + étude :",
+              "correctAnswers": [0],
               "explanation": "Voy a estudiar esta noche.",
+              "id": "q8",
               "options": [
                 "Esta noche voy a estudiar.",
                 "Estudié mañana ayer.",
                 "No estudio nunca.",
                 "Ayer voy a estudiar."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana tengo examen » + étude :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ellos no van a ___ fútbol. »",
+              "correctAnswers": [0],
               "explanation": "Infinitif jugar.",
+              "id": "q9",
               "options": ["jugar", "juego", "jugando", "jugaron"],
-              "correctAnswers": [0]
+              "question": "« Ellos no van a ___ fútbol. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Synonyme de projet immédiat en 5e :",
+              "correctAnswers": [0],
               "explanation": "Ir a + infinitif remplace un futur simple à ce niveau.",
+              "id": "q10",
               "options": [
                 "Ir a + infinitif",
                 "Ser + adjectif passé",
                 "Tener + participe",
                 "Hace + nom"
               ],
-              "correctAnswers": [0]
+              "question": "Synonyme de projet immédiat en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Traductions correctes de « nous allons manger ».",
+              "correctAnswers": [0, 2],
               "explanation": "Nosotros vamos a comer.",
+              "id": "q1",
               "options": [
                 "Nosotros vamos a comer.",
                 "Nosotros vamos comer.",
                 "Vamos a comer.",
                 "Ellos vamos a comer."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Traductions correctes de « nous allons manger ».",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Adónde vas a ir mañana? » :",
+              "correctAnswers": [0],
               "explanation": "Où vas-tu aller demain ?",
+              "id": "q2",
               "options": [
                 "Où vas-tu aller demain ?",
                 "D'où viens-tu ?",
                 "Quelle heure est-il ?",
                 "Comment t'appelles-tu ?"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Adónde vas a ir mañana? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse : « Voy a ir al parque. »",
+              "correctAnswers": [0],
               "explanation": "Projet d'aller au parc.",
+              "id": "q3",
               "options": [
                 "Je vais aller au parc.",
                 "Je suis au parc hier.",
                 "Le parc est grand.",
                 "J'aime le parc."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse : « Voy a ir al parque. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Esta semana voy a… » :",
+              "correctAnswers": [0],
               "explanation": "Cette semaine je vais…",
+              "id": "q4",
               "options": [
                 "Cette semaine je vais…",
                 "La semaine dernière",
                 "Jamais",
                 "Hier seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Esta semana voy a… » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Pasear al perro » :",
+              "correctAnswers": [0],
               "explanation": "Voy a pasear al perro.",
+              "id": "q5",
               "options": [
                 "Voy a pasear al perro.",
                 "Paseo ayer al perro mañana.",
                 "Voy pasear perro.",
                 "Voy a paseo perro."
               ],
-              "correctAnswers": [0]
+              "question": "« Pasear al perro » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ustedes van a ___ la tarea. »",
+              "correctAnswers": [0],
               "explanation": "Infinitif hacer.",
+              "id": "q6",
               "options": ["hacer", "hace", "haciendo", "hizo"],
-              "correctAnswers": [0]
+              "question": "« Ustedes van a ___ la tarea. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« El martes próximo » =",
+              "correctAnswers": [0],
               "explanation": "Mardi prochain.",
+              "id": "q7",
               "options": [
                 "Mardi prochain",
                 "Mardi passé",
                 "Mercredi",
                 "Tous les mardis passés"
               ],
-              "correctAnswers": [0]
+              "question": "« El martes próximo » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase négative : « No ___ a mentir. » (yo)",
+              "correctAnswers": [0],
               "explanation": "No voy a mentir.",
+              "id": "q8",
               "options": ["voy", "vas", "va", "vamos"],
-              "correctAnswers": [0]
+              "question": "Phrase négative : « No ___ a mentir. » (yo)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ¿Van a llegar puntualmente? » : sujet probable :",
+              "correctAnswers": [0],
               "explanation": "Van = ils/elles/vous (Latam).",
+              "id": "q9",
               "options": [
                 "Ils/elles (ou vous)",
                 "Je seulement",
                 "Tu seulement",
                 "Nous → voy"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Van a llegar puntualmente? » : sujet probable :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour résumer u1 : on utilise surtout",
+              "correctAnswers": [0],
               "explanation": "Voy a, mañana, próximo pour les projets.",
+              "id": "q10",
               "options": [
                 "voy a + infinitif et marqueurs de temps futurs",
                 "le passé composé espagnol",
                 "le conditionnel",
                 "ser + infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "Pour résumer u1 : on utilise surtout",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels infinitifs complètent « Mañana voy a » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Après voy a, infinitif seulement.",
+              "id": "q1",
               "options": ["dormir", "duermo", "trabajar", "trabajo"],
-              "correctAnswers": [0, 2]
+              "question": "Quels infinitifs complètent « Mañana voy a » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Organizar mi mochila » :",
+              "correctAnswers": [0],
               "explanation": "Voy a organizar mi mochila.",
+              "id": "q2",
               "options": [
                 "Voy a organizar mi mochila.",
                 "Organicé mañana.",
                 "Voy organizar mochila.",
                 "Organizo voy a."
               ],
-              "correctAnswers": [0]
+              "question": "« Organizar mi mochila » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« ¿Qué vais a hacer vosotros? » : réponse :",
+              "correctAnswers": [0],
               "explanation": "Vamos a + activité.",
+              "id": "q3",
               "options": [
                 "Vamos a jugar en el patio.",
                 "Vivo en Madrid.",
                 "Tengo un gato.",
                 "Hace sol."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Qué vais a hacer vosotros? » : réponse :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Mañana por la tarde » :",
+              "correctAnswers": [0],
               "explanation": "Demain après-midi.",
+              "id": "q4",
               "options": [
                 "Demain après-midi",
                 "Demain matin seulement",
                 "Ce matin",
                 "Hier soir"
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana por la tarde » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ella ___ a pintar un cuadro. »",
+              "correctAnswers": [0],
               "explanation": "Ella → va.",
+              "id": "q5",
               "options": ["va", "voy", "vas", "van"],
-              "correctAnswers": [0]
+              "question": "« Ella ___ a pintar un cuadro. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Traduis : « Je ne vais pas sortir demain. »",
+              "correctAnswers": [0],
               "explanation": "Mañana no voy a salir.",
+              "id": "q6",
               "options": [
                 "Mañana no voy a salir.",
                 "Mañana voy a salir.",
                 "No salgo ayer.",
                 "Mañana salí."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Je ne vais pas sortir demain. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« El próximo miércoles tenemos fiesta » + projet :",
+              "correctAnswers": [0],
               "explanation": "Voy a bailar / ir a la fiesta.",
+              "id": "q7",
               "options": [
                 "Voy a ir a la fiesta.",
                 "Fui a la fiesta el miércoles pasado.",
                 "La fiesta es ayer.",
                 "Soy fiesta."
               ],
-              "correctAnswers": [0]
+              "question": "« El próximo miércoles tenemos fiesta » + projet :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Enviar un correo » :",
+              "correctAnswers": [0],
               "explanation": "Voy a enviar un correo.",
+              "id": "q8",
               "options": [
                 "Voy a enviar un correo.",
                 "Envío correo ayer mañana.",
                 "Voy enviar correo.",
                 "Voy a envío."
               ],
-              "correctAnswers": [0]
+              "question": "« Enviar un correo » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ¿Tú también vas a venir? » :",
+              "correctAnswers": [0],
               "explanation": "Tu viens aussi ?",
+              "id": "q9",
               "options": [
                 "Tu viens aussi ?",
                 "Tu es venu hier ?",
                 "Tu habites ici ?",
                 "Tu as quel âge ?"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Tú también vas a venir? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueur « próximo » se place souvent :",
+              "correctAnswers": [0],
               "explanation": "Avant ou après le jour : el próximo sábado.",
+              "id": "q10",
               "options": [
                 "Avec le jour de la semaine",
                 "Seulement avec ayer",
                 "Sans nom de jour",
                 "Avec « soy »"
               ],
-              "correctAnswers": [0]
+              "question": "Marqueur « próximo » se place souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases qui décrivent un plan pour le week-end prochain.",
+              "correctAnswers": [0, 2],
               "explanation": "Próximo fin de semana + ir a / voy a.",
+              "id": "q1",
               "options": [
                 "El próximo fin de semana voy a descansar.",
                 "El fin de semana pasado descansé.",
                 "El próximo sábado vamos a ver a la familia.",
                 "Ayer voy al cine."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Phrases qui décrivent un plan pour le week-end prochain.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Bilan : « ir a » en espagnol =",
+              "correctAnswers": [0],
               "explanation": "Structure du futur proche.",
+              "id": "q2",
               "options": [
                 "aller + infinitif (futur proche)",
                 "avoir + participe",
                 "être + adjectif",
                 "faire + nom seul"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « ir a » en espagnol =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dialogue : « —¿Qué vas a hacer? —___ a tocar la guitarra. »",
+              "correctAnswers": [0],
               "explanation": "Voy a tocar.",
+              "id": "q3",
               "options": ["Voy", "Vas", "Va", "Van"],
-              "correctAnswers": [0]
+              "question": "Dialogue : « —¿Qué vas a hacer? —___ a tocar la guitarra. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Mañana llueve » + projet avec amis :",
+              "correctAnswers": [0],
               "explanation": "Voy a quedarme en casa / jugar dentro.",
+              "id": "q4",
               "options": [
                 "Voy a quedarme en casa con un juego.",
                 "Fui a la playa mañana.",
                 "Llovió ayer mañana.",
                 "No hay verbo."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana llueve » + projet avec amis :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Todos vamos a ___ el proyecto. »",
+              "correctAnswers": [0],
               "explanation": "Infinitif terminar o hacer.",
+              "id": "q5",
               "options": ["terminar", "terminamos", "terminé", "terminando"],
-              "correctAnswers": [0]
+              "question": "« Todos vamos a ___ el proyecto. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« El próximo año » : phrase simple 5e :",
+              "correctAnswers": [0],
               "explanation": "Voy a aprender más español.",
+              "id": "q6",
               "options": [
                 "El próximo año voy a aprender más español.",
                 "El año pasado aprendo mañana.",
                 "Próximo año soy.",
                 "Aprendí próximo año."
               ],
-              "correctAnswers": [0]
+              "question": "« El próximo año » : phrase simple 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Erreur à éviter :",
+              "correctAnswers": [0],
               "explanation": "Ne pas conjuguer l'infinitif après « a ».",
+              "id": "q7",
               "options": [
                 "*Voy a como* (faux)",
                 "Voy a comer (vrai)",
                 "Mañana voy a estudiar (vrai)",
                 "No voy a salir (vrai)"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur à éviter :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« ¿Vas a llamarme esta noche? » : réponse :",
+              "correctAnswers": [0],
               "explanation": "Sí, voy a llamarte.",
+              "id": "q8",
               "options": [
                 "Sí, voy a llamarte.",
                 "No, ayer te llamé.",
                 "Me llamo Ana.",
                 "Adiós."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vas a llamarme esta noche? » : réponse :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Projet scolaire : « Después de las clases voy a… »",
+              "correctAnswers": [0],
               "explanation": "Irer à bibliothèque, sport, etc.",
+              "id": "q9",
               "options": [
                 "… ir a la biblioteca.",
                 "… fui ayer siempre.",
                 "… soy biblioteca.",
                 "… hace frío."
               ],
-              "correctAnswers": [0]
+              "question": "Projet scolaire : « Después de las clases voy a… »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mot-clé u1 le plus fréquent pour « demain » :",
+              "correctAnswers": [0],
               "explanation": "Mañana.",
+              "id": "q10",
               "options": ["mañana", "ayer", "tarde", "nunca"],
-              "correctAnswers": [0]
+              "question": "Mot-clé u1 le plus fréquent pour « demain » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Dire ce qu'on va faire"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Invitations",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont des invitations ?",
+              "correctAnswers": [0, 2],
               "explanation": "¿Quieres? et ¿Vamos? proposent une activité.",
+              "id": "q1",
               "options": [
                 "¿Quieres venir a mi casa?",
                 "¿Cuántos años tienes?",
                 "¿Vamos al cine?",
                 "No me gusta nada."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases sont des invitations ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Quieres? » sert à :",
+              "correctAnswers": [0],
               "explanation": "Demander si la personne veut faire quelque chose.",
+              "id": "q2",
               "options": [
                 "Inviter / proposer",
                 "Dire l'heure",
                 "Se présenter",
                 "Parler du passé"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres? » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduis : « Tu veux aller au parc ? »",
+              "correctAnswers": [0],
               "explanation": "¿Quieres ir al parque?",
+              "id": "q3",
               "options": [
                 "¿Quieres ir al parque?",
                 "¿Vas al parque ayer?",
                 "Quiero parque.",
                 "Voy al parque solo."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Tu veux aller au parc ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ¿Vamos a la fiesta? » signifie :",
+              "correctAnswers": [0],
               "explanation": "Vamos = allons ; proposition inclusive.",
+              "id": "q4",
               "options": [
                 "On va à la fête ?",
                 "Je vais seul.",
                 "Ils sont à la fête hier.",
                 "La fête est nulle."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a la fiesta? » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Réponse positive à une invitation :",
+              "correctAnswers": [0],
               "explanation": "¡Claro! / Sí, me encanta / Vale.",
+              "id": "q5",
               "options": [
                 "¡Claro, vamos!",
                 "No gracias, no puedo.",
                 "Me llamo Pedro.",
                 "Hace frío."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse positive à une invitation :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Refuser poliment :",
+              "correctAnswers": [0],
               "explanation": "Lo siento, no puedo.",
+              "id": "q6",
               "options": [
                 "Lo siento, no puedo.",
                 "Sí, claro.",
                 "Vamos ya.",
                 "Quiero mucho."
               ],
-              "correctAnswers": [0]
+              "question": "Refuser poliment :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ¿Quieres tomar un helado? » : activité ?",
+              "correctAnswers": [0],
               "explanation": "Helado = glace.",
+              "id": "q7",
               "options": [
                 "Manger une glace",
                 "Jouer au foot",
                 "Dormir",
                 "Lire un manuel"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres tomar un helado? » : activité ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Vamos » sans « a » peut introduire :",
+              "correctAnswers": [0],
               "explanation": "¡Vamos! = allez / on y va.",
+              "id": "q8",
               "options": [
                 "Une incitation « on y va »",
                 "Une question sur l'âge",
                 "Le passé",
                 "Une negación seule"
               ],
-              "correctAnswers": [0]
+              "question": "« Vamos » sans « a » peut introduire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ¿Quieres jugar conmigo? » : conmigo =",
+              "correctAnswers": [0],
               "explanation": "Con + mí = avec moi.",
+              "id": "q9",
               "options": [
                 "Avec moi",
                 "Sans moi",
                 "Contre moi hier",
                 "Chez toi"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres jugar conmigo? » : conmigo =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Invitation avec jour : « ¿Quieres venir el próximo sábado? »",
+              "correctAnswers": [0],
               "explanation": "Samedi prochain.",
+              "id": "q10",
               "options": [
                 "Tu veux venir samedi prochain ?",
                 "Tu es venu samedi dernier ?",
                 "Samedi il pleut toujours.",
                 "Je déteste samedi."
               ],
-              "correctAnswers": [0]
+              "question": "Invitation avec jour : « ¿Quieres venir el próximo sábado? »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réponses qui acceptent une invitation.",
+              "correctAnswers": [0, 1],
               "explanation": "Sí / Vale / ¡Genial! = oui.",
+              "id": "q1",
               "options": [
                 "¡Vale!",
                 "Sí, me apetece.",
                 "No, gracias.",
                 "Lo siento, estoy ocupado/a."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Réponses qui acceptent une invitation.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Vamos a tomar un refresco? » :",
+              "correctAnswers": [0],
               "explanation": "Proposer un soda/boisson.",
+              "id": "q2",
               "options": [
                 "On va prendre un soda ?",
                 "On a bu hier seulement",
                 "Je n'aime pas les gens",
                 "Quelle heure est-il passé ?"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a tomar un refresco? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Quiero » vs « ¿Quieres? » :",
+              "correctAnswers": [0],
               "explanation": "Quiero = je veux ; ¿Quieres? = tu veux ?",
+              "id": "q3",
               "options": [
                 "¿Quieres? invite ; Quiero exprime mon envie",
                 "Les deux sont identiques",
                 "Quiero est une question",
                 "¿Quieres? est passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Quiero » vs « ¿Quieres? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Traduis : « On va au ciné ce soir ? »",
+              "correctAnswers": [0],
               "explanation": "¿Vamos al cine esta noche?",
+              "id": "q4",
               "options": [
                 "¿Vamos al cine esta noche?",
                 "¿Quieres cine ayer?",
                 "Vamos al cine pasado.",
                 "Cine no vamos."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « On va au ciné ce soir ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Me encantaría » dans une réponse :",
+              "correctAnswers": [0],
               "explanation": "Expression d'enthousiasme pour accepter.",
+              "id": "q5",
               "options": [
                 "J'adorerais (oui !)",
                 "Je refuse",
                 "Je suis triste hier",
                 "Je m'appelle"
               ],
-              "correctAnswers": [0]
+              "question": "« Me encantaría » dans une réponse :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ¿Quieres venir a merendar? » :",
+              "correctAnswers": [0],
               "explanation": "Merendar = goûter.",
+              "id": "q6",
               "options": [
                 "Tu veux venir goûter ?",
                 "Tu veux dormir ?",
                 "Tu viens hier ?",
                 "Merendar = déjeuner midi"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres venir a merendar? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Proposer : « ___ al parque esta tarde. »",
+              "correctAnswers": [0],
               "explanation": "Vamos al parque.",
+              "id": "q7",
               "options": ["Vamos", "Voy", "Va", "Quiero"],
-              "correctAnswers": [0]
+              "question": "Proposer : « ___ al parque esta tarde. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« No puedo » explique :",
+              "correctAnswers": [0],
               "explanation": "Refus avec raison (je ne peux pas).",
+              "id": "q8",
               "options": [
                 "Un refus",
                 "Une acceptation",
                 "Une présentation",
                 "Une date de naissance"
               ],
-              "correctAnswers": [0]
+              "question": "« No puedo » explique :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ¿Quieres bailar? » : réponse négative polie :",
+              "correctAnswers": [0],
               "explanation": "Gracias, pero no.",
+              "id": "q9",
               "options": [
                 "Gracias, pero no.",
                 "Sí, vamos ya.",
                 "Bailo ayer.",
                 "Bailo mañana solo."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres bailar? » : réponse négative polie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Vamos a + infinitif » dans une invitation :",
+              "correctAnswers": [0],
               "explanation": "¿Vamos a jugar? = on va jouer ?",
+              "id": "q10",
               "options": [
                 "¿Vamos a jugar?",
                 "Vamos jugar ayer.",
                 "Vamos a juego.",
                 "No vamos nunca"
               ],
-              "correctAnswers": [0]
+              "question": "« Vamos a + infinitif » dans une invitation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formules pour inviter un ami.",
+              "correctAnswers": [0, 1],
               "explanation": "¿Quieres…? et ¿Vamos…? sont courantes en 5e.",
+              "id": "q1",
               "options": [
                 "¿Quieres salir?",
                 "¿Vamos a la piscina?",
                 "Tengo diez años.",
                 "Mi color favorito es azul."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Formules pour inviter un ami.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Te apetece ir de compras? » (synonyme de envie) :",
+              "correctAnswers": [0],
               "explanation": "Apetecer = avoir envie (Espagne).",
+              "id": "q2",
               "options": [
                 "Tu as envie d'aller shopping ?",
                 "Tu es allé shopping hier seulement",
                 "Shopping es malo.",
                 "Compro ayer."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Te apetece ir de compras? » (synonyme de envie) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Accepter et proposer l'heure : « Sí, ___ a las cinco. »",
+              "correctAnswers": [0],
               "explanation": "Vamos a las cinco.",
+              "id": "q3",
               "options": ["vamos", "voy", "va", "quieres"],
-              "correctAnswers": [0]
+              "question": "Accepter et proposer l'heure : « Sí, ___ a las cinco. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ¿Quieres venir con nosotros? » : con nosotros =",
+              "correctAnswers": [0],
               "explanation": "Avec nous.",
+              "id": "q4",
               "options": ["Avec nous", "Sans nous", "Chez eux", "Hier"],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres venir con nosotros? » : con nosotros =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Invitation refusée + alternative :",
+              "correctAnswers": [0],
               "explanation": "No puedo hoy, pero mañana sí.",
+              "id": "q5",
               "options": [
                 "No puedo hoy, pero mañana sí.",
                 "Sí, siempre.",
                 "No hablo.",
                 "Adiós sin razón."
               ],
-              "correctAnswers": [0]
+              "question": "Invitation refusée + alternative :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ¿Vamos a escuchar música? » :",
+              "correctAnswers": [0],
               "explanation": "Proposition d'écouter de la musique.",
+              "id": "q6",
               "options": [
                 "On écoute de la musique ?",
                 "On a écouté hier seulement",
                 "Musique es mala.",
                 "Escucho solo ayer."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a escuchar música? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Quieres » sans accent =",
+              "correctAnswers": [0],
               "explanation": "Impératif/archaïque ; question = ¿quieres?",
+              "id": "q7",
               "options": [
                 "Forme impérative vieille ; en question : ¿quieres?",
                 "Toujours « je veux »",
                 "Passé composé",
                 "Nom propre"
               ],
-              "correctAnswers": [0]
+              "question": "« Quieres » sans accent =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Réponse : « ¡Buena idea! ___ . »",
+              "correctAnswers": [0],
               "explanation": "¡Vamos! ou Vamos.",
+              "id": "q8",
               "options": [
                 "¡Vamos!",
                 "No puedo siempre.",
                 "Ayer fui.",
                 "Me llamo."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse : « ¡Buena idea! ___ . »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ¿Quieres ver una serie conmigo? » :",
+              "correctAnswers": [0],
               "explanation": "Regarder une série ensemble.",
+              "id": "q9",
               "options": [
                 "Tu veux regarder une série avec moi ?",
                 "Tu as regardé hier seul",
                 "Série es aburrida siempre.",
                 "Veo ayer mañana."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres ver una serie conmigo? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Ton amical pour accepter :",
+              "correctAnswers": [0],
               "explanation": "¡Genial! / ¡Perfecto!",
+              "id": "q10",
               "options": [
                 "¡Genial!",
                 "Lo siento mucho.",
                 "No me gusta.",
                 "Chau forever."
               ],
-              "correctAnswers": [0]
+              "question": "Ton amical pour accepter :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Invitations avec « vamos ».",
+              "correctAnswers": [0, 1],
               "explanation": "Vamos + lieu ou vamos a + infinitif.",
+              "id": "q1",
               "options": [
                 "¿Vamos al centro?",
                 "¿Vamos a cenar juntos?",
                 "¿Dónde está el baño?",
                 "Soy de Francia."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Invitations avec « vamos ».",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Quieres ir a la biblioteca? » : lieu ?",
+              "correctAnswers": [0],
               "explanation": "Biblioteca = bibliothèque.",
+              "id": "q2",
               "options": [
                 "Bibliothèque",
                 "Piscine",
                 "Stade seulement",
                 "Aéroport"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres ir a la biblioteca? » : lieu ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Refus + excuse : « Tengo que estudiar » :",
+              "correctAnswers": [0],
               "explanation": "Je dois étudier.",
+              "id": "q3",
               "options": [
                 "Je dois étudier (excuse)",
                 "J'étudie demain obligatoirement toujours",
                 "J'aime étudier seulement",
                 "Étudier es fiesta"
               ],
-              "correctAnswers": [0]
+              "question": "Refus + excuse : « Tengo que estudiar » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ¿Vamos a montar en patinete? » :",
+              "correctAnswers": [0],
               "explanation": "Faire du skate/trottinette.",
+              "id": "q4",
               "options": [
                 "On fait du skate/trottinette ?",
                 "On monte une montagne hier",
                 "Patinete = voiture",
                 "No vamos nunca"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a montar en patinete? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Question : « ___ jugar al voleibol? »",
+              "correctAnswers": [0],
               "explanation": "¿Quieres jugar…?",
+              "id": "q5",
               "options": ["¿Quieres", "¿Quiero", "Quiero", "¿Voy"],
-              "correctAnswers": [0]
+              "question": "Question : « ___ jugar al voleibol? »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Mañana ¿quieres venir? » :",
+              "correctAnswers": [0],
               "explanation": "Invitation pour demain.",
+              "id": "q6",
               "options": [
                 "Tu veux venir demain ?",
                 "Tu es venu demain passé",
                 "Demain es ayer",
                 "Quiero mañana solo yo"
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana ¿quieres venir? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Accepter : « Sí, ___ encantada. » (fille)",
+              "correctAnswers": [0],
               "explanation": "Me encanta / encantada.",
+              "id": "q7",
               "options": [
                 "me encanta",
                 "no puedo",
                 "lo siento",
                 "tengo frío solo"
               ],
-              "correctAnswers": [0]
+              "question": "Accepter : « Sí, ___ encantada. » (fille)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Vamos » + « a » + infinitif : sens ?",
+              "correctAnswers": [0],
               "explanation": "Allons + verbe.",
+              "id": "q8",
               "options": [
                 "Allons faire…",
                 "Je fais seul hier",
                 "Ils vont seulement",
                 "Passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Vamos » + « a » + infinitif : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ¿Quieres venir a mi cumpleaños? » :",
+              "correctAnswers": [0],
               "explanation": "Invitation anniversaire.",
+              "id": "q9",
               "options": [
                 "Tu viens à mon anniversaire ?",
                 "Mon anniversaire est hier",
                 "Cumpleaños = école",
                 "No quiero nada."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres venir a mi cumpleaños? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Réponse neutre polie (pas sûr) :",
+              "correctAnswers": [0],
               "explanation": "Tal vez / Lo miro y te digo.",
+              "id": "q10",
               "options": [
                 "Tal vez, te digo luego.",
                 "¡Claro que sí!",
                 "No hablo español.",
                 "Vamos ya sin pensar."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse neutre polie (pas sûr) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases pour refuser poliment.",
+              "correctAnswers": [0, 1],
               "explanation": "Lo siento / No puedo / Gracias, pero no.",
+              "id": "q1",
               "options": [
                 "Lo siento, estoy cansado/a.",
                 "No puedo, tengo clase.",
                 "¡Vamos ya!",
                 "Sí, me apetece mucho."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrases pour refuser poliment.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Vamos a hacer un picnic? » :",
+              "correctAnswers": [0],
               "explanation": "Pique-nique.",
+              "id": "q2",
               "options": [
                 "On fait un pique-nique ?",
                 "Picnic es ayer",
                 "Hacer es nombre",
                 "No comemos nunca."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a hacer un picnic? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduis : « Veux-tu venir chez moi ? »",
+              "correctAnswers": [0],
               "explanation": "¿Quieres venir a mi casa?",
+              "id": "q3",
               "options": [
                 "¿Quieres venir a mi casa?",
                 "¿Vas a mi casa ayer?",
                 "Quiero tu casa.",
                 "Vengo solo."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Veux-tu venir chez moi ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« El próximo sábado ¿vamos a la playa? »",
+              "correctAnswers": [0],
               "explanation": "Samedi prochain à la plage.",
+              "id": "q4",
               "options": [
                 "Samedi prochain on va à la plage ?",
                 "Plage hier",
                 "Sábado pasado vamos mañana",
                 "Playa es montaña"
               ],
-              "correctAnswers": [0]
+              "question": "« El próximo sábado ¿vamos a la playa? »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ¿Quieres? » + infinitif : exemple correct",
+              "correctAnswers": [0],
               "explanation": "¿Quieres cantar?",
+              "id": "q5",
               "options": [
                 "¿Quieres cantar?",
                 "¿Quieres canto?",
                 "¿Quieres cantando?",
                 "Quieres cantar sin ¿"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres? » + infinitif : exemple correct",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Accepter et demander l'heure : « Sí, ¿a qué hora? »",
+              "correctAnswers": [0],
               "explanation": "À quelle heure ?",
+              "id": "q6",
               "options": [
                 "Oui, à quelle heure ?",
                 "Oui, sans heure jamais",
                 "Non",
                 "Je m'appelle"
               ],
-              "correctAnswers": [0]
+              "question": "Accepter et demander l'heure : « Sí, ¿a qué hora? »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ¡Vamos al partido! » :",
+              "correctAnswers": [0],
               "explanation": "Allons au match.",
+              "id": "q7",
               "options": [
                 "Allons au match !",
                 "Le match est passé seulement",
                 "Partido = fête",
                 "No vamos"
               ],
-              "correctAnswers": [0]
+              "question": "« ¡Vamos al partido! » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« ¿Quieres practicar español conmigo? » :",
+              "correctAnswers": [0],
               "explanation": "Pratiquer l'espagnol ensemble.",
+              "id": "q8",
               "options": [
                 "Tu veux pratiquer l'espagnol avec moi ?",
                 "Practicar es ayer",
                 "Español es imposible.",
                 "Practico solo hier."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres practicar español conmigo? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse : « No, gracias. ___ ocupado. »",
+              "correctAnswers": [0],
               "explanation": "Estoy ocupado/a.",
+              "id": "q9",
               "options": ["Estoy", "Soy", "Tengo diez", "Voy a"],
-              "correctAnswers": [0]
+              "question": "Réponse : « No, gracias. ___ ocupado. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Invitation + lieu « al museo » :",
+              "correctAnswers": [0],
               "explanation": "¿Vamos al museo?",
+              "id": "q10",
               "options": [
                 "¿Vamos al museo?",
                 "¿Quiero museo?",
                 "Museo ayer vamos.",
                 "Al museo soy."
               ],
-              "correctAnswers": [0]
+              "question": "Invitation + lieu « al museo » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Questions avec « ¿quieres? » correctes.",
+              "correctAnswers": [0, 1],
               "explanation": "Quieres + infinitif ou nom.",
+              "id": "q1",
               "options": [
                 "¿Quieres venir?",
                 "¿Quieres un café?",
                 "¿Quieres voy?",
                 "¿Quieres tengo?"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Questions avec « ¿quieres? » correctes.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Vamos a quedar a las seis? » : quedar =",
+              "correctAnswers": [0],
               "explanation": "Se retrouver / donner rendez-vous.",
+              "id": "q2",
               "options": [
                 "Se retrouver",
                 "Partir forever",
                 "Dormir",
                 "Manger hier"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a quedar a las seis? » : quedar =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Accepter : « Perfecto, ___ allí. »",
+              "correctAnswers": [0],
               "explanation": "Nos vemos allí = on se voit là-bas.",
+              "id": "q3",
               "options": ["nos vemos", "no vamos", "ayer fui", "soy allí"],
-              "correctAnswers": [0]
+              "question": "Accepter : « Perfecto, ___ allí. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ¿Quieres ir de excursión? » :",
+              "correctAnswers": [0],
               "explanation": "Excursion / sortie nature.",
+              "id": "q4",
               "options": [
                 "Tu veux faire une excursion ?",
                 "Excursión es casa",
                 "Ir de excursión ayer solo",
                 "No quiero nunca"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres ir de excursión? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Vamos » répond à quelle question ?",
+              "correctAnswers": [0],
               "explanation": "Proposition d'y aller ensemble.",
+              "id": "q5",
               "options": [
                 "¿Vamos al parque?",
                 "¿Cómo te llamas?",
                 "¿Cuánto cuesta?",
                 "¿De dónde eres?"
               ],
-              "correctAnswers": [0]
+              "question": "« Vamos » répond à quelle question ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Refus : « Estoy enfermo/a » :",
+              "correctAnswers": [0],
               "explanation": "Je suis malade.",
+              "id": "q6",
               "options": [
                 "Excuse santé",
                 "Je suis content",
                 "Invitation acceptée",
                 "Je vais à la fête"
               ],
-              "correctAnswers": [0]
+              "question": "Refus : « Estoy enfermo/a » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ¿Quieres jugar a las cartas? » :",
+              "correctAnswers": [0],
               "explanation": "Jouer aux cartes.",
+              "id": "q7",
               "options": [
                 "Tu veux jouer aux cartes ?",
                 "Cartas es fútbol",
                 "Juego ayer mañana.",
                 "No cartas."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres jugar a las cartas? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« ¡Claro que sí! » indique :",
+              "correctAnswers": [0],
               "explanation": "Acceptation enthousiaste.",
+              "id": "q8",
               "options": [
                 "Oui bien sûr !",
                 "Non",
                 "Peut-être non",
                 "Je ne comprends pas"
               ],
-              "correctAnswers": [0]
+              "question": "« ¡Claro que sí! » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Invitation : « Esta tarde ___ a nadar. »",
+              "correctAnswers": [0],
               "explanation": "¿Vamos a nadar?",
+              "id": "q9",
               "options": ["¿vamos", "¿voy", "¿va", "¿quiero"],
-              "correctAnswers": [0]
+              "question": "Invitation : « Esta tarde ___ a nadar. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Con ellos » dans « ¿Quieres ir con ellos? » :",
+              "correctAnswers": [0],
               "explanation": "Avec eux.",
+              "id": "q10",
               "options": ["Avec eux", "Sans eux", "Contre nous", "Hier"],
-              "correctAnswers": [0]
+              "question": "« Con ellos » dans « ¿Quieres ir con ellos? » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réponses qui proposent un autre moment.",
+              "correctAnswers": [0, 1],
               "explanation": "Mañana sí / el sábado sí = reporter.",
+              "id": "q1",
               "options": [
                 "Hoy no, pero mañana sí.",
                 "El próximo viernes me va bien.",
                 "No, nunca.",
                 "Adiós sin más."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Réponses qui proposent un autre moment.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Quieres venir a merendar el domingo? » :",
+              "correctAnswers": [0],
               "explanation": "Goûter dimanche.",
+              "id": "q2",
               "options": [
                 "Tu veux venir goûter dimanche ?",
                 "Dimanche es ayer",
                 "Merendar es cenar noche",
                 "Domingo no existe."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres venir a merendar el domingo? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Vamos a vernos » :",
+              "correctAnswers": [0],
               "explanation": "On va se voir.",
+              "id": "q3",
               "options": [
                 "On va se voir.",
                 "On s'est vu hier seulement",
                 "Vernos es imposible.",
                 "Ver es nombre."
               ],
-              "correctAnswers": [0]
+              "question": "« Vamos a vernos » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Traduis : « Allons au concert ! »",
+              "correctAnswers": [0],
               "explanation": "¡Vamos al concierto!",
+              "id": "q4",
               "options": [
                 "¡Vamos al concierto!",
                 "¿Quieres concierto ayer?",
                 "Concierto soy.",
                 "Voy concierto solo."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Allons au concert ! »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ¿Te gustaría venir? » (poli) ≈",
+              "correctAnswers": [0],
               "explanation": "Proche de ¿quieres venir?",
+              "id": "q5",
               "options": [
                 "Tu aimerais venir ?",
                 "Tu es venu obligatoire",
                 "Gustar passé seulement",
                 "Te gusta ayer."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Te gustaría venir? » (poli) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Refus + contre-proposition :",
+              "correctAnswers": [0],
               "explanation": "¿Vamos mañana en su lugar?",
+              "id": "q6",
               "options": [
                 "No puedo hoy. ¿Vamos mañana?",
                 "Sí hoy y ayer.",
                 "No.",
                 "Vamos sin ti."
               ],
-              "correctAnswers": [0]
+              "question": "Refus + contre-proposition :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ¿Quieres hacer los deberes juntos? » :",
+              "correctAnswers": [0],
               "explanation": "Devoirs ensemble.",
+              "id": "q7",
               "options": [
                 "Tu veux faire les devoirs ensemble ?",
                 "Deberes es fiesta",
                 "Hago solo ayer.",
                 "Juntos es nunca."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres hacer los deberes juntos? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Vale, quedamos a las ocho. » : quedamos =",
+              "correctAnswers": [0],
               "explanation": "On se donne rendez-vous.",
+              "id": "q8",
               "options": [
                 "On se donne RDV",
                 "On refuse",
                 "On dort",
                 "Quedamos passé seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Vale, quedamos a las ocho. » : quedamos =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ¿Vamos a tu casa o a la mía? » :",
+              "correctAnswers": [0],
               "explanation": "Chez toi ou chez moi ?",
+              "id": "q9",
               "options": [
                 "Chez toi ou chez moi ?",
                 "Maison es ayer",
                 "Solo tu casa siempre",
                 "Mía es imposible."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a tu casa o a la mía? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mot interrogatif invitation 5e :",
+              "correctAnswers": [0],
               "explanation": "¿Quieres? très fréquent.",
+              "id": "q10",
               "options": ["¿Quieres?", "¿Soy?", "¿Ayer?", "¿Cuántos?"],
-              "correctAnswers": [0]
+              "question": "Mot interrogatif invitation 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Invitations avec activité sportive.",
+              "correctAnswers": [0, 1],
               "explanation": "¿Quieres/Vamos a + sport.",
+              "id": "q1",
               "options": [
                 "¿Quieres jugar al tenis?",
                 "¿Vamos a correr?",
                 "¿Cuál es tu color favorito?",
                 "Nací en 2012."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Invitations avec activité sportive.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Quieres venir más tarde? » :",
+              "correctAnswers": [0],
               "explanation": "Plus tard.",
+              "id": "q2",
               "options": [
                 "Tu veux venir plus tard ?",
                 "Tu viens tôt obligatoire",
                 "Más tarde es ayer",
                 "Venir es imposible."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres venir más tarde? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Accepter : « ¡Por supuesto! » =",
+              "correctAnswers": [0],
               "explanation": "Bien sûr !",
+              "id": "q3",
               "options": ["Bien sûr !", "Non merci", "Jamais", "Peut-être non"],
-              "correctAnswers": [0]
+              "question": "Accepter : « ¡Por supuesto! » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ¿Vamos a la fiesta el viernes? » : jour ?",
+              "correctAnswers": [0],
               "explanation": "Vendredi.",
+              "id": "q4",
               "options": [
                 "Vendredi",
                 "Lundi passé seulement",
                 "Viernes ayer",
                 "Sans jour"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a la fiesta el viernes? » : jour ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Lo siento, tengo planes » :",
+              "correctAnswers": [0],
               "explanation": "J'ai déjà des plans.",
+              "id": "q5",
               "options": [
                 "Refus avec excuse",
                 "Acceptation",
                 "Question",
                 "Présentation"
               ],
-              "correctAnswers": [0]
+              "question": "« Lo siento, tengo planes » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ¿Quieres acompañarme? » : acompañarme =",
+              "correctAnswers": [0],
               "explanation": "M'accompagner.",
+              "id": "q6",
               "options": [
                 "M'accompagner",
                 "M'ignorer",
                 "Me battre",
                 "Partir sans moi"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres acompañarme? » : acompañarme =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse : « Sí, ___ a las siete. »",
+              "correctAnswers": [0],
               "explanation": "Vamos a las siete.",
+              "id": "q7",
               "options": ["vamos", "voy solo sin ti", "va", "quiero tú"],
-              "correctAnswers": [0]
+              "question": "Réponse : « Sí, ___ a las siete. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« ¿Vamos al partido de baloncesto? » :",
+              "correctAnswers": [0],
               "explanation": "Match de basket.",
+              "id": "q8",
               "options": [
                 "On va au match de basket ?",
                 "Baloncesto es natación",
                 "Partido ayer mañana.",
                 "No deportes."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos al partido de baloncesto? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Invitation polie : ponctuation espagnole",
+              "correctAnswers": [0],
               "explanation": "¿ al début, ? à la fin.",
+              "id": "q9",
               "options": [
                 "¿Quieres venir?",
                 "Quieres venir¿",
                 "¿Quieres venir.",
                 "Quieres¿ venir"
               ],
-              "correctAnswers": [0]
+              "question": "Invitation polie : ponctuation espagnole",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Vamos » + lieu « al cine » sans « a » devant cine car :",
+              "correctAnswers": [0],
               "explanation": "Ir al = aller au (contraction a+el).",
+              "id": "q10",
               "options": [
                 "al = a + el",
                 "cine es verbo",
                 "vamos no lleva lugar",
                 "solo ayer"
               ],
-              "correctAnswers": [0]
+              "question": "« Vamos » + lieu « al cine » sans « a » devant cine car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogues d'invitation cohérents.",
+              "correctAnswers": [0, 1],
               "explanation": "Question ¿Quieres/Vamos? + réponse Sí/Vale ou Lo siento.",
+              "id": "q1",
               "options": [
                 "—¿Vamos? —¡Vale!",
                 "—¿Quieres venir? —Sí, me apetece.",
                 "—¿Quieres venir? —Hace calor.",
                 "—¿Vamos? —Mi perro es grande."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Dialogues d'invitation cohérents.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ¿Quieres salir esta noche? » :",
+              "correctAnswers": [0],
               "explanation": "Sortir ce soir.",
+              "id": "q2",
               "options": [
                 "Tu veux sortir ce soir ?",
                 "Salir es estudiar",
                 "Noche es mañana solo",
                 "Esta noche ayer."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres salir esta noche? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« No me apetece » :",
+              "correctAnswers": [0],
               "explanation": "Je n'en ai pas envie (refus doux).",
+              "id": "q3",
               "options": [
                 "Refus doux",
                 "Oui enthousiaste",
                 "Question",
                 "Heure"
               ],
-              "correctAnswers": [0]
+              "question": "« No me apetece » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ¿Vamos a tomar fotos? » :",
+              "correctAnswers": [0],
               "explanation": "Prendre des photos.",
+              "id": "q4",
               "options": [
                 "On va prendre des photos ?",
                 "Fotos es ayer",
                 "Tomar es nombre",
                 "No cámara."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a tomar fotos? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« El próximo sábado ¿quieres ir al zoológico? »",
+              "correctAnswers": [0],
               "explanation": "Zoo samedi prochain.",
+              "id": "q5",
               "options": [
                 "Tu veux aller au zoo samedi prochain ?",
                 "Zoológico es biblioteca",
                 "Sábado pasado quiero.",
                 "Quiero solo yo."
               ],
-              "correctAnswers": [0]
+              "question": "« El próximo sábado ¿quieres ir al zoológico? »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Accepter : « ¡Nos vemos allí! » après invitation :",
+              "correctAnswers": [0],
               "explanation": "On se voit là-bas.",
+              "id": "q6",
               "options": [
                 "On se voit sur place.",
                 "On ne se voit jamais.",
                 "Ayer nos vimos solo.",
                 "Vemos es pasado obligatoire."
               ],
-              "correctAnswers": [0]
+              "question": "Accepter : « ¡Nos vemos allí! » après invitation :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ¿Quieres probar este juego? » : probar =",
+              "correctAnswers": [0],
               "explanation": "Essayer / tester.",
+              "id": "q7",
               "options": [
                 "Essayer",
                 "Acheter obligatoire",
                 "Jugar ayer seulement",
                 "Probar es comer siempre"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres probar este juego? » : probar =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Vamos juntos » : juntos =",
+              "correctAnswers": [0],
               "explanation": "Ensemble.",
+              "id": "q8",
               "options": ["Ensemble", "Séparés", "Hier", "Sans amis"],
-              "correctAnswers": [0]
+              "question": "« Vamos juntos » : juntos =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Refus : « Tal vez otro día » :",
+              "correctAnswers": [0],
               "explanation": "Peut-être un autre jour.",
+              "id": "q9",
               "options": [
                 "Peut-être un autre jour",
                 "Oui aujourd'hui",
                 "Non agressif",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Refus : « Tal vez otro día » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Structure typique invitation 5e :",
+              "correctAnswers": [0],
               "explanation": "¿Quieres + infinitif ? / ¿Vamos a + infinitif ?",
+              "id": "q10",
               "options": [
                 "¿Quieres…? / ¿Vamos…?",
                 "Quiero ayer…",
                 "Soy + infinitif",
                 "Hace + inviter"
               ],
-              "correctAnswers": [0]
+              "question": "Structure typique invitation 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Éléments clés du chapitre u2.",
+              "correctAnswers": [0, 1],
               "explanation": "¿Quieres?, vamos, accepter/refuser.",
+              "id": "q1",
               "options": [
                 "¿Quieres venir?",
                 "¿Vamos al parque?",
                 "voy a + passé",
                 "ayer + futur"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Éléments clés du chapitre u2.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Scène : ami propose ciné → tu acceptes :",
+              "correctAnswers": [0],
               "explanation": "¡Genial, vamos!",
+              "id": "q2",
               "options": [
                 "¡Genial, vamos!",
                 "No puedo siempre.",
                 "Ayer fui.",
                 "No me gusta el cine nunca."
               ],
-              "correctAnswers": [0]
+              "question": "Scène : ami propose ciné → tu acceptes :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« ¿Quieres venir conmigo al concierto el sábado? » : combien d'infos ?",
+              "correctAnswers": [0],
               "explanation": "Activité, avec moi, samedi.",
+              "id": "q3",
               "options": [
                 "Lieu/activité + compagnie + jour",
                 "Seulement l'âge",
                 "Seulement météo",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres venir conmigo al concierto el sábado? » : combien d'infos ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Refus poli + raison familiale :",
+              "correctAnswers": [0],
               "explanation": "Tengo que ayudar en casa.",
+              "id": "q4",
               "options": [
                 "Lo siento, tengo que ayudar en casa.",
                 "Vamos ya.",
                 "Quiero mucho.",
                 "Sí, claro."
               ],
-              "correctAnswers": [0]
+              "question": "Refus poli + raison familiale :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ¿Vamos a celebrar? » :",
+              "correctAnswers": [0],
               "explanation": "On fête / on célèbre ?",
+              "id": "q5",
               "options": [
                 "On va fêter ?",
                 "Celebrar es ayer solo",
                 "Celebrar = dormir",
                 "No celebrar."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Vamos a celebrar? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse : « Sí, ___ encantado. » (garçon)",
+              "correctAnswers": [0],
               "explanation": "Me encanta / encantado.",
+              "id": "q6",
               "options": [
                 "me encanta",
                 "no quiero",
                 "estoy triste",
                 "voy ayer"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse : « Sí, ___ encantado. » (garçon)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Mañana ¿vamos a estudiar juntos? » combine :",
+              "correctAnswers": [0],
               "explanation": "Invitation + demain + projet.",
+              "id": "q7",
               "options": [
                 "vamos + demain + activité",
                 "solo passé",
                 "conditionnel lycée",
                 "ser + nom"
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana ¿vamos a estudiar juntos? » combine :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« ¿Quieres? » réponse courte oui :",
+              "correctAnswers": [0],
               "explanation": "Sí / Claro / Vale.",
+              "id": "q8",
               "options": ["Sí.", "No.", "Ayer.", "Soy."],
-              "correctAnswers": [0]
+              "question": "« ¿Quieres? » réponse courte oui :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour clore une invitation acceptée :",
+              "correctAnswers": [0],
               "explanation": "Hasta luego / Nos vemos.",
+              "id": "q9",
               "options": [
                 "¡Hasta luego, nos vemos!",
                 "Adiós porque no.",
                 "No hablo.",
                 "Gracias = refus."
               ],
-              "correctAnswers": [0]
+              "question": "Pour clore une invitation acceptée :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bilan u2 : inviter en 5e avec",
+              "correctAnswers": [0],
               "explanation": "¿Quieres? et ¿Vamos? surtout.",
+              "id": "q10",
               "options": [
                 "¿Quieres? et ¿Vamos?",
                 "Subjonctif",
                 "Imparfait seul",
                 "Plus-que-parfait"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan u2 : inviter en 5e avec",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Invitations"
     }
-  ]
+  ],
+  "year": "5e"
 }

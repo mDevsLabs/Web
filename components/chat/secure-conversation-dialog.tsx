@@ -15,6 +15,11 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  preventNonDigitKeyDown,
+  SIX_DIGIT_CODE_LENGTH,
+  sanitizeSixDigitCode,
+} from "@/lib/auth/code-input";
 import { sanitizeChatPinInput } from "@/lib/chat/pin-rules";
 import { apiEndpoints } from "@/lib/client/api-endpoints";
 import type { Chat } from "@/lib/db/schema";
@@ -180,7 +185,7 @@ export function SecureConversationDialog({
       }
       onOpenChange(false);
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSubmitting(false);
     }
@@ -209,7 +214,7 @@ export function SecureConversationDialog({
       toast.success("Protection retirée : la conversation reste publique.");
       onOpenChange(false);
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSubmitting(false);
     }
@@ -233,7 +238,7 @@ export function SecureConversationDialog({
       setCooldown(60);
       toast.success("Code de réinitialisation envoyé.");
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSendingCode(false);
     }
@@ -270,7 +275,7 @@ export function SecureConversationDialog({
       toast.success("Code PIN réinitialisé.");
       onOpenChange(false);
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSubmitting(false);
     }
@@ -455,10 +460,12 @@ export function SecureConversationDialog({
                 autoComplete="one-time-code"
                 id="chat-pin-reset-code"
                 inputMode="numeric"
-                maxLength={6}
+                maxLength={SIX_DIGIT_CODE_LENGTH}
                 onChange={(event) =>
-                  setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
+                  setCode(sanitizeSixDigitCode(event.target.value))
                 }
+                onKeyDown={preventNonDigitKeyDown}
+                pattern="[0-9]{6}"
                 placeholder="••••••"
                 value={code}
               />

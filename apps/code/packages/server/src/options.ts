@@ -67,6 +67,10 @@ const HttpListenerOptions = Schema.Struct({
 export const ServerOptions = Schema.Struct({
   ...AppOptions.fields,
   ...HttpListenerOptions.fields,
+  // Opt-in explicite uniquement pour servir sans authentification (SEC-17).
+  unauthenticated: Schema.optional(Schema.Boolean),
+  // Autorisation explicite d'écoute hors loopback sans terminaison TLS externe (SEC-17).
+  allowInsecureLanBind: Schema.optional(Schema.Boolean),
   // Swaps the service graph for the simulation backend (`MAI_CODE_SIMULATE`).
   simulation: Schema.optional(Schema.Boolean),
 })
@@ -74,7 +78,7 @@ export type ServerOptions = typeof ServerOptions.Type
 
 /**
  * What routes served without a listener honor: the application, plus the origin allowlist the WebSocket handlers
- * check and the simulation switch. There is no `hostname`, `port` or `password`: nothing binds, and the embedder
- * owns access control.
+ * check and the simulation switch. `unauthenticated: true` must be set explicitly to omit password auth (SEC-17).
  */
-export type EmbeddedRoutesOptions = AppOptions & Pick<ServerOptions, "cors" | "simulation">
+export type EmbeddedRoutesOptions = AppOptions &
+  Pick<ServerOptions, "cors" | "simulation" | "password" | "unauthenticated">

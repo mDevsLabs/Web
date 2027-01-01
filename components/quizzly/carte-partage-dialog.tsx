@@ -1,6 +1,7 @@
 "use client";
 
-import { Button } from "@mdevs/ui";
+import { XIcon } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives";
 import { useEffect, useMemo, useState } from "react";
 import {
   type CarteProfil,
@@ -37,6 +38,7 @@ export function CartePartageDialog() {
     const records = statistiques.records;
     return {
       avatarUrl: resume.avatarUrl,
+      customShopItems: resume.customShopItems,
       displayName: resume.displayName,
       equippedBadge: resume.equippedBadge ?? null,
       equippedTitle: resume.equippedTitle ?? null,
@@ -179,7 +181,7 @@ export function CartePartageDialog() {
                 type="button"
                 variant="ghost"
               >
-                ✕
+                <XIcon className="size-4" />
               </Button>
             </div>
             {isLoading || enCours ? (

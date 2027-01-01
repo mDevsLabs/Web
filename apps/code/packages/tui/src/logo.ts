@@ -25,14 +25,14 @@ export const monogram = [" ▄██▄ ▄██▄ ", "▄█^██▄██^
 /** Emblème « M » 17×4 fidèle aux doubles arches courbes, plis intérieurs et jambes évasées de `public/logo.png`. */
 const emblem = ["  ▄███▄   ▄███▄  ", " ▄██^██▄ ▄██^██▄ ", "▄██~ ▀██▄██▀ ~██▄", "██▀   ▀███▀   ▀██"]
 
-/** Bannière ASCII principale « mAI Code » du CLI et du TUI (63 cols avec gap). */
+/** Bannière ASCII principale « mAICLI » du CLI et du TUI (59 cols avec gap). */
 export const logo = {
   left: emblem,
   right: [
-    "         ▄██▄  ▀██▀   ▄██▄           ██     ",
-    "▄██▄██▄ ██  ██  ██   ██  ▀ ▄███▄ ▄████ ▄█▀▀▄",
-    "██ █ ██ ██^^██  ██   ██  ▄ ██ ██ ██ ██ ██▀▀▀",
-    "██ ▀ ██ ██  ██ ▄██▄   ▀██▀ ▀███▀ ▀████ ▀███▀",
+    "         ▄██▄  ▀██▀   ▄███▄  ██     ▀██▀",
+    "▄██▄██▄ ██  ██  ██   ██▀  ▀  ██      ██ ",
+    "██ █ ██ ██^^██  ██   ██▄  ▄  ██      ██ ",
+    "██ ▀ ██ ██  ██ ▄██▄   ▀███▀  █████  ▄██▄",
   ],
 }
 

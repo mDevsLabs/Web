@@ -1,2658 +1,2479 @@
 {
+  "flashcards": [
+    {
+      "answer": "غدا ghadan / غدا سأذهب ghadan sa-adhhab",
+      "hint": "غدا ghadan signifie demain ; سأذهب sa-adhhab avec ghadan indique une action prévue demain.",
+      "id": "5e-arabe-06-fc-1",
+      "question": "Quels énoncés parlent de demain ?"
+    },
+    {
+      "answer": "سأقرأ sa-aqrau / سآكل sa-akul",
+      "hint": "سأقرأ et سآكل utilisent le préfixe sa- pour des actions futures.",
+      "id": "5e-arabe-06-fc-2",
+      "question": "Quelles actions sont au futur proche (sa-) ?"
+    },
+    {
+      "answer": "غدا ghadan / سأدرس sa-adrus",
+      "hint": "ghadan et sa-adrus annoncent tous deux le futur scolaire.",
+      "id": "5e-arabe-06-fc-3",
+      "question": "Quels mots indiquent un plan pour plus tard ?"
+    },
+    {
+      "answer": "سأذهب sa-adhhab / غدا سأذهب إلى الحديقة",
+      "hint": "sa-adhhab ila and ghadan sa-adhhab ila al-hadiqa prévoient un déplacement.",
+      "id": "5e-arabe-06-fc-4",
+      "question": "Quelles phrases décrivent une sortie future ?"
+    }
+  ],
   "id": "5e-arabe-06",
-  "year": "5e",
-  "subject": "arabe",
-  "title": "L'avenir et les projets en l'arabe",
   "order": 6,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Dire ce qu'on va faire » et « Invitations »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Dire ce qu'on va faire",
+      "Unité 2 — Invitations",
+      "غدا ghadan signifie demain ; سأذهب sa-adhhab avec ghadan indique une action prévue demain.",
+      "سأقرأ et سآكل utilisent le préfixe sa- pour des actions futures.",
+      "ghadan et sa-adrus annoncent tous deux le futur scolaire."
+    ],
+    "summary": "Synthèse de Arabe (5e) sur « L'avenir et les projets en l'arabe » : Dire ce qu'on va faire et Invitations.",
+    "title": "L'avenir et les projets en l'arabe"
+  },
+  "title": "L'avenir et les projets en l'arabe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Dire ce qu'on va faire",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "غدا et le futur proche",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels énoncés parlent de demain ?",
+              "correctAnswers": [0, 2],
               "explanation": "غدا ghadan signifie demain ; سأذهب sa-adhhab avec ghadan indique une action prévue demain.",
+              "id": "q1",
               "options": [
                 "غدا ghadan",
                 "أمس ams",
                 "غدا سأذهب ghadan sa-adhhab",
                 "اليوم al-yawm"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels énoncés parlent de demain ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Comment dit-on « demain » en arabe ?",
+              "correctAnswers": [0],
               "explanation": "غدا se prononce ghadan.",
+              "id": "q2",
               "options": [
                 "ghadan (غدا)",
                 "ams (أمس)",
                 "al-yawm (اليوم)",
                 "al-ān (الآن)"
               ],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « demain » en arabe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Que signifie سأذهب sa-adhhab ?",
+              "correctAnswers": [0],
               "explanation": "Le préfixe س sa- marque le futur proche : « je vais aller ».",
+              "id": "q3",
               "options": [
                 "Je vais aller",
                 "Je suis allé",
                 "J'allais",
                 "Je vais manger"
               ],
-              "correctAnswers": [0]
+              "question": "Que signifie سأذهب sa-adhhab ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Quel mot est hier ?",
+              "correctAnswers": [0],
               "explanation": "أمس ams correspond au jour passé immédiat.",
+              "id": "q4",
               "options": [
                 "ams (أمس)",
                 "ghadan (غدا)",
                 "ba'd ghadan (بعد غد)",
                 "sa-adhhab (سأذهب)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot est hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Demain je vais étudier » : quel début est correct ?",
+              "correctAnswers": [0],
               "explanation": "On place ghadan puis sa- + verbe, ici sa-adrus.",
+              "id": "q5",
               "options": [
                 "غدا سأدرس ghadan sa-adrus",
                 "أمس sa-adrus",
                 "ghadan ams",
                 "sa-adhhab ghadan ams"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain je vais étudier » : quel début est correct ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Le futur proche en arabe se forme surtout avec…",
+              "correctAnswers": [0],
               "explanation": "En 5e, on retient le préfixe س sa- devant le verbe.",
+              "id": "q6",
               "options": [
                 "Le préfixe sa- (س)",
                 "Le suffixe -tu",
                 "Le mot ams",
                 "Seulement ghadan"
               ],
-              "correctAnswers": [0]
+              "question": "Le futur proche en arabe se forme surtout avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Que signifie سألعب sa-al'ab ?",
+              "correctAnswers": [0],
               "explanation": "sa-al'ab = je vais jouer.",
+              "id": "q7",
               "options": [
                 "Je vais jouer",
                 "Je joue maintenant",
                 "Il a joué",
                 "Nous jouons"
               ],
-              "correctAnswers": [0]
+              "question": "Que signifie سألعب sa-al'ab ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Après-demain se dit…",
+              "correctAnswers": [0],
               "explanation": "بعد غد se lit ba'd ghadan.",
+              "id": "q8",
               "options": [
                 "ba'd ghadan (بعد غد)",
                 "ghadan (غدا)",
                 "ams (أمس)",
                 "al-yawm (اليوم)"
               ],
-              "correctAnswers": [0]
+              "question": "Après-demain se dit…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Quelle phrase parle du futur ?",
+              "correctAnswers": [0],
               "explanation": "sa-akun = je vais être.",
+              "id": "q9",
               "options": [
                 "سأكون sa-akun étudiant",
                 "كنت kuntu",
                 "أنا طالب ana talib",
                 "ams dhahabtu"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase parle du futur ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "غدا sa-adhhab ila al-madrasa signifie…",
+              "correctAnswers": [0],
               "explanation": "al-madrasa = l'école ; demain je vais à l'école.",
+              "id": "q10",
               "options": [
                 "Demain je vais à l'école",
                 "Hier je suis allé à l'école",
                 "Aujourd'hui à l'école",
                 "Je ne vais pas"
               ],
-              "correctAnswers": [0]
+              "question": "غدا sa-adhhab ila al-madrasa signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "غدا et le futur proche"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Projets à la maison",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles actions sont au futur proche (sa-) ?",
+              "correctAnswers": [0, 2],
               "explanation": "سأقرأ et سآكل utilisent le préfixe sa- pour des actions futures.",
+              "id": "q1",
               "options": [
                 "سأقرأ sa-aqrau",
                 "قرأت qara'tu",
                 "سآكل sa-akul",
                 "آكل akul maintenant"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles actions sont au futur proche (sa-) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "سأقرأ sa-aqrau signifie…",
+              "correctAnswers": [0],
               "explanation": "aqrau = lire ; sa-aqrau = je vais lire.",
+              "id": "q2",
               "options": ["Je vais lire", "J'ai lu", "Je lis", "Il lit"],
-              "correctAnswers": [0]
+              "question": "سأقرأ sa-aqrau signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Demain je vais manger » : bonne phrase ?",
+              "correctAnswers": [0],
               "explanation": "ghadan + sa-akul.",
+              "id": "q3",
               "options": [
                 "غدا سآكل ghadan sa-akul",
                 "ams sa-akul",
                 "ghadan akul seulement",
                 "sa-ghadan akul"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain je vais manger » : bonne phrase ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Que signifie سأنام sa-anam ?",
+              "correctAnswers": [0],
               "explanation": "anam = dormir.",
+              "id": "q4",
               "options": [
                 "Je vais dormir",
                 "Je dors",
                 "Je me suis couché",
                 "Nous dormons"
               ],
-              "correctAnswers": [0]
+              "question": "Que signifie سأنام sa-anam ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Où place-t-on ghadan dans une phrase simple ?",
+              "correctAnswers": [0],
               "explanation": "Souvent au début ou avant le verbe au futur.",
+              "id": "q5",
               "options": [
                 "Au début ou près du futur",
                 "Toujours à la fin seulement",
                 "Jamais avec sa-",
                 "Après ams"
               ],
-              "correctAnswers": [0]
+              "question": "Où place-t-on ghadan dans une phrase simple ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "سأشاهد sa-ushahid al-tilfaz signifie…",
+              "correctAnswers": [0],
               "explanation": "ushahid = regarder ; al-tilfaz = la télé.",
+              "id": "q6",
               "options": [
                 "Je vais regarder la télé",
                 "Je regarde la radio",
                 "Hier la télé",
                 "Je vais dormir"
               ],
-              "correctAnswers": [0]
+              "question": "سأشاهد sa-ushahid al-tilfaz signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Le contraire temporel de ghadan est…",
+              "correctAnswers": [0],
               "explanation": "ams = hier.",
+              "id": "q7",
               "options": ["ams (أمس)", "ba'd ghadan", "sa-adhhab", "hal turid"],
-              "correctAnswers": [0]
+              "question": "Le contraire temporel de ghadan est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Je vais faire mes devoirs » : sa- + devoirs se dit souvent…",
+              "correctAnswers": [0],
               "explanation": "En classe on retient sa-a'mal wajibati.",
+              "id": "q8",
               "options": [
                 "سأعمل واجباتي sa-a'mal wajibati",
                 "ams a'maltu",
                 "ghadan ams",
                 "hal wajibati"
               ],
-              "correctAnswers": [0]
+              "question": "« Je vais faire mes devoirs » : sa- + devoirs se dit souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "سأزور sa-azur usra signifie…",
+              "correctAnswers": [0],
               "explanation": "azur = visiter ; usra = famille.",
+              "id": "q9",
               "options": [
                 "Je vais rendre visite à la famille",
                 "Je visite maintenant",
                 "Famille hier",
                 "Je refuse"
               ],
-              "correctAnswers": [0]
+              "question": "سأزور sa-azur usra signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Al-yawm vs ghadan : ghadan c'est…",
+              "correctAnswers": [0],
               "explanation": "al-yawm = aujourd'hui.",
+              "id": "q10",
               "options": [
                 "Le jour suivant",
                 "Le jour d'avant",
                 "Maintenant",
                 "La semaine passée"
               ],
-              "correctAnswers": [0]
+              "question": "Al-yawm vs ghadan : ghadan c'est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Projets à la maison"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "À l'école demain",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots indiquent un plan pour plus tard ?",
+              "correctAnswers": [0, 2],
               "explanation": "ghadan et sa-adrus annoncent tous deux le futur scolaire.",
+              "id": "q1",
               "options": [
                 "غدا ghadan",
                 "أمس ams",
                 "سأدرس sa-adrus",
                 "قرأت qara'tu"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots indiquent un plan pour plus tard ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "سأدرس sa-adrus signifie…",
+              "correctAnswers": [0],
               "explanation": "adrus = étudier.",
+              "id": "q2",
               "options": [
                 "Je vais étudier",
                 "J'étudie chaque jour passé",
                 "Il étudie",
                 "Nous avons étudié"
               ],
-              "correctAnswers": [0]
+              "question": "سأدرس sa-adrus signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "al-madrasa (المدرسة) c'est…",
+              "correctAnswers": [0],
               "explanation": "Lieu central des phrases de projet scolaire.",
+              "id": "q3",
               "options": ["L'école", "La maison", "Le parc", "Le marché"],
-              "correctAnswers": [0]
+              "question": "al-madrasa (المدرسة) c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "غدا sa-al'ab kura : traduction ?",
+              "correctAnswers": [0],
               "explanation": "kura = ballon / foot.",
+              "id": "q4",
               "options": [
                 "Demain je vais jouer au ballon",
                 "Hier au ballon",
                 "Je ne joue pas",
                 "Invitation"
               ],
-              "correctAnswers": [0]
+              "question": "غدا sa-al'ab kura : traduction ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "سأكتب sa-aktub signifie…",
+              "correctAnswers": [0],
               "explanation": "aktub = écrire.",
+              "id": "q5",
               "options": [
                 "Je vais écrire",
                 "J'écris au passé",
                 "Tu écris",
                 "Écris !"
               ],
-              "correctAnswers": [0]
+              "question": "سأكتب sa-aktub signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Pour dire « demain matin » on apprend souvent…",
+              "correctAnswers": [0],
               "explanation": "ghadan sabahan = demain matin.",
+              "id": "q6",
               "options": [
                 "ghadan sabahan (غدا صباحا)",
                 "ams masaa",
                 "al-ān",
                 "hal turid"
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire « demain matin » on apprend souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "سأستمع sa-astami' li-l-mu'allim : sens ?",
+              "correctAnswers": [0],
               "explanation": "Écouter le professeur.",
+              "id": "q7",
               "options": [
                 "Je vais écouter le professeur",
                 "J'ai écouté hier",
                 "Le professeur mange",
                 "Refus"
               ],
-              "correctAnswers": [0]
+              "question": "سأستمع sa-astami' li-l-mu'allim : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Quel verbe est au passé ?",
+              "correctAnswers": [0],
               "explanation": "dhahabtu = je suis allé.",
+              "id": "q8",
               "options": [
                 "dhahabtu (ذهبت)",
                 "sa-adhhab",
                 "sa-adhhab ghadan",
                 "sa-adrus"
               ],
-              "correctAnswers": [0]
+              "question": "Quel verbe est au passé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Projet : « demain je vais parler arabe »…",
+              "correctAnswers": [0],
               "explanation": "sa-atakallam al-'arabiyya.",
+              "id": "q9",
               "options": [
                 "غدا سأتكلم العربية",
                 "أمس sa-atakallam",
                 "ghadan ams",
                 "hal turid al-'arabiyya seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Projet : « demain je vais parler arabe »…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Le préfixe sa- s'accorde en 5e surtout avec…",
+              "correctAnswers": [0],
               "explanation": "On apprend les formes du pronom je : sa- + verbe.",
+              "id": "q10",
               "options": [
                 "La 1re personne je",
                 "Seulement ils",
                 "Seulement hier",
                 "Sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Le préfixe sa- s'accorde en 5e surtout avec…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À l'école demain"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Sorties et loisirs",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent une sortie future ?",
+              "correctAnswers": [0, 2],
               "explanation": "sa-adhhab ila and ghadan sa-adhhab ila al-hadiqa prévoient un déplacement.",
+              "id": "q1",
               "options": [
                 "سأذهب sa-adhhab",
                 "ذهبت dhahabtu",
                 "غدا سأذهب إلى الحديقة",
                 "أمس al-hadiqa"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases décrivent une sortie future ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "ila (إلى) dans sa-adhhab ila…",
+              "correctAnswers": [0],
               "explanation": "Préposition « vers / à ».",
+              "id": "q2",
               "options": [
                 "Indique la direction",
                 "Signifie hier",
                 "Remplace sa-",
                 "Est une question"
               ],
-              "correctAnswers": [0]
+              "question": "ila (إلى) dans sa-adhhab ila…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "al-hadiqa (الحديقة) = …",
+              "correctAnswers": [0],
               "explanation": "Parc / jardin public.",
+              "id": "q3",
               "options": ["Le parc", "L'école", "La cuisine", "La nuit"],
-              "correctAnswers": [0]
+              "question": "al-hadiqa (الحديقة) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "سأشتري sa-ashtari kitaban : sens ?",
+              "correctAnswers": [0],
               "explanation": "ashtari = acheter ; kitab = livre.",
+              "id": "q4",
               "options": [
                 "Je vais acheter un livre",
                 "J'ai acheté",
                 "Je vends",
                 "Demain hier"
               ],
-              "correctAnswers": [0]
+              "question": "سأشتري sa-ashtari kitaban : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "ba'd ghadan sa-urid… signifie plutôt…",
+              "correctAnswers": [0],
               "explanation": "Après-demain je vais revenir / revenir.",
+              "id": "q5",
               "options": [
                 "Après-demain je reviendrai",
                 "Hier je reviens",
                 "Aujourd'hui seulement",
                 "Question d'invitation"
               ],
-              "correctAnswers": [0]
+              "question": "ba'd ghadan sa-urid… signifie plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "سأسبح sa-asbah fi al-bahr : activité ?",
+              "correctAnswers": [0],
               "explanation": "Nager à la mer.",
+              "id": "q6",
               "options": ["Nager à la mer", "Dormir", "Lire", "Refuser"],
-              "correctAnswers": [0]
+              "question": "سأسبح sa-asbah fi al-bahr : activité ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Ma'a (مع) dans un projet…",
+              "correctAnswers": [0],
               "explanation": "« avec » quelqu'un.",
+              "id": "q7",
               "options": [
                 "Avec (accompagnement)",
                 "Sans",
                 "Hier",
                 "Demain seul mot"
               ],
-              "correctAnswers": [0]
+              "question": "Ma'a (مع) dans un projet…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "غدا sa-adhhab ma'a sadiqi : …",
+              "correctAnswers": [0],
               "explanation": "sadiqi = mon ami.",
+              "id": "q8",
               "options": [
                 "Demain je vais avec mon ami",
                 "Hier avec l'ami",
                 "Invitation ?",
                 "Je ne vais pas"
               ],
-              "correctAnswers": [0]
+              "question": "غدا sa-adhhab ma'a sadiqi : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "سأرسم sa-arsum : …",
+              "correctAnswers": [0],
               "explanation": "Dessiner.",
+              "id": "q9",
               "options": [
                 "Je vais dessiner",
                 "Je dessinais hier",
                 "Peindre passé",
                 "Regarder TV"
               ],
-              "correctAnswers": [0]
+              "question": "سأرسم sa-arsum : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Pour un plan, on évite de mélanger…",
+              "correctAnswers": [0],
               "explanation": "ams et sa- dans la même idée contradictoire.",
+              "id": "q10",
               "options": [
                 "Hier (ams) et futur (sa-) sans cohérence",
                 "ghadan et sa-",
                 "Arabe et transcription",
                 "Deux amis"
               ],
-              "correctAnswers": [0]
+              "question": "Pour un plan, on évite de mélanger…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sorties et loisirs"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Routine du week-end",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels éléments annoncent le week-end prochain ?",
+              "correctAnswers": [0, 2],
               "explanation": "ghadan jum'a et sa-uzur jum'ati placent l'action au vendredi / week-end.",
+              "id": "q1",
               "options": [
                 "غدا جمعة ghadan jum'a",
                 "أمس jum'a",
                 "سأزور جمعتي sa-uzur jum'ati",
                 "hal turid"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels éléments annoncent le week-end prochain ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "jum'a (جمعة) désigne souvent…",
+              "correctAnswers": [0],
               "explanation": "Vendredi, jour fort en contexte arabe.",
+              "id": "q2",
               "options": ["Le vendredi", "Le lundi", "Hier", "La nuit"],
-              "correctAnswers": [0]
+              "question": "jum'a (جمعة) désigne souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "سأرتاح sa-artah : …",
+              "correctAnswers": [0],
               "explanation": "Se reposer.",
+              "id": "q3",
               "options": [
                 "Je vais me reposer",
                 "Je cours",
                 "J'étudie",
                 "J'invite"
               ],
-              "correctAnswers": [0]
+              "question": "سأرتاح sa-artah : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "ghadan sa-akun fi al-bayt : …",
+              "correctAnswers": [0],
               "explanation": "Être à la maison demain.",
+              "id": "q4",
               "options": [
                 "Demain je serai à la maison",
                 "Hier à la maison",
                 "Invitation maison",
                 "École"
               ],
-              "correctAnswers": [0]
+              "question": "ghadan sa-akun fi al-bayt : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "al-bayt (البيت) = …",
+              "correctAnswers": [0],
               "explanation": "La maison.",
+              "id": "q5",
               "options": ["La maison", "Le bus", "Le prof", "Demain"],
-              "correctAnswers": [0]
+              "question": "al-bayt (البيت) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "سأساعد sa-usaidu ummi : …",
+              "correctAnswers": [0],
               "explanation": "Aider ma mère.",
+              "id": "q6",
               "options": [
                 "Je vais aider ma mère",
                 "Mère hier",
                 "Refus",
                 "Question hal"
               ],
-              "correctAnswers": [0]
+              "question": "سأساعد sa-usaidu ummi : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "sa- + verbe à la 1re personne ressemble à…",
+              "correctAnswers": [0],
               "explanation": "« Je vais… » en français.",
+              "id": "q7",
               "options": [
                 "« Je vais + verbe »",
                 "« Hier j'ai »",
                 "« Est-ce que »",
                 "« Non merci »"
               ],
-              "correctAnswers": [0]
+              "question": "sa- + verbe à la 1re personne ressemble à…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "غدا sa-atamaddad sa'a : …",
+              "correctAnswers": [0],
               "explanation": "Faire du sport une heure.",
+              "id": "q8",
               "options": [
                 "Demain je ferai du sport une heure",
                 "Hier une heure",
                 "Invitation",
                 "Lecture"
               ],
-              "correctAnswers": [0]
+              "question": "غدا sa-atamaddad sa'a : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Quelle question prépare une invitation (autre unité) ?",
+              "correctAnswers": [0],
               "explanation": "hal turid = veux-tu.",
+              "id": "q9",
               "options": [
                 "هل تريد hal turid",
                 "sa-adhhab seul",
                 "ams",
                 "ghadan seul sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle question prépare une invitation (autre unité) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Projet clair : on nomme …",
+              "correctAnswers": [0],
               "explanation": "Moment (ghadan) + action (sa-).",
+              "id": "q10",
               "options": [
                 "Le moment et l'action",
                 "Seulement ams",
                 "Seulement un nom",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Projet clair : on nomme …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Routine du week-end"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Négation simple du projet",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles formes disent qu'on ne fera PAS demain ?",
+              "correctAnswers": [0, 2],
               "explanation": "lan + futur et la sa- avec contexte de refus de plan ; ici lan adhhab et ghadan lan al'ab.",
+              "id": "q1",
               "options": [
                 "لن أذهب lan adhhab",
                 "سأذهب sa-adhhab",
                 "غدا لن ألعب ghadan lan al'ab",
                 "غدا سألعب"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formes disent qu'on ne fera PAS demain ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "lan (لن) devant un verbe indique…",
+              "correctAnswers": [0],
               "explanation": "Négation du futur en niveau découverte.",
+              "id": "q2",
               "options": ["Le futur négatif", "Hier", "Oui", "Avec plaisir"],
-              "correctAnswers": [0]
+              "question": "lan (لن) devant un verbe indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "lan adhhab ghadan : …",
+              "correctAnswers": [0],
               "explanation": "Je n'irai pas demain.",
+              "id": "q3",
               "options": [
                 "Je n'irai pas demain",
                 "Je vais demain",
                 "Hier je suis parti",
                 "Veux-tu aller ?"
               ],
-              "correctAnswers": [0]
+              "question": "lan adhhab ghadan : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Si le plan change, on peut dire…",
+              "correctAnswers": [0],
               "explanation": "lan usafir = je ne voyagerai pas.",
+              "id": "q4",
               "options": [
                 "لن أسافر lan usafir",
                 "sa-usafir ghadan",
                 "dhahabtu",
                 "hal turid"
               ],
-              "correctAnswers": [0]
+              "question": "Si le plan change, on peut dire…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "ghadan sa-adhhab reste…",
+              "correctAnswers": [0],
               "explanation": "Phrase affirmative de projet.",
+              "id": "q5",
               "options": [
                 "Affirmative",
                 "Négative avec lan",
                 "Passé",
                 "Invitation"
               ],
-              "correctAnswers": [0]
+              "question": "ghadan sa-adhhab reste…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "lan aqrau = …",
+              "correctAnswers": [0],
               "explanation": "Je ne lirai pas.",
+              "id": "q6",
               "options": [
                 "Je ne lirai pas",
                 "Je vais lire",
                 "J'ai lu",
                 "Lis !"
               ],
-              "correctAnswers": [0]
+              "question": "lan aqrau = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Pour expliquer en français : lan + verbe…",
+              "correctAnswers": [0],
               "explanation": "« ne … pas » au futur.",
+              "id": "q7",
               "options": [
                 "Correspond à « ne … pas » futur",
                 "Signifie toujours hier",
                 "Remplace ghadan",
                 "Est une invitation"
               ],
-              "correctAnswers": [0]
+              "question": "Pour expliquer en français : lan + verbe…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "غدا lan akun fi al-madrasa : …",
+              "correctAnswers": [0],
               "explanation": "Demain je ne serai pas à l'école.",
+              "id": "q8",
               "options": [
                 "Demain je ne serai pas à l'école",
                 "Demain à l'école",
                 "Hier école",
                 "Oui à l'école"
               ],
-              "correctAnswers": [0]
+              "question": "غدا lan akun fi al-madrasa : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Opposé de sa-al'ab demain…",
+              "correctAnswers": [0],
               "explanation": "lan al'ab.",
+              "id": "q9",
               "options": ["lan al'ab (لن ألعب)", "sa-al'ab", "ghadan", "na'am"],
-              "correctAnswers": [0]
+              "question": "Opposé de sa-al'ab demain…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "En 5e, lan s'apprend surtout avec…",
+              "correctAnswers": [0],
               "explanation": "Je / futur proche, sans conditionnel français.",
+              "id": "q10",
               "options": [
                 "Je + idée de demain",
                 "Conditionnel lycée",
                 "Passé seul",
                 "6e recopiée"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, lan s'apprend surtout avec…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Négation simple du projet"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Voyage et transport",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels groupes parlent d'un départ futur ?",
+              "correctAnswers": [0, 2],
               "explanation": "sa-usafir et ghadan sa-adhhab ila al-mat'ar.",
+              "id": "q1",
               "options": [
                 "سأسافر sa-usafir",
                 "سافرت saffartu",
                 "غدا سأذهب إلى المطار",
                 "أمس al-mat'ar"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels groupes parlent d'un départ futur ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "sa-usafir (سأسافر) = …",
+              "correctAnswers": [0],
               "explanation": "Voyager / je vais voyager.",
+              "id": "q2",
               "options": [
                 "Je vais voyager",
                 "J'ai voyagé",
                 "Tu voyages",
                 "Nous hier"
               ],
-              "correctAnswers": [0]
+              "question": "sa-usafir (سأسافر) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "al-mat'ar (المطار) = …",
+              "correctAnswers": [0],
               "explanation": "Aéroport.",
+              "id": "q3",
               "options": [
                 "L'aéroport",
                 "La gare routière seule",
                 "Maison",
                 "Parc"
               ],
-              "correctAnswers": [0]
+              "question": "al-mat'ar (المطار) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "sa-akhudh al-hafila : …",
+              "correctAnswers": [0],
               "explanation": "Prendre le bus.",
+              "id": "q4",
               "options": [
                 "Je vais prendre le bus",
                 "Bus hier",
                 "Invitation bus",
                 "Lan"
               ],
-              "correctAnswers": [0]
+              "question": "sa-akhudh al-hafila : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "ghadan sa-urja'u : …",
+              "correctAnswers": [0],
               "explanation": "Revenir demain.",
+              "id": "q5",
               "options": [
                 "Demain je reviendrai",
                 "Demain je pars seulement",
                 "Hier retour",
                 "Hal turid"
               ],
-              "correctAnswers": [0]
+              "question": "ghadan sa-urja'u : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Fi (في) + ville : sa-akun fi …",
+              "correctAnswers": [0],
               "explanation": "Être dans / à une ville.",
+              "id": "q6",
               "options": [
                 "Je serai à / dans",
                 "Hier seulement",
                 "Sans lieu",
                 "Refus"
               ],
-              "correctAnswers": [0]
+              "question": "Fi (في) + ville : sa-akun fi …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Matina (صباحا) avec ghadan…",
+              "correctAnswers": [0],
               "explanation": "Demain matin.",
+              "id": "q7",
               "options": [
                 "Précise le matin",
                 "Signifie soir",
                 "Passé",
                 "Invitation"
               ],
-              "correctAnswers": [0]
+              "question": "Matina (صباحا) avec ghadan…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "sa-anzur al-manazir : projet…",
+              "correctAnswers": [0],
               "explanation": "Visiter les sites.",
+              "id": "q8",
               "options": [
                 "Je vais voir les sites",
                 "Sites hier",
                 "Dormir",
                 "Non"
               ],
-              "correctAnswers": [0]
+              "question": "sa-anzur al-manazir : projet…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Le passé saffartu (سافرت) vs sa-usafir…",
+              "correctAnswers": [0],
               "explanation": "Passé accompli vs projet.",
+              "id": "q9",
               "options": [
                 "Passé vs futur",
                 "Deux futurs",
                 "Deux questions",
                 "Deux invitations"
               ],
-              "correctAnswers": [0]
+              "question": "Le passé saffartu (سافرت) vs sa-usafir…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Phrase projet complète type…",
+              "correctAnswers": [0],
               "explanation": "ghadan + sa- + lieu.",
+              "id": "q10",
               "options": [
                 "غدا سأسافر إلى …",
                 "ams sa-usafir",
                 "hal sa-usafir",
                 "lan ghadan ams"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase projet complète type…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Voyage et transport"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Santé et sport",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont des bonnes résolutions ?",
+              "correctAnswers": [0, 2],
               "explanation": "sa-atamarrasu and ghadan sa-ashrab maa kathiran = sport et boire plus d'eau demain.",
+              "id": "q1",
               "options": [
                 "سأتمرن sa-atamarrasu",
                 "تمرنت tamarrantu",
                 "غدا سأشرب ماء كثيرا",
                 "أمس riyada"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases sont des bonnes résolutions ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "sa-atamarrasu kulla yawm : …",
+              "correctAnswers": [0],
               "explanation": "S'entraîner chaque jour (projet).",
+              "id": "q2",
               "options": [
                 "Je vais m'entraîner chaque jour",
                 "Hier seulement",
                 "Invitation",
                 "Lan"
               ],
-              "correctAnswers": [0]
+              "question": "sa-atamarrasu kulla yawm : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "ma' (ماء) = …",
+              "correctAnswers": [0],
               "explanation": "Eau.",
+              "id": "q3",
               "options": ["Eau", "Pain", "Livre", "Bus"],
-              "correctAnswers": [0]
+              "question": "ma' (ماء) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "ghadan sa-anam mubakkiran : …",
+              "correctAnswers": [0],
               "explanation": "Dormir tôt demain.",
+              "id": "q4",
               "options": [
                 "Demain je dormirai tôt",
                 "Demain tard",
                 "Hier tôt",
                 "Veux-tu dormir"
               ],
-              "correctAnswers": [0]
+              "question": "ghadan sa-anam mubakkiran : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "sa-akul fawakih : projet…",
+              "correctAnswers": [0],
               "explanation": "Manger des fruits.",
+              "id": "q5",
               "options": [
                 "Je vais manger des fruits",
                 "Fruits hier",
                 "Refus fruits",
                 "Hal"
               ],
-              "correctAnswers": [0]
+              "question": "sa-akul fawakih : projet…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "kulla yawm (كل يوم) avec sa-…",
+              "correctAnswers": [0],
               "explanation": "Habitude / projet répété.",
+              "id": "q6",
               "options": [
                 "Chaque jour",
                 "Hier une fois",
                 "Jamais",
                 "Invitation seule"
               ],
-              "correctAnswers": [0]
+              "question": "kulla yawm (كل يوم) avec sa-…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "sa-ahfaz sihati : …",
+              "correctAnswers": [0],
               "explanation": "Préserver ma santé.",
+              "id": "q7",
               "options": [
                 "Je vais préserver ma santé",
                 "Malade hier",
                 "École",
                 "Parc"
               ],
-              "correctAnswers": [0]
+              "question": "sa-ahfaz sihati : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Transcription sa-anam = …",
+              "correctAnswers": [0],
               "explanation": "سأنام.",
+              "id": "q8",
               "options": ["سأنام", "سألعب", "سأذهب", "هل تريد"],
-              "correctAnswers": [0]
+              "question": "Transcription sa-anam = …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Projet : courir demain…",
+              "correctAnswers": [0],
               "explanation": "ghadan sa-ajri.",
+              "id": "q9",
               "options": [
                 "غدا سأجري",
                 "ams ajri",
                 "lan ajri seul sans sens",
                 "hal ajri"
               ],
-              "correctAnswers": [0]
+              "question": "Projet : courir demain…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Explication en classe : sa- montre…",
+              "correctAnswers": [0],
               "explanation": "Intention future.",
+              "id": "q10",
               "options": [
                 "Une intention future",
                 "Un fait terminé",
                 "Une politesse seule",
                 "Un nom"
               ],
-              "correctAnswers": [0]
+              "question": "Explication en classe : sa- montre…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Santé et sport"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Chez les autres",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels plans incluent une visite ?",
+              "correctAnswers": [0, 2],
               "explanation": "sa-azuru jaddati et ghadan fi bayt jaddati.",
+              "id": "q1",
               "options": [
                 "سأزور جدتي sa-azuru jaddati",
                 "زرت zurtu",
                 "غدا في بيت جدتي",
                 "lan azur"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels plans incluent une visite ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "jaddati (جدتي) = …",
+              "correctAnswers": [0],
               "explanation": "Ma grand-mère.",
+              "id": "q2",
               "options": ["Ma grand-mère", "Mon frère", "Prof", "Bus"],
-              "correctAnswers": [0]
+              "question": "jaddati (جدتي) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "sa-azuru (سأزور) = …",
+              "correctAnswers": [0],
               "explanation": "Je vais rendre visite.",
+              "id": "q3",
               "options": [
                 "Je vais rendre visite",
                 "Visite passée",
                 "Invitation ?",
                 "Non"
               ],
-              "correctAnswers": [0]
+              "question": "sa-azuru (سأزور) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "ghadan sa-atanaawash ma'a ahli : …",
+              "correctAnswers": [0],
               "explanation": "Dîner avec la famille demain.",
+              "id": "q4",
               "options": [
                 "Demain je dînerai avec ma famille",
                 "Hier famille",
                 "École",
                 "Lan"
               ],
-              "correctAnswers": [0]
+              "question": "ghadan sa-atanaawash ma'a ahli : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "ahli (أهلي) = …",
+              "correctAnswers": [0],
               "explanation": "Ma famille.",
+              "id": "q5",
               "options": ["Ma famille", "Mes amis seulement", "Demain", "Parc"],
-              "correctAnswers": [0]
+              "question": "ahli (أهلي) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "sa-uhaddithu sadiqi : …",
+              "correctAnswers": [0],
               "explanation": "Parler avec mon ami (projet).",
+              "id": "q6",
               "options": [
                 "Je vais parler à mon ami",
                 "Ami hier",
                 "Refus",
                 "Hal turid"
               ],
-              "correctAnswers": [0]
+              "question": "sa-uhaddithu sadiqi : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "fi bayt (في بيت) indique…",
+              "correctAnswers": [0],
               "explanation": "Chez / dans la maison de.",
+              "id": "q7",
               "options": [
                 "Lieu : chez",
                 "Temps : hier",
                 "Question",
                 "Négation"
               ],
-              "correctAnswers": [0]
+              "question": "fi bayt (في بيت) indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "zurtu (زرت) est…",
+              "correctAnswers": [0],
               "explanation": "Passé : j'ai visité.",
+              "id": "q8",
               "options": [
                 "Passé",
                 "Futur sa-",
                 "Invitation",
                 "Demain mot seul"
               ],
-              "correctAnswers": [0]
+              "question": "zurtu (زرت) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Plan poli : annoncer ghadan puis…",
+              "correctAnswers": [0],
               "explanation": "Verbe au futur sa-.",
+              "id": "q9",
               "options": [
                 "Verbe sa-",
                 "Seulement lan",
                 "Seulement ams",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Plan poli : annoncer ghadan puis…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "sa-ukhallis wajibati qabla ziyara : …",
+              "correctAnswers": [0],
               "explanation": "Finir devoirs avant visite.",
+              "id": "q10",
               "options": [
                 "Je finirai mes devoirs avant la visite",
                 "Visite sans devoirs passé",
                 "Invitation",
                 "Hier"
               ],
-              "correctAnswers": [0]
+              "question": "sa-ukhallis wajibati qabla ziyara : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Chez les autres"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Bilan futur proche",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels outils servent à parler de projets en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "ghadan pour le moment et sa- pour le futur proche.",
+              "id": "q1",
               "options": [
                 "غدا ghadan",
                 "س sa- devant le verbe",
                 "أمس ams seul pour demain",
                 "conditionnel français"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels outils servent à parler de projets en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Je vais manger : …",
+              "correctAnswers": [0],
               "explanation": "sa-akul.",
+              "id": "q2",
               "options": [
                 "سآكل sa-akul",
                 "أكلت akaltu",
                 "ams akul",
                 "hal akul"
               ],
-              "correctAnswers": [0]
+              "question": "Je vais manger : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Demain : …",
+              "correctAnswers": [0],
               "explanation": "ghadan.",
+              "id": "q3",
               "options": ["ghadan", "ams", "al-ān", "lan"],
-              "correctAnswers": [0]
+              "question": "Demain : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Phrase : « Demain je vais aller au parc »…",
+              "correctAnswers": [0],
               "explanation": "ghadan sa-adhhab ila al-hadiqa.",
+              "id": "q4",
               "options": [
                 "غدا سأذهب إلى الحديقة",
                 "أمس الحديقة",
                 "هل الحديقة",
                 "لن الحديقة seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « Demain je vais aller au parc »…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Je vais étudier : …",
+              "correctAnswers": [0],
               "explanation": "sa-adrus.",
+              "id": "q5",
               "options": [
                 "سأدرس sa-adrus",
                 "درست darrastu",
                 "ghadan seul",
                 "turid"
               ],
-              "correctAnswers": [0]
+              "question": "Je vais étudier : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Après-demain : …",
+              "correctAnswers": [0],
               "explanation": "ba'd ghadan.",
+              "id": "q6",
               "options": ["ba'd ghadan", "ams", "jum'a seul", "mat'ar"],
-              "correctAnswers": [0]
+              "question": "Après-demain : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Négation futur : …",
+              "correctAnswers": [0],
               "explanation": "lan + verbe.",
+              "id": "q7",
               "options": [
                 "lan + verbe",
                 "sa- seul sans sens",
                 "ghadan = non",
                 "na'am"
               ],
-              "correctAnswers": [0]
+              "question": "Négation futur : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Hier j'ai lu : …",
+              "correctAnswers": [0],
               "explanation": "qara'tu passé.",
+              "id": "q8",
               "options": [
                 "قرأت qara'tu",
                 "sa-aqrau",
                 "ghadan sa-aqrau",
                 "hal aqrau"
               ],
-              "correctAnswers": [0]
+              "question": "Hier j'ai lu : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Projet + lieu : on utilise souvent…",
+              "correctAnswers": [0],
               "explanation": "ila ou fi.",
+              "id": "q9",
               "options": ["ila / fi", "hal seulement", "lan seulement", "ams"],
-              "correctAnswers": [0]
+              "question": "Projet + lieu : on utilise souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "L'unité suivante traite surtout…",
+              "correctAnswers": [0],
               "explanation": "Invitations avec hal turid.",
+              "id": "q10",
               "options": [
                 "Des invitations",
                 "Du passé seul",
                 "Des nombres",
                 "De la météo lycée"
               ],
-              "correctAnswers": [0]
+              "question": "L'unité suivante traite surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bilan futur proche"
         }
-      ]
+      ],
+      "title": "Dire ce qu'on va faire"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Invitations",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "هل تريد hal turid",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles formules posent une invitation ?",
+              "correctAnswers": [0, 2],
               "explanation": "hal turid et hal turidina al-khuruuj commencent par « est-ce que tu veux ».",
+              "id": "q1",
               "options": [
                 "هل تريد hal turid",
                 "سأذهب seul sans question",
                 "هل تريدين الخروج hal turidina al-khuruuj",
                 "أمس ams"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formules posent une invitation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "hal turid (هل تريد) signifie…",
+              "correctAnswers": [0],
               "explanation": "Question « veux-tu ? » à un garçon / tu.",
+              "id": "q2",
               "options": ["Veux-tu ?", "Je veux", "Hier", "Demain seul"],
-              "correctAnswers": [0]
+              "question": "hal turid (هل تريد) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "hal turidina s'adresse à…",
+              "correctAnswers": [0],
               "explanation": "Forme féminine « veux-tu » (fille).",
+              "id": "q3",
               "options": [
                 "Une fille (tu féminin)",
                 "Un groupe masculin seul",
                 "Hier",
                 "Passé"
               ],
-              "correctAnswers": [0]
+              "question": "hal turidina s'adresse à…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Réponse positive courte : …",
+              "correctAnswers": [0],
               "explanation": "na'am = oui.",
+              "id": "q4",
               "options": [
                 "na'am (نعم)",
                 "la (لا) seule refus",
                 "ghadan",
                 "sa-adhhab seul"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse positive courte : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Refus poli : …",
+              "correctAnswers": [0],
               "explanation": "la shukran = non merci.",
+              "id": "q5",
               "options": ["la shukran (لا شكرا)", "na'am", "hal turid", "ams"],
-              "correctAnswers": [0]
+              "question": "Refus poli : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "al-khuruuj (الخروج) = …",
+              "correctAnswers": [0],
               "explanation": "Sortir.",
+              "id": "q6",
               "options": ["Sortir", "Dormir", "Lire", "École seule"],
-              "correctAnswers": [0]
+              "question": "al-khuruuj (الخروج) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Invitation : hal turid an ta'kula ma'i ? …",
+              "correctAnswers": [0],
               "explanation": "Veux-tu manger avec moi ?",
+              "id": "q7",
               "options": [
                 "Veux-tu manger avec moi ?",
                 "Je mange hier",
                 "Demain seul",
                 "Lan"
               ],
-              "correctAnswers": [0]
+              "question": "Invitation : hal turid an ta'kula ma'i ? …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "an (أن) après hal turid introduit…",
+              "correctAnswers": [0],
               "explanation": "Proposition de verbe.",
+              "id": "q8",
               "options": ["Un verbe proposé", "Hier", "Un nom seul", "Passé"],
-              "correctAnswers": [0]
+              "question": "an (أن) après hal turid introduit…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "ma'i (معي) = …",
+              "correctAnswers": [0],
               "explanation": "Avec moi.",
+              "id": "q9",
               "options": ["Avec moi", "Sans moi", "Chez toi seul", "Demain"],
-              "correctAnswers": [0]
+              "question": "ma'i (معي) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Hal commence souvent…",
+              "correctAnswers": [0],
               "explanation": "Une question oui/non.",
+              "id": "q10",
               "options": [
                 "Une question",
                 "Un récit passé",
                 "Une négation lan",
                 "Un chiffre"
               ],
-              "correctAnswers": [0]
+              "question": "Hal commence souvent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "هل تريد hal turid"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Accepter une invitation",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles réponses acceptent ?",
+              "correctAnswers": [0, 1],
               "explanation": "na'am bishshukr et na'am ma'a plaisir équivalent afwan / oui.",
+              "id": "q1",
               "options": [
                 "نعم na'am",
                 "نعم بشكر na'am bishshukr",
                 "لا شكرا la shukran",
                 "لن ألعب lan al'ab"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses acceptent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Avec plaisir » en arabe courant : …",
+              "correctAnswers": [0],
               "explanation": "bi kulll farah ou bishshukr selon le manuel.",
+              "id": "q2",
               "options": [
                 "bi farah / bishshukr (بفرح / بشكر)",
                 "la shukran",
                 "ams",
                 "hal turid"
               ],
-              "correctAnswers": [0]
+              "question": "« Avec plaisir » en arabe courant : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Après na'am, on peut dire ghadan…",
+              "correctAnswers": [0],
               "explanation": "Préciser le moment accepté.",
+              "id": "q3",
               "options": [
                 "Pour confirmer le jour",
                 "Pour refuser",
                 "Pour dire hier",
                 "Pour effacer l'invitation"
               ],
-              "correctAnswers": [0]
+              "question": "Après na'am, on peut dire ghadan…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "sa-nadhhab ma'an (سنذهب معا) = …",
+              "correctAnswers": [0],
               "explanation": "Nous irons ensemble (réponse projet).",
+              "id": "q4",
               "options": [
                 "Nous irons ensemble",
                 "Je refuse",
                 "Hier ensemble",
                 "Question seule"
               ],
-              "correctAnswers": [0]
+              "question": "sa-nadhhab ma'an (سنذهب معا) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "mumtaz (ممتاز) après invitation…",
+              "correctAnswers": [0],
               "explanation": "Excellent / d'accord.",
+              "id": "q5",
               "options": [
                 "Marque l'enthousiasme",
                 "Refus",
                 "Passé",
                 "Négation"
               ],
-              "correctAnswers": [0]
+              "question": "mumtaz (ممتاز) après invitation…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "afwan (عفوا) dans échange poli…",
+              "correctAnswers": [0],
               "explanation": "Je t'en prie / de rien selon contexte.",
+              "id": "q6",
               "options": [
                 "Formule de politesse",
                 "Non merci",
                 "Demain",
                 "Sortir"
               ],
-              "correctAnswers": [0]
+              "question": "afwan (عفوا) dans échange poli…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Accepter + lieu : na'am ila al-hadiqa…",
+              "correctAnswers": [0],
               "explanation": "Oui (pour aller) au parc.",
+              "id": "q7",
               "options": [
                 "Oui pour le parc",
                 "Non parc",
                 "Hier parc",
                 "Hal parc"
               ],
-              "correctAnswers": [0]
+              "question": "Accepter + lieu : na'am ila al-hadiqa…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "shukran (شكرا) après accord…",
+              "correctAnswers": [0],
               "explanation": "Remercier.",
+              "id": "q8",
               "options": ["Remercie", "Refuse", "Question", "Lan"],
-              "correctAnswers": [0]
+              "question": "shukran (شكرا) après accord…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Inviter puis accepter : ordre logique…",
+              "correctAnswers": [0],
               "explanation": "hal turid → na'am.",
+              "id": "q9",
               "options": [
                 "Question puis oui",
                 "Oui puis question inversée seule",
                 "Ams",
                 "Lan d'abord"
               ],
-              "correctAnswers": [0]
+              "question": "Inviter puis accepter : ordre logique…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "ma'an (معا) = …",
+              "correctAnswers": [0],
               "explanation": "Ensemble.",
+              "id": "q10",
               "options": ["Ensemble", "Seul", "Hier", "Jamais"],
-              "correctAnswers": [0]
+              "question": "ma'an (معا) = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Accepter une invitation"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Refuser poliment",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles réponses refusent sans agressivité ?",
+              "correctAnswers": [0, 2],
               "explanation": "la shukran et la asif la cannot refusent poliment.",
+              "id": "q1",
               "options": [
                 "لا شكرا la shukran",
                 "نعم na'am",
                 "لا آسف la asif",
                 "ممتاز mumtaz"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles réponses refusent sans agressivité ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "la asif (لا آسف) = …",
+              "correctAnswers": [0],
               "explanation": "Non désolé.",
+              "id": "q2",
               "options": ["Non, désolé", "Oui merci", "Demain", "Ensemble"],
-              "correctAnswers": [0]
+              "question": "la asif (لا آسف) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Refus + excuse : lan astati'…",
+              "correctAnswers": [0],
               "explanation": "Je ne peux pas (lan astati').",
+              "id": "q3",
               "options": [
                 "Je ne peux pas",
                 "Je peux demain",
                 "Invitation",
                 "Hal turid"
               ],
-              "correctAnswers": [0]
+              "question": "Refus + excuse : lan astati'…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "la astatī' al-yawm : …",
+              "correctAnswers": [0],
               "explanation": "Je ne peux pas aujourd'hui.",
+              "id": "q4",
               "options": [
                 "Pas possible aujourd'hui",
                 "Oui aujourd'hui",
                 "Hier",
                 "Parc"
               ],
-              "correctAnswers": [0]
+              "question": "la astatī' al-yawm : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Après refus, on peut proposer…",
+              "correctAnswers": [0],
               "explanation": "ghadan instead ? autre moment.",
+              "id": "q5",
               "options": [
                 "Un autre moment (ghadan)",
                 "Rien jamais",
                 "Insulter",
                 "Hal répété"
               ],
-              "correctAnswers": [0]
+              "question": "Après refus, on peut proposer…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "la (لا) seul indique…",
+              "correctAnswers": [0],
               "explanation": "Négation / non.",
+              "id": "q6",
               "options": ["Non", "Oui", "Merci", "Ensemble"],
-              "correctAnswers": [0]
+              "question": "la (لا) seul indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Refus poli en français équivalent…",
+              "correctAnswers": [0],
               "explanation": "Non merci / désolé.",
+              "id": "q7",
               "options": ["Non merci", "Avec plaisir", "Veux-tu", "Je vais"],
-              "correctAnswers": [0]
+              "question": "Refus poli en français équivalent…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "lan astati' al-khuruuj : …",
+              "correctAnswers": [0],
               "explanation": "Je ne peux pas sortir.",
+              "id": "q8",
               "options": [
                 "Impossible de sortir",
                 "Sortons",
                 "Hier sorti",
                 "Hal"
               ],
-              "correctAnswers": [0]
+              "question": "lan astati' al-khuruuj : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "ushaarikukum qabla : refus doux…",
+              "correctAnswers": [0],
               "explanation": "Peut-être une autre fois (idée 5e).",
+              "id": "q9",
               "options": [
                 "Reporter l'invitation",
                 "Accepter tout de suite",
                 "Ams",
                 "Na'am"
               ],
-              "correctAnswers": [0]
+              "question": "ushaarikukum qabla : refus doux…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "la shukran reste…",
+              "correctAnswers": [0],
               "explanation": "Formule standard de refus poli.",
+              "id": "q10",
               "options": ["Polie", "Grossière", "Question", "Futur sa-"],
-              "correctAnswers": [0]
+              "question": "la shukran reste…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Refuser poliment"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Heure et lieu",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles questions précisent un rendez-vous ?",
+              "correctAnswers": [0, 2],
               "explanation": "fi ayy waqt et ayna naltaqi demandent heure et lieu.",
+              "id": "q1",
               "options": [
                 "في أي وقت fi ayy waqt",
                 "هل تريد hal turid seule sans détail",
                 "أين نلتقي ayna naltaqi",
                 "أمس ams"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles questions précisent un rendez-vous ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "fi ayy waqt (في أي وقت) = …",
+              "correctAnswers": [0],
               "explanation": "À quelle heure ?",
+              "id": "q2",
               "options": ["À quelle heure ?", "Où ?", "Pourquoi ?", "Hier ?"],
-              "correctAnswers": [0]
+              "question": "fi ayy waqt (في أي وقت) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "ayna (أين) = …",
+              "correctAnswers": [0],
               "explanation": "Où ?",
+              "id": "q3",
               "options": ["Où ?", "Quand ?", "Qui ?", "Non"],
-              "correctAnswers": [0]
+              "question": "ayna (أين) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "naltaqi (نلتقي) = …",
+              "correctAnswers": [0],
               "explanation": "Nous nous retrouvons.",
+              "id": "q4",
               "options": [
                 "Nous nous retrouvons",
                 "Je refuse",
                 "Hier",
                 "Manger seul"
               ],
-              "correctAnswers": [0]
+              "question": "naltaqi (نلتقي) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Réponse heure : as-sā'a arba'a…",
+              "correctAnswers": [0],
               "explanation": "Quatre heures.",
+              "id": "q5",
               "options": [
                 "À quatre heures",
                 "Quatre livres",
                 "Hier quatre",
                 "Hal"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse heure : as-sā'a arba'a…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "indama al-madrasa : lieu…",
+              "correctAnswers": [0],
               "explanation": "Devant l'école.",
+              "id": "q6",
               "options": ["Devant l'école", "Dans avion", "Nuit", "Refus"],
-              "correctAnswers": [0]
+              "question": "indama al-madrasa : lieu…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "ghadan as-sā'a al-'ashara : …",
+              "correctAnswers": [0],
               "explanation": "Demain à dix heures.",
+              "id": "q7",
               "options": ["Demain 10 h", "Hier 10 h", "Invitation ?", "Lan"],
-              "correctAnswers": [0]
+              "question": "ghadan as-sā'a al-'ashara : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Invitation complète : hal turid + …",
+              "correctAnswers": [0],
               "explanation": "Heure et/ou lieu.",
+              "id": "q8",
               "options": [
                 "Détails de rendez-vous",
                 "Seulement ams",
                 "Passé",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Invitation complète : hal turid + …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "as-sā'a (الساعة) concerne…",
+              "correctAnswers": [0],
               "explanation": "L'heure.",
+              "id": "q9",
               "options": ["Le temps / heure", "La couleur", "Famille", "Non"],
-              "correctAnswers": [0]
+              "question": "as-sā'a (الساعة) concerne…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "ayna naltaqi ghadan : …",
+              "correctAnswers": [0],
               "explanation": "Où on se voit demain ?",
+              "id": "q10",
               "options": [
                 "Où se voir demain ?",
                 "Quand hier ?",
                 "Oui",
                 "Merci refus"
               ],
-              "correctAnswers": [0]
+              "question": "ayna naltaqi ghadan : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Heure et lieu"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Inviter à manger",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases invitent à table ?",
+              "correctAnswers": [0, 2],
               "explanation": "hal turid al-ghada' et hal turidina al-'asha'.",
+              "id": "q1",
               "options": [
                 "هل تريد الغداء hal turid al-ghada'",
                 "سأدرس sa-adrus",
                 "هل تريدين العشاء hal turidina al-'asha'",
                 "lan akul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases invitent à table ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "al-ghada' (الغداء) = …",
+              "correctAnswers": [0],
               "explanation": "Déjeuner.",
+              "id": "q2",
               "options": ["Déjeuner", "Dîner soir seul", "Bus", "Parc"],
-              "correctAnswers": [0]
+              "question": "al-ghada' (الغداء) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "al-'asha' (العشاء) = …",
+              "correctAnswers": [0],
               "explanation": "Dîner.",
+              "id": "q3",
               "options": ["Dîner", "Petit-déj", "École", "Hier"],
-              "correctAnswers": [0]
+              "question": "al-'asha' (العشاء) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "na'am shukran pour repas…",
+              "correctAnswers": [0],
               "explanation": "Acceptation remerciée.",
+              "id": "q4",
               "options": ["Oui merci", "Non merci", "Hal", "Ams"],
-              "correctAnswers": [0]
+              "question": "na'am shukran pour repas…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "fi al-mat'am (في المطعم) = …",
+              "correctAnswers": [0],
               "explanation": "Au restaurant.",
+              "id": "q5",
               "options": [
                 "Au restaurant",
                 "À l'école",
                 "Maison seule",
                 "Demain mot"
               ],
-              "correctAnswers": [0]
+              "question": "fi al-mat'am (في المطعم) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "hal turid qahwatan : …",
+              "correctAnswers": [0],
               "explanation": "Veux-tu un café ?",
+              "id": "q6",
               "options": ["Veux-tu un café ?", "Café hier", "Lan", "Sa-adhhab"],
-              "correctAnswers": [0]
+              "question": "hal turid qahwatan : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "ma'i fi al-bayt : invitation…",
+              "correctAnswers": [0],
               "explanation": "Chez moi.",
+              "id": "q7",
               "options": ["Avec moi à la maison", "Parc", "Refus", "Passé"],
-              "correctAnswers": [0]
+              "question": "ma'i fi al-bayt : invitation…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Refus repas : la shukran ana mashghul…",
+              "correctAnswers": [0],
               "explanation": "Non merci, je suis occupé.",
+              "id": "q8",
               "options": [
                 "Refus occupé",
                 "Oui j'ai faim",
                 "Hal",
                 "Ghadan seul"
               ],
-              "correctAnswers": [0]
+              "question": "Refus repas : la shukran ana mashghul…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "sa-nakul ma'an : …",
+              "correctAnswers": [0],
               "explanation": "Nous mangerons ensemble.",
+              "id": "q9",
               "options": [
                 "Nous mangerons ensemble",
                 "Je mange hier",
                 "Question",
                 "Lan"
               ],
-              "correctAnswers": [0]
+              "question": "sa-nakul ma'an : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Politesse : inviter avec hal turid + nom du repas…",
+              "correctAnswers": [0],
               "explanation": "Formule claire 5e.",
+              "id": "q10",
               "options": ["Question + repas", "Sa- seul", "Ams", "Rien"],
-              "correctAnswers": [0]
+              "question": "Politesse : inviter avec hal turid + nom du repas…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Inviter à manger"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Inviter au sport",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles propositions concernent le sport ?",
+              "correctAnswers": [0, 1],
               "explanation": "hal turid an tal'ab kura and hal turid al-sibaha.",
+              "id": "q1",
               "options": [
                 "هل تريد أن تلعب كرة",
                 "هل تريد السباحة",
                 "سأنام sa-anam",
                 "أمس kura"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles propositions concernent le sport ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "tal'ab kura : …",
+              "correctAnswers": [0],
               "explanation": "Jouer au ballon.",
+              "id": "q2",
               "options": ["Jouer au ballon", "Dormir", "Lire", "Refus"],
-              "correctAnswers": [0]
+              "question": "tal'ab kura : …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "al-sibaha (السباحة) = …",
+              "correctAnswers": [0],
               "explanation": "Natation.",
+              "id": "q3",
               "options": ["Natation", "Foot", "Devoirs", "Hier"],
-              "correctAnswers": [0]
+              "question": "al-sibaha (السباحة) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "na'am sa-nal'ab : …",
+              "correctAnswers": [0],
               "explanation": "Oui, nous jouerons.",
+              "id": "q4",
               "options": ["Oui, on jouera", "Non", "Hier joué", "Hal"],
-              "correctAnswers": [0]
+              "question": "na'am sa-nal'ab : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "fi al-mal'ab (في الملعب) = …",
+              "correctAnswers": [0],
               "explanation": "Au terrain.",
+              "id": "q5",
               "options": ["Au terrain / stade", "Cuisine", "Bus", "Lan"],
-              "correctAnswers": [0]
+              "question": "fi al-mal'ab (في الملعب) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "hal turid an tajri ma'i : …",
+              "correctAnswers": [0],
               "explanation": "Veux-tu courir avec moi ?",
+              "id": "q6",
               "options": [
                 "Veux-tu courir avec moi ?",
                 "Je cours hier",
                 "Manger",
                 "Non merci seul mot"
               ],
-              "correctAnswers": [0]
+              "question": "hal turid an tajri ma'i : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Refus sport : la asif mashghul…",
+              "correctAnswers": [0],
               "explanation": "Désolé occupé.",
+              "id": "q7",
               "options": ["Désolé, occupé", "Oui", "Demain seul", "Hal"],
-              "correctAnswers": [0]
+              "question": "Refus sport : la asif mashghul…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "ghadan ba'd al-madrasa : moment…",
+              "correctAnswers": [0],
               "explanation": "Demain après l'école.",
+              "id": "q8",
               "options": [
                 "Demain après l'école",
                 "Hier matin",
                 "Nuit",
                 "Refus"
               ],
-              "correctAnswers": [0]
+              "question": "ghadan ba'd al-madrasa : moment…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "sa-natamarran sa'a : …",
+              "correctAnswers": [0],
               "explanation": "Nous nous entraînerons une heure.",
+              "id": "q9",
               "options": [
                 "Entraînement une heure",
                 "Dormir",
                 "Invitation ?",
                 "Ams"
               ],
-              "correctAnswers": [0]
+              "question": "sa-natamarran sa'a : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Invitation sport : verbe après an…",
+              "correctAnswers": [0],
               "explanation": "tal'ab, tajri, etc.",
+              "id": "q10",
               "options": [
                 "Verbe d'activité",
                 "Passé seul",
                 "Lan seul",
                 "Ghada'"
               ],
-              "correctAnswers": [0]
+              "question": "Invitation sport : verbe après an…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Inviter au sport"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Inviter au cinéma",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases proposent une sortie culturelle ?",
+              "correctAnswers": [0, 1],
               "explanation": "hal turid an tadhhuba ila al-sinima and hal turidina film.",
+              "id": "q1",
               "options": [
                 "هل تريد أن تذهب إلى السينما",
                 "هل تريدين فيلم hal turidina film",
                 "lan adhhab",
                 "أمس sinima"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases proposent une sortie culturelle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "al-sinima (السينma) = …",
+              "correctAnswers": [0],
               "explanation": "Cinéma.",
+              "id": "q2",
               "options": ["Cinéma", "École", "Mer", "Pain"],
-              "correctAnswers": [0]
+              "question": "al-sinima (السينma) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "film (فيلم) = …",
+              "correctAnswers": [0],
               "explanation": "Film.",
+              "id": "q3",
               "options": ["Film", "Livre seul", "Bus", "Hier"],
-              "correctAnswers": [0]
+              "question": "film (فيلم) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "na'am mumtaz : …",
+              "correctAnswers": [0],
               "explanation": "Oui, super.",
+              "id": "q4",
               "options": [
                 "Acceptation enthousiaste",
                 "Refus",
                 "Question",
                 "Lan"
               ],
-              "correctAnswers": [0]
+              "question": "na'am mumtaz : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "as-sā'a sittun : rendez-vous…",
+              "correctAnswers": [0],
               "explanation": "Six heures.",
+              "id": "q5",
               "options": ["À six heures", "Six films", "Hier", "Hal"],
-              "correctAnswers": [0]
+              "question": "as-sā'a sittun : rendez-vous…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "la shukran la uhibbu : …",
+              "correctAnswers": [0],
               "explanation": "Non merci, je n'aime pas.",
+              "id": "q6",
               "options": ["Refus goût", "J'adore", "Demain", "Ensemble"],
-              "correctAnswers": [0]
+              "question": "la shukran la uhibbu : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "sa-nashuhu al-film : …",
+              "correctAnswers": [0],
               "explanation": "Nous regarderons le film.",
+              "id": "q7",
               "options": [
                 "Nous regarderons le film",
                 "Film passé",
                 "Invitation ?",
                 "Ams"
               ],
-              "correctAnswers": [0]
+              "question": "sa-nashuhu al-film : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "ma'a asdiqa' : …",
+              "correctAnswers": [0],
               "explanation": "Avec des amis.",
+              "id": "q8",
               "options": ["Avec des amis", "Seul obligé", "Prof", "Refus"],
-              "correctAnswers": [0]
+              "question": "ma'a asdiqa' : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "hal turid + ila al-sinima structure…",
+              "correctAnswers": [0],
               "explanation": "Veux-tu aller au cinéma.",
+              "id": "q9",
               "options": [
                 "Question + lieu",
                 "Passé",
                 "Lan",
                 "Ghadan sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "hal turid + ila al-sinima structure…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Après accord, confirmer l'heure avec…",
+              "correctAnswers": [0],
               "explanation": "fi ayy waqt / as-sā'a.",
+              "id": "q10",
               "options": [
                 "Question d'heure",
                 "Ams",
                 "La shukran",
                 "Hal turid seul"
               ],
-              "correctAnswers": [0]
+              "question": "Après accord, confirmer l'heure avec…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Inviter au cinéma"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Inviter plusieurs personnes",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles formules visent un groupe ?",
+              "correctAnswers": [0, 2],
               "explanation": "hal turiduna (vous) et hal turid an tal'abu antum.",
+              "id": "q1",
               "options": [
                 "هل تريدون hal turiduna",
                 "هل تريد hal tu seul",
                 "هل تريد أن تلعبوا",
                 "سأنام"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formules visent un groupe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "hal turiduna (هل تريدون) = …",
+              "correctAnswers": [0],
               "explanation": "Voulez-vous (pluriel) ?",
+              "id": "q2",
               "options": ["Voulez-vous ?", "Veux-tu fille", "Hier", "Passé"],
-              "correctAnswers": [0]
+              "question": "hal turiduna (هل تريدون) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "na'am sa-nadhhab jami'an : …",
+              "correctAnswers": [0],
               "explanation": "Oui, nous irons tous.",
+              "id": "q3",
               "options": ["Oui, tous ensemble", "Non", "Un seul", "Ams"],
-              "correctAnswers": [0]
+              "question": "na'am sa-nadhhab jami'an : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "jami'an (جميعا) = …",
+              "correctAnswers": [0],
               "explanation": "Tous.",
+              "id": "q4",
               "options": ["Tous", "Personne", "Hier", "Refus"],
-              "correctAnswers": [0]
+              "question": "jami'an (جميعا) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Inviter des camarades : hal turiduna al-khuruuj…",
+              "correctAnswers": [0],
               "explanation": "Voulez-vous sortir ?",
+              "id": "q5",
               "options": [
                 "Sortie de groupe",
                 "Devoir seul",
                 "Lan",
                 "Ghadan seul"
               ],
-              "correctAnswers": [0]
+              "question": "Inviter des camarades : hal turiduna al-khuruuj…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Refus d'un du groupe : la asif…",
+              "correctAnswers": [0],
               "explanation": "Désolé (un refuse).",
+              "id": "q6",
               "options": [
                 "Refus individuel poli",
                 "Tous oui",
                 "Hal",
                 "Sa-adhhab seul"
               ],
-              "correctAnswers": [0]
+              "question": "Refus d'un du groupe : la asif…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "antum (أنتم) = …",
+              "correctAnswers": [0],
               "explanation": "Vous (masculin pluriel).",
+              "id": "q7",
               "options": ["Vous (pluriel)", "Je", "Elle", "Hier"],
-              "correctAnswers": [0]
+              "question": "antum (أنتم) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "sa-najtami' fi al-hadiqa : …",
+              "correctAnswers": [0],
               "explanation": "On se retrouve au parc.",
+              "id": "q8",
               "options": ["Rendez-vous parc", "École hier", "Non", "Hal fille"],
-              "correctAnswers": [0]
+              "question": "sa-najtami' fi al-hadiqa : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Différence hal turid / hal turiduna…",
+              "correctAnswers": [0],
               "explanation": "Un interlocuteur vs plusieurs.",
+              "id": "q9",
               "options": [
                 "Singulier vs pluriel",
                 "Passé vs futur",
                 "Manger vs dormir",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Différence hal turid / hal turiduna…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Réponse groupe positive : …",
+              "correctAnswers": [0],
               "explanation": "na'am sa-nadhhab ma'an.",
+              "id": "q10",
               "options": [
                 "Oui, ensemble",
                 "La shukran tous",
                 "Ams",
                 "Lan seul"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse groupe positive : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Inviter plusieurs personnes"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Récap politesse",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots sont des formules de politesse ?",
+              "correctAnswers": [0, 2],
               "explanation": "shukran et afwan accompagnent acceptation ou échange.",
+              "id": "q1",
               "options": [
                 "شكرا shukran",
                 "لا شكرا la shukran",
                 "عفوا afwan",
                 "هل تريد hal turid"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots sont des formules de politesse ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Marhaban (مرحبا) dans invitation…",
+              "correctAnswers": [0],
               "explanation": "Bienvenue / accueil.",
+              "id": "q2",
               "options": ["Accueil chaleureux", "Refus", "Hier", "Lan"],
-              "correctAnswers": [0]
+              "question": "Marhaban (مرحبا) dans invitation…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Inviter : d'abord saluer puis…",
+              "correctAnswers": [0],
               "explanation": "hal turid…",
+              "id": "q3",
               "options": ["hal turid", "lan", "ams", "passé"],
-              "correctAnswers": [0]
+              "question": "Inviter : d'abord saluer puis…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "na'am + shukran montre…",
+              "correctAnswers": [0],
               "explanation": "Acceptation et gratitude.",
+              "id": "q4",
               "options": ["Oui et merci", "Refus", "Question", "Futur seul"],
-              "correctAnswers": [0]
+              "question": "na'am + shukran montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "la shukran vs na'am…",
+              "correctAnswers": [0],
               "explanation": "Refus vs acceptation.",
+              "id": "q5",
               "options": [
                 "Opposés",
                 "Synonymes",
                 "Deux questions",
                 "Deux passés"
               ],
-              "correctAnswers": [0]
+              "question": "la shukran vs na'am…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "hal turid an ta'tiya : …",
+              "correctAnswers": [0],
               "explanation": "Veux-tu venir ?",
+              "id": "q6",
               "options": [
                 "Veux-tu venir ?",
                 "Tu es venu hier",
                 "Dormir",
                 "Parc seul"
               ],
-              "correctAnswers": [0]
+              "question": "hal turid an ta'tiya : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "ta'ti (تأتي) = …",
+              "correctAnswers": [0],
               "explanation": "Venir.",
+              "id": "q7",
               "options": ["Venir", "Partir passé", "Manger", "Non"],
-              "correctAnswers": [0]
+              "question": "ta'ti (تأتي) = …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Proposer ghadan dans invitation…",
+              "correctAnswers": [0],
               "explanation": "Fixe le jour.",
+              "id": "q8",
               "options": [
                 "Précise demain",
                 "Efface l'invitation",
                 "Signifie hier",
                 "Remplace hal"
               ],
-              "correctAnswers": [0]
+              "question": "Proposer ghadan dans invitation…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Dialogue type : hal turid → na'am → …",
+              "correctAnswers": [0],
               "explanation": "shukran ou détail heure.",
+              "id": "q9",
               "options": ["Merci ou détail", "Lan", "Ams", "Rien"],
-              "correctAnswers": [0]
+              "question": "Dialogue type : hal turid → na'am → …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "En 5e, invitation = surtout…",
+              "correctAnswers": [0],
               "explanation": "hal turid + réponses courtes.",
+              "id": "q10",
               "options": [
                 "Question hal + oui/non poli",
                 "Conditionnel français",
                 "6e recopiée",
                 "Passé seul"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, invitation = surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Récap politesse"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Bilan invitations",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels couples question / réponse sont cohérents ?",
+              "correctAnswers": [0, 1],
               "explanation": "hal turid → na'am et hal turid → la shukran.",
+              "id": "q1",
               "options": [
                 "hal turid → na'am",
                 "hal turid → la shukran",
                 "hal turid → ams",
                 "sa-adhhab → hal turid"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels couples question / réponse sont cohérents ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Veux-tu sortir ? …",
+              "correctAnswers": [0],
               "explanation": "hal turid al-khuruuj.",
+              "id": "q2",
               "options": [
                 "hal turid al-khuruuj",
                 "sa-adhhab ams",
                 "lan turid",
                 "ghadan seul"
               ],
-              "correctAnswers": [0]
+              "question": "Veux-tu sortir ? …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Oui : …",
+              "correctAnswers": [0],
               "explanation": "na'am.",
+              "id": "q3",
               "options": ["na'am", "la shukran", "lan", "ams"],
-              "correctAnswers": [0]
+              "question": "Oui : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Non merci : …",
+              "correctAnswers": [0],
               "explanation": "la shukran.",
+              "id": "q4",
               "options": ["la shukran", "na'am", "hal turid", "sa-nakul"],
-              "correctAnswers": [0]
+              "question": "Non merci : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "À quelle heure ? …",
+              "correctAnswers": [0],
               "explanation": "fi ayy waqt.",
+              "id": "q5",
               "options": [
                 "fi ayy waqt",
                 "ayna seul pour heure",
                 "ghadan seul",
                 "turid"
               ],
-              "correctAnswers": [0]
+              "question": "À quelle heure ? …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Où on se retrouve ? …",
+              "correctAnswers": [0],
               "explanation": "ayna naltaqi.",
+              "id": "q6",
               "options": [
                 "ayna naltaqi",
                 "fi ayy waqt pour lieu",
                 "la",
                 "sa-anam"
               ],
-              "correctAnswers": [0]
+              "question": "Où on se retrouve ? …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Ensemble : …",
+              "correctAnswers": [0],
               "explanation": "ma'an / ma'a.",
+              "id": "q7",
               "options": ["ma'an", "ams", "lan", "hal seul"],
-              "correctAnswers": [0]
+              "question": "Ensemble : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Veux-tu (fille) : …",
+              "correctAnswers": [0],
               "explanation": "hal turidina.",
+              "id": "q8",
               "options": [
                 "hal turidina",
                 "hal turiduna",
                 "sa-adhhab",
                 "qara'tu"
               ],
-              "correctAnswers": [0]
+              "question": "Veux-tu (fille) : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Voulez-vous : …",
+              "correctAnswers": [0],
               "explanation": "hal turiduna.",
+              "id": "q9",
               "options": [
                 "hal turiduna",
                 "hal turidina",
                 "dhahabtu",
                 "lan ghadan"
               ],
-              "correctAnswers": [0]
+              "question": "Voulez-vous : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Chapitre 06 en 5e arabe : thèmes…",
+              "correctAnswers": [0],
               "explanation": "Futur (sa-, ghadan) et invitations (hal turid).",
+              "id": "q10",
               "options": [
                 "Projets futurs et invitations",
                 "Seulement passé",
                 "Géographie",
                 "Lycée conditionnel"
               ],
-              "correctAnswers": [0]
+              "question": "Chapitre 06 en 5e arabe : thèmes…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bilan invitations"
         }
-      ]
+      ],
+      "title": "Invitations"
     }
-  ]
+  ],
+  "year": "5e"
 }

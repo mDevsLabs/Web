@@ -4,7 +4,7 @@
 
 Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes.
 
-Body:
+Corps :
 
 - `name: string`
 - `text: string` The command's arguments.
@@ -13,7 +13,7 @@ Body:
 - `skills?: PromptInput.SkillAttachment[]`
 - `delivery?: "steer" | "queue"` steer delivers before the agent's next model call, even mid-work. queue waits until the agent finishes its current work, then delivers one queued item at a time. Sending defaults to steer.
 
-Returns: nothing
+Renvoie : rien
 
 ## Types
 

@@ -5,8 +5,6 @@ import { sniffImageType } from "@/lib/search/image-sniff";
 import { isAllowedImageHost } from "@/lib/security/image-hosts";
 import { safeFetchBuffer } from "@/lib/web/safe-fetch";
 
-export const maxDuration = 15;
-
 // Plafond volontairement modeste : une vignette de résultat de recherche n'a
 // aucune raison de peser davantage.
 const MAX_IMAGE_BYTES = 5_000_000;
@@ -30,7 +28,7 @@ function hostAutorise(hostname: string): boolean {
 
 function responseHeaders(contentType: string): Record<string, string> {
   return {
-    "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+    "Cache-Control": "private, max-age=86400",
     "Content-Security-Policy": "default-src 'none'; sandbox",
     "Content-Type": contentType,
     "Cross-Origin-Resource-Policy": "same-origin",
@@ -65,8 +63,8 @@ export async function GET(request: NextRequest) {
   let parsed: URL;
   try {
     parsed = new URL(targetUrl);
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      return new NextResponse("Protocole invalide", { status: 400 });
+    if (parsed.protocol !== "https:") {
+      return new NextResponse("Protocole HTTPS requis", { status: 400 });
     }
     if (!hostAutorise(parsed.hostname)) {
       return new NextResponse("Hôte d'image non autorisé", { status: 400 });

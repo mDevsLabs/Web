@@ -76,7 +76,7 @@ const serve = (database: string, mediaBlob: boolean) =>
 const client = (handler: (request: Request) => Promise<Response>, capabilities?: string) =>
   MaiCode.make({
     baseUrl: "http://mai.local",
-    ...(capabilities === undefined ? {} : { headers: { "X-MaiCode-Capabilities": capabilities } }),
+    ...(capabilities === undefined ? {} : { headers: { "x-mai-capabilities": capabilities } }),
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
     }),
@@ -116,12 +116,12 @@ it.live("serves stored media as refs only to clients that opt in while experimen
                 name: "shot.png",
                 bytes: size(png),
               },
+              // Text stays inline: it reaches the model as text anyway.
               {
-                uri: media(text),
+                data: text,
                 mime: "text/plain",
                 source: { type: "uri", uri: "file:///workspace/readme.txt" },
                 name: "readme.txt",
-                bytes: size(text),
               },
               {
                 uri: media(svg),
@@ -158,7 +158,7 @@ it.live("serves stored media as refs only to clients that opt in while experimen
           },
         ])
         const single: unknown = await opted.session.message.get({ sessionID, messageID: "msg_media_user" })
-        expect(single).toMatchObject({ files: [{ uri: media(png) }, { uri: media(text) }, {}, {}] })
+        expect(single).toMatchObject({ files: [{ uri: media(png) }, { data: text }, {}, {}] })
         expect(await plain.session.message.get({ sessionID, messageID: "msg_media_user" })).toEqual(user)
         expect((await opted.experimental.session.export({ sessionID })).messages).toEqual([user, assistant])
 
@@ -216,10 +216,10 @@ it.live("serves stored media as refs only to clients that opt in while experimen
         const gone = "e".repeat(64)
         const orphan = "d".repeat(64)
         const db = new Sqlite(database)
-        db.run("INSERT INTO blob (hash, mime, bytes, data, time_created) VALUES (?, 'image/png', 3, ?, 1)", [
-          orphan,
-          Buffer.from("abc"),
-        ])
+        db.run(
+          "INSERT INTO blob_v2 (id, hash, mime, bytes, time_created, time_updated) VALUES ('blb_orphan', ?, 'image/png', 3, 1, 1)",
+          [orphan],
+        )
         db.run(
           "INSERT INTO session_message (id, session_id, type, seq, time_created, time_updated, data) VALUES (?, ?, 'user', 1001, 1001, 1001, ?)",
           [
@@ -320,11 +320,10 @@ it.live("follows experimental.media_blob from the session's project config and s
 
         // A blob no message or inbox item references is unreadable, by route or as a prompt attachment.
         const db = new Sqlite(database)
-        db.run("INSERT INTO blob (hash, mime, bytes, data, time_created) VALUES (?, 'text/plain', ?, ?, 1)", [
-          hash(text),
-          size(text),
-          Buffer.from(text, "base64"),
-        ])
+        db.run(
+          "INSERT INTO blob_v2 (id, hash, mime, bytes, time_created, time_updated) VALUES ('blb_unreferenced', ?, 'text/plain', ?, 1, 1)",
+          [hash(text), size(text)],
+        )
         db.close()
         expect((await handler(new Request(route(text)))).status).toBe(404)
         const attached = await opted.session

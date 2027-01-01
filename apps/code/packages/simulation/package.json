@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-simulation",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -58,13 +58,12 @@
   },
   "dependencies": {
     "@mdevs/mai-core": "workspace:*",
-    "@mdevs/mai-ai": "workspace:*",
     "@mdevs/mai-plugin": "workspace:*",
     "@mdevs/mai-protocol": "workspace:*",
     "@mdevs/mai-util": "workspace:*",
     "@opentui/core": "catalog:",
     "effect": "catalog:",
-    "ws": "8.23.2"
+    "ws": "catalog:"
   },
   "devDependencies": {
     "@tsconfig/bun": "catalog:",

@@ -1,5 +1,6 @@
 export * as SessionContext from "./context.js"
 
+import type { Message, ToolDefinition } from "@mdevs/mai-ai/effect"
 import { Model } from "../model.js"
 import { Permission } from "../permission.js"
 import { Context, Effect, Layer } from "effect"
@@ -7,9 +8,12 @@ import { Agent } from "../agent.js"
 import type { SessionRequestKind } from "@mdevs/mai-plugin/effect/session"
 import { CodeModeAgents } from "../codemode/agents.js"
 import { CodeModeApi } from "../codemode/api.js"
+import { CodeModeFile } from "../codemode/file.js"
 import { CodeModeInstructions } from "../codemode/instructions.js"
 import { CodeModeRepl } from "../codemode/repl.js"
 import { CodeModeTool } from "../codemode/tool.js"
+import { BlobStore } from "../blob-store.js"
+import { Config } from "../config.js"
 import { Database } from "../database/database.js"
 import { Environment } from "../environment/index.js"
 import { FileAccess } from "../file-access.js"
@@ -27,7 +31,6 @@ import { Environments } from "../environments.js"
 import { Mcp } from "../mcp/index.js"
 import { McpInstructions } from "../mcp/instructions.js"
 import { McpTool } from "../tool/mcp.js"
-import { EnvSecretInstructions } from "../env-secret/instructions.js"
 import { ReferenceInstructions } from "../reference/instructions.js"
 import { SkillInstructions } from "../skill/instructions.js"
 import { Tool } from "../tool.js"
@@ -44,12 +47,20 @@ import { SessionRunnerModel } from "./runner/model.js"
 import { SessionSchema } from "./schema.js"
 import { SessionStore } from "./store.js"
 import { ThinkingSignature } from "./thinking-signature.js"
+import { SessionBlob } from "./blob.js"
+import type { AttachmentPaths } from "./runner/to-llm-message.js"
+import { SubagentDepth } from "./subagent-depth.js"
 
 export interface Selection {
   readonly session: SessionSchema.Info
   readonly agent: Agent.Selection & { readonly info: Agent.Info }
   readonly instructions: Instructions.List
   readonly tools: Tool.Snapshot
+  /**
+   * Tools offered partway through the conversation, after the history a side thread copied, instead of in the leading
+   * tool list, so the thread keeps the main session's cached prompt prefix. They still run through `tools`.
+   */
+  readonly added?: ReadonlyArray<ToolDefinition>
   readonly replModeKey?: string
 }
 
@@ -59,7 +70,12 @@ export interface Loaded {
   readonly model: SessionRunnerModel.Resolved
   readonly initial: ReadonlyArray<Instructions.Rendered>
   readonly messages: ReadonlyArray<SessionMessage.Info>
+  /** Stored sequence numbers by message ID, for anchoring in-place tool updates. */
+  readonly messageSeqs?: ReadonlyMap<string, number>
   readonly tools: Tool.Snapshot
+  readonly added?: ReadonlyArray<ToolDefinition>
+  /** Where pasted attachments are stored, for the request to name; see {@link Interface.attachmentPaths}. */
+  readonly attachmentPaths?: AttachmentPaths
 }
 
 /**
@@ -71,8 +87,18 @@ export interface Loaded {
 export interface Interface {
   /** Selects the Session, agent, instructions, and tools used by subsequent work. */
   readonly select: (sessionID: SessionSchema.ID) => Effect.Effect<Selection, AgentNotFoundError>
+  /** Replay a primary checkpoint without tool or instruction preflight. A skipped native checkpoint returns undefined. */
+  readonly replay: (
+    sessionID: SessionSchema.ID,
+    checkpoint: SessionMessage.ID,
+  ) => Effect.Effect<ReadonlyArray<Message> | undefined, AgentNotFoundError | SessionRunnerModel.Error>
   /** Resolves the model and active history for that selection. */
   readonly load: (selection: Selection) => Effect.Effect<Loaded, SessionRunnerModel.Error>
+  /**
+   * Where the stored file of each pasted attachment in `messages` is, while `media_blob` is on. Every request built
+   * from the same history names the same files, so the runner, compaction and generate share a cacheable prefix.
+   */
+  readonly attachmentPaths: (messages: ReadonlyArray<SessionMessage.Info>) => Effect.Effect<AttachmentPaths | undefined>
   readonly resolveModel: (
     session: SessionSchema.Info,
     request: { readonly kind: SessionRequestKind; readonly agent: Agent.ID },
@@ -102,6 +128,8 @@ const layer = Layer.effect(
     const discovery = yield* InstructionDiscovery.Service
     const entries = yield* InstructionEntry.Service
     const flags = yield* Flag.Service
+    const blobs = yield* BlobStore.Service
+    const config = yield* Config.Service
     const environment = yield* Environment.Service
     const location = yield* Location.Service
     const sessionCwd = yield* SessionCwd.make
@@ -112,7 +140,6 @@ const layer = Layer.effect(
     const mcpTools = yield* McpTool.Service
     const models = yield* SessionRunnerModel.Service
     const request = yield* SessionModelRequest.Service
-    const envSecretInstructions = yield* EnvSecretInstructions.Service
     const referenceInstructions = yield* ReferenceInstructions.Service
     const skillInstructions = yield* SkillInstructions.Service
     const store = yield* SessionStore.Service
@@ -131,7 +158,12 @@ const layer = Layer.effect(
     const selectTitle = Effect.fn("SessionContext.selectTitle")(function* (session: SessionSchema.Info) {
       const agent = yield* agents.get(Agent.ID.make("title"))
       if (!agent) return
-      const primary = yield* resolveModel(session, { kind: "title", agent: agent.id }).pipe(
+      // Never use persistent reasoning just to generate a session title.
+      const titleSession =
+        session.model?.variant === "persistent"
+          ? { ...session, model: Model.Ref.make({ id: session.model.id, providerID: session.model.providerID }) }
+          : session
+      const primary = yield* resolveModel(titleSession, { kind: "title", agent: agent.id }).pipe(
         Effect.orElseSucceed(() => undefined),
       )
       const candidate = yield* Effect.gen(function* () {
@@ -165,15 +197,24 @@ const layer = Layer.effect(
       return { agent, primary, selected }
     })
 
-    const select = Effect.fn("SessionContext.select")(function* (sessionID: SessionSchema.ID) {
+    const selectSession = Effect.fnUntraced(function* (sessionID: SessionSchema.ID) {
       const session = yield* store.get(sessionID)
       if (!session) return yield* Effect.die(new Error(`Session not found: ${sessionID}`))
       if (session.location.directory !== location.directory || session.location.workspaceID !== location.workspaceID)
         return yield* Effect.interrupt
+      return session
+    })
 
-      yield* mcpTools.flush
+    const selectAgent = Effect.fnUntraced(function* (session: SessionSchema.Info) {
       const agent = yield* agents.select(session.agent)
       if (!agent.info) return yield* new AgentNotFoundError({ sessionID: session.id, agent: session.agent ?? agent.id })
+      return { ...agent, info: agent.info }
+    })
+
+    const select = Effect.fn("SessionContext.select")(function* (sessionID: SessionSchema.ID) {
+      const session = yield* selectSession(sessionID)
+      yield* mcpTools.flush
+      const agent = yield* selectAgent(session)
       const isChat = agent.info.id === Agent.chatID
       const mcpToolNames = isChat ? (yield* mcp.tools()).map((item) => McpTool.name(item.server, item.name)) : []
       const chatMcpAllow = mcpToolNames.map((action) => ({
@@ -199,19 +240,17 @@ const layer = Layer.effect(
           : [...agent.info.permissions, ...chatMcpAllow]
       // Session permissions narrow discovery the same way they narrow the tool snapshot.
       const policy = Permission.Policy.fromRules(agentRules, session.permissions ?? [])
-      const [selected, hasWebSearch, fullCodeMode, replFlag, maiApi, agentsFlag, agentsImplementation] =
-        yield* Effect.all(
-          [
-            models.select(session, model.available).pipe(Effect.orElseSucceed(() => undefined)),
-            websearch.available(),
-            flags.enabled("full_codemode"),
-            flags.enabled("codemode_repl"),
-            flags.enabled("mai_api"),
-            flags.enabled("codemode_agents"),
-            agentRunner.current,
-          ],
-          { concurrency: "unbounded" },
-        )
+      const [selected, hasWebSearch, fullCodeMode, replFlag, agentsFlag, agentsImplementation] = yield* Effect.all(
+        [
+          models.select(session, model.available).pipe(Effect.orElseSucceed(() => undefined)),
+          websearch.available(),
+          flags.enabled("full_codemode"),
+          flags.enabled("codemode_repl"),
+          flags.enabled("codemode_agents"),
+          agentRunner.current,
+        ],
+        { concurrency: "unbounded" },
+      )
       // The flag alone isn't enough: the plugin that runs agent() and llm() registers only if it was on at startup.
       const codeModeAgents = agentsFlag && agentsImplementation !== undefined
       const fallbackRef = session.model ?? agent.info.model
@@ -222,7 +261,13 @@ const layer = Layer.effect(
         agents: isChat ? false : codeModeAgents,
         ...(full && replFlag ? { repl: true, ...(session.parentID !== undefined ? { subagent: true } : {}) } : {}),
       }
-      const baseToolsPolicy = modelTools({ model: policyModel, websearch: hasWebSearch, fullCodeMode: mode.full })
+      const side = !!session.fork && (yield* store.sideParent(sessionID)) !== undefined
+      const baseToolsPolicy = modelTools({ model: policyModel, websearch: hasWebSearch, fullCodeMode: mode.full, side })
+      const delegate =
+        !isChat &&
+        !Permission.Policy.isActionDenied(policy, "subagent") &&
+        (yield* SubagentDepth.reached(session, store, config)) === undefined
+      if (!delegate) baseToolsPolicy.hidden.add("subagent")
       const CHAT_STATIC_TOOLS = [
         "skill",
         "websearch",
@@ -238,17 +283,15 @@ const layer = Layer.effect(
         "mai_artifact_delete",
         "todowrite",
       ] as const
-
-      const tools = yield* registry.snapshot(policy, {
+      const snapshot = yield* registry.snapshot(policy, {
         mode,
         services,
         // `mai-code://` reaches this server's own API, which a confined workspace environment must not.
         api: Context.make(
           CodeModeApi.Service,
-          environment.id === Environment.localID ? (maiApi ? api : CodeModeApi.disabled) : CodeModeApi.unavailable,
+          environment.id === Environment.localID ? api : CodeModeApi.unavailable,
         ).pipe(Context.add(Location.Service, location)),
         agents: agentRunner,
-        // An agent that can't run `execute` (such as explore) keeps every tool direct, so give it the flag-off policy.
         tools: isChat
           ? {
               ...baseToolsPolicy,
@@ -256,6 +299,11 @@ const layer = Layer.effect(
             }
           : baseToolsPolicy,
       })
+      const added = side ? snapshot.definitions.filter((definition) => definition.name === "handoff") : []
+      const tools =
+        added.length === 0
+          ? snapshot
+          : { ...snapshot, definitions: snapshot.definitions.filter((definition) => !added.includes(definition)) }
       if (isChat) {
         const chatLoaded = yield* Effect.all(
           {
@@ -276,7 +324,6 @@ const layer = Layer.effect(
         {
           builtins: builtins.load({ cwd: cwd && SessionCwd.describe(cwd, environment.id) }),
           cwd: cwdInstructions.load(cwd, session.id),
-          secrets: envSecretInstructions.load(),
           discovery: discovery.load(),
           skills: skillInstructions.load(policy),
           references: referenceInstructions.load(),
@@ -288,16 +335,14 @@ const layer = Layer.effect(
       )
       return {
         session,
-        agent: { ...agent, info: agent.info },
+        agent,
         // Ordered from most to least shared across sessions so the baseline stays a reusable
         // prompt-cache prefix: user-level catalog and guidance, then project instructions, then
         // the date and environment, which vary by day and directory.
         instructions: Instructions.combine([
           CodeModeInstructions.make(tools.codeModeCatalog),
-          CodeModeAgents.instructions(
-            codeModeAgents && tools.codeModeCatalog !== undefined,
-            !Permission.Policy.isActionDenied(policy, "subagent"),
-          ),
+          CodeModeFile.instructions(mode.full && tools.codeModeCatalog !== undefined),
+          CodeModeAgents.instructions(codeModeAgents && tools.codeModeCatalog !== undefined, delegate),
           loaded.mcp,
           loaded.references,
           loaded.skills,
@@ -305,35 +350,63 @@ const layer = Layer.effect(
           loaded.discovery,
           loaded.builtins,
           loaded.cwd,
-          loaded.secrets,
           loaded.entries,
           // Last: it changes whenever the user switches agents, so the sources above stay cached.
           AgentInstructions.make(agent.info),
         ]),
         tools,
+        ...(added.length === 0 ? {} : { added }),
         ...(mode.repl === true ? { replModeKey: CodeModeRepl.modeKey(mode.agents) } : {}),
       }
     })
 
-    const load = Effect.fn("SessionContext.load")(function* (selection: Selection) {
-      const model = yield* resolveModel(selection.session, { kind: "primary", agent: selection.agent.id })
-      const history = yield* SessionHistory.entriesForRunner(
-        db,
-        selection.session.id,
-        selection.instructions,
-        model.ref,
-      )
+    const attachmentPaths = Effect.fn("SessionContext.attachmentPaths")(function* (
+      messages: ReadonlyArray<SessionMessage.Info>,
+    ) {
+      if (!blobs.supported || !(yield* flags.enabled("media_blob"))) return undefined
+      return SessionBlob.attachmentPaths(blobs, messages)
+    })
+
+    const primary = Effect.fnUntraced(function* (
+      session: SessionSchema.Info,
+      agent: Selection["agent"],
+      instructions?: Instructions.List,
+    ) {
+      const model = yield* resolveModel(session, { kind: "primary", agent: agent.id })
+      const history = yield* SessionHistory.entriesForRunner(db, session.id, instructions, model)
+      const messages = history.entries.map((entry) => entry.message)
+      const messageSeqs = new Map<string, number>(history.entries.map((entry) => [entry.message.id, entry.seq]))
       return {
-        session: selection.session,
-        agent: selection.agent,
         model,
         initial: history.initial,
-        messages: history.entries.map((entry) => entry.message),
-        tools: selection.tools,
+        messages,
+        messageSeqs,
+        attachmentPaths: yield* attachmentPaths(messages),
       }
     })
 
-    return Service.of({ select, load, resolveModel, selectTitle, request })
+    const replay = Effect.fn("SessionContext.replay")(function* (
+      sessionID: SessionSchema.ID,
+      checkpoint: SessionMessage.ID,
+    ) {
+      const session = yield* selectSession(sessionID)
+      const agent = yield* selectAgent(session)
+      const loaded = yield* primary(session, agent)
+      if (loaded.messages[0]?.id !== checkpoint) return
+      return SessionModelRequest.replay(loaded).messages
+    })
+
+    const load = Effect.fn("SessionContext.load")(function* (selection: Selection) {
+      return {
+        session: selection.session,
+        agent: selection.agent,
+        tools: selection.tools,
+        added: selection.added,
+        ...(yield* primary(selection.session, selection.agent, selection.instructions)),
+      }
+    })
+
+    return Service.of({ select, load, replay, attachmentPaths, resolveModel, selectTitle, request })
   }),
 )
 
@@ -345,11 +418,13 @@ const minimalVariant = (info: Model.Info) =>
 
 /**
  * `none` and `minimal` always reduce reasoning. `low` can enable reasoning on a model whose default
- * does not reason, so it is only used when it ranks below the variant the session selected.
+ * does not reason, so it is only used when it ranks below the session's effective variant (falling
+ * back to `info.experimental?.defaultVariant` when unset or `"default"`).
  */
 const lowerVariant = (info: Model.Info, selected: Model.VariantID | undefined) => {
+  const effective = selected === undefined || selected === "default" ? info.experimental?.defaultVariant : selected
   const rank = (id: Model.VariantID | undefined) => info.variants.findIndex((item) => item.id === id)
-  return MINIMAL_REASONING_VARIANTS.find((id) => rank(id) !== -1 && (id !== "low" || rank(id) < rank(selected)))
+  return MINIMAL_REASONING_VARIANTS.find((id) => rank(id) !== -1 && (id !== "low" || rank(id) < rank(effective)))
 }
 
 export const node = makeLocationNode({
@@ -357,8 +432,10 @@ export const node = makeLocationNode({
   layer,
   deps: [
     Agent.node,
+    BlobStore.node,
     CodeModeAgents.node,
     CodeModeApi.node,
+    Config.node,
     Model.node,
     Database.node,
     Environment.node,
@@ -375,7 +452,6 @@ export const node = makeLocationNode({
     Mcp.node,
     McpInstructions.node,
     McpTool.node,
-    EnvSecretInstructions.node,
     ReferenceInstructions.node,
     SessionCwdInstructions.node,
     SessionRunnerModel.node,

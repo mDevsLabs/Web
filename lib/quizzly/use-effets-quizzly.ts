@@ -1,6 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import useSWR from "swr";
+import type { QuizzlyPreferences } from "@/lib/quizzly/preferences";
 import { useEconomy } from "@/lib/resources/economy";
 
 const MOUVEMENT_REDUIT = "(prefers-reduced-motion: reduce)";
@@ -21,10 +23,15 @@ function lireMouvementReduitServeur() {
 
 export function useEffetsQuizzly(): boolean {
   const { isEconomy } = useEconomy();
+  const { data } = useSWR<{ preferences?: QuizzlyPreferences }>(
+    "/api/quizzly/resume",
+    null
+  );
   const mouvementReduit = useSyncExternalStore(
     observerMouvement,
     lireMouvementReduit,
     lireMouvementReduitServeur
   );
-  return !isEconomy && !mouvementReduit;
+  const animPreference = data?.preferences?.animations ?? true;
+  return !isEconomy && !mouvementReduit && animPreference;
 }

@@ -19,7 +19,15 @@ import type {
 } from "@/lib/agent/types";
 import type { ReasoningLevel } from "@/lib/ai/registry/reasoning";
 import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
-import { clearInFlightChat, markInFlightChat } from "@/lib/chat/in-flight";
+import {
+  clearInFlightChat,
+  markInFlightChat,
+  useIsInFlightChat,
+} from "@/lib/chat/in-flight";
+import {
+  deriveInitialChatTitle,
+  upsertChatInHistoryCache,
+} from "@/lib/chat/optimistic-history";
 import { apiEndpoints, apiUrl } from "@/lib/client/api-endpoints";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import { fetchWithErrorHandlers, generateUUID } from "@/lib/utils";
@@ -132,13 +140,17 @@ const ONE_SHOT_OPTION_KEYS: readonly (keyof AgentRequestOptions)[] = [
 ] as const;
 
 function clearOneShotOptions(
-  options: AgentRequestOptions
+  options: AgentRequestOptions,
+  mode: "agent" | "plan"
 ): AgentRequestOptions {
   const next = { ...options };
   for (const key of ONE_SHOT_OPTION_KEYS) {
     if (typeof next[key] === "boolean") {
       (next as Record<string, unknown>)[key] = false;
     }
+  }
+  if (mode === "plan") {
+    next.tasksEnabled = true;
   }
   next.mcpServerIds = [];
   next.skillId = null;
@@ -222,12 +234,14 @@ function isEmptyAssistantBubble(message: ChatMessage): boolean {
 export function useAgentChat({
   chatId,
   isNewChat,
+  mode = "agent",
   modelId,
   onModelResolved,
   visibility,
 }: {
   chatId: string;
   isNewChat: boolean;
+  mode?: "agent" | "plan";
   modelId: string;
   onModelResolved?: (modelId: string) => void;
   visibility: VisibilityType;
@@ -245,11 +259,14 @@ export function useAgentChat({
   const pendingTruncationRef = useRef<{
     chatId: string;
     removed: ChatMessage[];
+    targetMessageId: string;
   } | null>(null);
   const streamStateRef = useRef(streamState);
   streamStateRef.current = streamState;
 
   const optionsRef = useRef<AgentRequestOptions>(EMPTY_OPTIONS);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
   const modelIdRef = useRef(modelId);
   modelIdRef.current = modelId;
   const visibilityRef = useRef(visibility);
@@ -261,12 +278,18 @@ export function useAgentChat({
   // l'affichage — le flux, lui, l'est.
   const locallyCreatedChatIdRef = useRef<string | null>(null);
 
+  const isInFlight = useIsInFlightChat(chatId);
+
   const { data: chatData, isLoading } = useSWR<
     AgentChatPayload,
     AgentMessagesKey
-  >(isNewChat ? null : agentMessagesKey(chatId), fetchAgentMessages, {
-    revalidateOnFocus: false,
-  });
+  >(
+    isNewChat || isInFlight ? null : agentMessagesKey(chatId),
+    fetchAgentMessages,
+    {
+      revalidateOnFocus: false,
+    }
+  );
 
   const initialMessages: ChatMessage[] = isNewChat
     ? []
@@ -286,6 +309,11 @@ export function useAgentChat({
     id: chatId,
     messages: initialMessages,
     onData: (dataPart) => {
+      if (dataPart.type === "data-chat-created") {
+        upsertChatInHistoryCache(mutate, dataPart.data);
+        mutate(unstable_serialize(getChatHistoryPaginationKey));
+        return;
+      }
       if (dataPart.type === "data-chat-title") {
         mutate(unstable_serialize(getChatHistoryPaginationKey));
         return;
@@ -304,10 +332,11 @@ export function useAgentChat({
         return;
       }
       if (
-        dataPart.type === "data-agent-tool" &&
-        dataPart.data.status === "completed" &&
-        (dataPart.data.toolId === "generate_image" ||
-          dataPart.data.toolId === "generate_audio")
+        dataPart.type === "data-usage" ||
+        (dataPart.type === "data-agent-tool" &&
+          dataPart.data.status === "completed" &&
+          (dataPart.data.toolId === "generate_image" ||
+            dataPart.data.toolId === "generate_audio"))
       ) {
         void refreshSettingsForce({ coalesce: false });
       }
@@ -393,7 +422,11 @@ export function useAgentChat({
               options.mcpServerIds.length > 0
                 ? options.mcpServerIds
                 : undefined,
-            memoryEnabled: options.memoryEnabled || undefined,
+            memoryEnabled:
+              modeRef.current === "plan"
+                ? undefined
+                : options.memoryEnabled || undefined,
+            mode: modeRef.current,
             modelId: modelIdRef.current,
             ...(isContinuation
               ? { messages: request.messages }
@@ -406,7 +439,10 @@ export function useAgentChat({
             reasoningLevel: options.reasoningLevel ?? undefined,
             skillId: options.skillId || undefined,
             skillParams: options.skillParams ?? undefined,
-            tasksEnabled: options.tasksEnabled || undefined,
+            tasksEnabled:
+              modeRef.current === "plan"
+                ? true
+                : options.tasksEnabled || undefined,
             toolMode: options.toolMode,
             visibility: visibilityRef.current,
             ...request.body,
@@ -450,7 +486,7 @@ export function useAgentChat({
     if (locallyCreatedChatIdRef.current === chatId) {
       return;
     }
-    if (statusRef.current !== "ready") {
+    if (status !== "ready") {
       return;
     }
     if (loadedChatIdRef.current === chatId) {
@@ -461,9 +497,17 @@ export function useAgentChat({
       (chatData.chatId === chatId || !chatData.chatId)
     ) {
       loadedChatIdRef.current = chatId;
-      setMessages(chatData.messages as ChatMessage[]);
+      // BUG-58 : fusionner par identifiant pour conserver tout message optimiste
+      // éventuellement envoyé avant la fin du chargement initial.
+      setMessages((prev) => {
+        const remote = chatData.messages as ChatMessage[];
+        if (prev.length === 0) return remote;
+        const remoteIds = new Set(remote.map((m) => m.id));
+        const localOnly = prev.filter((m) => !remoteIds.has(m.id));
+        return localOnly.length > 0 ? [...remote, ...localOnly] : remote;
+      });
     }
-  }, [chatId, chatData, isNewChat, setMessages]);
+  }, [chatId, chatData, isNewChat, setMessages, status]);
 
   // Reprise automatique après refresh : le serveur rejoue le flux resumable.
   const resumedChatIdRef = useRef<string | null>(null);
@@ -521,6 +565,15 @@ export function useAgentChat({
         markInFlightChat(chatId);
         window.history.pushState({}, "", apiEndpoints.chatPath(chatId));
       }
+      if (isNewChat) {
+        upsertChatInHistoryCache(mutate, {
+          id: chatId,
+          mode: modeRef.current,
+          projectId: requestOptions.projectId,
+          title: deriveInitialChatTitle(text),
+          visibility: visibilityRef.current,
+        });
+      }
       const request = sendMessage(
         {
           parts: [
@@ -539,12 +592,15 @@ export function useAgentChat({
       if (options) {
         void Promise.resolve(request)
           .finally(() => {
-            optionsRef.current = clearOneShotOptions(requestOptions);
+            optionsRef.current = clearOneShotOptions(
+              requestOptions,
+              modeRef.current
+            );
           })
           .catch(() => {});
       }
     },
-    [chatId, sendMessage]
+    [chatId, isNewChat, mutate, sendMessage]
   );
 
   const runId = streamState.run?.runId ?? null;
@@ -642,6 +698,24 @@ export function useAgentChat({
   // restent intactes.
   const stopRun = useCallback(async () => {
     stop();
+    const pendingTruncation = pendingTruncationRef.current;
+    if (pendingTruncation && pendingTruncation.chatId === chatId) {
+      pendingTruncationRef.current = null;
+      if (pendingTruncation.removed.length > 0) {
+        setMessages((current) => {
+          const targetIdx = current.findIndex(
+            (entry) => entry.id === pendingTruncation.targetMessageId
+          );
+          const base =
+            targetIdx >= 0 ? current.slice(0, targetIdx + 1) : current;
+          const known = new Set(base.map((entry) => entry.id));
+          const restored = pendingTruncation.removed.filter(
+            (entry) => !known.has(entry.id)
+          );
+          return restored.length > 0 ? [...base, ...restored] : base;
+        });
+      }
+    }
     if (!runId) {
       return;
     }
@@ -650,21 +724,34 @@ export function useAgentChat({
     } catch {
       // Sans confirmation, le serveur clôturera le run à la déconnexion.
     }
-  }, [runId, stop]);
+  }, [chatId, runId, setMessages, stop]);
 
   const regenerateTruncated = useCallback(
     ({
       removedMessages,
       targetMessageId,
+      variant,
     }: {
       removedMessages: ChatMessage[];
       targetMessageId: string;
+      variant?: "default" | "shorter" | "longer";
     }) => {
       setErrorState(null);
-      pendingTruncationRef.current = { chatId, removed: removedMessages };
+      pendingTruncationRef.current = {
+        chatId,
+        removed: removedMessages,
+        targetMessageId,
+      };
       locallyCreatedChatIdRef.current = chatId;
       markInFlightChat(chatId);
-      regenerate({ body: { truncateAfterMessageId: targetMessageId } });
+      regenerate({
+        body: {
+          ...(variant && variant !== "default"
+            ? { regenerateVariant: variant }
+            : {}),
+          truncateAfterMessageId: targetMessageId,
+        },
+      });
     },
     [chatId, regenerate]
   );

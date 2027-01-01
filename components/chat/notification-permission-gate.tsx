@@ -12,6 +12,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  dispatchNotificationPermissionChanged,
+  requestBrowserNotificationPermission,
+} from "@/lib/notifications/web-push-client";
 
 /**
  * Demande de permission notifications au chargement de l'application.
@@ -80,11 +84,13 @@ export function NotificationPermissionGate() {
       return;
     }
 
+    // Sur Safari iOS hors écran d'accueil, `Notification` peut être absent :
+    // ne pas masquer définitivement l'invite si l'API apparaît ensuite (PWA).
+    if (!("Notification" in window)) {
+      return;
+    }
     // Permission déjà tranchée par le navigateur : rien à demander.
-    if (
-      !("Notification" in window) ||
-      window.Notification.permission !== "default"
-    ) {
+    if (window.Notification.permission !== "default") {
       window.localStorage.setItem(DISMISSED_KEY, "1");
       return;
     }
@@ -139,7 +145,8 @@ export function NotificationPermissionGate() {
   const handleEnable = useCallback(async () => {
     setIsEnabling(true);
     try {
-      const permission = await window.Notification.requestPermission();
+      const permission = await requestBrowserNotificationPermission();
+      dispatchNotificationPermissionChanged();
 
       if (permission === "granted") {
         // La permission navigateur ne suffit pas : sans cette ligne, la

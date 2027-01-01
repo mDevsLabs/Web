@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-posts.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
@@ -44,9 +40,6 @@ export function registerVibePostsRoutes(
   // Protection contre le double enregistrement (idempotence)
   if ((app as any).__vibe_posts_registered) return;
   (app as any).__vibe_posts_registered = true;
-
-  // Garantir les colonnes en tâche de fond dès le chargement du serveur
-  ensurePostColumns().catch(() => {});
 
   // CRUD + extensions (création, sondages, stats, collab, programmés, brouillons…)
   registerPostCrudRoutes(registerMulti);

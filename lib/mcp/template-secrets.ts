@@ -54,8 +54,7 @@ export async function persistTemplateServerSecrets(params: {
   if (entries.length > 0 && !isEncryptionConfigured()) {
     return {
       code: "service_unavailable",
-      message:
-        "Chiffrement des secrets MCP non configuré sur ce serveur (MCP_ENCRYPTION_KEY absente).",
+      message: "L'enregistrement des secrets est momentanément indisponible.",
       ok: false,
     };
   }

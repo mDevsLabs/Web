@@ -1,8 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie adaptée de realtime.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // Optimisations Neon CU-hours : backoff adaptatif, fermeture à 5 min,
 // purge throttlée 1×/min, dm_typing et limite connexions via Redis, zéro DDL.
 // ---------------------------------------------------------------------------
@@ -40,7 +38,8 @@ const SSE_TOKEN_TYPE = "sse_stream";
 const SSE_TOKEN_KEY_PREFIX = "sse:stream:token:";
 
 // Repli par isolate quand Redis est absent : le jeton reste à usage unique et
-// expire après 60 s, mais la garantie n'est plus partagée entre instances.
+// expire après 60 s, borné en taille et purgé à chaque ajout (BUG-76).
+const MEMORY_SSE_TOKENS_MAX = 5_000;
 const memorySseTokens = new Map<string, number>();
 
 async function storeSseJti(jti: string, expiresAt: number): Promise<void> {
@@ -57,6 +56,18 @@ async function storeSseJti(jti: string, expiresAt: number): Promise<void> {
     }
   } catch {
     // Repli mémoire ci-dessous.
+  }
+  const now = Date.now();
+  if (memorySseTokens.size >= MEMORY_SSE_TOKENS_MAX) {
+    for (const [k, exp] of memorySseTokens) {
+      if (exp <= now) {
+        memorySseTokens.delete(k);
+      }
+    }
+    if (memorySseTokens.size >= MEMORY_SSE_TOKENS_MAX) {
+      const oldest = memorySseTokens.keys().next().value;
+      if (oldest !== undefined) memorySseTokens.delete(oldest);
+    }
   }
   memorySseTokens.set(jti, expiresAt);
 }
@@ -151,18 +162,18 @@ export function resetRealtimePurgeForTests(): void {
 /**
  * Calcule l'intervalle d'interrogation SSE selon le temps écoulé sans
  * événement :
- *   - < 30 s : 1 s
- *   - 30 s à 2 min : 5 s
- *   - >= 2 min : 15 s
+ *   - < 30 s : 3 s
+ *   - 30 s à 2 min : 8 s
+ *   - >= 2 min : 20 s
  */
 export function computeRealtimePollDelayMs(idleDurationMs: number): number {
   if (idleDurationMs < 30_000) {
-    return 1000;
+    return 3000;
   }
   if (idleDurationMs < 120_000) {
-    return 5000;
+    return 8000;
   }
-  return 15_000;
+  return 20_000;
 }
 
 const typingChannel = (userId: number | string) => `vibe:typing:${userId}`;
@@ -226,8 +237,10 @@ export async function pushRealtimeEvent(
 const openConnections = new Map<string, number>();
 
 const MAX_CONNECTIONS_PER_USER = 6;
-const MAX_STREAM_DURATION_MS = 300_000; // 5 minutes avant fermeture propre
-const REDIS_CONN_TTL_SECONDS = 360;
+// Marge nette sous maxDuration (120 s) pour limiter la durée d'occupation
+// Fluid Compute et éviter les flux orphelins prolongés.
+const MAX_STREAM_DURATION_MS = 55_000;
+const REDIS_CONN_TTL_SECONDS = 90;
 const HEARTBEAT_INTERVAL_MS = 15_000;
 const UNREAD_INTERVAL_MS = 30_000;
 const NOTIF_MIN_INTERVAL_MS = 2_000;
@@ -323,21 +336,70 @@ export function registerRealtimeRoutes(app: Hono) {
     const sql = getDb();
 
     const seenNotificationIds = new Set<string>();
-    let notifCursor = new Date(Date.now() - 3000).toISOString();
-    let lastEventId = 0;
+    // BUG-38 : curseurs initialisés à `now` et au dernier `id` courant (ou
+    // `Last-Event-ID` fourni à la reconnexion) pour éviter le rejeu et le
+    // blocage au-delà de 50 événements.
+    let notifCursor = new Date().toISOString();
+    const rawLastEventId = Number(c.req.header("Last-Event-ID") ?? "");
+    let lastEventId =
+      Number.isSafeInteger(rawLastEventId) && rawLastEventId > 0
+        ? rawLastEventId
+        : 0;
+    if (lastEventId === 0) {
+      try {
+        const maxRows = await sql`
+          SELECT COALESCE(MAX(id), 0)::bigint AS max_id
+          FROM realtime_events
+          WHERE user_id = ${userId}
+        `;
+        lastEventId = Number(maxRows[0]?.max_id ?? 0);
+      } catch (initErr) {
+        console.warn(
+          "[realtime] Lecture max(id) impossible:",
+          initErr instanceof Error ? initErr.message : initErr
+        );
+      }
+    }
 
     return streamSSE(c, async (sse: any) => {
-      let aborted = false;
+      let aborted = Boolean(c.req.raw?.signal?.aborted);
       const streamStartedAt = Date.now();
       let lastEventAt = streamStartedAt;
       let lastNotifPollAt = 0;
       let lastUnreadPollAt = streamStartedAt;
       let lastHeartbeatAt = streamStartedAt;
       let unsubscribeTyping: () => Promise<void> = async () => {};
+      let wakeSleep: (() => void) | null = null;
 
-      sse.onAbort(() => {
+      const markAborted = () => {
         aborted = true;
-      });
+        wakeSleep?.();
+      };
+
+      sse.onAbort(markAborted);
+      const reqSignal: AbortSignal | undefined = c.req.raw?.signal;
+      if (reqSignal) {
+        if (reqSignal.aborted) {
+          aborted = true;
+        } else {
+          reqSignal.addEventListener("abort", markAborted, { once: true });
+        }
+      }
+
+      const sleepInterruptible = (ms: number) =>
+        aborted
+          ? Promise.resolve()
+          : new Promise<void>((resolve) => {
+              const timer = setTimeout(() => {
+                wakeSleep = null;
+                resolve();
+              }, ms);
+              wakeSleep = () => {
+                clearTimeout(timer);
+                wakeSleep = null;
+                resolve();
+              };
+            });
 
       const pushUnreadCounts = async () => {
         try {
@@ -418,7 +480,7 @@ export function registerRealtimeRoutes(app: Hono) {
 
           const delayMs = computeRealtimePollDelayMs(Date.now() - lastEventAt);
           const remainingMs = MAX_STREAM_DURATION_MS - elapsedMs;
-          await sse.sleep(Math.min(delayMs, Math.max(250, remainingMs)));
+          await sleepInterruptible(Math.min(delayMs, Math.max(250, remainingMs)));
           if (aborted) break;
 
           const now = Date.now();
@@ -432,41 +494,36 @@ export function registerRealtimeRoutes(app: Hono) {
             break;
           }
 
+          // Requête SQL unique (`vibe_realtime_poll`, migration 0159) : regroupe
+          // événements, notifications et compteurs en un seul aller-retour.
+          let usedUnifiedPoll = false;
           try {
-            // 1. Événements transitoires poussés (dm_message, post_stats, etc.)
-            const events = await sql`
-              SELECT id, type, payload FROM realtime_events
-              WHERE user_id = ${userId} AND id > ${lastEventId}
-              ORDER BY id ASC LIMIT 50
+            const unifiedRows = await sql`
+              SELECT vibe_realtime_poll(
+                ${userId}::bigint,
+                ${lastEventId}::bigint,
+                ${notifCursor}::timestamptz
+              ) AS payload
             `;
-            for (const ev of events) {
-              lastEventId = Number(ev.id);
-              lastEventAt = Date.now();
-              await sse.writeSSE({
-                data: JSON.stringify(ev.payload ?? {}),
-                event: ev.type,
-              });
-            }
-          } catch (pollErr) {
-            console.warn(
-              "[realtime] events poll error:",
-              pollErr instanceof Error ? pollErr.message : String(pollErr)
-            );
-          }
+            const unified = unifiedRows?.[0]?.payload;
+            if (unified && typeof unified === "object") {
+              usedUnifiedPoll = true;
+              const events = Array.isArray(unified.events)
+                ? unified.events
+                : [];
+              for (const ev of events) {
+                lastEventId = Number(ev.id);
+                lastEventAt = Date.now();
+                await sse.writeSSE({
+                  data: JSON.stringify(ev.payload ?? {}),
+                  event: ev.type,
+                  id: String(ev.id),
+                });
+              }
 
-          // 2. Nouvelles notifications (intervalle minimal 2 s, suit le backoff)
-          if (now - lastNotifPollAt >= NOTIF_MIN_INTERVAL_MS) {
-            lastNotifPollAt = now;
-            try {
-              const notifs = await sql`
-                SELECT n.id, n.type, n.post_id, n.comment_id, n.message, n.is_read, n.created_at,
-                       a.username AS actor_username, p.display_name AS actor_display_name, p.avatar_url AS actor_avatar_url
-                FROM notifications n
-                LEFT JOIN users a ON a.id = n.actor_id
-                LEFT JOIN profiles p ON p.user_id = n.actor_id
-                WHERE n.recipient_id = ${userId} AND n.created_at > ${notifCursor}
-                ORDER BY n.created_at ASC LIMIT 20
-              `;
+              const notifs = Array.isArray(unified.notifications)
+                ? unified.notifications
+                : [];
               let maxNotifAt: string | null = null;
               for (const n of notifs) {
                 if (seenNotificationIds.has(String(n.id))) continue;
@@ -481,18 +538,97 @@ export function registerRealtimeRoutes(app: Hono) {
                 });
               }
               if (maxNotifAt) notifCursor = maxNotifAt;
-            } catch (notifErr) {
-              console.warn(
-                "[realtime] notifications poll error:",
-                notifErr instanceof Error ? notifErr.message : String(notifErr)
-              );
+
+              if (
+                unified.unread_counts &&
+                now - lastUnreadPollAt >= UNREAD_INTERVAL_MS
+              ) {
+                lastUnreadPollAt = now;
+                await sse.writeSSE({
+                  data: JSON.stringify({
+                    unread_messages: Number(
+                      unified.unread_counts.unread_messages || 0
+                    ),
+                    unread_notifications: Number(
+                      unified.unread_counts.unread_notifications || 0
+                    ),
+                  }),
+                  event: "unread_counts",
+                });
+              }
             }
+          } catch {
+            // Repli transparent vers les requêtes unitaires si la fonction SQL
+            // `vibe_realtime_poll` n'est pas encore disponible.
           }
 
-          // 3. Rattrapage périodique des badges (toutes les 30 s)
-          if (now - lastUnreadPollAt >= UNREAD_INTERVAL_MS) {
-            lastUnreadPollAt = now;
-            await pushUnreadCounts();
+          if (!usedUnifiedPoll) {
+            try {
+              // 1. Événements transitoires poussés (paginés par curseur id, BUG-38)
+              while (!aborted) {
+                const events = await sql`
+                  SELECT id, type, payload FROM realtime_events
+                  WHERE user_id = ${userId} AND id > ${lastEventId}
+                  ORDER BY id ASC LIMIT 50
+                `;
+                for (const ev of events) {
+                  lastEventId = Number(ev.id);
+                  lastEventAt = Date.now();
+                  await sse.writeSSE({
+                    data: JSON.stringify(ev.payload ?? {}),
+                    event: ev.type,
+                    id: String(ev.id),
+                  });
+                }
+                if (events.length < 50) break;
+              }
+            } catch (pollErr) {
+              console.warn(
+                "[realtime] events poll error:",
+                pollErr instanceof Error ? pollErr.message : String(pollErr)
+              );
+            }
+
+            // 2. Nouvelles notifications (intervalle minimal 2 s, suit le backoff)
+            if (now - lastNotifPollAt >= NOTIF_MIN_INTERVAL_MS) {
+              lastNotifPollAt = now;
+              try {
+                const notifs = await sql`
+                  SELECT n.id, n.type, n.post_id, n.comment_id, n.message, n.is_read, n.created_at,
+                         a.username AS actor_username, p.display_name AS actor_display_name, p.avatar_url AS actor_avatar_url
+                  FROM notifications n
+                  LEFT JOIN users a ON a.id = n.actor_id
+                  LEFT JOIN profiles p ON p.user_id = n.actor_id
+                  WHERE n.recipient_id = ${userId} AND n.created_at > ${notifCursor}
+                  ORDER BY n.created_at ASC LIMIT 20
+                `;
+                let maxNotifAt: string | null = null;
+                for (const n of notifs) {
+                  if (seenNotificationIds.has(String(n.id))) continue;
+                  seenNotificationIds.add(String(n.id));
+                  if (!maxNotifAt || String(n.created_at) > maxNotifAt) {
+                    maxNotifAt = String(n.created_at);
+                  }
+                  lastEventAt = Date.now();
+                  await sse.writeSSE({
+                    data: JSON.stringify(n),
+                    event: "notification",
+                  });
+                }
+                if (maxNotifAt) notifCursor = maxNotifAt;
+              } catch (notifErr) {
+                console.warn(
+                  "[realtime] notifications poll error:",
+                  notifErr instanceof Error ? notifErr.message : String(notifErr)
+                );
+              }
+            }
+
+            // 3. Rattrapage périodique des badges (toutes les 30 s)
+            if (now - lastUnreadPollAt >= UNREAD_INTERVAL_MS) {
+              lastUnreadPollAt = now;
+              await pushUnreadCounts();
+            }
           }
 
           // 4. Heartbeat (keep-alive proxies)
@@ -506,6 +642,7 @@ export function registerRealtimeRoutes(app: Hono) {
           }
         }
       } finally {
+        reqSignal?.removeEventListener("abort", markAborted);
         await unsubscribeTyping().catch(() => {});
         await releaseConnectionSlot(key, slot.viaRedis);
       }
@@ -549,6 +686,121 @@ export function registerRealtimeRoutes(app: Hono) {
       "/realtime/stream",
     ],
     handleStream
+  );
+
+  // GET /v1/realtime/poll — Polling adaptatif ultra-court (1 requête SQL
+  // `vibe_realtime_poll`) remplaçant les connexions SSE longues de 55 s afin
+  // d'éliminer l'occupation Fluid Compute active/mémoire par onglet ouvert.
+  const handlePoll = async (c: any) => {
+    const token = extractToken(c.req.raw);
+    if (!token) {
+      return c.json({ error: "Non authentifié." }, 401);
+    }
+    let userId: number;
+    try {
+      const payload = await verifyToken(token);
+      userId = Number(payload.sub || (payload as any).id);
+      if (!userId || Number.isNaN(userId)) {
+        return c.json({ error: "Token invalide." }, 401);
+      }
+    } catch {
+      return c.json({ error: "Token invalide." }, 401);
+    }
+
+    const rawLastEventId = Number(c.req.query("last_event_id") || 0);
+    const lastEventId =
+      Number.isFinite(rawLastEventId) && rawLastEventId > 0
+        ? Math.floor(rawLastEventId)
+        : 0;
+    const rawNotifSince = (c.req.query("notif_since") || "").trim();
+    const notifSince =
+      rawNotifSince && !Number.isNaN(Date.parse(rawNotifSince))
+        ? new Date(rawNotifSince).toISOString()
+        : null;
+
+    const sql = getDb();
+    try {
+      const rows = await sql`
+        SELECT vibe_realtime_poll(
+          ${userId}::bigint,
+          ${lastEventId}::bigint,
+          ${notifSince}::timestamptz
+        ) AS payload
+      `;
+      const payload = rows?.[0]?.payload;
+      if (payload && typeof payload === "object") {
+        return c.json(payload);
+      }
+    } catch {
+      // Repli transparent vers les requêtes parallèles si la fonction SQL
+      // `vibe_realtime_poll` n'est pas encore déployée.
+    }
+
+    try {
+      const fallbackSince =
+        notifSince ?? new Date(Date.now() - 30_000).toISOString();
+      const [events, notifications, counts] = await Promise.all([
+        sql`
+          SELECT id, type, payload FROM realtime_events
+          WHERE user_id = ${userId} AND id > ${lastEventId}
+          ORDER BY id ASC LIMIT 50
+        `.catch(() => []),
+        sql`
+          SELECT n.id, n.type, n.post_id, n.comment_id, n.message, n.is_read, n.created_at,
+                 a.username AS actor_username, p.display_name AS actor_display_name, p.avatar_url AS actor_avatar_url
+          FROM notifications n
+          LEFT JOIN users a ON a.id = n.actor_id
+          LEFT JOIN profiles p ON p.user_id = n.actor_id
+          WHERE n.recipient_id = ${userId} AND n.created_at > ${fallbackSince}
+          ORDER BY n.created_at ASC LIMIT 20
+        `.catch(() => []),
+        sql`
+          SELECT
+            (SELECT COUNT(*) FROM notifications WHERE recipient_id = ${userId} AND is_read = FALSE) AS unread_notifications,
+            (
+              (SELECT COUNT(*) FROM direct_messages m
+                WHERE m.recipient_id = ${userId} AND m.is_read = FALSE
+                  AND NOT EXISTS (
+                    SELECT 1 FROM dm_conv_meta meta
+                    WHERE meta.user_id = ${userId}
+                      AND meta.partner_id = m.sender_id
+                      AND meta.deleted_before IS NOT NULL
+                      AND m.created_at <= meta.deleted_before
+                  )) +
+              (SELECT COUNT(*) FROM direct_messages m
+                JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
+                WHERE m.sender_id <> ${userId}
+                  AND NOT COALESCE((m.read_by ? ${userId}::text), FALSE))
+            ) AS unread_messages
+        `.catch(() => [{ unread_messages: 0, unread_notifications: 0 }]),
+      ]);
+
+      return c.json({
+        events,
+        notifications,
+        server_time: new Date().toISOString(),
+        unread_counts: {
+          unread_messages: Number(counts[0]?.unread_messages || 0),
+          unread_notifications: Number(counts[0]?.unread_notifications || 0),
+        },
+      });
+    } catch (err: any) {
+      return c.json(
+        { error: err?.message || "Erreur synchronisation temps réel." },
+        500
+      );
+    }
+  };
+
+  registerMulti(
+    "get",
+    [
+      "/api/vibe/realtime/poll",
+      "/vibe/realtime/poll",
+      "/v1/realtime/poll",
+      "/realtime/poll",
+    ],
+    handlePoll
   );
 
   // Indicateur de frappe : diffusé uniquement par Redis pub/sub (aucune écriture DB).

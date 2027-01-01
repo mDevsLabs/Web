@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  CHEMINS_API_AUTONOMES,
   cheminSansBasePath,
   estPrefixeApiAutonome,
   estRouteApiAutonome,
@@ -20,10 +21,14 @@ describe("Proxy — préfixes autonomes réellement déclarés", () => {
     expect(PREFIXES_API_AUTONOMES).toContain("/api/site/v1/");
     expect(PREFIXES_API_AUTONOMES).not.toContain("/api/site/v1beta/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/site/github/");
-    expect(PREFIXES_API_AUTONOMES).toContain("/api/site/search/");
+    expect(PREFIXES_API_AUTONOMES).toContain("/api/site/news/");
+    expect(PREFIXES_API_AUTONOMES).not.toContain("/api/site/search/");
+    expect(CHEMINS_API_AUTONOMES).toContain("/api/site/search");
+    expect(CHEMINS_API_AUTONOMES).toContain("/api/site/search/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/cron/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/skills/share/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/code/");
+    expect(PREFIXES_API_AUTONOMES).toContain("/api/webhooks/");
   });
 
   it("n'exempte aucun préfixe approximatif", () => {
@@ -32,10 +37,9 @@ describe("Proxy — préfixes autonomes réellement déclarés", () => {
     }
   });
 
-  it("exclut le relais d'appareils, qui ne sert que la session du porteur", () => {
-    expect(estPrefixeApiAutonome("/api/site/v1/devices")).toBe(false);
-    expect(estPrefixeApiAutonome("/api/site/v1/devices/dev_1")).toBe(false);
-    // La comparaison reste stricte : un chemin voisin n'hérite de rien.
+  it("exempte les anciens chemins d'appareils, désormais sans route", () => {
+    expect(estPrefixeApiAutonome("/api/site/v1/devices")).toBe(true);
+    expect(estPrefixeApiAutonome("/api/site/v1/devices/dev_1")).toBe(true);
     expect(estPrefixeApiAutonome("/api/site/v1/devicesevil")).toBe(true);
   });
 });
@@ -46,9 +50,12 @@ describe("Proxy — un client sans cookie atteint son endpoint public/autonome",
     "/api/cron/agent",
     "/api/skills/share/abc123",
     "/api/site/github/stats?repo=mDevsLabs/CLI",
-    "/api/site/search/query?q=mai",
+    "/api/site/news/introducing-mai-3/comments",
+    "/api/site/search?q=mai",
     "/api/code/auth/login",
     "/api/code/v1/models",
+    "/api/webhooks/connectors/github",
+    "/api/webhooks/connectors/vercel",
   ])("%s est exempté", (pathname) => {
     const sansQuery = pathname.split("?")[0] ?? pathname;
     expect(estPrefixeApiAutonome(sansQuery)).toBe(true);
@@ -72,6 +79,9 @@ describe("Proxy — l'exemption ne déborde pas sur le privé ni sur v1beta supp
     "/api/code",
     "/api/codeevil/models",
     "/api/code/../../chats",
+    "/api/webhooks",
+    "/api/webhooksevil/connectors/github",
+    "/api/webhooks/../../chats",
   ])("%s n'est pas exempté", (pathname) => {
     expect(estPrefixeApiAutonome(pathname)).toBe(false);
   });

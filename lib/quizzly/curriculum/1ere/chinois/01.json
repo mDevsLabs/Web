@@ -1,2103 +1,2125 @@
 {
+  "flashcards": [
+    {
+      "answer": "你好 (nǐ hǎo) / 早上好 (zǎoshang hǎo)",
+      "hint": "« 你好 » sert aussi le matin ; « 早上好 » précise « bonjour (matin) ». « 晚上好 » est le soir, « 再见 » au revoir.",
+      "id": "1ere-chinois-01-fc-1",
+      "question": "Quelles salutations conviennent le matin ? (你好 · nǐ hǎo)"
+    },
+    {
+      "answer": "谢谢 (xièxie) / 不客气 (bú kèqi)",
+      "hint": "谢谢 = merci ; 不客气 = de rien (réponse au merci). 对不起 = pardon.",
+      "id": "1ere-chinois-01-fc-2",
+      "question": "Quelles formules expriment la gratitude ?"
+    },
+    {
+      "answer": "我叫… (wǒ jiào…) / 我是… (wǒ shì…)",
+      "hint": "我叫 + nom ou 我是 + nom/prénom chinois. La question utilise 叫.",
+      "id": "1ere-chinois-01-fc-3",
+      "question": "Phrases pour dire son nom :"
+    },
+    {
+      "answer": "很高兴认识你 (hěn gāoxìng rènshi nǐ) / 认识你很高兴",
+      "hint": "Les deux ordres sont courants : « très heureux de te connaître ».",
+      "id": "1ere-chinois-01-fc-4",
+      "question": "Formules après une présentation :"
+    }
+  ],
   "id": "1ere-chinois-01",
-  "year": "1ere",
-  "subject": "chinois",
-  "title": "Découvrir le chinois",
   "order": 1,
+  "subject": "chinois",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Placer un mot interrogatif à la façon française en début de phrase au lieu de garder l'ordre Sujet-Verbe-Objet.",
+      "Oublier le classificateur (个 gè, 本 běn…) entre un nombre et un nom."
+    ],
+    "formulaOrRule": "Sujet + Temps + Lieu + Verbe + Objet | Nombre + Classificateur + Nom",
+    "keyPoints": [
+      "Le mandarin possède 4 tons principaux plus un ton neutre qui distinguent le sens des syllabes en pinyin.",
+      "Les verbes ne se conjuguent pas : les particules aspectuelles (了 le, 过 guo) et repères temporels situent l'action.",
+      "La particule 的 (de) marque la détermination et l'appartenance avant le nom noyau."
+    ],
+    "mnemonic": "Toujours placer Temps puis Lieu avant le Verbe chinois.",
+    "summary": "Bases de grammaire du mandarin : tons du pinyin, classificateurs, ordre temporel et absence de conjugaison.",
+    "title": "Tons Pinyin, Classificateurs & Ordre chinois"
+  },
+  "title": "Découvrir le chinois",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Saluer et se présenter",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Bonjour et bonsoir",
           "questions": [
             {
-              "id": "q01-01",
-              "type": "multiple_choice",
-              "question": "Quelles salutations conviennent le matin ? (你好 · nǐ hǎo)",
+              "correctAnswers": [0, 2],
+              "explanation": "« 你好 » sert aussi le matin ; « 早上好 » précise « bonjour (matin) ». « 晚上好 » est le soir, « 再见 » au revoir.",
+              "id": "q1",
               "options": [
                 "你好 (nǐ hǎo)",
                 "晚上好 (wǎnshang hǎo)",
                 "早上好 (zǎoshang hǎo)",
                 "再见 (zàijiàn)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "« 你好 » sert aussi le matin ; « 早上好 » précise « bonjour (matin) ». « 晚上好 » est le soir, « 再见 » au revoir."
+              "question": "Quelles salutations conviennent le matin ? (你好 · nǐ hǎo)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q01-02",
-              "type": "single_choice",
-              "question": "Comment dit-on « bonsoir » ?",
+              "correctAnswers": [1],
+              "explanation": "« 晚上好 » (wǎnshang hǎo) = bonsoir.",
+              "id": "q2",
               "options": [
                 "早上好 (zǎoshang hǎo)",
                 "晚上好 (wǎnshang hǎo)",
                 "你好 (nǐ hǎo)",
                 "谢谢 (xièxie)"
               ],
-              "correctAnswers": [1],
-              "explanation": "« 晚上好 » (wǎnshang hǎo) = bonsoir."
+              "question": "Comment dit-on « bonsoir » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q01-03",
-              "type": "single_choice",
-              "question": "Sens de 你好 (nǐ hǎo) ?",
+              "correctAnswers": [1],
+              "explanation": "Salutation universelle, équivalent de bonjour ou salut.",
+              "id": "q3",
               "options": ["Au revoir", "Bonjour / Salut", "Merci", "Pardon"],
-              "correctAnswers": [1],
-              "explanation": "Salutation universelle, équivalent de bonjour ou salut."
+              "question": "Sens de 你好 (nǐ hǎo) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q01-04",
-              "type": "single_choice",
-              "question": "Pinyin de 再见 ?",
-              "options": ["zàijiàn", "zǎojiàn", "jiànmiàn", "zàihuì"],
               "correctAnswers": [0],
-              "explanation": "再见 se prononce zàijiàn (à bientôt / au revoir)."
+              "explanation": "再见 se prononce zàijiàn (à bientôt / au revoir).",
+              "id": "q4",
+              "options": ["zàijiàn", "zǎojiàn", "jiànmiàn", "zàihuì"],
+              "question": "Pinyin de 再见 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q01-05",
-              "type": "single_choice",
-              "question": "Quel caractère signifie « bon » dans 你好 ?",
+              "correctAnswers": [1],
+              "explanation": "好 (hǎo) = bon, bien.",
+              "id": "q5",
               "options": ["你", "好", "见", "谢"],
-              "correctAnswers": [1],
-              "explanation": "好 (hǎo) = bon, bien."
+              "question": "Quel caractère signifie « bon » dans 你好 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q01-06",
-              "type": "single_choice",
-              "question": "Tu sers à saluer quelqu'un le soir :",
+              "correctAnswers": [1],
+              "explanation": "Le soir, on privilégie 晚上好.",
+              "id": "q6",
               "options": ["早上好", "晚上好", "你好", "对不起"],
-              "correctAnswers": [1],
-              "explanation": "Le soir, on privilégie 晚上好."
+              "question": "Tu sers à saluer quelqu'un le soir :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-07",
-              "type": "single_choice",
-              "question": "Traduction de 早上好 (zǎoshang hǎo) ?",
+              "correctAnswers": [1],
+              "explanation": "早上 = matin, 好 = bon → bonjour du matin.",
+              "id": "q7",
               "options": ["Bonsoir", "Bonjour (matin)", "Merci", "Enchanté"],
-              "correctAnswers": [1],
-              "explanation": "早上 = matin, 好 = bon → bonjour du matin."
+              "question": "Traduction de 早上好 (zǎoshang hǎo) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q01-08",
-              "type": "single_choice",
-              "question": "Réponse polie après « 你好 » :",
+              "correctAnswers": [1],
+              "explanation": "On répond souvent par le même 你好.",
+              "id": "q8",
               "options": ["再见", "你好", "不", "六"],
-              "correctAnswers": [1],
-              "explanation": "On répond souvent par le même 你好."
+              "question": "Réponse polie après « 你好 » :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-09",
-              "type": "single_choice",
-              "question": "Au revoir en chinois :",
-              "options": ["谢谢", "你好", "再见 (zàijiàn)", "老师"],
               "correctAnswers": [2],
-              "explanation": "再见 = revoir → au revoir."
+              "explanation": "再见 = revoir → au revoir.",
+              "id": "q9",
+              "options": ["谢谢", "你好", "再见 (zàijiàn)", "老师"],
+              "question": "Au revoir en chinois :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-10",
-              "type": "single_choice",
-              "question": "你 (nǐ) signifie :",
-              "options": ["moi", "toi / vous (sing.)", "lui", "nous"],
               "correctAnswers": [1],
-              "explanation": "你 = tu ; 你们 = vous (pl.)."
+              "explanation": "你 = tu ; 你们 = vous (pl.).",
+              "id": "q10",
+              "options": ["moi", "toi / vous (sing.)", "lui", "nous"],
+              "question": "你 (nǐ) signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bonjour et bonsoir"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Merci et pardon",
           "questions": [
             {
-              "id": "q02-01",
-              "type": "multiple_choice",
-              "question": "Quelles formules expriment la gratitude ?",
+              "correctAnswers": [0, 2],
+              "explanation": "谢谢 = merci ; 不客气 = de rien (réponse au merci). 对不起 = pardon.",
+              "id": "q1",
               "options": [
                 "谢谢 (xièxie)",
                 "对不起 (duìbuqǐ)",
                 "不客气 (bú kèqi)",
                 "再见 (zàijiàn)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "谢谢 = merci ; 不客气 = de rien (réponse au merci). 对不起 = pardon."
+              "question": "Quelles formules expriment la gratitude ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q02-02",
-              "type": "single_choice",
-              "question": "Réponse à « 谢谢 » :",
+              "correctAnswers": [1],
+              "explanation": "不客气 = ce n'est rien / de rien.",
+              "id": "q2",
               "options": ["对不起", "不客气", "你好", "老师"],
-              "correctAnswers": [1],
-              "explanation": "不客气 = ce n'est rien / de rien."
+              "question": "Réponse à « 谢谢 » :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-03",
-              "type": "single_choice",
-              "question": "对不起 (duìbuqǐ) =",
+              "correctAnswers": [1],
+              "explanation": "Expression standard pour s'excuser.",
+              "id": "q3",
               "options": ["Merci", "Pardon / désolé", "Bonjour", "Au revoir"],
-              "correctAnswers": [1],
-              "explanation": "Expression standard pour s'excuser."
+              "question": "对不起 (duìbuqǐ) =",
+              "type": "single_choice"
             },
             {
-              "id": "q02-04",
-              "type": "single_choice",
-              "question": "Pinyin de 谢谢 ?",
-              "options": ["xièxie", "xiēxiē", "shèshè", "xièxiè"],
               "correctAnswers": [0],
-              "explanation": "Deuxième syllabe en ton léger (neutral)."
+              "explanation": "Deuxième syllabe en ton léger (neutral).",
+              "id": "q4",
+              "options": ["xièxie", "xiēxiē", "shèshè", "xièxiè"],
+              "question": "Pinyin de 谢谢 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q02-05",
-              "type": "single_choice",
-              "question": "谢 (xiè) dans 谢谢 signifie :",
+              "correctAnswers": [1],
+              "explanation": "Le caractère 谢 est lié au remerciement.",
+              "id": "q5",
               "options": ["bonjour", "remercier", "revoir", "pardon"],
-              "correctAnswers": [1],
-              "explanation": "Le caractère 谢 est lié au remerciement."
+              "question": "谢 (xiè) dans 谢谢 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-06",
-              "type": "single_choice",
-              "question": "Après avoir bousculé quelqu'un, tu dis :",
+              "correctAnswers": [2],
+              "explanation": "对不起 convient pour s'excuser.",
+              "id": "q6",
               "options": ["你好", "谢谢", "对不起", "不客气"],
-              "correctAnswers": [2],
-              "explanation": "对不起 convient pour s'excuser."
+              "question": "Après avoir bousculé quelqu'un, tu dis :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-07",
-              "type": "single_choice",
-              "question": "不 (bù) dans 不客气 indique :",
+              "correctAnswers": [1],
+              "explanation": "不 = ne pas ; 客气 = cérémonie → « pas de cérémonie ».",
+              "id": "q7",
               "options": ["très", "négation", "question", "politesse seule"],
-              "correctAnswers": [1],
-              "explanation": "不 = ne pas ; 客气 = cérémonie → « pas de cérémonie »."
+              "question": "不 (bù) dans 不客气 indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-08",
-              "type": "single_choice",
-              "question": "Quelle phrase n'est PAS une excuse ?",
-              "options": ["对不起", "不好意思", "谢谢", "没关系 (réponse)"],
               "correctAnswers": [2],
-              "explanation": "谢谢 remercie, n'excuse pas."
+              "explanation": "谢谢 remercie, n'excuse pas.",
+              "id": "q8",
+              "options": ["对不起", "不好意思", "谢谢", "没关系 (réponse)"],
+              "question": "Quelle phrase n'est PAS une excuse ?",
+              "type": "single_choice"
             },
             {
-              "id": "q02-09",
-              "type": "single_choice",
-              "question": "Sens de 客气 (kèqi) ?",
-              "options": ["colère", "cérémonie / formalité", "nuit", "matin"],
               "correctAnswers": [1],
-              "explanation": "D'où 不客气 = pas de formalité entre nous."
+              "explanation": "D'où 不客气 = pas de formalité entre nous.",
+              "id": "q9",
+              "options": ["colère", "cérémonie / formalité", "nuit", "matin"],
+              "question": "Sens de 客气 (kèqi) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q02-10",
-              "type": "single_choice",
-              "question": "On dit 谢谢 quand :",
+              "correctAnswers": [1],
+              "explanation": "Merci après une aide ou un cadeau.",
+              "id": "q10",
               "options": [
                 "on part",
                 "on reçoit un service",
                 "on se présente",
                 "on dit bonsoir"
               ],
-              "correctAnswers": [1],
-              "explanation": "Merci après une aide ou un cadeau."
+              "question": "On dit 谢谢 quand :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Merci et pardon"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Je m'appelle",
           "questions": [
             {
-              "id": "q03-01",
-              "type": "multiple_choice",
-              "question": "Phrases pour dire son nom :",
+              "correctAnswers": [0, 2],
+              "explanation": "我叫 + nom ou 我是 + nom/prénom chinois. La question utilise 叫.",
+              "id": "q1",
               "options": [
                 "我叫… (wǒ jiào…)",
                 "你叫什么名字？",
                 "我是… (wǒ shì…)",
                 "再见"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "我叫 + nom ou 我是 + nom/prénom chinois. La question utilise 叫."
+              "question": "Phrases pour dire son nom :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q03-02",
-              "type": "single_choice",
-              "question": "我叫 Marie =",
+              "correctAnswers": [0],
+              "explanation": "我 = je, 叫 = s'appeler.",
+              "id": "q2",
               "options": [
                 "Je suis Marie (nom)",
                 "Tu t'appelles Marie",
                 "Il s'appelle Marie",
                 "Marie dit bonjour"
               ],
-              "correctAnswers": [0],
-              "explanation": "我 = je, 叫 = s'appeler."
+              "question": "我叫 Marie =",
+              "type": "single_choice"
             },
             {
-              "id": "q03-03",
-              "type": "single_choice",
-              "question": "Comment demander « Comment tu t'appelles ? »",
+              "correctAnswers": [1],
+              "explanation": "名字 = prénom / nom.",
+              "id": "q3",
               "options": [
                 "你好吗？",
                 "你叫什么名字？",
                 "你去哪儿？",
                 "你几岁？"
               ],
-              "correctAnswers": [1],
-              "explanation": "名字 = prénom / nom."
+              "question": "Comment demander « Comment tu t'appelles ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q03-04",
-              "type": "single_choice",
-              "question": "我 (wǒ) =",
+              "correctAnswers": [1],
+              "explanation": "Pronom personnel 1re personne.",
+              "id": "q4",
               "options": ["tu", "je", "il", "vous"],
-              "correctAnswers": [1],
-              "explanation": "Pronom personnel 1re personne."
+              "question": "我 (wǒ) =",
+              "type": "single_choice"
             },
             {
-              "id": "q03-05",
-              "type": "single_choice",
-              "question": "叫 (jiào) signifie ici :",
+              "correctAnswers": [1],
+              "explanation": "Verbe « s'appeler » dans cette leçon.",
+              "id": "q5",
               "options": ["manger", "s'appeler", "partir", "aimer"],
-              "correctAnswers": [1],
-              "explanation": "Verbe « s'appeler » dans cette leçon."
+              "question": "叫 (jiào) signifie ici :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-06",
-              "type": "single_choice",
-              "question": "名字 (míngzi) =",
+              "correctAnswers": [1],
+              "explanation": "Mot composé pour le nom.",
+              "id": "q6",
               "options": ["âge", "nom / prénom", "pays", "école"],
-              "correctAnswers": [1],
-              "explanation": "Mot composé pour le nom."
+              "question": "名字 (míngzi) =",
+              "type": "single_choice"
             },
             {
-              "id": "q03-07",
-              "type": "single_choice",
-              "question": "什么 (shénme) dans la question du nom =",
+              "correctAnswers": [1],
+              "explanation": "什么 = quoi ; 叫什么名字 = comment (quel) nom.",
+              "id": "q7",
               "options": ["où", "quoi / quel", "quand", "combien"],
-              "correctAnswers": [1],
-              "explanation": "什么 = quoi ; 叫什么名字 = comment (quel) nom."
+              "question": "什么 (shénme) dans la question du nom =",
+              "type": "single_choice"
             },
             {
-              "id": "q03-08",
-              "type": "single_choice",
-              "question": "我是学生 (wǒ shì xuésheng) =",
+              "correctAnswers": [1],
+              "explanation": "是 = être (identité, profession).",
+              "id": "q8",
               "options": [
                 "Je m'appelle étudiant",
                 "Je suis étudiant(e)",
                 "Tu es étudiant",
                 "Il est prof"
               ],
-              "correctAnswers": [1],
-              "explanation": "是 = être (identité, profession)."
+              "question": "我是学生 (wǒ shì xuésheng) =",
+              "type": "single_choice"
             },
             {
-              "id": "q03-09",
-              "type": "single_choice",
-              "question": "Réponse à « 你叫什么名字？ » :",
+              "correctAnswers": [1],
+              "explanation": "Structure directe 我叫 + prénom.",
+              "id": "q9",
               "options": ["你好", "我叫Luc", "谢谢", "对不起"],
-              "correctAnswers": [1],
-              "explanation": "Structure directe 我叫 + prénom."
+              "question": "Réponse à « 你叫什么名字？ » :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-10",
-              "type": "single_choice",
-              "question": "是 (shì) sert à :",
-              "options": ["posséder", "être / identifier", "aller", "saluer"],
               "correctAnswers": [1],
-              "explanation": "Copule « être » pour identité."
+              "explanation": "Copule « être » pour identité.",
+              "id": "q10",
+              "options": ["posséder", "être / identifier", "aller", "saluer"],
+              "question": "是 (shì) sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Je m'appelle"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Enchanté",
           "questions": [
             {
-              "id": "q04-01",
-              "type": "multiple_choice",
-              "question": "Formules après une présentation :",
+              "correctAnswers": [0, 1],
+              "explanation": "Les deux ordres sont courants : « très heureux de te connaître ».",
+              "id": "q1",
               "options": [
                 "很高兴认识你 (hěn gāoxìng rènshi nǐ)",
                 "认识你很高兴",
                 "你好",
                 "谢谢"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les deux ordres sont courants : « très heureux de te connaître »."
+              "question": "Formules après une présentation :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q04-02",
-              "type": "single_choice",
-              "question": "认识 (rènshi) =",
+              "correctAnswers": [1],
+              "explanation": "Verbe « connaître, faire la connaissance ».",
+              "id": "q2",
               "options": [
                 "manger",
                 "connaître / rencontrer",
                 "dormir",
                 "étudier"
               ],
-              "correctAnswers": [1],
-              "explanation": "Verbe « connaître, faire la connaissance »."
+              "question": "认识 (rènshi) =",
+              "type": "single_choice"
             },
             {
-              "id": "q04-03",
-              "type": "single_choice",
-              "question": "高兴 (gāoxìng) =",
+              "correctAnswers": [1],
+              "explanation": "Adjectif de sentiment positif.",
+              "id": "q3",
               "options": ["triste", "content / heureux", "fatigué", "fâché"],
-              "correctAnswers": [1],
-              "explanation": "Adjectif de sentiment positif."
+              "question": "高兴 (gāoxìng) =",
+              "type": "single_choice"
             },
             {
-              "id": "q04-04",
-              "type": "single_choice",
-              "question": "很 (hěn) devant un adjectif =",
+              "correctAnswers": [1],
+              "explanation": "Adverbe d'intensité « très ».",
+              "id": "q4",
               "options": ["pas", "très", "peu", "jamais"],
-              "correctAnswers": [1],
-              "explanation": "Adverbe d'intensité « très »."
+              "question": "很 (hěn) devant un adjectif =",
+              "type": "single_choice"
             },
             {
-              "id": "q04-05",
-              "type": "single_choice",
-              "question": "Traduction : « Ravi de te rencontrer »",
+              "correctAnswers": [1],
+              "explanation": "Formule standard en début de relation.",
+              "id": "q5",
               "options": ["再见", "很高兴认识你", "对不起", "不客气"],
-              "correctAnswers": [1],
-              "explanation": "Formule standard en début de relation."
+              "question": "Traduction : « Ravi de te rencontrer »",
+              "type": "single_choice"
             },
             {
-              "id": "q04-06",
-              "type": "single_choice",
-              "question": "你 dans 认识你 =",
+              "correctAnswers": [1],
+              "explanation": "Complément d'objet : te connaître.",
+              "id": "q6",
               "options": ["je", "toi (te)", "lui", "nous"],
-              "correctAnswers": [1],
-              "explanation": "Complément d'objet : te connaître."
+              "question": "你 dans 认识你 =",
+              "type": "single_choice"
             },
             {
-              "id": "q04-07",
-              "type": "single_choice",
-              "question": "Après « 我叫… », on ajoute souvent :",
+              "correctAnswers": [1],
+              "explanation": "Enchaînement poli typique.",
+              "id": "q7",
               "options": ["再见", "很高兴认识你", "晚上好", "六"],
-              "correctAnswers": [1],
-              "explanation": "Enchaînement poli typique."
+              "question": "Après « 我叫… », on ajoute souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-08",
-              "type": "single_choice",
-              "question": "认 (rèn) évoque l'idée de :",
+              "correctAnswers": [1],
+              "explanation": "Radical lié à la reconnaissance.",
+              "id": "q8",
               "options": [
                 "oublier",
                 "reconnaître / connaître",
                 "courir",
                 "parler"
               ],
-              "correctAnswers": [1],
-              "explanation": "Radical lié à la reconnaissance."
+              "question": "认 (rèn) évoque l'idée de :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-09",
-              "type": "single_choice",
-              "question": "识 (shi) dans 认识 se lit :",
+              "correctAnswers": [1],
+              "explanation": "Deuxième syllabe souvent neutre en conversation.",
+              "id": "q9",
               "options": ["shí", "shi (ton léger)", "shì", "sī"],
-              "correctAnswers": [1],
-              "explanation": "Deuxième syllabe souvent neutre en conversation."
+              "question": "识 (shi) dans 认识 se lit :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-10",
-              "type": "single_choice",
-              "question": "Cette leçon concerne surtout :",
+              "correctAnswers": [1],
+              "explanation": "Contexte : première poignée de main sociale.",
+              "id": "q10",
               "options": [
                 "les nombres",
                 "la politesse de rencontre",
                 "la nourriture",
                 "les couleurs"
               ],
-              "correctAnswers": [1],
-              "explanation": "Contexte : première poignée de main sociale."
+              "question": "Cette leçon concerne surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Enchanté"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Comment ça va",
           "questions": [
             {
-              "id": "q05-01",
-              "type": "multiple_choice",
-              "question": "Questions sur l'état de quelqu'un :",
+              "correctAnswers": [0, 1],
+              "explanation": "好吗 = ça va ? ; 怎么样 = comment (ça se passe) ?",
+              "id": "q1",
               "options": [
                 "你好吗？(nǐ hǎo ma?)",
                 "你怎么样？(nǐ zěnmeyàng?)",
                 "你叫什么？",
                 "再见"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "好吗 = ça va ? ; 怎么样 = comment (ça se passe) ?"
+              "question": "Questions sur l'état de quelqu'un :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q05-02",
-              "type": "single_choice",
-              "question": "Réponse courante à 你好吗？",
-              "options": ["我叫…", "我很好 (wǒ hěn hǎo)", "谢谢", "老师"],
               "correctAnswers": [1],
-              "explanation": "我很好 = je vais très bien."
+              "explanation": "我很好 = je vais très bien.",
+              "id": "q2",
+              "options": ["我叫…", "我很好 (wǒ hěn hǎo)", "谢谢", "老师"],
+              "question": "Réponse courante à 你好吗？",
+              "type": "single_choice"
             },
             {
-              "id": "q05-03",
-              "type": "single_choice",
-              "question": "吗 (ma) en fin de phrase =",
+              "correctAnswers": [1],
+              "explanation": "Transforme une phrase en question oui/non.",
+              "id": "q3",
               "options": [
                 "nom",
                 "particule interrogative",
                 "au revoir",
                 "merci"
               ],
-              "correctAnswers": [1],
-              "explanation": "Transforme une phrase en question oui/non."
+              "question": "吗 (ma) en fin de phrase =",
+              "type": "single_choice"
             },
             {
-              "id": "q05-04",
-              "type": "single_choice",
-              "question": "怎么样 (zěnmeyàng) =",
-              "options": ["comment (ça va)", "où", "qui", "pourquoi"],
               "correctAnswers": [0],
-              "explanation": "Expression familière « comment »."
+              "explanation": "Expression familière « comment ».",
+              "id": "q4",
+              "options": ["comment (ça va)", "où", "qui", "pourquoi"],
+              "question": "怎么样 (zěnmeyàng) =",
+              "type": "single_choice"
             },
             {
-              "id": "q05-05",
-              "type": "single_choice",
-              "question": "我 (wǒ) + 很 (hěn) + 好 (hǎo) signifie :",
+              "correctAnswers": [1],
+              "explanation": "Structure sujet + très + adjectif.",
+              "id": "q5",
               "options": [
                 "Je vais mal",
                 "Je vais très bien",
                 "Tu vas bien",
                 "Il va bien"
               ],
-              "correctAnswers": [1],
-              "explanation": "Structure sujet + très + adjectif."
+              "question": "我 (wǒ) + 很 (hěn) + 好 (hǎo) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-06",
-              "type": "single_choice",
-              "question": "Peut-on répondre 谢谢 à 你好吗？",
+              "correctAnswers": [1],
+              "explanation": "On décrit son état (很好, 还行…), pas merci.",
+              "id": "q6",
               "options": [
                 "Oui, toujours",
                 "Non, ce n'est pas adapté",
                 "Oui, c'est la seule réponse",
                 "Oui, comme au revoir"
               ],
-              "correctAnswers": [1],
-              "explanation": "On décrit son état (很好, 还行…), pas merci."
+              "question": "Peut-on répondre 谢谢 à 你好吗？",
+              "type": "single_choice"
             },
             {
-              "id": "q05-07",
-              "type": "single_choice",
-              "question": "还行 (hái xíng) exprime :",
+              "correctAnswers": [1],
+              "explanation": "Réponse modérée « ça va ».",
+              "id": "q7",
               "options": ["parfait", "correct / pas mal", "très mal", "colère"],
-              "correctAnswers": [1],
-              "explanation": "Réponse modérée « ça va »."
+              "question": "还行 (hái xíng) exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-08",
-              "type": "single_choice",
-              "question": "好 dans 你好吗 garde le sens :",
+              "correctAnswers": [0],
+              "explanation": "Même caractère que dans 你好.",
+              "id": "q8",
               "options": ["bon / bien", "nom", "revoir", "pardon"],
-              "correctAnswers": [0],
-              "explanation": "Même caractère que dans 你好."
+              "question": "好 dans 你好吗 garde le sens :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-09",
-              "type": "single_choice",
-              "question": "Pinyin de 你怎么样？",
+              "correctAnswers": [0],
+              "explanation": "Ton sur 样 (yàng).",
+              "id": "q9",
               "options": ["nǐ zěnmeyàng", "nǐ shénme", "nǐ nǎr", "nǐ duōshao"],
-              "correctAnswers": [0],
-              "explanation": "Ton sur 样 (yàng)."
+              "question": "Pinyin de 你怎么样？",
+              "type": "single_choice"
             },
             {
-              "id": "q05-10",
-              "type": "single_choice",
-              "question": "Demander l'actualité d'un ami, c'est :",
-              "options": ["你几岁", "你好吗 / 你怎么样", "你叫什么", "晚上好"],
               "correctAnswers": [1],
-              "explanation": "Formules de bien-être social."
+              "explanation": "Formules de bien-être social.",
+              "id": "q10",
+              "options": ["你几岁", "你好吗 / 你怎么样", "你叫什么", "晚上好"],
+              "question": "Demander l'actualité d'un ami, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Comment ça va"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Nationalité",
           "questions": [
             {
-              "id": "q06-01",
-              "type": "multiple_choice",
-              "question": "Phrases sur l'origine :",
+              "correctAnswers": [0, 1],
+              "explanation": "是 + pays + 人 = être [nationalité] ; 来自 = venir de.",
+              "id": "q1",
               "options": [
                 "我是法国人 (wǒ shì Fǎguó rén)",
                 "我来自法国 (wǒ láizì Fǎguó)",
                 "你好",
                 "谢谢"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "是 + pays + 人 = être [nationalité] ; 来自 = venir de."
+              "question": "Phrases sur l'origine :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q06-02",
-              "type": "single_choice",
-              "question": "人 (rén) après un pays =",
+              "correctAnswers": [1],
+              "explanation": "法国人 = personne de France.",
+              "id": "q2",
               "options": ["langue", "personne / habitant", "ville", "monnaie"],
-              "correctAnswers": [1],
-              "explanation": "法国人 = personne de France."
+              "question": "人 (rén) après un pays =",
+              "type": "single_choice"
             },
             {
-              "id": "q06-03",
-              "type": "single_choice",
-              "question": "法国 (Fǎguó) =",
+              "correctAnswers": [1],
+              "explanation": "国 = pays ; 法 = France (phonétique historique).",
+              "id": "q3",
               "options": ["Chine", "France", "États-Unis", "Japon"],
-              "correctAnswers": [1],
-              "explanation": "国 = pays ; 法 = France (phonétique historique)."
+              "question": "法国 (Fǎguó) =",
+              "type": "single_choice"
             },
             {
-              "id": "q06-04",
-              "type": "single_choice",
-              "question": "来自 (láizì) =",
+              "correctAnswers": [1],
+              "explanation": "Verbe composé « provenir de ».",
+              "id": "q4",
               "options": [
                 "partir vers",
                 "venir de",
                 "habiter sans origine",
                 "remercier"
               ],
-              "correctAnswers": [1],
-              "explanation": "Verbe composé « provenir de »."
+              "question": "来自 (láizì) =",
+              "type": "single_choice"
             },
             {
-              "id": "q06-05",
-              "type": "single_choice",
-              "question": "中国 (Zhōngguó) =",
+              "correctAnswers": [1],
+              "explanation": "Pays le plus cité en cours de chinois.",
+              "id": "q5",
               "options": ["France", "Chine", "Canada", "Corée"],
-              "correctAnswers": [1],
-              "explanation": "Pays le plus cité en cours de chinois."
+              "question": "中国 (Zhōngguó) =",
+              "type": "single_choice"
             },
             {
-              "id": "q06-06",
-              "type": "single_choice",
-              "question": "中国人 (Zhōngguó rén) =",
+              "correctAnswers": [1],
+              "explanation": "Mot type nationalité.",
+              "id": "q6",
               "options": [
                 "langue chinoise",
                 "Chinois(e)",
                 "ville chinoise",
                 "repas chinois"
               ],
-              "correctAnswers": [1],
-              "explanation": "Mot type nationalité."
+              "question": "中国人 (Zhōngguó rén) =",
+              "type": "single_choice"
             },
             {
-              "id": "q06-07",
-              "type": "single_choice",
-              "question": "Question « Tu es de quel pays ? » (simple) :",
+              "correctAnswers": [0],
+              "explanation": "哪国 = quel pays.",
+              "id": "q7",
               "options": [
                 "你是哪国人？",
                 "你好吗？",
                 "你叫什么？",
                 "你去哪儿？"
               ],
-              "correctAnswers": [0],
-              "explanation": "哪国 = quel pays."
+              "question": "Question « Tu es de quel pays ? » (simple) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-08",
-              "type": "single_choice",
-              "question": "哪 (nǎ) =",
+              "correctAnswers": [0],
+              "explanation": "Interrogatif « lequel ».",
+              "id": "q8",
               "options": ["quel / quelle", "très", "bon", "merci"],
-              "correctAnswers": [0],
-              "explanation": "Interrogatif « lequel »."
+              "question": "哪 (nǎ) =",
+              "type": "single_choice"
             },
             {
-              "id": "q06-09",
-              "type": "single_choice",
-              "question": "国 (guó) signifie :",
-              "options": ["maison", "pays / nation", "eau", "montagne"],
               "correctAnswers": [1],
-              "explanation": "Caractère fréquent en géographie."
+              "explanation": "Caractère fréquent en géographie.",
+              "id": "q9",
+              "options": ["maison", "pays / nation", "eau", "montagne"],
+              "question": "国 (guó) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-10",
-              "type": "single_choice",
-              "question": "Je suis étudiant français :",
+              "correctAnswers": [1],
+              "explanation": "Nationalité avec 是…人 ; métier avec 学生 séparément.",
+              "id": "q10",
               "options": [
                 "我是法国学生",
                 "我是法国人",
                 "我来自学生",
                 "我叫法国"
               ],
-              "correctAnswers": [1],
-              "explanation": "Nationalité avec 是…人 ; métier avec 学生 séparément."
+              "question": "Je suis étudiant français :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nationalité"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Professions simples",
           "questions": [
             {
-              "id": "q07-01",
-              "type": "multiple_choice",
-              "question": "Mots de métier vus en 1ère :",
+              "correctAnswers": [0, 1],
+              "explanation": "Étudiant et professeur sont les premiers métiers au programme.",
+              "id": "q1",
               "options": [
                 "学生 (xuésheng)",
                 "老师 (lǎoshī)",
                 "医生 (yīshēng)",
                 "再见"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Étudiant et professeur sont les premiers métiers au programme."
+              "question": "Mots de métier vus en 1ère :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q07-02",
-              "type": "single_choice",
-              "question": "老师 (lǎoshī) =",
+              "correctAnswers": [1],
+              "explanation": "老 = vénérable ; 师 = maître.",
+              "id": "q2",
               "options": ["élève", "professeur / maître", "médecin", "ami"],
-              "correctAnswers": [1],
-              "explanation": "老 = vénérable ; 师 = maître."
+              "question": "老师 (lǎoshī) =",
+              "type": "single_choice"
             },
             {
-              "id": "q07-03",
-              "type": "single_choice",
-              "question": "学生 (xuésheng) =",
+              "correctAnswers": [1],
+              "explanation": "学 = étudier ; 生 = personne (né/engagé dans l'étude).",
+              "id": "q3",
               "options": ["prof", "étudiant / élève", "parent", "cuisinier"],
-              "correctAnswers": [1],
-              "explanation": "学 = étudier ; 生 = personne (né/engagé dans l'étude)."
+              "question": "学生 (xuésheng) =",
+              "type": "single_choice"
             },
             {
-              "id": "q07-04",
-              "type": "single_choice",
-              "question": "我是老师 =",
+              "correctAnswers": [0],
+              "explanation": "是 + métier sans 人.",
+              "id": "q4",
               "options": [
                 "Je suis prof",
                 "Je suis élève",
                 "Tu es prof",
                 "Il est médecin"
               ],
-              "correctAnswers": [0],
-              "explanation": "是 + métier sans 人."
+              "question": "我是老师 =",
+              "type": "single_choice"
             },
             {
-              "id": "q07-05",
-              "type": "single_choice",
-              "question": "医生 (yīshēng) =",
+              "correctAnswers": [1],
+              "explanation": "Mot standard « médecin ».",
+              "id": "q5",
               "options": [
                 "infirmier",
                 "médecin",
                 "dentiste seulement",
                 "pharmacien"
               ],
-              "correctAnswers": [1],
-              "explanation": "Mot standard « médecin »."
+              "question": "医生 (yīshēng) =",
+              "type": "single_choice"
             },
             {
-              "id": "q07-06",
-              "type": "single_choice",
-              "question": "问 « Quelle est ta profession ? » :",
-              "options": ["你是做什么工作的？", "你好吗？", "你几岁？", "谢谢"],
               "correctAnswers": [0],
-              "explanation": "做什么工作 = faire quel travail."
+              "explanation": "做什么工作 = faire quel travail.",
+              "id": "q6",
+              "options": ["你是做什么工作的？", "你好吗？", "你几岁？", "谢谢"],
+              "question": "问 « Quelle est ta profession ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-07",
-              "type": "single_choice",
-              "question": "工作 (gōngzuò) =",
+              "correctAnswers": [1],
+              "explanation": "Nom « travail ».",
+              "id": "q7",
               "options": ["vacances", "travail / emploi", "école", "repas"],
-              "correctAnswers": [1],
-              "explanation": "Nom « travail »."
+              "question": "工作 (gōngzuò) =",
+              "type": "single_choice"
             },
             {
-              "id": "q07-08",
-              "type": "single_choice",
-              "question": "做 (zuò) dans la question profession =",
+              "correctAnswers": [1],
+              "explanation": "Verbe « faire ».",
+              "id": "q8",
               "options": ["être", "faire", "aller", "manger"],
-              "correctAnswers": [1],
-              "explanation": "Verbe « faire »."
+              "question": "做 (zuò) dans la question profession =",
+              "type": "single_choice"
             },
             {
-              "id": "q07-09",
-              "type": "single_choice",
-              "question": "En classe, tu es probablement :",
+              "correctAnswers": [1],
+              "explanation": "Contexte scolaire 1ère.",
+              "id": "q9",
               "options": ["老师", "学生", "医生", "国"],
-              "correctAnswers": [1],
-              "explanation": "Contexte scolaire 1ère."
+              "question": "En classe, tu es probablement :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-10",
-              "type": "single_choice",
-              "question": "师 (shī) apparaît dans :",
-              "options": ["学生", "老师", "法国", "谢谢"],
               "correctAnswers": [1],
-              "explanation": "Caractère « maître »."
+              "explanation": "Caractère « maître ».",
+              "id": "q10",
+              "options": ["学生", "老师", "法国", "谢谢"],
+              "question": "师 (shī) apparaît dans :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Professions simples"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Tu et vous",
           "questions": [
             {
-              "id": "q08-01",
-              "type": "multiple_choice",
-              "question": "Pronoms de 2e personne :",
-              "options": ["你 (nǐ)", "你们 (nǐmen)", "我 (wǒ)", "他们"],
               "correctAnswers": [0, 1],
-              "explanation": "你 = tu ; 们 marque le pluriel → vous."
+              "explanation": "你 = tu ; 们 marque le pluriel → vous.",
+              "id": "q1",
+              "options": ["你 (nǐ)", "你们 (nǐmen)", "我 (wǒ)", "他们"],
+              "question": "Pronoms de 2e personne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q08-02",
-              "type": "single_choice",
-              "question": "你们 (nǐmen) =",
-              "options": ["tu", "vous (pluriel)", "ils", "je"],
               "correctAnswers": [1],
-              "explanation": "Suffixe 们 = pluriel humain."
+              "explanation": "Suffixe 们 = pluriel humain.",
+              "id": "q2",
+              "options": ["tu", "vous (pluriel)", "ils", "je"],
+              "question": "你们 (nǐmen) =",
+              "type": "single_choice"
             },
             {
-              "id": "q08-03",
-              "type": "single_choice",
-              "question": "你们好吗？ s'adresse à :",
+              "correctAnswers": [1],
+              "explanation": "Pluriel obligatoire dans la formule.",
+              "id": "q3",
               "options": [
                 "une personne",
                 "plusieurs personnes",
                 "soi-même",
                 "animaux seulement"
               ],
-              "correctAnswers": [1],
-              "explanation": "Pluriel obligatoire dans la formule."
+              "question": "你们好吗？ s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-04",
-              "type": "single_choice",
-              "question": "们 (men) ne s'ajoute pas à :",
+              "correctAnswers": [1],
+              "explanation": "们 avec pronoms/personnes humaines, pas collé à un nom seul comme 老师们 (autre structure).",
+              "id": "q4",
               "options": ["你", "老师", "我们", "他们"],
-              "correctAnswers": [1],
-              "explanation": "们 avec pronoms/personnes humaines, pas collé à un nom seul comme 老师们 (autre structure)."
+              "question": "们 (men) ne s'ajoute pas à :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-05",
-              "type": "single_choice",
-              "question": "我们 (wǒmen) =",
+              "correctAnswers": [1],
+              "explanation": "我 + 们.",
+              "id": "q5",
               "options": ["vous", "nous", "tu", "eux"],
-              "correctAnswers": [1],
-              "explanation": "我 + 们."
+              "question": "我们 (wǒmen) =",
+              "type": "single_choice"
             },
             {
-              "id": "q08-06",
-              "type": "single_choice",
-              "question": "Saluer un groupe :",
+              "correctAnswers": [1],
+              "explanation": "你们好 = bonjour à vous tous.",
+              "id": "q6",
               "options": [
                 "你好 (singulier seulement)",
                 "你们好",
                 "我很好",
                 "再见"
               ],
-              "correctAnswers": [1],
-              "explanation": "你们好 = bonjour à vous tous."
+              "question": "Saluer un groupe :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-07",
-              "type": "single_choice",
-              "question": "你 vs 你们 : différence de",
+              "correctAnswers": [1],
+              "explanation": "Singulier / pluriel.",
+              "id": "q7",
               "options": ["temps", "nombre", "lieu", "couleur"],
-              "correctAnswers": [1],
-              "explanation": "Singulier / pluriel."
+              "question": "你 vs 你们 : différence de",
+              "type": "single_choice"
             },
             {
-              "id": "q08-08",
-              "type": "single_choice",
-              "question": "他们 (tāmen) =",
+              "correctAnswers": [1],
+              "explanation": "他/她 + 们 selon le genre ; 他们 masculin ou mixte.",
+              "id": "q8",
               "options": ["nous", "eux / elles (3e pers.)", "vous", "tu"],
-              "correctAnswers": [1],
-              "explanation": "他/她 + 们 selon le genre ; 他们 masculin ou mixte."
+              "question": "他们 (tāmen) =",
+              "type": "single_choice"
             },
             {
-              "id": "q08-09",
-              "type": "single_choice",
-              "question": "En classe, le prof dit aux élèves :",
+              "correctAnswers": [1],
+              "explanation": "Destinataires multiples.",
+              "id": "q9",
               "options": ["你好吗", "你们好", "我很好", "谢谢"],
-              "correctAnswers": [1],
-              "explanation": "Destinataires multiples."
+              "question": "En classe, le prof dit aux élèves :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-10",
-              "type": "single_choice",
-              "question": "Pinyin de 我们 :",
-              "options": ["wǒmen", "wǒmén", "wómen", "wǒmèn"],
               "correctAnswers": [0],
-              "explanation": "Ton neutre sur 们."
+              "explanation": "Ton neutre sur 们.",
+              "id": "q10",
+              "options": ["wǒmen", "wǒmén", "wómen", "wǒmèn"],
+              "question": "Pinyin de 我们 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tu et vous"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Dialogue de classe",
           "questions": [
             {
-              "id": "q09-01",
-              "type": "multiple_choice",
-              "question": "Enchaînement typique en classe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Salutation prof/élèves avec 老师好 très courant.",
+              "id": "q1",
               "options": [
                 "老师：你好！",
                 "学生：老师好！",
                 "学生：再见！ (début)",
                 "谢谢 (sans contexte)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Salutation prof/élèves avec 老师好 très courant."
+              "question": "Enchaînement typique en classe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q09-02",
-              "type": "single_choice",
-              "question": "老师好！(lǎoshī hǎo) =",
+              "correctAnswers": [1],
+              "explanation": "Salutation respectueuse envers l'enseignant.",
+              "id": "q2",
               "options": [
                 "Au revoir prof",
                 "Bonjour professeur",
                 "Merci prof",
                 "Pardon prof"
               ],
-              "correctAnswers": [1],
-              "explanation": "Salutation respectueuse envers l'enseignant."
+              "question": "老师好！(lǎoshī hǎo) =",
+              "type": "single_choice"
             },
             {
-              "id": "q09-03",
-              "type": "single_choice",
-              "question": "Avant de parler, l'élève peut dire :",
-              "options": ["对不起，老师", "再见", "法国", "六"],
               "correctAnswers": [0],
-              "explanation": "S'excuser pour interrompre ou attirer l'attention."
+              "explanation": "S'excuser pour interrompre ou attirer l'attention.",
+              "id": "q3",
+              "options": ["对不起，老师", "再见", "法国", "六"],
+              "question": "Avant de parler, l'élève peut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-04",
-              "type": "single_choice",
-              "question": "同学 (tóngxué) =",
-              "options": ["prof", "camarade de classe", "parent", "médecin"],
               "correctAnswers": [1],
-              "explanation": "同 = même ; 学 = étude → condisciple."
+              "explanation": "同 = même ; 学 = étude → condisciple.",
+              "id": "q4",
+              "options": ["prof", "camarade de classe", "parent", "médecin"],
+              "question": "同学 (tóngxué) =",
+              "type": "single_choice"
             },
             {
-              "id": "q09-05",
-              "type": "single_choice",
-              "question": "请 (qǐng) devant un verbe =",
+              "correctAnswers": [1],
+              "explanation": "请说 = veuillez parler.",
+              "id": "q5",
               "options": [
                 "interdiction",
                 "veuillez (politesse)",
                 "colère",
                 "au revoir"
               ],
-              "correctAnswers": [1],
-              "explanation": "请说 = veuillez parler."
+              "question": "请 (qǐng) devant un verbe =",
+              "type": "single_choice"
             },
             {
-              "id": "q09-06",
-              "type": "single_choice",
-              "question": "请坐 (qǐng zuò) =",
+              "correctAnswers": [1],
+              "explanation": "坐 = s'asseoir.",
+              "id": "q6",
               "options": ["Levez-vous", "Asseyez-vous", "Sortez", "Parlez"],
-              "correctAnswers": [1],
-              "explanation": "坐 = s'asseoir."
+              "question": "请坐 (qǐng zuò) =",
+              "type": "single_choice"
             },
             {
-              "id": "q09-07",
-              "type": "single_choice",
-              "question": "说 (shuō) =",
+              "correctAnswers": [1],
+              "explanation": "Verbe de base en classe de langue.",
+              "id": "q7",
               "options": ["écouter", "parler / dire", "écrire", "manger"],
-              "correctAnswers": [1],
-              "explanation": "Verbe de base en classe de langue."
+              "question": "说 (shuō) =",
+              "type": "single_choice"
             },
             {
-              "id": "q09-08",
-              "type": "single_choice",
-              "question": "听 (tīng) =",
+              "correctAnswers": [1],
+              "explanation": "Compétence orale : écoute.",
+              "id": "q8",
               "options": ["parler", "écouter", "voir", "partir"],
-              "correctAnswers": [1],
-              "explanation": "Compétence orale : écoute."
+              "question": "听 (tīng) =",
+              "type": "single_choice"
             },
             {
-              "id": "q09-09",
-              "type": "single_choice",
-              "question": "Fin de cours, on dit souvent :",
+              "correctAnswers": [1],
+              "explanation": "Au revoir poli envers le prof.",
+              "id": "q9",
               "options": ["老师好", "再见，老师", "你好", "不客气"],
-              "correctAnswers": [1],
-              "explanation": "Au revoir poli envers le prof."
+              "question": "Fin de cours, on dit souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-10",
-              "type": "single_choice",
-              "question": "坐 (zuò) =",
-              "options": ["debout", "s'asseoir", "courir", "dormir"],
               "correctAnswers": [1],
-              "explanation": "Instruction fréquente."
+              "explanation": "Instruction fréquente.",
+              "id": "q10",
+              "options": ["debout", "s'asseoir", "courir", "dormir"],
+              "question": "坐 (zuò) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dialogue de classe"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision salutations",
           "questions": [
             {
-              "id": "q10-01",
-              "type": "multiple_choice",
-              "question": "Vocabulaire « rencontrer quelqu'un » :",
-              "options": ["你好", "很高兴认识你", "我叫", "谢谢"],
               "correctAnswers": [0, 1],
-              "explanation": "Saluer puis exprimer la joie de la rencontre."
+              "explanation": "Saluer puis exprimer la joie de la rencontre.",
+              "id": "q1",
+              "options": ["你好", "很高兴认识你", "我叫", "谢谢"],
+              "question": "Vocabulaire « rencontrer quelqu'un » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q10-02",
-              "type": "single_choice",
-              "question": "Ordre logique d'une présentation :",
+              "correctAnswers": [1],
+              "explanation": "Salutation, nom, formule de rencontre.",
+              "id": "q2",
               "options": [
                 "再见→你好",
                 "你好→我叫…→很高兴认识你",
                 "谢谢→对不起",
                 "晚上好→早上好"
               ],
-              "correctAnswers": [1],
-              "explanation": "Salutation, nom, formule de rencontre."
+              "question": "Ordre logique d'une présentation :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-03",
-              "type": "single_choice",
-              "question": "Quelle paire est correcte ?",
+              "correctAnswers": [1],
+              "explanation": "Merci / de rien.",
+              "id": "q3",
               "options": [
                 "A:谢谢 B:对不起",
                 "A:谢谢 B:不客气",
                 "A:你好 B:再见",
                 "A:对不起 B:谢谢"
               ],
-              "correctAnswers": [1],
-              "explanation": "Merci / de rien."
+              "question": "Quelle paire est correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10-04",
-              "type": "single_choice",
-              "question": "Le matin en Chine, on peut dire :",
+              "correctAnswers": [1],
+              "explanation": "Les deux restent acceptables le matin.",
+              "id": "q4",
               "options": ["晚上好", "早上好 / 你好", "再见", "医生"],
-              "correctAnswers": [1],
-              "explanation": "Les deux restent acceptables le matin."
+              "question": "Le matin en Chine, on peut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-05",
-              "type": "single_choice",
-              "question": "我很好 répond à :",
+              "correctAnswers": [1],
+              "explanation": "Question sur le bien-être.",
+              "id": "q5",
               "options": ["你叫什么", "你好吗", "你是哪国人", "请坐"],
-              "correctAnswers": [1],
-              "explanation": "Question sur le bien-être."
+              "question": "我很好 répond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-06",
-              "type": "single_choice",
-              "question": "Caractère commun à 你好 et 您好 (poli) :",
-              "options": ["好", "吗", "国", "师"],
               "correctAnswers": [0],
-              "explanation": "好 = bon ; 您 = vous de respect."
+              "explanation": "好 = bon ; 您 = vous de respect.",
+              "id": "q6",
+              "options": ["好", "吗", "国", "师"],
+              "question": "Caractère commun à 你好 et 您好 (poli) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-07",
-              "type": "single_choice",
-              "question": "您好 (nín hǎo) s'utilise pour :",
+              "correctAnswers": [1],
+              "explanation": "您 = vous honorifique.",
+              "id": "q7",
               "options": [
                 "un enfant",
                 "une personne à respecter",
                 "un animal",
                 "un nombre"
               ],
-              "correctAnswers": [1],
-              "explanation": "您 = vous honorifique."
+              "question": "您好 (nín hǎo) s'utilise pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-08",
-              "type": "single_choice",
-              "question": "Combien de syllabes dans nǐ hǎo ?",
+              "correctAnswers": [1],
+              "explanation": "你 + 好 = deux syllabes.",
+              "id": "q8",
               "options": ["1", "2", "3", "4"],
-              "correctAnswers": [1],
-              "explanation": "你 + 好 = deux syllabes."
+              "question": "Combien de syllabes dans nǐ hǎo ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10-09",
-              "type": "single_choice",
-              "question": "Le pinyin aide surtout à :",
+              "correctAnswers": [1],
+              "explanation": "Transcription phonétique avec tons.",
+              "id": "q9",
               "options": [
                 "compter",
                 "prononcer les tons",
                 "écrire les hanzi",
                 "traduire en anglais"
               ],
-              "correctAnswers": [1],
-              "explanation": "Transcription phonétique avec tons."
+              "question": "Le pinyin aide surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-10",
-              "type": "single_choice",
-              "question": "Unité u1 porte surtout sur :",
+              "correctAnswers": [1],
+              "explanation": "Thème du chapitre.",
+              "id": "q10",
               "options": [
                 "nourriture",
                 "saluer et se présenter",
                 "couleurs",
                 "sports"
               ],
-              "correctAnswers": [1],
-              "explanation": "Thème du chapitre."
+              "question": "Unité u1 porte surtout sur :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision salutations"
         }
-      ]
+      ],
+      "title": "Saluer et se présenter"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Les mots essentiels",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Nombres 1 à 5",
           "questions": [
             {
-              "id": "u2q01-01",
-              "type": "multiple_choice",
-              "question": "Nombres de 1 à 3 en hanzi :",
-              "options": ["一 (yī)", "二 (èr)", "五 (wǔ)", "十 (shí)"],
               "correctAnswers": [0, 1],
-              "explanation": "一、二、三 sont la base ; 五 et 十 viennent après."
+              "explanation": "一、二、三 sont la base ; 五 et 十 viennent après.",
+              "id": "q1",
+              "options": ["一 (yī)", "二 (èr)", "五 (wǔ)", "十 (shí)"],
+              "question": "Nombres de 1 à 3 en hanzi :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q01-02",
-              "type": "single_choice",
-              "question": "三 (sān) =",
+              "correctAnswers": [1],
+              "explanation": "Troisième chiffre.",
+              "id": "q2",
               "options": ["2", "3", "4", "5"],
-              "correctAnswers": [1],
-              "explanation": "Troisième chiffre."
+              "question": "三 (sān) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q01-03",
-              "type": "single_choice",
-              "question": "四 (sì) =",
+              "correctAnswers": [1],
+              "explanation": "Quatre.",
+              "id": "q3",
               "options": ["3", "4", "5", "6"],
-              "correctAnswers": [1],
-              "explanation": "Quatre."
+              "question": "四 (sì) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q01-04",
-              "type": "single_choice",
-              "question": "五 (wǔ) =",
+              "correctAnswers": [1],
+              "explanation": "Cinq.",
+              "id": "q4",
               "options": ["4", "5", "6", "7"],
-              "correctAnswers": [1],
-              "explanation": "Cinq."
+              "question": "五 (wǔ) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q01-05",
-              "type": "single_choice",
-              "question": "Pinyin de 一 ?",
-              "options": ["yī", "èr", "yí", "yì"],
               "correctAnswers": [0],
-              "explanation": "Premier ton sur yī."
+              "explanation": "Premier ton sur yī.",
+              "id": "q5",
+              "options": ["yī", "èr", "yí", "yì"],
+              "question": "Pinyin de 一 ?",
+              "type": "single_choice"
             },
             {
-              "id": "u2q01-06",
-              "type": "single_choice",
-              "question": "二 se prononce souvent :",
+              "correctAnswers": [1],
+              "explanation": "En 1ère, on apprend 二 ; 两 apparaît avec classificateurs.",
+              "id": "q6",
               "options": ["èr", "liǎng (devant nom)", "sān", "wǔ"],
-              "correctAnswers": [1],
-              "explanation": "En 1ère, on apprend 二 ; 两 apparaît avec classificateurs."
+              "question": "二 se prononce souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q01-07",
-              "type": "single_choice",
-              "question": "Ordre croissant :",
+              "correctAnswers": [1],
+              "explanation": "Séquence 1-2-3.",
+              "id": "q7",
               "options": ["三 一 二", "一 二 三", "五 四 三", "二 一 三"],
-              "correctAnswers": [1],
-              "explanation": "Séquence 1-2-3."
+              "question": "Ordre croissant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q01-08",
-              "type": "single_choice",
-              "question": "Quel caractère vaut 5 ?",
+              "correctAnswers": [1],
+              "explanation": "五 = 5.",
+              "id": "q8",
               "options": ["四", "五", "六", "七"],
-              "correctAnswers": [1],
-              "explanation": "五 = 5."
+              "question": "Quel caractère vaut 5 ?",
+              "type": "single_choice"
             },
             {
-              "id": "u2q01-09",
-              "type": "single_choice",
-              "question": "一 + 一 symbolise souvent en culture :",
+              "correctAnswers": [1],
+              "explanation": "Un trait horizontal : le nombre un.",
+              "id": "q9",
               "options": [
                 "deux traits simples",
                 "début / unité",
                 "dix",
                 "zéro"
               ],
-              "correctAnswers": [1],
-              "explanation": "Un trait horizontal : le nombre un."
+              "question": "一 + 一 symbolise souvent en culture :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q01-10",
-              "type": "single_choice",
-              "question": "Compter jusqu'à 5 inclut :",
-              "options": ["零 seulement", "一 à 五", "十 à 百", "月 et 日"],
               "correctAnswers": [1],
-              "explanation": "Objectif de ce quiz."
+              "explanation": "Objectif de ce quiz.",
+              "id": "q10",
+              "options": ["零 seulement", "一 à 五", "十 à 百", "月 et 日"],
+              "question": "Compter jusqu'à 5 inclut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nombres 1 à 5"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Nombres 6 à 10",
           "questions": [
             {
-              "id": "u2q02-01",
-              "type": "multiple_choice",
-              "question": "Nombres ≥ 6 appris ici :",
-              "options": ["六 (liù)", "七 (qī)", "一 (yī)", "八 (bā)"],
               "correctAnswers": [0, 1],
-              "explanation": "六 et 七 font partie de 6–10 ; 八 aussi dans la leçon."
+              "explanation": "六 et 七 font partie de 6–10 ; 八 aussi dans la leçon.",
+              "id": "q1",
+              "options": ["六 (liù)", "七 (qī)", "一 (yī)", "八 (bā)"],
+              "question": "Nombres ≥ 6 appris ici :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q02-02",
-              "type": "single_choice",
+              "correctAnswers": [2],
+              "explanation": "Huit.",
+              "id": "q2",
+              "options": ["6", "7", "8", "9"],
               "question": "八 (bā) =",
-              "options": ["6", "7", "8", "9"],
-              "correctAnswers": [2],
-              "explanation": "Huit."
+              "type": "single_choice"
             },
             {
-              "id": "u2q02-03",
-              "type": "single_choice",
-              "question": "九 (jiǔ) =",
+              "correctAnswers": [2],
+              "explanation": "Neuf.",
+              "id": "q3",
               "options": ["7", "8", "9", "10"],
-              "correctAnswers": [2],
-              "explanation": "Neuf."
+              "question": "九 (jiǔ) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q02-04",
-              "type": "single_choice",
-              "question": "十 (shí) =",
+              "correctAnswers": [1],
+              "explanation": "Dix ; base du système décimal chinois.",
+              "id": "q4",
               "options": ["5", "10", "100", "0"],
-              "correctAnswers": [1],
-              "explanation": "Dix ; base du système décimal chinois."
+              "question": "十 (shí) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q02-05",
-              "type": "single_choice",
-              "question": "六 (liù) =",
+              "correctAnswers": [1],
+              "explanation": "Six.",
+              "id": "q5",
               "options": ["5", "6", "7", "8"],
-              "correctAnswers": [1],
-              "explanation": "Six."
+              "question": "六 (liù) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q02-06",
-              "type": "single_choice",
-              "question": "七 (qī) =",
+              "correctAnswers": [1],
+              "explanation": "Sept.",
+              "id": "q6",
               "options": ["6", "7", "8", "9"],
-              "correctAnswers": [1],
-              "explanation": "Sept."
+              "question": "七 (qī) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q02-07",
-              "type": "single_choice",
-              "question": "Après 九 vient :",
+              "correctAnswers": [1],
+              "explanation": "10 = 十.",
+              "id": "q7",
               "options": ["八", "十", "一", "五"],
-              "correctAnswers": [1],
-              "explanation": "10 = 十."
+              "question": "Après 九 vient :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q02-08",
-              "type": "single_choice",
-              "question": "Combien de traits simples dans 十 ?",
+              "correctAnswers": [1],
+              "explanation": "Forme en croix : dix.",
+              "id": "q8",
               "options": ["1", "2 croisés", "5", "10 traits"],
-              "correctAnswers": [1],
-              "explanation": "Forme en croix : dix."
+              "question": "Combien de traits simples dans 十 ?",
+              "type": "single_choice"
             },
             {
-              "id": "u2q02-09",
-              "type": "single_choice",
-              "question": "Pinyin de 九 :",
-              "options": ["jiǔ", "jiū", "jiù", "jǔ"],
               "correctAnswers": [0],
-              "explanation": "3e ton."
+              "explanation": "3e ton.",
+              "id": "q9",
+              "options": ["jiǔ", "jiū", "jiù", "jǔ"],
+              "question": "Pinyin de 九 :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q02-10",
-              "type": "single_choice",
-              "question": "De 1 à 10, le plus grand hanzi vu :",
-              "options": ["五", "十", "一", "三"],
               "correctAnswers": [1],
-              "explanation": "十 clôt la série."
+              "explanation": "十 clôt la série.",
+              "id": "q10",
+              "options": ["五", "十", "一", "三"],
+              "question": "De 1 à 10, le plus grand hanzi vu :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nombres 6 à 10"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Famille proche",
           "questions": [
             {
-              "id": "u2q03-01",
-              "type": "multiple_choice",
-              "question": "Membres de la famille nucléaire :",
-              "options": ["爸爸 (bàba)", "妈妈 (māma)", "老师", "同学"],
               "correctAnswers": [0, 1],
-              "explanation": "Papa et maman ; les autres ne sont pas famille."
+              "explanation": "Papa et maman ; les autres ne sont pas famille.",
+              "id": "q1",
+              "options": ["爸爸 (bàba)", "妈妈 (māma)", "老师", "同学"],
+              "question": "Membres de la famille nucléaire :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q03-02",
-              "type": "single_choice",
-              "question": "爸爸 (bàba) =",
+              "correctAnswers": [1],
+              "explanation": "Redoublement affectueux pour père.",
+              "id": "q2",
               "options": ["maman", "papa", "frère", "sœur"],
-              "correctAnswers": [1],
-              "explanation": "Redoublement affectueux pour père."
+              "question": "爸爸 (bàba) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q03-03",
-              "type": "single_choice",
-              "question": "妈妈 (māma) =",
+              "correctAnswers": [1],
+              "explanation": "Mère.",
+              "id": "q3",
               "options": ["papa", "maman", "grand-mère", "oncle"],
-              "correctAnswers": [1],
-              "explanation": "Mère."
+              "question": "妈妈 (māma) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q03-04",
-              "type": "single_choice",
-              "question": "哥哥 (gēge) =",
-              "options": ["frère aîné", "sœur", "père", "cousin"],
               "correctAnswers": [0],
-              "explanation": "哥 = frère aîné."
+              "explanation": "哥 = frère aîné.",
+              "id": "q4",
+              "options": ["frère aîné", "sœur", "père", "cousin"],
+              "question": "哥哥 (gēge) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q03-05",
-              "type": "single_choice",
-              "question": "妹妹 (mèimei) =",
-              "options": ["frère", "sœur cadette", "mère", "tante"],
               "correctAnswers": [1],
-              "explanation": "妹 = sœur cadette."
+              "explanation": "妹 = sœur cadette.",
+              "id": "q5",
+              "options": ["frère", "sœur cadette", "mère", "tante"],
+              "question": "妹妹 (mèimei) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q03-06",
-              "type": "single_choice",
-              "question": "我爱妈妈 (wǒ ài māma) =",
+              "correctAnswers": [1],
+              "explanation": "爱 = aimer.",
+              "id": "q6",
               "options": [
                 "Je déteste maman",
                 "J'aime maman",
                 "Maman m'aime",
                 "Au revoir maman"
               ],
-              "correctAnswers": [1],
-              "explanation": "爱 = aimer."
+              "question": "我爱妈妈 (wǒ ài māma) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q03-07",
-              "type": "single_choice",
-              "question": "爱 (ài) =",
+              "correctAnswers": [1],
+              "explanation": "Verbe affectif.",
+              "id": "q7",
               "options": ["saluer", "aimer", "manger", "étudier"],
-              "correctAnswers": [1],
-              "explanation": "Verbe affectif."
+              "question": "爱 (ài) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q03-08",
-              "type": "single_choice",
-              "question": "爸 et 妈 sont :",
+              "correctAnswers": [1],
+              "explanation": "Radicaux familiers du quotidien.",
+              "id": "q8",
               "options": [
                 "nombres",
                 "caractères familiaux",
                 "verbes",
                 "particules"
               ],
-              "correctAnswers": [1],
-              "explanation": "Radicaux familiers du quotidien."
+              "question": "爸 et 妈 sont :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q03-09",
-              "type": "single_choice",
-              "question": "Présenter sa mère :",
+              "correctAnswers": [0],
+              "explanation": "这 = ce/cette ; 是 = est.",
+              "id": "q9",
               "options": ["这是我妈妈", "这是我老师", "我是妈妈", "再见妈妈"],
-              "correctAnswers": [0],
-              "explanation": "这 = ce/cette ; 是 = est."
+              "question": "Présenter sa mère :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q03-10",
-              "type": "single_choice",
-              "question": "这 (zhè) =",
-              "options": ["cela / ce-ci", "là-bas", "qui", "quand"],
               "correctAnswers": [0],
-              "explanation": "Démonstratif proche."
+              "explanation": "Démonstratif proche.",
+              "id": "q10",
+              "options": ["cela / ce-ci", "là-bas", "qui", "quand"],
+              "question": "这 (zhè) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Famille proche"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Oui, non, et",
           "questions": [
             {
-              "id": "u2q04-01",
-              "type": "multiple_choice",
-              "question": "Mots de réponse basique :",
-              "options": ["是 (shì)", "不 (bù)", "和 (hé)", "再见"],
               "correctAnswers": [0, 1],
-              "explanation": "是 = oui (affirmation) ; 不 = non / ne…pas."
+              "explanation": "是 = oui (affirmation) ; 不 = non / ne…pas.",
+              "id": "q1",
+              "options": ["是 (shì)", "不 (bù)", "和 (hé)", "再见"],
+              "question": "Mots de réponse basique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q04-02",
-              "type": "single_choice",
-              "question": "不是 (bù shì) =",
+              "correctAnswers": [1],
+              "explanation": "Négation de 是.",
+              "id": "q2",
               "options": ["c'est oui", "ce n'est pas", "merci", "bonjour"],
-              "correctAnswers": [1],
-              "explanation": "Négation de 是."
+              "question": "不是 (bù shì) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q04-03",
-              "type": "single_choice",
-              "question": "和 (hé) =",
+              "correctAnswers": [1],
+              "explanation": "Conjonction « et » entre noms.",
+              "id": "q3",
               "options": ["mais", "et (liaison)", "ou", "donc"],
-              "correctAnswers": [1],
-              "explanation": "Conjonction « et » entre noms."
+              "question": "和 (hé) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q04-04",
-              "type": "single_choice",
-              "question": "爸爸和妈妈 =",
+              "correctAnswers": [1],
+              "explanation": "和 implicite ou explicite entre deux noms.",
+              "id": "q4",
               "options": [
                 "papa ou maman",
                 "papa et maman",
                 "papa sans maman",
                 "au revoir"
               ],
-              "correctAnswers": [1],
-              "explanation": "和 implicite ou explicite entre deux noms."
+              "question": "爸爸和妈妈 =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q04-05",
-              "type": "single_choice",
-              "question": "Réponse courte « oui » à « 你是学生吗？ » :",
+              "correctAnswers": [1],
+              "explanation": "Affirmation avec 是.",
+              "id": "q5",
               "options": ["不", "是", "和", "吗"],
-              "correctAnswers": [1],
-              "explanation": "Affirmation avec 是."
+              "question": "Réponse courte « oui » à « 你是学生吗？ » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q04-06",
-              "type": "single_choice",
-              "question": "我不去 (wǒ bù qù) contient :",
+              "correctAnswers": [1],
+              "explanation": "不 nie le verbe 去.",
+              "id": "q6",
               "options": [
                 "affirmation",
                 "négation avec 不",
                 "question",
                 "merci"
               ],
-              "correctAnswers": [1],
-              "explanation": "不 nie le verbe 去."
+              "question": "我不去 (wǒ bù qù) contient :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q04-07",
-              "type": "single_choice",
-              "question": "也 (yě) =",
-              "options": ["aussi", "jamais", "hier", "demain"],
               "correctAnswers": [0],
-              "explanation": "Adverbe « aussi »."
+              "explanation": "Adverbe « aussi ».",
+              "id": "q7",
+              "options": ["aussi", "jamais", "hier", "demain"],
+              "question": "也 (yě) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q04-08",
-              "type": "single_choice",
-              "question": "我也是学生 =",
+              "correctAnswers": [1],
+              "explanation": "也 + 是.",
+              "id": "q8",
               "options": [
                 "Je ne suis pas élève",
                 "Je suis aussi élève",
                 "Tu es élève",
                 "Il est prof"
               ],
-              "correctAnswers": [1],
-              "explanation": "也 + 是."
+              "question": "我也是学生 =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q04-09",
-              "type": "single_choice",
-              "question": "没 (méi) s'apprend surtout pour :",
+              "correctAnswers": [0],
+              "explanation": "Première approche : 没有 = ne pas avoir.",
+              "id": "q9",
               "options": [
                 "négation passé / absence",
                 "salutation",
                 "couleur",
                 "nombre 8"
               ],
-              "correctAnswers": [0],
-              "explanation": "Première approche : 没有 = ne pas avoir."
+              "question": "没 (méi) s'apprend surtout pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q04-10",
-              "type": "single_choice",
-              "question": "没有 (méiyǒu) =",
+              "correctAnswers": [1],
+              "explanation": "Mot essentiel du niveau.",
+              "id": "q10",
               "options": [
                 "avoir beaucoup",
                 "ne pas avoir / il n'y a pas",
                 "toujours",
                 "merci"
               ],
-              "correctAnswers": [1],
-              "explanation": "Mot essentiel du niveau."
+              "question": "没有 (méiyǒu) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Oui, non, et"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Personnes et pronoms",
           "questions": [
             {
-              "id": "u2q05-01",
-              "type": "multiple_choice",
-              "question": "Pronoms personnels de base :",
-              "options": ["我", "你", "好", "吗"],
               "correctAnswers": [0, 1],
-              "explanation": "我 et 你 ; 好 et 吗 ne sont pas pronoms."
+              "explanation": "我 et 你 ; 好 et 吗 ne sont pas pronoms.",
+              "id": "q1",
+              "options": ["我", "你", "好", "吗"],
+              "question": "Pronoms personnels de base :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q05-02",
-              "type": "single_choice",
-              "question": "他 (tā) =",
+              "correctAnswers": [1],
+              "explanation": "3e personne masculin (écriture standard 他).",
+              "id": "q2",
               "options": ["elle (écrit 她)", "il", "je", "nous"],
-              "correctAnswers": [1],
-              "explanation": "3e personne masculin (écriture standard 他)."
+              "question": "他 (tā) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q05-03",
-              "type": "single_choice",
-              "question": "她 (tā) =",
+              "correctAnswers": [1],
+              "explanation": "Même prononciation, radical 女.",
+              "id": "q3",
               "options": ["il", "elle", "tu", "vous"],
-              "correctAnswers": [1],
-              "explanation": "Même prononciation, radical 女."
+              "question": "她 (tā) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q05-04",
-              "type": "single_choice",
-              "question": "它是 (tā shì) pour un objet :",
+              "correctAnswers": [2],
+              "explanation": "它 = it / animal ou chose.",
+              "id": "q4",
               "options": [
                 "il est",
                 "elle est",
                 "c'est (neutre / objet)",
                 "nous sommes"
               ],
-              "correctAnswers": [2],
-              "explanation": "它 = it / animal ou chose."
+              "question": "它是 (tā shì) pour un objet :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q05-05",
-              "type": "single_choice",
-              "question": "谁 (shéi) =",
-              "options": ["où", "qui", "quoi", "comment"],
               "correctAnswers": [1],
-              "explanation": "Interrogatif personne."
+              "explanation": "Interrogatif personne.",
+              "id": "q5",
+              "options": ["où", "qui", "quoi", "comment"],
+              "question": "谁 (shéi) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q05-06",
-              "type": "single_choice",
-              "question": "他是谁？ =",
+              "correctAnswers": [1],
+              "explanation": "Question d'identité.",
+              "id": "q6",
               "options": [
                 "Où est-il ?",
                 "Qui est-il ?",
                 "Comment va-t-il ?",
                 "Quel âge ?"
               ],
-              "correctAnswers": [1],
-              "explanation": "Question d'identité."
+              "question": "他是谁？ =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q05-07",
-              "type": "single_choice",
-              "question": "我你他 partagent :",
+              "correctAnswers": [1],
+              "explanation": "Table de base en chinois.",
+              "id": "q7",
               "options": [
                 "même ton obligatoire",
                 "structure pronominale 1-2-3 pers.",
                 "être des nombres",
                 "être des salutations"
               ],
-              "correctAnswers": [1],
-              "explanation": "Table de base en chinois."
+              "question": "我你他 partagent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q05-08",
-              "type": "single_choice",
-              "question": "我们 vs 你们 :",
+              "correctAnswers": [1],
+              "explanation": "Pluriels de 1re et 2e personne.",
+              "id": "q8",
               "options": [
                 "même sens",
                 "nous vs vous",
                 "je vs tu",
                 "il vs elle"
               ],
-              "correctAnswers": [1],
-              "explanation": "Pluriels de 1re et 2e personne."
+              "question": "我们 vs 你们 :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q05-09",
-              "type": "single_choice",
-              "question": "他们 (tāmen) désigne :",
+              "correctAnswers": [1],
+              "explanation": "Pluriel 3e personne.",
+              "id": "q9",
               "options": [
                 "un seul homme",
                 "un groupe (ils)",
                 "moi seul",
                 "merci"
               ],
-              "correctAnswers": [1],
-              "explanation": "Pluriel 3e personne."
+              "question": "他们 (tāmen) désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q05-10",
-              "type": "single_choice",
-              "question": "Pinyin identique pour 他/她/它 en mandarin standard :",
+              "correctAnswers": [1],
+              "explanation": "Homophonie ; l'écriture distingue.",
+              "id": "q10",
               "options": [
                 "faux, tons différents",
                 "vrai : tā",
                 "faux, voyelles différentes",
                 "vrai seulement au cantonais"
               ],
-              "correctAnswers": [1],
-              "explanation": "Homophonie ; l'écriture distingue."
+              "question": "Pinyin identique pour 他/她/它 en mandarin standard :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Personnes et pronoms"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Lieu et démonstratifs",
           "questions": [
             {
-              "id": "u2q06-01",
-              "type": "multiple_choice",
-              "question": "Mots de lieu simples :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ici et là ; salutations hors thème lieu.",
+              "id": "q1",
               "options": [
                 "这儿 (zhèr) / 这里",
                 "那儿 (nàr) / 那里",
                 "谢谢",
                 "老师"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ici et là ; salutations hors thème lieu."
+              "question": "Mots de lieu simples :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q06-02",
-              "type": "single_choice",
-              "question": "这儿 (zhèr) =",
+              "correctAnswers": [1],
+              "explanation": "Variante nordique de 这里.",
+              "id": "q2",
               "options": ["là-bas", "ici", "où", "quand"],
-              "correctAnswers": [1],
-              "explanation": "Variante nordique de 这里."
+              "question": "这儿 (zhèr) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q06-03",
-              "type": "single_choice",
-              "question": "那儿 (nàr) =",
+              "correctAnswers": [1],
+              "explanation": "Opposé de 这儿.",
+              "id": "q3",
               "options": ["ici", "là-bas", "dedans", "haut"],
-              "correctAnswers": [1],
-              "explanation": "Opposé de 这儿."
+              "question": "那儿 (nàr) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q06-04",
-              "type": "single_choice",
-              "question": "在哪儿 (zài nǎr) =",
+              "correctAnswers": [1],
+              "explanation": "在 = être à ; 哪儿 = où.",
+              "id": "q4",
               "options": ["qui", "où (être)", "pourquoi", "combien"],
-              "correctAnswers": [1],
-              "explanation": "在 = être à ; 哪儿 = où."
+              "question": "在哪儿 (zài nǎr) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q06-05",
-              "type": "single_choice",
-              "question": "在 (zài) indique souvent :",
+              "correctAnswers": [1],
+              "explanation": "Préposition / verbe de localisation.",
+              "id": "q5",
               "options": [
                 "temps seulement",
                 "localisation",
                 "couleur",
                 "nombre"
               ],
-              "correctAnswers": [1],
-              "explanation": "Préposition / verbe de localisation."
+              "question": "在 (zài) indique souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q06-06",
-              "type": "single_choice",
-              "question": "学校 (xuéxiào) =",
+              "correctAnswers": [1],
+              "explanation": "学 + 校.",
+              "id": "q6",
               "options": ["hôpital", "école", "maison", "magasin"],
-              "correctAnswers": [1],
-              "explanation": "学 + 校."
+              "question": "学校 (xuéxiào) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q06-07",
-              "type": "single_choice",
-              "question": "我在学校 =",
+              "correctAnswers": [1],
+              "explanation": "在 + lieu = être à.",
+              "id": "q7",
               "options": [
                 "Je vais à l'école (futur)",
                 "Je suis à l'école",
                 "Je suis prof",
                 "Au revoir école"
               ],
-              "correctAnswers": [1],
-              "explanation": "在 + lieu = être à."
+              "question": "我在学校 =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q06-08",
-              "type": "single_choice",
-              "question": "家 (jiā) =",
+              "correctAnswers": [0],
+              "explanation": "Double sens foyer/famille.",
+              "id": "q8",
               "options": [
                 "famille / maison",
                 "pays étranger",
                 "voiture",
                 "ciel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Double sens foyer/famille."
+              "question": "家 (jiā) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q06-09",
-              "type": "single_choice",
-              "question": "我回家 (wǒ huí jiā) ≈",
+              "correctAnswers": [1],
+              "explanation": "回 = retourner.",
+              "id": "q9",
               "options": [
                 "Je quitte la maison",
                 "Je rentre à la maison",
                 "Je suis à l'école",
                 "Bonjour"
               ],
-              "correctAnswers": [1],
-              "explanation": "回 = retourner."
+              "question": "我回家 (wǒ huí jiā) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "u2q06-10",
-              "type": "single_choice",
-              "question": "那 (nà) vs 这 (zhè) :",
+              "correctAnswers": [0],
+              "explanation": "Opposition de distance.",
+              "id": "q10",
               "options": [
                 "là-bas vs ici (démonstratif)",
                 "haut vs bas",
                 "oui vs non",
                 "merci vs pardon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposition de distance."
+              "question": "那 (nà) vs 这 (zhè) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lieu et démonstratifs"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Temps : aujourd'hui",
           "questions": [
             {
-              "id": "u2q07-01",
-              "type": "multiple_choice",
-              "question": "Mots de temps proche :",
+              "correctAnswers": [0, 1],
+              "explanation": "Aujourd'hui et demain ; hier aussi dans la leçon.",
+              "id": "q1",
               "options": [
                 "今天 (jīntiān)",
                 "明天 (míngtiān)",
                 "昨天 (zuótiān)",
                 "五"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Aujourd'hui et demain ; hier aussi dans la leçon."
+              "question": "Mots de temps proche :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q07-02",
-              "type": "single_choice",
-              "question": "今天 (jīntiān) =",
+              "correctAnswers": [1],
+              "explanation": "今 = maintenant / ce ; 天 = jour.",
+              "id": "q2",
               "options": ["hier", "aujourd'hui", "demain", "semaine"],
-              "correctAnswers": [1],
-              "explanation": "今 = maintenant / ce ; 天 = jour."
+              "question": "今天 (jīntiān) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q07-03",
-              "type": "single_choice",
-              "question": "明天 (míngtiān) =",
+              "correctAnswers": [1],
+              "explanation": "明 = clair → jour suivant.",
+              "id": "q3",
               "options": ["aujourd'hui", "demain", "hier", "matin"],
-              "correctAnswers": [1],
-              "explanation": "明 = clair → jour suivant."
+              "question": "明天 (míngtiān) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q07-04",
-              "type": "single_choice",
-              "question": "昨天 (zuótiān) =",
+              "correctAnswers": [1],
+              "explanation": "昨 = passé récent.",
+              "id": "q4",
               "options": ["demain", "hier", "soir", "nuit"],
-              "correctAnswers": [1],
-              "explanation": "昨 = passé récent."
+              "question": "昨天 (zuótiān) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q07-05",
-              "type": "single_choice",
-              "question": "天 (tiān) dans ces mots =",
-              "options": ["ciel / jour", "mer", "montagne", "porte"],
               "correctAnswers": [0],
-              "explanation": "Unité calendaire."
+              "explanation": "Unité calendaire.",
+              "id": "q5",
+              "options": ["ciel / jour", "mer", "montagne", "porte"],
+              "question": "天 (tiān) dans ces mots =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q07-06",
-              "type": "single_choice",
-              "question": "现在 (xiànzài) =",
+              "correctAnswers": [1],
+              "explanation": "现 = actuel ; 在 = être.",
+              "id": "q6",
               "options": [
                 "autrefois",
                 "maintenant",
                 "jamais",
                 "toujours demain"
               ],
-              "correctAnswers": [1],
-              "explanation": "现 = actuel ; 在 = être."
+              "question": "现在 (xiànzài) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q07-07",
-              "type": "single_choice",
-              "question": "我明天去学校 =",
+              "correctAnswers": [1],
+              "explanation": "明天 marque le futur proche.",
+              "id": "q7",
               "options": [
                 "Hier à l'école",
                 "Demain je vais à l'école",
                 "Aujourd'hui à la maison",
                 "Au revoir"
               ],
-              "correctAnswers": [1],
-              "explanation": "明天 marque le futur proche."
+              "question": "我明天去学校 =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q07-08",
-              "type": "single_choice",
-              "question": "今 (jīn) évoque :",
+              "correctAnswers": [1],
+              "explanation": "Présent dans 今天、今年…",
+              "id": "q8",
               "options": [
                 "passé lointain",
                 "le présent / ce",
                 "futur seulement",
                 "négation"
               ],
-              "correctAnswers": [1],
-              "explanation": "Présent dans 今天、今年…"
+              "question": "今 (jīn) évoque :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q07-09",
-              "type": "single_choice",
-              "question": "去 (qù) =",
+              "correctAnswers": [1],
+              "explanation": "Verbe de mouvement aller.",
+              "id": "q9",
               "options": ["venir", "aller", "rester", "manger"],
-              "correctAnswers": [1],
-              "explanation": "Verbe de mouvement aller."
+              "question": "去 (qù) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q07-10",
-              "type": "single_choice",
-              "question": "Ordre chronologique :",
+              "correctAnswers": [1],
+              "explanation": "Passé → présent → futur.",
+              "id": "q10",
               "options": [
                 "明天 今天 昨天",
                 "昨天 今天 明天",
                 "今天 昨天 明天",
                 "五 四 三"
               ],
-              "correctAnswers": [1],
-              "explanation": "Passé → présent → futur."
+              "question": "Ordre chronologique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Temps : aujourd'hui"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Nourriture et boisson",
           "questions": [
             {
-              "id": "u2q08-01",
-              "type": "multiple_choice",
-              "question": "Vocabulaire alimentaire de base :",
-              "options": ["水 (shuǐ)", "饭 (fàn)", "老师", "十"],
               "correctAnswers": [0, 1],
-              "explanation": "Eau et riz/repas ; hors thème."
+              "explanation": "Eau et riz/repas ; hors thème.",
+              "id": "q1",
+              "options": ["水 (shuǐ)", "饭 (fàn)", "老师", "十"],
+              "question": "Vocabulaire alimentaire de base :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q08-02",
-              "type": "single_choice",
-              "question": "水 (shuǐ) =",
+              "correctAnswers": [1],
+              "explanation": "Boisson essentielle.",
+              "id": "q2",
               "options": ["feu", "eau", "pain", "viande"],
-              "correctAnswers": [1],
-              "explanation": "Boisson essentielle."
+              "question": "水 (shuǐ) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q08-03",
-              "type": "single_choice",
-              "question": "饭 (fàn) =",
+              "correctAnswers": [1],
+              "explanation": "Repas en général en conversation.",
+              "id": "q3",
               "options": ["eau", "repas / riz cuit", "fruit", "légume seul"],
-              "correctAnswers": [1],
-              "explanation": "Repas en général en conversation."
+              "question": "饭 (fàn) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q08-04",
-              "type": "single_choice",
-              "question": "我喝水 (wǒ hē shuǐ) =",
+              "correctAnswers": [1],
+              "explanation": "喝 = boire.",
+              "id": "q4",
               "options": [
                 "Je mange du riz",
                 "Je bois de l'eau",
                 "Je vais à l'école",
                 "Merci"
               ],
-              "correctAnswers": [1],
-              "explanation": "喝 = boire."
+              "question": "我喝水 (wǒ hē shuǐ) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q08-05",
-              "type": "single_choice",
-              "question": "吃 (chī) =",
+              "correctAnswers": [1],
+              "explanation": "Verbe manger.",
+              "id": "q5",
               "options": ["boire", "manger", "dormir", "parler"],
-              "correctAnswers": [1],
-              "explanation": "Verbe manger."
+              "question": "吃 (chī) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q08-06",
-              "type": "single_choice",
-              "question": "我吃饭 =",
+              "correctAnswers": [1],
+              "explanation": "Expression quotidienne.",
+              "id": "q6",
               "options": [
                 "Je bois",
                 "Je prends un repas",
                 "Je dors",
                 "Au revoir"
               ],
-              "correctAnswers": [1],
-              "explanation": "Expression quotidienne."
+              "question": "我吃饭 =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q08-07",
-              "type": "single_choice",
-              "question": "茶 (chá) =",
+              "correctAnswers": [1],
+              "explanation": "Boisson culturelle chinoise.",
+              "id": "q7",
               "options": ["café", "thé", "jus", "lait"],
-              "correctAnswers": [1],
-              "explanation": "Boisson culturelle chinoise."
+              "question": "茶 (chá) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q08-08",
-              "type": "single_choice",
-              "question": "要 (yào) devant nom =",
+              "correctAnswers": [1],
+              "explanation": "我要水 = je veux de l'eau.",
+              "id": "q8",
               "options": [
                 "refuser",
                 "vouloir / prendre (commander)",
                 "oublier",
                 "courir"
               ],
-              "correctAnswers": [1],
-              "explanation": "我要水 = je veux de l'eau."
+              "question": "要 (yào) devant nom =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q08-09",
-              "type": "single_choice",
-              "question": "请给我水 (qǐng gěi wǒ shuǐ) ≈",
+              "correctAnswers": [0],
+              "explanation": "给 = donner ; 我 = moi.",
+              "id": "q9",
               "options": [
                 "Donne-moi de l'eau s'il te plaît",
                 "Au revoir",
                 "Je suis prof",
                 "Hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "给 = donner ; 我 = moi."
+              "question": "请给我水 (qǐng gěi wǒ shuǐ) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "u2q08-10",
-              "type": "single_choice",
-              "question": "给 (gěi) =",
-              "options": ["prendre", "donner", "partir", "étudier"],
               "correctAnswers": [1],
-              "explanation": "Verbe « donner »."
+              "explanation": "Verbe « donner ».",
+              "id": "q10",
+              "options": ["prendre", "donner", "partir", "étudier"],
+              "question": "给 (gěi) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nourriture et boisson"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Couleurs de base",
           "questions": [
             {
-              "id": "u2q09-01",
-              "type": "multiple_choice",
-              "question": "Couleurs primaires en chinois :",
-              "options": ["红 (hóng)", "蓝 (lán)", "好", "吗"],
               "correctAnswers": [0, 1],
-              "explanation": "Rouge et bleu ; 白、黑 complètent la leçon."
+              "explanation": "Rouge et bleu ; 白、黑 complètent la leçon.",
+              "id": "q1",
+              "options": ["红 (hóng)", "蓝 (lán)", "好", "吗"],
+              "question": "Couleurs primaires en chinois :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q09-02",
-              "type": "single_choice",
-              "question": "红 (hóng) =",
+              "correctAnswers": [1],
+              "explanation": "Couleur du 红 dans drapeau.",
+              "id": "q2",
               "options": ["vert", "rouge", "jaune", "noir"],
-              "correctAnswers": [1],
-              "explanation": "Couleur du 红 dans drapeau."
+              "question": "红 (hóng) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q09-03",
-              "type": "single_choice",
-              "question": "白 (bái) =",
+              "correctAnswers": [1],
+              "explanation": "Opposé fréquent de 黑.",
+              "id": "q3",
               "options": ["noir", "blanc", "bleu", "rouge"],
-              "correctAnswers": [1],
-              "explanation": "Opposé fréquent de 黑."
+              "question": "白 (bái) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q09-04",
-              "type": "single_choice",
-              "question": "黑 (hēi) =",
+              "correctAnswers": [1],
+              "explanation": "Noir.",
+              "id": "q4",
               "options": ["blanc", "noir", "gris", "orange"],
-              "correctAnswers": [1],
-              "explanation": "Noir."
+              "question": "黑 (hēi) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q09-05",
-              "type": "single_choice",
-              "question": "蓝 (lán) =",
+              "correctAnswers": [1],
+              "explanation": "Bleu.",
+              "id": "q5",
               "options": ["rouge", "bleu", "vert", "violet"],
-              "correctAnswers": [1],
-              "explanation": "Bleu."
+              "question": "蓝 (lán) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q09-06",
-              "type": "single_choice",
-              "question": "这是红色的 (zhè shì hóngsè de) ≈",
+              "correctAnswers": [1],
+              "explanation": "色 = couleur ; 的 marque la description.",
+              "id": "q6",
               "options": [
                 "C'est bleu",
                 "C'est rouge",
                 "C'est grand",
                 "C'est prof"
               ],
-              "correctAnswers": [1],
-              "explanation": "色 = couleur ; 的 marque la description."
+              "question": "这是红色的 (zhè shì hóngsè de) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "u2q09-07",
-              "type": "single_choice",
-              "question": "色 (sè) =",
+              "correctAnswers": [1],
+              "explanation": "Suffixe de couleur.",
+              "id": "q7",
               "options": ["nombre", "couleur", "jour", "eau"],
-              "correctAnswers": [1],
-              "explanation": "Suffixe de couleur."
+              "question": "色 (sè) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q09-08",
-              "type": "single_choice",
-              "question": "绿 (lǜ) =",
+              "correctAnswers": [1],
+              "explanation": "Vert.",
+              "id": "q8",
               "options": ["rouge", "vert", "blanc", "noir"],
-              "correctAnswers": [1],
-              "explanation": "Vert."
+              "question": "绿 (lǜ) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q09-09",
-              "type": "single_choice",
-              "question": "大 (dà) =",
+              "correctAnswers": [1],
+              "explanation": "Adjectif taille (souvent avec couleurs/objets).",
+              "id": "q9",
               "options": ["petit", "grand", "rouge", "boire"],
-              "correctAnswers": [1],
-              "explanation": "Adjectif taille (souvent avec couleurs/objets)."
+              "question": "大 (dà) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q09-10",
-              "type": "single_choice",
-              "question": "小 (xiǎo) =",
-              "options": ["grand", "petit", "long", "haut"],
               "correctAnswers": [1],
-              "explanation": "Opposé de 大."
+              "explanation": "Opposé de 大.",
+              "id": "q10",
+              "options": ["grand", "petit", "long", "haut"],
+              "question": "小 (xiǎo) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Couleurs de base"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision mots essentiels",
           "questions": [
             {
-              "id": "u2q10-01",
-              "type": "multiple_choice",
-              "question": "Mots outils du quotidien appris :",
-              "options": ["是 / 不", "和 / 也", "再见 seul", "一 à 十"],
               "correctAnswers": [0, 3],
-              "explanation": "Négation/affirmation, conjonctions, et nombres 1–10."
+              "explanation": "Négation/affirmation, conjonctions, et nombres 1–10.",
+              "id": "q1",
+              "options": ["是 / 不", "和 / 也", "再见 seul", "一 à 十"],
+              "question": "Mots outils du quotidien appris :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2q10-02",
-              "type": "single_choice",
-              "question": "Je suis à la maison aujourd'hui :",
+              "correctAnswers": [1],
+              "explanation": "今天 + 在 + 家.",
+              "id": "q2",
               "options": ["我昨天在家", "我今天在家", "我明天学校", "谢谢在家"],
-              "correctAnswers": [1],
-              "explanation": "今天 + 在 + 家."
+              "question": "Je suis à la maison aujourd'hui :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q10-03",
-              "type": "single_choice",
-              "question": " trois + quatre =",
+              "correctAnswers": [1],
+              "explanation": "3+4=7 → 七.",
+              "id": "q3",
               "options": ["六", "七", "八", "九"],
-              "correctAnswers": [1],
-              "explanation": "3+4=7 → 七."
+              "question": "trois + quatre =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q10-04",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
+              "correctAnswers": [1],
+              "explanation": "Négation : 不是 + nom.",
+              "id": "q4",
               "options": [
                 "我不学生",
                 "我不是学生",
                 "我不是学生吗错",
                 "我是不要"
               ],
-              "correctAnswers": [1],
-              "explanation": "Négation : 不是 + nom."
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q10-05",
-              "type": "single_choice",
-              "question": "爸爸、妈妈、哥哥、妹妹 concernent :",
+              "correctAnswers": [1],
+              "explanation": "Lexique familial.",
+              "id": "q5",
               "options": ["école", "famille", "nourriture", "couleurs"],
-              "correctAnswers": [1],
-              "explanation": "Lexique familial."
+              "question": "爸爸、妈妈、哥哥、妹妹 concernent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q10-06",
-              "type": "single_choice",
-              "question": "我要茶 =",
+              "correctAnswers": [1],
+              "explanation": "要 + nom.",
+              "id": "q6",
               "options": [
                 "Je refuse le thé",
                 "Je veux du thé",
                 "Je suis thé",
                 "Au revoir thé"
               ],
-              "correctAnswers": [1],
-              "explanation": "要 + nom."
+              "question": "我要茶 =",
+              "type": "single_choice"
             },
             {
-              "id": "u2q10-07",
-              "type": "single_choice",
-              "question": "Où es-tu ? en chinois simple :",
+              "correctAnswers": [1],
+              "explanation": "你在哪儿 / 你在哪里.",
+              "id": "q7",
               "options": ["你是谁", "你在哪儿", "你几岁", "你叫什么"],
-              "correctAnswers": [1],
-              "explanation": "你在哪儿 / 你在哪里."
+              "question": "Où es-tu ? en chinois simple :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q10-08",
-              "type": "single_choice",
-              "question": "Unité u2 vise surtout :",
+              "correctAnswers": [1],
+              "explanation": "Titre du chapitre.",
+              "id": "q8",
               "options": [
                 "salutations seules",
                 "vocabulaire essentiel (nombres, famille, lieu, temps…)",
                 "grammaire avancée",
                 "calligraphie seule"
               ],
-              "correctAnswers": [1],
-              "explanation": "Titre du chapitre."
+              "question": "Unité u2 vise surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q10-09",
-              "type": "single_choice",
-              "question": "Hanzi + pinyin servent à :",
+              "correctAnswers": [1],
+              "explanation": "Double codage niveau 1ère.",
+              "id": "q9",
               "options": [
                 "remplacer le français",
                 "lire et prononcer le mandarin",
                 "compter en anglais",
                 "éviter les tons"
               ],
-              "correctAnswers": [1],
-              "explanation": "Double codage niveau 1ère."
+              "question": "Hanzi + pinyin servent à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2q10-10",
-              "type": "single_choice",
-              "question": "Dix quiz × dix questions =",
-              "options": ["100", "200", "20", "1000"],
               "correctAnswers": [1],
-              "explanation": "Total du fichier curriculum 01."
+              "explanation": "Total du fichier curriculum 01.",
+              "id": "q10",
+              "options": ["100", "200", "20", "1000"],
+              "question": "Dix quiz × dix questions =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision mots essentiels"
         }
-      ]
+      ],
+      "title": "Les mots essentiels"
     }
-  ]
+  ],
+  "year": "1ere"
 }

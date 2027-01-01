@@ -1,2138 +1,2179 @@
 {
+  "flashcards": [
+    {
+      "answer": "أب (père) / أم (mère)",
+      "hint": "أب et أم sont le père et la mère, membres centraux de la famille.",
+      "id": "5e-arabe-02-fc-1",
+      "question": "Quels mots arabes désignent des parents proches ? (Deux réponses)"
+    },
+    {
+      "answer": "غرفة (chambre) / مطبخ (cuisine)",
+      "hint": "غرفة et مطبخ sont une chambre et la cuisine.",
+      "id": "5e-arabe-02-fc-2",
+      "question": "Quels mots désignent des pièces de la maison ? (Deux réponses)"
+    },
+    {
+      "answer": "مدرسة / معلم",
+      "hint": "مدرسة est l'école et معلم l'enseignant.",
+      "id": "5e-arabe-02-fc-3",
+      "question": "Quels mots sont liés à l'école ? (Deux réponses)"
+    },
+    {
+      "answer": "رياضيات / لغة عربية",
+      "hint": "رياضيات (maths) et لغة عربية (arabe) sont des matières scolaires.",
+      "id": "5e-arabe-02-fc-4",
+      "question": "Quelles matières peuvent apparaître au collège ? (Deux réponses)"
+    }
+  ],
   "id": "5e-arabe-02",
-  "year": "5e",
-  "subject": "arabe",
-  "title": "Le quotidien",
   "order": 2,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Famille, école et loisirs » et « Décrire et raconter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Famille, école et loisirs",
+      "Unité 2 — Décrire et raconter",
+      "أب et أم sont le père et la mère, membres centraux de la famille.",
+      "غرفة et مطبخ sont une chambre et la cuisine.",
+      "مدرسة est l'école et معلم l'enseignant."
+    ],
+    "summary": "Synthèse de Arabe (5e) sur « Le quotidien » : Famille, école et loisirs et Décrire et raconter.",
+    "title": "Le quotidien"
+  },
+  "title": "Le quotidien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Famille, école et loisirs",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Les membres de la famille",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "أب et أم sont le père et la mère, membres centraux de la famille.",
               "id": "q1",
-              "question": "Quels mots arabes désignent des parents proches ? (Deux réponses)",
-              "type": "multiple_choice",
               "options": [
                 "أب (père)",
                 "كتاب (livre)",
                 "أم (mère)",
                 "مدرسة (école)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "أب et أم sont le père et la mère, membres centraux de la famille."
+              "question": "Quels mots arabes désignent des parents proches ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "أخ se prononce « akh » et signifie frère.",
               "id": "q2",
-              "question": "Comment dit-on « frère » en arabe ?",
-              "type": "single_choice",
               "options": ["أخت", "أخ", "ابن", "جد"],
-              "correctAnswers": [1],
-              "explanation": "أخ se prononce « akh » et signifie frère."
+              "question": "Comment dit-on « frère » en arabe ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "أخت (ukht) désigne la sœur.",
               "id": "q3",
-              "question": "Que signifie « أخت » ?",
-              "type": "single_choice",
               "options": ["Grand-mère", "Sœur", "Fille", "Tante"],
-              "correctAnswers": [1],
-              "explanation": "أخت (ukht) désigne la sœur."
+              "question": "Que signifie « أخت » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "جد (jadd) est le grand-père.",
               "id": "q4",
-              "question": "« جد » correspond à :",
-              "type": "single_choice",
               "options": ["Le oncle", "Le grand-père", "Le cousin", "Le neveu"],
-              "correctAnswers": [1],
-              "explanation": "جد (jadd) est le grand-père."
+              "question": "« جد » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "أسرة signifie famille ; -ي indique « mon/ma ».",
               "id": "q5",
-              "question": "Comment traduire « ma famille » ?",
-              "type": "single_choice",
               "options": ["مدرستي", "أسرتي", "كتابي", "صديقي"],
-              "correctAnswers": [1],
-              "explanation": "أسرة signifie famille ; -ي indique « mon/ma »."
+              "question": "Comment traduire « ma famille » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "question": "« ابن » signifie :",
-              "type": "single_choice",
-              "options": ["Fils", "Père", "Frère", "Mari"],
               "correctAnswers": [0],
-              "explanation": "ابن (ibn) veut dire fils."
+              "explanation": "ابن (ibn) veut dire fils.",
+              "id": "q6",
+              "options": ["Fils", "Père", "Frère", "Mari"],
+              "question": "« ابن » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "question": "Quel mot désigne la grand-mère ?",
-              "type": "single_choice",
-              "options": ["جد", "جدة", "عم", "خال"],
               "correctAnswers": [1],
-              "explanation": "جدة (jadda) est la grand-mère."
+              "explanation": "جدة (jadda) est la grand-mère.",
+              "id": "q7",
+              "options": ["جد", "جدة", "عم", "خال"],
+              "question": "Quel mot désigne la grand-mère ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "عم désigne l'oncle du côté du père.",
               "id": "q8",
-              "question": "« عم » est généralement :",
-              "type": "single_choice",
               "options": [
                 "Le père de la mère",
                 "L'oncle paternel",
                 "Le cousin",
                 "Le beau-frère"
               ],
-              "correctAnswers": [1],
-              "explanation": "عم désigne l'oncle du côté du père."
+              "question": "« عم » est généralement :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "question": "Pour parler de tes parents en arabe, tu peux dire :",
-              "type": "single_choice",
-              "options": ["والداي", "مدرستي", "لعبتي", "غرفتي"],
               "correctAnswers": [0],
-              "explanation": "والدان signifie « les deux parents » ; والداي = mes parents."
+              "explanation": "والدان signifie « les deux parents » ; والداي = mes parents.",
+              "id": "q9",
+              "options": ["والداي", "مدرستي", "لعبتي", "غرفتي"],
+              "question": "Pour parler de tes parents en arabe, tu peux dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« بنت » signifie :",
-              "type": "single_choice",
-              "options": ["Garçon", "Fille", "Sœur aînée", "Nièce"],
               "correctAnswers": [1],
-              "explanation": "بنت (bint) veut dire fille."
+              "explanation": "بنت (bint) veut dire fille.",
+              "id": "q10",
+              "options": ["Garçon", "Fille", "Sœur aînée", "Nièce"],
+              "question": "« بنت » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les membres de la famille"
         },
         {
           "id": "q02",
-          "title": "À la maison",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "غرفة et مطبخ sont une chambre et la cuisine.",
               "id": "q1",
-              "question": "Quels mots désignent des pièces de la maison ? (Deux réponses)",
-              "type": "multiple_choice",
               "options": [
                 "غرفة (chambre)",
                 "حافلة (bus)",
                 "مطبخ (cuisine)",
                 "ملعب (terrain)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "غرفة et مطبخ sont une chambre et la cuisine."
+              "question": "Quels mots désignent des pièces de la maison ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "Comment dit-on « maison » ?",
-              "type": "single_choice",
-              "options": ["مدرسة", "بيت", "سوق", "حديقة"],
               "correctAnswers": [1],
-              "explanation": "بيت (bayt) signifie maison."
+              "explanation": "بيت (bayt) signifie maison.",
+              "id": "q2",
+              "options": ["مدرسة", "بيت", "سوق", "حديقة"],
+              "question": "Comment dit-on « maison » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "حمام désigne ici la salle de bain.",
               "id": "q3",
-              "question": "« حمام » dans la maison, c'est :",
-              "type": "single_choice",
               "options": [
                 "Le salon",
                 "La salle de bain",
                 "Le garage",
                 "Le couloir"
               ],
-              "correctAnswers": [1],
-              "explanation": "حمام désigne ici la salle de bain."
+              "question": "« حمام » dans la maison, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le repas familial a lieu souvent à la cuisine ou à la salle à manger.",
               "id": "q4",
-              "question": "Où mange-t-on souvent en famille ?",
-              "type": "single_choice",
               "options": [
                 "في المطبخ أو غرفة الطعام",
                 "في الحديقة فقط",
                 "في المدرسة",
                 "في الشارع"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le repas familial a lieu souvent à la cuisine ou à la salle à manger."
+              "question": "Où mange-t-on souvent en famille ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "سرير (sarir) est le lit.",
               "id": "q5",
-              "question": "« سرير » signifie :",
-              "type": "single_choice",
               "options": ["Chaise", "Lit", "Table", "Fenêtre"],
-              "correctAnswers": [1],
-              "explanation": "سرير (sarir) est le lit."
+              "question": "« سرير » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "question": "Comment dire « ma chambre » ?",
-              "type": "single_choice",
-              "options": ["غرفتي", "بيتي", "مدرستي", "أسرتي"],
               "correctAnswers": [0],
-              "explanation": "غرفة + ي donne غرفتي (ma chambre)."
+              "explanation": "غرفة + ي donne غرفتي (ma chambre).",
+              "id": "q6",
+              "options": ["غرفتي", "بيتي", "مدرستي", "أسرتي"],
+              "question": "Comment dire « ma chambre » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "question": "« باب » correspond à :",
-              "type": "single_choice",
-              "options": ["Fenêtre", "Porte", "Mur", "Toit"],
               "correctAnswers": [1],
-              "explanation": "باب (bab) signifie porte."
+              "explanation": "باب (bab) signifie porte.",
+              "id": "q7",
+              "options": ["Fenêtre", "Porte", "Mur", "Toit"],
+              "question": "« باب » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "خزانة désigne l'armoire ou le placard.",
               "id": "q8",
-              "question": "Où range-t-on les vêtements ?",
-              "type": "single_choice",
               "options": [
                 "في الخزانة",
                 "في الثلاجة",
                 "في السيارة",
                 "في المسبح"
               ],
-              "correctAnswers": [0],
-              "explanation": "خزانة désigne l'armoire ou le placard."
+              "question": "Où range-t-on les vêtements ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "question": "« نافذة » signifie :",
-              "type": "single_choice",
-              "options": ["Porte", "Fenêtre", "Escalier", "Balcon"],
               "correctAnswers": [1],
-              "explanation": "نافذة (nafidha) est la fenêtre."
+              "explanation": "نافذة (nafidha) est la fenêtre.",
+              "id": "q9",
+              "options": ["Porte", "Fenêtre", "Escalier", "Balcon"],
+              "question": "« نافذة » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "Le mot « حديقة » peut désigner :",
-              "type": "single_choice",
-              "options": ["Un jardin", "Une classe", "Un marché", "Un stade"],
               "correctAnswers": [0],
-              "explanation": "حديقة (hadiqa) signifie jardin."
+              "explanation": "حديقة (hadiqa) signifie jardin.",
+              "id": "q10",
+              "options": ["Un jardin", "Une classe", "Un marché", "Un stade"],
+              "question": "Le mot « حديقة » peut désigner :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À la maison"
         },
         {
           "id": "q03",
-          "title": "L'école et la classe",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels mots sont liés à l'école ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["مدرسة", "مطعم", "معلم", "شاطئ"],
               "correctAnswers": [0, 2],
-              "explanation": "مدرسة est l'école et معلم l'enseignant."
+              "explanation": "مدرسة est l'école et معلم l'enseignant.",
+              "id": "q1",
+              "options": ["مدرسة", "مطعم", "معلم", "شاطئ"],
+              "question": "Quels mots sont liés à l'école ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "Comment dit-on « élève » (masculin) ?",
-              "type": "single_choice",
-              "options": ["طالب", "طبيب", "تاجر", "سائق"],
               "correctAnswers": [0],
-              "explanation": "طالب (talib) désigne l'élève ou l'étudiant."
+              "explanation": "طالب (talib) désigne l'élève ou l'étudiant.",
+              "id": "q2",
+              "options": ["طالب", "طبيب", "تاجر", "سائق"],
+              "question": "Comment dit-on « élève » (masculin) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "question": "« فصل » dans le contexte scolaire signifie souvent :",
-              "type": "single_choice",
-              "options": ["La cour", "La classe", "Le bus", "La cantine"],
               "correctAnswers": [1],
-              "explanation": "فصل (fasl) peut désigner la salle de classe."
+              "explanation": "فصل (fasl) peut désigner la salle de classe.",
+              "id": "q3",
+              "options": ["La cour", "La classe", "Le bus", "La cantine"],
+              "question": "« فصل » dans le contexte scolaire signifie souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "دفتر est le cahier où l'on écrit.",
               "id": "q4",
-              "question": "Où écrit-on avec un stylo ou un crayon ?",
-              "type": "single_choice",
               "options": [
                 "على اللوح",
                 "في دفتر",
                 "sur le plafond",
                 "dans la piscine"
               ],
-              "correctAnswers": [1],
-              "explanation": "دفتر est le cahier où l'on écrit."
+              "question": "Où écrit-on avec un stylo ou un crayon ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "question": "« سبورة » signifie :",
-              "type": "single_choice",
-              "options": ["Tableau", "Chaise", "Horloge", "Cartable"],
               "correctAnswers": [0],
-              "explanation": "سبورة (sabbura) est le tableau (noir ou blanc)."
+              "explanation": "سبورة (sabbura) est le tableau (noir ou blanc).",
+              "id": "q5",
+              "options": ["Tableau", "Chaise", "Horloge", "Cartable"],
+              "question": "« سبورة » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "امتحان (imtihan) est un examen ou contrôle.",
               "id": "q6",
-              "question": "Que signifie « امتحان » ?",
-              "type": "single_choice",
               "options": ["Récréation", "Examen", "Vacances", "Devoir maison"],
-              "correctAnswers": [1],
-              "explanation": "امتحان (imtihan) est un examen ou contrôle."
+              "question": "Que signifie « امتحان » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "واجب (wajib) signifie devoir scolaire.",
               "id": "q7",
-              "question": "« واجب » désigne :",
-              "type": "single_choice",
               "options": ["Un jeu", "Les devoirs", "Un repas", "Un voyage"],
-              "correctAnswers": [1],
-              "explanation": "واجب (wajib) signifie devoir scolaire."
+              "question": "« واجب » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "معلم (mu'allim) est l'enseignant.",
               "id": "q8",
-              "question": "Comment traduire « professeur » ?",
-              "type": "single_choice",
               "options": ["طالب", "معلم", "طباخ", "حارس"],
-              "correctAnswers": [1],
-              "explanation": "معلم (mu'allim) est l'enseignant."
+              "question": "Comment traduire « professeur » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "مكتبة désigne la bibliothèque.",
               "id": "q9",
-              "question": "« مكتبة » à l'école peut être :",
-              "type": "single_choice",
               "options": [
                 "La bibliothèque",
                 "La cuisine",
                 "Le gymnase",
                 "La piscine"
               ],
-              "correctAnswers": [0],
-              "explanation": "مكتبة désigne la bibliothèque."
+              "question": "« مكتبة » à l'école peut être :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« قلم » signifie :",
-              "type": "single_choice",
-              "options": ["Crayon/stylo", "Gomme", "Règle", "Trousse"],
               "correctAnswers": [0],
-              "explanation": "قلم (qalam) est le stylo ou crayon."
+              "explanation": "قلم (qalam) est le stylo ou crayon.",
+              "id": "q10",
+              "options": ["Crayon/stylo", "Gomme", "Règle", "Trousse"],
+              "question": "« قلم » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'école et la classe"
         },
         {
           "id": "q04",
-          "title": "Matières et apprentissage",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "رياضيات (maths) et لغة عربية (arabe) sont des matières scolaires.",
               "id": "q1",
-              "question": "Quelles matières peuvent apparaître au collège ? (Deux réponses)",
-              "type": "multiple_choice",
               "options": [
                 "رياضيات",
                 "طبخ منزلي فقط",
                 "لغة عربية",
                 "قفز بالمظلة"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "رياضيات (maths) et لغة عربية (arabe) sont des matières scolaires."
+              "question": "Quelles matières peuvent apparaître au collège ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لغة عربية est la langue arabe.",
               "id": "q2",
-              "question": "« لغة عربية » signifie :",
-              "type": "single_choice",
               "options": [
                 "Langue arabe",
                 "Langue française",
                 "Sport",
                 "Musique"
               ],
-              "correctAnswers": [0],
-              "explanation": "لغة عربية est la langue arabe."
+              "question": "« لغة عربية » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "question": "Pour « lire », on utilise le verbe :",
-              "type": "single_choice",
-              "options": ["يكتب", "يقرأ", "يلعب", "ينام"],
               "correctAnswers": [1],
-              "explanation": "يقرأ (yaqra') signifie il lit."
+              "explanation": "يقرأ (yaqra') signifie il lit.",
+              "id": "q3",
+              "options": ["يكتب", "يقرأ", "يلعب", "ينام"],
+              "question": "Pour « lire », on utilise le verbe :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "question": "« يكتب » signifie :",
-              "type": "single_choice",
-              "options": ["Il écrit", "Il court", "Il chante", "Il mange"],
               "correctAnswers": [0],
-              "explanation": "يكتب (yaktub) veut dire il écrit."
+              "explanation": "يكتب (yaktub) veut dire il écrit.",
+              "id": "q4",
+              "options": ["Il écrit", "Il court", "Il chante", "Il mange"],
+              "question": "« يكتب » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le cahier (دفتر) sert à noter les leçons.",
               "id": "q5",
-              "question": "Où note-t-on ses leçons ?",
-              "type": "single_choice",
               "options": [
                 "Dans le cahier",
                 "Dans la poubelle",
                 "Sur le vélo",
                 "Dans la piscine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le cahier (دفتر) sert à noter les leçons."
+              "question": "Où note-t-on ses leçons ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "علوم ('ulum) désigne les sciences.",
               "id": "q6",
-              "question": "« علوم » correspond à :",
-              "type": "single_choice",
               "options": [
                 "Les sciences",
                 "L'histoire seule",
                 "La géographie seule",
                 "La danse"
               ],
-              "correctAnswers": [0],
-              "explanation": "علوم ('ulum) désigne les sciences."
+              "question": "« علوم » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "حفظ (hifz) évoque mémoriser ou apprendre par cœur.",
               "id": "q7",
-              "question": "Apprendre par cœur en arabe s'exprime souvent avec :",
-              "type": "single_choice",
               "options": ["حفظ", "سباحة", "طبخ", "نوم"],
-              "correctAnswers": [0],
-              "explanation": "حفظ (hifz) évoque mémoriser ou apprendre par cœur."
+              "question": "Apprendre par cœur en arabe s'exprime souvent avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "سؤال (su'al) est une question.",
               "id": "q8",
-              "question": "« سؤال » signifie :",
-              "type": "single_choice",
               "options": ["Réponse", "Question", "Leçon", "Cloche"],
-              "correctAnswers": [1],
-              "explanation": "سؤال (su'al) est une question."
+              "question": "« سؤال » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "إجابة (ijaba) est la réponse.",
               "id": "q9",
-              "question": "« إجابة » signifie :",
-              "type": "single_choice",
               "options": ["Question", "Réponse", "Crayon", "Classe"],
-              "correctAnswers": [1],
-              "explanation": "إجابة (ijaba) est la réponse."
+              "question": "« إجابة » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "Écouter le professeur, c'est :",
-              "type": "single_choice",
-              "options": ["يستمع", "يصرخ", "ينام", "يأكل"],
               "correctAnswers": [0],
-              "explanation": "يستمع (yastami') signifie il écoute."
+              "explanation": "يستمع (yastami') signifie il écoute.",
+              "id": "q10",
+              "options": ["يستمع", "يصرخ", "ينام", "يأكل"],
+              "question": "Écouter le professeur, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Matières et apprentissage"
         },
         {
           "id": "q05",
-          "title": "Loisirs et jeux",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels mots évoquent des loisirs ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["لعب", "امتحان", "رياضة", "واجب"],
               "correctAnswers": [0, 2],
-              "explanation": "لعب (jeu) et رياضة (sport) sont des activités de loisir."
+              "explanation": "لعب (jeu) et رياضة (sport) sont des activités de loisir.",
+              "id": "q1",
+              "options": ["لعب", "امتحان", "رياضة", "واجب"],
+              "question": "Quels mots évoquent des loisirs ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يلعب (yal'ab) veut dire il joue.",
               "id": "q2",
-              "question": "« يلعب » signifie :",
-              "type": "single_choice",
               "options": ["Il joue", "Il pleure", "Il travaille", "Il dort"],
-              "correctAnswers": [0],
-              "explanation": "يلعب (yal'ab) veut dire il joue."
+              "question": "« يلعب » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "كرة قدم (kurat qadam) désigne le football.",
               "id": "q3",
-              "question": "Comment dit-on « football » en arabe courant ?",
-              "type": "single_choice",
               "options": ["كرة قدم", "كرة ماء", "كرة نار", "كرة ثلج"],
-              "correctAnswers": [0],
-              "explanation": "كرة قدم (kurat qadam) désigne le football."
+              "question": "Comment dit-on « football » en arabe courant ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "سينما (sinima) est emprunté pour dire cinéma.",
               "id": "q4",
-              "question": "« سينما » signifie :",
-              "type": "single_choice",
               "options": ["Cinéma", "Bibliothèque", "Pharmacie", "Boulangerie"],
-              "correctAnswers": [0],
-              "explanation": "سينما (sinima) est emprunté pour dire cinéma."
+              "question": "« سينما » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يشاهد التلفاز = il regarde la télé.",
               "id": "q5",
-              "question": "Regarder la télévision :",
-              "type": "single_choice",
               "options": [
                 "يشاهد التلفاز",
                 "يغسل الصحون",
                 "يكتب الواجب",
                 "ينام مبكراً"
               ],
-              "correctAnswers": [0],
-              "explanation": "يشاهد التلفاز = il regarde la télé."
+              "question": "Regarder la télévision :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "موسيقى (musiqa) est la musique.",
               "id": "q6",
-              "question": "« موسيقى » signifie :",
-              "type": "single_choice",
               "options": ["Musique", "Peinture", "Natation", "Course"],
-              "correctAnswers": [0],
-              "explanation": "موسيقى (musiqa) est la musique."
+              "question": "« موسيقى » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "الحديقة est le parc ou jardin public.",
               "id": "q7",
-              "question": "Aller au parc, on peut dire :",
-              "type": "single_choice",
               "options": [
                 "يذهب إلى الحديقة",
                 "يذهب إلى المستشفى",
                 "يذهب إلى البنك",
                 "يذهب إلى السجن"
               ],
-              "correctAnswers": [0],
-              "explanation": "الحديقة est le parc ou jardin public."
+              "question": "Aller au parc, on peut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "رسم (rasm) évoque le dessin.",
               "id": "q8",
-              "question": "« رسم » peut signifier :",
-              "type": "single_choice",
               "options": ["Dessin / dessiner", "Cuisine", "Sommeil", "Pluie"],
-              "correctAnswers": [0],
-              "explanation": "رسم (rasm) évoque le dessin."
+              "question": "« رسم » peut signifier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أصدقاء (asdiqa') désigne les amis.",
               "id": "q9",
-              "question": "« أصدقاء » signifie :",
-              "type": "single_choice",
               "options": [
                 "Amis",
                 "Ennemis",
                 "Professeurs",
                 "Voisins seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "أصدقاء (asdiqa') désigne les amis."
+              "question": "« أصدقاء » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "وقت فراغ est le temps libre, souvent pour jouer.",
               "id": "q10",
-              "question": "Jouer avec des amis après l'école, c'est :",
-              "type": "single_choice",
               "options": [
                 "وقت فراغ ممتع",
                 "وقت امتحان",
                 "وقت نوم إجباري",
                 "وقت طبخ فقط"
               ],
-              "correctAnswers": [0],
-              "explanation": "وقت فراغ est le temps libre, souvent pour jouer."
+              "question": "Jouer avec des amis après l'école, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Loisirs et jeux"
         },
         {
           "id": "q06",
-          "title": "Routine du matin",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quelles actions font partie du matin ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["يستيقظ", "ينام", "يتناول الفطور", "يشاهد النجوم"],
               "correctAnswers": [0, 2],
-              "explanation": "Se réveiller et prendre le petit-déjeuner sont matinaux."
+              "explanation": "Se réveiller et prendre le petit-déjeuner sont matinaux.",
+              "id": "q1",
+              "options": ["يستيقظ", "ينام", "يتناول الفطور", "يشاهد النجوم"],
+              "question": "Quelles actions font partie du matin ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يستيقظ (yastayqiz) = il se réveille.",
               "id": "q2",
-              "question": "« يستيقظ » signifie :",
-              "type": "single_choice",
               "options": [
                 "Il se réveille",
                 "Il s'endort",
                 "Il nage",
                 "Il court"
               ],
-              "correctAnswers": [0],
-              "explanation": "يستيقظ (yastayqiz) = il se réveille."
+              "question": "« يستيقظ » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "صباح (sabah) est le matin.",
               "id": "q3",
-              "question": "« صباح » signifie :",
-              "type": "single_choice",
               "options": ["Matin", "Soir", "Nuit", "Midi"],
-              "correctAnswers": [0],
-              "explanation": "صباح (sabah) est le matin."
+              "question": "« صباح » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "صباح الخير = bonjour (le matin).",
               "id": "q4",
-              "question": "Saluer le matin, on dit souvent :",
-              "type": "single_choice",
               "options": [
                 "صباح الخير",
                 "مساء الخير",
                 "تصبح على خير",
                 "مع السلامة"
               ],
-              "correctAnswers": [0],
-              "explanation": "صباح الخير = bonjour (le matin)."
+              "question": "Saluer le matin, on dit souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "فطور (futur) est le petit-déjeuner.",
               "id": "q5",
-              "question": "« فطور » signifie :",
-              "type": "single_choice",
               "options": ["Petit-déjeuner", "Dîner", "Goûter", "Souper tard"],
-              "correctAnswers": [0],
-              "explanation": "فطور (futur) est le petit-déjeuner."
+              "question": "« فطور » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يغسل وجهه = il se lave le visage.",
               "id": "q6",
-              "question": "Se laver le visage :",
-              "type": "single_choice",
               "options": ["يغسل وجهه", "يجفف سيارته", "يكتب رسالة", "يلعب كرة"],
-              "correctAnswers": [0],
-              "explanation": "يغسل وجهه = il se lave le visage."
+              "question": "Se laver le visage :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يلبس (yalbas) veut dire il met des vêtements.",
               "id": "q7",
-              "question": "« يلبس » signifie :",
-              "type": "single_choice",
               "options": ["Il s'habille", "Il cuisine", "Il lit", "Il dessine"],
-              "correctAnswers": [0],
-              "explanation": "يلبس (yalbas) veut dire il met des vêtements."
+              "question": "« يلبس » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يذهب إلى المدرسة = il va à l'école.",
               "id": "q8",
-              "question": "Partir à l'école le matin :",
-              "type": "single_choice",
               "options": [
                 "يذهب إلى المدرسة",
                 "يذهب إلى السينما",
                 "ينام في الفصل",
                 "يبقى في السرير"
               ],
-              "correctAnswers": [0],
-              "explanation": "يذهب إلى المدرسة = il va à l'école."
+              "question": "Partir à l'école le matin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "سريع (sari') signifie rapide.",
               "id": "q9",
-              "question": "« سريع » décrit souvent :",
-              "type": "single_choice",
               "options": ["Rapide", "Lent", "Froid", "Lourd"],
-              "correctAnswers": [0],
-              "explanation": "سريع (sari') signifie rapide."
+              "question": "« سريع » décrit souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« متأخر » signifie :",
-              "type": "single_choice",
-              "options": ["En retard", "À l'heure", "Tôt", "Content"],
               "correctAnswers": [0],
-              "explanation": "متأخر (muta'akhkhir) = en retard."
+              "explanation": "متأخر (muta'akhkhir) = en retard.",
+              "id": "q10",
+              "options": ["En retard", "À l'heure", "Tôt", "Content"],
+              "question": "« متأخر » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Routine du matin"
         },
         {
           "id": "q07",
-          "title": "Repas et goûter",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels mots concernent la nourriture ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["خبز", "قلم", "ماء", "سبورة"],
               "correctAnswers": [0, 2],
-              "explanation": "خبز (pain) et ماء (eau) sont alimentaires."
+              "explanation": "خبز (pain) et ماء (eau) sont alimentaires.",
+              "id": "q1",
+              "options": ["خبز", "قلم", "ماء", "سبورة"],
+              "question": "Quels mots concernent la nourriture ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يأكل (ya'kul) = il mange.",
               "id": "q2",
-              "question": "« يأكل » signifie :",
-              "type": "single_choice",
               "options": ["Il mange", "Il boit", "Il dort", "Il court"],
-              "correctAnswers": [0],
-              "explanation": "يأكل (ya'kul) = il mange."
+              "question": "« يأكل » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يشرب (yashrab) veut dire il boit.",
               "id": "q3",
-              "question": "« يشرب » signifie :",
-              "type": "single_choice",
               "options": ["Il boit", "Il parle", "Il écrit", "Il saute"],
-              "correctAnswers": [0],
-              "explanation": "يشرب (yashrab) veut dire il boit."
+              "question": "« يشرب » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "غداء (ghada') est le déjeuner.",
               "id": "q4",
-              "question": "Le déjeuner à midi s'appelle souvent :",
-              "type": "single_choice",
               "options": ["غداء", "فطور", "عشاء", "وجبة مدرسة"],
-              "correctAnswers": [0],
-              "explanation": "غداء (ghada') est le déjeuner."
+              "question": "Le déjeuner à midi s'appelle souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "فاكهة (fakiha) désigne les fruits.",
               "id": "q5",
-              "question": "« فاكهة » signifie :",
-              "type": "single_choice",
               "options": [
                 "Fruits",
                 "Légumes seuls",
                 "Viande",
                 "Boissons gazeuses"
               ],
-              "correctAnswers": [0],
-              "explanation": "فاكهة (fakiha) désigne les fruits."
+              "question": "« فاكهة » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "تفاحة (tuffaha) = pomme.",
               "id": "q6",
-              "question": "« تفاحة » est :",
-              "type": "single_choice",
               "options": [
                 "Une pomme",
                 "Une carotte",
                 "Un poisson",
                 "Un gâteau"
               ],
-              "correctAnswers": [0],
-              "explanation": "تفاحة (tuffaha) = pomme."
+              "question": "« تفاحة » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يتناول الطعام = prendre le repas.",
               "id": "q7",
-              "question": "À la cantine scolaire :",
-              "type": "single_choice",
               "options": [
                 "يتناول الطعام",
                 "ينام على الطاولة",
                 "يقود الحافلة",
                 "يكتب على الحائط"
               ],
-              "correctAnswers": [0],
-              "explanation": "يتناول الطعام = prendre le repas."
+              "question": "À la cantine scolaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لذيذ (ladhidh) = délicieux.",
               "id": "q8",
-              "question": "« لذيذ » signifie :",
-              "type": "single_choice",
               "options": ["Délicieux", "Amer", "Vide", "Cassé"],
-              "correctAnswers": [0],
-              "explanation": "لذيذ (ladhidh) = délicieux."
+              "question": "« لذيذ » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "جائع (ja'i') = affamé / qui a faim.",
               "id": "q9",
-              "question": "« جائع » décrit quelqu'un qui :",
-              "type": "single_choice",
               "options": ["A faim", "A soif seulement", "A sommeil", "A froid"],
-              "correctAnswers": [0],
-              "explanation": "جائع (ja'i') = affamé / qui a faim."
+              "question": "« جائع » décrit quelqu'un qui :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aider à la maison renforce la vie familiale.",
               "id": "q10",
-              "question": "Aider à préparer la table, c'est :",
-              "type": "single_choice",
               "options": [
                 "مساعدة في المنزل",
                 "هروب من المدرسة",
                 "نسيان الواجب",
                 "كسر اللوازم"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aider à la maison renforce la vie familiale."
+              "question": "Aider à préparer la table, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Repas et goûter"
         },
         {
           "id": "q08",
-          "title": "Transports et trajets",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels moyens de transport apparaissent souvent ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["حافلة", "سرير", "دراجة", "سبورة"],
               "correctAnswers": [0, 2],
-              "explanation": "حافلة (bus) et دراجة (vélo) servent aux déplacements."
+              "explanation": "حافلة (bus) et دراجة (vélo) servent aux déplacements.",
+              "id": "q1",
+              "options": ["حافلة", "سرير", "دراجة", "سبورة"],
+              "question": "Quels moyens de transport apparaissent souvent ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "حافلة (hafila) désigne le bus.",
               "id": "q2",
-              "question": "« حافلة » signifie :",
-              "type": "single_choice",
               "options": ["Bus", "Avion", "Bateau", "Train uniquement"],
-              "correctAnswers": [0],
-              "explanation": "حافلة (hafila) désigne le bus."
+              "question": "« حافلة » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "مشي (mashi) = marche.",
               "id": "q3",
-              "question": "« مشي » signifie :",
-              "type": "single_choice",
               "options": ["Marche à pied", "Natation", "Saut", "Vol"],
-              "correctAnswers": [0],
-              "explanation": "مشي (mashi) = marche."
+              "question": "« مشي » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "شارع (shari') est la rue.",
               "id": "q4",
-              "question": "« شارع » correspond à :",
-              "type": "single_choice",
               "options": ["Rue", "Montagne", "Océan", "Forêt"],
-              "correctAnswers": [0],
-              "explanation": "شارع (shari') est la rue."
+              "question": "« شارع » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يعبر بحذر = traverser avec prudence.",
               "id": "q5",
-              "question": "Traverser prudemment :",
-              "type": "single_choice",
               "options": [
                 "يعبر بحذر",
                 "يركض بجنون",
                 "ينام في الشارع",
                 "يتجاهل الإشارة"
               ],
-              "correctAnswers": [0],
-              "explanation": "يعبر بحذر = traverser avec prudence."
+              "question": "Traverser prudemment :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "قريب (qarib) = proche.",
               "id": "q6",
-              "question": "« قريب » signifie :",
-              "type": "single_choice",
               "options": ["Proche", "Loin", "Grand", "Petit"],
-              "correctAnswers": [0],
-              "explanation": "قريب (qarib) = proche."
+              "question": "« قريب » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "بعيد (ba'id) = loin.",
               "id": "q7",
-              "question": "« بعيد » signifie :",
-              "type": "single_choice",
               "options": ["Loin", "Proche", "Rapide", "Facile"],
-              "correctAnswers": [0],
-              "explanation": "بعيد (ba'id) = loin."
+              "question": "« بعيد » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يركب الحافلة = prendre/monter le bus.",
               "id": "q8",
-              "question": "Monter dans le bus :",
-              "type": "single_choice",
               "options": [
                 "يركب الحافلة",
                 "يسبح في البحر",
                 "يكتب على الطريق",
                 "يأكل الإطار"
               ],
-              "correctAnswers": [0],
-              "explanation": "يركب الحافلة = prendre/monter le bus."
+              "question": "Monter dans le bus :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "محطة (mahatta) est une station ou un arrêt.",
               "id": "q9",
-              "question": "« محطة » peut être :",
-              "type": "single_choice",
               "options": [
                 "Un arrêt / une gare",
                 "Une classe",
                 "Une cuisine",
                 "Un lit"
               ],
-              "correctAnswers": [0],
-              "explanation": "محطة (mahatta) est une station ou un arrêt."
+              "question": "« محطة » peut être :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "عشر دقائق = dix minutes, durée plausible.",
               "id": "q10",
-              "question": "Le trajet maison–école dure parfois :",
-              "type": "single_choice",
               "options": [
                 "عشر دقائق",
                 "عشر سنوات",
                 "عشر ثوانٍ فقط دائماً",
                 "لا وقت"
               ],
-              "correctAnswers": [0],
-              "explanation": "عشر دقائق = dix minutes, durée plausible."
+              "question": "Le trajet maison–école dure parfois :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Transports et trajets"
         },
         {
           "id": "q09",
-          "title": "Sentiments au quotidien",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels adjectifs décrivent des émotions ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["سعيد", "طويل", "حزين", "واسع"],
               "correctAnswers": [0, 2],
-              "explanation": "سعيد (heureux) et حزين (triste) sont des émotions."
+              "explanation": "سعيد (heureux) et حزين (triste) sont des émotions.",
+              "id": "q1",
+              "options": ["سعيد", "طويل", "حزين", "واسع"],
+              "question": "Quels adjectifs décrivent des émotions ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "سعيد (sa'id) = heureux.",
               "id": "q2",
-              "question": "« سعيد » signifie :",
-              "type": "single_choice",
               "options": ["Heureux", "Fatigué", "En colère", "Malade"],
-              "correctAnswers": [0],
-              "explanation": "سعيد (sa'id) = heureux."
+              "question": "« سعيد » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "متعب (mut'ab) = fatigué.",
               "id": "q3",
-              "question": "« متعب » signifie :",
-              "type": "single_choice",
               "options": ["Fatigué", "Rapide", "Frais", "Nouveau"],
-              "correctAnswers": [0],
-              "explanation": "متعب (mut'ab) = fatigué."
+              "question": "« متعب » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "فخور (fakhur) = fier.",
               "id": "q4",
-              "question": "Réussir un contrôle rend souvent :",
-              "type": "single_choice",
               "options": [
                 "فخوراً",
                 "غاضباً جداً",
                 "ناسياً كل شيء",
                 "بلا مشاعر دائماً"
               ],
-              "correctAnswers": [0],
-              "explanation": "فخور (fakhur) = fier."
+              "question": "Réussir un contrôle rend souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "خائف (kha'if) = qui a peur.",
               "id": "q5",
-              "question": "« خائف » signifie :",
-              "type": "single_choice",
               "options": ["Peur / qui a peur", "Courageux", "Calme", "Affamé"],
-              "correctAnswers": [0],
-              "explanation": "خائف (kha'if) = qui a peur."
+              "question": "« خائف » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "تصرف لطيف = geste gentil.",
               "id": "q6",
-              "question": "Aider un camarade en difficulté, c'est :",
-              "type": "single_choice",
               "options": ["تصرف لطيف", "تصرف أناني", "غش في الامتحان", "إهمال"],
-              "correctAnswers": [0],
-              "explanation": "تصرف لطيف = geste gentil."
+              "question": "Aider un camarade en difficulté, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أحب (uhibbu) = j'aime.",
               "id": "q7",
-              "question": "« أحب » exprime :",
-              "type": "single_choice",
               "options": ["J'aime", "Je déteste", "J'ignore", "Je cours"],
-              "correctAnswers": [0],
-              "explanation": "أحب (uhibbu) = j'aime."
+              "question": "« أحب » exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يشعر بالراحة = se sentir à l'aise.",
               "id": "q8",
-              "question": "Se sentir bien avec sa famille :",
-              "type": "single_choice",
               "options": [
                 "يشعر بالراحة",
                 "يشعر بالوحدة دائماً",
                 "يرفض الحديث",
                 "ينام في المدرسة"
               ],
-              "correctAnswers": [0],
-              "explanation": "يشعر بالراحة = se sentir à l'aise."
+              "question": "Se sentir bien avec sa famille :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "غاضب (ghadib) = en colère.",
               "id": "q9",
-              "question": "« غاضب » signifie :",
-              "type": "single_choice",
               "options": ["En colère", "Content", "Dormant", "Perdu"],
-              "correctAnswers": [0],
-              "explanation": "غاضب (ghadib) = en colère."
+              "question": "« غاضب » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "Dire « merci » en arabe :",
-              "type": "single_choice",
-              "options": ["شكراً", "مرحباً", "مع السلامة", "كم الساعة"],
               "correctAnswers": [0],
-              "explanation": "شكراً (shukran) = merci."
+              "explanation": "شكراً (shukran) = merci.",
+              "id": "q10",
+              "options": ["شكراً", "مرحباً", "مع السلامة", "كم الساعة"],
+              "question": "Dire « merci » en arabe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sentiments au quotidien"
         },
         {
           "id": "q10",
-          "title": "Synthèse vie quotidienne",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Aller à l'école et lire ses leçons font partie du quotidien.",
               "id": "q1",
-              "question": "Quelles phrases parlent du quotidien scolaire ? (Deux réponses)",
-              "type": "multiple_choice",
               "options": [
                 "أذهب إلى المدرسة",
                 "أنام في الفضاء",
                 "أقرأ دروسي",
                 "أسبح في الصحراء"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Aller à l'école et lire ses leçons font partie du quotidien."
+              "question": "Quelles phrases parlent du quotidien scolaire ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "كل يوم (kull yawm) = chaque jour.",
               "id": "q2",
-              "question": "« كل يوم » signifie :",
-              "type": "single_choice",
               "options": [
                 "Chaque jour",
                 "Jamais",
                 "Une fois par an",
                 "Seulement le week-end"
               ],
-              "correctAnswers": [0],
-              "explanation": "كل يوم (kull yawm) = chaque jour."
+              "question": "« كل يوم » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أحياناً (ahyanan) = parfois.",
               "id": "q3",
-              "question": "« أحياناً » signifie :",
-              "type": "single_choice",
               "options": ["Parfois", "Toujours", "Jamais", "Immédiatement"],
-              "correctAnswers": [0],
-              "explanation": "أحياناً (ahyanan) = parfois."
+              "question": "« أحياناً » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Devoirs d'abord, loisirs ensuite est une routine courante.",
               "id": "q4",
-              "question": "Après les cours, je fais mes devoirs puis je joue : ordre logique ?",
-              "type": "single_choice",
               "options": [
                 "واجب ثم لعب",
                 "لعب ثم نوم طوال الليل",
                 "امتحان ثم امتحان",
                 "سفر ثم مدرسة"
               ],
-              "correctAnswers": [0],
-              "explanation": "Devoirs d'abord, loisirs ensuite est une routine courante."
+              "question": "Après les cours, je fais mes devoirs puis je joue : ordre logique ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "مساء (masa') = soir.",
               "id": "q5",
-              "question": "« مساء » signifie :",
-              "type": "single_choice",
               "options": ["Soir", "Matin", "Nuit profonde", "Midi"],
-              "correctAnswers": [0],
-              "explanation": "مساء (masa') = soir."
+              "question": "« مساء » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "عشاء مع الأسرة = dîner avec la famille.",
               "id": "q6",
-              "question": "Dîner en famille le soir :",
-              "type": "single_choice",
               "options": [
                 "عشاء مع الأسرة",
                 "فطور في الحافلة",
                 "غداء في السينما",
                 "امتحان على المائدة"
               ],
-              "correctAnswers": [0],
-              "explanation": "عشاء مع الأسرة = dîner avec la famille."
+              "question": "Dîner en famille le soir :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "نوم (nawm) évoque le sommeil.",
               "id": "q7",
-              "question": "« نوم » signifie :",
-              "type": "single_choice",
               "options": ["Sommeil / dormir", "Course", "Devoir", "Chant"],
-              "correctAnswers": [0],
-              "explanation": "نوم (nawm) évoque le sommeil."
+              "question": "« نوم » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Un bon sommeil facilite un réveil en forme.",
               "id": "q8",
-              "question": "Respecter l'horaire du coucher aide à :",
-              "type": "single_choice",
               "options": [
                 "الاستيقاظ نشيطاً",
                 "تأخر دائم",
                 "نسيان الدروس",
                 "إهمال النظافة"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un bon sommeil facilite un réveil en forme."
+              "question": "Respecter l'horaire du coucher aide à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "اليوم (al-yawm) = aujourd'hui.",
               "id": "q9",
-              "question": "« اليوم » signifie :",
-              "type": "single_choice",
               "options": ["Aujourd'hui", "Hier", "Demain", "Jamais"],
-              "correctAnswers": [0],
-              "explanation": "اليوم (al-yawm) = aujourd'hui."
+              "question": "« اليوم » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les verbes au présent racontent les habitudes.",
               "id": "q10",
-              "question": "Décrire sa journée type en arabe, tu utilises surtout :",
-              "type": "single_choice",
               "options": [
                 "أفعال في المضارع",
                 "أسماء فقط بدون أفعال",
                 "أرقام الحروف",
                 "رموز رياضية"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les verbes au présent racontent les habitudes."
+              "question": "Décrire sa journée type en arabe, tu utilises surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse vie quotidienne"
         }
-      ]
+      ],
+      "title": "Famille, école et loisirs"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Décrire et raconter",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Décrire une personne",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels mots servent à décrire l'apparence ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["طويل", "يكتب", "قصير", "يأكل"],
               "correctAnswers": [0, 2],
-              "explanation": "طويل et قصير décrivent la taille."
+              "explanation": "طويل et قصير décrivent la taille.",
+              "id": "q1",
+              "options": ["طويل", "يكتب", "قصير", "يأكل"],
+              "question": "Quels mots servent à décrire l'apparence ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "« طويل » signifie :",
-              "type": "single_choice",
-              "options": ["Grand / long", "Petit", "Jeune", "Vieux seulement"],
               "correctAnswers": [0],
-              "explanation": "طويل (tawil) = long ou grand."
+              "explanation": "طويل (tawil) = long ou grand.",
+              "id": "q2",
+              "options": ["Grand / long", "Petit", "Jeune", "Vieux seulement"],
+              "question": "« طويل » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "شعر (sha'r) = cheveux.",
               "id": "q3",
-              "question": "« شعر » dans « شعر أسود » désigne :",
-              "type": "single_choice",
               "options": [
                 "Les cheveux",
                 "La barbe uniquement",
                 "Les yeux",
                 "Les chaussures"
               ],
-              "correctAnswers": [0],
-              "explanation": "شعر (sha'r) = cheveux."
+              "question": "« شعر » dans « شعر أسود » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "عيون ('uyun) = yeux.",
               "id": "q4",
-              "question": "« عيون » signifie :",
-              "type": "single_choice",
               "options": ["Yeux", "Oreilles", "Mains", "Dents"],
-              "correctAnswers": [0],
-              "explanation": "عيون ('uyun) = yeux."
+              "question": "« عيون » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ودود (wudud) = amical, sympathique.",
               "id": "q5",
-              "question": "Décrire un ami sympathique :",
-              "type": "single_choice",
               "options": ["ودود", "غاضب دائماً", "صامت عن كل شيء", "بعيد جداً"],
-              "correctAnswers": [0],
-              "explanation": "ودود (wudud) = amical, sympathique."
+              "question": "Décrire un ami sympathique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لطيف (latif) = gentil.",
               "id": "q6",
-              "question": "« لطيف » signifie :",
-              "type": "single_choice",
               "options": ["Gentil / agréable", "Dangereux", "Sale", "Cassé"],
-              "correctAnswers": [0],
-              "explanation": "لطيف (latif) = gentil."
+              "question": "« لطيف » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يرتدي (yartadi) = il porte.",
               "id": "q7",
-              "question": "« يرتدي » signifie :",
-              "type": "single_choice",
               "options": [
                 "Il porte (vêtements)",
                 "Il mange",
                 "Il lit",
                 "Il nage"
               ],
-              "correctAnswers": [0],
-              "explanation": "يرتدي (yartadi) = il porte."
+              "question": "« يرتدي » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "فستان (fustan) = robe.",
               "id": "q8",
-              "question": "« فستان » désigne souvent :",
-              "type": "single_choice",
               "options": [
                 "Une robe",
                 "Un pantalon",
                 "Un manteau d'hiver",
                 "Un casque"
               ],
-              "correctAnswers": [0],
-              "explanation": "فستان (fustan) = robe."
+              "question": "« فستان » désigne souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "عيناه زرقawan = ses yeux sont bleus.",
               "id": "q9",
-              "question": "Pour dire « il a les yeux bleus » on peut dire :",
-              "type": "single_choice",
               "options": [
                 "عيناه زرقاوان",
                 "شعره أحمر دائماً",
                 "يداه طويلتان فقط",
                 "قدماه في السماء"
               ],
-              "correctAnswers": [0],
-              "explanation": "عيناه زرقawan = ses yeux sont bleus."
+              "question": "Pour dire « il a les yeux bleus » on peut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« جميل » signifie :",
-              "type": "single_choice",
-              "options": ["Beau / belle", "Laide", "Vide", "Lourd"],
               "correctAnswers": [0],
-              "explanation": "جميل (jamil) = beau."
+              "explanation": "جميل (jamil) = beau.",
+              "id": "q10",
+              "options": ["Beau / belle", "Laide", "Vide", "Lourd"],
+              "question": "« جميل » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire une personne"
         },
         {
           "id": "q02",
-          "title": "Couleurs et objets",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quelles couleurs de base en arabe ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["أحمر", "مدرسة", "أزرق", "امتحان"],
               "correctAnswers": [0, 2],
-              "explanation": "أحمر (rouge) et أزرق (bleu) sont des couleurs."
+              "explanation": "أحمر (rouge) et أزرق (bleu) sont des couleurs.",
+              "id": "q1",
+              "options": ["أحمر", "مدرسة", "أزرق", "امتحان"],
+              "question": "Quelles couleurs de base en arabe ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أخضر (akhdar) = vert.",
               "id": "q2",
-              "question": "« أخضر » signifie :",
-              "type": "single_choice",
               "options": ["Vert", "Noir", "Blanc", "Gris"],
-              "correctAnswers": [0],
-              "explanation": "أخضر (akhdar) = vert."
+              "question": "« أخضر » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أصفر (asfar) = jaune.",
               "id": "q3",
-              "question": "« أصفر » signifie :",
-              "type": "single_choice",
               "options": ["Jaune", "Rose", "Marron", "Violet"],
-              "correctAnswers": [0],
-              "explanation": "أصفر (asfar) = jaune."
+              "question": "« أصفر » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'adjectif de couleur suit souvent le nom.",
               "id": "q4",
-              "question": "« كتاب أحمر » décrit :",
-              "type": "single_choice",
               "options": [
                 "Un livre rouge",
                 "Un bus bleu",
                 "Une pomme verte",
                 "Une chambre blanche"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'adjectif de couleur suit souvent le nom."
+              "question": "« كتاب أحمر » décrit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "حقيبة (haqiba) = sac.",
               "id": "q5",
-              "question": "« حقيبة » signifie :",
-              "type": "single_choice",
               "options": ["Sac / cartable", "Chaise", "Horloge", "Mur"],
-              "correctAnswers": [0],
-              "explanation": "حقيبة (haqiba) = sac."
+              "question": "« حقيبة » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أزرق qualifie le stylo.",
               "id": "q6",
-              "question": "« قلم أزرق » signifie :",
-              "type": "single_choice",
               "options": [
                 "Un stylo bleu",
                 "Un stylo rouge",
                 "Une gomme",
                 "Un tableau"
               ],
-              "correctAnswers": [0],
-              "explanation": "أزرق qualifie le stylo."
+              "question": "« قلم أزرق » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "كبير (kabir) = grand.",
               "id": "q7",
-              "question": "« كبير » signifie :",
-              "type": "single_choice",
               "options": ["Grand", "Petit", "Étroit", "Léger"],
-              "correctAnswers": [0],
-              "explanation": "كبير (kabir) = grand."
+              "question": "« كبير » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "صغير (saghir) = petit.",
               "id": "q8",
-              "question": "« صغير » signifie :",
-              "type": "single_choice",
               "options": ["Petit", "Grand", "Lourd", "Rapide"],
-              "correctAnswers": [0],
-              "explanation": "صغير (saghir) = petit."
+              "question": "« صغير » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "واسعة (wasi'a) = spacieuse.",
               "id": "q9",
-              "question": "Décrire une salle spacieuse :",
-              "type": "single_choice",
               "options": [
                 "غرفة واسعة",
                 "غرفة ضيقة جداً",
                 "غرفة بدون جدران",
                 "غرفة تحت الماء"
               ],
-              "correctAnswers": [0],
-              "explanation": "واسعة (wasi'a) = spacieuse."
+              "question": "Décrire une salle spacieuse :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« نظيف » signifie :",
-              "type": "single_choice",
-              "options": ["Propre", "Sale", "Cassé", "Vide"],
               "correctAnswers": [0],
-              "explanation": "نظيف (nadhif) = propre."
+              "explanation": "نظيف (nadhif) = propre.",
+              "id": "q10",
+              "options": ["Propre", "Sale", "Cassé", "Vide"],
+              "question": "« نظيف » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Couleurs et objets"
         },
         {
           "id": "q03",
-          "title": "Le temps et la météo",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels mots décrivent le temps qu'il fait ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["مشمس", "قلم", "ممطر", "دفتر"],
               "correctAnswers": [0, 2],
-              "explanation": "مشمس (ensoleillé) et ممطر (pluvieux) décrivent la météo."
+              "explanation": "مشمس (ensoleillé) et ممطر (pluvieux) décrivent la météo.",
+              "id": "q1",
+              "options": ["مشمس", "قلم", "ممطر", "دفتر"],
+              "question": "Quels mots décrivent le temps qu'il fait ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "حار (har) = chaud.",
               "id": "q2",
-              "question": "« الجو حار » signifie :",
-              "type": "single_choice",
               "options": [
                 "Il fait chaud",
                 "Il neige",
                 "Il est minuit",
                 "Il pleut des livres"
               ],
-              "correctAnswers": [0],
-              "explanation": "حار (har) = chaud."
+              "question": "« الجو حار » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "بارد (barid) = froid.",
               "id": "q3",
-              "question": "« بارد » signifie :",
-              "type": "single_choice",
               "options": ["Froid", "Chaud", "Humide seulement", "Vent fort"],
-              "correctAnswers": [0],
-              "explanation": "بارد (barid) = froid."
+              "question": "« بارد » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "تمطر (tamtur) = il pleut.",
               "id": "q4",
-              "question": "« تمطر » signifie :",
-              "type": "single_choice",
               "options": [
                 "Il pleut",
                 "Il brille",
                 "Il vente seulement",
                 "Il dort"
               ],
-              "correctAnswers": [0],
-              "explanation": "تمطر (tamtur) = il pleut."
+              "question": "« تمطر » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "شمس (shams) = soleil.",
               "id": "q5",
-              "question": "« شمس » signifie :",
-              "type": "single_choice",
               "options": ["Soleil", "Lune", "Étoile filante", "Nuage seul"],
-              "correctAnswers": [0],
-              "explanation": "شمس (shams) = soleil."
+              "question": "« شمس » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "غيم (ghaym) = nuage.",
               "id": "q6",
-              "question": "« غيم » signifie :",
-              "type": "single_choice",
               "options": ["Nuage", "Sable", "Glace", "Feu"],
-              "correctAnswers": [0],
-              "explanation": "غيم (ghaym) = nuage."
+              "question": "« غيم » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "معطف (mi'taf) = manteau.",
               "id": "q7",
-              "question": "En hiver on porte parfois :",
-              "type": "single_choice",
               "options": [
                 "معطفاً",
                 "ملابس سباحة",
                 "قبعة شمس فقط",
                 "صندلاً في الثلج"
               ],
-              "correctAnswers": [0],
-              "explanation": "معطف (mi'taf) = manteau."
+              "question": "En hiver on porte parfois :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ريح (rih) = vent.",
               "id": "q8",
-              "question": "« ريح » signifie :",
-              "type": "single_choice",
               "options": ["Vent", "Pluie", "Tonnerre", "Arc-en-ciel"],
-              "correctAnswers": [0],
-              "explanation": "ريح (rih) = vent."
+              "question": "« ريح » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أمس (ams) = hier, pour un récit au passé.",
               "id": "q9",
-              "question": "Raconter la météo d'hier :",
-              "type": "single_choice",
               "options": [
                 "أمس كان الجو…",
                 "غداً سأنام…",
                 "الآن أكتب امتحاناً…",
                 "أبداً لا أتكلم…"
               ],
-              "correctAnswers": [0],
-              "explanation": "أمس (ams) = hier, pour un récit au passé."
+              "question": "Raconter la météo d'hier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "الربيع (printemps) et الشتاء (hiver) sont des saisons.",
               "id": "q10",
-              "question": "« فصل » pour les saisons inclut :",
-              "type": "single_choice",
               "options": [
                 "الربيع والشتاء",
                 "القلم والكتاب",
                 "الحافلة والدراجة",
                 "الامتحان والواجب"
               ],
-              "correctAnswers": [0],
-              "explanation": "الربيع (printemps) et الشتاء (hiver) sont des saisons."
+              "question": "« فصل » pour les saisons inclut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le temps et la météo"
         },
         {
           "id": "q04",
-          "title": "Passé : verbes et récit",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels marqueurs indiquent le passé ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["أمس", "غداً", "ذهب", "سوف"],
               "correctAnswers": [0, 2],
-              "explanation": "أمس (hier) et ذهب (il est allé) situent le passé."
+              "explanation": "أمس (hier) et ذهب (il est allé) situent le passé.",
+              "id": "q1",
+              "options": ["أمس", "غداً", "ذهب", "سوف"],
+              "question": "Quels marqueurs indiquent le passé ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ذهب (dhahaba) = il est allé.",
               "id": "q2",
-              "question": "« ذهب » signifie :",
-              "type": "single_choice",
               "options": ["Il est allé", "Il va", "Il ira", "Il dort"],
-              "correctAnswers": [0],
-              "explanation": "ذهب (dhahaba) = il est allé."
+              "question": "« ذهب » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أكل ('akala) = il a mangé.",
               "id": "q3",
-              "question": "« أكل » au passé signifie :",
-              "type": "single_choice",
               "options": ["Il a mangé", "Il mange", "Il mangera", "Il boit"],
-              "correctAnswers": [0],
-              "explanation": "أكل ('akala) = il a mangé."
+              "question": "« أكل » au passé signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "شاهد (shahida) = il a regardé.",
               "id": "q4",
-              "question": "« شاهد » signifie :",
-              "type": "single_choice",
               "options": [
                 "Il a regardé",
                 "Il regarde",
                 "Il criera",
                 "Il écrira"
               ],
-              "correctAnswers": [0],
-              "explanation": "شاهد (shahida) = il a regardé."
+              "question": "« شاهد » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "قرأت = j'ai lu ; أمس = hier.",
               "id": "q5",
-              "question": "Raconter : « Hier j'ai lu un livre » :",
-              "type": "single_choice",
               "options": [
                 "قرأت كتاباً أمس",
                 "أقرأ كتاباً غداً",
                 "سأنام في الكتاب",
                 "لم ألمس كتاباً أبداً"
               ],
-              "correctAnswers": [0],
-              "explanation": "قرأت = j'ai lu ; أمس = hier."
+              "question": "Raconter : « Hier j'ai lu un livre » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لعبنا (la'ibna) = nous avons joué.",
               "id": "q6",
-              "question": "« لعبنا » signifie :",
-              "type": "single_choice",
               "options": [
                 "Nous avons joué",
                 "Nous jouons",
                 "Ils joueront",
                 "Tu as dormi"
               ],
-              "correctAnswers": [0],
-              "explanation": "لعبنا (la'ibna) = nous avons joué."
+              "question": "« لعبنا » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "جاء (ja'a) = il est venu.",
               "id": "q7",
-              "question": "« جاء » signifie :",
-              "type": "single_choice",
               "options": ["Il est venu", "Il part", "Il reste", "Il monte"],
-              "correctAnswers": [0],
-              "explanation": "جاء (ja'a) = il est venu."
+              "question": "« جاء » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أولاً et ثم structurent la narration.",
               "id": "q8",
-              "question": "Ordre du récit : d'abord, ensuite :",
-              "type": "single_choice",
               "options": [
                 "أولاً … ثم …",
                 "أبداً … أبداً",
                 "فقط … بدون ترتيب",
                 "آخراً … أولاً دائماً"
               ],
-              "correctAnswers": [0],
-              "explanation": "أولاً et ثم structurent la narration."
+              "question": "Ordre du récit : d'abord, ensuite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "سمع (sami'a) = il a entendu.",
               "id": "q9",
-              "question": "« سمع » signifie :",
-              "type": "single_choice",
               "options": ["Il a entendu", "Il voit", "Il sent", "Il goûte"],
-              "correctAnswers": [0],
-              "explanation": "سمع (sami'a) = il a entendu."
+              "question": "« سمع » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "وفي النهاية = et à la fin.",
               "id": "q10",
-              "question": "Terminer un petit récit :",
-              "type": "single_choice",
               "options": [
                 "وفي النهاية",
                 "في البداية فقط",
                 "بدون جمل",
                 "برموز رياضية"
               ],
-              "correctAnswers": [0],
-              "explanation": "وفي النهاية = et à la fin."
+              "question": "Terminer un petit récit :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Passé : verbes et récit"
         },
         {
           "id": "q05",
-          "title": "Futur et projets",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels éléments expriment le futur ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["سوف", "أمس", "غداً", "ذهب"],
               "correctAnswers": [0, 2],
-              "explanation": "سوف (marqueur futur) et غداً (demain) projettent dans l'avenir."
+              "explanation": "سوف (marqueur futur) et غداً (demain) projettent dans l'avenir.",
+              "id": "q1",
+              "options": ["سوف", "أمس", "غداً", "ذهب"],
+              "question": "Quels éléments expriment le futur ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "« غداً » signifie :",
-              "type": "single_choice",
-              "options": ["Demain", "Hier", "Aujourd'hui", "Jamais"],
               "correctAnswers": [0],
-              "explanation": "غداً (ghadan) = demain."
+              "explanation": "غداً (ghadan) = demain.",
+              "id": "q2",
+              "options": ["Demain", "Hier", "Aujourd'hui", "Jamais"],
+              "question": "« غداً » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "س + futur de aller = j'irai.",
               "id": "q3",
-              "question": "« سأذهب » signifie :",
-              "type": "single_choice",
               "options": [
                 "J'irai",
                 "Je suis allé",
                 "Je vais chaque jour",
                 "Je ne pars pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "س + futur de aller = j'irai."
+              "question": "« سأذهب » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "سأزور = je visiterai.",
               "id": "q4",
-              "question": "« سأزور » signifie :",
-              "type": "single_choice",
               "options": [
                 "Je visiterai",
                 "J'ai visité",
                 "Je visite maintenant",
                 "Je refuse"
               ],
-              "correctAnswers": [0],
-              "explanation": "سأزور = je visiterai."
+              "question": "« سأزور » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le futur convient pour un projet à venir.",
               "id": "q5",
-              "question": "Projet du week-end :",
-              "type": "single_choice",
               "options": [
                 "سألعب مع أصدقائي",
                 "ذهبت أمس فقط",
                 "أمس نمت طوال اليوم",
                 "قرأت قبل سنة"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le futur convient pour un projet à venir."
+              "question": "Projet du week-end :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "سنتعلم = nous apprendrons.",
               "id": "q6",
-              "question": "« سنتعلم » signifie :",
-              "type": "single_choice",
               "options": [
                 "Nous apprendrons",
                 "Nous avons appris",
                 "Ils apprennent",
                 "Tu as oublié"
               ],
-              "correctAnswers": [0],
-              "explanation": "سنتعلم = nous apprendrons."
+              "question": "« سنتعلم » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "بعد (ba'd) = après.",
               "id": "q7",
-              "question": "« بعد » dans « بعد المدرسة » signifie :",
-              "type": "single_choice",
               "options": ["Après", "Avant", "Pendant", "Contre"],
-              "correctAnswers": [0],
-              "explanation": "بعد (ba'd) = après."
+              "question": "« بعد » dans « بعد المدرسة » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "قبل (qabl) = avant.",
               "id": "q8",
-              "question": "« قبل » signifie :",
-              "type": "single_choice",
               "options": ["Avant", "Après", "Sous", "Derrière"],
-              "correctAnswers": [0],
-              "explanation": "قبل (qabl) = avant."
+              "question": "« قبل » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أريد أن = je veux (que)…",
               "id": "q9",
-              "question": "Exprimer une intention polie :",
-              "type": "single_choice",
               "options": ["أريد أن…", "نسيت كل شيء", "رفضت دائماً", "لم أفكر"],
-              "correctAnswers": [0],
-              "explanation": "أريد أن = je veux (que)…"
+              "question": "Exprimer une intention polie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« قريباً » signifie :",
-              "type": "single_choice",
-              "options": ["Bientôt", "Il y a longtemps", "Jamais", "Trop tard"],
               "correctAnswers": [0],
-              "explanation": "قريباً (qariban) = bientôt."
+              "explanation": "قريباً (qariban) = bientôt.",
+              "id": "q10",
+              "options": ["Bientôt", "Il y a longtemps", "Jamais", "Trop tard"],
+              "question": "« قريباً » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Futur et projets"
         },
         {
           "id": "q06",
-          "title": "Lieux et prépositions",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quelles prépositions indiquent un lieu ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["في", "تحت", "سوف", "أمس"],
               "correctAnswers": [0, 1],
-              "explanation": "في (dans) et تحت (sous) situent dans l'espace."
+              "explanation": "في (dans) et تحت (sous) situent dans l'espace.",
+              "id": "q1",
+              "options": ["في", "تحت", "سوف", "أمس"],
+              "question": "Quelles prépositions indiquent un lieu ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "في = dans, à l'intérieur de.",
               "id": "q2",
-              "question": "« في » avec « في البيت » signifie :",
-              "type": "single_choice",
               "options": [
                 "Dans la maison",
                 "Sous la table",
                 "Devant l'école",
                 "Loin du parc"
               ],
-              "correctAnswers": [0],
-              "explanation": "في = dans, à l'intérieur de."
+              "question": "« في » avec « في البيت » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "على = sur.",
               "id": "q3",
-              "question": "« على » dans « على الطاولة » :",
-              "type": "single_choice",
               "options": [
                 "Sur la table",
                 "Sous la table",
                 "Dans le cartable",
                 "Hors la ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "على = sur."
+              "question": "« على » dans « على الطاولة » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أمام (amam) = devant.",
               "id": "q4",
-              "question": "« أمام » signifie :",
-              "type": "single_choice",
               "options": ["Devant", "Derrière", "Entre", "Autour"],
-              "correctAnswers": [0],
-              "explanation": "أمام (amam) = devant."
+              "question": "« أمام » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "خلف (khalf) = derrière.",
               "id": "q5",
-              "question": "« خلف » signifie :",
-              "type": "single_choice",
               "options": ["Derrière", "Devant", "Au-dessus", "Au milieu"],
-              "correctAnswers": [0],
-              "explanation": "خلف (khalf) = derrière."
+              "question": "« خلف » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "بجانب (bijanib) = à côté.",
               "id": "q6",
-              "question": "« بجانب » signifie :",
-              "type": "single_choice",
               "options": [
                 "À côté de",
                 "Loin de",
                 "En dessous de l'eau",
                 "Sans lieu"
               ],
-              "correctAnswers": [0],
-              "explanation": "بجانب (bijanib) = à côté."
+              "question": "« بجانب » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "تحت الكرسي = sous la chaise.",
               "id": "q7",
-              "question": "Décrire : le chat est sous la chaise :",
-              "type": "single_choice",
               "options": [
                 "القطة تحت الكرسي",
                 "القطة في السماء",
                 "الكرسي تحت القطة دائماً",
                 "لا مكان"
               ],
-              "correctAnswers": [0],
-              "explanation": "تحت الكرسي = sous la chaise."
+              "question": "Décrire : le chat est sous la chaise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "بين (bayn) = entre.",
               "id": "q8",
-              "question": "« بين » signifie :",
-              "type": "single_choice",
               "options": ["Entre", "Contre", "Sans", "Vers"],
-              "correctAnswers": [0],
-              "explanation": "بين (bayn) = entre."
+              "question": "« بين » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "إلى (ila) marque la direction.",
               "id": "q9",
-              "question": "« إلى » indique souvent :",
-              "type": "single_choice",
               "options": [
                 "Vers / à (direction)",
                 "Depuis",
                 "Pendant",
                 "Malgré"
               ],
-              "correctAnswers": [0],
-              "explanation": "إلى (ila) marque la direction."
+              "question": "« إلى » indique souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« من » dans « من البيت إلى المدرسة » :",
-              "type": "single_choice",
-              "options": ["De (depuis)", "Vers", "Sous", "Sur"],
               "correctAnswers": [0],
-              "explanation": "من = de, depuis."
+              "explanation": "من = de, depuis.",
+              "id": "q10",
+              "options": ["De (depuis)", "Vers", "Sous", "Sur"],
+              "question": "« من » dans « من البيت إلى المدرسة » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lieux et prépositions"
         },
         {
           "id": "q07",
-          "title": "Raconter une sortie",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Aller au parc et jouer au foot décrivent une sortie.",
               "id": "q1",
-              "question": "Quelles phrases racontent une sortie ? (Deux réponses)",
-              "type": "multiple_choice",
               "options": [
                 "ذهبنا إلى الحديقة",
                 "نمنا في الفصل",
                 "لعبنا كرة قدم",
                 "كتبنا على السبورة فقط"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Aller au parc et jouer au foot décrivent une sortie."
+              "question": "Quelles phrases racontent une sortie ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Un cadre temporel ou météo lance le récit.",
               "id": "q2",
-              "question": "Commencer un récit :",
-              "type": "single_choice",
               "options": [
                 "في يوم مشمس",
                 "أبداً لا أتكلم",
                 "بدون أحداث",
                 "فقط أرقام"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un cadre temporel ou météo lance le récit."
+              "question": "Commencer un récit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "مع (ma'a) = avec.",
               "id": "q3",
-              "question": "« مع » dans « ذهبت مع أصدقائي » :",
-              "type": "single_choice",
               "options": ["Avec", "Sans", "Contre", "Avant"],
-              "correctAnswers": [0],
-              "explanation": "مع (ma'a) = avec."
+              "question": "« مع » dans « ذهبت مع أصدقائي » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "استمتعنا = nous avons profité / nous nous sommes amusés.",
               "id": "q4",
-              "question": "« استمتعنا » signifie :",
-              "type": "single_choice",
               "options": [
                 "Nous nous sommes amusés",
                 "Nous avons pleuré",
                 "Nous avons dormi",
                 "Nous avons oublié"
               ],
-              "correctAnswers": [0],
-              "explanation": "استمتعنا = nous avons profité / nous nous sommes amusés."
+              "question": "« استمتعنا » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "التقطنا صوراً = nous avons pris des photos.",
               "id": "q5",
-              "question": "« التقطنا صوراً » signifie :",
-              "type": "single_choice",
               "options": [
                 "Nous avons pris des photos",
                 "Nous avons mangé des chaussures",
                 "Nous avons cassé l'appareil",
                 "Nous avons perdu la mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "التقطنا صوراً = nous avons pris des photos."
+              "question": "« التقطنا صوراً » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "عدنا ('adna) = nous sommes revenus.",
               "id": "q6",
-              "question": "« عدنا » signifie :",
-              "type": "single_choice",
               "options": [
                 "Nous sommes revenus",
                 "Nous sommes partis",
                 "Nous restons",
                 "Nous montons"
               ],
-              "correctAnswers": [0],
-              "explanation": "عدنا ('adna) = nous sommes revenus."
+              "question": "« عدنا » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ممتع (mumti') = agréable, amusant.",
               "id": "q7",
-              "question": "Décrire l'ambiance joyeuse :",
-              "type": "single_choice",
               "options": [
                 "كان الجو ممتعاً",
                 "كان الجو مخيفاً دائماً",
                 "لم يحدث شيء",
                 "رفضنا الحديث"
               ],
-              "correctAnswers": [0],
-              "explanation": "ممتع (mumti') = agréable, amusant."
+              "question": "Décrire l'ambiance joyeuse :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "بعد الظهر = après-midi.",
               "id": "q8",
-              "question": "« بعد الظهر » signifie :",
-              "type": "single_choice",
               "options": [
                 "L'après-midi",
                 "Le matin tôt",
                 "Minuit",
                 "L'aube seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "بعد الظهر = après-midi."
+              "question": "« بعد الظهر » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ثم lie deux événements successifs.",
               "id": "q9",
-              "question": "Enchaîner deux actions passées :",
-              "type": "single_choice",
               "options": [
                 "أكلنا ثم لعبنا",
                 "سنأكل غداً فقط",
                 "ننام الآن",
                 "لم نفعل شيئاً"
               ],
-              "correctAnswers": [0],
-              "explanation": "ثم lie deux événements successifs."
+              "question": "Enchaîner deux actions passées :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "كان يوماً جميلاً clôt positivement le récit.",
               "id": "q10",
-              "question": "Conclure : « C'était une belle journée » :",
-              "type": "single_choice",
               "options": [
                 "كان يوماً جميلاً",
                 "كان يوماً سيئاً",
                 "لم يكن يوماً",
                 "نسيت اليوم"
               ],
-              "correctAnswers": [0],
-              "explanation": "كان يوماً جميلاً clôt positivement le récit."
+              "question": "Conclure : « C'était une belle journée » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Raconter une sortie"
         },
         {
           "id": "q08",
-          "title": "Dialogue et questions",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels mots servent à poser des questions ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["ماذا", "ثم", "أين", "وفي النهاية"],
               "correctAnswers": [0, 2],
-              "explanation": "ماذا (quoi) et أين (où) interrogent."
+              "explanation": "ماذا (quoi) et أين (où) interrogent.",
+              "id": "q1",
+              "options": ["ماذا", "ثم", "أين", "وفي النهاية"],
+              "question": "Quels mots servent à poser des questions ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أين (ayna) = où.",
               "id": "q2",
-              "question": "« أين » signifie :",
-              "type": "single_choice",
               "options": ["Où", "Quand", "Pourquoi", "Comment"],
-              "correctAnswers": [0],
-              "explanation": "أين (ayna) = où."
+              "question": "« أين » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "متى (mata) = quand.",
               "id": "q3",
-              "question": "« متى » signifie :",
-              "type": "single_choice",
               "options": ["Quand", "Qui", "Combien", "Quel"],
-              "correctAnswers": [0],
-              "explanation": "متى (mata) = quand."
+              "question": "« متى » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لماذا (limadha) = pourquoi.",
               "id": "q4",
-              "question": "« لماذا » signifie :",
-              "type": "single_choice",
               "options": ["Pourquoi", "Où", "Quoi", "Avec"],
-              "correctAnswers": [0],
-              "explanation": "لماذا (limadha) = pourquoi."
+              "question": "« لماذا » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On décrit une action passée.",
               "id": "q5",
-              "question": "Répondre à « ماذا فعلت؟ » :",
-              "type": "single_choice",
               "options": [
                 "لعبت مع أصدقائي",
                 "أين المدرسة",
                 "متى غداً",
                 "لماذا السماء"
               ],
-              "correctAnswers": [0],
-              "explanation": "On décrit une action passée."
+              "question": "Répondre à « ماذا فعلت؟ » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "من (man) = qui.",
               "id": "q6",
-              "question": "« من » interrogatif signifie :",
-              "type": "single_choice",
               "options": ["Qui", "Où", "Sous", "Après"],
-              "correctAnswers": [0],
-              "explanation": "من (man) = qui."
+              "question": "« من » interrogatif signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "كيف (kayfa) = comment.",
               "id": "q7",
-              "question": "« كيف » signifie :",
-              "type": "single_choice",
               "options": ["Comment", "Combien", "Quel", "Jamais"],
-              "correctAnswers": [0],
-              "explanation": "كيف (kayfa) = comment."
+              "question": "« كيف » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "كم الساعة = quelle heure est-il ?",
               "id": "q8",
-              "question": "Demander l'heure :",
-              "type": "single_choice",
               "options": [
                 "كم الساعة؟",
                 "أين الكتاب؟",
                 "ماذا أكلت؟",
                 "لماذا نميت؟"
               ],
-              "correctAnswers": [0],
-              "explanation": "كم الساعة = quelle heure est-il ?"
+              "question": "Demander l'heure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "نعم (na'am) = oui.",
               "id": "q9",
-              "question": "« نعم » dans un dialogue :",
-              "type": "single_choice",
               "options": ["Oui", "Non", "Peut-être demain", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "نعم (na'am) = oui."
+              "question": "« نعم » dans un dialogue :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« لا » signifie :",
-              "type": "single_choice",
-              "options": ["Non", "Oui", "Merci", "Bonjour"],
               "correctAnswers": [0],
-              "explanation": "لا (la) = non."
+              "explanation": "لا (la) = non.",
+              "id": "q10",
+              "options": ["Non", "Oui", "Merci", "Bonjour"],
+              "question": "« لا » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dialogue et questions"
         },
         {
           "id": "q09",
-          "title": "Nombres et durée dans un récit",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels nombres apparaissent dans un petit récit ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["ثلاثة", "مدرسة", "عشرة", "سبورة"],
               "correctAnswers": [0, 2],
-              "explanation": "ثلاثة (3) et عشرة (10) sont des nombres."
+              "explanation": "ثلاثة (3) et عشرة (10) sont des nombres.",
+              "id": "q1",
+              "options": ["ثلاثة", "مدرسة", "عشرة", "سبورة"],
+              "question": "Quels nombres apparaissent dans un petit récit ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "« واحد » signifie :",
-              "type": "single_choice",
-              "options": ["Un", "Deux", "Cinq", "Vingt"],
               "correctAnswers": [0],
-              "explanation": "واحد (wahid) = un."
+              "explanation": "واحد (wahid) = un.",
+              "id": "q2",
+              "options": ["Un", "Deux", "Cinq", "Vingt"],
+              "question": "« واحد » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ساعتان = deux heures (dual).",
               "id": "q3",
-              "question": "« ساعتان » signifie :",
-              "type": "single_choice",
               "options": [
                 "Deux heures",
                 "Deux jours",
                 "Deux mois",
                 "Deux secondes seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "ساعتان = deux heures (dual)."
+              "question": "« ساعتان » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "دقيقة (daqiqa) = minute.",
               "id": "q4",
-              "question": "« دقيقة » signifie :",
-              "type": "single_choice",
               "options": ["Minute", "Heure", "Semaine", "Année"],
-              "correctAnswers": [0],
-              "explanation": "دقيقة (daqiqa) = minute."
+              "question": "« دقيقة » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لساعة = pendant une heure.",
               "id": "q5",
-              "question": "Raconter une durée : « pendant une heure » :",
-              "type": "single_choice",
               "options": [
                 "لساعة",
                 "لثانية واحدة فقط دائماً",
                 "بدون وقت",
                 "لعشر سنوات"
               ],
-              "correctAnswers": [0],
-              "explanation": "لساعة = pendant une heure."
+              "question": "Raconter une durée : « pendant une heure » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أسبوع (usbu') = semaine.",
               "id": "q6",
-              "question": "« أسبوع » signifie :",
-              "type": "single_choice",
               "options": ["Semaine", "Mois", "Siècle", "Instant"],
-              "correctAnswers": [0],
-              "explanation": "أسبوع (usbu') = semaine."
+              "question": "« أسبوع » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "يوم (yawm) = jour.",
               "id": "q7",
-              "question": "« يوم » signifie :",
-              "type": "single_choice",
               "options": ["Jour", "Nuit", "Matin seul", "Soir seul"],
-              "correctAnswers": [0],
-              "explanation": "يوم (yawm) = jour."
+              "question": "« يوم » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ثلاثة أصدقاء = trois amis.",
               "id": "q8",
-              "question": "Compter des amis : « trois amis » :",
-              "type": "single_choice",
               "options": ["ثلاثة أصدقاء", "عشرة كتب", "مدرسة واحدة", "لا أحد"],
-              "correctAnswers": [0],
-              "explanation": "ثلاثة أصدقاء = trois amis."
+              "question": "Compter des amis : « trois amis » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "كم عمرك = quel âge as-tu ?",
               "id": "q9",
-              "question": "« كم » dans « كم عمرك؟ » demande :",
-              "type": "single_choice",
               "options": ["Combien (âge)", "Où", "Pourquoi", "Avec qui"],
-              "correctAnswers": [0],
-              "explanation": "كم عمرك = quel âge as-tu ?"
+              "question": "« كم » dans « كم عمرك؟ » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "« سنة » peut signifier :",
-              "type": "single_choice",
-              "options": ["An / année", "Heure", "Minute", "Seconde"],
               "correctAnswers": [0],
-              "explanation": "سنة (sana) = année."
+              "explanation": "سنة (sana) = année.",
+              "id": "q10",
+              "options": ["An / année", "Heure", "Minute", "Seconde"],
+              "question": "« سنة » peut signifier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nombres et durée dans un récit"
         },
         {
           "id": "q10",
-          "title": "Récit complet et description",
           "questions": [
             {
-              "id": "q1",
-              "question": "Quels connecteurs enrichissent un récit ? (Deux réponses)",
-              "type": "multiple_choice",
-              "options": ["لأن", "قلم", "ثم", "كتاب فقط"],
               "correctAnswers": [0, 2],
-              "explanation": "لأن (car) et ثم (puis) lient les idées."
+              "explanation": "لأن (car) et ثم (puis) lient les idées.",
+              "id": "q1",
+              "options": ["لأن", "قلم", "ثم", "كتاب فقط"],
+              "question": "Quels connecteurs enrichissent un récit ? (Deux réponses)",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لأن (li-anna) explique la raison.",
               "id": "q2",
-              "question": "« لأن » introduit :",
-              "type": "single_choice",
               "options": [
                 "Une cause",
                 "Un lieu",
                 "Une couleur",
                 "Un nombre seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "لأن (li-anna) explique la raison."
+              "question": "« لأن » introduit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Décrire le cadre aide à enchaîner les événements.",
               "id": "q3",
-              "question": "Décrire puis raconter : ordre efficace ?",
-              "type": "single_choice",
               "options": [
                 "وصف ثم أحداث",
                 "أحداث بدون كلمات",
                 "أرقام فقط",
                 "أسماء بدون أفعال"
               ],
-              "correctAnswers": [0],
-              "explanation": "Décrire le cadre aide à enchaîner les événements."
+              "question": "Décrire puis raconter : ordre efficace ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "فجأة (faj'a) = soudainement.",
               "id": "q4",
-              "question": "« فجأة » signifie :",
-              "type": "single_choice",
               "options": ["Soudain", "Lentement", "Jamais", "Toujours"],
-              "correctAnswers": [0],
-              "explanation": "فجأة (faj'a) = soudainement."
+              "question": "« فجأة » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "في النهاية = à la fin.",
               "id": "q5",
-              "question": "« في النهاية » signifie :",
-              "type": "single_choice",
               "options": ["À la fin", "Au début", "Au milieu", "Nulle part"],
-              "correctAnswers": [0],
-              "explanation": "في النهاية = à la fin."
+              "question": "« في النهاية » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Étudier, jouer, rentrer résume une journée type.",
               "id": "q6",
-              "question": "Résumer une journée d'école :",
-              "type": "single_choice",
               "options": [
                 "درست ولعبت وعدت إلى البيت",
                 "نمت في الفضاء",
                 "رفضت التعلم",
                 "لم أخرج من الغرفة أبداً"
               ],
-              "correctAnswers": [0],
-              "explanation": "Étudier, jouer, rentrer résume une journée type."
+              "question": "Résumer une journée d'école :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أيضاً (aydan) = aussi.",
               "id": "q7",
-              "question": "« أيضاً » signifie :",
-              "type": "single_choice",
               "options": ["Aussi", "Jamais", "Sans", "Contre"],
-              "correctAnswers": [0],
-              "explanation": "أيضاً (aydan) = aussi."
+              "question": "« أيضاً » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لكن (lakin) = mais.",
               "id": "q8",
-              "question": "« لكن » signifie :",
-              "type": "single_choice",
               "options": ["Mais", "Et", "Donc", "Parce que"],
-              "correctAnswers": [0],
-              "explanation": "لكن (lakin) = mais."
+              "question": "« لكن » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mélanger les temps rend le récit plus vivant.",
               "id": "q9",
-              "question": "Utiliser le passé, le présent et le futur dans un texte :",
-              "type": "single_choice",
               "options": [
                 "يعطي تنوعاً زمنياً",
                 "يمنع الفهم",
                 "يحذف الأفعال",
                 "يستبدل الحروف"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mélanger les temps rend le récit plus vivant."
+              "question": "Utiliser le passé, le présent et le futur dans un texte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أحدث عائلتي عن يومي = je parle à ma famille de ma journée.",
               "id": "q10",
-              "question": "Phrase modèle : « Je raconte ma journée à ma famille » :",
-              "type": "single_choice",
               "options": [
                 "أحدث عائلتي عن يومي",
                 "أكتب على الحائط",
                 "أنسى كل شيء",
                 "لا أتكلم أبداً"
               ],
-              "correctAnswers": [0],
-              "explanation": "أحدث عائلتي عن يومي = je parle à ma famille de ma journée."
+              "question": "Phrase modèle : « Je raconte ma journée à ma famille » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Récit complet et description"
         }
-      ]
+      ],
+      "title": "Décrire et raconter"
     }
-  ]
+  ],
+  "year": "5e"
 }

@@ -87,10 +87,10 @@ export function normalizeVibeTier(tier?: string | null): Tier {
 
 /** Limites hebdo de tokens mAI — miroir `config.ts:74-83`. */
 const MAI_TOKEN_LIMITS: Record<Tier, number> = {
-  Free: 10_000_000,
-  Max: 50_000_000,
-  Plus: 20_000_000,
-  Pro: 30_000_000,
+  Free: 20_000_000,
+  Max: 100_000_000,
+  Plus: 40_000_000,
+  Pro: 60_000_000,
 };
 
 /** Génération d'images/jour — miroir `config.ts:166-175`. */

@@ -1,36 +1,18 @@
-import {
-  measureEditText,
-  type RGBA,
-  type BoxRenderable,
-  type TextareaRenderable,
-  type ScrollBoxRenderable,
-} from "@opentui/core"
+import { measureEditText, type BoxRenderable, type TextareaRenderable, type ScrollBoxRenderable } from "@opentui/core"
 import { pathToFileURL } from "node:url"
 import fuzzysort from "fuzzysort"
 import path from "path"
 import { firstBy } from "remeda"
-import {
-  createMemo,
-  createResource,
-  createEffect,
-  onMount,
-  onCleanup,
-  Index,
-  Show,
-  createSignal,
-  type JSX,
-} from "solid-js"
+import { createMemo, createResource, createEffect, onMount, onCleanup, createSignal } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useEditorContext } from "../../context/editor"
 import { useClient } from "../../context/client"
 import { useData } from "../../context/data"
 import { getScrollAcceleration } from "../../util/scroll"
 import { useTuiPaths } from "../../context/runtime"
-import { useConfig, useNewDesigns } from "../../config"
+import { useConfig } from "../../config"
 import { useLocation } from "../../context/location"
 import { useLocal } from "../../context/local"
-import { useTheme } from "../../context/theme"
-import { SplitBorder } from "../../ui/border"
 import { useRenderer, useTerminalDimensions } from "@opentui/solid"
 import { Locale } from "../../util/locale"
 import type { ChipData, PromptInfo, PromptPartRef } from "../../prompt/history"
@@ -40,31 +22,12 @@ import { Keymap, type KeymapCommand } from "../../context/keymap"
 import { mentionTriggerIndex, slashTriggerIndex } from "../../prompt/display"
 import type { FileSystemEntry } from "@mdevs/mai-client"
 import { Skill } from "@mdevs/mai-schema/skill"
-import { stringWidth } from "../../util/string-width"
 import { parseFileLineRange, stripFileLineRange } from "../../prompt/parse"
 import { moveSelection, reconcileSelectionWindow, revealSelectionOffset } from "../../ui/select-controller"
 import { directoryAutocomplete, slashArgumentAutocomplete } from "../../prompt/directory-completion"
+import { AutocompletePopup, matchedAlias, type AutocompleteOption, type AutocompleteRef } from "./autocomplete-view"
 
-export type AutocompleteRef = {
-  onInput: (value: string) => void
-  visible: false | "reference" | "command" | "directory"
-  completeQueueableCommand: () => boolean
-}
-
-export type AutocompleteOption = {
-  display: string
-  value?: string
-  aliases?: string[]
-  disabled?: boolean
-  description?: string
-  isDirectory?: boolean
-  onSelect?: () => void
-  path?: string
-  absolute?: string
-  destructive?: { id: string; confirm: string; run: () => void }
-  kind?: "skill" | "agent" | "reference"
-  queueable?: boolean
-}
+export type { AutocompleteOption, AutocompleteRef }
 
 type AutocompleteResults = {
   options: AutocompleteOption[]
@@ -96,11 +59,9 @@ export function Autocomplete(props: {
   const data = useData()
   const keymap = Keymap.use()
   const keymapCommands = Keymap.useCommands()
-  const theme = useTheme()
   const dimensions = useTerminalDimensions()
   const frecency = useFrecency()
   const config = useConfig().data
-  const newDesigns = useNewDesigns()
   const paths = useTuiPaths()
   const location = useLocation()
   const local = useLocal()
@@ -854,176 +815,36 @@ export function Autocomplete(props: {
   const scrollAcceleration = createMemo(() => getScrollAcceleration(config))
   const emptyMessage = createMemo(() => {
     const fileSearch = visibleFiles()
-    if (store.visible === "command") return "No matching commands"
+    if (store.visible === "command") return "Aucune commande correspondante"
     if (store.visible === "directory") {
-      if (files.loading) return "Searching…"
-      if (fileSearch.failed) return "Could not search directories. Keep typing to try again."
-      return "No matching directories"
+      if (files.loading) return "Recherche…"
+      if (fileSearch.failed) return "Recherche des répertoires impossible. Continuez à taper pour réessayer."
+      return "Aucun répertoire correspondant"
     }
-    if (files.loading) return "Searching…"
-    if (fileSearch.failed) return "Could not search files. Keep typing to try again."
-    return "No matching files, agents, or references"
+    if (files.loading) return "Recherche…"
+    if (fileSearch.failed) return "Recherche des fichiers impossible. Continuez à taper pour réessayer."
+    return "Aucun fichier, agent ou référence correspondant"
   })
   const emptyError = createMemo(() => store.visible === "reference" && !files.loading && visibleFiles().failed)
-  // The scrollbox paints this under the classic design; new designs paint it per row.
-  const rowBackground = () => (newDesigns() ? theme.background.raised.high : undefined)
-  const labels = {
-    skill: "skill",
-    agent: "agent",
-    reference: "reference",
-  }
 
   return (
-    <box
-      visible={store.visible !== false}
-      position="absolute"
-      top={position().y - height()}
-      left={position().x}
-      width={position().width}
-      zIndex={100}
-      {...SplitBorder}
-      // Under new designs each row draws its own left rail so the selected row can show the selection bar.
-      border={newDesigns() ? ["right"] : SplitBorder.border}
-      borderColor={theme.border.base}
-    >
-      <scrollbox
-        ref={(r: ScrollBoxRenderable) => {
-          scroll?.verticalScrollBar.off("change", syncSelectionWindow)
-          scroll = r
-          scroll.verticalScrollBar.on("change", syncSelectionWindow)
-        }}
-        // Under new designs rows paint the background themselves so the rail cell stays transparent like the border.
-        backgroundColor={newDesigns() ? undefined : theme.background.raised.high}
-        height={height()}
-        scrollbarOptions={{ visible: false }}
-        scrollAcceleration={scrollAcceleration()}
-      >
-        <Index
-          each={store.visible ? options() : []}
-          fallback={
-            <AutocompleteRail enabled={newDesigns()}>
-              <box
-                paddingLeft={1}
-                paddingRight={1}
-                flexGrow={newDesigns() ? 1 : undefined}
-                backgroundColor={rowBackground()}
-              >
-                {/* Under new designs the 1-row popup keeps the message on one line, so it never scrolls past the rail. */}
-                <text
-                  fg={emptyError() ? theme.text.feedback.error.base : theme.text.muted}
-                  wrapMode={newDesigns() ? "none" : undefined}
-                >
-                  {newDesigns() ? Locale.truncate(emptyMessage(), Math.max(1, position().width - 4)) : emptyMessage()}
-                </text>
-              </box>
-            </AutocompleteRail>
-          }
-        >
-          {(option, index) => {
-            const destructive = () => option().destructive
-            const label = () => {
-              const kind = option().kind
-              return kind ? labels[kind] : undefined
-            }
-            const contentWidth = () => {
-              const text = label()
-              return Math.max(1, position().width - 4 - (text ? stringWidth(text) + 2 : 0))
-            }
-            const confirmingAction = () => {
-              const action = destructive()
-              return action !== undefined && action.id === confirming()
-            }
-            return (
-              <AutocompleteRail
-                enabled={newDesigns()}
-                color={
-                  confirmingAction()
-                    ? theme.text.feedback.error.base
-                    : index === store.selected
-                      ? theme.text.formfield.focused
-                      : undefined
-                }
-              >
-                <box
-                  paddingLeft={1}
-                  paddingRight={1}
-                  flexGrow={newDesigns() ? 1 : undefined}
-                  backgroundColor={
-                    confirmingAction()
-                      ? theme.background.action.destructive.focused
-                      : index === store.selected
-                        ? theme.background.action.primary.focused
-                        : rowBackground()
-                  }
-                  flexDirection="row"
-                  onMouseMove={() => moveTo(index)}
-                  onMouseDown={() => moveTo(index)}
-                  onMouseUp={() => select()}
-                >
-                  <text
-                    fg={
-                      confirmingAction()
-                        ? theme.text.action.destructive.focused
-                        : index === store.selected
-                          ? theme.text.action.primary.focused
-                          : theme.text.base
-                    }
-                    flexShrink={0}
-                    wrapMode="none"
-                  >
-                    {Locale.truncateMiddle(
-                      confirmingAction() ? (destructive()?.confirm ?? "") : option().display,
-                      contentWidth(),
-                    )}
-                  </text>
-                  <Show when={!confirmingAction() && option().description}>
-                    <text
-                      fg={index === store.selected ? theme.text.action.primary.focused : theme.text.muted}
-                      wrapMode="none"
-                      flexShrink={1}
-                      minWidth={0}
-                    >
-                      {" " + option().description?.replace(/\s+/g, " ").trim()}
-                    </text>
-                  </Show>
-                  <Show when={!confirmingAction() && label()}>
-                    <box flexGrow={1} minWidth={2} />
-                    <text
-                      flexShrink={0}
-                      fg={index === store.selected ? theme.text.action.primary.focused : theme.text.muted}
-                    >
-                      {label()}
-                    </text>
-                  </Show>
-                </box>
-              </AutocompleteRail>
-            )
-          }}
-        </Index>
-      </scrollbox>
-    </box>
+    <AutocompletePopup
+      visible={() => store.visible}
+      position={position}
+      height={height}
+      options={options}
+      selected={() => store.selected}
+      confirming={confirming}
+      emptyMessage={emptyMessage}
+      emptyError={emptyError}
+      scrollAcceleration={scrollAcceleration}
+      onScrollRef={(r: ScrollBoxRenderable) => {
+        scroll?.verticalScrollBar.off("change", syncSelectionWindow)
+        scroll = r
+        scroll.verticalScrollBar.on("change", syncSelectionWindow)
+      }}
+      onMoveTo={moveTo}
+      onSelect={select}
+    />
   )
-}
-
-// Under new designs the popup's left border is drawn per row, so the selected row's segment
-// becomes the selection bar, matching dialog rows. `color` overrides the border color.
-function AutocompleteRail(props: { enabled: boolean; color?: RGBA; children: JSX.Element }) {
-  const theme = useTheme()
-  return (
-    <Show when={props.enabled} fallback={props.children}>
-      <box flexDirection="row">
-        <text width={1} flexShrink={0} fg={props.color ?? theme.border.base}>
-          ┃
-        </text>
-        {props.children}
-      </box>
-    </Show>
-  )
-}
-
-// Slash commands list one row per command. When the search names an alias rather than the command,
-// the row shows that alias so typing /quit lists /quit, not /exit.
-function matchedAlias(option: AutocompleteOption, search: string) {
-  if (!option.aliases || option.display.startsWith(`/${search}`)) return
-  return option.aliases.find((alias) => alias === search) ?? option.aliases.find((alias) => alias.startsWith(search))
 }

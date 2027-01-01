@@ -135,7 +135,7 @@ export const DiffView = ({ oldContent, newContent }: DiffEditorProps) => {
       // Défilement vers le premier changement
       requestAnimationFrame(() => {
         const firstDiff = inlineRef.current?.querySelector(
-          "[class*='bg-emerald'], [class*='bg-red']"
+          "[class*='bg-success'], [class*='bg-destructive']"
         );
         if (firstDiff) {
           firstDiff.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -168,7 +168,7 @@ export const DiffView = ({ oldContent, newContent }: DiffEditorProps) => {
       createView(rightRef.current, buildDoc(rightChildren));
       requestAnimationFrame(() => {
         const firstDiff = leftRef.current?.querySelector(
-          "[class*='bg-emerald'], [class*='bg-red']"
+          "[class*='bg-success'], [class*='bg-destructive']"
         );
         if (firstDiff) {
           firstDiff.scrollIntoView({ behavior: "smooth", block: "center" });

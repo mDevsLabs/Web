@@ -128,20 +128,20 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
           </button>
 
           {isBookConv ? (
-            <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-zinc-100 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800">
+            <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
               {(() => {
                 const HeaderBookIcon = getBookIcon(
                   activeConv?.book_icon || "BookHeart"
                 );
                 return (
-                  <HeaderBookIcon className="w-4 h-4 text-zinc-500 vibe-dark:text-zinc-400" />
+                  <HeaderBookIcon className="w-4 h-4 text-[var(--text-secondary)]" />
                 );
               })()}
             </span>
           ) : (
             <ProfileAvatar
               alt="Avatar"
-              className="border border-zinc-200 vibe-dark:border-zinc-800 shrink-0"
+              className="border border-[var(--border-subtle)] shrink-0"
               fallbackName={isGroupConv ? "#" : activePartner.username}
               size="sm"
               src={activePartner.avatar_url}
@@ -190,7 +190,7 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
                 </span>
               )}
               {isBookConv && (
-                <span className="px-1.5 py-0.5 rounded-md bg-zinc-100 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 text-[9px] font-bold text-zinc-500 shrink-0">
+                <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[9px] font-bold text-[var(--text-secondary)] shrink-0">
                   Livre
                 </span>
               )}
@@ -270,8 +270,8 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
 
             {convMenuOpen && (
               <>
-                <div className="fixed inset-0 z-20" onClick={onCloseConvMenu} />
-                <div className="absolute right-0 top-full mt-1 w-56 z-30 p-1.5 rounded-2xl vibe-menu shadow-2xl animate-fadeIn">
+                <div className="fixed inset-0 z-40" onClick={onCloseConvMenu} />
+                <div className="absolute right-0 top-full mt-1 w-56 z-50 p-1.5 rounded-2xl vibe-menu shadow-2xl animate-fadeIn">
                   {isBookConv && bookId && (
                     <button
                       className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[11px] vibe-chat-menu-item text-left"

@@ -1,2048 +1,2089 @@
 {
+  "flashcards": [
+    {
+      "answer": "der Tisch / ein Tisch",
+      "hint": "Tisch est masculin : on emploie der Tisch et ein Tisch.",
+      "id": "5e-allemand-04-fc-1",
+      "question": "Quelles formes sont correctes avec le nom « Tisch » (masculin) ?"
+    },
+    {
+      "answer": "das Auto / ein Auto",
+      "hint": "Auto est neutre : das Auto et ein Auto.",
+      "id": "5e-allemand-04-fc-2",
+      "question": "Quelles phrases avec « Auto » (neutre) sont correctes ?"
+    },
+    {
+      "answer": "die Lampe / eine Lampe",
+      "hint": "Lampe est féminin : die Lampe et eine Lampe.",
+      "id": "5e-allemand-04-fc-3",
+      "question": "Quelles formes conviennent à « Lampe » (féminin) ?"
+    },
+    {
+      "answer": "ein Mädchen / das Mädchen",
+      "hint": "Mädchen est neutre : ein Mädchen ; on peut aussi dire das Mädchen pour « la fille ».",
+      "id": "5e-allemand-04-fc-4",
+      "question": "Deux bonnes traductions de « une fille » :"
+    }
+  ],
   "id": "5e-allemand-04",
-  "year": "5e",
-  "subject": "allemand",
-  "title": "La grammaire de l'allemand",
   "order": 4,
+  "subject": "allemand",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Accords et articles » et « Phrases simples »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Accords et articles",
+      "Unité 2 — Phrases simples",
+      "Tisch est masculin : on emploie der Tisch et ein Tisch.",
+      "Auto est neutre : das Auto et ein Auto.",
+      "Lampe est féminin : die Lampe et eine Lampe."
+    ],
+    "summary": "Synthèse de Allemand (5e) sur « La grammaire de l'allemand » : Accords et articles et Phrases simples.",
+    "title": "La grammaire de l'allemand"
+  },
+  "title": "La grammaire de l'allemand",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Accords et articles",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont correctes avec le nom « Tisch » (masculin) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Tisch est masculin : on emploie der Tisch et ein Tisch.",
+              "id": "q1",
               "options": ["der Tisch", "die Tisch", "ein Tisch", "eine Tisch"],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formes sont correctes avec le nom « Tisch » (masculin) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Quel article défini convient à « Schule » (féminin) ?",
+              "correctAnswers": [1],
               "explanation": "Schule est féminin, l'article défini est die.",
+              "id": "q2",
               "options": ["der", "die", "das", "den"],
-              "correctAnswers": [1]
+              "question": "Quel article défini convient à « Schule » (féminin) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quel article défini convient à « Haus » (neutre) ?",
+              "correctAnswers": [2],
               "explanation": "Haus est neutre, l'article défini est das.",
+              "id": "q3",
               "options": ["der", "die", "das", "dem"],
-              "correctAnswers": [2]
+              "question": "Quel article défini convient à « Haus » (neutre) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quel article indéfini convient à « Frau » (féminin) ?",
+              "correctAnswers": [1],
               "explanation": "Avec un nom féminin on utilise une.",
+              "id": "q4",
               "options": ["ein", "eine", "der", "das"],
-              "correctAnswers": [1]
+              "question": "Quel article indéfini convient à « Frau » (féminin) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel article indéfini convient à « Kind » (neutre) ?",
+              "correctAnswers": [1],
               "explanation": "Kind est neutre : ein Kind, comme pour le masculin au singulier.",
+              "id": "q5",
               "options": ["eine", "ein", "die", "der"],
-              "correctAnswers": [1]
+              "question": "Quel article indéfini convient à « Kind » (neutre) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Comment dit-on « le livre » en allemand ?",
+              "correctAnswers": [2],
               "explanation": "Buch est neutre : das Buch.",
+              "id": "q6",
               "options": ["der Buch", "die Buch", "das Buch", "den Buch"],
-              "correctAnswers": [2]
+              "question": "Comment dit-on « le livre » en allemand ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Comment dit-on « un garçon » en allemand ?",
+              "correctAnswers": [1],
               "explanation": "Junge est masculin : ein Junge.",
+              "id": "q7",
               "options": ["eine Junge", "ein Junge", "der Junge", "das Junge"],
-              "correctAnswers": [1]
+              "question": "Comment dit-on « un garçon » en allemand ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel genre a le mot « Mädchen » ?",
+              "correctAnswers": [2],
               "explanation": "Mädchen finit en -chen et est neutre : das Mädchen.",
+              "id": "q8",
               "options": ["masculin", "féminin", "neutre", "pluriel"],
-              "correctAnswers": [2]
+              "question": "Quel genre a le mot « Mädchen » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle phrase est correcte ?",
+              "correctAnswers": [1],
               "explanation": "Stuhl est masculin : der Stuhl.",
+              "id": "q9",
               "options": ["die Stuhl", "der Stuhl", "das Stuhl", "eine Stuhl"],
-              "correctAnswers": [1]
+              "question": "Quelle phrase est correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel article défini pour « Katze » (chatte) ?",
+              "correctAnswers": [1],
               "explanation": "Katze est féminin : die Katze.",
+              "id": "q10",
               "options": ["der", "die", "das", "ein"],
-              "correctAnswers": [1]
+              "question": "Quel article défini pour « Katze » (chatte) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases avec « Auto » (neutre) sont correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Auto est neutre : das Auto et ein Auto.",
+              "id": "q1",
               "options": ["das Auto", "die Auto", "ein Auto", "eine Auto"],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases avec « Auto » (neutre) sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Hund » (chien) prend quel article défini ?",
+              "correctAnswers": [1],
               "explanation": "Hund est masculin : der Hund.",
+              "id": "q2",
               "options": ["die", "der", "das", "dem"],
-              "correctAnswers": [1]
+              "question": "« Hund » (chien) prend quel article défini ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Blume » (fleur) prend quel article indéfini ?",
+              "correctAnswers": [1],
               "explanation": "Blume est féminin : eine Blume.",
+              "id": "q3",
               "options": ["ein", "eine", "der", "das"],
-              "correctAnswers": [1]
+              "question": "« Blume » (fleur) prend quel article indéfini ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quel mot est féminin ?",
+              "correctAnswers": [1],
               "explanation": "Zeitung (journal) est féminin : die Zeitung.",
+              "id": "q4",
               "options": ["der Tisch", "die Lampe", "das Fenster", "der Stift"],
-              "correctAnswers": [1]
+              "question": "Quel mot est féminin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel mot est neutre ?",
+              "correctAnswers": [2],
               "explanation": "Fenster (fenêtre) est neutre : das Fenster.",
+              "id": "q5",
               "options": ["der Mann", "die Tür", "das Bett", "die Wand"],
-              "correctAnswers": [2]
+              "question": "Quel mot est neutre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot est masculin ?",
+              "correctAnswers": [2],
               "explanation": "Stift (stylo) est masculin : der Stift.",
+              "id": "q6",
               "options": ["die Schule", "das Heft", "der Baum", "das Bild"],
-              "correctAnswers": [2]
+              "question": "Quel mot est masculin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Comment dit-on « une école » ?",
+              "correctAnswers": [1],
               "explanation": "Schule est féminin : eine Schule.",
+              "id": "q7",
               "options": [
                 "ein Schule",
                 "eine Schule",
                 "der Schule",
                 "das Schule"
               ],
-              "correctAnswers": [1]
+              "question": "Comment dit-on « une école » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Comment dit-on « le chien » ?",
+              "correctAnswers": [2],
               "explanation": "Hund est masculin : der Hund.",
+              "id": "q8",
               "options": ["die Hund", "das Hund", "der Hund", "ein Hund"],
-              "correctAnswers": [2]
+              "question": "Comment dit-on « le chien » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle combinaison article + nom est fausse ?",
+              "correctAnswers": [3],
               "explanation": "Tür est féminin, on ne dit pas der Tür.",
+              "id": "q9",
               "options": ["die Tür", "das Zimmer", "der Lehrer", "eine Katze"],
-              "correctAnswers": [3]
+              "question": "Quelle combinaison article + nom est fausse ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Apfel » (pomme) est masculin. Quelle forme est correcte ?",
+              "correctAnswers": [2],
               "explanation": "Apfel est masculin : der Apfel ou ein Apfel.",
+              "id": "q10",
               "options": ["die Apfel", "das Apfel", "der Apfel", "eine Apfel"],
-              "correctAnswers": [2]
+              "question": "« Apfel » (pomme) est masculin. Quelle forme est correcte ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes conviennent à « Lampe » (féminin) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Lampe est féminin : die Lampe et eine Lampe.",
+              "id": "q1",
               "options": ["die Lampe", "der Lampe", "eine Lampe", "ein Lampe"],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formes conviennent à « Lampe » (féminin) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Article défini de « Bruder » (frère) ?",
+              "correctAnswers": [2],
               "explanation": "Bruder est masculin : der Bruder.",
+              "id": "q2",
               "options": ["die", "das", "der", "dem"],
-              "correctAnswers": [2]
+              "question": "Article défini de « Bruder » (frère) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Article indéfini de « Ball » (ballon, masculin) ?",
+              "correctAnswers": [1],
               "explanation": "Ball est masculin : ein Ball.",
+              "id": "q3",
               "options": ["eine", "ein", "das", "die"],
-              "correctAnswers": [1]
+              "question": "Article indéfini de « Ball » (ballon, masculin) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Schwester » (sœur) : quel article défini ?",
+              "correctAnswers": [2],
               "explanation": "Schwester est féminin : die Schwester.",
+              "id": "q4",
               "options": ["der", "das", "die", "den"],
-              "correctAnswers": [2]
+              "question": "« Schwester » (sœur) : quel article défini ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Bett » (lit) : quel article ?",
+              "correctAnswers": [2],
               "explanation": "Bett est neutre : das Bett.",
+              "id": "q5",
               "options": ["der", "die", "das", "eine"],
-              "correctAnswers": [2]
+              "question": "« Bett » (lit) : quel article ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le pluriel en allemand prend souvent quel article défini ?",
+              "correctAnswers": [1],
               "explanation": "Au pluriel, l'article défini est die (die Kinder, die Bücher).",
+              "id": "q6",
               "options": ["der", "die", "das", "ein"],
-              "correctAnswers": [1]
+              "question": "Le pluriel en allemand prend souvent quel article défini ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« die Bücher » signifie :",
+              "correctAnswers": [2],
               "explanation": "Bücher est le pluriel de Buch ; die marque le pluriel défini.",
+              "id": "q7",
               "options": ["le livre", "un livre", "les livres", "la livre"],
-              "correctAnswers": [2]
+              "question": "« die Bücher » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase est correcte ?",
+              "correctAnswers": [2],
               "explanation": "Mutter est féminin : die Mutter.",
+              "id": "q8",
               "options": [
                 "der Mutter",
                 "das Mutter",
                 "die Mutter",
                 "ein Mutter"
               ],
-              "correctAnswers": [2]
+              "question": "Quelle phrase est correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ein Heft » : le nom Heft est…",
+              "correctAnswers": [1],
               "explanation": "Heft (cahier) est neutre, mais ein s'emploie au masculin et au neutre.",
+              "id": "q9",
               "options": [
                 "toujours féminin",
                 "masculin ou neutre avec ein",
                 "toujours pluriel",
                 "féminin avec ein"
               ],
-              "correctAnswers": [1]
+              "question": "« ein Heft » : le nom Heft est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Choisis l'article pour « Vater » :",
+              "correctAnswers": [2],
               "explanation": "Vater est masculin : der Vater.",
+              "id": "q10",
               "options": ["die", "das", "der", "eine"],
-              "correctAnswers": [2]
+              "question": "Choisis l'article pour « Vater » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux bonnes traductions de « une fille » :",
+              "correctAnswers": [0, 2],
               "explanation": "Mädchen est neutre : ein Mädchen ; on peut aussi dire das Mädchen pour « la fille ».",
+              "id": "q1",
               "options": [
                 "ein Mädchen",
                 "eine Mädchen",
                 "das Mädchen",
                 "der Mädchen"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux bonnes traductions de « une fille » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Genre de « Banane » ?",
+              "correctAnswers": [1],
               "explanation": "Banane est féminin : die Banane.",
+              "id": "q2",
               "options": ["masculin", "féminin", "neutre", "pluriel seulement"],
-              "correctAnswers": [1]
+              "question": "Genre de « Banane » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« der Lehrer » signifie :",
+              "correctAnswers": [1],
               "explanation": "Lehrer est masculin avec l'article der.",
+              "id": "q3",
               "options": ["la prof", "le prof", "un prof", "les profs"],
-              "correctAnswers": [1]
+              "question": "« der Lehrer » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« das Wasser » : Wasser est…",
+              "correctAnswers": [2],
               "explanation": "Wasser (eau) est neutre en allemand.",
+              "id": "q4",
               "options": [
                 "masculin",
                 "féminin",
                 "neutre",
                 "féminin au pluriel"
               ],
-              "correctAnswers": [2]
+              "question": "« das Wasser » : Wasser est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle option est « un chat » (masc.) ?",
+              "correctAnswers": [1],
               "explanation": "Kater ou Katerchen masculin : ein Kater.",
+              "id": "q5",
               "options": ["eine Katze", "ein Kater", "das Katze", "die Kater"],
-              "correctAnswers": [1]
+              "question": "Quelle option est « un chat » (masc.) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur courante : on ne dit pas…",
+              "correctAnswers": [2],
               "explanation": "Tisch est masculin, pas das Tisch.",
+              "id": "q6",
               "options": [
                 "der Tisch",
                 "ein Tisch",
                 "das Tisch",
                 "der große Tisch"
               ],
-              "correctAnswers": [2]
+              "question": "Erreur courante : on ne dit pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« die Kinder » : Kinder est…",
+              "correctAnswers": [1],
               "explanation": "Kinder est le pluriel de Kind ; die est l'article au pluriel.",
+              "id": "q7",
               "options": [
                 "singulier neutre",
                 "pluriel",
                 "féminin singulier",
                 "masculin"
               ],
-              "correctAnswers": [1]
+              "question": "« die Kinder » : Kinder est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Article pour « Orange » (féminin) ?",
+              "correctAnswers": [2],
               "explanation": "Orange est féminin : die Orange / eine Orange.",
+              "id": "q8",
               "options": ["der", "das", "die", "den"],
-              "correctAnswers": [2]
+              "question": "Article pour « Orange » (féminin) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ein Bild » signifie :",
+              "correctAnswers": [1],
               "explanation": "Bild est neutre : ein Bild = une image / un tableau.",
+              "id": "q9",
               "options": ["les images", "une image", "la image", "le images"],
-              "correctAnswers": [1]
+              "question": "« ein Bild » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : ___ Tür (la porte)",
+              "correctAnswers": [2],
               "explanation": "Tür est féminin : die Tür.",
+              "id": "q10",
               "options": ["der", "das", "die", "ein"],
-              "correctAnswers": [2]
+              "question": "Complète : ___ Tür (la porte)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes correctes avec « Mann » :",
+              "correctAnswers": [0, 2],
               "explanation": "Mann est masculin : der Mann et ein Mann.",
+              "id": "q1",
               "options": ["der Mann", "die Mann", "ein Mann", "eine Mann"],
-              "correctAnswers": [0, 2]
+              "question": "Formes correctes avec « Mann » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Garten » (jardin) : article défini ?",
+              "correctAnswers": [2],
               "explanation": "Garten est masculin : der Garten.",
+              "id": "q2",
               "options": ["die", "das", "der", "dem"],
-              "correctAnswers": [2]
+              "question": "« Garten » (jardin) : article défini ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Milch » (lait) : article ?",
+              "correctAnswers": [1],
               "explanation": "Milch est féminin : die Milch.",
+              "id": "q3",
               "options": ["der", "die", "das", "ein"],
-              "correctAnswers": [1]
+              "question": "« Milch » (lait) : article ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Neutre parmi :",
+              "correctAnswers": [2],
               "explanation": "Radio est neutre : das Radio.",
+              "id": "q4",
               "options": ["der Computer", "die Uhr", "das Radio", "der Freund"],
-              "correctAnswers": [2]
+              "question": "Neutre parmi :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Féminin parmi :",
+              "correctAnswers": [1],
               "explanation": "Nacht (nuit) est féminin : die Nacht.",
+              "id": "q5",
               "options": ["der Tag", "die Nacht", "das Jahr", "der Monat"],
-              "correctAnswers": [1]
+              "question": "Féminin parmi :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« eine Uhr » signifie :",
+              "correctAnswers": [0],
               "explanation": "Uhr (montre / heure) est féminin : eine Uhr.",
+              "id": "q6",
               "options": [
                 "une montre / une heure",
                 "un horloge",
                 "le montre",
                 "des heures"
               ],
-              "correctAnswers": [0]
+              "question": "« eine Uhr » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Traduction de « das Kind » :",
+              "correctAnswers": [1],
               "explanation": "Kind est neutre : das Kind = l'enfant.",
+              "id": "q7",
               "options": ["un enfant", "l'enfant", "les enfants", "une enfant"],
-              "correctAnswers": [1]
+              "question": "Traduction de « das Kind » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« der Tag » =",
+              "correctAnswers": [1],
               "explanation": "Tag est masculin : der Tag = le jour.",
+              "id": "q8",
               "options": ["la jour", "le jour", "un jour", "les jours"],
-              "correctAnswers": [1]
+              "question": "« der Tag » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle phrase a le bon article ?",
+              "correctAnswers": [1],
               "explanation": "Schule est féminin : die Schule.",
+              "id": "q9",
               "options": [
                 "der Schule ist groß",
                 "die Schule ist groß",
                 "das Schule ist groß",
                 "eine Schule ist der"
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase a le bon article ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« ein Freund » : Freund est…",
+              "correctAnswers": [1],
               "explanation": "Freund (ami) est masculin : ein Freund.",
+              "id": "q10",
               "options": ["féminin", "masculin", "neutre", "pluriel"],
-              "correctAnswers": [1]
+              "question": "« ein Freund » : Freund est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Correct avec « Fenster » (neutre) :",
+              "correctAnswers": [0, 2],
               "explanation": "Fenster est neutre : das Fenster et ein Fenster.",
+              "id": "q1",
               "options": [
                 "das Fenster",
                 "der Fenster",
                 "ein Fenster",
                 "eine Fenster"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Correct avec « Fenster » (neutre) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Article de « Straße » (rue, fém.) ?",
+              "correctAnswers": [1],
               "explanation": "Straße est féminin : die Straße.",
+              "id": "q2",
               "options": ["der", "die", "das", "ein"],
-              "correctAnswers": [1]
+              "question": "Article de « Straße » (rue, fém.) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« der Zug » signifie :",
+              "correctAnswers": [0],
               "explanation": "Zug (train) est masculin : der Zug.",
+              "id": "q3",
               "options": ["le train", "un train", "la train", "les trains"],
-              "correctAnswers": [0]
+              "question": "« der Zug » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« eine Stadt » =",
+              "correctAnswers": [0],
               "explanation": "Stadt (ville) est féminin : eine Stadt.",
+              "id": "q4",
               "options": ["une ville", "un ville", "la ville", "les villes"],
-              "correctAnswers": [0]
+              "question": "« eine Stadt » =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [2],
               "explanation": "Frau est féminin : die Frau, pas der Frau.",
+              "id": "q5",
               "options": [
                 "die Frau",
                 "eine Frau",
                 "der Frau",
                 "das ist die Frau"
               ],
-              "correctAnswers": [2]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« das Brot » : genre ?",
+              "correctAnswers": [2],
               "explanation": "Brot (pain) est neutre.",
+              "id": "q6",
               "options": ["masculin", "féminin", "neutre", "pluriel"],
-              "correctAnswers": [2]
+              "question": "« das Brot » : genre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pluriel : « die Äpfel » sont…",
+              "correctAnswers": [0],
               "explanation": "Äpfel est pluriel ; die est l'article défini pluriel.",
+              "id": "q7",
               "options": [
                 "des pommes (def.)",
                 "une pomme",
                 "le pomme",
                 "un pomme"
               ],
-              "correctAnswers": [0]
+              "question": "Pluriel : « die Äpfel » sont…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« der Apfel » au singulier :",
+              "correctAnswers": [0],
               "explanation": "Apfel est masculin singulier : der Apfel.",
+              "id": "q8",
               "options": ["le pomme", "un pomme", "la pomme", "les pommes"],
-              "correctAnswers": [0]
+              "question": "« der Apfel » au singulier :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : ___ Buch (le livre)",
+              "correctAnswers": [2],
               "explanation": "Buch est neutre : das Buch.",
+              "id": "q9",
               "options": ["der", "die", "das", "eine"],
-              "correctAnswers": [2]
+              "question": "Complète : ___ Buch (le livre)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« ein Tier » : Tier est…",
+              "correctAnswers": [2],
               "explanation": "Tier (animal) est neutre : ein Tier.",
+              "id": "q10",
               "options": ["masculin", "féminin", "neutre", "toujours die"],
-              "correctAnswers": [2]
+              "question": "« ein Tier » : Tier est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases correctes avec « Katze » (fém.) :",
+              "correctAnswers": [0, 2],
               "explanation": "Katze est féminin : die Katze et eine Katze.",
+              "id": "q1",
               "options": ["die Katze", "der Katze", "eine Katze", "ein Katze"],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases correctes avec « Katze » (fém.) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« der Baum » =",
+              "correctAnswers": [0],
               "explanation": "Baum (arbre) est masculin.",
+              "id": "q2",
               "options": ["l'arbre", "un arbre", "la arbre", "les arbres"],
-              "correctAnswers": [0]
+              "question": "« der Baum » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Article indéfini pour « Problem » (neutre) ?",
+              "correctAnswers": [1],
               "explanation": "Problem est neutre : ein Problem.",
+              "id": "q3",
               "options": ["eine", "ein", "der", "die"],
-              "correctAnswers": [1]
+              "question": "Article indéfini pour « Problem » (neutre) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« die Sonne » signifie :",
+              "correctAnswers": [0],
               "explanation": "Sonne (soleil) est féminin : die Sonne.",
+              "id": "q4",
               "options": ["le soleil", "la soleil", "un soleil", "les soleils"],
-              "correctAnswers": [0]
+              "question": "« die Sonne » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Masculin :",
+              "correctAnswers": [1],
               "explanation": "Monat (mois) est masculin : der Monat.",
+              "id": "q5",
               "options": [
                 "die Woche",
                 "der Monat",
                 "das Wochenende",
                 "die Stunde"
               ],
-              "correctAnswers": [1]
+              "question": "Masculin :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« das Ei » =",
+              "correctAnswers": [0],
               "explanation": "Ei (œuf) est neutre : das Ei.",
+              "id": "q6",
               "options": ["l'œuf", "un œuf", "la œuf", "les œufs"],
-              "correctAnswers": [0]
+              "question": "« das Ei » =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Faux :",
+              "correctAnswers": [2],
               "explanation": "Wagen est masculin : der Wagen, pas das Wagen.",
+              "id": "q7",
               "options": [
                 "der Wagen",
                 "ein Wagen",
                 "das Wagen",
                 "der große Wagen"
               ],
-              "correctAnswers": [2]
+              "question": "Faux :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« eine Familie » : Familie est…",
+              "correctAnswers": [2],
               "explanation": "Familie est féminin : eine Familie.",
+              "id": "q8",
               "options": ["neutre", "masculin", "féminin", "pluriel"],
-              "correctAnswers": [2]
+              "question": "« eine Familie » : Familie est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Traduction « un problème » :",
+              "correctAnswers": [1],
               "explanation": "Problem est neutre : ein Problem.",
+              "id": "q9",
               "options": [
                 "eine Problem",
                 "ein Problem",
                 "der Problem",
                 "die Problem"
               ],
-              "correctAnswers": [1]
+              "question": "Traduction « un problème » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« der Name » : Name est…",
+              "correctAnswers": [2],
               "explanation": "Name (nom) est masculin : der Name.",
+              "id": "q10",
               "options": ["féminin", "neutre", "masculin", "sans article"],
-              "correctAnswers": [2]
+              "question": "« der Name » : Name est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bon accord avec « Schule » :",
+              "correctAnswers": [0, 2],
               "explanation": "Schule est féminin : die Schule et eine Schule.",
+              "id": "q1",
               "options": [
                 "die Schule",
                 "der Schule",
                 "eine Schule",
                 "ein Schule"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Bon accord avec « Schule » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« das Jahr » =",
+              "correctAnswers": [0],
               "explanation": "Jahr (année) est neutre : das Jahr.",
+              "id": "q2",
               "options": ["l'année", "une année", "le année", "les années"],
-              "correctAnswers": [0]
+              "question": "« das Jahr » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Article pour « Hand » (main, fém.) ?",
+              "correctAnswers": [2],
               "explanation": "Hand est féminin : die Hand.",
+              "id": "q3",
               "options": ["der", "das", "die", "ein"],
-              "correctAnswers": [2]
+              "question": "Article pour « Hand » (main, fém.) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ein Bein » signifie :",
+              "correctAnswers": [0],
               "explanation": "Bein (jambe) est neutre : ein Bein.",
+              "id": "q4",
               "options": ["une jambe", "un jambe", "la jambe", "les jambes"],
-              "correctAnswers": [0]
+              "question": "« ein Bein » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Neutre :",
+              "correctAnswers": [2],
               "explanation": "Dach (toit) est neutre : das Dach.",
+              "id": "q5",
               "options": ["der Boden", "die Decke", "das Dach", "der Himmel"],
-              "correctAnswers": [2]
+              "question": "Neutre :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« die Hand » :",
+              "correctAnswers": [1],
               "explanation": "Hand est féminin singulier.",
+              "id": "q6",
               "options": ["masculin", "féminin", "neutre", "pluriel"],
-              "correctAnswers": [1]
+              "question": "« die Hand » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« der Fuß » =",
+              "correctAnswers": [0],
               "explanation": "Fuß (pied) est masculin : der Fuß.",
+              "id": "q7",
               "options": ["le pied", "un pied", "la pied", "les pieds"],
-              "correctAnswers": [0]
+              "question": "« der Fuß » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Correct :",
+              "correctAnswers": [2],
               "explanation": "Zeitung est féminin : die Zeitung.",
+              "id": "q8",
               "options": [
                 "der Zeitung",
                 "das Zeitung",
                 "die Zeitung",
                 "ein Zeitung"
               ],
-              "correctAnswers": [2]
+              "question": "Correct :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« eine Idee » : Idee est…",
+              "correctAnswers": [2],
               "explanation": "Idee est féminin : eine Idee.",
+              "id": "q9",
               "options": ["masculin", "neutre", "féminin", "pluriel"],
-              "correctAnswers": [2]
+              "question": "« eine Idee » : Idee est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : ___ Hund (un chien)",
+              "correctAnswers": [1],
               "explanation": "Hund est masculin : ein Hund.",
+              "id": "q10",
               "options": ["eine", "ein", "das", "die"],
-              "correctAnswers": [1]
+              "question": "Complète : ___ Hund (un chien)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes justes pour « Kind » (neutre) :",
+              "correctAnswers": [0, 2],
               "explanation": "Kind est neutre : das Kind et ein Kind.",
+              "id": "q1",
               "options": ["das Kind", "der Kind", "ein Kind", "eine Kind"],
-              "correctAnswers": [0, 2]
+              "question": "Formes justes pour « Kind » (neutre) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« die Blume » =",
+              "correctAnswers": [0],
               "explanation": "Blume est féminin : die Blume = la fleur.",
+              "id": "q2",
               "options": ["la fleur", "un fleur", "le fleur", "les fleurs"],
-              "correctAnswers": [0]
+              "question": "« die Blume » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Féminin :",
+              "correctAnswers": [1],
               "explanation": "Antwort (réponse) est féminin : die Antwort.",
+              "id": "q3",
               "options": ["der Text", "die Antwort", "das Wort", "der Satz"],
-              "correctAnswers": [1]
+              "question": "Féminin :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ein Wort » : Wort est…",
+              "correctAnswers": [2],
               "explanation": "Wort (mot) est neutre : ein Wort.",
+              "id": "q4",
               "options": ["féminin", "masculin", "neutre", "pluriel"],
-              "correctAnswers": [2]
+              "question": "« ein Wort » : Wort est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [2],
               "explanation": "Brot est neutre : das Brot, pas der Brot.",
+              "id": "q5",
               "options": ["das Brot", "ein Brot", "der Brot", "gutes Brot"],
-              "correctAnswers": [2]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« der Brief » signifie :",
+              "correctAnswers": [0],
               "explanation": "Brief (lettre courrier) est masculin.",
+              "id": "q6",
               "options": ["la lettre", "le lettre", "un lettre", "les lettres"],
-              "correctAnswers": [0]
+              "question": "« der Brief » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Article défini pluriel « les chats » (Katzen) :",
+              "correctAnswers": [1],
               "explanation": "Au pluriel on dit die Katzen.",
+              "id": "q7",
               "options": [
                 "der Katzen",
                 "die Katzen",
                 "das Katzen",
                 "ein Katzen"
               ],
-              "correctAnswers": [1]
+              "question": "Article défini pluriel « les chats » (Katzen) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« eine Frage » =",
+              "correctAnswers": [0],
               "explanation": "Frage (question) est féminin : eine Frage.",
+              "id": "q8",
               "options": [
                 "une question",
                 "un question",
                 "la question",
                 "les questions"
               ],
-              "correctAnswers": [0]
+              "question": "« eine Frage » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Masculin :",
+              "correctAnswers": [1],
               "explanation": "Satz (phrase) est masculin : der Satz.",
+              "id": "q9",
               "options": ["die Frage", "der Satz", "das Beispiel", "die Regel"],
-              "correctAnswers": [1]
+              "question": "Masculin :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« das Beispiel » :",
+              "correctAnswers": [2],
               "explanation": "Beispiel (exemple) est neutre.",
+              "id": "q10",
               "options": [
                 "masculin",
                 "féminin",
                 "neutre",
                 "pluriel obligatoire"
               ],
-              "correctAnswers": [2]
+              "question": "« das Beispiel » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux traductions possibles de « l'école » (Schule) :",
+              "correctAnswers": [0, 2],
               "explanation": "Schule est féminin : die Schule (défini) ; eine Schule = une école.",
+              "id": "q1",
               "options": [
                 "die Schule",
                 "der Schule",
                 "eine Schule",
                 "das Schule"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux traductions possibles de « l'école » (Schule) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Rappel : der =",
+              "correctAnswers": [0],
               "explanation": "Der marque le masculin singulier défini.",
+              "id": "q2",
               "options": [
                 "masculin défini",
                 "féminin défini",
                 "neutre défini",
                 "pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "Rappel : der =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Rappel : das =",
+              "correctAnswers": [2],
               "explanation": "Das marque le neutre singulier défini.",
+              "id": "q3",
               "options": ["masculin", "féminin", "neutre singulier", "pluriel"],
-              "correctAnswers": [2]
+              "question": "Rappel : das =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Rappel : eine =",
+              "correctAnswers": [1],
               "explanation": "Eine est l'article indéfini féminin.",
+              "id": "q4",
               "options": [
                 "masculin indéfini",
                 "féminin indéfini",
                 "neutre indéfini",
                 "pluriel"
               ],
-              "correctAnswers": [1]
+              "question": "Rappel : eine =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Rappel : ein =",
+              "correctAnswers": [1],
               "explanation": "Ein s'emploie au masculin et au neutre singulier indéfini.",
+              "id": "q5",
               "options": [
                 "féminin seulement",
                 "masculin et neutre",
                 "pluriel seulement",
                 "toujours avec die"
               ],
-              "correctAnswers": [1]
+              "question": "Rappel : ein =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« die » au pluriel avec « Freunde » :",
+              "correctAnswers": [0],
               "explanation": "Freunde est pluriel : die Freunde = les amis.",
+              "id": "q6",
               "options": ["les amis", "un ami", "l'ami", "une amie"],
-              "correctAnswers": [0]
+              "question": "« die » au pluriel avec « Freunde » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Choisis la bonne paire :",
+              "correctAnswers": [0],
               "explanation": "Tisch masculin → der ; Lampe féminin → die.",
+              "id": "q7",
               "options": [
                 "der Tisch / die Lampe",
                 "die Tisch / der Lampe",
                 "das Tisch / das Lampe",
                 "der Tisch / das Lampe"
               ],
-              "correctAnswers": [0]
+              "question": "Choisis la bonne paire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Choisis la bonne paire indéfinie :",
+              "correctAnswers": [0],
               "explanation": "Ball masculin → ein ; Blume féminin → eine.",
+              "id": "q8",
               "options": [
                 "ein Ball / eine Blume",
                 "eine Ball / ein Blume",
                 "ein Ball / ein Blume",
                 "eine Ball / eine Blume"
               ],
-              "correctAnswers": [0]
+              "question": "Choisis la bonne paire indéfinie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mot avec das :",
+              "correctAnswers": [2],
               "explanation": "Museum est neutre : das Museum.",
+              "id": "q9",
               "options": ["der Park", "die Bank", "das Museum", "der Markt"],
-              "correctAnswers": [2]
+              "question": "Mot avec das :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour progresser, il faut apprendre chaque nom avec…",
+              "correctAnswers": [1],
               "explanation": "En allemand le genre se mémorise avec l'article (der/die/das).",
+              "id": "q10",
               "options": [
                 "sa couleur seulement",
                 "son article",
                 "sa traduction française seule",
                 "le verbe suivant"
               ],
-              "correctAnswers": [1]
+              "question": "Pour progresser, il faut apprendre chaque nom avec…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Accords et articles"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Phrases simples",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ich bin et Du bist sont les formes correctes de « être » à la 1re et 2e personne.",
+              "id": "q1",
               "options": [
                 "Ich bin Anna.",
                 "Ich bist Anna.",
                 "Du bist Tom.",
                 "Du bin Tom."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich ___ müde. » (être)",
+              "correctAnswers": [1],
               "explanation": "Avec ich on emploie bin.",
+              "id": "q2",
               "options": ["bist", "bin", "ist", "sind"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ müde. » (être)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Du ___ mein Freund. »",
+              "correctAnswers": [1],
               "explanation": "Avec du on emploie bist.",
+              "id": "q3",
               "options": ["bin", "bist", "ist", "seid"],
-              "correctAnswers": [1]
+              "question": "« Du ___ mein Freund. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Traduction : « Je suis élève. »",
+              "correctAnswers": [1],
               "explanation": "Élève = Schüler(in) ; ich bin = je suis.",
+              "id": "q4",
               "options": [
                 "Du bist Schüler.",
                 "Ich bin Schüler.",
                 "Ich ist Schüler.",
                 "Bin ich Schüler."
               ],
-              "correctAnswers": [1]
+              "question": "Traduction : « Je suis élève. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "En allemand, le verbe se place en général…",
+              "correctAnswers": [1],
               "explanation": "Dans une phrase declarative simple, le verbe est en 2e position.",
+              "id": "q5",
               "options": [
                 "en première position",
                 "en deuxième position",
                 "à la fin",
                 "n'importe où"
               ],
-              "correctAnswers": [1]
+              "question": "En allemand, le verbe se place en général…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
+              "correctAnswers": [2],
               "explanation": "Sujet + verbe en 2e position : Ich komme aus Frankreich.",
+              "id": "q6",
               "options": [
                 "Komme ich aus Frankreich.",
                 "Ich aus Frankreich komme.",
                 "Ich komme aus Frankreich.",
                 "Aus Frankreich ich komme."
               ],
-              "correctAnswers": [2]
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Heute ___ ich in Berlin. » (être)",
+              "correctAnswers": [1],
               "explanation": "Heute en 1re position, le verbe reste en 2e : bin.",
+              "id": "q7",
               "options": ["bist", "bin", "ist", "sind"],
-              "correctAnswers": [1]
+              "question": "« Heute ___ ich in Berlin. » (être)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Du ___ zwölf Jahre alt. »",
+              "correctAnswers": [1],
               "explanation": "Avec du : bist.",
+              "id": "q8",
               "options": ["bin", "bist", "ist", "binst"],
-              "correctAnswers": [1]
+              "question": "« Du ___ zwölf Jahre alt. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Question : « Bist du Lehrer? » Réponse positive :",
+              "correctAnswers": [1],
               "explanation": "On répond Ja, ich bin Lehrer.",
+              "id": "q9",
               "options": [
                 "Ja, du bist Lehrer.",
                 "Ja, ich bin Lehrer.",
                 "Ja, ich bist Lehrer.",
                 "Ja, bin Lehrer ich."
               ],
-              "correctAnswers": [1]
+              "question": "Question : « Bist du Lehrer? » Réponse positive :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ich heiße Maria. » signifie :",
+              "correctAnswers": [1],
               "explanation": "Heißen = s'appeler ; ich heiße = je m'appelle.",
+              "id": "q10",
               "options": [
                 "Je suis Maria.",
                 "Je m'appelle Maria.",
                 "Tu t'appelles Maria.",
                 "Maria est ici."
               ],
-              "correctAnswers": [1]
+              "question": "« Ich heiße Maria. » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases avec verbe en 2e position :",
+              "correctAnswers": [0, 2],
               "explanation": "Après le sujet ou un adverbe en tête, le verbe vient juste après.",
+              "id": "q1",
               "options": [
                 "Morgen gehe ich zur Schule.",
                 "Morgen ich gehe zur Schule.",
                 "Ich gehe zur Schule.",
                 "Gehe ich zur Schule morgen."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases avec verbe en 2e position :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Wir ___ aus Deutschland. » (être)",
+              "correctAnswers": [3],
               "explanation": "Avec wir on dit sind.",
+              "id": "q2",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [3]
+              "question": "« Wir ___ aus Deutschland. » (être)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Er ___ mein Bruder. »",
+              "correctAnswers": [2],
               "explanation": "Avec er/sie/es on emploie ist.",
+              "id": "q3",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Er ___ mein Bruder. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ordre correct :",
+              "correctAnswers": [1],
               "explanation": "Sujet-verbe-complément : Du lernst Deutsch.",
+              "id": "q4",
               "options": [
                 "Lernst du Deutsch.",
                 "Du lernst Deutsch.",
                 "Du Deutsch lernst.",
                 "Deutsch du lernst."
               ],
-              "correctAnswers": [1]
+              "question": "Ordre correct :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ich wohne in Paris. » signifie :",
+              "correctAnswers": [1],
               "explanation": "Wohnen = habiter ; in + ville.",
+              "id": "q5",
               "options": [
                 "Je vais à Paris.",
                 "J'habite à Paris.",
                 "Je suis Paris.",
                 "Paris m'habite."
               ],
-              "correctAnswers": [1]
+              "question": "« Ich wohne in Paris. » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Avec « heute » en tête : « Heute ___ wir Sport. » (machen)",
+              "correctAnswers": [1],
               "explanation": "Verbe en 2e position : machen.",
+              "id": "q6",
               "options": ["wir machen", "machen wir", "macht wir", "wir macht"],
-              "correctAnswers": [1]
+              "question": "Avec « heute » en tête : « Heute ___ wir Sport. » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Négation simple avec « nicht » :",
+              "correctAnswers": [2],
               "explanation": "Nicht se place souvent en fin de phrase : Ich bin nicht müde.",
+              "id": "q7",
               "options": [
                 "Ich nicht bin müde.",
                 "Ich bin müde nicht.",
                 "Ich bin nicht müde.",
                 "Nicht ich bin müde."
               ],
-              "correctAnswers": [2]
+              "question": "Négation simple avec « nicht » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Sie ___ Lehrerin. » (she)",
+              "correctAnswers": [2],
               "explanation": "Sie (elle) + ist.",
+              "id": "q8",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Sie ___ Lehrerin. » (she)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ich spreche Deutsch. » : le verbe est…",
+              "correctAnswers": [1],
               "explanation": "Spreche est en 2e position après Ich.",
+              "id": "q9",
               "options": [
                 "en 1re position",
                 "en 2e position",
                 "en dernière position",
                 "absent"
               ],
-              "correctAnswers": [1]
+              "question": "« Ich spreche Deutsch. » : le verbe est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Salutation + phrase : « Hallo! Ich ___ Lisa. »",
+              "correctAnswers": [1],
               "explanation": "Se présenter : Ich bin Lisa.",
+              "id": "q10",
               "options": ["bist", "bin", "ist", "sind"],
-              "correctAnswers": [1]
+              "question": "Salutation + phrase : « Hallo! Ich ___ Lisa. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réponses correctes à « Wie heißt du? » :",
+              "correctAnswers": [0, 2],
               "explanation": "On répond Ich heiße… ou Mein Name ist…",
+              "id": "q1",
               "options": [
                 "Ich heiße Paul.",
                 "Du heißt Paul.",
                 "Mein Name ist Paul.",
                 "Ich bin heiße Paul."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Réponses correctes à « Wie heißt du? » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Was machst du? » — « Ich ___ Hausaufgaben. » (machen)",
+              "correctAnswers": [1],
               "explanation": "Du fragst, ich réponds avec mache.",
+              "id": "q2",
               "options": ["machst", "mache", "macht", "machen"],
-              "correctAnswers": [1]
+              "question": "« Was machst du? » — « Ich ___ Hausaufgaben. » (machen)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase : « ___ bist du? » (âge)",
+              "correctAnswers": [0],
               "explanation": "Wie alt bist du? = Quel âge as-tu?",
+              "id": "q3",
               "options": ["Wie alt", "Wie alt bist", "Wie bist alt", "Alt wie"],
-              "correctAnswers": [0]
+              "question": "Phrase : « ___ bist du? » (âge)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ich ___ gern Pizza. » (essen)",
+              "correctAnswers": [0],
               "explanation": "Ich esse = je mange.",
+              "id": "q4",
               "options": ["esse", "isst", "esst", "essen"],
-              "correctAnswers": [0]
+              "question": "« Ich ___ gern Pizza. » (essen)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Verbe en 2e position :",
+              "correctAnswers": [1],
               "explanation": "Jetzt + verbe + sujet : Jetzt komme ich.",
+              "id": "q5",
               "options": [
                 "Jetzt ich komme.",
                 "Jetzt komme ich.",
                 "Ich jetzt komme.",
                 "Komme jetzt ich."
               ],
-              "correctAnswers": [1]
+              "question": "Verbe en 2e position :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Du ___ Fußball. » (spielen)",
+              "correctAnswers": [1],
               "explanation": "Du spielst.",
+              "id": "q6",
               "options": ["spiele", "spielst", "spielt", "spielen"],
-              "correctAnswers": [1]
+              "question": "« Du ___ Fußball. » (spielen)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Traduction : « Tu es sympa. »",
+              "correctAnswers": [1],
               "explanation": "Sympa = nett ; du bist nett = Du bist nett.",
+              "id": "q7",
               "options": [
                 "Ich bin nett.",
                 "Du bist nett.",
                 "Du bin nett.",
                 "Du ist nett."
               ],
-              "correctAnswers": [1]
+              "question": "Traduction : « Tu es sympa. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Hier ___ meine Schwester. » (sein)",
+              "correctAnswers": [2],
               "explanation": "Schwester est singulier : ist.",
+              "id": "q8",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Hier ___ meine Schwester. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Question ouverte correcte :",
+              "correctAnswers": [1],
               "explanation": "Wo wohnst du? = Où habites-tu?",
+              "id": "q9",
               "options": [
                 "Wo du wohnst?",
                 "Wo wohnst du?",
                 "Du wohnst wo?",
                 "Wohnst wo du?"
               ],
-              "correctAnswers": [1]
+              "question": "Question ouverte correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Guten Tag! Ich ___ Max. »",
+              "correctAnswers": [1],
               "explanation": "Présentation avec bin.",
+              "id": "q10",
               "options": ["bist", "bin", "ist", "sind"],
-              "correctAnswers": [1]
+              "question": "« Guten Tag! Ich ___ Max. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases avec « ich » correctes :",
+              "correctAnswers": [0, 2],
               "explanation": "Ich + bin / komme / heiße sont bien conjugués.",
+              "id": "q1",
               "options": [
                 "Ich komme aus Spanien.",
                 "Ich kommst aus Spanien.",
                 "Ich bin glücklich.",
                 "Ich bist glücklich."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Phrases avec « ich » correctes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ___ du aus Frankreich? » (kommen)",
+              "correctAnswers": [0],
               "explanation": "Question : Kommst du…?",
+              "id": "q2",
               "options": ["Kommst", "Komme", "Kommt", "Kommen"],
-              "correctAnswers": [0]
+              "question": "« ___ du aus Frankreich? » (kommen)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Wir ___ Freunde. » (sein)",
+              "correctAnswers": [2],
               "explanation": "Wir sind.",
+              "id": "q3",
               "options": ["bin", "ist", "sind", "bist"],
-              "correctAnswers": [2]
+              "question": "« Wir ___ Freunde. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Adverbe en tête : « Dort ___ das Kino. »",
+              "correctAnswers": [1],
               "explanation": "Dort ist das Kino — verbe en 2e position.",
+              "id": "q4",
               "options": ["das Kino ist", "ist das Kino", "ist", "Kino ist"],
-              "correctAnswers": [1]
+              "question": "Adverbe en tête : « Dort ___ das Kino. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ich trinke Wasser. » signifie :",
+              "correctAnswers": [1],
               "explanation": "Trinken = boire.",
+              "id": "q5",
               "options": [
                 "Je mange de l'eau.",
                 "Je bois de l'eau.",
                 "Tu bois de l'eau.",
                 "L'eau boit."
               ],
-              "correctAnswers": [1]
+              "question": "« Ich trinke Wasser. » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Er ___ gern Musik. » (hören)",
+              "correctAnswers": [2],
               "explanation": "Er hört.",
+              "id": "q6",
               "options": ["höre", "hörst", "hört", "hören"],
-              "correctAnswers": [2]
+              "question": "« Er ___ gern Musik. » (hören)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase incorrecte :",
+              "correctAnswers": [1],
               "explanation": "En déclaratif simple : Ich lese ein Buch, pas Ich ein Buch lese.",
+              "id": "q7",
               "options": [
                 "Ich lese ein Buch.",
                 "Ich ein Buch lese.",
                 "Heute lese ich.",
                 "Ich lese heute."
               ],
-              "correctAnswers": [1]
+              "question": "Phrase incorrecte :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Seid ihr Schüler? » — « Ja, wir ___ Schüler. »",
+              "correctAnswers": [2],
               "explanation": "Wir sind.",
+              "id": "q8",
               "options": ["bin", "ist", "sind", "bist"],
-              "correctAnswers": [2]
+              "question": "« Seid ihr Schüler? » — « Ja, wir ___ Schüler. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Mein Name ___ Peter. » (sein)",
+              "correctAnswers": [2],
               "explanation": "Name est masculin singulier : ist.",
+              "id": "q9",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Mein Name ___ Peter. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ich ___ in der Schule. » (sein)",
+              "correctAnswers": [1],
               "explanation": "Ich bin.",
+              "id": "q10",
               "options": ["bist", "bin", "ist", "sind"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ in der Schule. » (sein)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases avec « du » bien formées :",
+              "correctAnswers": [0, 2],
               "explanation": "Du bist et du kommst sont corrects.",
+              "id": "q1",
               "options": [
                 "Du bist spät.",
                 "Du bin spät.",
                 "Du kommst heute.",
                 "Du komme heute."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases avec « du » bien formées :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ___ ist das? » (demander un objet)",
+              "correctAnswers": [0],
               "explanation": "Was ist das? = Qu'est-ce que c'est?",
+              "id": "q2",
               "options": ["Was", "Wie", "Wo", "Wer"],
-              "correctAnswers": [0]
+              "question": "« ___ ist das? » (demander un objet)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Das ___ mein Hund. » (sein)",
+              "correctAnswers": [2],
               "explanation": "Das ist…",
+              "id": "q3",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Das ___ mein Hund. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ich ___ nicht traurig. » (sein)",
+              "correctAnswers": [1],
               "explanation": "Ich bin nicht…",
+              "id": "q4",
               "options": ["bist", "bin", "ist", "bin nicht"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ nicht traurig. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ordre : sujet + verbe + complément",
+              "correctAnswers": [2],
               "explanation": "Modèle : Er wohnt in München.",
+              "id": "q5",
               "options": [
                 "Er in München wohnt.",
                 "Wohnt er in München.",
                 "Er wohnt in München.",
                 "In München er wohnt."
               ],
-              "correctAnswers": [2]
+              "question": "Ordre : sujet + verbe + complément",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Morgen ___ ich früh auf. » (aufstehen → stehe auf)",
+              "correctAnswers": [1],
               "explanation": "Morgen stehe ich… verbe en 2e position.",
+              "id": "q6",
               "options": ["ich stehe", "stehe ich", "stehst ich", "ich stehst"],
-              "correctAnswers": [1]
+              "question": "« Morgen ___ ich früh auf. » (aufstehen → stehe auf)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ___ heißen Sie? » (formel)",
+              "correctAnswers": [0],
               "explanation": "Comment vous appelez-vous ? = Wie heißen Sie?",
+              "id": "q7",
               "options": ["Wie", "Was", "Wo", "Wer"],
-              "correctAnswers": [0]
+              "question": "« ___ heißen Sie? » (formel)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ich ___ du? » (être, familiar)",
+              "correctAnswers": [1],
               "explanation": "On dit : Ich bin… Und du?",
+              "id": "q8",
               "options": ["bist und", "bin. Und", "bin und", "bist. Und"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ du? » (être, familiar)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Sie ___ aus Italien. » (elle)",
+              "correctAnswers": [2],
               "explanation": "Sie (she) + kommt.",
+              "id": "q9",
               "options": ["komme", "kommst", "kommt", "kommen"],
-              "correctAnswers": [2]
+              "question": "« Sie ___ aus Italien. » (elle)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Wir ___ Deutsch. » (lernen)",
+              "correctAnswers": [3],
               "explanation": "Wir lernen.",
+              "id": "q10",
               "options": ["lerne", "lernst", "lernt", "lernen"],
-              "correctAnswers": [3]
+              "question": "« Wir ___ Deutsch. » (lernen)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Questions correctes en allemand :",
+              "correctAnswers": [0, 2],
               "explanation": "Verbe en tête pour la question : Bist du…? / Kommst du…?",
+              "id": "q1",
               "options": [
                 "Bist du müde?",
                 "Du bist müde?",
                 "Kommst du mit?",
                 "Du kommst mit?"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Questions correctes en allemand :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich ___ vierzehn. » (âge, sein)",
+              "correctAnswers": [1],
               "explanation": "Pour l'âge : Ich bin vierzehn.",
+              "id": "q2",
               "options": ["habe", "bin", "ist", "bist"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ vierzehn. » (âge, sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« ___ wohnst du? »",
+              "correctAnswers": [0],
               "explanation": "Wo wohnst du?",
+              "id": "q3",
               "options": ["Wo", "Was", "Wie", "Wann"],
-              "correctAnswers": [0]
+              "question": "« ___ wohnst du? »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Das ist ___ Auto. » (neutre, indéfini)",
+              "correctAnswers": [1],
               "explanation": "Auto neutre : ein Auto.",
+              "id": "q4",
               "options": ["eine", "ein", "der", "die"],
-              "correctAnswers": [1]
+              "question": "« Das ist ___ Auto. » (neutre, indéfini)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase complète : « Ich ___ und du ___. » (sein)",
+              "correctAnswers": [0],
               "explanation": "Ich bin, du bist.",
+              "id": "q5",
               "options": [
                 "bin / bist",
                 "bist / bin",
                 "ist / sind",
                 "bin / bin"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complète : « Ich ___ und du ___. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Heute ___ es schön. » (sein, il)",
+              "correctAnswers": [0],
               "explanation": "Es ist — verbe en 2e position après Heute.",
+              "id": "q6",
               "options": ["ist", "bin", "bist", "sind"],
-              "correctAnswers": [0]
+              "question": "« Heute ___ es schön. » (sein, il)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ___ du müde? »",
+              "correctAnswers": [1],
               "explanation": "Bist du müde?",
+              "id": "q7",
               "options": ["Bin", "Bist", "Ist", "Sind"],
-              "correctAnswers": [1]
+              "question": "« ___ du müde? »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Réponse : « Nein, ich ___ nicht müde. »",
+              "correctAnswers": [1],
               "explanation": "Ich bin nicht müde.",
+              "id": "q8",
               "options": ["bist", "bin", "ist", "bin nicht"],
-              "correctAnswers": [1]
+              "question": "Réponse : « Nein, ich ___ nicht müde. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ich ___ in der Klasse 5. » (sein)",
+              "correctAnswers": [1],
               "explanation": "Ich bin in der Klasse…",
+              "id": "q9",
               "options": ["bist", "bin", "ist", "habe"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ in der Klasse 5. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sens de « Und du? »",
+              "correctAnswers": [1],
               "explanation": "Et toi ? — pour relancer après une réponse.",
+              "id": "q10",
               "options": ["Et moi ?", "Et toi ?", "Et lui ?", "Et nous ?"],
-              "correctAnswers": [1]
+              "question": "Sens de « Und du? »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases avec verbe conjugué correct pour « wir » :",
+              "correctAnswers": [0, 2],
               "explanation": "Wir sind / wir spielen sont corrects.",
+              "id": "q1",
               "options": [
                 "Wir sind hier.",
                 "Wir ist hier.",
                 "Wir spielen Fußball.",
                 "Wir spielt Fußball."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Phrases avec verbe conjugué correct pour « wir » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Er ___ mein Vater. »",
+              "correctAnswers": [2],
               "explanation": "Er ist.",
+              "id": "q2",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Er ___ mein Vater. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« ___ sprecht ihr? » (parler)",
+              "correctAnswers": [0],
               "explanation": "Sprecht ihr? — question avec verbe en tête.",
+              "id": "q3",
               "options": ["Sprecht", "Spreche", "Sprechen", "Sprichst"],
-              "correctAnswers": [0]
+              "question": "« ___ sprecht ihr? » (parler)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ich ___ aus Paris. » (kommen)",
+              "correctAnswers": [1],
               "explanation": "Ich komme.",
+              "id": "q4",
               "options": ["kommst", "komme", "kommt", "kommen"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ aus Paris. » (kommen)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Mauvaise phrase :",
+              "correctAnswers": [1],
               "explanation": "Avec du on ne dit pas du bin.",
+              "id": "q5",
               "options": [
                 "Du bist nett.",
                 "Du bin nett.",
                 "Du bist hier.",
                 "Bist du nett?"
               ],
-              "correctAnswers": [1]
+              "question": "Mauvaise phrase :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Jetzt ___ ich zu Hause. » (sein)",
+              "correctAnswers": [1],
               "explanation": "Jetzt bin ich — V2.",
+              "id": "q6",
               "options": ["ich bin", "bin ich", "bist ich", "ich bist"],
-              "correctAnswers": [1]
+              "question": "« Jetzt ___ ich zu Hause. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ___ ist dein Name? »",
+              "correctAnswers": [0],
               "explanation": "Wie ist dein Name?",
+              "id": "q7",
               "options": ["Wie", "Was", "Wo", "Wer"],
-              "correctAnswers": [0]
+              "question": "« ___ ist dein Name? »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ich ___ gern Schokolade. » (mögen → mag)",
+              "correctAnswers": [0],
               "explanation": "Ich mag.",
+              "id": "q8",
               "options": ["mag", "magst", "mögt", "mögen"],
-              "correctAnswers": [0]
+              "question": "« Ich ___ gern Schokolade. » (mögen → mag)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Traduction : « Nous sommes en classe. »",
+              "correctAnswers": [1],
               "explanation": "Wir sind in der Klasse.",
+              "id": "q9",
               "options": [
                 "Ihr seid in der Klasse.",
                 "Wir sind in der Klasse.",
                 "Wir bin in der Klasse.",
                 "Sie sind in der Klasse."
               ],
-              "correctAnswers": [1]
+              "question": "Traduction : « Nous sommes en classe. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Das ___ gut. » (sein)",
+              "correctAnswers": [2],
               "explanation": "Das ist gut.",
+              "id": "q10",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Das ___ gut. » (sein)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réponses à « Ich bin Lea. » possibles :",
+              "correctAnswers": [0, 2],
               "explanation": "On peut répondre Hallo Lea! ou Ich bin Tom.",
+              "id": "q1",
               "options": [
                 "Hallo, Lea!",
                 "Du bist Lea.",
                 "Ich bin Tom.",
                 "Ich bist Tom."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Réponses à « Ich bin Lea. » possibles :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ___ du Deutsch? » (sprechen)",
+              "correctAnswers": [0],
               "explanation": "Sprichst du Deutsch?",
+              "id": "q2",
               "options": ["Sprichst", "Spreche", "Spricht", "Sprechen"],
-              "correctAnswers": [0]
+              "question": "« ___ du Deutsch? » (sprechen)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ich ___ kein Fleisch. » (essen)",
+              "correctAnswers": [0],
               "explanation": "Ich esse.",
+              "id": "q3",
               "options": ["esse", "isst", "esst", "isst du"],
-              "correctAnswers": [0]
+              "question": "« Ich ___ kein Fleisch. » (essen)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase : « In Deutschland ___ ich. » (wohnen)",
+              "correctAnswers": [1],
               "explanation": "In Deutschland wohne ich — V2.",
+              "id": "q4",
               "options": ["ich wohne", "wohne ich", "wohnst ich", "ich wohnst"],
-              "correctAnswers": [1]
+              "question": "Phrase : « In Deutschland ___ ich. » (wohnen)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Du ___ sehr freundlich. » (sein)",
+              "correctAnswers": [1],
               "explanation": "Du bist.",
+              "id": "q5",
               "options": ["bin", "bist", "ist", "seid"],
-              "correctAnswers": [1]
+              "question": "« Du ___ sehr freundlich. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ___ ihr aus der Schweiz? » (kommen)",
+              "correctAnswers": [0],
               "explanation": "Kommt ihr…?",
+              "id": "q6",
               "options": ["Kommt", "Kommst", "Komme", "Kommen"],
-              "correctAnswers": [0]
+              "question": "« ___ ihr aus der Schweiz? » (kommen)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Es ___ kalt heute. » (sein)",
+              "correctAnswers": [2],
               "explanation": "Es ist kalt.",
+              "id": "q7",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Es ___ kalt heute. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ich ___ Tom und ___ Schüler. »",
+              "correctAnswers": [0],
               "explanation": "Ich heiße Tom ; ich bin Schüler.",
+              "id": "q8",
               "options": [
                 "heiße / bin",
                 "heißt / bist",
                 "heisse / ist",
                 "heiße / bist"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich ___ Tom und ___ Schüler. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Où est le verbe en « Vielleicht komme ich. » ?",
+              "correctAnswers": [1],
               "explanation": "Vielleicht en 1re position, komme en 2e.",
+              "id": "q9",
               "options": [
                 "position 1",
                 "position 2",
                 "fin de phrase",
                 "absent"
               ],
-              "correctAnswers": [1]
+              "question": "Où est le verbe en « Vielleicht komme ich. » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Gute Nacht! Ich ___ schlafen. » (gehen → gehe)",
+              "correctAnswers": [1],
               "explanation": "Ich gehe schlafen.",
+              "id": "q10",
               "options": ["gehst", "gehe", "geht", "gehen"],
-              "correctAnswers": [1]
+              "question": "« Gute Nacht! Ich ___ schlafen. » (gehen → gehe)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases avec « es ist » ou équivalent correct :",
+              "correctAnswers": [0, 2],
               "explanation": "Es ist… est la forme standard pour « c'est ».",
+              "id": "q1",
               "options": [
                 "Es ist warm.",
                 "Es warm ist.",
                 "Es ist spät.",
                 "Es ist spät ist."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases avec « es ist » ou équivalent correct :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« ___ bist du? » (nationalité, sein)",
+              "correctAnswers": [0],
               "explanation": "On peut demander Woher kommst du? ; pour « qui es-tu » c'est Wer bist du? — ici « Wer bist du? »",
+              "id": "q2",
               "options": ["Wer", "Wo", "Was", "Wie"],
-              "correctAnswers": [0]
+              "question": "« ___ bist du? » (nationalité, sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ich ___ nicht aus Berlin. » (kommen)",
+              "correctAnswers": [1],
               "explanation": "Ich komme nicht…",
+              "id": "q3",
               "options": ["kommst", "komme", "kommt", "kommen"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ nicht aus Berlin. » (kommen)",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Am Montag ___ wir Sport. » (haben → haben)",
+              "correctAnswers": [1],
               "explanation": "Am Montag haben wir — V2.",
+              "id": "q4",
               "options": ["wir haben", "haben wir", "habt wir", "wir habt"],
-              "correctAnswers": [1]
+              "question": "« Am Montag ___ wir Sport. » (haben → haben)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ___ du hungrig? » (sein)",
+              "correctAnswers": [1],
               "explanation": "Bist du hungrig?",
+              "id": "q5",
               "options": ["Bin", "Bist", "Ist", "Hast"],
-              "correctAnswers": [1]
+              "question": "« ___ du hungrig? » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Sie ___ Lehrer. » (formel, sein)",
+              "correctAnswers": [2],
               "explanation": "Sie (vous) sind — mais Lehrer singulier souvent avec ist si Sie = she ; ici « Sie ist Lehrerin » pour elle. Question : Sie (she) ist Lehrerin.",
+              "id": "q6",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [2]
+              "question": "« Sie ___ Lehrer. » (formel, sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase la plus simple correcte :",
+              "correctAnswers": [3],
               "explanation": "Ich bin hier. — sujet + verbe + complément.",
+              "id": "q7",
               "options": [
                 "Hier bin ich auch.",
                 "Ich hier bin.",
                 "Bin ich hier.",
                 "Ich bin hier."
               ],
-              "correctAnswers": [3]
+              "question": "Phrase la plus simple correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Wir ___ keine Zeit. » (haben)",
+              "correctAnswers": [3],
               "explanation": "Wir haben.",
+              "id": "q8",
               "options": ["habe", "hast", "hat", "haben"],
-              "correctAnswers": [3]
+              "question": "« Wir ___ keine Zeit. » (haben)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ___ heißt du? »",
+              "correctAnswers": [0],
               "explanation": "Wie heißt du?",
+              "id": "q9",
               "options": ["Wie", "Was", "Wo", "Warum"],
-              "correctAnswers": [0]
+              "question": "« ___ heißt du? »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ich ___ du auch. » (aimer → mag)",
+              "correctAnswers": [0],
               "explanation": "Ich mag dich auch. — ici « Ich mag dich auch » ; option « mag » avec « dich » implicite : Ich mag dich auch — closest: Ich mag … For quiz « Ich ___ dich auch » — use mag",
+              "id": "q10",
               "options": ["mag", "magst", "mögen", "mögt"],
-              "correctAnswers": [0]
+              "question": "« Ich ___ du auch. » (aimer → mag)",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux affirmations vraies sur les phrases allemandes simples :",
+              "correctAnswers": [0, 2],
               "explanation": "Le verbe est en 2e position et ich/du utilisent bin/bist avec sein.",
+              "id": "q1",
               "options": [
                 "Le verbe est souvent en 2e position.",
                 "Le verbe est toujours en dernière position.",
                 "Ich bin et du bist sont corrects.",
                 "Ich bist est correct."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux affirmations vraies sur les phrases allemandes simples :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Récap : « je suis » =",
+              "correctAnswers": [1],
               "explanation": "Ich bin.",
+              "id": "q2",
               "options": ["du bist", "ich bin", "er ist", "wir sind"],
-              "correctAnswers": [1]
+              "question": "Récap : « je suis » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Récap : « tu es » =",
+              "correctAnswers": [1],
               "explanation": "Du bist.",
+              "id": "q3",
               "options": ["ich bin", "du bist", "du bin", "ihr seid"],
-              "correctAnswers": [1]
+              "question": "Récap : « tu es » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Exemple V2 :",
+              "correctAnswers": [1],
               "explanation": "Heute fahre ich — adverbe + verbe + sujet.",
+              "id": "q4",
               "options": [
                 "Heute ich fahre.",
                 "Heute fahre ich.",
                 "Ich fahre heute.",
                 "Fahre ich heute."
               ],
-              "correctAnswers": [1]
+              "question": "Exemple V2 :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ich ___ Emma. Und du? » (sein)",
+              "correctAnswers": [1],
               "explanation": "Ich bin Emma.",
+              "id": "q5",
               "options": ["bist", "bin", "ist", "sind"],
-              "correctAnswers": [1]
+              "question": "« Ich ___ Emma. Und du? » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ___ du aus Paris? » (kommen)",
+              "correctAnswers": [1],
               "explanation": "Kommst du aus Paris?",
+              "id": "q6",
               "options": ["Komme", "Kommst", "Kommt", "Kommen"],
-              "correctAnswers": [1]
+              "question": "« ___ du aus Paris? » (kommen)",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase complète correcte :",
+              "correctAnswers": [2],
               "explanation": "Das ist meine Schwester — ist en 2e position.",
+              "id": "q7",
               "options": [
                 "Das meine Schwester ist.",
                 "Ist das meine Schwester.",
                 "Das ist meine Schwester.",
                 "Meine Schwester das ist."
               ],
-              "correctAnswers": [2]
+              "question": "Phrase complète correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Wir ___ glücklich. » (sein)",
+              "correctAnswers": [3],
               "explanation": "Wir sind glücklich.",
+              "id": "q8",
               "options": ["bin", "bist", "ist", "sind"],
-              "correctAnswers": [3]
+              "question": "« Wir ___ glücklich. » (sein)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour dire « Je m'appelle… » on utilise surtout :",
+              "correctAnswers": [0],
               "explanation": "Ich heiße… ou Ich bin… selon le contexte ; heiße est le verbe « s'appeler ».",
+              "id": "q9",
               "options": ["Ich heiße", "Ich heißt", "Du heiße", "Ich heißen"],
-              "correctAnswers": [0]
+              "question": "Pour dire « Je m'appelle… » on utilise surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bonne habitude pour construire une phrase :",
+              "correctAnswers": [1],
               "explanation": "On place le verbe conjugué en deuxième position dans la phrase affirmative simple.",
+              "id": "q10",
               "options": [
                 "mettre le verbe n'importe où",
                 "verbe en 2e position",
                 "toujours omettre le sujet",
                 "mettre l'article à la fin"
               ],
-              "correctAnswers": [1]
+              "question": "Bonne habitude pour construire une phrase :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Phrases simples"
     }
-  ]
+  ],
+  "year": "5e"
 }

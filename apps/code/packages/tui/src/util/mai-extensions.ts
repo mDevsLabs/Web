@@ -173,10 +173,15 @@ export function createMaiExtensionsClient(client: {
       headers.set("content-type", "application/json")
     }
 
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 15_000)
+    const onAbort = () => controller.abort()
+    init?.signal?.addEventListener("abort", onAbort, { once: true })
     try {
       const response = await fetch(`${base}${path}`, {
         ...init,
         headers,
+        signal: controller.signal,
       })
       const raw = (await response.json().catch(() => ({}))) as T & JsonErrorBody
       const unauthenticated = response.status === 401 || raw.authenticated === false || raw.requiresRelogin === true
@@ -199,6 +204,9 @@ export function createMaiExtensionsClient(client: {
         unauthenticated: false,
         message: error instanceof Error ? error.message : "Erreur réseau locale.",
       }
+    } finally {
+      clearTimeout(timer)
+      init?.signal?.removeEventListener("abort", onAbort)
     }
   }
 

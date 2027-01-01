@@ -14,7 +14,7 @@ import { errorMessage } from "../../util/error"
 export default Runtime.handler(
   Commands.commands.uninstall,
   Effect.fn("cli.uninstall")(function* (input) {
-    intro("Désinstaller mAI Code")
+    intro("Désinstaller mAICLI")
     const fs = yield* FileSystem.FileSystem
     const global = yield* Global.Service
     const updater = yield* Updater.Service
@@ -29,7 +29,7 @@ export default Runtime.handler(
     const shell = method === "curl" ? yield* shellConfigs(global.home) : []
 
     log.info(`Méthode d’installation : ${method ?? "inconnue"}`)
-    log.message("Les fichiers globaux suivants seront supprimés (partagés entre les versions et canaux mAI Code) :")
+    log.message("Les fichiers globaux suivants seront supprimés (partagés entre les versions et canaux mAICLI) :")
     if (yield* fs.exists(global.cache)) log.info(`  Cache : ${global.cache}`)
     services.forEach((name) =>
       log.info(`  Arrêter le service en arrière-plan et les terminaux persistants : ${path.join(global.state, name)}`),
@@ -52,7 +52,7 @@ export default Runtime.handler(
         "Utilisez --force pour désinstaller sans terminal interactif, ou --dry-run pour prévisualiser.",
       )
       const accepted = yield* prompt(() =>
-        confirm({ message: "Voulez-vous vraiment désinstaller mAI Code ?", initialValue: false }),
+        confirm({ message: "Voulez-vous vraiment désinstaller mAICLI ?", initialValue: false }),
       )
       if (!accepted) {
         outro("Annulé")

@@ -96,7 +96,7 @@ export const STATUS_CONFIG: Record<
     label: "Résolu",
   },
   waiting_user: {
-    bg: "bg-purple-50 text-purple-700 border-purple-200",
+    bg: "bg-zinc-50 text-zinc-800 border-zinc-200",
     icon: AlertCircle,
     label: "En attente",
   },

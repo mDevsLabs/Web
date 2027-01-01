@@ -18,6 +18,13 @@ import { listUserPlugins, readUserOauthResource } from "./user-plugin-store";
  */
 
 const inputSchema = z.object({
+  account: z
+    .string()
+    .max(64)
+    .optional()
+    .describe(
+      "Nom personnalisé, e-mail ou identifiant du compte connecté à utiliser. Omis : compte principal."
+    ),
   path: z.string().min(1).max(300),
   pluginId: z.string().uuid(),
   query: z.record(z.string(), z.string().max(200)).optional(),
@@ -42,8 +49,14 @@ export async function customPluginChatTools(userId: string) {
     tools: {
       readCustomPlugin: tool({
         description: customPluginChatDescription(labels),
-        execute: async ({ path, pluginId, query }) =>
-          readUserOauthResource({ path, pluginId, query, userId }),
+        execute: async ({ account, path, pluginId, query }) =>
+          readUserOauthResource({
+            accountRef: account,
+            path,
+            pluginId,
+            query,
+            userId,
+          }),
         inputSchema,
       }),
     },
@@ -66,6 +79,7 @@ export async function listCustomPluginAgentTools(userId: string) {
     description: customPluginAgentDescription(labels),
     execute: async (input) => {
       const output = await readUserOauthResource({
+        accountRef: input.account,
         path: input.path,
         pluginId: input.pluginId,
         query: input.query,

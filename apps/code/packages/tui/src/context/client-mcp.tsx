@@ -30,16 +30,16 @@ export function ClientMcp() {
     const result = await terminalFor(calledBy)
     if (typeof result !== "string") return result
     terminals.write(result, new TextEncoder().encode(text))
-    return { content: [{ type: "text" as const, text: `Wrote to terminal ${result}` }] }
+    return { content: [{ type: "text" as const, text: `Écrit dans le terminal ${result}` }] }
   }
 
   // Resolves the terminal open_terminal shows (selected, else newest, else a new one), or a tool failure.
   const terminalFor = async (calledBy: string | undefined) => {
-    if (!calledBy) return failure("Unknown session")
+    if (!calledBy) return failure("Session inconnue")
     if (!data.session.get(calledBy)) await data.session.sync(calledBy).catch(() => undefined)
-    if (!data.session.get(calledBy)) return failure("Unknown session")
+    if (!data.session.get(calledBy)) return failure("Session inconnue")
     await terminals.checked()
-    if (!terminals.available()) return failure("This server does not support terminals")
+    if (!terminals.available()) return failure("Ce serveur ne prend pas en charge les terminaux")
     const root = data.session.root(calledBy)
     const routed = route.data.type === "session" ? route.data.sessionID : undefined
     // Terminal panes render for the routed session; tabs hold root sessions, which become routed when selected.
@@ -49,7 +49,7 @@ export function ClientMcp() {
         : tabs.enabled() && tabs.tabs().some((tab) => tab.sessionID === root)
           ? root
           : undefined
-    if (!target) return failure("session not open in this TUI")
+    if (!target) return failure("session non ouverte dans cette TUI")
     if (!data.session.get(target)) await data.session.sync(target).catch(() => undefined)
     await terminals.refresh(target)
     // The agent opened it, so don't move the user's keyboard focus into a live shell.
@@ -81,18 +81,21 @@ export function ClientMcp() {
                 {
                   name: "open_terminal",
                   description:
-                    "Open a terminal for the current session in the user's TUI, without taking keyboard focus.",
+                    "Ouvrir un terminal pour la session en cours dans la TUI de l'utilisateur, sans prendre le focus clavier.",
                   inputSchema: { type: "object" },
                   handler: (_args, ctx) => openTerminal(ctx.sessionID),
                 },
                 {
                   name: "write_terminal",
                   description:
-                    "Type text into the current session's terminal in the user's TUI, opening one first if needed. Text is sent as-is; include a trailing newline to run a command.",
+                    "Écrire du texte dans le terminal de la session en cours dans la TUI de l'utilisateur, en en ouvrant un d'abord si nécessaire. Le texte est envoyé tel quel ; ajoutez un retour à la ligne final pour exécuter une commande.",
                   inputSchema: {
                     type: "object",
                     properties: {
-                      text: { type: "string", description: 'Text to send to the terminal, e.g. "ls\\n" to run ls.' },
+                      text: {
+                        type: "string",
+                        description: 'Texte à envoyer au terminal, par ex. "ls\\n" pour exécuter ls.',
+                      },
                     },
                     required: ["text"],
                   },

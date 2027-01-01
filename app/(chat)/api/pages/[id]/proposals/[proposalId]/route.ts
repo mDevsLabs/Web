@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { hashContent } from "@/lib/artifacts/hash";
 import { applyDocumentPatch, documentPatchSchema } from "@/lib/artifacts/patch";
@@ -42,7 +43,17 @@ export async function POST(request: Request, { params }: Params) {
         message: "Proposition introuvable.",
       });
     }
-    const body = actionSchema.parse(await request.json().catch(() => ({})));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = actionSchema.parse(bodyResult.data);
     if (body.action === "reject") {
       await resolvePageProposal({ id: proposal.id, status: "rejected" });
       return Response.json({ status: "rejected" });

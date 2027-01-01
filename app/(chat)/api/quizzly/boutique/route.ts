@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { origineConfiance } from "@/lib/quizzly/http";
@@ -58,7 +59,17 @@ export async function POST(request: Request) {
   if (!session) {
     return errorResponse("auth_required");
   }
-  const body = await request.json().catch(() => null);
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.SIMPLE_ACTION,
+    {
+      fallbackOnInvalidJson: null,
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data;
   const parsed = corpsSchema.safeParse(body);
   if (!parsed.success) {
     return errorResponse("invalid_request", {

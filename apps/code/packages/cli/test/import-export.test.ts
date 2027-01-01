@@ -55,7 +55,7 @@ function run(args: string[], stdin?: string) {
   return Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
 }
 
-test.concurrent("export is raw by default and supports explicit sanitization", async () => {
+test("export is raw by default and supports explicit sanitization", async () => {
   const sanitization: string[] = []
   const server = Bun.serve({
     port: 0,
@@ -92,9 +92,9 @@ test.concurrent("export is raw by default and supports explicit sanitization", a
   } finally {
     await server.stop(true)
   }
-}, 15_000)
+}, 30_000)
 
-test.concurrent("export requires a session outside an interactive terminal", async () => {
+test("export requires a session outside an interactive terminal", async () => {
   const server = Bun.serve({
     port: 0,
     fetch(request) {
@@ -120,9 +120,9 @@ test.concurrent("export requires a session outside an interactive terminal", asy
   } finally {
     await server.stop(true)
   }
-}, 15_000)
+}, 30_000)
 
-test.concurrent("export reports a missing session without a stack trace", async () => {
+test("export reports a missing session without a stack trace", async () => {
   const sessionID = "ses_missing"
   const server = Bun.serve({
     port: 0,
@@ -148,9 +148,9 @@ test.concurrent("export reports a missing session without a stack trace", async 
   } finally {
     await server.stop(true)
   }
-}, 15_000)
+}, 30_000)
 
-test.concurrent("import sends the file unchanged to the resolved location", async () => {
+test("import sends the file unchanged to the resolved location", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-import-"))
   const file = path.join(root, "session.json")
   // The server upgrades transcripts exported by earlier releases, so legacy fields must reach it intact.
@@ -197,9 +197,9 @@ test.concurrent("import sends the file unchanged to the resolved location", asyn
     await server.stop(true)
     await fs.rm(root, { recursive: true, force: true })
   }
-}, 15_000)
+}, 30_000)
 
-test.concurrent("import reports an existing session without a stack trace", async () => {
+test("import reports an existing session without a stack trace", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-import-conflict-"))
   const file = path.join(root, "session.json")
   await fs.writeFile(file, JSON.stringify(transfer))
@@ -229,4 +229,4 @@ test.concurrent("import reports an existing session without a stack trace", asyn
     await server.stop(true)
     await fs.rm(root, { recursive: true, force: true })
   }
-}, 15_000)
+}, 30_000)

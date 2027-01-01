@@ -46,7 +46,7 @@ describe("@mdevs/cli wrapper & pack-npm", () => {
   })
 
   test("resolveLaunchTarget priorise MAI_CODE_BIN_PATH puis bin/.mai puis le fallback Bun", () => {
-    const pkgDir = "/fake/cli"
+    const pkgDir = path.resolve("/fake/cli")
     const binDir = path.join(pkgDir, "bin")
     const cachedExe = process.platform === "win32" ? path.join(binDir, ".mai.exe") : path.join(binDir, ".mai")
 

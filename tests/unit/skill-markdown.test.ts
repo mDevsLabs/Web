@@ -22,7 +22,7 @@ tools:
   - searchOpenAlexWorks
   - createDocument
 pluginIds:
-  - openalex
+  - recherche-scientifique
 mcpServerNames: []
 ---
 # Instructions
@@ -53,10 +53,10 @@ function manifestWith(
 describe("Templates Skills statiques", () => {
   it("ajoute les quatre starters publics avec leurs dépendances explicites", () => {
     const expected = [
-      ["academic-synthesis", ["openalex"], []],
-      ["european-statistics", ["eurostat"], []],
-      ["release-preparation", ["gitlab-public"], ["GitLab", "Sentry"]],
-      ["knowledge-curation", ["wikidata"], ["Airtable"]],
+      ["academic-synthesis", ["recherche-scientifique"], []],
+      ["european-statistics", ["statistiques"], []],
+      ["release-preparation", ["dev-opensource"], ["GitLab", "Sentry"]],
+      ["knowledge-curation", ["wikimedia"], ["Airtable"]],
     ] as const;
 
     for (const [id, pluginIds, mcpServerNames] of expected) {
@@ -115,7 +115,7 @@ describe("Templates Skills statiques", () => {
 
     const freePlugin = validateSkillTemplateManifest(
       manifestWith({
-        pluginIds: ["openalex"],
+        pluginIds: ["recherche-scientifique"],
         tools: ["searchOpenAlexWorks"],
       })
     );
@@ -131,7 +131,7 @@ describe("Convertisseur SKILL.md local", () => {
     expect(manifest.instructions).toContain("# Instructions");
     expect(manifest.instructions).toContain("limites");
     expect(manifest.tools).toEqual(["searchOpenAlexWorks", "createDocument"]);
-    expect(manifest.pluginIds).toEqual(["openalex"]);
+    expect(manifest.pluginIds).toEqual(["recherche-scientifique"]);
     expect(manifest.mcpServerNames).toEqual([]);
   });
 

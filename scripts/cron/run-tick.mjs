@@ -26,6 +26,8 @@ import { masquer } from "../../lib/cron/log-mask.ts";
 
 const TICKS = {
   agent: { budgetMs: 285_000, method: "POST", path: "/api/cron/agent" },
+  hourly: { budgetMs: 295_000, method: "POST", path: "/api/cron/hourly" },
+  may: { budgetMs: 120_000, method: "POST", path: "/api/cron/may" },
   notifications: {
     budgetMs: 120_000,
     method: "POST",

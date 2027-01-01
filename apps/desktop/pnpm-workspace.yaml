@@ -1,7 +1,0 @@
-useNodeVersion: 24.22.3
-
-# Ces dépendances compilent les exécutables locaux du terminal.
-onlyBuiltDependencies:
-  - electron
-  - esbuild
-  - node-pty

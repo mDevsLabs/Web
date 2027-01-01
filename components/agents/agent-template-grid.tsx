@@ -41,16 +41,16 @@ export function AgentTemplateGrid({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Barre de recherche et filtres dédiés aux types de bots */}
+      {/* Barre de recherche et filtres dédiés aux types de modèles d'agents */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
           <div className="relative w-full sm:w-72">
             <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 z-10 -translate-y-1/2 size-3.5 text-muted-foreground" />
             <Input
-              aria-label="Rechercher un type de bot"
+              aria-label="Rechercher un type de modèle d'agent"
               className="h-8 pl-8 text-xs bg-muted/40"
               onChange={(e) => onTemplateQueryChange(e.target.value)}
-              placeholder="Rechercher un type de bot..."
+              placeholder="Rechercher un type de modèle d'agent..."
               value={templateQuery}
             />
           </div>

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { resolveTranscriptionModelForTier } from "@/lib/ai/catalog/media-models-pure";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
@@ -13,7 +14,9 @@ import {
   requireAuthenticatedTier,
 } from "@/lib/auth/plan-guard";
 import {
+  releaseDailyTranscriptionQuota,
   releaseWeeklySpeechQuota,
+  reserveDailyTranscriptionQuota,
   reserveWeeklySpeechQuota,
 } from "@/lib/db/queries/generations";
 import {
@@ -72,7 +75,7 @@ export async function POST(request: Request) {
   const formData = multipart.formData;
   if (String(formData.get("isGhostMode") ?? "") === "true") {
     return errorResponse("access_denied", {
-      message: "La transcription serveur est désactivée en mode fantôme.",
+      message: "La transcription audio est désactivée en mode fantôme.",
       status: 403,
     });
   }
@@ -115,7 +118,26 @@ export async function POST(request: Request) {
     });
   }
 
-  // Comptabilisation AVANT tout appel fournisseur (quota audio hebdomadaire).
+  // Comptabilisation AVANT tout appel fournisseur : cumul journalier en
+  // secondes (BUG-08, jour UTC) + quota audio hebdomadaire.
+  const userKeys = [user.id, user.email, user.username];
+  const dailyReservation = await reserveDailyTranscriptionQuota({
+    dailyLimitMinutes: maxMinutes,
+    seconds: validation.durationSeconds,
+    userId,
+    userKeys,
+  });
+  if (!dailyReservation.ok) {
+    return errorResponse("quota_exceeded", {
+      details: {
+        limitSeconds: dailyReservation.limitSeconds,
+        usedSeconds: dailyReservation.usedSeconds,
+      },
+      message: `Votre quota journalier de transcription (${maxMinutes} min/jour) est épuisé. Réinitialisation à minuit UTC.`,
+      status: 429,
+    });
+  }
+
   const estimatedTokens = estimateTranscriptionSpeechTokens(
     validation.durationSeconds
   );
@@ -123,11 +145,19 @@ export async function POST(request: Request) {
   const reservation = await reserveWeeklySpeechQuota({
     tokens: estimatedTokens,
     userId,
-    userKeys: [user.id, user.email, user.username],
+    userKeys,
     weeklyLimit: speechLimit,
   });
 
   if (!reservation.ok) {
+    await releaseDailyTranscriptionQuota({
+      seconds: validation.durationSeconds,
+      usageDate: dailyReservation.usageDate,
+      userId,
+      userKeys,
+    }).catch((err) => {
+      console.error("Erreur libération quota transcription journalier:", err);
+    });
     return errorResponse("quota_exceeded", {
       message:
         "Votre quota audio hebdomadaire est épuisé pour la transcription.",
@@ -135,21 +165,39 @@ export async function POST(request: Request) {
     });
   }
 
+  const configuredVoiceStt = requestedModel
+    ? null
+    : await getInternalModelId("voice_stt").catch(() => null);
+  const sttModelId = configuredVoiceStt || resolvedModel.id;
+
   const result = await transcribeAudioWithOpenRouter({
     bytes,
     estimatedDurationSeconds: validation.durationSeconds,
     format: validation.format,
     language: rawLang,
-    modelId: resolvedModel.id,
+    modelId: sttModelId,
     userId,
   });
 
   if (!result.ok) {
-    await releaseWeeklySpeechQuota({
-      tokens: estimatedTokens,
-      userId,
-      weekStart: reservation.weekStart,
-    }).catch(() => undefined);
+    await Promise.all([
+      releaseWeeklySpeechQuota({
+        tokens: estimatedTokens,
+        userId,
+        userKeys,
+        weekStart: reservation.weekStart,
+      }).catch((err) => {
+        console.error("Erreur libération quota audio hebdo:", err);
+      }),
+      releaseDailyTranscriptionQuota({
+        seconds: validation.durationSeconds,
+        usageDate: dailyReservation.usageDate,
+        userId,
+        userKeys,
+      }).catch((err) => {
+        console.error("Erreur libération quota transcription journalier:", err);
+      }),
+    ]);
     return errorResponse(
       result.status === 503 ? "service_unavailable" : "upstream_error",
       {
@@ -162,7 +210,7 @@ export async function POST(request: Request) {
   return NextResponse.json(
     {
       ...result.result,
-      model: resolvedModel.id,
+      model: sttModelId,
     },
     { headers: { "Cache-Control": "no-store" } }
   );

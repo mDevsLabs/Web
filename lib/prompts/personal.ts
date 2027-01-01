@@ -33,7 +33,7 @@ export function composePersonalInstructions(
   blocks: readonly PersonalBlock[]
 ): string | null {
   const present = blocks.filter(
-    (block) => block.body !== null && block.body.trim().length > 0
+    (block) => typeof block.body === "string" && block.body.trim().length > 0
   );
   if (present.length === 0) {
     return null;

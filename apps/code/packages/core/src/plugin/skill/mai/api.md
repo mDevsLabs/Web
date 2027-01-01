@@ -1,10 +1,12 @@
-# mAI Code HTTP API
+# API HTTP de mAICLI
 
-Call any endpoint below from Code Mode with `fetch("mai-code:///api/...")`. Each group's file lists its parameters, bodies and responses.
+Appelez n'importe quel point de terminaison ci-dessous depuis le Code Mode avec `fetch("mai-code:///api/...")`. Le fichier de chaque groupe liste ses paramètres, ses corps et ses réponses.
 
-- `current` in place of a session ID names the calling session, as in `mai-code:///api/session/current`.
-- Requests use the session's directory unless the `location[directory]` query or `x-mai-directory` header sets one.
-- Failed requests return a non-2xx status with `{ _tag, message }`.
+- Utilisez la variable globale `sessionID` pour l'identifiant de la session appelante dans les chemins et les corps de requête.
+- Les requêtes utilisent le répertoire de la session sauf si la requête `location[directory]` ou l'en-tête `x-mai-directory` en définit un autre.
+- Les requêtes échouées renvoient un statut hors 2xx avec `{ _tag, message }`.
+- `mai-code:///` pointe vers le serveur courant et est déjà authentifié : les requêtes n'ont besoin ni d'hôte, ni de port, ni d'en-tête `Authorization`.
+- `mai-code:///` n'expose que ce sous-ensemble sélectionné de l'API (utilisez les outils intégrés pour le reste), et les corps de requête en chaîne utilisent par défaut `Content-Type: application/json`.
 
 ## api/agent.md
 
@@ -13,22 +15,23 @@ Call any endpoint below from Code Mode with `fetch("mai-code:///api/...")`. Each
 
 ## api/automation.md
 
-- GET /api/experimental/automation (experimental): List automations
-- POST /api/experimental/automation (experimental): Create automation
-- GET /api/experimental/automation/{automationID} (experimental): Get automation
-- DELETE /api/experimental/automation/{automationID} (experimental): Delete automation
-- POST /api/experimental/automation/{automationID}/pause (experimental): Pause automation
-- POST /api/experimental/automation/{automationID}/resume (experimental): Resume automation
-- POST /api/experimental/automation/{automationID}/run (experimental): Run automation now
+- GET /api/experimental/automation (expérimental): List automations
+- POST /api/experimental/automation (expérimental): Create automation
+- GET /api/experimental/automation/{automationID} (expérimental): Get automation
+- PATCH /api/experimental/automation/{automationID} (expérimental): Update automation
+- DELETE /api/experimental/automation/{automationID} (expérimental): Delete automation
+- POST /api/experimental/automation/{automationID}/pause (expérimental): Pause automation
+- POST /api/experimental/automation/{automationID}/resume (expérimental): Resume automation
+- POST /api/experimental/automation/{automationID}/run (expérimental): Run automation now
 
 ## api/blob.md
 
-- GET /api/experimental/blob (experimental): List blobs
-- POST /api/experimental/blob (experimental): Create blob
-- GET /api/experimental/blob/{blobID} (experimental): Get blob
-- PATCH /api/experimental/blob/{blobID} (experimental): Update blob
-- DELETE /api/experimental/blob/{blobID} (experimental): Delete blob
-- GET /api/experimental/blob/{blobID}/content (experimental): Read blob content
+- GET /api/experimental/blob (expérimental): List blobs
+- POST /api/experimental/blob (expérimental): Create blob
+- GET /api/experimental/blob/{blobID} (expérimental): Get blob
+- PATCH /api/experimental/blob/{blobID} (expérimental): Update blob
+- DELETE /api/experimental/blob/{blobID} (expérimental): Delete blob
+- GET /api/experimental/blob/{blobID}/content (expérimental): Read blob content
 
 ## api/command.md
 
@@ -38,22 +41,51 @@ Call any endpoint below from Code Mode with `fetch("mai-code:///api/...")`. Each
 
 - GET /api/form: List pending forms
 
-## api/generate.md
+## api/generate/decisions.md
 
-- POST /api/experimental/generate/text (experimental): Generate text
-- POST /api/experimental/generate/image (experimental): Generate images
-- POST /api/experimental/generate/video (experimental): Create a video generation
-- GET /api/experimental/generate/video/{id} (experimental): Read a video generation
-- POST /api/experimental/generate/decisions (experimental): Generate decisions
+- POST /api/experimental/generate/decisions (expérimental): Generate decisions
+
+## api/generate/image.md
+
+- POST /api/experimental/generate/image (expérimental): Generate images
+
+## api/generate/speech.md
+
+- POST /api/experimental/generate/speech (expérimental): Generate speech
+
+## api/generate/text.md
+
+- POST /api/experimental/generate/text (expérimental): Generate text
+
+## api/generate/transcription.md
+
+- POST /api/experimental/generate/transcription (expérimental): Transcribe audio
+
+## api/generate/video.md
+
+- POST /api/experimental/generate/video (expérimental): Create a video generation
+- GET /api/experimental/generate/video/{id} (expérimental): Read a video generation
 
 ## api/info.md
 
 - GET /api/info: Get server info
 
+## api/job.md
+
+- GET /api/experimental/job (expérimental): List background jobs
+- POST /api/experimental/job/{id}/cancel (expérimental): Cancel background job
+
 ## api/location.md
 
 - GET /api/location: Get location
 - POST /api/location/reload: Reload configuration
+
+## api/mcp.md
+
+- GET /api/mcp: List MCP servers
+- POST /api/experimental/mcp/{server}/connect (expérimental): Connect MCP server
+- POST /api/experimental/mcp/{server}/disconnect (expérimental): Disconnect MCP server
+- GET /api/mcp/resource: List MCP resources
 
 ## api/model.md
 
@@ -63,6 +95,11 @@ Call any endpoint below from Code Mode with `fetch("mai-code:///api/...")`. Each
 ## api/permission.md
 
 - GET /api/permission/request: List pending permission requests
+
+## api/plugin.md
+
+- GET /api/plugin: List plugins
+- POST /api/plugin/check: Check plugin updates
 
 ## api/project.md
 
@@ -74,12 +111,17 @@ Call any endpoint below from Code Mode with `fetch("mai-code:///api/...")`. Each
 - GET /api/provider: List providers
 - GET /api/provider/{providerID}: Get provider
 
+## api/reference.md
+
+- GET /api/reference: List references
+
 ## api/session/index.md
 
 - GET /api/session: List sessions
 - POST /api/session: Create session
 - GET /api/session/{sessionID}: Get session
 - PATCH /api/session/{sessionID}: Update session
+- DELETE /api/session/{sessionID}: Delete session
 
 ## api/session/active.md
 
@@ -153,11 +195,15 @@ Call any endpoint below from Code Mode with `fetch("mai-code:///api/...")`. Each
 
 ## api/session/wait.md
 
-- POST /api/experimental/session/{sessionID}/wait (experimental): Wait for session
+- POST /api/experimental/session/{sessionID}/wait (expérimental): Wait for session
 
 ## api/skill.md
 
 - GET /api/skill: List skills
+
+## api/usage.md
+
+- GET /api/experimental/usage/limits (expérimental): Get usage limits
 
 ## api/vcs.md
 

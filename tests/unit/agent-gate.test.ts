@@ -4,10 +4,13 @@ import {
   AGENT_PLAN_REQUIRED_MESSAGE,
   agentTierFailureResponse,
   checkAgentAccess,
+  checkAgentWeeklyQuota,
+  PLAN_PLAN_REQUIRED_MESSAGE,
   resolveAgentReasoning,
 } from "@/lib/agent/gate";
 import type { AgentModelEntry, ModelCapabilities } from "@/lib/ai/registry";
 import type { MaiUser } from "@/lib/auth/session";
+import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
 
 // Mock de la résolution DB : le gate lui-même lit le tier déjà résolu dans
 // ChatAuth (auth.maiUser.tier) — la provenance users.tier est testée dans
@@ -30,6 +33,25 @@ const FLAG_VALUES = vi.hoisted(() => ({
 vi.mock("@/lib/agent/flags", () => ({
   DEFAULT_AGENT_FLAGS: FLAG_VALUES,
   getAgentFlags: () => FLAG_VALUES,
+}));
+
+// Consommation et boost lus en base : seules ces lectures sont simulées, le
+// calcul de la limite effective reste réel.
+const quota = vi.hoisted(() => ({ boost: 0, used: 0 }));
+
+vi.mock("@/lib/db/queries/chats", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/db/queries/chats")>()),
+  getWeeklyAiTokenUsage: async () => quota.used,
+}));
+
+vi.mock("@/lib/db/queries/connection", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/db/queries/connection")>()),
+  getRawClient: () => ({}),
+}));
+
+vi.mock("@/lib/site/tiers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/site/tiers")>()),
+  getUserQuotaBoost: async () => quota.boost,
 }));
 
 // Seul l'accès au modèle est simulé (le tier est résolu en base). Le reste du
@@ -63,7 +85,7 @@ vi.mock("@/lib/ai/registry", async (importOriginal) => ({
   },
   isAgentCompatible: (entry: { agentCompatibility: Record<string, boolean> }) =>
     Object.values(entry.agentCompatibility).every(Boolean),
-  isModelAllowedForUser: (modelId: string, tier: string) =>
+  isModelAllowedForTier: (modelId: string, tier: string) =>
     !(modelId === "premium-model" && tier === "plus"),
 }));
 
@@ -125,14 +147,61 @@ describe("checkAgentAccess (bug Plus : accès Agent)", () => {
     }
   });
 
-  it("refuse le dépassement de quota avec quota_exceeded", async () => {
+  it("refuse Free en mode Plan avec plan_required", async () => {
+    const access = checkAgentAccess(makeAuth("free"), { mode: "plan" });
+    expect(access.allowed).toBe(false);
+    if (!access.allowed) {
+      expect(access.response.status).toBe(403);
+      const body = (await access.response.json()) as {
+        code?: string;
+        message?: string;
+      };
+      expect(body.code).toBe("plan_required");
+      expect(body.message).toContain(PLAN_PLAN_REQUIRED_MESSAGE);
+    }
+    expect(checkAgentAccess(makeAuth("plus"), { mode: "plan" }).allowed).toBe(
+      true
+    );
+  });
+
+  it("ne juge pas le quota sur la limite de session, qui ignore les boosts", () => {
     const auth = makeAuth("plus");
     auth.maiUser.tokensUsed = auth.maiUser.limit;
 
-    const access = checkAgentAccess(auth);
-    expect(access.allowed).toBe(false);
-    if (!access.allowed) {
-      expect(await responseCode(access.response)).toBe("quota_exceeded");
+    expect(checkAgentAccess(auth).allowed).toBe(true);
+  });
+});
+
+describe("checkAgentWeeklyQuota (boosts de quota)", () => {
+  const baseLimit = getTierChatWeeklyLimit("plus");
+
+  function makeUsedAuth(used: number) {
+    const auth = makeAuth("plus");
+    auth.maiUser.limit = baseLimit;
+    auth.maiUser.tokensUsed = used;
+    quota.used = used;
+    return auth;
+  }
+
+  afterEach(() => {
+    quota.boost = 0;
+    quota.used = 0;
+  });
+
+  it("laisse passer un compte boosté au-delà de la limite de base", async () => {
+    quota.boost = 1_000_000;
+    expect(await checkAgentWeeklyQuota(makeUsedAuth(baseLimit + 1))).toBeNull();
+  });
+
+  it("refuse avec quota_exceeded sans boost, ou une fois le boost épuisé", async () => {
+    for (const [boost, used] of [
+      [0, baseLimit],
+      [1_000_000, baseLimit + 1_000_000],
+    ] as const) {
+      quota.boost = boost;
+      const response = await checkAgentWeeklyQuota(makeUsedAuth(used));
+      expect(response).not.toBeNull();
+      expect(await responseCode(response as Response)).toBe("quota_exceeded");
     }
   });
 });

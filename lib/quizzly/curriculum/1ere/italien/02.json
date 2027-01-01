@@ -1,2388 +1,2409 @@
 {
+  "flashcards": [
+    {
+      "answer": "il fratello / la madre",
+      "hint": "Fratello (frère) et madre (mère) appartiennent au vocabulaire familial ; biblioteca et stadio sont des lieux.",
+      "id": "1ere-italien-02-fc-1",
+      "question": "Quels mots désignent des membres de la famille proche ?"
+    },
+    {
+      "answer": "la cucina / il bagno",
+      "hint": "Cucina (cuisine) et bagno (salle de bain) ; treno et piazza sont extérieurs.",
+      "id": "1ere-italien-02-fc-2",
+      "question": "Quels mots sont des pièces de la maison ?"
+    },
+    {
+      "answer": "l'insegnante / il compito",
+      "hint": "Insegnante (prof) et compito (devoir) ; cinema et spiaggia sont loisirs.",
+      "id": "1ere-italien-02-fc-3",
+      "question": "Quels mots relèvent de la vie scolaire ?"
+    },
+    {
+      "answer": "svegliarsi / alzarsi",
+      "hint": "Svegliarsi (se réveiller) et alzarsi (se lever) ; les autres sont incohérents le matin.",
+      "id": "1ere-italien-02-fc-4",
+      "question": "Quels verbes décrivent le matin ?"
+    }
+  ],
   "id": "1ere-italien-02",
-  "year": "1ere",
-  "subject": "italien",
-  "title": "Le quotidien",
   "order": 2,
+  "subject": "italien",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Famille, école et loisirs » et « Décrire et raconter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Famille, école et loisirs",
+      "Unité 2 — Décrire et raconter",
+      "Fratello (frère) et madre (mère) appartiennent au vocabulaire familial ; biblioteca et stadio sont des lieux.",
+      "Cucina (cuisine) et bagno (salle de bain) ; treno et piazza sont extérieurs.",
+      "Insegnante (prof) et compito (devoir) ; cinema et spiaggia sont loisirs."
+    ],
+    "summary": "Synthèse de Italien (1ere) sur « Le quotidien » : Famille, école et loisirs et Décrire et raconter.",
+    "title": "Le quotidien"
+  },
+  "title": "Le quotidien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Famille, école et loisirs",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "La famiglia",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels mots désignent des membres de la famille proche ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Fratello (frère) et madre (mère) appartiennent au vocabulaire familial ; biblioteca et stadio sont des lieux.",
+              "id": "q1",
               "options": [
                 "il fratello",
                 "la biblioteca",
                 "la madre",
                 "lo stadio"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Fratello (frère) et madre (mère) appartiennent au vocabulaire familial ; biblioteca et stadio sont des lieux."
+              "question": "Quels mots désignent des membres de la famille proche ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "Comment dit-on « le père » en italien ?",
+              "correctAnswers": [0],
+              "explanation": "Padre = père. Nonno = grand-père, zio = oncle, cugino = cousin.",
+              "id": "q2",
               "options": ["il padre", "il nonno", "lo zio", "il cugino"],
-              "correctAnswers": [0],
-              "explanation": "Padre = père. Nonno = grand-père, zio = oncle, cugino = cousin."
+              "question": "Comment dit-on « le père » en italien ?",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Mia sorella » signifie :",
-              "options": ["mon frère", "ma sœur", "ma mère", "ma tante"],
               "correctAnswers": [1],
-              "explanation": "Sorella = sœur ; mia = ma (devant voyelle ou s consonne féminin)."
+              "explanation": "Sorella = sœur ; mia = ma (devant voyelle ou s consonne féminin).",
+              "id": "q3",
+              "options": ["mon frère", "ma sœur", "ma mère", "ma tante"],
+              "question": "« Mia sorella » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "Le pluriel de « il nonno » est :",
-              "options": ["i nonni", "le nonne", "i nonnos", "gli nonni"],
               "correctAnswers": [0],
-              "explanation": "Nonno → nonni au masculin pluriel régulier en -o."
+              "explanation": "Nonno → nonni au masculin pluriel régulier en -o.",
+              "id": "q4",
+              "options": ["i nonni", "le nonne", "i nonnos", "gli nonni"],
+              "question": "Le pluriel de « il nonno » est :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« I miei genitori » veut dire :",
+              "correctAnswers": [1],
+              "explanation": "Genitori = parents ; miei = mes (pluriel masculin).",
+              "id": "q5",
               "options": [
                 "mes grands-parents",
                 "mes parents",
                 "mes enfants",
                 "mes cousins"
               ],
-              "correctAnswers": [1],
-              "explanation": "Genitori = parents ; miei = mes (pluriel masculin)."
+              "question": "« I miei genitori » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "Quelle phrase présente quelqu'un correctement ?",
+              "correctAnswers": [1],
+              "explanation": "Devant un nom de parenté + prénom, l'italien exige l'article : il mio fratello.",
+              "id": "q6",
               "options": [
                 "Questo è mio fratello Marco.",
                 "Questo è il mio fratello Marco.",
                 "Questo fratello è mio il Marco.",
                 "È mio il fratello Marco questo."
               ],
-              "correctAnswers": [1],
-              "explanation": "Devant un nom de parenté + prénom, l'italien exige l'article : il mio fratello."
+              "question": "Quelle phrase présente quelqu'un correctement ?",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« La nonna » au pluriel :",
+              "correctAnswers": [1],
+              "explanation": "Nonna féminin → nonne au pluriel.",
+              "id": "q7",
               "options": ["i nonni", "le nonne", "le nonni", "la nonne"],
-              "correctAnswers": [1],
-              "explanation": "Nonna féminin → nonne au pluriel."
+              "question": "« La nonna » au pluriel :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "Traduction de « Nous sommes une grande famille » :",
+              "correctAnswers": [1],
+              "explanation": "Grande famiglia : l'adjectif grandi précède ou suit selon sens ; ici grande famiglia = grande famille.",
+              "id": "q8",
               "options": [
                 "Siamo una famiglia piccola.",
                 "Siamo una grande famiglia.",
                 "Siamo grande famiglia.",
                 "Siamo una famiglia grandi."
               ],
-              "correctAnswers": [1],
-              "explanation": "Grande famiglia : l'adjectif grandi précède ou suit selon sens ; ici grande famiglia = grande famille."
+              "question": "Traduction de « Nous sommes une grande famille » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Lo zio » signifie :",
+              "correctAnswers": [1],
+              "explanation": "Zio = oncle ; lo devant z (sifflante).",
+              "id": "q9",
               "options": ["le neveu", "l'oncle", "le beau-père", "le cousin"],
-              "correctAnswers": [1],
-              "explanation": "Zio = oncle ; lo devant z (sifflante)."
+              "question": "« Lo zio » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Ho due cugini » :",
+              "correctAnswers": [1],
+              "explanation": "Cugini = cousins (masculin pluriel ou mixte).",
+              "id": "q10",
               "options": [
                 "J'ai deux cousines.",
                 "J'ai deux cousins.",
                 "J'ai deux oncles.",
                 "J'ai deux frères."
               ],
-              "correctAnswers": [1],
-              "explanation": "Cugini = cousins (masculin pluriel ou mixte)."
+              "question": "« Ho due cugini » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La famiglia"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "A casa",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels mots sont des pièces de la maison ?",
-              "options": ["la cucina", "il treno", "il bagno", "la piazza"],
               "correctAnswers": [0, 2],
-              "explanation": "Cucina (cuisine) et bagno (salle de bain) ; treno et piazza sont extérieurs."
+              "explanation": "Cucina (cuisine) et bagno (salle de bain) ; treno et piazza sont extérieurs.",
+              "id": "q1",
+              "options": ["la cucina", "il treno", "il bagno", "la piazza"],
+              "question": "Quels mots sont des pièces de la maison ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« La camera da letto » :",
-              "options": ["le salon", "la chambre", "le garage", "le couloir"],
               "correctAnswers": [1],
-              "explanation": "Camera da letto = chambre à coucher."
+              "explanation": "Camera da letto = chambre à coucher.",
+              "id": "q2",
+              "options": ["le salon", "la chambre", "le garage", "le couloir"],
+              "question": "« La camera da letto » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Il soggiorno » correspond à :",
+              "correctAnswers": [1],
+              "explanation": "Soggiorno = pièce de vie, salon.",
+              "id": "q3",
               "options": [
                 "la salle de bain",
                 "le séjour / salon",
                 "la cave",
                 "le grenier"
               ],
-              "correctAnswers": [1],
-              "explanation": "Soggiorno = pièce de vie, salon."
+              "question": "« Il soggiorno » correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "Où mange-t-on en italien ? « Mangiamo in ___ »",
+              "correctAnswers": [1],
+              "explanation": "On mange surtout in cucina ou à table (sala da pranzo).",
+              "id": "q4",
               "options": ["bagno", "cucina", "cantina", "giardino"],
-              "correctAnswers": [1],
-              "explanation": "On mange surtout in cucina ou à table (sala da pranzo)."
+              "question": "Où mange-t-on en italien ? « Mangiamo in ___ »",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Il giardino » :",
-              "options": ["le jardin", "le balcon", "le toit", "le parking"],
               "correctAnswers": [0],
-              "explanation": "Giardino = jardin."
+              "explanation": "Giardino = jardin.",
+              "id": "q5",
+              "options": ["le jardin", "le balcon", "le toit", "le parking"],
+              "question": "« Il giardino » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Abito in un appartamento al terzo piano » :",
+              "correctAnswers": [1],
+              "explanation": "Abito = j'habite ; terzo piano = troisième étage.",
+              "id": "q6",
               "options": [
                 "J'habite une maison au rez-de-chaussée.",
                 "J'habite un appartement au 3e étage.",
                 "Je travaille au 3e étage.",
                 "Je loue un jardin."
               ],
-              "correctAnswers": [1],
-              "explanation": "Abito = j'habite ; terzo piano = troisième étage."
+              "question": "« Abito in un appartamento al terzo piano » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "Féminin de « il balcone » :",
+              "correctAnswers": [1],
+              "explanation": "Balcone est masculin invariable au singulier ; pluriel i balconi.",
+              "id": "q7",
               "options": [
                 "la balcona",
                 "il balcone",
                 "la balconata",
                 "le balconi"
               ],
-              "correctAnswers": [1],
-              "explanation": "Balcone est masculin invariable au singulier ; pluriel i balconi."
+              "question": "Féminin de « il balcone » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« La lavatrice » est :",
+              "correctAnswers": [1],
+              "explanation": "Lavatrice = lave-linge.",
+              "id": "q8",
               "options": [
                 "un four",
                 "une machine à laver",
                 "un réfrigérateur",
                 "un canapé"
               ],
-              "correctAnswers": [1],
-              "explanation": "Lavatrice = lave-linge."
+              "question": "« La lavatrice » est :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "Phrase correcte :",
+              "correctAnswers": [2],
+              "explanation": "La mia casa et casa mia sont toutes deux acceptables en italien standard.",
+              "id": "q9",
               "options": [
                 "La mia casa è grande.",
                 "La casa mia è grande.",
                 "Entrambe sono corrette.",
                 "Mia casa è la grande."
               ],
-              "correctAnswers": [2],
-              "explanation": "La mia casa et casa mia sont toutes deux acceptables en italien standard."
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Scendo le scale » :",
+              "correctAnswers": [1],
+              "explanation": "Scendere = descendre ; scale = escaliers.",
+              "id": "q10",
               "options": [
                 "Je monte les escaliers.",
                 "Je descends les escaliers.",
                 "Je nettoie les marches.",
                 "Je ferme la porte."
               ],
-              "correctAnswers": [1],
-              "explanation": "Scendere = descendre ; scale = escaliers."
+              "question": "« Scendo le scale » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "A casa"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "A scuola",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels mots relèvent de la vie scolaire ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Insegnante (prof) et compito (devoir) ; cinema et spiaggia sont loisirs.",
+              "id": "q1",
               "options": [
                 "l'insegnante",
                 "il cinema",
                 "il compito",
                 "la spiaggia"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Insegnante (prof) et compito (devoir) ; cinema et spiaggia sont loisirs."
+              "question": "Quels mots relèvent de la vie scolaire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« La materia » :",
+              "correctAnswers": [0],
+              "explanation": "Materia = matière enseignée.",
+              "id": "q2",
               "options": [
                 "la matière (scolaire)",
                 "la mère",
                 "le matin",
                 "le bureau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Materia = matière enseignée."
+              "question": "« La materia » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Fare i compiti » :",
+              "correctAnswers": [1],
+              "explanation": "Compiti = devoirs scolaires.",
+              "id": "q3",
               "options": [
                 "faire les courses",
                 "faire ses devoirs",
                 "faire du sport",
                 "faire la sieste"
               ],
-              "correctAnswers": [1],
-              "explanation": "Compiti = devoirs scolaires."
+              "question": "« Fare i compiti » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« L'orario delle lezioni » :",
+              "correctAnswers": [0],
+              "explanation": "Orario = horaire ; lezioni = cours.",
+              "id": "q4",
               "options": [
                 "l'emploi du temps",
                 "la cantine",
                 "le directeur",
                 "la récréation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Orario = horaire ; lezioni = cours."
+              "question": "« L'orario delle lezioni » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Sono in ritardo a scuola » :",
+              "correctAnswers": [1],
+              "explanation": "In ritardo = en retard.",
+              "id": "q5",
               "options": [
                 "Je suis en avance.",
                 "Je suis en retard à l'école.",
                 "Je suis malade.",
                 "Je suis en vacances."
               ],
-              "correctAnswers": [1],
-              "explanation": "In ritardo = en retard."
+              "question": "« Sono in ritardo a scuola » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Il bidello » désigne souvent :",
+              "correctAnswers": [1],
+              "explanation": "Bidello = personnel de service ou surveillant selon contexte.",
+              "id": "q6",
               "options": [
                 "le proviseur",
                 "le surveillant / agent d'entretien",
                 "le bibliothécaire",
                 "le médecin"
               ],
-              "correctAnswers": [1],
-              "explanation": "Bidello = personnel de service ou surveillant selon contexte."
+              "question": "« Il bidello » désigne souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« La classe » au sens « cours » :",
+              "correctAnswers": [1],
+              "explanation": "Classe = groupe ou niveau scolaire.",
+              "id": "q7",
               "options": [
                 "la salle uniquement",
                 "le groupe d'élèves / le cours",
                 "le stylo",
                 "l'examen"
               ],
-              "correctAnswers": [1],
-              "explanation": "Classe = groupe ou niveau scolaire."
+              "question": "« La classe » au sens « cours » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "Conjugaison : « Noi ___ (studiare) matematica »",
+              "correctAnswers": [1],
+              "explanation": "Noi → studiamo (1re conjugaison -are).",
+              "id": "q8",
               "options": ["studia", "studiamo", "studiate", "studio"],
-              "correctAnswers": [1],
-              "explanation": "Noi → studiamo (1re conjugaison -are)."
+              "question": "Conjugaison : « Noi ___ (studiare) matematica »",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« L'esame » :",
+              "correctAnswers": [0],
+              "explanation": "Esame = examen officiel.",
+              "id": "q9",
               "options": [
                 "l'examen",
                 "l'exercice",
                 "l'escalade",
                 "l'essai gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esame = examen officiel."
+              "question": "« L'esame » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Prendere un brutto voto » :",
+              "correctAnswers": [1],
+              "explanation": "Brutto voto = mauvaise note ; voto = note.",
+              "id": "q10",
               "options": [
                 "avoir une bonne note",
                 "avoir une mauvaise note",
                 "être absent",
                 "changer de classe"
               ],
-              "correctAnswers": [1],
-              "explanation": "Brutto voto = mauvaise note ; voto = note."
+              "question": "« Prendere un brutto voto » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "A scuola"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Routine mattutina",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels verbes décrivent le matin ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Svegliarsi (se réveiller) et alzarsi (se lever) ; les autres sont incohérents le matin.",
+              "id": "q1",
               "options": [
                 "svegliarsi",
                 "dormire tutto il giorno",
                 "alzarsi",
                 "andare a letto alle otto del mattino"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Svegliarsi (se réveiller) et alzarsi (se lever) ; les autres sont incohérents le matin."
+              "question": "Quels verbes décrivent le matin ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Mi lavo i denti » :",
+              "correctAnswers": [1],
+              "explanation": "Lavarsi i denti = se laver/brosser les dents.",
+              "id": "q2",
               "options": [
                 "Je me lave le visage.",
                 "Je me brosse les dents.",
                 "Je me coiffe.",
                 "Je m'habille."
               ],
-              "correctAnswers": [1],
-              "explanation": "Lavarsi i denti = se laver/brosser les dents."
+              "question": "« Mi lavo i denti » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Colazione » :",
+              "correctAnswers": [2],
+              "explanation": "Colazione = petit-déjeuner.",
+              "id": "q3",
               "options": [
                 "le déjeuner",
                 "le dîner",
                 "le petit-déjeuner",
                 "le goûter"
               ],
-              "correctAnswers": [2],
-              "explanation": "Colazione = petit-déjeuner."
+              "question": "« Colazione » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Faccio la doccia » :",
+              "correctAnswers": [1],
+              "explanation": "Doccia = douche.",
+              "id": "q4",
               "options": [
                 "Je fais la vaisselle.",
                 "Je prends une douche.",
                 "Je fais du sport.",
                 "Je fais un cake."
               ],
-              "correctAnswers": [1],
-              "explanation": "Doccia = douche."
+              "question": "« Faccio la doccia » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "Reflexif : « Tu te lèves » →",
-              "options": ["Ti alzi", "Ti alza", "Ti alziamo", "Ti alzo"],
               "correctAnswers": [0],
-              "explanation": "Tu → ti alzi (alzarsi)."
+              "explanation": "Tu → ti alzi (alzarsi).",
+              "id": "q5",
+              "options": ["Ti alzi", "Ti alza", "Ti alziamo", "Ti alzo"],
+              "question": "Reflexif : « Tu te lèves » →",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Alle sette in punto » :",
+              "correctAnswers": [1],
+              "explanation": "In punto = pile, exactement.",
+              "id": "q6",
               "options": [
                 "vers sept heures environ",
                 "à sept heures pile",
                 "à sept heures du soir seulement",
                 "avant sept heures"
               ],
-              "correctAnswers": [1],
-              "explanation": "In punto = pile, exactement."
+              "question": "« Alle sette in punto » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Prendo l'autobus per andare a scuola » :",
+              "correctAnswers": [0],
+              "explanation": "Prendere l'autobus = prendre le bus.",
+              "id": "q7",
               "options": [
                 "Je prends le bus pour l'école.",
                 "Je conduis le bus.",
                 "Je rate le bus.",
                 "Je vends des tickets."
               ],
-              "correctAnswers": [0],
-              "explanation": "Prendere l'autobus = prendre le bus."
+              "question": "« Prendo l'autobus per andare a scuola » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Vestirsi » signifie :",
+              "correctAnswers": [1],
+              "explanation": "Vestirsi = s'habiller.",
+              "id": "q8",
               "options": [
                 "se déshabiller",
                 "s'habiller",
                 "se reposer",
                 "se promener"
               ],
-              "correctAnswers": [1],
-              "explanation": "Vestirsi = s'habiller."
+              "question": "« Vestirsi » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "Ordre logique :",
+              "correctAnswers": [1],
+              "explanation": "On se réveille, se lève, puis prend le petit-déjeuner.",
+              "id": "q9",
               "options": [
                 "colazione → svegliarsi → alzarsi",
                 "svegliarsi → alzarsi → colazione",
                 "andare a scuola → svegliarsi",
                 "dormire → colazione → svegliarsi"
               ],
-              "correctAnswers": [1],
-              "explanation": "On se réveille, se lève, puis prend le petit-déjeuner."
+              "question": "Ordre logique :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Ho fretta » :",
+              "correctAnswers": [2],
+              "explanation": "Avere fretta = être pressé.",
+              "id": "q10",
               "options": [
                 "J'ai faim.",
                 "J'ai sommeil.",
                 "Je suis pressé.",
                 "J'ai froid."
               ],
-              "correctAnswers": [2],
-              "explanation": "Avere fretta = être pressé."
+              "question": "« Ho fretta » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Routine mattutina"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Tempo libero",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quelles activités sont des loisirs ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Calcio et musique = loisirs ; esame et correggere compiti = travail scolaire.",
+              "id": "q1",
               "options": [
                 "giocare a calcio",
                 "fare l'esame",
                 "ascoltare musica",
                 "correggere compiti"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Calcio et musique = loisirs ; esame et correggere compiti = travail scolaire."
+              "question": "Quelles activités sont des loisirs ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Andare al cinema » :",
+              "correctAnswers": [0],
+              "explanation": "Cinema = cinéma.",
+              "id": "q2",
               "options": [
                 "aller au cinéma",
                 "aller au musée",
                 "aller chez le médecin",
                 "aller à l'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cinema = cinéma."
+              "question": "« Andare al cinema » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Mi piace leggere » :",
+              "correctAnswers": [0],
+              "explanation": "Mi piace + infinitif = j'aime...",
+              "id": "q3",
               "options": [
                 "J'aime lire.",
                 "Je déteste lire.",
                 "Je lis vite.",
                 "Je lis à voix haute."
               ],
-              "correctAnswers": [0],
-              "explanation": "Mi piace + infinitif = j'aime..."
+              "question": "« Mi piace leggere » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Uscire con gli amici » :",
+              "correctAnswers": [0],
+              "explanation": "Uscire = sortir.",
+              "id": "q4",
               "options": [
                 "sortir avec des amis",
                 "rester seul",
                 "travailler avec des collègues",
                 "rentrer tôt"
               ],
-              "correctAnswers": [0],
-              "explanation": "Uscire = sortir."
+              "question": "« Uscire con gli amici » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Il fine settimana » :",
+              "correctAnswers": [1],
+              "explanation": "Fine settimana = week-end.",
+              "id": "q5",
               "options": [
                 "la semaine",
                 "le week-end",
                 "le vendredi soir",
                 "les vacances"
               ],
-              "correctAnswers": [1],
-              "explanation": "Fine settimana = week-end."
+              "question": "« Il fine settimana » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Suonare la chitarra » :",
+              "correctAnswers": [1],
+              "explanation": "Suonare = jouer (d'un instrument).",
+              "id": "q6",
               "options": [
                 "chanter",
                 "jouer de la guitare",
                 "écouter la radio",
                 "danser"
               ],
-              "correctAnswers": [1],
-              "explanation": "Suonare = jouer (d'un instrument)."
+              "question": "« Suonare la chitarra » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Ti piacciono i videogiochi ? » réponse affirmative :",
+              "correctAnswers": [0],
+              "explanation": "Videogiochi pluriel → piacciono / mi piacciono.",
+              "id": "q7",
               "options": [
                 "Sì, mi piacciono.",
                 "Sì, mi piace.",
                 "No, mi piace.",
                 "Sì, mi piaci."
               ],
-              "correctAnswers": [0],
-              "explanation": "Videogiochi pluriel → piacciono / mi piacciono."
+              "question": "« Ti piacciono i videogiochi ? » réponse affirmative :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Fare una passeggiata » :",
+              "correctAnswers": [0],
+              "explanation": "Passeggiata = promenade.",
+              "id": "q8",
               "options": [
                 "faire une promenade",
                 "faire une fête",
                 "faire un voyage loin",
                 "faire du vélo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passeggiata = promenade."
+              "question": "« Fare una passeggiata » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Lo sport » au pluriel :",
-              "options": ["gli sport", "i sport", "le sport", "li sport"],
               "correctAnswers": [1],
-              "explanation": "Sport invariable : i sport."
+              "explanation": "Sport invariable : i sport.",
+              "id": "q9",
+              "options": ["gli sport", "i sport", "le sport", "li sport"],
+              "question": "« Lo sport » au pluriel :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Nel tempo libero » :",
+              "correctAnswers": [1],
+              "explanation": "Tempo libero = temps libre.",
+              "id": "q10",
               "options": [
                 "pendant les cours",
                 "pendant le temps libre",
                 "pendant les examens",
                 "pendant la nuit"
               ],
-              "correctAnswers": [1],
-              "explanation": "Tempo libero = temps libre."
+              "question": "« Nel tempo libero » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tempo libero"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Cibo e bevande",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels mots sont des boissons ?",
-              "options": ["l'acqua", "il pane", "il succo", "la sedia"],
               "correctAnswers": [0, 2],
-              "explanation": "Acqua et succo (jus) ; pane = pain, sedia = chaise."
+              "explanation": "Acqua et succo (jus) ; pane = pain, sedia = chaise.",
+              "id": "q1",
+              "options": ["l'acqua", "il pane", "il succo", "la sedia"],
+              "question": "Quels mots sont des boissons ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Il pranzo » :",
+              "correctAnswers": [1],
+              "explanation": "Pranzo = déjeuner (midi).",
+              "id": "q2",
               "options": [
                 "le petit-déjeuner",
                 "le déjeuner",
                 "le dîner",
                 "le goûter"
               ],
-              "correctAnswers": [1],
-              "explanation": "Pranzo = déjeuner (midi)."
+              "question": "« Il pranzo » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« La cena » :",
+              "correctAnswers": [0],
+              "explanation": "Cena = dîner du soir.",
+              "id": "q3",
               "options": [
                 "le dîner",
                 "le déjeuner",
                 "le dessert seulement",
                 "la cuisine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cena = dîner du soir."
+              "question": "« La cena » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Vorrei un caffè, per favore » :",
+              "correctAnswers": [0],
+              "explanation": "Vorrei = conditionnel de courtoisie (je voudrais).",
+              "id": "q4",
               "options": [
                 "Je voudrais un café, s'il vous plaît.",
                 "J'ai déjà un café.",
                 "Je déteste le café.",
                 "Où est le café ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vorrei = conditionnel de courtoisie (je voudrais)."
+              "question": "« Vorrei un caffè, per favore » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« La frutta » :",
+              "correctAnswers": [1],
+              "explanation": "Frutta = fruits (collectif).",
+              "id": "q5",
               "options": [
                 "les légumes",
                 "les fruits",
                 "la viande",
                 "le poisson"
               ],
-              "correctAnswers": [1],
-              "explanation": "Frutta = fruits (collectif)."
+              "question": "« La frutta » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "Partitif : « Mangio ___ pane »",
+              "correctAnswers": [1],
+              "explanation": "Pane masculin → del pane (partitif).",
+              "id": "q6",
               "options": ["il", "del", "della", "lo"],
-              "correctAnswers": [1],
-              "explanation": "Pane masculin → del pane (partitif)."
+              "question": "Partitif : « Mangio ___ pane »",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Ho fame » :",
+              "correctAnswers": [1],
+              "explanation": "Avere fame = avoir faim.",
+              "id": "q7",
               "options": [
                 "J'ai soif.",
                 "J'ai faim.",
                 "Je suis fatigué.",
                 "Je suis content."
               ],
-              "correctAnswers": [1],
-              "explanation": "Avere fame = avoir faim."
+              "question": "« Ho fame » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Il formaggio » :",
-              "options": ["le fromage", "le jambon", "le riz", "le sucre"],
               "correctAnswers": [0],
-              "explanation": "Formaggio = fromage."
+              "explanation": "Formaggio = fromage.",
+              "id": "q8",
+              "options": ["le fromage", "le jambon", "le riz", "le sucre"],
+              "question": "« Il formaggio » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Bevo un bicchiere d'acqua » :",
+              "correctAnswers": [1],
+              "explanation": "Bicchiere = verre (récipient).",
+              "id": "q9",
               "options": [
                 "Je mange une pomme.",
                 "Je bois un verre d'eau.",
                 "Je lave un verre.",
                 "Je casse un verre."
               ],
-              "correctAnswers": [1],
-              "explanation": "Bicchiere = verre (récipient)."
+              "question": "« Bevo un bicchiere d'acqua » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Al ristorante » on :",
-              "options": ["dorme", "mangia", "studia", "nuota"],
               "correctAnswers": [1],
-              "explanation": "Ristorante = restaurant → on y mange."
+              "explanation": "Ristorante = restaurant → on y mange.",
+              "id": "q10",
+              "options": ["dorme", "mangia", "studia", "nuota"],
+              "question": "« Al ristorante » on :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cibo e bevande"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Aggettivi e descrizioni semplici",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels adjectifs décrivent une personne sympathique ?",
-              "options": ["simpatico", "antipatico", "gentile", "triste"],
               "correctAnswers": [0, 2],
-              "explanation": "Simpatico et gentile sont positifs ; antipatico = désagréable."
+              "explanation": "Simpatico et gentile sont positifs ; antipatico = désagréable.",
+              "id": "q1",
+              "options": ["simpatico", "antipatico", "gentile", "triste"],
+              "question": "Quels adjectifs décrivent une personne sympathique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "Féminin de « alto » :",
-              "options": ["alta", "alti", "alte", "alto"],
               "correctAnswers": [0],
-              "explanation": "Alto → alta au féminin singulier."
+              "explanation": "Alto → alta au féminin singulier.",
+              "id": "q2",
+              "options": ["alta", "alti", "alte", "alto"],
+              "question": "Féminin de « alto » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Una ragazza intelligente » :",
+              "correctAnswers": [1],
+              "explanation": "Ragazza = fille ; intelligente s'accorde.",
+              "id": "q3",
               "options": [
                 "un garçon intelligent",
                 "une fille intelligente",
                 "une fille timide",
                 "un prof intelligent"
               ],
-              "correctAnswers": [1],
-              "explanation": "Ragazza = fille ; intelligente s'accorde."
+              "question": "« Una ragazza intelligente » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "Pluriel de « giovane » (adjectif invariable) :",
-              "options": ["giovani", "giovanii", "giovanes", "giovane"],
               "correctAnswers": [0],
-              "explanation": "Giovane → giovani au pluriel (invariable en -e)."
+              "explanation": "Giovane → giovani au pluriel (invariable en -e).",
+              "id": "q4",
+              "options": ["giovani", "giovanii", "giovanes", "giovane"],
+              "question": "Pluriel de « giovane » (adjectif invariable) :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Serio / seria » :",
+              "correctAnswers": [1],
+              "explanation": "Serio = sérieux.",
+              "id": "q5",
               "options": [
                 "drôle",
                 "sérieux / sérieuse",
                 "paresseux",
                 "bruyant"
               ],
-              "correctAnswers": [1],
-              "explanation": "Serio = sérieux."
+              "question": "« Serio / seria » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "Opposé de « felice » :",
+              "correctAnswers": [1],
+              "explanation": "Felice = heureux ; triste = triste.",
+              "id": "q6",
               "options": ["contento", "triste", "allegro", "fortunato"],
-              "correctAnswers": [1],
-              "explanation": "Felice = heureux ; triste = triste."
+              "question": "Opposé de « felice » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« I miei amici sono molto divertenti » :",
+              "correctAnswers": [1],
+              "explanation": "Divertente = amusant, drôle.",
+              "id": "q7",
               "options": [
                 "Mes amis sont très ennuyeux.",
                 "Mes amis sont très amusants.",
                 "Mes amis sont tristes.",
                 "Je n'ai pas d'amis."
               ],
-              "correctAnswers": [1],
-              "explanation": "Divertente = amusant, drôle."
+              "question": "« I miei amici sono molto divertenti » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "Accord : « Le ragazze sono ___ » (bello)",
-              "options": ["bello", "bella", "belle", "belli"],
               "correctAnswers": [2],
-              "explanation": "Ragazze féminin pluriel → belle."
+              "explanation": "Ragazze féminin pluriel → belle.",
+              "id": "q8",
+              "options": ["bello", "bella", "belle", "belli"],
+              "question": "Accord : « Le ragazze sono ___ » (bello)",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Timido » :",
-              "options": ["timide", "bruyant", "grand", "vieux"],
               "correctAnswers": [0],
-              "explanation": "Timido = timide (masculin)."
+              "explanation": "Timido = timide (masculin).",
+              "id": "q9",
+              "options": ["timide", "bruyant", "grand", "vieux"],
+              "question": "« Timido » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Molto » devant adjectif :",
-              "options": ["un peu", "très", "jamais", "toujours"],
               "correctAnswers": [1],
-              "explanation": "Molto = très (intensificateur)."
+              "explanation": "Molto = très (intensificateur).",
+              "id": "q10",
+              "options": ["un peu", "très", "jamais", "toujours"],
+              "question": "« Molto » devant adjectif :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Aggettivi e descrizioni semplici"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Preposizioni e luoghi in città",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels lieux trouve-t-on en ville ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Piazza et supermercato urbains ; campo/vulcano moins « quotidien ville ».",
+              "id": "q1",
               "options": [
                 "la piazza",
                 "il campo",
                 "il supermercato",
                 "il vulcano"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Piazza et supermercato urbains ; campo/vulcano moins « quotidien ville »."
+              "question": "Quels lieux trouve-t-on en ville ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Vado ___ parco »",
-              "options": ["a il", "al", "alla", "ai"],
               "correctAnswers": [1],
-              "explanation": "A + il parco → al parco."
+              "explanation": "A + il parco → al parco.",
+              "id": "q2",
+              "options": ["a il", "al", "alla", "ai"],
+              "question": "« Vado ___ parco »",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Sono ___ casa »",
-              "options": ["a", "in", "da", "di"],
               "correctAnswers": [0],
-              "explanation": "Essere a casa = être à la maison."
+              "explanation": "Essere a casa = être à la maison.",
+              "id": "q3",
+              "options": ["a", "in", "da", "di"],
+              "question": "« Sono ___ casa »",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« La farmacia » :",
+              "correctAnswers": [1],
+              "explanation": "Farmacia = pharmacie.",
+              "id": "q4",
               "options": [
                 "la boulangerie",
                 "la pharmacie",
                 "la banque",
                 "la poste"
               ],
-              "correctAnswers": [1],
-              "explanation": "Farmacia = pharmacie."
+              "question": "« La farmacia » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Vicino a » :",
+              "correctAnswers": [1],
+              "explanation": "Vicino a = près de.",
+              "id": "q5",
               "options": ["loin de", "près de", "devant", "derrière"],
-              "correctAnswers": [1],
-              "explanation": "Vicino a = près de."
+              "question": "« Vicino a » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Lontano da » :",
-              "options": ["loin de", "près de", "à côté de", "dans"],
               "correctAnswers": [0],
-              "explanation": "Lontano da = loin de."
+              "explanation": "Lontano da = loin de.",
+              "id": "q6",
+              "options": ["loin de", "près de", "à côté de", "dans"],
+              "question": "« Lontano da » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Davanti alla scuola » :",
+              "correctAnswers": [1],
+              "explanation": "Davanti a = devant.",
+              "id": "q7",
               "options": [
                 "derrière l'école",
                 "devant l'école",
                 "dans l'école",
                 "sans école"
               ],
-              "correctAnswers": [1],
-              "explanation": "Davanti a = devant."
+              "question": "« Davanti alla scuola » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Compro il pane ___ panetteria »",
+              "correctAnswers": [1],
+              "explanation": "Alla panetteria = à la boulangerie (a + la).",
+              "id": "q8",
               "options": ["in", "alla", "del", "su"],
-              "correctAnswers": [1],
-              "explanation": "Alla panetteria = à la boulangerie (a + la)."
+              "question": "« Compro il pane ___ panetteria »",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« La stazione » :",
+              "correctAnswers": [1],
+              "explanation": "Stazione = gare (souvent ferroviaire).",
+              "id": "q9",
               "options": ["l'aéroport", "la gare", "le port", "l'arrêt de bus"],
-              "correctAnswers": [1],
-              "explanation": "Stazione = gare (souvent ferroviaire)."
+              "question": "« La stazione » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Tra il bar e la scuola » :",
+              "correctAnswers": [0],
+              "explanation": "Tra ... e ... = entre ... et ...",
+              "id": "q10",
               "options": [
                 "entre le bar et l'école",
                 "devant le bar",
                 "loin de l'école",
                 "dans le bar"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tra ... e ... = entre ... et ..."
+              "question": "« Tra il bar e la scuola » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Preposizioni e luoghi in città"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Presente indicativo",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quelles formes sont au présent de l'indicatif ?",
-              "options": ["parlo", "parlavo", "parlerò", "parla"],
               "correctAnswers": [0, 3],
-              "explanation": "Parlo et parla = présent ; parlavo = imparfait, parlerò = futur."
+              "explanation": "Parlo et parla = présent ; parlavo = imparfait, parlerò = futur.",
+              "id": "q1",
+              "options": ["parlo", "parlavo", "parlerò", "parla"],
+              "question": "Quelles formes sont au présent de l'indicatif ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Lui ___ (avere) quindici anni »",
+              "correctAnswers": [2],
+              "explanation": "Lui/lei → ha.",
+              "id": "q2",
               "options": ["ho", "hai", "ha", "hanno"],
-              "correctAnswers": [2],
-              "explanation": "Lui/lei → ha."
+              "question": "« Lui ___ (avere) quindici anni »",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Noi ___ (essere) italiani »",
+              "correctAnswers": [1],
+              "explanation": "Noi → siamo.",
+              "id": "q3",
               "options": ["sono", "siamo", "siete", "è"],
-              "correctAnswers": [1],
-              "explanation": "Noi → siamo."
+              "question": "« Noi ___ (essere) italiani »",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Voi ___ (andare) a scuola in bicicletta »",
+              "correctAnswers": [1],
+              "explanation": "Voi → andate.",
+              "id": "q4",
               "options": ["vado", "andate", "andiamo", "va"],
-              "correctAnswers": [1],
-              "explanation": "Voi → andate."
+              "question": "« Voi ___ (andare) a scuola in bicicletta »",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "Verbe « fare » : « Io ___ sport »",
+              "correctAnswers": [0],
+              "explanation": "Io → faccio (irrégulier).",
+              "id": "q5",
               "options": ["faccio", "fai", "fa", "fanno"],
-              "correctAnswers": [0],
-              "explanation": "Io → faccio (irrégulier)."
+              "question": "Verbe « fare » : « Io ___ sport »",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Loro ___ (venire) da Roma »",
-              "options": ["viene", "vengo", "vengono", "venite"],
               "correctAnswers": [2],
-              "explanation": "Loro → vengono."
+              "explanation": "Loro → vengono.",
+              "id": "q6",
+              "options": ["viene", "vengo", "vengono", "venite"],
+              "question": "« Loro ___ (venire) da Roma »",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Tu ___ (dormire) poco »",
+              "correctAnswers": [1],
+              "explanation": "Tu → dormi (-ire).",
+              "id": "q7",
               "options": ["dormo", "dormi", "dorme", "dormiamo"],
-              "correctAnswers": [1],
-              "explanation": "Tu → dormi (-ire)."
+              "question": "« Tu ___ (dormire) poco »",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Maria ___ (leggere) un libro »",
+              "correctAnswers": [1],
+              "explanation": "3e singulier → legge.",
+              "id": "q8",
               "options": ["leggo", "legge", "leggono", "leggi"],
-              "correctAnswers": [1],
-              "explanation": "3e singulier → legge."
+              "question": "« Maria ___ (leggere) un libro »",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "Négation : « Non ___ (capire) » avec « io »",
-              "options": ["capisco", "capisci", "capisce", "capite"],
               "correctAnswers": [0],
-              "explanation": "Io capisco → non capisco."
+              "explanation": "Io capisco → non capisco.",
+              "id": "q9",
+              "options": ["capisco", "capisci", "capisce", "capite"],
+              "question": "Négation : « Non ___ (capire) » avec « io »",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Ogni giorno ___ (lavorare) mio padre »",
-              "options": ["lavoro", "lavora", "lavorano", "lavori"],
               "correctAnswers": [1],
-              "explanation": "Mio padre = il → lavora."
+              "explanation": "Mio padre = il → lavora.",
+              "id": "q10",
+              "options": ["lavoro", "lavora", "lavorano", "lavori"],
+              "question": "« Ogni giorno ___ (lavorare) mio padre »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Presente indicativo"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Sintesi u1",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quelles phrases décrivent une journée type ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Réveil et école = routine ; dormir en classe ou ne jamais manger sont atypiques.",
+              "id": "q1",
               "options": [
                 "Mi sveglio alle sette.",
                 "Dormo in classe.",
                 "Vado a scuola.",
                 "Non mangio mai."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Réveil et école = routine ; dormir en classe ou ne jamais manger sont atypiques."
+              "question": "Quelles phrases décrivent une journée type ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Dopo la scuola gioco con mio fratello » :",
+              "correctAnswers": [1],
+              "explanation": "Dopo = après ; giocare = jouer.",
+              "id": "q2",
               "options": [
                 "Avant l'école je joue.",
                 "Après l'école je joue avec mon frère.",
                 "Je n'ai pas de frère.",
                 "Mon frère va à l'école."
               ],
-              "correctAnswers": [1],
-              "explanation": "Dopo = après ; giocare = jouer."
+              "question": "« Dopo la scuola gioco con mio fratello » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "Question : « Quanti anni hai ? » réponse :",
+              "correctAnswers": [3],
+              "explanation": "Ho sedici anni est la forme la plus complète ; Ho sedici est courant à l'oral.",
+              "id": "q3",
               "options": [
                 "Ho sedici anni.",
                 "Sono sedici.",
                 "Ho sedici.",
                 "Entrambe A e C possono funzionare."
               ],
-              "correctAnswers": [3],
-              "explanation": "Ho sedici anni est la forme la plus complète ; Ho sedici est courant à l'oral."
+              "question": "Question : « Quanti anni hai ? » réponse :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Ci vediamo domani ! » :",
+              "correctAnswers": [0],
+              "explanation": "Ci vediamo = on se voit (à bientôt).",
+              "id": "q4",
               "options": [
                 "On se voit demain !",
                 "À demain matin seulement !",
                 "Au revoir pour toujours !",
                 "Bonne nuit !"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ci vediamo = on se voit (à bientôt)."
+              "question": "« Ci vediamo domani ! » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Che cosa fai nel tempo libero ? »",
+              "correctAnswers": [1],
+              "explanation": "Che cosa fai = que fais-tu.",
+              "id": "q5",
               "options": [
                 "Où habites-tu ?",
                 "Que fais-tu pendant ton temps libre ?",
                 "Quelle heure est-il ?",
                 "Comment tu t'appelles ?"
               ],
-              "correctAnswers": [1],
-              "explanation": "Che cosa fai = que fais-tu."
+              "question": "« Che cosa fai nel tempo libero ? »",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« La mia famiglia è numerosa » :",
+              "correctAnswers": [0],
+              "explanation": "Numerosa = nombreuse.",
+              "id": "q6",
               "options": [
                 "Ma famille est nombreuse.",
                 "Ma famille est petite.",
                 "Je n'ai pas de famille.",
                 "Ma famille est en Italie."
               ],
-              "correctAnswers": [0],
-              "explanation": "Numerosa = nombreuse."
+              "question": "« La mia famiglia è numerosa » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Preferisco studiare la sera » :",
+              "correctAnswers": [0],
+              "explanation": "Preferire + infinitif = préférer...",
+              "id": "q7",
               "options": [
                 "Je préfère étudier le soir.",
                 "Je déteste étudier.",
                 "J'étudie le matin.",
                 "Je ne étudie pas."
               ],
-              "correctAnswers": [0],
-              "explanation": "Preferire + infinitif = préférer..."
+              "question": "« Preferisco studiare la sera » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Abbiamo una casa vicino al mare » :",
+              "correctAnswers": [0],
+              "explanation": "Vicino al mare = près de la mer.",
+              "id": "q8",
               "options": [
                 "Nous avons une maison près de la mer.",
                 "Nous habitons la montagne.",
                 "Nous n'avons pas de maison.",
                 "La mer est loin."
               ],
-              "correctAnswers": [0],
-              "explanation": "Vicino al mare = près de la mer."
+              "question": "« Abbiamo una casa vicino al mare » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Mi chiamo Giulia e ho due sorelle » :",
+              "correctAnswers": [0],
+              "explanation": "Mi chiamo = je m'appelle ; sorelle = sœurs.",
+              "id": "q9",
               "options": [
                 "Je m'appelle Giulia et j'ai deux sœurs.",
                 "Giulia a deux frères.",
                 "Je suis prof.",
                 "Giulia est ma sœur."
               ],
-              "correctAnswers": [0],
-              "explanation": "Mi chiamo = je m'appelle ; sorelle = sœurs."
+              "question": "« Mi chiamo Giulia e ho due sorelle » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "Salutation du soir :",
+              "correctAnswers": [1],
+              "explanation": "Buonasera = bonsoir ; buonanotte au moment de dormir.",
+              "id": "q10",
               "options": [
                 "Buongiorno",
                 "Buonasera",
                 "Buonanotte (au coucher)",
                 "Ciao (matin)"
               ],
-              "correctAnswers": [1],
-              "explanation": "Buonasera = bonsoir ; buonanotte au moment de dormir."
+              "question": "Salutation du soir :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sintesi u1"
         }
-      ]
+      ],
+      "title": "Famille, école et loisirs"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Décrire et raconter",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Passato prossimo: auxiliaires",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels auxiliaires forment le passé composé ?",
-              "options": ["avere", "essere", "fare", "dare"],
               "correctAnswers": [0, 1],
-              "explanation": "Passato prossimo = avere ou essere + participe passé."
+              "explanation": "Passato prossimo = avere ou essere + participe passé.",
+              "id": "q1",
+              "options": ["avere", "essere", "fare", "dare"],
+              "question": "Quels auxiliaires forment le passé composé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Ho mangiato » : auxiliaire",
-              "options": ["essere", "avere", "stare", "andare"],
               "correctAnswers": [1],
-              "explanation": "Mangiare se conjugue avec avere."
+              "explanation": "Mangiare se conjugue avec avere.",
+              "id": "q2",
+              "options": ["essere", "avere", "stare", "andare"],
+              "question": "« Ho mangiato » : auxiliaire",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Sono andato a scuola » :",
+              "correctAnswers": [0],
+              "explanation": "Andare → essere au passé composé (mouvement).",
+              "id": "q3",
               "options": [
                 "verbe de mouvement avec essere",
                 "verbe avec avere seulement",
                 "futur",
                 "présent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Andare → essere au passé composé (mouvement)."
+              "question": "« Sono andato a scuola » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "Participe de « parlare » :",
+              "correctAnswers": [0],
+              "explanation": "-are → -ato : parlato.",
+              "id": "q4",
               "options": ["parlato", "parlata", "parlati", "parlando"],
-              "correctAnswers": [0],
-              "explanation": "-are → -ato : parlato."
+              "question": "Participe de « parlare » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "Féminin : « Lei è andata » accorde",
-              "options": ["andato", "andata", "andati", "andate"],
               "correctAnswers": [1],
-              "explanation": "Avec essere, accord avec le sujet : andata."
+              "explanation": "Avec essere, accord avec le sujet : andata.",
+              "id": "q5",
+              "options": ["andato", "andata", "andati", "andate"],
+              "question": "Féminin : « Lei è andata » accorde",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Abbiamo finito i compiti » :",
+              "correctAnswers": [0],
+              "explanation": "Finire + avere ; compiti = devoirs.",
+              "id": "q6",
               "options": [
                 "Nous avons fini les devoirs.",
                 "Nous finissons.",
                 "Nous allons finir.",
                 "Nous n'avons pas de devoirs."
               ],
-              "correctAnswers": [0],
-              "explanation": "Finire + avere ; compiti = devoirs."
+              "question": "« Abbiamo finito i compiti » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Non ho capito » :",
+              "correctAnswers": [0],
+              "explanation": "Passé composé négatif.",
+              "id": "q7",
               "options": [
                 "Je n'ai pas compris.",
                 "Je ne comprends pas.",
                 "J'ai compris.",
                 "Je comprendrai."
               ],
-              "correctAnswers": [0],
-              "explanation": "Passé composé négatif."
+              "question": "« Non ho capito » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "Verbe « vedere » passé : « ho ___ »",
+              "correctAnswers": [0],
+              "explanation": "Visto ou veduto acceptés ; visto plus fréquent.",
+              "id": "q8",
               "options": ["veduto / visto", "vedato", "vedendo", "vedo"],
-              "correctAnswers": [0],
-              "explanation": "Visto ou veduto acceptés ; visto plus fréquent."
+              "question": "Verbe « vedere » passé : « ho ___ »",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Siamo usciti ieri sera » :",
+              "correctAnswers": [0],
+              "explanation": "Uscire + essere ; ieri sera = hier soir.",
+              "id": "q9",
               "options": [
                 "Nous sommes sortis hier soir.",
                 "Nous sortons ce soir.",
                 "Nous restons.",
                 "Nous entrons."
               ],
-              "correctAnswers": [0],
-              "explanation": "Uscire + essere ; ieri sera = hier soir."
+              "question": "« Siamo usciti ieri sera » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "Marqueur temporel passé :",
-              "options": ["domani", "ieri", "sempre", "adesso"],
               "correctAnswers": [1],
-              "explanation": "Ieri = hier → passé."
+              "explanation": "Ieri = hier → passé.",
+              "id": "q10",
+              "options": ["domani", "ieri", "sempre", "adesso"],
+              "question": "Marqueur temporel passé :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Passato prossimo: auxiliaires"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Raccontare la giornata",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels mots situent un récit au passé ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Ieri et la settimana scorsa = passé ; les autres = futur.",
+              "id": "q1",
               "options": [
                 "ieri",
                 "la settimana scorsa",
                 "tra un anno",
                 "domani mattina"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ieri et la settimana scorsa = passé ; les autres = futur."
+              "question": "Quels mots situent un récit au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Stamattina mi sono svegliato tardi » :",
+              "correctAnswers": [0],
+              "explanation": "Stamattina = ce matin ; svegliarsi + essere.",
+              "id": "q2",
               "options": [
                 "Ce matin je me suis réveillé tard.",
                 "Demain je me lèverai tard.",
                 "Je ne me réveille jamais.",
                 "Je suis malade."
               ],
-              "correctAnswers": [0],
-              "explanation": "Stamattina = ce matin ; svegliarsi + essere."
+              "question": "« Stamattina mi sono svegliato tardi » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "Enchaînement : « Poi ho ___ (prendere) il bus »",
+              "correctAnswers": [0],
+              "explanation": "Prendere → preso (irrégulier).",
+              "id": "q3",
               "options": ["preso", "prenduto", "prendato", "prende"],
-              "correctAnswers": [0],
-              "explanation": "Prendere → preso (irrégulier)."
+              "question": "Enchaînement : « Poi ho ___ (prendere) il bus »",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Dopo scuola sono andata in piscina » :",
+              "correctAnswers": [0],
+              "explanation": "Piscina = piscine ; andata accord féminin.",
+              "id": "q4",
               "options": [
                 "Après l'école je suis allée à la piscine.",
                 "Avant l'école.",
                 "Je n'aime pas la piscine.",
                 "Je vais demain."
               ],
-              "correctAnswers": [0],
-              "explanation": "Piscina = piscine ; andata accord féminin."
+              "question": "« Dopo scuola sono andata in piscina » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Alla fine » :",
-              "options": ["au début", "à la fin", "souvent", "parfois"],
               "correctAnswers": [1],
-              "explanation": "Alla fine = à la fin (du récit)."
+              "explanation": "Alla fine = à la fin (du récit).",
+              "id": "q5",
+              "options": ["au début", "à la fin", "souvent", "parfois"],
+              "question": "« Alla fine » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Prima ho fatto colazione, ___ sono uscito »",
-              "options": ["poi", "mai", "sempre", "niente"],
               "correctAnswers": [0],
-              "explanation": "Prima ... poi = d'abord ... ensuite."
+              "explanation": "Prima ... poi = d'abord ... ensuite.",
+              "id": "q6",
+              "options": ["poi", "mai", "sempre", "niente"],
+              "question": "« Prima ho fatto colazione, ___ sono uscito »",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Ho passato una bella giornata » :",
+              "correctAnswers": [0],
+              "explanation": "Passato prossimo de passare.",
+              "id": "q7",
               "options": [
                 "J'ai passé une belle journée.",
                 "Je passe une mauvaise journée.",
                 "La journée continue.",
                 "Je suis en vacances une semaine."
               ],
-              "correctAnswers": [0],
-              "explanation": "Passato prossimo de passare."
+              "question": "« Ho passato una bella giornata » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Non sono andato a lezione » :",
+              "correctAnswers": [0],
+              "explanation": "Lezione = cours/leçon.",
+              "id": "q8",
               "options": [
                 "Je ne suis pas allé en cours.",
                 "Je vais en cours.",
                 "J'aime les cours.",
                 "Le cours est annulé demain."
               ],
-              "correctAnswers": [0],
-              "explanation": "Lezione = cours/leçon."
+              "question": "« Non sono andato a lezione » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Abbiamo guardato un film » :",
+              "correctAnswers": [0],
+              "explanation": "Guardare + avere.",
+              "id": "q9",
               "options": [
                 "Nous avons regardé un film.",
                 "Nous regardons.",
                 "Nous lirons.",
                 "Nous dormons."
               ],
-              "correctAnswers": [0],
-              "explanation": "Guardare + avere."
+              "question": "« Abbiamo guardato un film » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Sera » dans « ieri sera » :",
-              "options": ["matin", "soir", "midi", "nuit"],
               "correctAnswers": [1],
-              "explanation": "Sera = soir."
+              "explanation": "Sera = soir.",
+              "id": "q10",
+              "options": ["matin", "soir", "midi", "nuit"],
+              "question": "« Sera » dans « ieri sera » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Raccontare la giornata"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Descrivere l'aspetto",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels mots décrivent l'apparence ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Capelli (cheveux) et occhi (yeux) ; quaderno = cahier.",
+              "id": "q1",
               "options": [
                 "i capelli",
                 "la stazione",
                 "gli occhi",
                 "il quaderno"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Capelli (cheveux) et occhi (yeux) ; quaderno = cahier."
+              "question": "Quels mots décrivent l'apparence ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Ha i capelli castani » :",
+              "correctAnswers": [0],
+              "explanation": "Castani = châtains.",
+              "id": "q2",
               "options": [
                 "Il a les cheveux châtains.",
                 "Elle a les yeux bleus.",
                 "Il est grand.",
                 "Il est chauve."
               ],
-              "correctAnswers": [0],
-              "explanation": "Castani = châtains."
+              "question": "« Ha i capelli castani » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« È di media statura » :",
+              "correctAnswers": [0],
+              "explanation": "Media statura = taille moyenne.",
+              "id": "q3",
               "options": [
                 "de taille moyenne",
                 "très grand",
                 "très petit",
                 "mince"
               ],
-              "correctAnswers": [0],
-              "explanation": "Media statura = taille moyenne."
+              "question": "« È di media statura » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Porta gli occhiali » :",
+              "correctAnswers": [0],
+              "explanation": "Portare = porter (vêtements/accessoires).",
+              "id": "q4",
               "options": [
                 "Il porte des lunettes.",
                 "Il a mal aux yeux.",
                 "Il achète des lunettes.",
                 "Il n'a pas de lunettes."
               ],
-              "correctAnswers": [0],
-              "explanation": "Portare = porter (vêtements/accessoires)."
+              "question": "« Porta gli occhiali » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Magro / magra » :",
+              "correctAnswers": [0],
+              "explanation": "Magro = mince.",
+              "id": "q5",
               "options": ["mince", "gros", "grand", "petit"],
-              "correctAnswers": [0],
-              "explanation": "Magro = mince."
+              "question": "« Magro / magra » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Ha barba e baffi » :",
+              "correctAnswers": [0],
+              "explanation": "Barba = barbe ; baffi = moustache.",
+              "id": "q6",
               "options": [
                 "barbe et moustache",
                 "cheveux longs",
                 "yeux verts",
                 "peau claire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Barba = barbe ; baffi = moustache."
+              "question": "« Ha barba e baffi » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Sembra simpatico » :",
+              "correctAnswers": [0],
+              "explanation": "Sembrare = sembler.",
+              "id": "q7",
               "options": [
                 "Il a l'air sympathique.",
                 "Il est antipathique.",
                 "Il parle peu.",
                 "Il est prof."
               ],
-              "correctAnswers": [0],
-              "explanation": "Sembrare = sembler."
+              "question": "« Sembra simpatico » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Biondo » (capelli) :",
+              "correctAnswers": [0],
+              "explanation": "Biondo = blond.",
+              "id": "q8",
               "options": ["blond", "brun", "roux", "noir"],
-              "correctAnswers": [0],
-              "explanation": "Biondo = blond."
+              "question": "« Biondo » (capelli) :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Indossa una maglietta blu » :",
+              "correctAnswers": [0],
+              "explanation": "Indossare = porter (vêtement).",
+              "id": "q9",
               "options": [
                 "Il porte un t-shirt bleu.",
                 "Il achète un pantalon.",
                 "Il enlève sa veste.",
                 "Il n'aime pas le bleu."
               ],
-              "correctAnswers": [0],
-              "explanation": "Indossare = porter (vêtement)."
+              "question": "« Indossa una maglietta blu » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Assomiglia a suo padre » :",
+              "correctAnswers": [0],
+              "explanation": "Assomigliare a = ressembler à.",
+              "id": "q10",
               "options": [
                 "Il ressemble à son père.",
                 "Il voit son père.",
                 "Il habite chez son père.",
                 "Il appelle son père."
               ],
-              "correctAnswers": [0],
-              "explanation": "Assomigliare a = ressembler à."
+              "question": "« Assomiglia a suo padre » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Descrivere l'aspetto"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Descrivere un luogo",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels adjectifs décrivent un lieu agréable ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Accogliente (accueillant) et silenzioso ; rumoroso/pericoloso plus négatifs.",
+              "id": "q1",
               "options": [
                 "accogliente",
                 "rumoroso",
                 "silenzioso",
                 "pericoloso"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Accogliente (accueillant) et silenzioso ; rumoroso/pericoloso plus négatifs."
+              "question": "Quels adjectifs décrivent un lieu agréable ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« La mia camera è luminosa » :",
+              "correctAnswers": [0],
+              "explanation": "Luminosa = lumineuse.",
+              "id": "q2",
               "options": [
                 "Ma chambre est lumineuse.",
                 "Ma chambre est sombre.",
                 "Ma chambre est petite.",
                 "Je n'ai pas de chambre."
               ],
-              "correctAnswers": [0],
-              "explanation": "Luminosa = lumineuse."
+              "question": "« La mia camera è luminosa » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« C'è molta gente » :",
+              "correctAnswers": [0],
+              "explanation": "C'è = il y a ; gente = monde.",
+              "id": "q3",
               "options": [
                 "Il y a beaucoup de monde.",
                 "Il n'y a personne.",
                 "Il fait froid.",
                 "C'est fermé."
               ],
-              "correctAnswers": [0],
-              "explanation": "C'è = il y a ; gente = monde."
+              "question": "« C'è molta gente » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Spazioso » :",
+              "correctAnswers": [0],
+              "explanation": "Spazioso = spacieux.",
+              "id": "q4",
               "options": ["spacieux", "étroit", "sale", "vieux"],
-              "correctAnswers": [0],
-              "explanation": "Spazioso = spacieux."
+              "question": "« Spazioso » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« In fondo alla strada » :",
+              "correctAnswers": [0],
+              "explanation": "In fondo a = au fond / bout de.",
+              "id": "q5",
               "options": [
                 "au bout de la rue",
                 "au milieu",
                 "devant la maison",
                 "à gauche"
               ],
-              "correctAnswers": [0],
-              "explanation": "In fondo a = au fond / bout de."
+              "question": "« In fondo alla strada » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« La città è antica ma bella » :",
+              "correctAnswers": [0],
+              "explanation": "Antica = ancienne ; ma = mais.",
+              "id": "q6",
               "options": [
                 "La ville est ancienne mais belle.",
                 "La ville est moderne.",
                 "La ville est laide.",
                 "Je ne connais pas la ville."
               ],
-              "correctAnswers": [0],
-              "explanation": "Antica = ancienne ; ma = mais."
+              "question": "« La città è antica ma bella » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Pulito / pulita » :",
+              "correctAnswers": [0],
+              "explanation": "Pulito = propre.",
+              "id": "q7",
               "options": ["propre", "sale", "grand", "neuf"],
-              "correctAnswers": [0],
-              "explanation": "Pulito = propre."
+              "question": "« Pulito / pulita » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Si trova vicino al centro » :",
+              "correctAnswers": [0],
+              "explanation": "Si trova = se trouve (on le trouve).",
+              "id": "q8",
               "options": [
                 "On le trouve près du centre.",
                 "C'est loin.",
                 "C'est fermé.",
                 "C'est au nord."
               ],
-              "correctAnswers": [0],
-              "explanation": "Si trova = se trouve (on le trouve)."
+              "question": "« Si trova vicino al centro » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Panorama » :",
+              "correctAnswers": [0],
+              "explanation": "Panorama = vue d'ensemble.",
+              "id": "q9",
               "options": ["vue / panorama", "bruit", "odeur", "prix"],
-              "correctAnswers": [0],
-              "explanation": "Panorama = vue d'ensemble."
+              "question": "« Panorama » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Fa caldo in questa stanza » :",
+              "correctAnswers": [0],
+              "explanation": "Fa caldo = il fait chaud (impersonnel).",
+              "id": "q10",
               "options": [
                 "Il fait chaud dans cette pièce.",
                 "Il fait froid.",
                 "Il pleut.",
                 "La pièce est grande."
               ],
-              "correctAnswers": [0],
-              "explanation": "Fa caldo = il fait chaud (impersonnel)."
+              "question": "« Fa caldo in questa stanza » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Descrivere un luogo"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Imperfetto: introduction",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "L'imparfait sert souvent à :",
+              "correctAnswers": [0, 2],
+              "explanation": "Imparfait = description, habitude ; passato prossimo pour action ponctuelle.",
+              "id": "q1",
               "options": [
                 "descrivere abitudini passate",
                 "un'azione puntualissima ieri",
                 "descrire une habitude passée",
                 "raconter une action ponctuelle hier"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Imparfait = description, habitude ; passato prossimo pour action ponctuelle."
+              "question": "L'imparfait sert souvent à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Quando ero piccolo » :",
+              "correctAnswers": [0],
+              "explanation": "Ero = imparfait de essere.",
+              "id": "q2",
               "options": [
                 "Quand j'étais petit",
                 "Quand je serai petit",
                 "Parce que je suis petit",
                 "Si j'étais petit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ero = imparfait de essere."
+              "question": "« Quando ero piccolo » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "Imparfait de « parlare » : io",
+              "correctAnswers": [0],
+              "explanation": "-are → -avo : parlavo.",
+              "id": "q3",
               "options": ["parlavo", "parlai", "parlerò", "parlo"],
-              "correctAnswers": [0],
-              "explanation": "-are → -avo : parlavo."
+              "question": "Imparfait de « parlare » : io",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Andavo sempre a scuola a piedi » :",
+              "correctAnswers": [0],
+              "explanation": "Habitude passée → imperfetto.",
+              "id": "q4",
               "options": [
                 "J'allais toujours à l'école à pied.",
                 "Je suis allé une fois.",
                 "J'irai demain.",
                 "Je n'aime pas marcher."
               ],
-              "correctAnswers": [0],
-              "explanation": "Habitude passée → imperfetto."
+              "question": "« Andavo sempre a scuola a piedi » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« C'era il sole » :",
+              "correctAnswers": [0],
+              "explanation": "C'era = il y avait (imparfait).",
+              "id": "q5",
               "options": [
                 "Il y avait du soleil.",
                 "Il y a du soleil.",
                 "Il fera soleil.",
                 "Il pleut."
               ],
-              "correctAnswers": [0],
-              "explanation": "C'era = il y avait (imparfait)."
+              "question": "« C'era il sole » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "Imparfait « avere » : io",
+              "correctAnswers": [0],
+              "explanation": "Avevo = j'avais.",
+              "id": "q6",
               "options": ["avevo", "ebbi", "ho avuto", "avrò"],
-              "correctAnswers": [0],
-              "explanation": "Avevo = j'avais."
+              "question": "Imparfait « avere » : io",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Mentre studiavo » :",
+              "correctAnswers": [0],
+              "explanation": "Mentre + imparfait = pendant que.",
+              "id": "q7",
               "options": [
                 "Pendant que j'étudiais",
                 "Après avoir étudié",
                 "Avant d'étudier",
                 "Sans étudier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mentre + imparfait = pendant que."
+              "question": "« Mentre studiavo » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Facevo sport ogni weekend » :",
+              "correctAnswers": [0],
+              "explanation": "Facevo = imparfait de fare.",
+              "id": "q8",
               "options": [
                 "Je faisais du sport chaque week-end.",
                 "Je fais du sport.",
                 "Je ferai du sport.",
                 "Je n'aime pas le sport."
               ],
-              "correctAnswers": [0],
-              "explanation": "Facevo = imparfait de fare."
+              "question": "« Facevo sport ogni weekend » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "Marqueur d'habitude :",
+              "correctAnswers": [0],
+              "explanation": "Sempre avec imparfait = toujours (habitude).",
+              "id": "q9",
               "options": [
                 "sempre",
                 "una volta sola ieri",
                 "subito dopo",
                 "mai (sans contexte passé)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sempre avec imparfait = toujours (habitude)."
+              "question": "Marqueur d'habitude :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Eravamo felici » :",
+              "correctAnswers": [0],
+              "explanation": "Eravamo = imparfait de essere.",
+              "id": "q10",
               "options": [
                 "Nous étions heureux.",
                 "Nous sommes heureux.",
                 "Nous serons heureux.",
                 "Nous avons été heureux une fois."
               ],
-              "correctAnswers": [0],
-              "explanation": "Eravamo = imparfait de essere."
+              "question": "« Eravamo felici » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Imperfetto: introduction"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Confrontare passato prossimo e imperfetto",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quelles phrases mélangent bien imparfait (cadre) et passé composé (action) ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Mentre + imparfait / passé composé ponctuel ; domani = futur.",
+              "id": "q1",
               "options": [
                 "Mentre leggevo, ha squillato il telefono.",
                 "Ieri ho mangiato e sono uscito.",
                 "Ero a casa quando è arrivato Marco.",
                 "Domani vado a Roma."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Mentre + imparfait / passé composé ponctuel ; domani = futur."
+              "question": "Quelles phrases mélangent bien imparfait (cadre) et passé composé (action) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Studiavo quando sei entrato » :",
+              "correctAnswers": [0],
+              "explanation": "Action en cours (imparfait) + entrée (passé composé).",
+              "id": "q2",
               "options": [
                 "J'étudiais quand tu es entré.",
                 "J'ai étudié puis tu es entré.",
                 "Je étudierai.",
                 "Tu es sorti."
               ],
-              "correctAnswers": [0],
-              "explanation": "Action en cours (imparfait) + entrée (passé composé)."
+              "question": "« Studiavo quando sei entrato » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "Action ponctuelle hier :",
+              "correctAnswers": [1],
+              "explanation": "Une fois hier → passato prossimo.",
+              "id": "q3",
               "options": [
                 "andavo al cinema",
                 "sono andato al cinema",
                 "andavo sempre",
                 "vado al cinema"
               ],
-              "correctAnswers": [1],
-              "explanation": "Une fois hier → passato prossimo."
+              "question": "Action ponctuelle hier :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "Description météo continue :",
-              "options": ["Pioveva", "È piovuto", "Pioverà", "Piove"],
               "correctAnswers": [0],
-              "explanation": "Pioveva = il pleuvait (cadre)."
+              "explanation": "Pioveva = il pleuvait (cadre).",
+              "id": "q4",
+              "options": ["Pioveva", "È piovuto", "Pioverà", "Piove"],
+              "question": "Description météo continue :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Ho visto un film interessante » :",
+              "correctAnswers": [0],
+              "explanation": "Passato prossimo = action achevée.",
+              "id": "q5",
               "options": [
                 "action terminée",
                 "habitude",
                 "description",
                 "futur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passato prossimo = action achevée."
+              "question": "« Ho visto un film interessante » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Da bambino giocavo nel parco » :",
+              "correctAnswers": [0],
+              "explanation": "Da bambino + imperfait = quand j'étais enfant.",
+              "id": "q6",
               "options": [
                 "habitude d'enfance",
                 "hier seulement",
                 "demain",
                 "maintenant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Da bambino + imperfait = quand j'étais enfant."
+              "question": "« Da bambino giocavo nel parco » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« All'improvviso » introduit souvent :",
+              "correctAnswers": [0],
+              "explanation": "All'improvviso = soudain → passé composé.",
+              "id": "q7",
               "options": [
                 "un'azione improvvisa",
                 "une description",
                 "une habitude",
                 "un souhait"
               ],
-              "correctAnswers": [0],
-              "explanation": "All'improvviso = soudain → passé composé."
+              "question": "« All'improvviso » introduit souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Erano le otto quando sono partito » :",
+              "correctAnswers": [0],
+              "explanation": "Heure (cadre) + partenza (action).",
+              "id": "q8",
               "options": [
                 "Il était huit heures quand je suis parti.",
                 "Il est huit heures.",
                 "Je partirai à huit.",
                 "Je suis arrivé."
               ],
-              "correctAnswers": [0],
-              "explanation": "Heure (cadre) + partenza (action)."
+              "question": "« Erano le otto quando sono partito » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Non sapevo » :",
+              "correctAnswers": [0],
+              "explanation": "État mental passé → imperfait.",
+              "id": "q9",
               "options": [
                 "Je ne savais pas.",
                 "Je n'ai pas su.",
                 "Je ne saurai pas.",
                 "Je sais."
               ],
-              "correctAnswers": [0],
-              "explanation": "État mental passé → imperfait."
+              "question": "« Non sapevo » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Ho conosciuto Lucia l'anno scorso » :",
+              "correctAnswers": [0],
+              "explanation": "Conoscere quelqu'un (première fois) → passato prossimo.",
+              "id": "q10",
               "options": [
                 "Rencontre ponctuelle",
                 "Je la connaissais déjà longtemps",
                 "Habitude",
                 "Futur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conoscere quelqu'un (première fois) → passato prossimo."
+              "question": "« Ho conosciuto Lucia l'anno scorso » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Confrontare passato prossimo e imperfetto"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Pronomi diretti",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels pronoms remplacent un COD ?",
-              "options": ["lo", "la", "gli", "mi"],
               "correctAnswers": [0, 1],
-              "explanation": "Lo/la = COD ; gli = COI ; mi = complément réfléchi ou COI selon contexte."
+              "explanation": "Lo/la = COD ; gli = COI ; mi = complément réfléchi ou COI selon contexte.",
+              "id": "q1",
+              "options": ["lo", "la", "gli", "mi"],
+              "question": "Quels pronoms remplacent un COD ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Vedo Marco » → « ___ vedo »",
+              "correctAnswers": [0],
+              "explanation": "Marco masculin singulier → lo.",
+              "id": "q2",
               "options": ["Lo", "La", "Gli", "Le"],
-              "correctAnswers": [0],
-              "explanation": "Marco masculin singulier → lo."
+              "question": "« Vedo Marco » → « ___ vedo »",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Compro la rivista » →",
+              "correctAnswers": [0],
+              "explanation": "Rivista féminin → la.",
+              "id": "q3",
               "options": ["La compro", "Lo compro", "Li compro", "Le compro"],
-              "correctAnswers": [0],
-              "explanation": "Rivista féminin → la."
+              "question": "« Compro la rivista » →",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Non ___ capisco » (problema)",
+              "correctAnswers": [0],
+              "explanation": "Problema masculin → lo capisco.",
+              "id": "q4",
               "options": ["lo", "la", "li", "le"],
-              "correctAnswers": [0],
-              "explanation": "Problema masculin → lo capisco."
+              "question": "« Non ___ capisco » (problema)",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "Pluriel masculin « i libri » :",
+              "correctAnswers": [0],
+              "explanation": "Li = les (COD masc. plur.).",
+              "id": "q5",
               "options": ["li", "le", "lo", "la"],
-              "correctAnswers": [0],
-              "explanation": "Li = les (COD masc. plur.)."
+              "question": "Pluriel masculin « i libri » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Le mie amiche » COD : « ___ invito »",
+              "correctAnswers": [0],
+              "explanation": "Amiche féminin pluriel → le invito.",
+              "id": "q6",
               "options": ["le", "li", "la", "lo"],
-              "correctAnswers": [0],
-              "explanation": "Amiche féminin pluriel → le invito."
+              "question": "« Le mie amiche » COD : « ___ invito »",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "Position avec « avere » passé : « L'ho visto »",
+              "correctAnswers": [0],
+              "explanation": "Lo/L' + ho + participio.",
+              "id": "q7",
               "options": [
                 "pronom avant l'auxiliaire",
                 "pronom après participe",
                 "pronom en tête de phrase seulement",
                 "pas de pronom"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lo/L' + ho + participio."
+              "question": "Position avec « avere » passé : « L'ho visto »",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Ti chiamo » : « ti » est",
+              "correctAnswers": [0],
+              "explanation": "Chiamare qualcuno → ti = à toi (COI).",
+              "id": "q8",
               "options": ["COI (à toi)", "COD", "sujet", "adjectif"],
-              "correctAnswers": [0],
-              "explanation": "Chiamare qualcuno → ti = à toi (COI)."
+              "question": "« Ti chiamo » : « ti » est",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Mangio la pizza » →",
+              "correctAnswers": [0],
+              "explanation": "Pizza féminin → la mangio.",
+              "id": "q9",
               "options": ["La mangio", "Lo mangio", "Gli mangio", "Mi mangio"],
-              "correctAnswers": [0],
-              "explanation": "Pizza féminin → la mangio."
+              "question": "« Mangio la pizza » →",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Guarda quelle foto ! » → « ___ guarda ! »",
-              "options": ["Le", "Li", "Lo", "La"],
               "correctAnswers": [0],
-              "explanation": "Foto féminin pluriel (le foto) → le guarda."
+              "explanation": "Foto féminin pluriel (le foto) → le guarda.",
+              "id": "q10",
+              "options": ["Le", "Li", "Lo", "La"],
+              "question": "« Guarda quelle foto ! » → « ___ guarda ! »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pronomi diretti"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Espressioni temporali",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quelles expressions indiquent la durée ou la fréquence ?",
-              "options": ["spesso", "per due ore", "mai", "subito"],
               "correctAnswers": [0, 1],
-              "explanation": "Spesso (souvent) et per due ore (pendant deux heures) ; subito = tout de suite."
+              "explanation": "Spesso (souvent) et per due ore (pendant deux heures) ; subito = tout de suite.",
+              "id": "q1",
+              "options": ["spesso", "per due ore", "mai", "subito"],
+              "question": "Quelles expressions indiquent la durée ou la fréquence ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« Da tre anni » :",
+              "correctAnswers": [0],
+              "explanation": "Da + durée = depuis (action continue).",
+              "id": "q2",
               "options": [
                 "depuis trois ans",
                 "pendant trois ans (terminé)",
                 "il y a trois ans",
                 "dans trois ans"
               ],
-              "correctAnswers": [0],
-              "explanation": "Da + durée = depuis (action continue)."
+              "question": "« Da tre anni » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Fra poco » :",
+              "correctAnswers": [0],
+              "explanation": "Fra poco = bientôt / dans un instant.",
+              "id": "q3",
               "options": [
                 "dans peu de temps",
                 "il y a longtemps",
                 "jamais",
                 "toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fra poco = bientôt / dans un instant."
+              "question": "« Fra poco » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Di solito » :",
+              "correctAnswers": [0],
+              "explanation": "Di solito = usually.",
+              "id": "q4",
               "options": ["d'habitude", "parfois", "rarement", "une fois"],
-              "correctAnswers": [0],
-              "explanation": "Di solito = usually."
+              "question": "« Di solito » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« Tardi la sera » :",
+              "correctAnswers": [0],
+              "explanation": "Tardi = tard.",
+              "id": "q5",
               "options": [
                 "tard le soir",
                 "tôt le matin",
                 "à midi",
                 "l'après-midi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tardi = tard."
+              "question": "« Tardi la sera » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Presto » (tempo) :",
+              "correctAnswers": [0],
+              "explanation": "Presto = tôt ou bientôt.",
+              "id": "q6",
               "options": [
                 "tôt / bientôt selon contexte",
                 "toujours",
                 "jamais",
                 "souvent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Presto = tôt ou bientôt."
+              "question": "« Presto » (tempo) :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Ogni tanto » :",
+              "correctAnswers": [0],
+              "explanation": "Ogni tanto = de temps en temps.",
+              "id": "q7",
               "options": [
                 "de temps en temps",
                 "chaque jour",
                 "chaque heure",
                 "sans arrêt"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ogni tanto = de temps en temps."
+              "question": "« Ogni tanto » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Fin da piccolo » :",
+              "correctAnswers": [0],
+              "explanation": "Fin da = dès / depuis (petit).",
+              "id": "q8",
               "options": [
                 "depuis petit",
                 "quand j'étais grand",
                 "demain",
                 "hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin da = dès / depuis (petit)."
+              "question": "« Fin da piccolo » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Per tutta la giornata » :",
+              "correctAnswers": [0],
+              "explanation": "Per tutta la giornata = durée journée entière.",
+              "id": "q9",
               "options": [
                 "toute la journée",
                 "une heure",
                 "le matin seulement",
                 "la nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Per tutta la giornata = durée journée entière."
+              "question": "« Per tutta la giornata » :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« L'altro ieri » :",
+              "correctAnswers": [0],
+              "explanation": "L'altro ieri = avant-hier.",
+              "id": "q10",
               "options": [
                 "avant-hier",
                 "hier",
                 "demain",
                 "la semaine prochaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'altro ieri = avant-hier."
+              "question": "« L'altro ieri » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Espressioni temporali"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Connettivi narrativi",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Quels connecteurs enchaînent un récit ?",
-              "options": ["poi", "però", "quindi", "perché"],
               "correctAnswers": [0, 2],
-              "explanation": "Poi (ensuite) et quindi (donc) ; però = mais ; perché = parce que."
+              "explanation": "Poi (ensuite) et quindi (donc) ; però = mais ; perché = parce que.",
+              "id": "q1",
+              "options": ["poi", "però", "quindi", "perché"],
+              "question": "Quels connecteurs enchaînent un récit ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« All'inizio » :",
+              "correctAnswers": [0],
+              "explanation": "All'inizio = au début du récit.",
+              "id": "q2",
               "options": ["au début", "à la fin", "soudain", "pendant"],
-              "correctAnswers": [0],
-              "explanation": "All'inizio = au début du récit."
+              "question": "« All'inizio » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« Infine » :",
+              "correctAnswers": [0],
+              "explanation": "Infine = enfin.",
+              "id": "q3",
               "options": ["enfin / pour finir", "cependant", "car", "avant"],
-              "correctAnswers": [0],
-              "explanation": "Infine = enfin."
+              "question": "« Infine » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Tuttavia » :",
+              "correctAnswers": [0],
+              "explanation": "Tuttavia = néanmoins, cependant.",
+              "id": "q4",
               "options": ["cependant", "donc", "ensuite", "parce que"],
-              "correctAnswers": [0],
-              "explanation": "Tuttavia = néanmoins, cependant."
+              "question": "« Tuttavia » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "« A quel punto » :",
+              "correctAnswers": [0],
+              "explanation": "A quel punto = à ce stade du récit.",
+              "id": "q5",
               "options": ["à ce moment-là", "au début", "demain", "souvent"],
-              "correctAnswers": [0],
-              "explanation": "A quel punto = à ce stade du récit."
+              "question": "« A quel punto » :",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Inoltre » :",
+              "correctAnswers": [0],
+              "explanation": "Inoltre = en outre, de plus.",
+              "id": "q6",
               "options": ["de plus", "mais", "donc", "avant"],
-              "correctAnswers": [0],
-              "explanation": "Inoltre = en outre, de plus."
+              "question": "« Inoltre » :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« D'un coup » en italien courant :",
+              "correctAnswers": [0],
+              "explanation": "All'improvviso = soudainement.",
+              "id": "q7",
               "options": ["all'improvviso", "sempre", "piano piano", "mai"],
-              "correctAnswers": [0],
-              "explanation": "All'improvviso = soudainement."
+              "question": "« D'un coup » en italien courant :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Prima... dopo... » structure :",
+              "correctAnswers": [0],
+              "explanation": "Ordre chronologique.",
+              "id": "q8",
               "options": [
                 "d'abord... ensuite...",
                 "mais... donc...",
                 "parce que... donc...",
                 "souvent... jamais..."
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre chronologique."
+              "question": "« Prima... dopo... » structure :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Così » (conclusion) :",
+              "correctAnswers": [0],
+              "explanation": "Così conclut une conséquence.",
+              "id": "q9",
               "options": [
                 "ainsi / voilà pourquoi",
                 "mais",
                 "pendant",
                 "souvent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Così conclut une conséquence."
+              "question": "« Così » (conclusion) :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Mentre » + imparfait sert à :",
+              "correctAnswers": [0],
+              "explanation": "Mentre = pendant que (simultanéité).",
+              "id": "q10",
               "options": [
                 "situer une action simultanée",
                 "introduire une opinion",
                 "saluer",
                 "demander l'heure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mentre = pendant que (simultanéité)."
+              "question": "« Mentre » + imparfait sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Connettivi narrativi"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Sintesi u2",
           "questions": [
             {
-              "id": "n01",
-              "type": "multiple_choice",
-              "prompt": "Pour raconter des vacances, on utilise souvent :",
+              "correctAnswers": [0, 1],
+              "explanation": "Actions passées + descriptions/imparfait ; futur/imperatif hors récit passé.",
+              "id": "q1",
               "options": [
                 "passato prossimo",
                 "imperfetto per descrivere",
                 "futuro semplice",
                 "imperativo"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Actions passées + descriptions/imparfait ; futur/imperatif hors récit passé."
+              "question": "Pour raconter des vacances, on utilise souvent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "n02",
-              "type": "single_choice",
-              "prompt": "« L'estate scorsa siamo andati al mare » :",
+              "correctAnswers": [0],
+              "explanation": "Estate scorsa = été dernier ; andare + essere.",
+              "id": "q2",
               "options": [
                 "L'été dernier nous sommes allés à la mer.",
                 "Nous irons l'été prochain.",
                 "Nous naimons pas la mer.",
                 "Il fait froid."
               ],
-              "correctAnswers": [0],
-              "explanation": "Estate scorsa = été dernier ; andare + essere."
+              "question": "« L'estate scorsa siamo andati al mare » :",
+              "type": "single_choice"
             },
             {
-              "id": "n03",
-              "type": "single_choice",
-              "prompt": "« La casa era piccola ma accogliente » :",
+              "correctAnswers": [0],
+              "explanation": "Imparfait de description.",
+              "id": "q3",
               "options": [
                 "La maison était petite mais accueillante.",
                 "La maison est grande.",
                 "La maison sera vendue.",
                 "Je n'ai pas vu la maison."
               ],
-              "correctAnswers": [0],
-              "explanation": "Imparfait de description."
+              "question": "« La casa era piccola ma accogliente » :",
+              "type": "single_choice"
             },
             {
-              "id": "n04",
-              "type": "single_choice",
-              "prompt": "« Ho incontrato molte persone interessanti » :",
+              "correctAnswers": [0],
+              "explanation": "Incontrare + passato prossimo.",
+              "id": "q4",
               "options": [
                 "J'ai rencontré des personnes intéressantes.",
                 "Je les rencontre tous les jours.",
                 "Je ne parle à personne.",
                 "Je les déteste."
               ],
-              "correctAnswers": [0],
-              "explanation": "Incontrare + passato prossimo."
+              "question": "« Ho incontrato molte persone interessanti » :",
+              "type": "single_choice"
             },
             {
-              "id": "n05",
-              "type": "single_choice",
-              "prompt": "Récit : ordre logique",
+              "correctAnswers": [0],
+              "explanation": "Intro, développement, conclusion classiques.",
+              "id": "q5",
               "options": [
                 "introduzione → svolgimento → conclusione",
                 "conclusione → svolgimento → introduzione",
                 "solo presente",
                 "solo futuro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intro, développement, conclusion classiques."
+              "question": "Récit : ordre logique",
+              "type": "single_choice"
             },
             {
-              "id": "n06",
-              "type": "single_choice",
-              "prompt": "« Raccontami la tua giornata » demande :",
+              "correctAnswers": [0],
+              "explanation": "Raccontare = raconter.",
+              "id": "q6",
               "options": [
                 "un récit de ta journée",
                 "ton adresse",
                 "ton age",
                 "ta matière préférée seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Raccontare = raconter."
+              "question": "« Raccontami la tua giornata » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "n07",
-              "type": "single_choice",
-              "prompt": "« Sembrava facile » :",
+              "correctAnswers": [0],
+              "explanation": "Sembrare à l'imparfait.",
+              "id": "q7",
               "options": [
                 "Cela semblait facile.",
                 "C'est facile maintenant.",
                 "Ce sera facile.",
                 "Ce n'est pas facile."
               ],
-              "correctAnswers": [0],
-              "explanation": "Sembrare à l'imparfait."
+              "question": "« Sembrava facile » :",
+              "type": "single_choice"
             },
             {
-              "id": "n08",
-              "type": "single_choice",
-              "prompt": "« Alla fine è andato tutto bene » :",
+              "correctAnswers": [0],
+              "explanation": "Alla fine + passato prossimo = conclusion positive.",
+              "id": "q8",
               "options": [
                 "Finalement tout s'est bien passé.",
                 "Au début c'était mal.",
                 "Rien ne va.",
                 "Il pleut."
               ],
-              "correctAnswers": [0],
-              "explanation": "Alla fine + passato prossimo = conclusion positive."
+              "question": "« Alla fine è andato tutto bene » :",
+              "type": "single_choice"
             },
             {
-              "id": "n09",
-              "type": "single_choice",
-              "prompt": "« Descrivi tuo fratello » → réponse attendue :",
+              "correctAnswers": [0],
+              "explanation": "Descrivere une personne = apparence + personnalité.",
+              "id": "q9",
               "options": [
                 "traits physiques et caractère",
                 "liste de courses",
                 "horaire de train",
                 "recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Descrivere une personne = apparence + personnalité."
+              "question": "« Descrivi tuo fratello » → réponse attendue :",
+              "type": "single_choice"
             },
             {
-              "id": "n10",
-              "type": "single_choice",
-              "prompt": "« Ieri ho studiato, poi ho riposato » enchaîne :",
+              "correctAnswers": [0],
+              "explanation": "Poi lie deux passés composés.",
+              "id": "q10",
               "options": [
                 "deux actions passées successives",
                 "habitude et futur",
                 "question et réponse",
                 "impératif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poi lie deux passés composés."
+              "question": "« Ieri ho studiato, poi ho riposato » enchaîne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sintesi u2"
         }
-      ]
+      ],
+      "title": "Décrire et raconter"
     }
-  ]
+  ],
+  "year": "1ere"
 }

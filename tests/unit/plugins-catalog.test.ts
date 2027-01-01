@@ -37,27 +37,32 @@ import type {
   PluginDefinition,
   PluginManifest,
 } from "@/lib/plugins/core/types";
-import { searchWorldBankIndicators } from "@/lib/plugins/packs/data/world-bank";
-import { jsonToolbox } from "@/lib/plugins/packs/dev/json-toolbox";
+import { searchWorldBankIndicators } from "@/lib/plugins/packs/data/statistiques";
 import {
+  getCratesPackage,
   getStackExchangeQuestion,
   searchStackExchange,
-} from "@/lib/plugins/packs/dev/stack-exchange";
+} from "@/lib/plugins/packs/dev/dev-opensource";
+import {
+  jsonToolbox,
+  webParseUrl,
+} from "@/lib/plugins/packs/dev/dev-web-toolbox";
 import { getFoodProduct } from "@/lib/plugins/packs/food/open-food-facts";
-import { getAirQuality } from "@/lib/plugins/packs/meteo/air-quality";
+import { getAirQuality } from "@/lib/plugins/packs/meteo/meteo";
 import {
   frHolidays,
   internationalHolidays,
   isPublicHoliday,
 } from "@/lib/plugins/packs/productivite/fr-holidays";
-import { arxivSearchPapers } from "@/lib/plugins/packs/research/arxiv";
 import {
   getHuggingFaceModel,
   searchHuggingFaceModels,
 } from "@/lib/plugins/packs/research/huggingface";
-import { searchSemanticScholarPapers } from "@/lib/plugins/packs/research/semantic-scholar";
-import { wikipediaSearch } from "@/lib/plugins/packs/research/wikipedia";
-import { webParseUrl } from "@/lib/plugins/packs/web/web-toolbox";
+import {
+  arxivSearchPapers,
+  searchSemanticScholarPapers,
+} from "@/lib/plugins/packs/research/recherche-scientifique";
+import { wikipediaSearch } from "@/lib/plugins/packs/research/wikimedia";
 import {
   fetchPublicJson,
   PUBLIC_API_MAX_BYTES,
@@ -98,53 +103,49 @@ describe("Catalogue de plugins", () => {
       (a, b) => a.localeCompare(b)
     );
     expect(ids).toEqual([
-      "air-quality",
       "airtable",
-      "arxiv",
       "asana",
       "brave",
       "brevo",
       "cloudflare",
-      "crossref",
+      "culture-oeuvres",
+      "data-gouv-geo",
+      "dev-opensource",
+      "dev-web-toolbox",
       "discord",
       "dockerhub",
-      "eurostat",
       "exchange-rate",
       "fr-holidays",
+      "gallica",
       "github",
-      "gitlab-public",
+      "google",
       "google-maps",
       "huggingface",
       "jira",
-      "json-toolbox",
       "linear",
       "make",
       "mapbox",
-      "mobilite-fr",
+      "meteo",
+      "mobilite-cartes",
+      "nasa",
       "neon",
       "notion",
       "npm",
       "open-food-facts",
-      "open-library",
-      "openalex",
+      "orientation",
       "posthog",
+      "recherche-scientifique",
       "resend",
-      "semantic-scholar",
       "sentry",
-      "slack",
       "sonarcloud",
-      "stack-exchange",
+      "statistiques",
       "stripe",
       "supabase",
-      "tvmaze",
+      "todoist",
       "twilio",
       "upstash",
       "vercel",
-      "weather",
-      "web-toolbox",
-      "wikidata",
-      "wikipedia",
-      "world-bank",
+      "wikimedia",
       "youtube",
       "zapier",
     ]);
@@ -232,9 +233,19 @@ describe("Catalogue de plugins", () => {
         expect(typeof pluginTool.execute).toBe("function");
       }
     }
-    expect(getPluginManifest("air-quality")?.tools[0]?.id).toBe(
-      "getAirQuality"
-    );
+    expect(getPluginManifest("air-quality")?.id).toBe("meteo");
+    expect(
+      getPluginManifest("air-quality")?.tools.some(
+        (tool) => tool.id === "getAirQuality"
+      )
+    ).toBe(true);
+    expect(getPluginManifest("arxiv")?.id).toBe("recherche-scientifique");
+    expect(
+      getPluginManifest("recherche-scientifique")?.tools.some(
+        (tool) => tool.id === "searchPubmedArticles"
+      )
+    ).toBe(true);
+    expect(typeof getCratesPackage.execute).toBe("function");
   });
 
   it("convertit une erreur réseau de plugin en ToolFailure Agent", async () => {
@@ -463,12 +474,12 @@ describe("Catalogue de plugins", () => {
         kind === "auth" ? "jeton-de-test" : undefined,
       userId: "user",
     });
-    // Seize outils, dont trois écritures : l'Agent est le seul canal qui les
+    // Vingt-six outils, dont trois écritures : l'Agent est le seul canal qui les
     // serve, et chacun de ces trois doit être marqué à approuver.
-    expect(githubTools).toHaveLength(16);
+    expect(githubTools).toHaveLength(26);
     expect(
       githubTools.filter((agentTool) => agentTool.permissions.readOnly)
-    ).toHaveLength(13);
+    ).toHaveLength(23);
     expect(
       githubTools
         .filter((agentTool) => agentTool.permissions.default === "ask")
@@ -493,13 +504,13 @@ describe("Catalogue de plugins", () => {
       narrowPluginAgentToolsForTask("@GitHub inspecte ce dépôt", githubTools, [
         "github",
       ])
-    ).toHaveLength(16);
+    ).toHaveLength(26);
     expect(listPluginAgentTools([])).toEqual([]);
   });
 
   it("ne sert que la lecture d'un connecteur sur un canal non-Agent", () => {
-    // GitHub : 16 outils, 13 en lecture. Maps et YouTube sont entièrement en lecture.
-    expect(getReadToolIdsForPluginIds(["github"])).toHaveLength(13);
+    // GitHub : 26 outils, 23 en lecture. Maps et YouTube sont entièrement en lecture.
+    expect(getReadToolIdsForPluginIds(["github"])).toHaveLength(23);
     expect(getReadToolIdsForPluginIds(["google-maps"])).toHaveLength(4);
     expect(getReadToolIdsForPluginIds(["youtube"])).toHaveLength(3);
     const chatTools = createPluginTools({ channel: "chat", userId: "user" }, [
@@ -507,7 +518,7 @@ describe("Catalogue de plugins", () => {
       "google-maps",
       "youtube",
     ]);
-    expect(Object.keys(chatTools)).toHaveLength(20);
+    expect(Object.keys(chatTools)).toHaveLength(30);
     expect(chatTools.createGithubIssue).toBeUndefined();
     expect(chatTools.mapsGeocode).toBeDefined();
     expect(chatTools.youtubeSearchVideos).toBeDefined();
@@ -1283,16 +1294,13 @@ describe("Nouveaux plugins et connecteurs enrichis", () => {
     ]);
   });
 
-  it("filtre les écritures de Slack et Airtable hors Agent et expose les nouveaux outils enrichis", () => {
+  it("filtre les écritures d'Airtable hors Agent et expose les nouveaux outils enrichis", () => {
     const chatTools = createPluginTools({ channel: "chat", userId: "user" }, [
-      "slack",
       "airtable",
       "github",
       "linear",
       "stripe",
     ]);
-    expect(chatTools.slackListChannels).toBeDefined();
-    expect(chatTools.slackSendMessage).toBeUndefined();
     expect(chatTools.airtableListBases).toBeDefined();
     expect(chatTools.airtableCreateRecord).toBeUndefined();
     expect(chatTools.getGithubIssue).toBeDefined();
@@ -1300,11 +1308,9 @@ describe("Nouveaux plugins et connecteurs enrichis", () => {
     expect(chatTools.stripeGetCustomer).toBeDefined();
 
     const agentTools = createPluginTools({ channel: "agent", userId: "user" }, [
-      "slack",
       "airtable",
       "linear",
     ]);
-    expect(agentTools.slackSendMessage).toBeDefined();
     expect(agentTools.airtableCreateRecord).toBeDefined();
     expect(agentTools.linearCreateIssue).toBeDefined();
   });

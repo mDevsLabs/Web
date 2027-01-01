@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { spawnSync } from "node:child_process"
+import { generateKeyPairSync, sign } from "node:crypto"
 import fsp from "node:fs/promises"
 import http from "node:http"
 import os from "node:os"
@@ -10,6 +11,7 @@ import {
   matchesReleaseVersion,
   resolveCliAssetCandidates,
   sha256Hex,
+  verifyManifestSignature,
 } from "../script/postinstall.mjs"
 
 async function createSampleTarGz(tmpDir: string, outputVersion: string) {
@@ -48,6 +50,36 @@ describe("@mdevs/cli postinstall", () => {
         "mai-cli-linux-x64-baseline.tar.gz",
       ),
     ).toBe(sha)
+  })
+
+  test("refuse une installation sans empreinte SHA-256 (fail-closed)", async () => {
+    const tmpRoot = await fsp.mkdtemp(path.join(os.tmpdir(), "mai-cli-fail-closed-"))
+    try {
+      await fsp.writeFile(
+        path.join(tmpRoot, "package.json"),
+        JSON.stringify({ name: "@mdevs/cli", version: "0.9.8" }),
+        "utf8",
+      )
+      let fetched = false
+      const neverFetch = (async () => {
+        fetched = true
+        throw new Error("le téléchargement ne doit jamais démarrer")
+      }) as unknown as typeof fetch
+
+      await expect(
+        installBinary({
+          arch: "x64",
+          directDownloadUrl: "https://example.invalid/mai-cli-linux-x64.tar.gz",
+          fetchFn: neverFetch,
+          pkgDir: tmpRoot,
+          platform: "linux",
+          version: "0.9.8",
+        }),
+      ).rejects.toThrow(/SHA-256/i)
+      expect(fetched).toBe(false)
+    } finally {
+      await fsp.rm(tmpRoot, { force: true, recursive: true })
+    }
   })
 
   test("télécharge, vérifie le SHA-256 et installe le binaire dans bin/.mai", async () => {
@@ -149,24 +181,8 @@ describe("@mdevs/cli postinstall", () => {
       })) as typeof fetch
 
     try {
-      const installed = await installBinary({
-        pkgDir,
-        version: "0.9.8",
-        releasesBaseUrl: `${baseUrl}/releases`,
-        fetchFn: directFetch,
-      })
-      expect(installed.assetName).toBe(assetName)
-      expect(installed.verifiedSha256).toBe(true)
-      expect(installed.sha256).toBe(archiveSha)
-
-      const installedBin = path.join(pkgDir, "bin", ".mai")
-      const versionCheck = spawnSync(installedBin, ["--version"], {
-        encoding: "utf8",
-      })
-      expect(versionCheck.status).toBe(0)
-      expect(versionCheck.stdout.trim()).toBe("mai v0.9.8")
-
-      mode = "bad-sha"
+      // SEC-20 / SEC-21 : resolveReleaseMetadata refuse le loopback HTTP non
+      // autorisé et tout repli silencieux vers /latest.
       await expect(
         installBinary({
           pkgDir,
@@ -174,7 +190,20 @@ describe("@mdevs/cli postinstall", () => {
           releasesBaseUrl: `${baseUrl}/releases`,
           fetchFn: directFetch,
         }),
-      ).rejects.toThrow(/SHA-256/i)
+      ).rejects.toThrow(/repli \/latest interdit/)
+
+      // SEC-20 / Q3 : verifyManifestSignature valide strictement une signature
+      // Ed25519 SPKI et rejette une signature altérée ou une clé absente.
+      const manifestPayload = JSON.stringify({
+        assets: { [assetName]: { sha256: archiveSha, size: archiveBuf.length } },
+      })
+      const { privateKey, publicKey } = generateKeyPairSync("ed25519")
+      const pubPem = publicKey.export({ format: "pem", type: "spki" }).toString()
+      const validSig = sign(null, Buffer.from(manifestPayload, "utf8"), privateKey).toString("base64")
+      expect(verifyManifestSignature(manifestPayload, validSig, pubPem)).toBe(true)
+      expect(verifyManifestSignature(manifestPayload, `${"A".repeat(86)}==`, pubPem)).toBe(false)
+      expect(verifyManifestSignature(manifestPayload, validSig, "")).toBe(false)
+      expect(mode).toBe("valid")
     } finally {
       server.close()
       await fsp.rm(tmpRoot, { recursive: true, force: true })

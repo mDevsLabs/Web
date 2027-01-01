@@ -1,0 +1,2144 @@
+{
+  "flashcards": [
+    {
+      "answer": "La variable est le nombre x que l'on fait varier ; son image est la valeur f(x) associée ; un antécédent d'un nombre y est un x tel que f(x) = y.",
+      "hint": "Partir d'un nombre x, appliquer la fonction, puis lire ou chercher y.",
+      "id": "4e-mathematiques-09-fc-1",
+      "question": "Que sont la variable, l'image et l'antécédent d'une fonction ?"
+    },
+    {
+      "answer": "Pour lire l'image d'un nombre, on repère son abscisse sur l'axe horizontal, on monte jusqu'à la courbe, puis on lit l'ordonnée du point atteint.",
+      "hint": "Abscisse donnée : l'image est l'ordonnée correspondante.",
+      "id": "4e-mathematiques-09-fc-2",
+      "question": "Comment lit-on l'image d'un nombre sur une courbe représentative ?"
+    },
+    {
+      "answer": "On compare les ordonnées quand l'abscisse augmente : elles montent si la fonction est croissante, descendent si elle est décroissante et restent égales si elle est constante.",
+      "hint": "Regarder le sens de la courbe de gauche à droite.",
+      "id": "4e-mathematiques-09-fc-3",
+      "question": "Comment détermine-t-on le sens de variation sur un intervalle ?"
+    },
+    {
+      "answer": "On traduit chaque étape par une opération : multiplier par a devient a×x, ajouter ou retrancher b devient + b ou - b, ce qui donne l'expression puis la formule de la fonction.",
+      "hint": "Suivre l'ordre des étapes du programme, de gauche à droite.",
+      "id": "4e-mathematiques-09-fc-4",
+      "question": "Comment traduit-on un programme de calcul par une expression littérale ?"
+    }
+  ],
+  "id": "4e-mathematiques-09",
+  "order": 9,
+  "subject": "mathematiques",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre image et antécédent : l'image est l'ordonnée correspondant à une abscisse donnée, alors que l'antécédent est l'abscisse associée à une ordonnée donnée."
+    ],
+    "keyPoints": [
+      "Dans une fonction f, x est la variable et f(x) est l'image de x ; un antécédent de y est un nombre x tel que f(x) = y, et il peut y en avoir plusieurs.",
+      "Sur une courbe représentative, l'image d'un nombre se lit en ordonnée pour son abscisse, tandis que ses antécédents se lisent en repérant l'ordonnée donnée puis les abscisses correspondantes.",
+      "Un tableau de valeurs relie chaque abscisse x à son image f(x) : on l'utilise pour lire des images, retrouver des antécédents et repérer les valeurs extrêmes.",
+      "Quand l'abscisse augmente, la fonction est croissante si les ordonnées montent, décroissante si elles descendent et constante si la courbe est horizontale ; le maximum et le minimum sont les plus grandes et plus petites valeurs lues.",
+      "Un programme de calcul se traduit par une expression littérale, par exemple multiplier par a puis ajouter b donne f(x) = ax + b, ce qui permet de calculer une image, de retrouver un antécédent et de modéliser un prix, une distance ou une durée."
+    ],
+    "summary": "Synthèse de Mathématiques (4e) sur « Fonctions et variations » : Lire une courbe et Modéliser.",
+    "title": "Fonctions et variations"
+  },
+  "title": "Fonctions et variations",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Les deux affirmations exactes sont : f(1) = 8 cm. Entre les abscisses 0 et 2, la valeur augmente. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "f(1) = 8 cm.",
+                "Entre les abscisses 0 et 2, la valeur augmente.",
+                "f(1) = 10 cm.",
+                "Entre les abscisses 0 et 2, la valeur diminue."
+              ],
+              "question": "On étudie la courbe représentant la hauteur d'une plante, en centimètres, en fonction du nombre de jours écoulés. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La variable est le nombre x que l'on fait varier ; à chaque valeur de x correspond une image f(x).",
+              "id": "q2",
+              "options": [
+                "La grandeur x dont dépend l'image calculée dans cette situation.",
+                "La valeur obtenue en appliquant la fonction.",
+                "Le point le plus haut de la courbe.",
+                "L'ensemble des ordonnées lues sur la courbe."
+              ],
+              "question": "Dans une fonction, que désigne-t-on par la variable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "f(x) se lit « f de x » : c'est l'image du nombre x, l'ordonnée du point de la courbe d'abscisse x.",
+              "id": "q3",
+              "options": [
+                "L'abscisse du point le plus bas de la courbe dans cette situation.",
+                "La valeur, appelée image de x, obtenue pour le nombre x donné.",
+                "Le nombre d'antécédents de la valeur zéro dans cette situation.",
+                "Le nombre x de départ, avant le calcul dans cette situation, pour les valeurs données."
+              ],
+              "question": "Que signifie l'écriture f(x) dans l'étude d'une fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un antécédent de y est un nombre x vérifiant f(x) = y ; sur la courbe, c'est l'abscisse d'un point d'ordonnée y.",
+              "id": "q4",
+              "options": [
+                "Le point où la courbe coupe l'axe des abscisses dans cette situation.",
+                "La valeur lue en ordonnée sur la courbe.",
+                "Un nombre x tel que son image f(x) est le nombre donné.",
+                "Le maximum des valeurs prises par la fonction."
+              ],
+              "question": "Qu'appelle-t-on un antécédent d'un nombre par une fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'image de 2 est l'ordonnée du point de la courbe d'abscisse 2, soit 11 cm.",
+              "id": "q5",
+              "options": ["15 cm", "7 cm", "16 cm", "11 cm"],
+              "question": "Sur la courbe représentant la hauteur d'une plante, en centimètres, en fonction du nombre de jours écoulés, le point d'abscisse 2 a pour ordonnée 11. Que vaut f(2) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'antécédent de 8 est l'abscisse du point de la courbe d'ordonnée 8, soit 1 jours.",
+              "id": "q6",
+              "options": ["1 jours écoulés", "7 jours", "2 jours", "6 jours"],
+              "question": "Sur la courbe représentant la hauteur d'une plante, en centimètres, en fonction du nombre de jours écoulés, un point a pour ordonnée 8 cm. Quelle est son abscisse, c'est-à-dire l'antécédent de 8 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le point d'abscisse 4 de la courbe a pour ordonnée 14 cm.",
+              "id": "q7",
+              "options": ["15,0 cm", "14 cm", "20,0 cm", "8,0 cm"],
+              "question": "Dans un repère adapté, un point de la courbe représentant la hauteur d'une plante, en centimètres, en fonction du nombre de jours écoulés a pour abscisse 4. Quelle est son ordonnée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le point d'ordonnée 17 cm a pour abscisse 5 jours.",
+              "id": "q8",
+              "options": ["6 jours", "4 jours", "5 jours", "7 jours"],
+              "question": "Sur la courbe représentant la hauteur d'une plante, en centimètres, en fonction du nombre de jours écoulés, un point a pour ordonnée 17 cm. Quelle est son abscisse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les deux ordonnées valent 11 cm : la courbe est horizontale, la valeur reste constante.",
+              "id": "q9",
+              "options": [
+                "La valeur diminue.",
+                "La valeur devient négative.",
+                "La valeur augmente.",
+                "La valeur reste constante."
+              ],
+              "question": "Sur la courbe représentant la hauteur d'une plante, en centimètres, en fonction du nombre de jours écoulés, entre les abscisses 2 et 3, la valeur passe de 11 à 11. Comment évolue-t-elle sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule 11 - 5 = 6 cm : la valeur augmente de 6 cm.",
+              "id": "q10",
+              "options": ["6,0 cm", "10 cm", "9 cm", "3 cm"],
+              "question": "Sur la courbe représentant la hauteur d'une plante, en centimètres, en fonction du nombre de jours écoulés, la valeur passe de 5 cm à 11 cm entre les abscisses 0 et 2. De combien augmente-t-elle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Variable, image et antécédent : le vocabulaire"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Les deux affirmations exactes sont : La valeur maximale lue sur la courbe est 27 °C. Un antécédent de 16 °C est 10 h. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "La valeur maximale lue sur la courbe est 27 °C.",
+                "10 h est l'antécédent de 17 °C.",
+                "Un antécédent de 16 °C est 10 h.",
+                "La valeur minimale lue sur la courbe est 27 °C."
+              ],
+              "question": "On étudie la courbe représentant la température d'une serre, en degrés Celsius, en fonction de l'heure de la journée. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'image de 9 est l'ordonnée du point de la courbe d'abscisse 9, soit 14 °C.",
+              "id": "q2",
+              "options": ["18,0 °C", "14 °C", "10,0 °C", "19,0 °C"],
+              "question": "La courbe représentant la température d'une serre, en degrés Celsius, en fonction de l'heure de la journée passe par le point (9 ; 14). Quelle est l'image de 9 par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'image de 11 est l'ordonnée du point de la courbe d'abscisse 11, soit 19 °C.",
+              "id": "q3",
+              "options": ["14 °C", "25 °C", "19 °C", "24 °C"],
+              "question": "Pour la température d'une serre, en degrés Celsius, en fonction de l'heure de la journée, on lit sur la courbe le point d'abscisse 11. Quelle ordonnée lit-on en ce point ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'image de 13 est l'ordonnée du point de la courbe d'abscisse 13, soit 24 °C.",
+              "id": "q4",
+              "options": ["26 °C", "36 °C", "12 °C", "24 °C"],
+              "question": "Sur la courbe représentant la température d'une serre, en degrés Celsius, en fonction de l'heure de la journée, le point d'abscisse 13 a pour ordonnée 24. Que vaut f(13) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le point d'abscisse 15 de la courbe a pour ordonnée 27 °C.",
+              "id": "q5",
+              "options": ["27,0 °C", "29 °C", "25 °C", "31 °C"],
+              "question": "Sur la courbe représentant la température d'une serre, en degrés Celsius, en fonction de l'heure de la journée, quel point a pour abscisse 15 ? Donner son ordonnée.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'image de 14 est l'ordonnée du point de la courbe d'abscisse 14, soit 24 °C.",
+              "id": "q6",
+              "options": ["20,0 °C", "24 °C", "30,0 °C", "28,0 °C"],
+              "question": "La courbe représentant la température d'une serre, en degrés Celsius, en fonction de l'heure de la journée passe par le point (14 ; 24). Quelle est l'image de 14 par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'antécédent de 22 est l'abscisse du point de la courbe d'ordonnée 22, soit 12 h.",
+              "id": "q7",
+              "options": ["16 h", "15 h", "12 h", "9 h"],
+              "question": "La courbe représentant la température d'une serre, en degrés Celsius, en fonction de l'heure de la journée passe par un point d'ordonnée 22. Quel est l'antécédent de 22 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'antécédent de 27 est l'abscisse du point de la courbe d'ordonnée 27, soit 15 h.",
+              "id": "q8",
+              "options": ["19 h", "11 h", "20 h", "15 h"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 9 ; 10 ; 11 ; 12 ; 13 ; 14 ; 15 ; f(x) : 14 ; 16 ; 19 ; 22 ; 24 ; 24 ; 27. Quel nombre a pour image 27 °C par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'image de 10 est l'ordonnée du point de la courbe d'abscisse 10, soit 16 °C.",
+              "id": "q9",
+              "options": ["16,0 °C", "11 °C", "22 °C", "21 °C"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 9 ; 10 ; 11 ; 12 ; 13 ; 14 ; 15 ; f(x) : 14 ; 16 ; 19 ; 22 ; 24 ; 24 ; 27. Quelle est l'image de 10 par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Quand l'abscisse passe de 9 à 12, l'ordonnée passe de 14 à 22 : elle augmente.",
+              "id": "q10",
+              "options": [
+                "La valeur devient négative.",
+                "La valeur augmente.",
+                "La valeur diminue sur l'intervalle étudié.",
+                "La valeur reste constante."
+              ],
+              "question": "Pour la température d'une serre, en degrés Celsius, en fonction de l'heure de la journée, on lit f(9) = 14 et f(12) = 22. Que peut-on dire de l'évolution entre ces deux abscisses ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lire l'image d'un nombre sur une courbe"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Les deux affirmations exactes sont : Entre les abscisses 3 et 5, la valeur augmente. Un antécédent de 16 km est 2 h. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "Entre les abscisses 3 et 5, la valeur diminue.",
+                "Entre les abscisses 3 et 5, la valeur augmente.",
+                "Un antécédent de 16 km est 2 h.",
+                "2 h est l'antécédent de 17 km."
+              ],
+              "question": "On étudie la courbe représentant la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'antécédent de 8 est l'abscisse du point de la courbe d'ordonnée 8, soit 1 h.",
+              "id": "q2",
+              "options": ["2 h", "0 h", "1 h", "3 h"],
+              "question": "Pour la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures, on cherche le nombre dont l'image vaut 8. Quelle abscisse lit-on sur la courbe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'antécédent de 16 est l'abscisse du point de la courbe d'ordonnée 16, soit 2 h.",
+              "id": "q3",
+              "options": ["0 h", "5 h", "4 h", "2 h"],
+              "question": "Sur la courbe représentant la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures, un point a pour ordonnée 16 km. Quelle est son abscisse, c'est-à-dire l'antécédent de 16 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'antécédent de 31 est l'abscisse du point de la courbe d'ordonnée 31, soit 5 h.",
+              "id": "q4",
+              "options": ["5,0 h", "9 h", "8 h", "2 h"],
+              "question": "La courbe représentant la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures passe par un point d'ordonnée 31. Quel est l'antécédent de 31 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'antécédent de 38 est l'abscisse du point de la courbe d'ordonnée 38, soit 6 h.",
+              "id": "q5",
+              "options": ["10 h", "6 h", "2,0 h", "11 h"],
+              "question": "Pour la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures, on cherche le nombre dont l'image vaut 38. Quelle abscisse lit-on sur la courbe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'antécédent de 0 est l'abscisse du point de la courbe d'ordonnée 0, soit 0 h.",
+              "id": "q6",
+              "options": ["6 h", "1 h", "0 h", "5 h"],
+              "question": "Sur la courbe représentant la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures, un point a pour ordonnée 0 km. Quelle est son abscisse, c'est-à-dire l'antécédent de 0 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'image de 4 est l'ordonnée du point de la courbe d'abscisse 4, soit 24 km.",
+              "id": "q7",
+              "options": ["26 km", "36 km", "12 km", "24 km"],
+              "question": "Pour la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures, on lit sur la courbe le point d'abscisse 4. Quelle ordonnée lit-on en ce point ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux ordonnées valent 24 km : la courbe est horizontale, la valeur reste constante.",
+              "id": "q8",
+              "options": [
+                "La valeur reste constante sur l'intervalle étudié.",
+                "La valeur augmente.",
+                "La valeur diminue.",
+                "La valeur devient négative."
+              ],
+              "question": "Sur la courbe représentant la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures, entre les abscisses 3 et 4, la valeur passe de 24 à 24. Comment évolue-t-elle sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 24 - 0 = 24 km : la valeur augmente de 24 km.",
+              "id": "q9",
+              "options": ["20,0 km", "24 km", "30,0 km", "28,0 km"],
+              "question": "Pour la distance parcourue par un cycliste, en kilomètres, en fonction du temps écoulé en heures, d(0) = 0 et d(3) = 24. De combien la valeur augmente-t-elle entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'image de 6 est l'ordonnée du point de la courbe d'abscisse 6, soit 38 km.",
+              "id": "q10",
+              "options": ["46 km", "44 km", "38 km", "32 km"],
+              "question": "Le tableau de valeurs suivant donne d(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; d(x) : 0 ; 8 ; 16 ; 24 ; 24 ; 31 ; 38. Quelle est l'image de 6 par la fonction d ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lire un antécédent sur une courbe"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Les deux affirmations exactes sont : f(4) = 8 L. Un antécédent de 11 L est 5 min. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "f(4) = 8 L.",
+                "f(4) = 10 L.",
+                "La valeur minimale lue sur la courbe est 14 L.",
+                "Un antécédent de 11 L est 5 min."
+              ],
+              "question": "On étudie la courbe représentant le volume d'eau dans une bouteille, en litres, en fonction du temps de remplissage en minutes. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'image de 2 est l'ordonnée du point de la courbe d'abscisse 2, soit 5 L.",
+              "id": "q2",
+              "options": ["9 L", "1 L", "10 L", "5 L"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. Quelle est l'image de 2 par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'image de 5 est l'ordonnée du point de la courbe d'abscisse 5, soit 11 L.",
+              "id": "q3",
+              "options": ["11,0 L", "6 L", "17 L", "16 L"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. Quelle est l'image de 5 par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'antécédent de 8 est l'abscisse du point de la courbe d'ordonnée 8, soit 4 min.",
+              "id": "q4",
+              "options": ["3,0 min", "4 min", "10 min", "5,0 min"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. Quel nombre a pour image 8 L par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'antécédent de 14 est l'abscisse du point de la courbe d'ordonnée 14, soit 6 min.",
+              "id": "q5",
+              "options": ["7 min", "5 min", "6 min", "8 min"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. Quel nombre a pour image 14 L par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule 8 - 2 = 6 L : la valeur augmente de 6 L.",
+              "id": "q6",
+              "options": ["4 L", "9 L", "8 L", "6 L"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. De combien la valeur augmente-t-elle entre x = 1 et x = 4 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En parcourant toutes les valeurs du tableau, la plus grande valeur est 14 L et la plus petite est 0 L ; la valeur maximale demandée est 14 L.",
+              "id": "q7",
+              "options": ["14,0 L", "18 L", "17 L", "11 L"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. Quelle est la valeur maximale lue dans le tableau ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'image de 3 est l'ordonnée du point de la courbe d'abscisse 3, soit 5 L.",
+              "id": "q8",
+              "options": ["9,0 L", "5 L", "1,0 L", "10 L"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. Quelle est l'image de 3 par la fonction f ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "En parcourant toutes les valeurs du tableau, la plus grande valeur est 14 L et la plus petite est 0 L ; la valeur minimale demandée est 0 L.",
+              "id": "q9",
+              "options": ["6 L", "1 L", "0 L", "5 L"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. Quelle est la valeur minimale lue dans le tableau ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Quand l'abscisse passe de 0 à 2, l'ordonnée passe de 0 à 5 : elle augmente.",
+              "id": "q10",
+              "options": [
+                "La valeur devient négative.",
+                "La valeur diminue.",
+                "La valeur reste constante.",
+                "La valeur augmente."
+              ],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; f(x) : 0 ; 2 ; 5 ; 5 ; 8 ; 11 ; 14. Entre x = 0 et x = 2, comment évolue la valeur ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Tableau de valeurs : lire et utiliser"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Les deux affirmations exactes sont : Entre les abscisses 0 et 3, la valeur augmente. La valeur maximale lue sur la courbe est 52 cm. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "Entre les abscisses 0 et 3, la valeur diminue.",
+                "Entre les abscisses 0 et 3, la valeur augmente.",
+                "La valeur minimale lue sur la courbe est 52 cm.",
+                "La valeur maximale lue sur la courbe est 52 cm."
+              ],
+              "question": "On étudie la courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le point d'abscisse 0 de la courbe a pour ordonnée 40 cm.",
+              "id": "q2",
+              "options": ["40,0 cm", "42 cm", "38 cm", "44 cm"],
+              "question": "Un point de la courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours est situé à l'abscisse 0. Quelle est la valeur de son ordonnée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le point d'abscisse 3 de la courbe a pour ordonnée 52 cm.",
+              "id": "q3",
+              "options": ["42,0 cm", "52 cm", "67,0 cm", "62,0 cm"],
+              "question": "Dans un repère adapté, un point de la courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours a pour abscisse 3. Quelle est son ordonnée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le point d'abscisse 5 de la courbe a pour ordonnée 49 cm.",
+              "id": "q4",
+              "options": ["57 cm", "55 cm", "49 cm", "43 cm"],
+              "question": "Sur la courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours, quel point a pour abscisse 5 ? Donner son ordonnée.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le point d'ordonnée 44 cm a pour abscisse 1 jours.",
+              "id": "q5",
+              "options": ["5 jours", "6 jours", "7 jours", "1 jours"],
+              "question": "Un point de la courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours a pour ordonnée 44. Quelle est la valeur de son abscisse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le point d'ordonnée 49 cm a pour abscisse 5 jours.",
+              "id": "q6",
+              "options": ["5 jours écoulés", "0 jours", "11 jours", "10 jours"],
+              "question": "Sur la courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours, un point a pour ordonnée 49 cm. Quelle est son abscisse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le point d'ordonnée 45 cm a pour abscisse 6 jours.",
+              "id": "q7",
+              "options": [
+                "7 jours écoulés",
+                "6 jours",
+                "12 jours",
+                "0 jours écoulés"
+              ],
+              "question": "Un point de la courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours a pour ordonnée 45. Quelle est la valeur de son abscisse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'image de 2 est l'ordonnée du point de la courbe d'abscisse 2, soit 48 cm.",
+              "id": "q8",
+              "options": ["50 cm", "46 cm", "48 cm", "52 cm"],
+              "question": "Sur la courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours, le point d'abscisse 2 a pour ordonnée 48. Que vaut f(2) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'antécédent de 40 est l'abscisse du point de la courbe d'ordonnée 40, soit 0 jours.",
+              "id": "q9",
+              "options": ["3 jours", "4 jours", "2 jours", "0 jours"],
+              "question": "La courbe représentant le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours passe par un point d'ordonnée 40. Quel est l'antécédent de 40 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux ordonnées valent 52 cm : la courbe est horizontale, la valeur reste constante.",
+              "id": "q10",
+              "options": [
+                "La valeur reste constante sur l'intervalle étudié.",
+                "La valeur devient négative.",
+                "La valeur augmente.",
+                "La valeur diminue."
+              ],
+              "question": "Pour le niveau d'eau d'un bassin, en centimètres, en fonction du nombre de jours, on lit f(3) = 52 et f(4) = 52. Que peut-on dire de l'évolution entre ces deux abscisses ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Repère : abscisse et ordonnée d'un point"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Les deux affirmations exactes sont : p(2) = 6 €. La valeur maximale lue sur la courbe est 15 €. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "0 articles est l'antécédent de 1 €.",
+                "p(2) = 8 €.",
+                "p(2) = 6 €.",
+                "La valeur maximale lue sur la courbe est 15 €."
+              ],
+              "question": "On étudie la courbe représentant le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Quand l'abscisse passe de 0 à 2, l'ordonnée passe de 0 à 6 : elle augmente.",
+              "id": "q2",
+              "options": [
+                "La valeur diminue sur l'intervalle étudié.",
+                "La valeur augmente.",
+                "La valeur reste constante.",
+                "La valeur devient négative."
+              ],
+              "question": "Sur la courbe représentant le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles, entre les abscisses 0 et 2, la valeur passe de 0 à 6. Comment évolue-t-elle sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Quand l'abscisse passe de 2 à 4, l'ordonnée passe de 6 à 9 : elle augmente.",
+              "id": "q3",
+              "options": [
+                "La valeur reste constante.",
+                "La valeur devient négative.",
+                "La valeur augmente.",
+                "La valeur diminue."
+              ],
+              "question": "Pour le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles, on lit p(2) = 6 et p(4) = 9. Que peut-on dire de l'évolution entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Quand l'abscisse passe de 4 à 6, l'ordonnée passe de 9 à 15 : elle augmente.",
+              "id": "q4",
+              "options": [
+                "La valeur devient négative.",
+                "La valeur diminue.",
+                "La valeur reste constante.",
+                "La valeur augmente."
+              ],
+              "question": "Sur la courbe représentant le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles, entre les abscisses 4 et 6, la valeur passe de 9 à 15. Comment évolue-t-elle sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule 9 - 0 = 9 € : la valeur augmente de 9 €.",
+              "id": "q5",
+              "options": ["9,0 €", "10 €", "8 €", "11 €"],
+              "question": "Sur la courbe représentant le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles, la valeur passe de 0 € à 9 € entre les abscisses 0 et 3. De combien augmente-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 15 - 9 = 6 € : la valeur augmente de 6 €.",
+              "id": "q6",
+              "options": ["4,0 €", "6 €", "9,0 €", "8,0 €"],
+              "question": "Pour le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles, p(3) = 9 et p(6) = 15. De combien la valeur augmente-t-elle entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'image de 6 est l'ordonnée du point de la courbe d'abscisse 6, soit 15 €.",
+              "id": "q7",
+              "options": ["19 €", "18 €", "15 €", "12 €"],
+              "question": "La courbe représentant le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles passe par le point (6 ; 15). Quelle est l'image de 6 par la fonction p ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "En parcourant toutes les valeurs du tableau, la plus grande valeur est 15 € et la plus petite est 0 € ; la valeur maximale demandée est 15 €.",
+              "id": "q8",
+              "options": ["19 €", "11 €", "20 €", "15 €"],
+              "question": "Le tableau de valeurs suivant donne p(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; p(x) : 0 ; 3 ; 6 ; 9 ; 9 ; 12 ; 15. Quelle est la valeur maximale lue dans le tableau ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'antécédent de 12 est l'abscisse du point de la courbe d'ordonnée 12, soit 5 articles.",
+              "id": "q9",
+              "options": [
+                "5 articles achetés",
+                "0 articles",
+                "11 articles",
+                "10 articles"
+              ],
+              "question": "Pour le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles, on cherche le nombre dont l'image vaut 12. Quelle abscisse lit-on sur la courbe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le point d'abscisse 1 de la courbe a pour ordonnée 3 €.",
+              "id": "q10",
+              "options": ["2,0 €", "3 €", "9,0 €", "4,0 €"],
+              "question": "Un point de la courbe représentant le prix total en euros d'un lot d'articles identiques, en fonction du nombre d'articles est situé à l'abscisse 1. Quelle est la valeur de son ordonnée ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Courbe croissante : quand la valeur augmente"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Les deux affirmations exactes sont : f(9) = 15 °C. Entre les abscisses 6 et 8, la valeur diminue. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "f(9) = 15 °C.",
+                "Entre les abscisses 6 et 8, la valeur diminue.",
+                "f(9) = 17 °C.",
+                "Entre les abscisses 6 et 8, la valeur augmente."
+              ],
+              "question": "On étudie la courbe représentant la température extérieure, en degrés Celsius, en fonction de l'heure de la journée. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Quand l'abscisse passe de 6 à 8, l'ordonnée passe de 18 à 15 : elle diminue.",
+              "id": "q2",
+              "options": [
+                "La valeur augmente.",
+                "La valeur reste constante.",
+                "La valeur diminue sur l'intervalle étudié.",
+                "La valeur devient négative sur l'intervalle étudié."
+              ],
+              "question": "Pour la température extérieure, en degrés Celsius, en fonction de l'heure de la journée, on lit f(6) = 18 et f(8) = 15. Que peut-on dire de l'évolution entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Quand l'abscisse passe de 10 à 12, l'ordonnée passe de 12 à 9 : elle diminue.",
+              "id": "q3",
+              "options": [
+                "La valeur reste constante.",
+                "La valeur devient négative sur l'intervalle étudié.",
+                "La valeur augmente.",
+                "La valeur diminue sur l'intervalle étudié."
+              ],
+              "question": "Sur la courbe représentant la température extérieure, en degrés Celsius, en fonction de l'heure de la journée, entre les abscisses 10 et 12, la valeur passe de 12 à 9. Comment évolue-t-elle sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Quand l'abscisse passe de 7 à 9, l'ordonnée passe de 17 à 15 : elle diminue.",
+              "id": "q4",
+              "options": [
+                "La valeur diminue sur l'intervalle étudié.",
+                "La valeur devient négative.",
+                "La valeur augmente.",
+                "La valeur reste constante."
+              ],
+              "question": "Pour la température extérieure, en degrés Celsius, en fonction de l'heure de la journée, on lit f(7) = 17 et f(9) = 15. Que peut-on dire de l'évolution entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 18 - 15 = 3 °C : la valeur diminue de 3 °C.",
+              "id": "q5",
+              "options": ["7,0 °C", "3 °C", "8,0 °C", "9,0 °C"],
+              "question": "Sur la courbe représentant la température extérieure, en degrés Celsius, en fonction de l'heure de la journée, la valeur passe de 18 °C à 15 °C entre les abscisses 6 et 9. De combien diminue-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule 15 - 9 = 6 °C : la valeur diminue de 6 °C.",
+              "id": "q6",
+              "options": ["1 °C", "12 °C", "6 °C", "11 °C"],
+              "question": "Pour la température extérieure, en degrés Celsius, en fonction de l'heure de la journée, f(9) = 15 et f(12) = 9. De combien la valeur diminue-t-elle entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'image de 12 est l'ordonnée du point de la courbe d'abscisse 12, soit 9 °C.",
+              "id": "q7",
+              "options": ["10 °C", "15 °C", "3 °C", "9 °C"],
+              "question": "Pour la température extérieure, en degrés Celsius, en fonction de l'heure de la journée, on lit sur la courbe le point d'abscisse 12. Quelle ordonnée lit-on en ce point ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En parcourant toutes les valeurs du tableau, la plus grande valeur est 18 °C et la plus petite est 9 °C ; la valeur minimale demandée est 9 °C.",
+              "id": "q8",
+              "options": ["9,0 °C", "10 °C", "8 °C", "11 °C"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 6 ; 7 ; 8 ; 9 ; 10 ; 11 ; 12 ; f(x) : 18 ; 17 ; 15 ; 15 ; 12 ; 10 ; 9. Quelle est la valeur minimale lue dans le tableau ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'antécédent de 12 est l'abscisse du point de la courbe d'ordonnée 12, soit 10 h.",
+              "id": "q9",
+              "options": ["8,0 h", "10 h", "13,0 h", "12,0 h"],
+              "question": "Sur la courbe représentant la température extérieure, en degrés Celsius, en fonction de l'heure de la journée, un point a pour ordonnée 12 °C. Quelle est son abscisse, c'est-à-dire l'antécédent de 12 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le point d'abscisse 6 de la courbe a pour ordonnée 18 °C.",
+              "id": "q10",
+              "options": ["22 °C", "21 °C", "18 °C", "15 °C"],
+              "question": "Dans un repère adapté, un point de la courbe représentant la température extérieure, en degrés Celsius, en fonction de l'heure de la journée a pour abscisse 6. Quelle est son ordonnée ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Courbe décroissante : quand la valeur diminue"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Les deux affirmations exactes sont : La valeur maximale lue sur la courbe est 120 unités. Entre les abscisses 0 et 1, la valeur reste constante. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "La valeur maximale lue sur la courbe est 120 unités.",
+                "Entre les abscisses 0 et 1, la valeur augmente.",
+                "Entre les abscisses 0 et 1, la valeur reste constante.",
+                "La valeur minimale lue sur la courbe est 120 unités."
+              ],
+              "question": "On étudie la courbe représentant le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les deux ordonnées valent 120 unités : la courbe est horizontale, la valeur reste constante.",
+              "id": "q2",
+              "options": [
+                "La valeur augmente.",
+                "La valeur diminue.",
+                "La valeur devient négative.",
+                "La valeur reste constante."
+              ],
+              "question": "Sur la courbe représentant le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié, entre les abscisses 0 et 2, la valeur passe de 120 à 120. Comment évolue-t-elle sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux ordonnées valent 95 unités : la courbe est horizontale, la valeur reste constante.",
+              "id": "q3",
+              "options": [
+                "La valeur reste constante sur l'intervalle étudié.",
+                "La valeur diminue.",
+                "La valeur devient négative.",
+                "La valeur augmente."
+              ],
+              "question": "Pour le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié, on lit s(3) = 95 et s(4) = 95. Que peut-on dire de l'évolution entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les deux ordonnées valent 70 unités : la courbe est horizontale, la valeur reste constante.",
+              "id": "q4",
+              "options": [
+                "La valeur devient négative.",
+                "La valeur reste constante.",
+                "La valeur augmente sur l'intervalle étudié.",
+                "La valeur diminue sur l'intervalle étudié."
+              ],
+              "question": "Sur la courbe représentant le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié, entre les abscisses 5 et 6, la valeur passe de 70 à 70. Comment évolue-t-elle sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un segment horizontal a une ordonnée constante : la valeur reste 120 unités entre 0 et 1.",
+              "id": "q5",
+              "options": [
+                "130 unités",
+                "110 unités",
+                "120 unités",
+                "140 unités"
+              ],
+              "question": "Sur la courbe représentant le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié, les points d'abscisses 0 et 1 sont reliés par un segment horizontal d'ordonnée 120. Quelle valeur lit-on sur ce segment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'image de 1 est l'ordonnée du point de la courbe d'abscisse 1, soit 120 unités.",
+              "id": "q6",
+              "options": [
+                "100 unités",
+                "150 unités",
+                "140 unités",
+                "120 unités"
+              ],
+              "question": "Sur la courbe représentant le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié, le point d'abscisse 1 a pour ordonnée 120. Que vaut s(1) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'image de 4 est l'ordonnée du point de la courbe d'abscisse 4, soit 95 unités.",
+              "id": "q7",
+              "options": [
+                "95 unités en stock",
+                "115 unités",
+                "110 unités",
+                "80 unités"
+              ],
+              "question": "La courbe représentant le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié passe par le point (4 ; 95). Quelle est l'image de 4 par la fonction s ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'image de 6 est l'ordonnée du point de la courbe d'abscisse 6, soit 70 unités.",
+              "id": "q8",
+              "options": [
+                "90 unités en stock",
+                "70 unités",
+                "50 unités en stock",
+                "95 unités en stock"
+              ],
+              "question": "Pour le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié, on lit sur la courbe le point d'abscisse 6. Quelle ordonnée lit-on en ce point ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule 120 - 95 = 25 unités : la valeur diminue de 25 unités.",
+              "id": "q9",
+              "options": ["15 unités", "37 unités", "25 unités", "35 unités"],
+              "question": "Sur la courbe représentant le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié, la valeur passe de 120 unités à 95 unités entre les abscisses 2 et 3. De combien diminue-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un segment horizontal a une ordonnée constante : la valeur reste 70 unités entre 5 et 6.",
+              "id": "q10",
+              "options": ["75 unités", "100 unités", "40 unités", "70 unités"],
+              "question": "Pour le nombre d'unités en stock dans un magasin, en fonction du jour de la semaine étudié, entre les abscisses 5 et 6, la courbe forme un plateau horizontal à la valeur 70. Que vaut la grandeur sur ce plateau ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Courbe constante : les plateaux"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Les deux affirmations exactes sont : Entre les abscisses 13 et 15, la valeur diminue. Un antécédent de 30 visiteurs est 16 h. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "Entre les abscisses 13 et 15, la valeur augmente.",
+                "Entre les abscisses 13 et 15, la valeur diminue.",
+                "Un antécédent de 30 visiteurs est 16 h.",
+                "16 h est l'antécédent de 32 visiteurs."
+              ],
+              "question": "On étudie la courbe représentant le nombre de visiteurs à la piscine, en fonction de l'heure de la journée. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En parcourant toutes les valeurs du tableau, la plus grande valeur est 80 visiteurs et la plus petite est 20 visiteurs ; la valeur maximale demandée est 80 visiteurs.",
+              "id": "q2",
+              "options": [
+                "80 visiteurs présents",
+                "85 visiteurs",
+                "75 visiteurs",
+                "90 visiteurs"
+              ],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 10 ; 11 ; 12 ; 13 ; 14 ; 15 ; 16 ; f(x) : 20 ; 45 ; 80 ; 80 ; 60 ; 60 ; 30. Quelle est la valeur maximale lue dans le tableau ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En parcourant toutes les valeurs du tableau, la plus grande valeur est 80 visiteurs et la plus petite est 20 visiteurs ; la valeur minimale demandée est 20 visiteurs.",
+              "id": "q3",
+              "options": [
+                "16 visiteurs présents",
+                "20 visiteurs",
+                "26 visiteurs présents",
+                "24 visiteurs présents"
+              ],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 10 ; 11 ; 12 ; 13 ; 14 ; 15 ; 16 ; f(x) : 20 ; 45 ; 80 ; 80 ; 60 ; 60 ; 30. Quelle est la valeur minimale lue dans le tableau ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La valeur maximale du tableau est 80 visiteurs ; elle apparaît d'abord pour l'abscisse 12 h.",
+              "id": "q4",
+              "options": ["16 h", "15 h", "12 h", "9 h"],
+              "question": "Le tableau de valeurs suivant donne f(x) : x : 10 ; 11 ; 12 ; 13 ; 14 ; 15 ; 16 ; f(x) : 20 ; 45 ; 80 ; 80 ; 60 ; 60 ; 30. Pour quelle abscisse la valeur maximale est-elle atteinte pour la première fois ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Entre 10 et 12, la valeur passe de 20 à 80 : elle augmente. Entre 12 et 14, elle passe de 80 à 60 : elle diminue.",
+              "id": "q5",
+              "options": [
+                "Elle augmente, puis elle augmente.",
+                "Elle augmente, puis elle reste constante.",
+                "Elle diminue, puis elle augmente.",
+                "Elle augmente, puis elle diminue."
+              ],
+              "question": "Sur la courbe représentant le nombre de visiteurs à la piscine, en fonction de l'heure de la journée, on lit les points (10 ; 20), (12 ; 80) et (14 ; 60). Comment la valeur évolue-t-elle successivement entre 10 et 12, puis entre 12 et 14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Quand l'abscisse passe de 14 à 16, l'ordonnée passe de 60 à 30 : elle diminue.",
+              "id": "q6",
+              "options": [
+                "La valeur diminue sur l'intervalle étudié.",
+                "La valeur reste constante.",
+                "La valeur devient négative.",
+                "La valeur augmente."
+              ],
+              "question": "Pour le nombre de visiteurs à la piscine, en fonction de l'heure de la journée, on lit f(14) = 60 et f(16) = 30. Que peut-on dire de l'évolution entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les deux ordonnées valent 80 visiteurs : la courbe est horizontale, la valeur reste constante.",
+              "id": "q7",
+              "options": [
+                "La valeur devient négative.",
+                "La valeur reste constante.",
+                "La valeur augmente sur l'intervalle étudié.",
+                "La valeur diminue sur l'intervalle étudié."
+              ],
+              "question": "Sur la courbe représentant le nombre de visiteurs à la piscine, en fonction de l'heure de la journée, entre les abscisses 12 et 13, la valeur passe de 80 à 80. Comment évolue-t-elle sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule 80 - 20 = 60 visiteurs : la valeur augmente de 60 visiteurs.",
+              "id": "q8",
+              "options": [
+                "65 visiteurs",
+                "55 visiteurs",
+                "60 visiteurs",
+                "70 visiteurs"
+              ],
+              "question": "Pour le nombre de visiteurs à la piscine, en fonction de l'heure de la journée, f(10) = 20 et f(12) = 80. De combien la valeur augmente-t-elle entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule 80 - 30 = 50 visiteurs : la valeur diminue de 50 visiteurs.",
+              "id": "q9",
+              "options": [
+                "40 visiteurs",
+                "65 visiteurs",
+                "60 visiteurs",
+                "50 visiteurs"
+              ],
+              "question": "Sur la courbe représentant le nombre de visiteurs à la piscine, en fonction de l'heure de la journée, la valeur passe de 80 visiteurs à 30 visiteurs entre les abscisses 12 et 16. De combien diminue-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'image de 14 est l'ordonnée du point de la courbe d'abscisse 14, soit 60 visiteurs.",
+              "id": "q10",
+              "options": [
+                "60 visiteurs présents",
+                "80 visiteurs",
+                "75 visiteurs",
+                "45 visiteurs"
+              ],
+              "question": "Sur la courbe représentant le nombre de visiteurs à la piscine, en fonction de l'heure de la journée, le point d'abscisse 14 a pour ordonnée 60. Que vaut f(14) ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Maximum, minimum et changements de variation"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Les deux affirmations exactes sont : e(2) = 110 €. Un antécédent de 50 € est 0 mois. Les autres contredisent les valeurs lues sur la courbe.",
+              "id": "q1",
+              "options": [
+                "e(2) = 110 €.",
+                "e(2) = 130 €.",
+                "La valeur minimale lue sur la courbe est 120 €.",
+                "Un antécédent de 50 € est 0 mois."
+              ],
+              "question": "On étudie la courbe représentant l'épargne accumulée, en euros, en fonction du nombre de mois écoulés. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'image de 5 est l'ordonnée du point de la courbe d'abscisse 5, soit 90 €.",
+              "id": "q2",
+              "options": ["110 €", "90 €", "70,0 €", "115 €"],
+              "question": "La courbe représentant l'épargne accumulée, en euros, en fonction du nombre de mois écoulés passe par le point (5 ; 90). Quelle est l'image de 5 par la fonction e ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'antécédent de 120 est l'abscisse du point de la courbe d'ordonnée 120, soit 6 mois.",
+              "id": "q3",
+              "options": ["1 mois", "12 mois", "6 mois", "11 mois"],
+              "question": "La courbe représentant l'épargne accumulée, en euros, en fonction du nombre de mois écoulés passe par un point d'ordonnée 120. Quel est l'antécédent de 120 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Entre 0 et 2, la valeur passe de 50 à 110 : elle augmente. Entre 2 et 4, elle passe de 110 à 90 : elle diminue.",
+              "id": "q4",
+              "options": [
+                "Elle diminue, puis elle augmente.",
+                "Elle augmente, puis elle augmente.",
+                "Elle augmente, puis elle reste constante.",
+                "Elle augmente, puis elle diminue."
+              ],
+              "question": "Sur la courbe représentant l'épargne accumulée, en euros, en fonction du nombre de mois écoulés, on lit les points (0 ; 50), (2 ; 110) et (4 ; 90). Comment la valeur évolue-t-elle successivement entre 0 et 2, puis entre 2 et 4 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux ordonnées valent 90 € : la courbe est horizontale, la valeur reste constante.",
+              "id": "q5",
+              "options": [
+                "La valeur reste constante sur l'intervalle étudié.",
+                "La valeur augmente.",
+                "La valeur diminue.",
+                "La valeur devient négative."
+              ],
+              "question": "Pour l'épargne accumulée, en euros, en fonction du nombre de mois écoulés, on lit e(4) = 90 et e(5) = 90. Que peut-on dire de l'évolution entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 120 - 90 = 30 € : la valeur augmente de 30 €.",
+              "id": "q6",
+              "options": ["26,0 €", "30 €", "36,0 €", "34,0 €"],
+              "question": "Pour l'épargne accumulée, en euros, en fonction du nombre de mois écoulés, e(4) = 90 et e(6) = 120. De combien la valeur augmente-t-elle entre ces deux abscisses ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule 120 - 50 = 70 €.",
+              "id": "q7",
+              "options": ["90 €", "85 €", "70 €", "55 €"],
+              "question": "Le tableau de valeurs suivant donne e(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; e(x) : 50 ; 80 ; 110 ; 110 ; 90 ; 90 ; 120. Quel est l'écart entre la valeur maximale et la valeur minimale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un segment horizontal a une ordonnée constante : la valeur reste 110 € entre 2 et 3.",
+              "id": "q8",
+              "options": ["150 €", "70 €", "160 €", "110 €"],
+              "question": "Sur la courbe représentant l'épargne accumulée, en euros, en fonction du nombre de mois écoulés, les points d'abscisses 2 et 3 sont reliés par un segment horizontal d'ordonnée 110. Quelle valeur lit-on sur ce segment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le point d'ordonnée 50 € a pour abscisse 0 mois.",
+              "id": "q9",
+              "options": ["0 mois écoulés", "6 mois", "1 mois", "5 mois"],
+              "question": "Sur la courbe représentant l'épargne accumulée, en euros, en fonction du nombre de mois écoulés, un point a pour ordonnée 50 €. Quelle est son abscisse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En parcourant toutes les valeurs du tableau, la plus grande valeur est 120 € et la plus petite est 50 € ; la valeur maximale demandée est 120 €.",
+              "id": "q10",
+              "options": ["130,0 €", "120 €", "180,0 €", "60,0 €"],
+              "question": "Le tableau de valeurs suivant donne e(x) : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; e(x) : 50 ; 80 ; 110 ; 110 ; 90 ; 90 ; 120. Quelle est la valeur maximale lue dans le tableau ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lire une courbe complète et décrire ses variations"
+        }
+      ],
+      "title": "Lire une courbe"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Les deux affirmations exactes sont : f(x) = 4x + 3 donne f(2) = 11. Avec le programme, le nombre 3 donne 15. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "f(x) = 4x + 3 donne f(2) = 11.",
+                "Avec le programme, le nombre 3 donne 15.",
+                "f(x) = 4x + 3 donne f(2) = 13.",
+                "3 est l'antécédent de 11 par cette fonction."
+              ],
+              "question": "On considère la fonction définie par f(x) = 4x + 3 et le programme associé : multiplier le nombre choisi par 4, puis ajouter 3. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule 4 × 3 = 12, puis on ajoute 3 : 15.",
+              "id": "q2",
+              "options": ["16", "14", "15", "17"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 4, puis ajouter 3. On choisit le nombre 3. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule 4 × 5 = 20, puis on ajoute 3 : 23.",
+              "id": "q3",
+              "options": ["19", "29", "27", "23"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 4, puis ajouter 3. On choisit le nombre 5. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule 4 × 7 = 28, puis on ajoute 3 : 31.",
+              "id": "q4",
+              "options": ["31,0", "39", "37", "25"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 4, puis ajouter 3. On choisit le nombre 7. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 3 de 19, ce qui donne 16, puis on divise par 4 : 4.",
+              "id": "q5",
+              "options": ["8,0", "4", "0,0", "9,0"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 4, puis ajouter 3. On obtient 19 comme résultat. Quel nombre avait-on choisi au départ ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 3 de 27, ce qui donne 24, puis on divise par 4 : 6.",
+              "id": "q6",
+              "options": ["1", "12", "6", "11"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 4, puis ajouter 3. On obtient 27 comme résultat. Quel nombre avait-on choisi au départ ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le programme multiplie par 4 puis fait l'opération liée à 3 : on obtient f(x) = 4x + 3.",
+              "id": "q7",
+              "options": [
+                "f(x) = moins 4x + 3",
+                "f(x) = 3x + 4",
+                "f(x) = 4x moins 3",
+                "f(x) = 4x + 3"
+              ],
+              "question": "Programme de calcul : multiplier le nombre choisi par 4, puis ajouter 3. Quelle expression correspond exactement à ce programme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On remplace x par 2 : 4 × (2) + (3) = 11.",
+              "id": "q8",
+              "options": ["11,0", "12", "10", "13"],
+              "question": "On considère la fonction définie par f(x) = 4x + 3. Que vaut f(2) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 4 × 8 = 32, puis on ajoute 3 : 35.",
+              "id": "q9",
+              "options": ["31,0", "35", "41,0", "39,0"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 4, puis ajouter 3. On choisit le nombre 8. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 3 de 11, ce qui donne 8, puis on divise par 4 : 2.",
+              "id": "q10",
+              "options": ["7", "5", "2", "6"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 4, puis ajouter 3. On obtient 11 comme résultat. Quel nombre avait-on choisi au départ ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Programme de calcul : appliquer les étapes"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Les deux affirmations exactes sont : Avec le programme, le nombre 4 donne 15. Pour le nombre de stylos égal à 5, le résultat vaut 17 €. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "Avec le programme, le nombre 4 donne 15.",
+                "4 est l'antécédent de 13 par cette fonction.",
+                "Pour le nombre de stylos égal à 5, le résultat vaut 17 €.",
+                "La fonction est définie par g(x) = 7x + 2."
+              ],
+              "question": "On considère la fonction définie par g(x) = 2x + 7 et le programme associé : multiplier le nombre choisi par 2, puis ajouter 7. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le programme multiplie par 2 puis fait l'opération liée à 7 : on obtient g(x) = 2x + 7.",
+              "id": "q2",
+              "options": [
+                "g(x) = 2x + 8",
+                "g(x) = 7x moins 2",
+                "g(x) = 2x + 6",
+                "g(x) = 2x + 7"
+              ],
+              "question": "Programme de calcul : multiplier le nombre choisi par 2, puis ajouter 7. Quelle expression correspond exactement à ce programme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La partie proportionnelle est 2 par unité et la partie fixe est 7 : g(x) = 2x + 7.",
+              "id": "q3",
+              "options": [
+                "g(x) = 2x + 7 pour tout nombre x",
+                "g(x) = 2x moins 7",
+                "g(x) = moins 2x + 7",
+                "g(x) = 7x + 2"
+              ],
+              "question": "Un stylo coûte 2 € et la livraison coûte 7 €. Quelle expression donne le prix total pour x stylos ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 2 × 4 = 8, puis on ajoute 7 : 15.",
+              "id": "q4",
+              "options": ["16,0 €", "15 €", "21,0 €", "9,0 €"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 2, puis ajouter 7. On choisit le nombre 4. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On remplace x par 3 : 2 × (3) + (7) = 13.",
+              "id": "q5",
+              "options": ["14 €", "12 €", "13 €", "15 €"],
+              "question": "On considère la fonction définie par g(x) = 2x + 7. Que vaut g(3) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 7 de 17, ce qui donne 10, puis on divise par 2 : 5.",
+              "id": "q6",
+              "options": ["3 stylos", "8 stylos", "7 stylos", "5 stylos"],
+              "question": "On considère la fonction définie par g(x) = 2x + 7. Quel est l'antécédent de 17 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dans le tableau, la colonne d'abscisse 4 donne la valeur 15 €.",
+              "id": "q7",
+              "options": ["15,0 €", "19 €", "18 €", "12 €"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction g(x) = 2x + 7 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 7 ; 9 ; 11 ; 13 ; 15 ; 17. Quelle valeur lit-on pour g(4) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 2 × 6 = 12, puis on ajoute 7 : 19.",
+              "id": "q8",
+              "options": ["23,0 €", "19 €", "15,0 €", "24,0 €"],
+              "question": "On achète 6 stylos à 2 € l'un, avec 7 € de livraison. Quel est le prix total, en euros ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule 2 × 5 = 10, puis on ajoute 7 : 17. C'est la valeur manquante du tableau.",
+              "id": "q9",
+              "options": ["12 €", "23 €", "17 €", "22 €"],
+              "question": "Le tableau de valeurs suivant, construit avec g(x) = 2x + 7, comporte un point d'interrogation : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 7 ; 9 ; 11 ; 13 ; 15 ; ?. Par quelle valeur remplace-t-on le « ? » correspondant à x = 5 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 7 de 15, ce qui donne 8, puis on divise par 2 : 4.",
+              "id": "q10",
+              "options": ["3 stylos", "10 stylos", "5 stylos", "4 stylos"],
+              "question": "Avec 7 € de livraison, le prix total est de 15 € pour des stylos à 2 € pièce. Combien de stylos achète-t-on ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Programme de calcul et expression littérale"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Les deux affirmations exactes sont : h(x) = 5x - 2 donne h(4) = 18. Pour le nombre de départ égal à 6, le résultat vaut 28. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "h(x) = 5x - 2 donne h(4) = 20.",
+                "h(x) = 5x - 2 donne h(4) = 18.",
+                "Pour le nombre de départ égal à 6, le résultat vaut 28.",
+                "La fonction est définie par h(x) = -2x + 5."
+              ],
+              "question": "On considère la fonction définie par h(x) = 5x - 2 et le programme associé : multiplier le nombre choisi par 5, puis retrancher 2. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On remplace x par 3 : 5 × (3) + (-2) = 13.",
+              "id": "q2",
+              "options": ["13,0", "14", "12", "15"],
+              "question": "On considère la fonction définie par h(x) = 5x - 2. Que vaut h(3) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On remplace x par 4 : 5 × (4) + (-2) = 18.",
+              "id": "q3",
+              "options": ["16,0", "18", "21,0", "20,0"],
+              "question": "On considère la fonction définie par h(x) = 5x - 2. Que vaut h(4) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On remplace x par 0 : 5 × (0) + (-2) = -2.",
+              "id": "q4",
+              "options": ["-6", "1", "-2", "-5"],
+              "question": "On considère la fonction définie par h(x) = 5x - 2. Que vaut h(0) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On remplace x par -2 : 5 × (-2) + (-2) = -12.",
+              "id": "q5",
+              "options": ["-8", "-16", "-7", "-12"],
+              "question": "On considère la fonction définie par h(x) = 5x - 2. Que vaut h(-2) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On remplace x par 6 : 5 × (6) + (-2) = 28.",
+              "id": "q6",
+              "options": ["28,0", "18", "40", "38"],
+              "question": "On considère la fonction définie par h(x) = 5x - 2. Que vaut h(6) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 5 × 5 = 25, puis on retranche 2 : 23.",
+              "id": "q7",
+              "options": ["25,0", "23", "35,0", "11,0"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 5, puis retrancher 2. On choisit le nombre 5. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Dans le tableau, la colonne d'abscisse 2 donne la valeur 8.",
+              "id": "q8",
+              "options": ["9", "7", "8", "10"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction h(x) = 5x - 2 : x : 0 ; 1 ; 2 ; 3 ; 4 ; h(x) : -2 ; 3 ; 8 ; 13 ; 18. Quelle valeur lit-on pour h(2) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on ajoute 2 à 18, ce qui donne 20, puis on divise par 5 : 4.",
+              "id": "q9",
+              "options": ["2", "7", "6", "4"],
+              "question": "On considère la fonction définie par h(x) = 5x - 2. Quel est l'antécédent de 18 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On remplace x par 7 : 5 × (7) + (-2) = 33.",
+              "id": "q10",
+              "options": ["33,0", "41", "39", "27"],
+              "question": "On considère la fonction définie par h(x) = 5x - 2. Que vaut h(7) ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Calculer l'image d'un nombre avec une formule"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Les deux affirmations exactes sont : f(x) = 3x + 6 donne f(2) = 12. Avec le programme, le nombre 6 donne 24. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "f(x) = 3x + 6 donne f(2) = 12.",
+                "La fonction est définie par f(x) = 6x + 3.",
+                "f(x) = 3x + 6 donne f(2) = 14.",
+                "Avec le programme, le nombre 6 donne 24."
+              ],
+              "question": "On considère la fonction définie par f(x) = 3x + 6 et le programme associé : multiplier le nombre choisi par 3, puis ajouter 6. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 6 de 12, ce qui donne 6, puis on divise par 3 : 2.",
+              "id": "q2",
+              "options": ["6,0", "2", "7,0", "8,0"],
+              "question": "On considère la fonction définie par f(x) = 3x + 6. Quel est l'antécédent de 12 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 6 de 21, ce qui donne 15, puis on divise par 3 : 5.",
+              "id": "q3",
+              "options": ["0", "11", "5", "10"],
+              "question": "On considère la fonction définie par f(x) = 3x + 6. Quel est l'antécédent de 21 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 6 de 27, ce qui donne 21, puis on divise par 3 : 7.",
+              "id": "q4",
+              "options": ["8", "13", "1", "7"],
+              "question": "On considère la fonction définie par f(x) = 3x + 6. Quel est l'antécédent de 27 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 6 de 15, ce qui donne 9, puis on divise par 3 : 3.",
+              "id": "q5",
+              "options": ["3,0", "4", "2", "5"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 3, puis ajouter 6. On obtient 15 comme résultat. Quel nombre avait-on choisi au départ ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 6 de 24, ce qui donne 18, puis on divise par 3 : 6.",
+              "id": "q6",
+              "options": ["4,0", "6", "9,0", "8,0"],
+              "question": "Programme de calcul : multiplier le nombre choisi par 3, puis ajouter 6. On obtient 24 comme résultat. Quel nombre avait-on choisi au départ ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 6 de 18, ce qui donne 12, puis on divise par 3 : 4.",
+              "id": "q7",
+              "options": ["8", "7", "4", "1"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction f(x) = 3x + 6 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; f(x) : 6 ; 9 ; 12 ; 15 ; 18 ; 21. Quel nombre a pour image 18 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 6 de 21, ce qui donne 15, puis on divise par 3 : 5.",
+              "id": "q8",
+              "options": ["9", "1", "10", "5"],
+              "question": "Après avoir triplé un nombre et ajouté 6, on obtient 21. Quel était ce nombre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 6 de 6, ce qui donne 0, puis on divise par 3 : 0.",
+              "id": "q9",
+              "options": ["0,0", "6", "1", "5"],
+              "question": "On considère la fonction définie par f(x) = 3x + 6. Quel est l'antécédent de 6 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On remplace x par 4 : 3 × (4) + (6) = 18.",
+              "id": "q10",
+              "options": ["19,0", "18", "24,0", "12,0"],
+              "question": "On considère la fonction définie par f(x) = 3x + 6. Que vaut f(4) ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Retrouver un antécédent à partir d'une formule"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Les deux affirmations exactes sont : Avec le programme, le nombre 3 donne 22. Pour le nombre de livres égal à 5, le résultat vaut 34 €. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "p(x) = 6x + 4 donne p(3) = 26.",
+                "Avec le programme, le nombre 3 donne 22.",
+                "4 est l'antécédent de 22 par cette fonction.",
+                "Pour le nombre de livres égal à 5, le résultat vaut 34 €."
+              ],
+              "question": "On considère la fonction définie par p(x) = 6x + 4 et le programme associé : multiplier le nombre de livres par 6, puis ajouter 4. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule 6 × 3 = 18, puis on ajoute 4 : 22.",
+              "id": "q2",
+              "options": ["24 €", "20 €", "22 €", "26 €"],
+              "question": "On achète 3 livres à 6 € pièce et on paie 4 € de frais de port. Quel est le prix total, en euros ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule 6 × 5 = 30, puis on ajoute 4 : 34.",
+              "id": "q3",
+              "options": ["30 €", "40 €", "38 €", "34 €"],
+              "question": "On achète 5 livres à 6 € pièce et on paie 4 € de frais de port. Quel est le prix total, en euros ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 4 de 40, ce qui donne 36, puis on divise par 6 : 6.",
+              "id": "q4",
+              "options": [
+                "6 livres achetés",
+                "10 livres",
+                "9 livres",
+                "3 livres"
+              ],
+              "question": "Le prix total, frais de port de 4 € inclus, est de 40 € pour des livres à 6 € pièce. Combien de livres achète-t-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 4 de 16, ce qui donne 12, puis on divise par 6 : 2.",
+              "id": "q5",
+              "options": [
+                "6 livres achetés",
+                "2 livres",
+                "7 livres achetés",
+                "8 livres achetés"
+              ],
+              "question": "Le prix total, frais de port de 4 € inclus, est de 16 € pour des livres à 6 € pièce. Combien de livres achète-t-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La partie proportionnelle est 6 par unité et la partie fixe est 4 : p(x) = 6x + 4.",
+              "id": "q6",
+              "options": [
+                "p(x) = 6x moins 4",
+                "p(x) = moins 6x + 4",
+                "p(x) = 6x + 4",
+                "p(x) = 4x + 6"
+              ],
+              "question": "Un livre coûte 6 € et les frais de port sont de 4 €. Quelle expression donne le prix total pour x livres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule 6 × 4 = 24, puis on ajoute 4 : 28.",
+              "id": "q7",
+              "options": ["30 €", "40 €", "16 €", "28 €"],
+              "question": "Programme de calcul : multiplier le nombre de livres par 6, puis ajouter 4. On choisit le nombre 4. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dans le tableau, la colonne d'abscisse 4 donne la valeur 28 €.",
+              "id": "q8",
+              "options": ["28,0 €", "30 €", "26 €", "32 €"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction p(x) = 6x + 4 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; p(x) : 4 ; 10 ; 16 ; 22 ; 28 ; 34. Quelle valeur lit-on pour p(4) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le coefficient de x est 6 : chaque augmentation de 1 de x ajoute 6 € à l'image.",
+              "id": "q9",
+              "options": ["4,0 €", "6 €", "9,0 €", "8,0 €"],
+              "question": "On considère la fonction définie par p(x) = 6x + 4. Quand x augmente de 1, de combien p(x) augmente-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule 6 × 8 = 48, puis on ajoute 4 : 52.",
+              "id": "q10",
+              "options": ["72 €", "67 €", "52 €", "37 €"],
+              "question": "On achète 8 livres à 6 € pièce et on paie 4 € de frais de port. Quel est le prix total, en euros ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Modéliser un prix total"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Les deux affirmations exactes sont : g(x) = 50x + 20 donne g(4) = 220. Pour le nombre d'heures égal à 6, le résultat vaut 320 km. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "5 est l'antécédent de 220 par cette fonction.",
+                "La fonction est définie par g(x) = 20x + 50.",
+                "g(x) = 50x + 20 donne g(4) = 220.",
+                "Pour le nombre d'heures égal à 6, le résultat vaut 320 km."
+              ],
+              "question": "On considère la fonction définie par g(x) = 50x + 20 et le programme associé : multiplier le nombre d'heures par 50, puis ajouter 20. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule 50 × 2 = 100, puis on ajoute 20 : 120.",
+              "id": "q2",
+              "options": ["160 km", "80 km", "170 km", "120 km"],
+              "question": "Un car a déjà parcouru 20 km, puis roule à 50 km/h pendant 2 h. Quelle distance totale a-t-il parcourue, en kilomètres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule 50 × 3 = 150, puis on ajoute 20 : 170.",
+              "id": "q3",
+              "options": ["170,0 km", "120 km", "230 km", "220 km"],
+              "question": "Un car a déjà parcouru 20 km, puis roule à 50 km/h pendant 3 h. Quelle distance totale a-t-il parcourue, en kilomètres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 20 de 220, ce qui donne 200, puis on divise par 50 : 4.",
+              "id": "q4",
+              "options": ["3,0 h", "4 h", "10 h", "5,0 h"],
+              "question": "Un car roulant à 50 km/h a parcouru au total 220 km, dont 20 km avant l'étape chronométrée. Pendant combien d'heures a-t-il roulé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La partie proportionnelle est 50 par unité et la partie fixe est 20 : g(x) = 50x + 20.",
+              "id": "q5",
+              "options": [
+                "g(x) = 51x + 20",
+                "g(x) = 50x + 21",
+                "g(x) = 50x + 20",
+                "g(x) = 20x moins 50"
+              ],
+              "question": "Un car a déjà parcouru 20 km et roule ensuite à 50 km/h. Quelle expression donne la distance totale après x heures de route ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On remplace x par 5 : 50 × (5) + (20) = 270.",
+              "id": "q6",
+              "options": ["250 km", "300 km", "290 km", "270 km"],
+              "question": "On considère la fonction définie par g(x) = 50x + 20. Que vaut g(5) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule 50 × 2 = 100, puis on ajoute 20 : 120.",
+              "id": "q7",
+              "options": ["120,0 km", "160 km", "150 km", "90 km"],
+              "question": "Programme de calcul : multiplier le nombre d'heures par 50, puis ajouter 20. On choisit le nombre 2. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans le tableau, la colonne d'abscisse 3 donne la valeur 170 km.",
+              "id": "q8",
+              "options": ["210,0 km", "170 km", "130,0 km", "220,0 km"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction g(x) = 50x + 20 : x : 0 ; 1 ; 2 ; 3 ; 4 ; g(x) : 20 ; 70 ; 120 ; 170 ; 220. Quelle valeur lit-on pour g(3) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le coefficient de x est 50 : chaque augmentation de 1 de x ajoute 50 km à l'image.",
+              "id": "q9",
+              "options": ["25 km", "80 km", "50 km", "75 km"],
+              "question": "On considère la fonction définie par g(x) = 50x + 20. Quand x augmente de 1, de combien g(x) augmente-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule g(3) - g(1) = 170 - 70 = 100 km.",
+              "id": "q10",
+              "options": ["110 km", "160 km", "40 km", "100 km"],
+              "question": "On considère la fonction définie par g(x) = 50x + 20. De combien g(x) augmente-t-elle entre x = 1 et x = 3 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Modéliser une distance ou une durée"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Les deux affirmations exactes sont : h(x) = 7x + 5 donne h(2) = 19. Avec le programme, le nombre 5 donne 40. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "h(x) = 7x + 5 donne h(2) = 19.",
+                "Avec le programme, le nombre 5 donne 40.",
+                "h(x) = 7x + 5 donne h(2) = 21.",
+                "3 est l'antécédent de 19 par cette fonction."
+              ],
+              "question": "On considère la fonction définie par h(x) = 7x + 5 et le programme associé : multiplier le nombre de sacs par 7, puis ajouter 5. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On multiplie la quantité x par 8, puis on ajoute la partie fixe 3 : f(x) = 8x + 3.",
+              "id": "q2",
+              "options": [
+                "f(x) = 8x + 3 pour tout nombre x",
+                "f(x) = 8x + 4",
+                "f(x) = 3x moins 8",
+                "f(x) = 8x + 2"
+              ],
+              "question": "Chaque boîte contient 8 billes et on ajoute 3 billes à côté. Quelle expression donne le nombre total de billes pour x boîtes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On multiplie la quantité x par 5, puis on ajoute la partie fixe 2 : g(x) = 5x + 2.",
+              "id": "q3",
+              "options": [
+                "g(x) = 5x moins 2",
+                "g(x) = 5x + 2",
+                "g(x) = moins 5x + 2",
+                "g(x) = 2x + 5 pour tout nombre x"
+              ],
+              "question": "Un ticket coûte 5 €, avec 2 € de frais fixes par commande. Quelle expression donne le prix total pour x tickets ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On multiplie la quantité x par 3, puis on ajoute la partie fixe 10 : h(x) = 3x + 10.",
+              "id": "q4",
+              "options": [
+                "h(x) = 4x + 10",
+                "h(x) = 3x moins 10",
+                "h(x) = 3x + 10",
+                "h(x) = moins 3x + 10"
+              ],
+              "question": "Un récipient contient déjà 10 cL de sirop et on ajoute 3 cL par bouteille préparée. Quelle expression donne le volume total de sirop, en cL, pour x bouteilles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La partie proportionnelle est 7 par unité et la partie fixe est 5 : h(x) = 7x + 5.",
+              "id": "q5",
+              "options": [
+                "h(x) = moins 7x + 5",
+                "h(x) = 8x + 5",
+                "h(x) = 7x + 6",
+                "h(x) = 7x + 5"
+              ],
+              "question": "Chaque sac contient 7 bonbons et il y a 5 bonbons hors sacs. Quelle expression donne le nombre total de bonbons pour x sacs ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le programme multiplie par 7 puis fait l'opération liée à 5 : on obtient h(x) = 7x + 5.",
+              "id": "q6",
+              "options": [
+                "h(x) = 7x + 5 pour tout nombre x",
+                "h(x) = 7x + 6",
+                "h(x) = 5x moins 7",
+                "h(x) = 8x + 5"
+              ],
+              "question": "Programme de calcul : multiplier le nombre de sacs par 7, puis ajouter 5. Quelle expression correspond exactement à ce programme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 7 × 4 = 28, puis on ajoute 5 : 33.",
+              "id": "q7",
+              "options": [
+                "35 bonbons au total",
+                "33 bonbons",
+                "45 bonbons au total",
+                "21 bonbons au total"
+              ],
+              "question": "On prépare 4 sacs de 7 bonbons et on ajoute 5 bonbons hors sacs. Combien de bonbons obtient-on au total ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On remplace x par 3 : 7 × (3) + (5) = 26.",
+              "id": "q8",
+              "options": [
+                "28 bonbons",
+                "24 bonbons",
+                "26 bonbons",
+                "30 bonbons"
+              ],
+              "question": "On considère la fonction définie par h(x) = 7x + 5. Que vaut h(3) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans le tableau, la colonne d'abscisse 2 donne la valeur 19 bonbons.",
+              "id": "q9",
+              "options": [
+                "17 bonbons",
+                "22 bonbons",
+                "21 bonbons",
+                "19 bonbons"
+              ],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction h(x) = 7x + 5 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; h(x) : 5 ; 12 ; 19 ; 26 ; 33 ; 40. Quelle valeur lit-on pour h(2) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 5 de 33, ce qui donne 28, puis on divise par 7 : 4.",
+              "id": "q10",
+              "options": ["4 sacs préparés", "8 sacs", "7 sacs", "1 sacs"],
+              "question": "On considère la fonction définie par h(x) = 7x + 5. Quel est l'antécédent de 33 par cette fonction ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Choisir la bonne expression pour une situation"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Les deux affirmations exactes sont : Avec le programme, le nombre 6 donne 26. Pour le nombre de minutes égal à 5, le résultat vaut 23 L. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "Avec le programme, le nombre 6 donne 26.",
+                "4 est l'antécédent de 17 par cette fonction.",
+                "Pour le nombre de minutes égal à 5, le résultat vaut 23 L.",
+                "La fonction est définie par g(x) = 8x + 3."
+              ],
+              "question": "On considère la fonction définie par g(x) = 3x + 8 et le programme associé : multiplier le nombre de minutes par 3, puis ajouter 8. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans le tableau, la colonne d'abscisse 1 donne la valeur 11 L.",
+              "id": "q2",
+              "options": ["15,0 L", "11 L", "7,0 L", "16,0 L"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction g(x) = 3x + 8 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 8 ; 11 ; 14 ; 17 ; 20 ; 23. Quelle valeur lit-on pour g(1) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Dans le tableau, la colonne d'abscisse 4 donne la valeur 20 L.",
+              "id": "q3",
+              "options": ["10 L", "32 L", "20 L", "30 L"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction g(x) = 3x + 8 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 8 ; 11 ; 14 ; 17 ; 20 ; 23. Quelle valeur lit-on pour g(4) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule 3 × 4 = 12, puis on ajoute 8 : 20. C'est la valeur manquante du tableau.",
+              "id": "q4",
+              "options": ["22 L", "32 L", "8 L", "20 L"],
+              "question": "Le tableau de valeurs suivant, construit avec g(x) = 3x + 8, comporte un point d'interrogation : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 8 ; 11 ; 14 ; 17 ; ? ; 23. Par quelle valeur remplace-t-on le « ? » correspondant à x = 4 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule 3 × 5 = 15, puis on ajoute 8 : 23. C'est la valeur manquante du tableau.",
+              "id": "q5",
+              "options": ["23,0 L", "25 L", "21 L", "27 L"],
+              "question": "Le tableau de valeurs suivant, construit avec g(x) = 3x + 8, comporte un point d'interrogation : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 8 ; 11 ; 14 ; 17 ; 20 ; ?. Par quelle valeur remplace-t-on le « ? » correspondant à x = 5 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 8 de 14, ce qui donne 6, puis on divise par 3 : 2.",
+              "id": "q6",
+              "options": ["0,0 min", "2 min", "5,0 min", "4,0 min"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction g(x) = 3x + 8 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 8 ; 11 ; 14 ; 17 ; 20 ; 23. Quel nombre a pour image 14 L ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 8 de 23, ce qui donne 15, puis on divise par 3 : 5.",
+              "id": "q7",
+              "options": ["9 min", "8 min", "5 min", "2 min"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction g(x) = 3x + 8 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 8 ; 11 ; 14 ; 17 ; 20 ; 23. Quel nombre a pour image 23 L ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On remplace x par 3 : 3 × (3) + (8) = 17.",
+              "id": "q8",
+              "options": ["21 L", "13 L", "22 L", "17 L"],
+              "question": "On considère la fonction définie par g(x) = 3x + 8. Que vaut g(3) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule 3 × 4 = 12, puis on ajoute 8 : 20.",
+              "id": "q9",
+              "options": ["20,0 L", "10 L", "32 L", "30 L"],
+              "question": "Un récipient contient déjà 8 L. Une machine y verse 3 L par minute. Combien de litres y a-t-il après 4 minutes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans le tableau, la colonne d'abscisse 0 donne la valeur 8 L.",
+              "id": "q10",
+              "options": ["9,0 L", "8 L", "14 L", "2,0 L"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction g(x) = 3x + 8 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; g(x) : 8 ; 11 ; 14 ; 17 ; 20 ; 23. Quelle valeur lit-on pour g(0) ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Tableau de valeurs construit à partir d'une formule"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Les deux affirmations exactes sont : f(x) = -3x + 60 donne f(4) = 48. Pour le nombre de minutes égal à 6, le résultat vaut 42 L. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "f(x) = -3x + 60 donne f(4) = 52.",
+                "f(x) = -3x + 60 donne f(4) = 48.",
+                "Pour le nombre de minutes égal à 6, le résultat vaut 42 L.",
+                "La fonction est définie par f(x) = 60x - 3."
+              ],
+              "question": "On considère la fonction définie par f(x) = -3x + 60 et le programme associé : multiplier le nombre de minutes par -3, puis ajouter 60. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le coefficient de x est -3 : quand x augmente, le résultat diminue.",
+              "id": "q2",
+              "options": [
+                "La valeur augmente.",
+                "La valeur reste constante.",
+                "La valeur diminue sur l'intervalle étudié.",
+                "La valeur devient négative sur l'intervalle étudié."
+              ],
+              "question": "Un réservoir contient 60 L et perd 3 L par minute. On modélise cette situation par f(x) = -3x + 60. Quand la quantité x augmente, comment évolue le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le coefficient de x est -3 : chaque augmentation de 1 de x retranche 3 L à l'image.",
+              "id": "q3",
+              "options": ["1 L", "6 L", "5 L", "3 L"],
+              "question": "On considère la fonction définie par f(x) = -3x + 60. Quand x augmente de 1, de combien f(x) diminue-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule -3 × 5 = -15, puis on ajoute 60 : 45.",
+              "id": "q4",
+              "options": ["45,0 L", "53 L", "51 L", "39 L"],
+              "question": "Un réservoir de 60 L perd 3 L par minute. Combien de litres reste-t-il après 5 minutes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 60 de 30, ce qui donne -30, puis on divise par -3 : 10.",
+              "id": "q5",
+              "options": ["14,0 min", "10 min", "6,0 min", "15,0 min"],
+              "question": "Après combien de minutes reste-t-il 30 L dans un réservoir de 60 L qui perd 3 L par minute ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On remplace x par 8 : -3 × (8) + (60) = 36.",
+              "id": "q6",
+              "options": ["26 L", "48 L", "36 L", "46 L"],
+              "question": "On considère la fonction définie par f(x) = -3x + 60. Que vaut f(8) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 60 de 24, ce qui donne -36, puis on divise par -3 : 12.",
+              "id": "q7",
+              "options": ["13 min", "18 min", "6 min", "12 min"],
+              "question": "On considère la fonction définie par f(x) = -3x + 60. Quel est l'antécédent de 24 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On calcule f(0) - f(6) = 60 - 42 = 18 L.",
+              "id": "q8",
+              "options": ["18,0 L", "19 L", "17 L", "20 L"],
+              "question": "On considère la fonction définie par f(x) = -3x + 60. De combien f(x) diminue-t-elle entre x = 0 et x = 6 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La partie proportionnelle est -3 par unité et la partie fixe est 60 : f(x) = -3x + 60.",
+              "id": "q9",
+              "options": [
+                "f(x) = 60x + 3 pour tout nombre x",
+                "f(x) = moins 3x + 60",
+                "f(x) = moins 3x + 59 pour tout nombre x",
+                "f(x) = moins 3x + 61 pour tout nombre x"
+              ],
+              "question": "Un réservoir contient 60 L et perd 3 L par minute. Quelle expression donne le volume restant après x minutes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On calcule -3 × 4 = -12, puis on ajoute 60 : 48.",
+              "id": "q10",
+              "options": ["56 L", "54 L", "48 L", "42 L"],
+              "question": "Programme de calcul : multiplier le nombre de minutes par -3, puis ajouter 60. On choisit le nombre 4. Quel est le résultat ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lire et interpréter les variations d'un modèle"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Les deux affirmations exactes sont : f(x) = 4x + 9 donne f(2) = 17. Avec le programme, le nombre 4 donne 25. Les autres ne respectent pas la formule ni le programme.",
+              "id": "q1",
+              "options": [
+                "f(x) = 4x + 9 donne f(2) = 17.",
+                "La fonction est définie par f(x) = 9x + 4.",
+                "f(x) = 4x + 9 donne f(2) = 19.",
+                "Avec le programme, le nombre 4 donne 25."
+              ],
+              "question": "On considère la fonction définie par f(x) = 4x + 9 et le programme associé : multiplier le nombre de billets par 4, puis ajouter 9. Quelles affirmations sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On calcule 4 × 5 = 20, puis on ajoute 9 : 29.",
+              "id": "q2",
+              "options": ["37 €", "21 €", "39 €", "29 €"],
+              "question": "Programme de calcul : multiplier le nombre de billets par 4, puis ajouter 9. On choisit le nombre 5. Quel est le résultat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 9 de 21, ce qui donne 12, puis on divise par 4 : 3.",
+              "id": "q3",
+              "options": [
+                "3 billets achetés",
+                "9 billets",
+                "4 billets",
+                "8 billets"
+              ],
+              "question": "On considère la fonction définie par f(x) = 4x + 9. Quel est l'antécédent de 21 par cette fonction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 4 × 6 = 24, puis on ajoute 9 : 33.",
+              "id": "q4",
+              "options": ["35,0 €", "33 €", "45,0 €", "21,0 €"],
+              "question": "On achète 6 billets à 4 € l'un et on paie 9 € de frais de réservation. Quel est le prix total, en euros ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour retrouver le départ, on fait les opérations inverses : on retire 9 de 25, ce qui donne 16, puis on divise par 4 : 4.",
+              "id": "q5",
+              "options": ["5 billets", "3 billets", "4 billets", "6 billets"],
+              "question": "Le prix total, frais de réservation de 9 € inclus, est de 25 € pour des billets à 4 € pièce. Combien de billets achète-t-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La partie proportionnelle est 4 par unité et la partie fixe est 9 : f(x) = 4x + 9.",
+              "id": "q6",
+              "options": [
+                "f(x) = 4x moins 9",
+                "f(x) = moins 4x + 9",
+                "f(x) = 9x + 4",
+                "f(x) = 4x + 9"
+              ],
+              "question": "Un billet coûte 4 € et les frais de réservation sont de 9 €. Quelle expression donne le prix total pour x billets ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dans le tableau, la colonne d'abscisse 4 donne la valeur 25 €.",
+              "id": "q7",
+              "options": ["25,0 €", "33 €", "31 €", "19 €"],
+              "question": "Le tableau de valeurs suivant est construit avec la fonction f(x) = 4x + 9 : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; f(x) : 9 ; 13 ; 17 ; 21 ; 25 ; 29. Quelle valeur lit-on pour f(4) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On calcule 4 × 5 = 20, puis on ajoute 9 : 29. C'est la valeur manquante du tableau.",
+              "id": "q8",
+              "options": ["37,0 €", "29 €", "21,0 €", "39,0 €"],
+              "question": "Le tableau de valeurs suivant, construit avec f(x) = 4x + 9, comporte un point d'interrogation : x : 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; f(x) : 9 ; 13 ; 17 ; 21 ; 25 ; ?. Par quelle valeur remplace-t-on le « ? » correspondant à x = 5 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On remplace x par -1 : 4 × (-1) + (9) = 5.",
+              "id": "q9",
+              "options": ["0 €", "11 €", "5 €", "10 €"],
+              "question": "On considère la fonction définie par f(x) = 4x + 9. Que vaut f(-1) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le coefficient de x est 4 : chaque augmentation de 1 de x ajoute 4 € à l'image.",
+              "id": "q10",
+              "options": ["3 €", "10 €", "5 €", "4 €"],
+              "question": "On considère la fonction définie par f(x) = 4x + 9. Quand x augmente de 1, de combien f(x) augmente-t-elle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Synthèse : fonction, programme et situation"
+        }
+      ],
+      "title": "Modéliser"
+    }
+  ],
+  "year": "4e"
+}

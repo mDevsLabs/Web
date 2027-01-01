@@ -259,7 +259,7 @@ test("roomy rejection keeps the editor and confirmation hints inline", async () 
     expect(confirm.y).toBe(editor.y)
     expect(confirm.x).toBeGreaterThanOrEqual(editor.x + editor.width)
     expect(app.captureCharFrame()).toContain("esc annuler")
-    expect(app.captureCharFrame()).toContain("Indiquez à mAI Code quoi faire différemment")
+    expect(app.captureCharFrame()).toContain("Indiquez à mAICLI quoi faire différemment")
   } finally {
     app.renderer.destroy()
   }

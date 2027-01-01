@@ -71,6 +71,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
+  const likeCommentInFlightRef = useRef<Set<string>>(new Set());
   const [burstMap, setBurstMap] = useState<Record<string, number>>({});
   const { play: playMotion, animationsEnabled } = useMotionPrefs();
   // Traduction DeepL par commentaire (repli mAI côté serveur)
@@ -300,6 +301,11 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
       return;
     }
     const id = String(cm.id);
+    // BUG-55 : empêcher les toggles concurrents sur le même commentaire.
+    if (likeCommentInFlightRef.current.has(id)) {
+      return;
+    }
+    likeCommentInFlightRef.current.add(id);
     const wasLiked = likedIds.has(id);
     if (wasLiked) {
       playMotion("unlike");
@@ -357,6 +363,8 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
             : c
         )
       );
+    } finally {
+      likeCommentInFlightRef.current.delete(id);
     }
   };
 
@@ -495,7 +503,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
               {cm.display_name || cm.username}
             </span>
             {cm.username === "mai" && (
-              <span className="flex items-center gap-0.5 text-[9px] font-bold uppercase tracking-wide text-violet-300 bg-violet-500/10 border border-violet-500/30 px-1.5 py-0.5 rounded-full shrink-0">
+              <span className="flex items-center gap-0.5 text-[9px] font-bold uppercase tracking-wide text-zinc-200 bg-zinc-500/10 border border-zinc-400/30 px-1.5 py-0.5 rounded-full shrink-0">
                 <Sparkles className="w-2.5 h-2.5" />
                 mAI
               </span>

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-server",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -53,7 +53,7 @@
     "@typescript/native": "catalog:",
     "fast-check": "catalog:"
   },
-  "description": "Serveur API local et streaming mAI Code",
+  "description": "Serveur API local et streaming mAICLI",
   "author": "mDevsLabs <contact@mdevslabs.com>",
   "homepage": "https://mai-officiel.vercel.app/coder",
   "bugs": {

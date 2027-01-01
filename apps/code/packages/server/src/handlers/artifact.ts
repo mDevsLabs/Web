@@ -219,9 +219,11 @@ export const makeArtifact = Effect.gen(function* () {
             status: 200,
             contentType: file.mime,
             headers: {
-              "access-control-allow-origin": "*",
+              // SEC-62 : pas d'ACAO:* — artefact isolé en origine opaque sans accès API credentialé.
               "cache-control": "private, no-cache",
-              "content-security-policy": "sandbox allow-scripts",
+              "content-security-policy":
+                "sandbox allow-scripts; default-src 'none'; img-src data: blob: 'self'; style-src 'unsafe-inline' 'self'; script-src 'unsafe-inline' 'self'",
+              "referrer-policy": "no-referrer",
               "x-content-type-options": "nosniff",
             },
           })

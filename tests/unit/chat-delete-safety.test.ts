@@ -47,7 +47,10 @@ describe("Sécurité et robustesse de la suppression de discussion", () => {
   });
 
   it("getChatsByUserId ne jette plus d'exception sur un curseur supprimé (endingBefore / startingAfter)", () => {
-    const queryCode = codeOnly("lib/db/queries/chats.ts");
+    const queryCode = [
+      codeOnly("lib/db/queries/chats/management.ts"),
+      codeOnly("lib/db/queries/chats/messages-and-usage.ts"),
+    ].join("\n");
     // Ne doit plus lancer de ChatbotError not_found:database pour endingBefore ou startingAfter
     const endingTarget = ["Chat with id", "{endingBefore} not found"].join(
       " $"
@@ -96,7 +99,7 @@ describe("Sécurité et robustesse de la suppression de discussion", () => {
   });
 
   it("deleteChatById nettoie chatSecurity avant de supprimer le chat", () => {
-    const queryCode = codeOnly("lib/db/queries/chats.ts");
+    const queryCode = codeOnly("lib/db/queries/chats/management.ts");
     expect(queryCode).toContain("delete(chatSecurity)");
     expect(queryCode).toContain("delete(vote)");
     expect(queryCode).toContain("delete(message)");
@@ -128,7 +131,7 @@ describe("Sécurité et robustesse de la suppression de discussion", () => {
   });
 
   it("bulkUpdateChats ne touche aux tables enfants que des chats possédés", () => {
-    const queryCode = codeOnly("lib/db/queries/chats.ts");
+    const queryCode = codeOnly("lib/db/queries/chats/management.ts");
     const bulk = queryCode.slice(
       queryCode.indexOf("export async function bulkUpdateChats")
     );

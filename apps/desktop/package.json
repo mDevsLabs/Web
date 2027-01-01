@@ -1,15 +1,15 @@
 {
   "name": "@mdevs/desktop",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "description": "mAI Desktop – Application Electron pour https://mai-officiel.vercel.app",
   "author": "mAI",
   "private": true,
   "main": "dist/main.js",
   "desktopName": "mai.desktop",
   "homepage": "https://mai-officiel.vercel.app",
-  "packageManager": "pnpm@10.32.1",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
-    "node": ">=24"
+    "node": "^24.22.3"
   },
   "scripts": {
     "dev": "pnpm run prepare:code && pnpm run build && electron .",
@@ -37,7 +37,7 @@
     ],
     "productName": "mAI",
     "executableName": "mai",
-    "copyright": "Copyright © 2026 mAI",
+    "copyright": "Copyright © 2027 mAI",
     "npmRebuild": true,
     "directories": {
       "buildResources": "build",
@@ -76,17 +76,17 @@
           ]
         }
       ],
-      "artifactName": "mAI-${version}-win-${arch}-setup.${ext}",
+      "artifactName": "mAI-Desktop-win-${arch}-setup.${ext}",
       "files": [
         "!**/node_modules/node-pty/prebuilds/darwin-*/**",
         "!**/node_modules/node-pty/prebuilds/linux-*/**",
         "!**/node_modules/node-pty/prebuilds/win32-arm64/**"
       ],
       "icon": "build/icon.ico",
-      "verifyUpdateCodeSignature": false
+      "verifyUpdateCodeSignature": true
     },
     "portable": {
-      "artifactName": "mAI-${version}-win-${arch}-portable.${ext}"
+      "artifactName": "mAI-Desktop-win-${arch}-portable.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -96,6 +96,7 @@
       "shortcutName": "mAI"
     },
     "mac": {
+      "artifactName": "mAI-Desktop-mac-${arch}.${ext}",
       "target": [
         {
           "target": "dmg",
@@ -114,39 +115,23 @@
       ],
       "icon": "build/icon.icns",
       "category": "public.app-category.productivity",
-      "hardenedRuntime": false,
-      "gatekeeperAssess": false,
-      "identity": null,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": true,
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist"
     },
     "dmg": {
-      "sign": false,
+      "sign": true,
       "icon": "build/icon.icns"
     },
     "afterSign": null,
     "linux": {
       "syncDesktopName": true,
-      "artifactName": "mAI-${version}-linux-${arch}.${ext}",
+      "artifactName": "mAI-Desktop-linux-${arch}.${ext}",
       "target": [
-        {
-          "target": "AppImage",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "deb",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "rpm",
-          "arch": [
-            "x64"
-          ]
-        }
+        "AppImage",
+        "deb",
+        "rpm"
       ],
       "icon": "build/icon.png",
       "category": "Office",
@@ -156,13 +141,6 @@
     "publish": null,
     "forceCodeSigning": false,
     "extraResources": [
-      {
-        "from": "build/code-${arch}",
-        "to": "code",
-        "filter": [
-          "**/*"
-        ]
-      },
       {
         "from": "build/cli-${arch}",
         "to": "cli",
@@ -183,8 +161,8 @@
     "node-pty": "^1.1.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "electron": "^45.7.0",
+    "@types/node": "catalog:",
+    "electron": "catalog:",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "typescript": "~7.0.2"

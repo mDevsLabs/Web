@@ -1,17 +1,22 @@
 # Connexions par jeton personnel aux applications externes (intégrations)
 
 Un **connecteur** relie le compte mAI d'un utilisateur à un service externe
-(GitHub, Slack, Airtable, Notion, Linear, Sentry, etc.) par **jeton personnel**
+(GitHub, Airtable, Notion, Linear, Sentry, etc.) par **jeton personnel**
 (ou clé API) chiffré côté serveur, et expose ses fonctions comme outils de l'IA.
 À la différence des plugins d'[API publiques](PLUGINS.md), un connecteur lit et
 modifie **les données du compte de l'utilisateur**, avec son jeton.
 
-Tous les connecteurs intégrés utilisent le mode `authMode: "token"` et sont
-enregistrés dans `lib/integrations/providers.ts` (et `lib/integrations/token-catalog.ts`).
-Aucune variable d'environnement OAuth par fournisseur (`GITHUB_CLIENT_ID`, etc.)
-n'est requise. Le registre est conçu pour s'étendre : ajouter un fournisseur ne
-demande ni de toucher au moteur, ni de retoucher les mentions `@`, ni de
-retoucher le rendu.
+## 1. Modes d'authentification des connecteurs
+
+Les connecteurs officiels sont déclarés dans `lib/connectors/registry.ts` et `lib/integrations/providers.ts` :
+
+- **OAuth 2.0 (+ PKCE)** : Google, Notion, Discord, Supabase, Todoist, Linear, Hugging Face.
+- **Intégration Marketplace Vercel** : `VERCEL_OAUTH_CLIENT_ID`, `VERCEL_OAUTH_CLIENT_SECRET`, `VERCEL_OAUTH_SLUG` (`https://vercel.com/integrations/<slug>/new` + échange `POST /v2/oauth/access_token`).
+- **GitHub App + repli jeton personnel (PAT)** : GitHub.
+- **Jeton personnel uniquement** : Cloudflare et les autres connecteurs à jeton (`lib/integrations/token-catalog.ts`).
+- **Repli jeton personnel** : Notion, Vercel, Discord, Supabase, Todoist, Linear et Hugging Face.
+
+Les retours OAuth utilisent l'URL canonique définie par `MAI_OAUTH_REDIRECT_BASE_URL` en production. En environnement de prévisualisation, les origines explicitement déclarées dans `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` (liste d'origines `https://` séparées par des virgules) sont acceptées dynamiquement afin que le cookie de double soumission et le callback partagent la même origine : il faut déclarer l'URI de callback correspondante dans la console du fournisseur. Si une variable OAuth est absente, le bouton OAuth reste visible (désactivé avec une note explicative) et le repli par jeton reste disponible lorsque le connecteur l'accepte.
 
 ---
 
@@ -197,13 +202,17 @@ dans la fiche. Discord refuse `Bearer` pour un bot : les appels portent
 `Authorization: Bot`. Un jeton utilisateur ne lit pas les messages d'un
 serveur. Aucune variable `DISCORD_*` n'est lue.
 
-### Notion — jeton d'intégration interne
+### Notion — OAuth 2.0 ou jeton d'intégration interne
 
-L'utilisateur crée une intégration interne sur `notion.so/profile/integrations`
-et colle son jeton secret. Les pages se partagent depuis Notion, une par une,
-avec cette intégration : une page non partagée répond 404, et le message de
-l'outil le dit. Tous les appels portent `Notion-Version` (constante
-`NOTION_API_VERSION`). Aucune variable `NOTION_CLIENT_*` n'est lue.
+- **OAuth 2.0** (`NOTION_OAUTH_CLIENT_ID`, `NOTION_OAUTH_CLIENT_SECRET`) : l'échange `POST https://api.notion.com/v1/oauth/token` utilise obligatoirement `Content-Type: application/json` (`tokenBodyFormat: "json"`) et HTTP Basic Auth. Pour le flux de connexion mAI Auth (`AUTH_NOTION_*`), le portail Notion impose au moins une capacité pour enregistrer l'intégration : cocher uniquement **« Lire les commentaires »** et **« Afficher les informations des utilisateur·rices, adresses e-mail comprises »** (mAI Auth n'appelle aucun endpoint de contenu et jette le jeton après lecture de l'identité).
+- **Repli jeton interne** : l'utilisateur crée une intégration interne sur `notion.so/profile/integrations` et colle son jeton secret. Les pages se partagent depuis Notion, une par une, avec cette intégration : une page non partagée répond 404. Tous les appels portent `Notion-Version` (`NOTION_API_VERSION`).
+
+### Supabase — OAuth 2.0 + PKCE (ou repli jeton personnel)
+
+- **Console OAuth** : `https://supabase.com/dashboard/org/_/apps` → **OAuth Apps** → **Add application**.
+- **Redirect URI** : `<MAI_OAUTH_REDIRECT_BASE_URL>/api/integration/supabase/oauth/callback`.
+- **Variables** : `SUPABASE_OAUTH_CLIENT_ID`, `SUPABASE_OAUTH_CLIENT_SECRET` *(aucun flag `FEATURE_CONNECTOR_*` requis : tous les connecteurs sont toujours actifs)*.
+- **Repli jeton** : jeton personnel créé sur `https://supabase.com/dashboard/account/tokens`.
 
 ### Vercel — jeton personnel, pas OAuth
 
@@ -252,7 +261,7 @@ personnels ne peuvent être chiffrés, et la connexion est refusée avec la rais
 
 Deux conséquences à connaître avant un déploiement :
 
-- **Poser la variable dans le MÊME environnement Vercel que l'application
+- **Poser la variable dans le MÊME environnement d'exécution que l'application
   Next.** L'échec ne se produit qu'à la connexion, pas au démarrage.
 - **Changer la clé rend les jetons existants illisibles.** Les lignes
   `IntegrationConnection` survivent (l'interface affiche encore « Connecté »),

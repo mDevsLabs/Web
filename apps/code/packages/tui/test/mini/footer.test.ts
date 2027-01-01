@@ -64,10 +64,22 @@ test.each(["show", "hide"] as const)("tools setting %s controls tool and skill t
       messageID: "msg_2",
       partID: "prt_text",
     })
+    // A `!` command the user ran shows either way (#73912).
+    const shell = {
+      kind: "tool",
+      source: "tool",
+      partID: "shell:sh_1",
+      tool: "shell",
+      shell: { command: "echo hi" },
+    } as const
+    app.footer.append({ ...shell, text: "", phase: "start" })
+    app.footer.append({ ...shell, text: "hi\n", phase: "progress", toolState: "completed" })
     await app.footer.idle()
     const text = app.externalOutput.takeText()
     expect(text).toContain("do the thing")
     expect(text).toContain("all done")
+    expect(text).toContain("$ echo hi")
+    expect(text).toContain("hi")
     if (tools === "hide") {
       expect(text).not.toContain("Read")
       expect(text).not.toContain("Lecture")
@@ -130,6 +142,7 @@ async function setup(
     await app.mockInput.pressKeys([`\x1b[${input.cursorRow};1R`])
   }
   const footer = new RunFooter(app.renderer, {
+    session: () => ({ id: "ses_mini" }),
     directory: () => "/project",
     findFiles: async () => [],
     agents: [{ id: "build", name: "Build", mode: "primary", hidden: false }],
@@ -155,6 +168,77 @@ async function setup(
   })
   return { ...app, footer, output }
 }
+
+test("Mini reports pending work and blockers until the footer is destroyed", async () => {
+  const app = await setup({ cursorRow: 1 })
+  try {
+    await app.renderOnce()
+    app.footer.event({ type: "turn.send" })
+    app.footer.event({ type: "stream.patch", patch: { phase: "idle" } })
+    app.footer.event({ type: "stream.patch", patch: { phase: "running", status: "assistant responding" } })
+    app.resize(60, 20)
+    app.footer.resetForReplay(true)
+    await app.renderOnce()
+    app.footer.event({
+      type: "stream.view",
+      view: {
+        type: "form",
+        request: {
+          id: "frm_mini",
+          sessionID: "ses_mini",
+          title: "Deployment",
+          fields: [{ key: "service", type: "string", title: "Service", required: true }],
+        },
+      },
+    })
+    app.footer.event({
+      type: "stream.view",
+      view: {
+        type: "permission",
+        request: { id: "per_mini", sessionID: "ses_child", action: "read", resources: ["src/index.ts"] },
+      },
+    })
+    app.footer.event({ type: "stream.view", view: { type: "prompt" } })
+    app.footer.event({
+      type: "queued.prompts",
+      prompts: [{ messageID: "msg_next", delivery: "queue", prompt: { text: "Next", parts: [] } }],
+    })
+    app.footer.event({ type: "turn.idle" })
+    app.footer.event({
+      type: "stream.subagent",
+      state: {
+        tabs: [{ sessionID: "ses_child", label: "Child", description: "", status: "running" }],
+        details: {},
+        permissions: [],
+        forms: [],
+      },
+    })
+    app.footer.event({ type: "queued.prompts", prompts: [] })
+    app.footer.event({ type: "stream.subagent", state: { tabs: [], details: {}, permissions: [], forms: [] } })
+    app.footer.close()
+    app.footer.destroy()
+    await app.renderOnce()
+    const reports = Array.from(app.output.join("").matchAll(/\x1b\]7501;([^\x1b\x07]*)/g), (match) => match[1])
+    expect(reports).toEqual([
+      "?",
+      "state=idle:app=mai",
+      "state=working:app=mai",
+      "state=working:id=ses_mini:app=mai",
+      expect.stringContaining("state=blocked:kind=question:app=mai"),
+      expect.stringContaining("state=blocked:id=ses_mini:kind=question:app=mai"),
+      expect.stringContaining("state=blocked:kind=permission:app=mai"),
+      expect.stringContaining("state=blocked:id=ses_mini:kind=permission:app=mai"),
+      "state=working:app=mai",
+      "state=working:id=ses_mini:app=mai",
+      "state=clear:id=ses_mini",
+      "state=idle:app=mai",
+      "state=clear",
+    ])
+  } finally {
+    app.footer.destroy()
+    app.renderer.destroy()
+  }
+})
 
 // Rendered reasoning draws a table as columns; source reasoning keeps its pipes.
 test.each([
@@ -283,7 +367,7 @@ test.each([false, true])("command menu uses its full height on first open (mono=
     expect(frame).toContain("Afficher l’état")
     expect(frame).toContain("Compacter la session")
     expect(frame).toContain("Nouvelle session")
-    expect(frame).toContain("Changer de variante")
+    expect(frame).toContain("Changer de modèle")
   } finally {
     app.footer.destroy()
     app.renderer.destroy()

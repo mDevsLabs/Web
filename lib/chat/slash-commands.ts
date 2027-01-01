@@ -131,6 +131,42 @@ export async function runSlashCommand(
   }
 
   switch (cmd.action) {
+    case "compact": {
+      if (isGhostMode || !chatId) {
+        toast.info(
+          "La compaction est disponible dans une conversation enregistrée."
+        );
+        return;
+      }
+      const loadingId = toast.loading("Compaction du contexte en cours…");
+      try {
+        const res = await fetch(`/api/chat/${chatId}/compact`, {
+          body: JSON.stringify({}),
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          compactedCount?: number;
+          message?: string;
+          savedTokens?: number;
+        } | null;
+        if (!res.ok) {
+          toast.error(data?.message ?? "La compaction a échoué.", {
+            id: loadingId,
+          });
+          return;
+        }
+        toast.success(
+          (data?.compactedCount ?? 0) > 0
+            ? `Contexte compacté (${data?.compactedCount} message(s), ~${data?.savedTokens ?? 0} jetons économisés).`
+            : "Le contexte est déjà suffisamment compact.",
+          { id: loadingId }
+        );
+      } catch {
+        toast.error("Impossible de compacter le contexte.", { id: loadingId });
+      }
+      return;
+    }
     case "ghost": {
       toggleGhostMode();
       break;

@@ -111,7 +111,19 @@ async function main() {
   const stagingDir =
     outIdx >= 0 && argv[outIdx + 1] ? path.resolve(argv[outIdx + 1]) : path.join(PKG_DIR, "dist", "npm-package")
 
-  const prepared = await prepareNpmStaging({ stagingDir })
+  // SEC-28 : refuse tout --out-dir hors dist/ sans marqueur explicite.
+  const defaultRoot = path.resolve(PKG_DIR, "dist")
+  const resolvedOut = path.resolve(stagingDir)
+  const insideDist = resolvedOut === defaultRoot || resolvedOut.startsWith(`${defaultRoot}${path.sep}`)
+  if (!insideDist && !argv.includes("--allow-external-out-dir")) {
+    throw new Error(
+      `Refus de supprimer ${resolvedOut} hors de ${defaultRoot} (SEC-28). Passez --allow-external-out-dir pour forcer.`,
+    )
+  }
+  if (shouldPublish && !process.env.CI && !argv.includes("--provenance")) {
+    console.warn("[pack-npm] ATTENTION : publication hors CI sans --provenance.")
+  }
+  const prepared = await prepareNpmStaging({ stagingDir: resolvedOut })
   console.log(`[pack-npm] Staging prêt dans ${prepared.stagingDir}`)
 
   if (prepareOnly) return

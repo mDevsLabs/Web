@@ -85,7 +85,6 @@ export default Runtime.handler(
             storage: usage.storage
               ? {
                   percent: Math.min(100, Math.max(0, Math.round(usage.storage.percent))),
-                  filesCount: usage.storage.filesCount,
                   overLimit: usage.storage.overLimit,
                 }
               : null,

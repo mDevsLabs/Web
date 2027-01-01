@@ -4,13 +4,13 @@
 
 Retrieve active AI providers so clients can show provider availability and configuration.
 
-Returns: `{ location: Location.PublicRef; data: Provider.Info[] }`
+Renvoie : `{ location: Location.PublicRef; data: Provider.Info[] }`
 
 ## GET /api/provider/{providerID}
 
 Retrieve a single AI provider so clients can inspect its availability and endpoint settings.
 
-Returns: `{ location: Location.PublicRef; data: Provider.Info }`
+Renvoie : `{ location: Location.PublicRef; data: Provider.Info }`
 
 ## Types
 

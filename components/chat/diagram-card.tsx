@@ -11,9 +11,11 @@ import {
   WaypointsIcon,
   XIcon,
 } from "@mdevs/icons";
-import DOMPurify from "dompurify";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { sanitizeSvg } from "./sanitize-svg";
+
+export { sanitizeSvg };
 
 type DiagramOutput = {
   code?: string;
@@ -89,53 +91,21 @@ function slugify(value: string) {
   );
 }
 
-// Purifie le SVG (mermaid/kroki) : supprime scripts, event-handlers,
-// foreignObject — indispensable avant dangerouslySetInnerHTML.
-//
-// M-45 : `<style>` et l'attribut `style` sont interdits explicitement. Un SVG
-// injecté inline n'est pas un document isolé : sa feuille de style et ses
-// styles inline s'appliquent à TOUTE la page (un `<style>body{display:none}`
-// suffisait à la masquer). Les diagrammes n'ont pas besoin de styles propres :
-// mermaid et Kroki posent leurs attributs de présentation sur les éléments.
-export function sanitizeSvg(svg: string): string {
-  if (!svg) return "";
-  return DOMPurify.sanitize(svg, {
-    FORBID_ATTR: [
-      "style",
-      "class",
-      "id",
-      "onerror",
-      "onload",
-      "onclick",
-      "onmouseover",
-      "onfocus",
-    ],
-    FORBID_TAGS: [
-      "foreignObject",
-      "style",
-      "script",
-      "iframe",
-      "object",
-      "embed",
-      "form",
-      "a",
-      // Animation SVG et références externes : `animate`/`set` permettaient de
-      // faire varier un attribut (href, display) après la purification, et
-      // `image`/`use` de charger ou référencer une ressource distante. Mermaid
-      // et Kroki n'en ont pas besoin.
-      "animate",
-      "set",
-      "image",
-      "use",
-    ],
-    USE_PROFILES: { svg: true },
-  });
+function prepareSvgForExport(svg: string): string {
+  const sanitized = sanitizeSvg(svg);
+  if (!sanitized) return "";
+  return sanitized.replace(/<svg\b([^>]*)>/i, (full, attrs: string) =>
+    /\bxmlns\s*=/.test(attrs)
+      ? full
+      : `<svg xmlns="http://www.w3.org/2000/svg"${attrs}>`
+  );
 }
 
 async function exportSvg(svg: string, title: string) {
-  const withXmlns = svg.includes("<svg")
-    ? svg.replace(/<svg/, '<svg xmlns="http://www.w3.org/2000/svg"')
-    : svg;
+  const withXmlns = prepareSvgForExport(svg);
+  if (!withXmlns) {
+    throw new Error("SVG invalide ou vide");
+  }
   downloadBlob(
     new Blob([withXmlns], { type: "image/svg+xml;charset=utf-8" }),
     `${slugify(title)}.svg`
@@ -143,9 +113,10 @@ async function exportSvg(svg: string, title: string) {
 }
 
 async function exportPng(svg: string, title: string) {
-  const withXmlns = svg.includes("<svg")
-    ? svg.replace(/<svg/, '<svg xmlns="http://www.w3.org/2000/svg"')
-    : svg;
+  const withXmlns = prepareSvgForExport(svg);
+  if (!withXmlns) {
+    throw new Error("SVG invalide ou vide");
+  }
   const svgBlob = new Blob([withXmlns], {
     type: "image/svg+xml;charset=utf-8",
   });
@@ -298,7 +269,7 @@ export function DiagramCard({
 
   if (output?.error) {
     return (
-      <div className="w-[min(100%,450px)] rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+      <div className="w-[min(100%,450px)] rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
         {output.error}
       </div>
     );

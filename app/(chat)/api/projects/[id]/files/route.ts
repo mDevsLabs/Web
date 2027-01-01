@@ -1,7 +1,9 @@
 import { extractDocument } from "@/lib/agent/tools/internal/extract";
 import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   createProjectFile,
   deleteProjectFile,
@@ -19,10 +21,11 @@ import {
   canUploadProjectFile,
 } from "@/lib/projects/permissions";
 import { parseProjectUploadResponse } from "@/lib/projects/upload-contract";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 
-// Fichiers d'un Projet partagé : stockage cloud mAI (backend Z1 Storage via
-// MAI_API_URL, même chemin que /api/library) — jamais Vercel Blob ici. Le
+// Fichiers d'un Projet partagé : stockage cloud mAI (Neon / S3, même chemin
+// que /api/library) — jamais Vercel Blob ici. Le
 // texte est extrait à l'upload (pdf-parse/mammoth/Papa déjà présents) pour
 // une injection bornée dans les conversations du projet.
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 Mo
@@ -40,6 +43,14 @@ const ALLOWED_CONTENT_TYPES = [
   "text/markdown",
   "text/plain",
 ];
+
+const BLOCKED_CONTENT_TYPES = new Set([
+  "application/javascript",
+  "application/xhtml+xml",
+  "image/svg+xml",
+  "text/html",
+  "text/javascript",
+]);
 
 const DOCX_MIME =
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
@@ -85,12 +96,25 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const { id } = await params;
   const session = await requireUser();
   if (!session) {
     return new ChatbotError("unauthorized:chat").toResponse();
   }
   const { user, userId } = session;
+
+  const limited = await enforceApiRateLimit({
+    action: "file_upload",
+    request,
+    userId,
+  });
+  if (limited) {
+    return limited;
+  }
 
   // Un membre peut contribuer au projet partagé avec ses propres fichiers.
   const access = await getProjectAccess({
@@ -140,12 +164,16 @@ export async function POST(
     if (file.size > MAX_FILE_SIZE) {
       return errorResponse("payload_too_large");
     }
-    const contentType = file.type || "application/octet-stream";
+    const contentType = (file.type || "application/octet-stream")
+      .split(";")[0]
+      .trim()
+      .toLowerCase();
     const allowed =
-      ALLOWED_CONTENT_TYPES.includes(contentType) ||
-      contentType === DOCX_MIME ||
-      contentType.startsWith("image/") ||
-      contentType.startsWith("text/");
+      !BLOCKED_CONTENT_TYPES.has(contentType) &&
+      (ALLOWED_CONTENT_TYPES.includes(contentType) ||
+        contentType === DOCX_MIME ||
+        contentType.startsWith("image/") ||
+        contentType.startsWith("text/"));
     if (!allowed) {
       return errorResponse("unsupported_media_type", {
         message: "Type de fichier non pris en charge.",
@@ -157,6 +185,11 @@ export async function POST(
     // buffer local, déjà borné par `MAX_FILE_SIZE`.
     const bytes = new Uint8Array(await file.arrayBuffer());
 
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     // Upload direct vers le stockage cloud mAI (Z1/S3 + Neon, compte du membre).
     const upload = await uploadUserCloudFile({
       bytes,
@@ -164,7 +197,7 @@ export async function POST(
       filename: file.name,
       maxFileBytes: MAX_FILE_SIZE,
       userId,
-      userTier: user.tier,
+      userTier: tierResult.tier,
     });
     if (!upload.ok) {
       return Response.json(upload.payload, {
@@ -229,7 +262,10 @@ export async function POST(
       try {
         await deleteUserCloudFile(fileRef, userId);
       } catch (cleanupError) {
-        logError("Project file upload cleanup error", cleanupError);
+        logError(
+          "Erreur de nettoyage du téléversement de fichier du projet",
+          cleanupError
+        );
       }
       throw persistError;
     }
@@ -247,7 +283,7 @@ export async function POST(
       },
     });
   } catch (error) {
-    logError("Project file upload error", error);
+    logError("Erreur de téléversement de fichier du projet", error);
     return errorResponse("internal_error", {
       message: "Impossible de traiter le fichier.",
     });
@@ -258,6 +294,10 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const { id } = await params;
   const session = await requireUser();
   if (!session) {
@@ -332,7 +372,7 @@ export async function DELETE(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    logError("Project file delete error", error);
+    logError("Erreur de suppression de fichier du projet", error);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }

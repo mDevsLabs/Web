@@ -51,7 +51,7 @@ export function SecureChatGate({
       }
       onUnlocked();
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSubmitting(false);
     }

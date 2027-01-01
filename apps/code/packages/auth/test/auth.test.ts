@@ -3,21 +3,32 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import {
+  DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE,
   DEFAULT_MAI_CODE_API_BASE,
   DEFAULT_MAI_MODELS,
   DEFAULT_MAI_MODEL_ID,
   MaiAuthClient,
+  clearStoredMaiDevApiConfig,
   clearStoredMaiSession,
+  describeMaiCodeApiBase,
   fetchMaiModels,
   fetchMaiSync,
   formatMaiHttpError,
   getMaiCodeApiBase,
+  getMaiCodeApiBaseCandidates,
   getMaiCodeApiV1Base,
+  isInsecureRemoteApiBase,
+  isMaiCodeDevApiOverrideAllowed,
+  parseMaiCodeApiBaseInput,
   readSessionTokenFromHandoff,
+  readStoredMaiDevApiConfig,
   resolveMaiCacheFilePath,
+  resolveMaiDevApiConfigPath,
   resolveMaiSyncEndpoint,
   sanitizeThirdPartyProviderEnv,
+  shouldRestartLocalServiceForDevApiChange,
   validateMaiSessionToken,
+  writeStoredMaiDevApiConfig,
 } from "../src/index.js"
 
 const tempDirs: string[] = []
@@ -46,9 +57,20 @@ describe("@mdevs/mai-auth", () => {
     expect(getMaiCodeApiBase({})).toBe(DEFAULT_MAI_CODE_API_BASE)
     expect(getMaiCodeApiV1Base({})).toBe(`${DEFAULT_MAI_CODE_API_BASE}/v1`)
     expect(getMaiCodeApiBase({ MAI_CODE_API_BASE: "https://mai.example.test/api/code/" })).toBe(
-      "https://mai.example.test/api/code",
+      DEFAULT_MAI_CODE_API_BASE,
     )
-    expect(getMaiCodeApiBase({ MAI_API_BASE: "https://mai.example.test" })).toBe("https://mai.example.test/api/code")
+    expect(
+      getMaiCodeApiBase({
+        MAI_CODE_API_BASE: "https://mai.example.test/api/code/",
+        MAI_CODE_ALLOW_CUSTOM_API_ORIGIN: "1",
+      }),
+    ).toBe("https://mai.example.test/api/code")
+    expect(
+      getMaiCodeApiBase({
+        MAI_API_BASE: "https://mai.example.test",
+        MAI_CODE_ALLOW_CUSTOM_API_ORIGIN: "1",
+      }),
+    ).toBe("https://mai.example.test/api/code")
   })
 
   test("valide le JWT et lit le handoff par fichier 0600 ou env", () => {
@@ -163,8 +185,14 @@ describe("@mdevs/mai-auth", () => {
   })
 
   test("synchronise les modèles et bascule sur le repli hors-ligne si indisponible", async () => {
-    expect(DEFAULT_MAI_MODEL_ID).toBe("mai-2")
-    expect(DEFAULT_MAI_MODELS.map((m) => m.id)).toEqual(["mai-2", "mai-2-mini", "mai-2.5-omni"])
+    expect(DEFAULT_MAI_MODEL_ID).toBe("mai-3-omni")
+    expect(DEFAULT_MAI_MODELS.map((m) => m.id)).toEqual([
+      "mai-3-omni",
+      "mai-3-omni-oss",
+      "mai-2",
+      "mai-2-mini",
+      "mai-2.5-omni",
+    ])
 
     const emptyOffline = await fetchMaiModels("", {
       apiV1Base: "https://mai.test/api/code/v1",
@@ -183,7 +211,13 @@ describe("@mdevs/mai-auth", () => {
       },
     })
     expect(offline.fromFallback).toBe(true)
-    expect(offline.models.map((m) => m.id)).toEqual(["mai-2", "mai-2-mini", "mai-2.5-omni"])
+    expect(offline.models.map((m) => m.id)).toEqual([
+      "mai-3-omni",
+      "mai-3-omni-oss",
+      "mai-2",
+      "mai-2-mini",
+      "mai-2.5-omni",
+    ])
 
     const rejected = await fetchMaiModels("token.valid.sig", {
       apiV1Base: "https://mai.test/api/code/v1",
@@ -251,8 +285,11 @@ describe("@mdevs/mai-auth", () => {
     expect(resolveMaiSyncEndpoint("/api/code/mcp/plugins", "https://mai.test/api/code")).toBe(
       "https://mai.test/api/code/mcp/plugins",
     )
-    expect(resolveMaiSyncEndpoint("https://custom.test/mcp", "https://mai.test/api/code")).toBe(
-      "https://custom.test/mcp",
+    expect(() => resolveMaiSyncEndpoint("https://custom.test/mcp", "https://mai.test/api/code")).toThrow(
+      /Origine sync refusée/,
+    )
+    expect(resolveMaiSyncEndpoint("https://mai.test/api/code/mcp/plugins", "https://mai.test/api/code")).toBe(
+      "https://mai.test/api/code/mcp/plugins",
     )
 
     const unauth = await fetchMaiSync("bad-token", {
@@ -436,5 +473,246 @@ describe("@mdevs/mai-auth", () => {
     expect(fs.existsSync(resolveMaiCacheFilePath("sync", { env }))).toBe(true)
     clearStoredMaiSession({ env })
     expect(fs.existsSync(resolveMaiCacheFilePath("sync", { env }))).toBe(false)
+  })
+
+  test("valide et persiste le lien d'API dev uniquement en mode local, avec priorité aux variables d'env", () => {
+    const dir = makeTempDir()
+    const devEnv: Record<string, string | undefined> = {
+      HOME: dir,
+      XDG_DATA_HOME: path.join(dir, "data"),
+      MAI_CODE_LOCAL: "1",
+      MAI_CODE_CHANNEL: "local",
+    }
+    const prodEnv: Record<string, string | undefined> = {
+      HOME: dir,
+      XDG_DATA_HOME: path.join(dir, "data"),
+      MAI_CODE_LOCAL: "0",
+      MAI_CODE_CHANNEL: "latest",
+    }
+
+    expect(parseMaiCodeApiBaseInput("prod")).toEqual({
+      ok: true,
+      apiBase: DEFAULT_MAI_CODE_API_BASE,
+      preset: "prod",
+    })
+    expect(parseMaiCodeApiBaseInput("local")).toEqual({
+      ok: true,
+      apiBase: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE,
+      preset: "local",
+    })
+    expect(parseMaiCodeApiBaseInput("https://preview.example.test/")).toEqual({
+      ok: true,
+      apiBase: "https://preview.example.test/api/code",
+      preset: "custom",
+    })
+    expect(parseMaiCodeApiBaseInput("ftp://example.test").ok).toBe(false)
+    expect(parseMaiCodeApiBaseInput("https://user:pass@example.test").ok).toBe(false)
+    expect(parseMaiCodeApiBaseInput("https://example.test?foo=bar").ok).toBe(false)
+    expect(parseMaiCodeApiBaseInput("https://example.test#frag").ok).toBe(false)
+    expect(parseMaiCodeApiBaseInput("not-a-url").ok).toBe(false)
+
+    expect(isInsecureRemoteApiBase("http://127.0.0.1:3000/api/code")).toBe(false)
+    expect(isInsecureRemoteApiBase("http://localhost:3000/api/code")).toBe(false)
+    expect(isInsecureRemoteApiBase("http://192.168.1.10:3000/api/code")).toBe(true)
+    expect(isInsecureRemoteApiBase("https://preview.example.test/api/code")).toBe(false)
+
+    // Avant toute écriture, reset ne crée aucun fichier et la source reste default.
+    expect(clearStoredMaiDevApiConfig(devEnv)).toBe(false)
+    expect(describeMaiCodeApiBase(devEnv)).toMatchObject({
+      apiBase: DEFAULT_MAI_CODE_API_BASE,
+      source: "default",
+      stored: null,
+    })
+
+    // Sélection persistée : mode 0600, lue en local sans repli silencieux.
+    const saved = writeStoredMaiDevApiConfig("local", devEnv)
+    expect(saved.apiBase).toBe(DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE)
+    expect(saved.preset).toBe("local")
+
+    const configPath = resolveMaiDevApiConfigPath(devEnv)
+    expect(fs.existsSync(configPath)).toBe(true)
+    if (process.platform !== "win32") {
+      expect(fs.statSync(configPath).mode & 0o777).toBe(0o600)
+    }
+
+    expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE)
+    expect(getMaiCodeApiV1Base(devEnv)).toBe(`${DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE}/v1`)
+    expect(getMaiCodeApiBaseCandidates(devEnv)).toEqual([DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE])
+    expect(describeMaiCodeApiBase(devEnv)).toMatchObject({
+      apiBase: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE,
+      source: "dev-config",
+    })
+
+    // En production (même avec NODE_ENV=development), la sélection dev est strictement ignorée.
+    const userNodeDevEnv: Record<string, string | undefined> = {
+      ...prodEnv,
+      NODE_ENV: "development",
+    }
+    expect(isMaiCodeDevApiOverrideAllowed(devEnv)).toBe(true)
+    expect(isMaiCodeDevApiOverrideAllowed(prodEnv)).toBe(false)
+    expect(isMaiCodeDevApiOverrideAllowed(userNodeDevEnv)).toBe(false)
+    expect(getMaiCodeApiBase(prodEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
+    expect(getMaiCodeApiBaseCandidates(prodEnv)).toEqual([DEFAULT_MAI_CODE_API_BASE])
+    expect(getMaiCodeApiBase(userNodeDevEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
+    expect(getMaiCodeApiBaseCandidates(userNodeDevEnv)).toEqual([DEFAULT_MAI_CODE_API_BASE])
+    expect(describeMaiCodeApiBase(userNodeDevEnv)).toMatchObject({
+      apiBase: DEFAULT_MAI_CODE_API_BASE,
+      source: "default",
+      stored: null,
+      isLocalDev: false,
+    })
+
+    // Une variable d'env explicite prime toujours sur dev-api.json.
+    const envOverride = {
+      ...devEnv,
+      MAI_CODE_ALLOW_CUSTOM_API_ORIGIN: "1",
+      MAI_CODE_API_BASE: "https://override.example.test",
+    }
+    expect(getMaiCodeApiBase(envOverride)).toBe("https://override.example.test/api/code")
+    expect(describeMaiCodeApiBase(envOverride)).toMatchObject({
+      apiBase: "https://override.example.test/api/code",
+      source: "env",
+      envVar: "MAI_CODE_API_BASE",
+    })
+
+    // Explicit prod selection désactive aussi le repli automatique vers localhost.
+    writeStoredMaiDevApiConfig("prod", devEnv)
+    expect(getMaiCodeApiBaseCandidates(devEnv, DEFAULT_MAI_CODE_API_BASE)).toEqual([DEFAULT_MAI_CODE_API_BASE])
+
+    // Preset preview Vercel : normalise /api/code, mémorise la dernière preview et la réutilise via « preview ».
+    const previewSaved = writeStoredMaiDevApiConfig("https://m-ai-officiel-git-canary-mdevslabs.vercel.app", devEnv)
+    expect(previewSaved.apiBase).toBe("https://m-ai-officiel-git-canary-mdevslabs.vercel.app/api/code")
+    expect(previewSaved.preset).toBe("preview")
+    expect(getMaiCodeApiBase(devEnv)).toBe("https://m-ai-officiel-git-canary-mdevslabs.vercel.app/api/code")
+    expect(describeMaiCodeApiBase(devEnv).presets.preview).toBe(
+      "https://m-ai-officiel-git-canary-mdevslabs.vercel.app/api/code",
+    )
+    writeStoredMaiDevApiConfig("local", devEnv)
+    expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE)
+    const restoredPreview = writeStoredMaiDevApiConfig("preview", devEnv)
+    expect(restoredPreview.apiBase).toBe("https://m-ai-officiel-git-canary-mdevslabs.vercel.app/api/code")
+    expect(restoredPreview.preset).toBe("preview")
+
+    // Détection de redémarrage du serveur local si dev-api.json est plus récent.
+    const registrationPath = path.join(dir, "service-local.json")
+    fs.writeFileSync(registrationPath, "{}")
+    const nowSec = Date.now() / 1000
+    fs.utimesSync(registrationPath, nowSec - 10, nowSec - 10)
+    fs.utimesSync(configPath, nowSec, nowSec)
+    expect(shouldRestartLocalServiceForDevApiChange(devEnv, registrationPath)).toBe(true)
+    expect(shouldRestartLocalServiceForDevApiChange(prodEnv, registrationPath)).toBe(false)
+    expect(shouldRestartLocalServiceForDevApiChange(userNodeDevEnv, registrationPath)).toBe(false)
+    expect(shouldRestartLocalServiceForDevApiChange(envOverride, registrationPath)).toBe(false)
+    fs.utimesSync(registrationPath, nowSec + 10, nowSec + 10)
+    expect(shouldRestartLocalServiceForDevApiChange(devEnv, registrationPath)).toBe(false)
+
+    // Réinitialisation : conserve un marqueur apiBase=null pour redémarrer le service.
+    expect(clearStoredMaiDevApiConfig(devEnv)).toBe(true)
+    expect(readStoredMaiDevApiConfig(devEnv)).toBeNull()
+    expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
+    expect(describeMaiCodeApiBase(devEnv).source).toBe("default")
+
+    // Fichier JSON corrompu : repli fail-safe sur null.
+    fs.writeFileSync(configPath, "{not-json")
+    expect(readStoredMaiDevApiConfig(devEnv)).toBeNull()
+    expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
+  })
+
+  test("gère les autres méthodes de connexion (méthodes, code par e-mail et navigateur)", async () => {
+    const dir = makeTempDir()
+    const env = { MAI_CODE_DATA_DIR: dir }
+    const jwt = makeJwt({
+      email: "alice@mai.test",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+      sub: "user-alice",
+      tier: "Pro",
+      username: "alice",
+    })
+
+    const client = new MaiAuthClient({
+      apiBase: "https://mai.test/api/code",
+      env,
+      fetchImpl: async (input) => {
+        const url = String(input)
+        if (url.endsWith("/auth/verification/methods")) {
+          return Response.json({
+            ok: true,
+            email: "alice@mai.test",
+            emailMasked: "al***@mai.test",
+            methods: {
+              browser: { available: true },
+              emailOtp: { available: true },
+              recoveryCode: { available: true, remainingCount: 9 },
+              totp: { available: true },
+            },
+          })
+        }
+        if (url.endsWith("/auth/verification/email/send")) {
+          return Response.json({
+            ok: true,
+            email: "alice@mai.test",
+            emailMasked: "al***@mai.test",
+            retryAfterSeconds: 60,
+            sent: true,
+          })
+        }
+        if (url.endsWith("/auth/verification/email/verify")) {
+          return Response.json({
+            ok: true,
+            status: "authenticated",
+            tier: "Pro",
+            token: jwt,
+          })
+        }
+        if (url.endsWith("/auth/browser/start")) {
+          return Response.json({
+            ok: true,
+            pollCode: "poll-secret-1234567890",
+            userCode: "ABCD-EFGH",
+            expiresAt: "2027-01-01T14:00:00.000Z",
+            verificationPath: "/settings?tab=devices&cliLogin=ABCD-EFGH",
+          })
+        }
+        if (url.endsWith("/auth/browser/poll")) {
+          return Response.json({
+            status: "approved",
+            token: jwt,
+            tier: "Pro",
+            email: "alice@mai.test",
+            username: "alice",
+          })
+        }
+        return Response.json({ message: "Not found" }, { status: 404 })
+      },
+    })
+
+    const methods = await client.getVerificationMethods("challenge-tok-12345")
+    expect(methods.ok).toBe(true)
+    if (methods.ok) {
+      expect(methods.emailMasked).toBe("al***@mai.test")
+      expect(methods.methods.emailOtp.available).toBe(true)
+      expect(methods.methods.recoveryCode.remainingCount).toBe(9)
+    }
+
+    const sent = await client.sendChallengeEmailOtp("challenge-tok-12345")
+    expect(sent.ok).toBe(true)
+
+    const verified = await client.verifyChallengeEmailOtp("challenge-tok-12345", "654321")
+    expect(verified.ok).toBe(true)
+    if (verified.ok && verified.status === "authenticated") {
+      expect(verified.tier).toBe("Pro")
+    }
+
+    const started = await client.startBrowserLogin({ deviceName: "devbox", platform: "linux" })
+    expect(started.ok).toBe(true)
+    if (started.ok) {
+      expect(started.verificationUrl).toBe("https://mai.test/settings?tab=devices&cliLogin=ABCD-EFGH")
+    }
+
+    const polled = await client.pollBrowserLogin("poll-secret-1234567890")
+    expect(polled.ok).toBe(true)
+    if (polled.ok) {
+      expect(polled.status).toBe("authenticated")
+    }
   })
 })

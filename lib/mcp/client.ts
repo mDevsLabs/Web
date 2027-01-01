@@ -1,5 +1,6 @@
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
 import { checkKeyedRateLimit } from "@/lib/ratelimit";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import { safeFetchText } from "@/lib/web/safe-fetch";
 import {
   callBuiltinBridgeTool,
@@ -26,6 +27,7 @@ export { checkAllowStdio, checkGlobalKillSwitch } from "./policy";
 
 import type {
   McpApprovalPolicy,
+  McpJsonRpcNotification,
   McpJsonRpcRequest,
   McpJsonRpcResponse,
   McpServerConfig,
@@ -37,6 +39,9 @@ import type {
 export const MCP_DEFAULT_TIMEOUT_MS = 15_000;
 export const MCP_MIN_TIMEOUT_MS = 1000;
 export const MCP_MAX_TIMEOUT_MS = 120_000;
+export const MCP_MAX_TOOL_PAGES = 20;
+const MCP_PROTOCOL_VERSION = "2024-11-05";
+const MCP_CLIENT_INFO = { name: "mAI-Web", version: "1.0.0" };
 
 export type McpRuntimePrefs = McpRuntimePolicyInput &
   Partial<McpRuntimePreferences>;
@@ -211,7 +216,7 @@ export function buildMcpHeaders(
   if (
     !["none", "bearer", "basic", "oauth2", "custom_headers"].includes(authType)
   ) {
-    throw new Error("Type d'authentification MCP non supporté.");
+    throw new Error("Type d'authentification MCP non pris en charge.");
   }
   const headers: Record<string, string> = {
     Accept: "application/json, text/event-stream",
@@ -350,10 +355,12 @@ export function validateMcpConfig(config: McpServerConfig): void {
     throw new Error("Configuration MCP invalide.");
   }
   if (!["sse", "http", "stdio", "websocket"].includes(config.transport)) {
-    throw new Error("Transport MCP non supporté.");
+    throw new Error("Transport MCP non pris en charge.");
   }
   if (config.transport === "websocket") {
-    throw new Error("Le transport WebSocket MCP n'est pas encore supporté.");
+    throw new Error(
+      "Le transport WebSocket MCP n'est pas encore pris en charge."
+    );
   }
   const env = validateEnvMap(config.env);
   // We validate the command/args even for discovery so a malformed stdio
@@ -398,53 +405,73 @@ function normalizeCommandForPlatform(value: string): string {
   return process.platform === "win32" ? value.toLowerCase() : value;
 }
 
-function parseMcpResponse<T>(rawText: string): McpJsonRpcResponse<T> {
+function matchesRpcId(
+  messageId: unknown,
+  expectedId: string | number
+): boolean {
+  if (messageId === undefined || messageId === null) {
+    return false;
+  }
+  return String(messageId) === String(expectedId);
+}
+
+function parseMcpResponse<T>(
+  rawText: string,
+  expectedId?: string | number
+): McpJsonRpcResponse<T> {
   const trimmed = rawText.trim();
   if (trimmed.startsWith("{")) {
     const parsed = JSON.parse(trimmed) as McpJsonRpcResponse<T>;
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       throw new Error("Réponse MCP JSON invalide.");
     }
+    if (expectedId !== undefined && !matchesRpcId(parsed.id, expectedId)) {
+      throw new Error(
+        "Réponse MCP reçue avec un identifiant JSON-RPC différent."
+      );
+    }
     return parsed;
   }
 
   // Support SSE (Server-Sent Events) : 'event: message\ndata: {...}\n\n'
+  // Les notifications (sans `id`) ou réponses d'un autre appel sont ignorées.
   const lines = trimmed.split(/\r?\n/);
-  let lastData = "";
+  let fallbackParsed: McpJsonRpcResponse<T> | null = null;
   for (const line of lines) {
     const trimmedLine = line.trim();
-    if (trimmedLine.startsWith("data:")) {
-      const dataContent = trimmedLine.slice(5).trim();
-      if (dataContent) {
-        lastData = dataContent;
-        try {
-          const parsed = JSON.parse(dataContent) as McpJsonRpcResponse<T>;
-          if (
-            parsed &&
-            typeof parsed === "object" &&
-            !Array.isArray(parsed) &&
-            (parsed.jsonrpc === "2.0" ||
-              parsed.result !== undefined ||
-              parsed.error !== undefined)
-          ) {
-            return parsed;
-          }
-        } catch {
-          // Continue to the next SSE data line.
-        }
+    if (!trimmedLine.startsWith("data:")) {
+      continue;
+    }
+    const dataContent = trimmedLine.slice(5).trim();
+    if (!dataContent) {
+      continue;
+    }
+    try {
+      const parsed = JSON.parse(dataContent) as McpJsonRpcResponse<T>;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        continue;
       }
+      const isRpcMessage =
+        parsed.jsonrpc === "2.0" ||
+        parsed.result !== undefined ||
+        parsed.error !== undefined;
+      if (!isRpcMessage) {
+        continue;
+      }
+      if (expectedId !== undefined) {
+        if (matchesRpcId(parsed.id, expectedId)) {
+          return parsed;
+        }
+        continue;
+      }
+      fallbackParsed = parsed;
+    } catch {
+      // Continue to the next SSE data line.
     }
   }
 
-  if (lastData) {
-    try {
-      const parsed = JSON.parse(lastData) as McpJsonRpcResponse<T>;
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        return parsed;
-      }
-    } catch {
-      // Fall through to the sanitized error below.
-    }
+  if (fallbackParsed) {
+    return fallbackParsed;
   }
 
   throw new Error(
@@ -453,13 +480,56 @@ function parseMcpResponse<T>(rawText: string): McpJsonRpcResponse<T> {
 }
 
 class McpHttpStatusError extends Error {
+  readonly errorBody?: string;
   readonly status?: number;
 
-  constructor(message: string, status?: number) {
+  constructor(message: string, status?: number, errorBody?: string) {
     super(message);
     this.name = "McpHttpStatusError";
     this.status = status;
+    this.errorBody = errorBody;
   }
+}
+
+function readResponseHeader(
+  headers: Record<string, string> | undefined,
+  name: string
+): string | undefined {
+  if (!headers) {
+    return undefined;
+  }
+  const target = name.toLowerCase();
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === target && value.trim().length > 0) {
+      return value.trim();
+    }
+  }
+  return undefined;
+}
+
+function shouldRetryWithInitialize(error: unknown): boolean {
+  if (error instanceof McpHttpStatusError && error.status === 401) {
+    return false;
+  }
+  const body =
+    error instanceof McpHttpStatusError ? (error.errorBody ?? "") : "";
+  const msg = `${redactMcpError(error)} ${body}`.toLowerCase();
+  if (
+    msg.includes("initializ") ||
+    msg.includes("-32002") ||
+    msg.includes("mcp-session-id") ||
+    msg.includes("missing session") ||
+    msg.includes("session not found") ||
+    msg.includes("invalid session") ||
+    msg.includes("no valid session")
+  ) {
+    return true;
+  }
+  return (
+    error instanceof McpHttpStatusError &&
+    error.status === 400 &&
+    body.length === 0
+  );
 }
 
 async function prepareOAuthServerConfig(
@@ -489,10 +559,11 @@ async function prepareOAuthServerConfig(
 
 async function sendHttpJsonRpc<T = unknown>(
   url: string,
-  request: McpJsonRpcRequest,
+  message: McpJsonRpcRequest | McpJsonRpcNotification,
   headers: Record<string, string>,
-  timeoutMs = MCP_DEFAULT_TIMEOUT_MS
-): Promise<T> {
+  timeoutMs = MCP_DEFAULT_TIMEOUT_MS,
+  signal?: AbortSignal
+): Promise<{ result: T; sessionId?: string }> {
   const target = validateRemoteUrl(url);
   const origin = target.origin;
   // Tout en-tête autre que la négociation de contenu peut porter un secret
@@ -506,41 +577,167 @@ async function sendHttpJsonRpc<T = unknown>(
     // Le transport MCP exige HTTPS : une redirection vers `http:` est refusée
     // par le client sûr à CHAQUE saut, pas seulement sur l'URL initiale.
     allowedProtocols: ["https:"],
-    body: JSON.stringify(request),
+    body: JSON.stringify(message),
     headers,
+    includeErrorBody: true,
     maxBytes: 1_000_000,
     maxRedirects: 3,
     method: "POST",
     sensitiveHeaders,
+    signal,
     timeoutMs: clampTimeout(timeoutMs, MCP_DEFAULT_TIMEOUT_MS),
     tokenOriginAllowlist: [origin],
   });
 
   if (!response.ok) {
     const status = response.status ? ` (HTTP ${response.status})` : "";
+    const detail = response.errorBody
+      ? `${response.error || "réponse refusée"} — ${response.errorBody}`
+      : response.error || "réponse refusée";
     throw new McpHttpStatusError(
-      `Erreur serveur MCP${status}: ${redactMcpText(response.error || "réponse refusée", 500)}`,
-      response.status
+      `Erreur serveur MCP${status}: ${redactMcpText(detail, 500)}`,
+      response.status,
+      response.errorBody
     );
   }
 
-  const data = parseMcpResponse<T>(response.text);
+  const sessionId = readResponseHeader(response.headers, "mcp-session-id");
+  if (!("id" in message)) {
+    return { result: undefined as T, sessionId };
+  }
+
+  const data = parseMcpResponse<T>(response.text, message.id);
   if (data.error) {
     throw new Error(
       `MCP Error ${data.error.code}: ${redactMcpText(String(data.error.message ?? "erreur inconnue"), 500)}`
     );
   }
 
-  return data.result as T;
+  return { result: data.result as T, sessionId };
 }
 
-/** Exécution d'une commande locale via transport stdio. */
-async function callStdioProcess<T = Record<string, unknown>>(
+type McpSessionClient = {
+  request: <T = Record<string, unknown>>(
+    method: string,
+    params?: Record<string, unknown>
+  ) => Promise<T>;
+};
+
+async function withHttpMcpSession<T>(
+  url: string,
+  config: McpServerConfig,
+  timeoutMs: number,
+  fn: (session: McpSessionClient) => Promise<T>,
+  signal?: AbortSignal
+): Promise<T> {
+  const baseHeaders = buildMcpHeaders(config);
+  let sessionId: string | undefined;
+  let initialized = false;
+
+  const headersWithSession = () =>
+    sessionId ? { ...baseHeaders, "Mcp-Session-Id": sessionId } : baseHeaders;
+
+  const initializeSession = async () => {
+    const initRes = await sendHttpJsonRpc(
+      url,
+      {
+        id: makeRequestId("init"),
+        jsonrpc: "2.0",
+        method: "initialize",
+        params: {
+          capabilities: {},
+          clientInfo: MCP_CLIENT_INFO,
+          protocolVersion: MCP_PROTOCOL_VERSION,
+        },
+      },
+      headersWithSession(),
+      timeoutMs,
+      signal
+    );
+    if (initRes.sessionId) {
+      sessionId = initRes.sessionId;
+    }
+    await sendHttpJsonRpc(
+      url,
+      {
+        jsonrpc: "2.0",
+        method: "notifications/initialized",
+      },
+      headersWithSession(),
+      timeoutMs,
+      signal
+    );
+    initialized = true;
+  };
+
+  const session: McpSessionClient = {
+    request: async <R = Record<string, unknown>>(
+      method: string,
+      params?: Record<string, unknown>
+    ): Promise<R> => {
+      const rpc: McpJsonRpcRequest = {
+        id: makeRequestId(method.replace(/[^a-z0-9]/gi, "-")),
+        jsonrpc: "2.0",
+        method,
+        ...(params === undefined ? {} : { params }),
+      };
+      try {
+        const res = await sendHttpJsonRpc<R>(
+          url,
+          rpc,
+          headersWithSession(),
+          timeoutMs,
+          signal
+        );
+        if (res.sessionId) {
+          sessionId = res.sessionId;
+        }
+        return res.result;
+      } catch (error) {
+        if (
+          !initialized &&
+          !(error instanceof McpHttpStatusError && error.status === 401) &&
+          shouldRetryWithInitialize(error)
+        ) {
+          try {
+            await initializeSession();
+            const retryRes = await sendHttpJsonRpc<R>(
+              url,
+              rpc,
+              headersWithSession(),
+              timeoutMs,
+              signal
+            );
+            if (retryRes.sessionId) {
+              sessionId = retryRes.sessionId;
+            }
+            return retryRes.result;
+          } catch (retryError) {
+            if (
+              retryError instanceof McpHttpStatusError &&
+              retryError.status === 401
+            ) {
+              throw retryError;
+            }
+            // Préserve l'erreur initiale, plus parlante pour l'appelant.
+          }
+        }
+        throw error;
+      }
+    },
+  };
+
+  return fn(session);
+}
+
+/** Exécution d'une session MCP stdio (initialize → initialized → requêtes par id). */
+async function withStdioMcpSession<T>(
   command: string,
   args: string[],
   env: Record<string, string>,
-  inputRpc: McpJsonRpcRequest,
-  timeoutMs = MCP_DEFAULT_TIMEOUT_MS
+  timeoutMs: number,
+  fn: (session: McpSessionClient) => Promise<T>,
+  signal?: AbortSignal
 ): Promise<T> {
   if (
     typeof window !== "undefined" ||
@@ -580,7 +777,7 @@ async function callStdioProcess<T = Record<string, unknown>>(
   );
   const commandName = command.split(/[\\/]/).pop() ?? command;
   // Défense en profondeur : la garde publique (`checkAllowStdio`) refuse déjà
-  // ces interpréteurs, mais `callStdioProcess` ne doit jamais en dépendre.
+  // ces interpréteurs, mais le transport ne doit jamais en dépendre.
   if (isGenericInterpreter(command)) {
     throw new Error(
       "Commande stdio générique interdite. Utilisez un wrapper MCP vérifié."
@@ -600,9 +797,6 @@ async function callStdioProcess<T = Record<string, unknown>>(
     } catch {
       throw new Error("Allowlist d'arguments stdio invalide.");
     }
-    // Deux formats coexistent dans le dépôt : tableau exact (client) et objet
-    // indexé par commande (policy). Les accepter ICI évite qu'une allowlist
-    // valide pour la garde publique soit ignorée à l'exécution.
     const entry =
       allowedArgs &&
       typeof allowedArgs === "object" &&
@@ -638,6 +832,16 @@ async function callStdioProcess<T = Record<string, unknown>>(
     throw new Error("Variable d'environnement stdio non autorisée.");
   }
 
+  if (signal?.aborted) {
+    throw new Error("Appel MCP stdio annulé.");
+  }
+
+  if (isCloudflareRuntime()) {
+    throw new Error(
+      "Les serveurs MCP stdio ne sont pas pris en charge sur Cloudflare Workers. Utilisez un serveur MCP HTTP/SSE."
+    );
+  }
+
   const { spawn } = await import("node:child_process");
   const safeEnv: Record<string, string> = {
     PATH: process.env.PATH ?? process.env.Path ?? "",
@@ -651,114 +855,241 @@ async function callStdioProcess<T = Record<string, unknown>>(
     safeEnv[key] = value;
   }
 
-  return new Promise((resolve, reject) => {
-    let stdoutData = "";
-    let stderrData = "";
-    let settled = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const finish = (callback: () => void) => {
-      if (settled) return;
-      settled = true;
-      if (timer) clearTimeout(timer);
-      callback();
-    };
-    const proc = spawn(command, args, {
-      env: safeEnv as NodeJS.ProcessEnv,
-      shell: false,
-      stdio: ["pipe", "pipe", "pipe"],
-      windowsHide: true,
-    }) as ChildProcessWithoutNullStreams;
-    timer = setTimeout(() => {
-      proc.kill();
-      finish(() =>
-        reject(new Error(`Timeout d'exécution stdio (${timeoutMs / 1000}s)`))
-      );
-    }, timeoutMs);
+  const proc = spawn(command, args, {
+    env: safeEnv as NodeJS.ProcessEnv,
+    shell: false,
+    stdio: ["pipe", "pipe", "pipe"],
+    windowsHide: true,
+  }) as ChildProcessWithoutNullStreams;
 
-    proc.stdout.on("data", (chunk: Buffer) => {
-      if (stdoutData.length + chunk.length > 1_000_000) {
-        proc.kill();
-        finish(() => reject(new Error("Réponse stdio trop volumineuse.")));
-        return;
-      }
-      stdoutData += chunk.toString();
-    });
-    proc.stderr.on("data", (chunk: Buffer) => {
-      stderrData = `${stderrData}${chunk.toString()}`.slice(0, 4000);
-    });
-    (proc as any).on("error", (error: Error) => finish(() => reject(error)));
-    (proc as any).on("close", (code: number | null) => {
-      if (settled) return;
-      if (code !== 0 && !stdoutData.trim()) {
-        finish(() =>
-          reject(
-            new Error(
-              `Le processus stdio s'est terminé avec le code ${code}: ${redactMcpText(stderrData, 1000)}`
-            )
-          )
-        );
-        return;
-      }
+  let stdoutBuffer = "";
+  let totalStdoutBytes = 0;
+  let stderrData = "";
+  let closed = false;
+  let failureReason: Error | null = null;
+  const pending = new Map<
+    string,
+    {
+      reject: (error: Error) => void;
+      resolve: (value: unknown) => void;
+    }
+  >();
 
-      const lines = stdoutData.split("\n").filter((line) => line.trim());
-      for (let index = lines.length - 1; index >= 0; index -= 1) {
-        try {
-          const parsed = JSON.parse(lines[index]) as {
-            error?: { message?: string };
-            jsonrpc?: string;
-            result?: T;
-          };
-          if (parsed.jsonrpc === "2.0") {
-            if (parsed.error) {
-              finish(() =>
-                reject(
-                  new Error(
-                    redactMcpText(
-                      String(parsed.error?.message ?? "Erreur stdio"),
-                      1000
-                    )
-                  )
-                )
-              );
-            } else {
-              finish(() => resolve(parsed.result as T));
-            }
-            return;
-          }
-        } catch {
-          // Try the previous line.
-        }
-      }
+  const rejectAllPending = (error: Error) => {
+    failureReason = error;
+    for (const entry of pending.values()) {
+      entry.reject(error);
+    }
+    pending.clear();
+  };
 
-      finish(() =>
-        reject(
-          new Error(
-            `Réponse invalide du serveur stdio: ${redactMcpText(stdoutData.slice(0, 300), 300)}`
-          )
+  const timer = setTimeout(() => {
+    rejectAllPending(
+      new Error(`Timeout d'exécution stdio (${timeoutMs / 1000}s)`)
+    );
+    proc.kill("SIGKILL");
+  }, timeoutMs);
+
+  const onAbort = () => {
+    rejectAllPending(new Error("Appel MCP stdio annulé."));
+    proc.kill("SIGTERM");
+  };
+  signal?.addEventListener("abort", onAbort, { once: true });
+
+  const handleLine = (rawLine: string) => {
+    const line = rawLine.trim();
+    if (!line) {
+      return;
+    }
+    let parsed: McpJsonRpcResponse<unknown>;
+    try {
+      parsed = JSON.parse(line) as McpJsonRpcResponse<unknown>;
+    } catch {
+      return;
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return;
+    }
+    // Ignore les notifications (absence d'`id`) et les messages sans corrélation.
+    if (parsed.id === undefined || parsed.id === null) {
+      return;
+    }
+    const key = String(parsed.id);
+    const waiter = pending.get(key);
+    if (!waiter) {
+      return;
+    }
+    pending.delete(key);
+    if (parsed.error) {
+      waiter.reject(
+        new Error(
+          redactMcpText(String(parsed.error?.message ?? "Erreur stdio"), 1000)
         )
       );
-    });
+      return;
+    }
+    waiter.resolve(parsed.result);
+  };
 
-    try {
-      proc.stdin.write(`${JSON.stringify(inputRpc)}\n`);
-      proc.stdin.end();
-    } catch (error) {
-      finish(() =>
-        reject(
-          error instanceof Error
-            ? error
-            : new Error("Écriture stdio impossible.")
+  proc.stdout.on("data", (chunk: Buffer) => {
+    totalStdoutBytes += chunk.length;
+    if (totalStdoutBytes > 1_000_000) {
+      rejectAllPending(new Error("Réponse stdio trop volumineuse."));
+      proc.kill("SIGKILL");
+      return;
+    }
+    stdoutBuffer += chunk.toString("utf8");
+    let newlineIndex = stdoutBuffer.indexOf("\n");
+    while (newlineIndex >= 0) {
+      const line = stdoutBuffer.slice(0, newlineIndex);
+      stdoutBuffer = stdoutBuffer.slice(newlineIndex + 1);
+      handleLine(line);
+      newlineIndex = stdoutBuffer.indexOf("\n");
+    }
+  });
+  proc.stderr.on("data", (chunk: Buffer) => {
+    stderrData = `${stderrData}${chunk.toString("utf8")}`.slice(0, 4000);
+  });
+  proc.on("error", (error: Error) => {
+    closed = true;
+    rejectAllPending(error);
+  });
+  proc.on("close", (code: number | null) => {
+    closed = true;
+    if (stdoutBuffer.trim()) {
+      handleLine(stdoutBuffer);
+      stdoutBuffer = "";
+    }
+    if (pending.size > 0) {
+      const detail = stderrData ? `: ${redactMcpText(stderrData, 1000)}` : "";
+      rejectAllPending(
+        new Error(
+          `Le processus stdio s'est terminé avec le code ${code}${detail}`
         )
       );
     }
   });
+
+  const sendRaw = (
+    payload: McpJsonRpcRequest | McpJsonRpcNotification
+  ): Promise<void> =>
+    new Promise((resolve, reject) => {
+      try {
+        proc.stdin.write(`${JSON.stringify(payload)}\n`, (err) => {
+          if (err) {
+            reject(err);
+            return;
+          }
+          resolve();
+        });
+      } catch (error) {
+        reject(
+          error instanceof Error
+            ? error
+            : new Error("Écriture stdio impossible.")
+        );
+      }
+    });
+
+  const session: McpSessionClient = {
+    request: <R = Record<string, unknown>>(
+      method: string,
+      params?: Record<string, unknown>
+    ): Promise<R> => {
+      if (failureReason) {
+        return Promise.reject(failureReason);
+      }
+      if (closed) {
+        return Promise.reject(new Error("Le processus stdio est déjà fermé."));
+      }
+      const id = makeRequestId(method.replace(/[^a-z0-9]/gi, "-"));
+      return new Promise<R>((resolve, reject) => {
+        pending.set(id, {
+          reject,
+          resolve: (value) => resolve(value as R),
+        });
+        void sendRaw({
+          id,
+          jsonrpc: "2.0",
+          method,
+          ...(params === undefined ? {} : { params }),
+        }).catch((error) => {
+          pending.delete(id);
+          reject(
+            error instanceof Error
+              ? error
+              : new Error("Écriture stdio impossible.")
+          );
+        });
+      });
+    },
+  };
+
+  try {
+    await session.request("initialize", {
+      capabilities: {},
+      clientInfo: MCP_CLIENT_INFO,
+      protocolVersion: MCP_PROTOCOL_VERSION,
+    });
+    await sendRaw({
+      jsonrpc: "2.0",
+      method: "notifications/initialized",
+    });
+    return await fn(session);
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onAbort);
+    try {
+      proc.stdin.end();
+    } catch {
+      // stdin déjà fermé.
+    }
+    if (!closed) {
+      proc.kill("SIGTERM");
+      const killTimer = setTimeout(() => {
+        if (!closed) {
+          proc.kill("SIGKILL");
+        }
+      }, 500);
+      killTimer.unref?.();
+    }
+  }
+}
+
+async function listAllToolsPaginated(
+  session: McpSessionClient
+): Promise<McpToolDefinition[]> {
+  const tools: McpToolDefinition[] = [];
+  const seenCursors = new Set<string>();
+  let cursor: string | undefined;
+
+  for (let pageIndex = 0; pageIndex < MCP_MAX_TOOL_PAGES; pageIndex += 1) {
+    const result = await session.request<{
+      nextCursor?: unknown;
+      tools?: McpToolDefinition[];
+    }>("tools/list", cursor ? { cursor } : {});
+    if (Array.isArray(result?.tools)) {
+      tools.push(...result.tools);
+    }
+    const nextCursor =
+      typeof result?.nextCursor === "string" && result.nextCursor.length > 0
+        ? result.nextCursor
+        : undefined;
+    if (!nextCursor || seenCursors.has(nextCursor)) {
+      break;
+    }
+    seenCursors.add(nextCursor);
+    cursor = nextCursor;
+  }
+
+  return tools;
 }
 
 function makeRequestId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/** Récupère la liste des outils exposés par le serveur MCP. */
+/** Récupère la liste paginée des outils exposés par le serveur MCP. */
 export async function fetchMcpTools(
   config: McpServerConfig,
   prefs?: McpRuntimePrefs | null
@@ -766,26 +1097,19 @@ export async function fetchMcpTools(
   assertMcpRuntimeEnabled(config, prefs);
   let effectiveConfig = await prepareOAuthServerConfig(config, false);
   validateMcpConfig(effectiveConfig);
-  const req: McpJsonRpcRequest = {
-    id: makeRequestId("list"),
-    jsonrpc: "2.0",
-    method: "tools/list",
-    params: {},
-  };
   const timeout = getEffectiveTimeout(effectiveConfig);
 
   if (effectiveConfig.transport === "stdio") {
     checkAllowStdio(effectiveConfig, prefs);
     if (!effectiveConfig.command)
       throw new Error("Commande manquante pour le transport stdio");
-    const result = await callStdioProcess<{ tools?: McpToolDefinition[] }>(
+    return withStdioMcpSession(
       effectiveConfig.command,
       effectiveConfig.args ?? [],
       effectiveConfig.env ?? {},
-      req,
-      timeout
+      timeout,
+      (session) => listAllToolsPaginated(session)
     );
-    return Array.isArray(result?.tools) ? result.tools : [];
   }
 
   const targetUrl = effectiveConfig.url;
@@ -795,56 +1119,10 @@ export async function fetchMcpTools(
     return listBuiltinBridgeTools(builtinBridge, effectiveConfig);
   }
 
-  const executeHttpList = async (cfg: McpServerConfig) => {
-    const headers = buildMcpHeaders(cfg);
-    try {
-      const result = await sendHttpJsonRpc<{ tools?: McpToolDefinition[] }>(
-        targetUrl,
-        req,
-        headers,
-        timeout
-      );
-      return Array.isArray(result?.tools) ? result.tools : [];
-    } catch (error: unknown) {
-      if (error instanceof McpHttpStatusError && error.status === 401) {
-        throw error;
-      }
-      const errMsg = redactMcpError(error).toLowerCase();
-      if (errMsg.includes("initializ") || errMsg.includes("-32002")) {
-        // Some MCP servers require the official initialize handshake first.
-        try {
-          await sendHttpJsonRpc(
-            targetUrl,
-            {
-              id: makeRequestId("init"),
-              jsonrpc: "2.0",
-              method: "initialize",
-              params: {
-                capabilities: {},
-                clientInfo: { name: "mAI-Web", version: "1.0.0" },
-                protocolVersion: "2024-11-05",
-              },
-            },
-            headers,
-            timeout
-          );
-          const retryResult = await sendHttpJsonRpc<{
-            tools?: McpToolDefinition[];
-          }>(targetUrl, req, headers, timeout);
-          return Array.isArray(retryResult?.tools) ? retryResult.tools : [];
-        } catch (retryErr) {
-          if (
-            retryErr instanceof McpHttpStatusError &&
-            retryErr.status === 401
-          ) {
-            throw retryErr;
-          }
-          // Preserve the original error, which is more useful to the caller.
-        }
-      }
-      throw error;
-    }
-  };
+  const executeHttpList = (cfg: McpServerConfig) =>
+    withHttpMcpSession(targetUrl, cfg, timeout, (session) =>
+      listAllToolsPaginated(session)
+    );
 
   try {
     return await executeHttpList(effectiveConfig);
@@ -869,7 +1147,8 @@ export async function callMcpTool(
   config: McpServerConfig,
   toolName: string,
   args: Record<string, unknown>,
-  prefs?: McpRuntimePrefs | null
+  prefs?: McpRuntimePrefs | null,
+  signal?: AbortSignal
 ): Promise<McpToolCallResult> {
   assertMcpRuntimeEnabled(config, prefs);
   if (!isToolEnabled(config, toolName)) {
@@ -888,22 +1167,21 @@ export async function callMcpTool(
       effectiveConfig.rateLimitPerMin ?? 60
     );
 
-  const req: McpJsonRpcRequest = {
-    id: makeRequestId("call"),
-    jsonrpc: "2.0",
-    method: "tools/call",
-    params: { arguments: args, name: toolName },
-  };
   const timeout = getEffectiveTimeout(effectiveConfig);
   if (effectiveConfig.transport === "stdio") {
     checkAllowStdio(effectiveConfig, prefs);
     if (!effectiveConfig.command) throw new Error("Commande stdio manquante");
-    return callStdioProcess<McpToolCallResult>(
+    return withStdioMcpSession(
       effectiveConfig.command,
       effectiveConfig.args ?? [],
       effectiveConfig.env ?? {},
-      req,
-      timeout
+      timeout,
+      (session) =>
+        session.request<McpToolCallResult>("tools/call", {
+          arguments: args,
+          name: toolName,
+        }),
+      signal
     );
   }
 
@@ -920,13 +1198,21 @@ export async function callMcpTool(
     );
   }
 
-  try {
-    return await sendHttpJsonRpc<McpToolCallResult>(
+  const executeHttpCall = (cfg: McpServerConfig) =>
+    withHttpMcpSession(
       targetUrl,
-      req,
-      buildMcpHeaders(effectiveConfig),
-      timeout
+      cfg,
+      timeout,
+      (session) =>
+        session.request<McpToolCallResult>("tools/call", {
+          arguments: args,
+          name: toolName,
+        }),
+      signal
     );
+
+  try {
+    return await executeHttpCall(effectiveConfig);
   } catch (error) {
     if (
       error instanceof McpHttpStatusError &&
@@ -937,12 +1223,7 @@ export async function callMcpTool(
     ) {
       effectiveConfig = await prepareOAuthServerConfig(effectiveConfig, true);
       validateMcpConfig(effectiveConfig);
-      return await sendHttpJsonRpc<McpToolCallResult>(
-        targetUrl,
-        req,
-        buildMcpHeaders(effectiveConfig),
-        timeout
-      );
+      return await executeHttpCall(effectiveConfig);
     }
     throw error;
   }

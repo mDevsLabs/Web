@@ -85,18 +85,13 @@ function normalizeOrigin(
 }
 
 /**
- * Motifs complets : les statiques, puis l'origine de l'API mAI.
- *
- * L'API sert des pièces jointes et des images générées (`img-src` la déclare
- * déjà). L'ajouter ici aligne les deux politiques ; son chemin est opaque, donc
- * `/**` — une origine de confiance, pas un CDN tiers.
+ * Motifs complets d'images distantes autorisées (`next/image` et `img-src`).
  */
 export function buildImageRemotePatterns(
-  maiApiOrigin: string | null | undefined = process.env
-    .NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run"
+  extraOrigin: string | null | undefined = null
 ): ImageRemotePattern[] {
   const patterns = [...STATIC_PATTERNS];
-  const origin = normalizeOrigin(maiApiOrigin);
+  const origin = normalizeOrigin(extraOrigin);
   if (origin && !patterns.some((entry) => entry.hostname === origin.hostname)) {
     patterns.push({
       hostname: origin.hostname,
@@ -109,18 +104,18 @@ export function buildImageRemotePatterns(
 
 /**
  * Un hôte est autorisé s'il correspond à un motif de la CSP (le service
- * d'icônes, les vignettes YouTube, le stockage d'objets, l'API mAI, …).
+ * d'icônes, les vignettes YouTube, le stockage d'objets, …).
  * Les motifs `*.domaine` couvrent les sous-domaines, pas le domaine nu.
  */
 export function isAllowedImageHost(
   hostname: string,
-  maiApiOrigin?: string | null
+  extraOrigin?: string | null
 ): boolean {
   const host = hostname.toLowerCase().replace(/\.$/, "");
   if (!host) {
     return false;
   }
-  return buildImageRemotePatterns(maiApiOrigin).some((pattern) => {
+  return buildImageRemotePatterns(extraOrigin).some((pattern) => {
     if (pattern.hostname.startsWith("*.")) {
       return host.endsWith(pattern.hostname.slice(1));
     }
@@ -130,10 +125,9 @@ export function isAllowedImageHost(
 
 /** Sources `img-src` correspondantes, dans l'ordre des motifs. */
 export function imageCspSources(
-  maiApiOrigin: string | null | undefined = process.env
-    .NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run"
+  extraOrigin: string | null | undefined = null
 ): string[] {
-  return buildImageRemotePatterns(maiApiOrigin).map(
+  return buildImageRemotePatterns(extraOrigin).map(
     (pattern) => `${pattern.protocol}://${pattern.hostname}`
   );
 }

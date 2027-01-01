@@ -42,7 +42,7 @@ describe("mAI Optimizer — Module interne d'optimisation", {
   it("formate correctement le rapport en Markdown", () => {
     const report = generateOptimizerReport(process.cwd());
     const md = formatReportAsMarkdown(report);
-    expect(md).toContain("# 📊 Rapport de Performance mAI Optimizer");
+    expect(md).toContain("# Rapport de Performance mAI Optimizer");
     expect(md).toContain("Score Global de Santé CPU & Cache");
   });
 });

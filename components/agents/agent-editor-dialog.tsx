@@ -12,6 +12,7 @@ import {
   XIcon,
 } from "@mdevs/icons";
 import type React from "react";
+import { useRef } from "react";
 import { AgentIcon } from "@/components/agents/agent-icon";
 import { AGENT_COLORS, AGENT_ICONS } from "@/components/agents/agent-presets";
 import {
@@ -158,13 +159,23 @@ export function AgentEditorDialog({
         ]
       : [];
   });
+  const starterPromptKeysRef = useRef<string[]>([]);
+  const nextStarterKeyRef = useRef(0);
+  while (starterPromptKeysRef.current.length < formStarterPrompts.length) {
+    starterPromptKeysRef.current.push(`starter-${nextStarterKeyRef.current++}`);
+  }
+  if (starterPromptKeysRef.current.length > formStarterPrompts.length) {
+    starterPromptKeysRef.current.length = formStarterPrompts.length;
+  }
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="max-w-5xl sm:max-w-4xl lg:max-w-6xl w-[95vw] max-h-[90vh] overflow-y-auto">
         {/* `pr-12` réserve l'espace du bouton de fermeture */}
         <DialogHeader className="pr-12">
           <DialogTitle>
-            {editingAgent ? "Modifier le bot" : "Créer un bot"}
+            {editingAgent
+              ? "Modifier le modèle d'agent"
+              : "Créer un modèle d'agent"}
           </DialogTitle>
           <DialogDescription>
             Instructions ≤5000c, icône, paramètres du modèle, skills, MCP et
@@ -295,16 +306,16 @@ export function AgentEditorDialog({
                 />
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
                   Une consigne par ligne, la plus contraignante en premier. Ce
-                  que le bot doit faire ET ce qu'il ne doit jamais faire: les
-                  deux méritent la même place.
+                  que le modèle d&apos;agent doit faire ET ce qu&apos;il ne doit
+                  jamais faire: les deux méritent la même place.
                 </p>
               </div>
 
-              {/* Mémoire du bot */}
+              {/* Mémoire du modèle d'agent */}
               <div className="space-y-2 p-3 rounded-xl border border-border/60 bg-muted/30">
                 <Label className="text-xs font-semibold flex items-center gap-1.5">
                   <BrainIcon className="size-3.5 text-muted-foreground" />
-                  Mémoire du bot
+                  Mémoire du modèle d&apos;agent
                 </Label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <label
@@ -450,7 +461,12 @@ export function AgentEditorDialog({
                   Messages de démarrage (max 10)
                 </Label>
                 {formStarterPrompts.map((p, idx) => (
-                  <div className="flex items-center gap-2" key={idx}>
+                  <div
+                    className="flex items-center gap-2"
+                    key={
+                      starterPromptKeysRef.current[idx] ?? `starter-fb-${idx}`
+                    }
+                  >
                     <Input
                       aria-label={`Message de démarrage ${idx + 1}`}
                       className="h-8 text-xs"
@@ -462,7 +478,10 @@ export function AgentEditorDialog({
                     <Button
                       aria-label={`Supprimer le message ${idx + 1}`}
                       className="size-8 p-0 text-muted-foreground hover:text-destructive"
-                      onClick={() => removeStarterPrompt(idx)}
+                      onClick={() => {
+                        starterPromptKeysRef.current.splice(idx, 1);
+                        removeStarterPrompt(idx);
+                      }}
                       size="sm"
                       type="button"
                       variant="ghost"
@@ -474,7 +493,12 @@ export function AgentEditorDialog({
                 <Button
                   className="h-7 text-xs"
                   disabled={formStarterPrompts.length >= 10}
-                  onClick={addStarterPrompt}
+                  onClick={() => {
+                    starterPromptKeysRef.current.push(
+                      `starter-${nextStarterKeyRef.current++}`
+                    );
+                    addStarterPrompt();
+                  }}
                   size="sm"
                   type="button"
                   variant="outline"
@@ -705,7 +729,7 @@ export function AgentEditorDialog({
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-semibold text-sm text-foreground truncate flex items-center gap-1.5">
-                        {formName || "Nom du bot"}{" "}
+                        {formName || "Nom du modèle d'agent"}{" "}
                         {formPinned && (
                           <PinIcon className="size-3 text-muted-foreground shrink-0" />
                         )}
@@ -790,7 +814,7 @@ export function AgentEditorDialog({
                 ? "Enregistrement..."
                 : editingAgent
                   ? "Mettre à jour"
-                  : "Créer le bot"}
+                  : "Créer le modèle d'agent"}
             </Button>
           </DialogFooter>
         </form>

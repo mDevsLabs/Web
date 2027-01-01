@@ -353,17 +353,100 @@ export class ApiUsersService extends ApiStoriesService {
   public static async uploadFile(
     file: File
   ): Promise<{ url: string; pathname: string; contentType: string }> {
-    return ApiServiceCore.uploadWithFallback<{
+    const DIRECT_UPLOAD_THRESHOLD_BYTES = 4 * 1024 * 1024;
+    const MAGIC_HEADER_BYTES = 64;
+
+    const readMagicHeaderBase64 = async (): Promise<string> => {
+      const slice = new Uint8Array(
+        await file.slice(0, MAGIC_HEADER_BYTES).arrayBuffer()
+      );
+      let binary = "";
+      for (const byte of slice) {
+        binary += String.fromCharCode(byte);
+      }
+      return btoa(binary);
+    };
+
+    const uploadViaPresignedUrl = async (): Promise<{
       url: string;
       pathname: string;
       contentType: string;
-    }>(
-      "/v1/upload-file",
-      "/upload-file",
-      "file",
-      file,
-      "Erreur lors de l'upload du fichier."
-    );
+    }> => {
+      const magicHeaderBase64 = await readMagicHeaderBase64();
+      const presign = await ApiServiceCore.request<{
+        uploadUrl: string;
+        uploadToken: string;
+        headers?: Record<string, string>;
+        contentType: string;
+        pathname: string;
+      }>("/v1/upload-file/presign", {
+        body: JSON.stringify({
+          contentType: file.type,
+          filename: file.name,
+          magicHeaderBase64,
+          size: file.size,
+        }),
+        method: "POST",
+      });
+
+      const putRes = await fetch(presign.uploadUrl, {
+        body: file,
+        headers: presign.headers ?? { "Content-Type": presign.contentType },
+        method: "PUT",
+      });
+
+      if (!putRes.ok) {
+        // Libérer le quota réservé si l'envoi direct vers S3/Z1 échoue.
+        await ApiServiceCore.request("/v1/upload-file/abort", {
+          body: JSON.stringify({ uploadToken: presign.uploadToken }),
+          method: "POST",
+        }).catch(() => undefined);
+        throw new Error(
+          `Échec de l'envoi direct vers le stockage (HTTP ${putRes.status}).`
+        );
+      }
+
+      try {
+        return await ApiServiceCore.request<{
+          url: string;
+          pathname: string;
+          contentType: string;
+        }>("/v1/upload-file/complete", {
+          body: JSON.stringify({ uploadToken: presign.uploadToken }),
+          method: "POST",
+        });
+      } catch (err) {
+        await ApiServiceCore.request("/v1/upload-file/abort", {
+          body: JSON.stringify({ uploadToken: presign.uploadToken }),
+          method: "POST",
+        }).catch(() => undefined);
+        throw err;
+      }
+    };
+
+    // Les fichiers > 4 Mo passent obligatoirement en URL présignée (évite la
+    // limite serverless Vercel de 4,5 Mo et la consommation RAM/Fluid Compute).
+    if (file.size > DIRECT_UPLOAD_THRESHOLD_BYTES) {
+      return uploadViaPresignedUrl();
+    }
+
+    // Pour les petits fichiers (≤ 4 Mo), on tente l'upload direct présigné et
+    // on replie uniquement vers le relais BFF si la présignature est indisponible.
+    try {
+      return await uploadViaPresignedUrl();
+    } catch {
+      return ApiServiceCore.uploadWithFallback<{
+        url: string;
+        pathname: string;
+        contentType: string;
+      }>(
+        "/v1/upload-file",
+        "/upload-file",
+        "file",
+        file,
+        "Erreur lors de l'upload du fichier."
+      );
+    }
   }
 
   public static async updateAvatar(

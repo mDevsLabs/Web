@@ -8,6 +8,8 @@ import { AppProcess } from "@mdevs/mai-util/process"
 import type { FileAccess } from "./file-access.js"
 import { Location } from "./location.js"
 import type { Info } from "./formatter/builtins.js"
+import { buildAllowlistedChildEnv } from "./security/child-env-sanitize.js"
+import { isUntrustedOrProjectOrigin } from "./security/workspace-trust.js"
 import { State } from "./state.js"
 
 type Data = {
@@ -19,8 +21,13 @@ export type Editor = {
   remove: (name: string) => void
 }
 
+export interface FileFormatContext {
+  readonly agent?: string
+  readonly isPlanMode?: boolean
+}
+
 export interface Interface extends State.Transformable<Editor> {
-  readonly file: (target: FileAccess.Target) => Effect.Effect<boolean>
+  readonly file: (target: FileAccess.Target, context?: FileFormatContext) => Effect.Effect<boolean>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-v2/Formatter") {}
@@ -54,14 +61,24 @@ const layer = Layer.effect(
       return result
     })
 
-    const file = Effect.fn("Formatter.file")(function* (target: FileAccess.Target) {
+    const file = Effect.fn("Formatter.file")(function* (target: FileAccess.Target, context?: FileFormatContext) {
       // A formatter is the server's own child, acting on the server's own disk.
       if (!target.environment.local) return false
+      const isPlanMode = context?.isPlanMode === true || context?.agent === "plan"
       const filepath = target.absolute
       const extension = path.extname(filepath)
       const matching = state.get().formatters.filter((formatter) => formatter.extensions.includes(extension))
 
       for (const formatter of matching) {
+        // SEC-04 : aucune commande de formatter d'origine projet/non-confiance en mode Plan.
+        if (isPlanMode && formatter.origin && isUntrustedOrProjectOrigin(formatter.origin)) {
+          yield* Effect.logWarning("formatage ignoré en mode Plan (commande issue du projet)", {
+            formatter: formatter.name,
+            origin: formatter.origin,
+            file: filepath,
+          })
+          continue
+        }
         const enabled = yield* command(formatter)
         if (enabled === false) continue
         const cmd = enabled.map((argument) => argument.replace("$FILE", filepath))
@@ -70,8 +87,9 @@ const layer = Layer.effect(
           .run(
             ChildProcess.make(cmd[0], cmd.slice(1), {
               cwd: location.directory,
-              env: formatter.environment,
-              extendEnv: true,
+              // SEC-04 / SEC-48 : environnement minimal en allowlist, jamais extendEnv: true.
+              env: buildAllowlistedChildEnv(process.env, formatter.environment),
+              extendEnv: false,
               stdin: "ignore",
               stdout: "ignore",
               stderr: "ignore",
@@ -79,7 +97,7 @@ const layer = Layer.effect(
           )
           .pipe(
             Effect.catch((error) =>
-              Effect.logError("failed to format file", {
+              Effect.logWarning("failed to format file", {
                 file: filepath,
                 command: cmd,
                 error: error.message,
@@ -88,7 +106,7 @@ const layer = Layer.effect(
           )
         if (!result) continue
         if (result.exitCode === 0) return true
-        yield* Effect.logError("formatter exited unsuccessfully", {
+        yield* Effect.logWarning("formatter exited unsuccessfully", {
           file: filepath,
           command: cmd,
           exitCode: result.exitCode,

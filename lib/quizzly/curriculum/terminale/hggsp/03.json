@@ -1,2558 +1,2779 @@
 {
+  "flashcards": [
+    {
+      "answer": "Jugent des dirigeants nazis / Posent des principes de droit pénal international",
+      "hint": "Tribunal militaire allié : responsabilité individuelle et catégorie juridique des crimes contre l'humanité.",
+      "id": "terminale-hggsp-03-fc-1",
+      "question": "Les procès de Nuremberg (1945-1946) :"
+    },
+    {
+      "answer": "Combine parfois tribunaux et commissions vérité / Peut inclure réparations et réformes",
+      "hint": "Ensemble d'outils : vérité, justice, réparation, garanties de non-répétition.",
+      "id": "terminale-hggsp-03-fc-2",
+      "question": "Justice transitionnelle après conflit ou dictature :"
+    },
+    {
+      "answer": "Missions distinctes (comprendre vs trancher) / Le juge peut mobiliser travaux historiques",
+      "hint": "Débat sur limites : vérité judiciaire n'épuise pas l'analyse historique.",
+      "id": "terminale-hggsp-03-fc-3",
+      "question": "Rapport entre historien et juge :"
+    },
+    {
+      "answer": "Poursuit des responsables via tribunaux / S'accompagne de politiques mémorielles fortes",
+      "hint": "Procès, lois, lieux de mémoire : double trajectoire pénale et commémorative.",
+      "id": "terminale-hggsp-03-fc-4",
+      "question": "Après la Shoah, la justice :"
+    }
+  ],
   "id": "terminale-hggsp-03",
-  "year": "terminale",
-  "subject": "hggsp",
-  "title": "Histoire, mémoires et justice",
   "order": 3,
+  "subject": "hggsp",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Confondre les notions de « Justice et mémoire » et « Patrimoines »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Justice et mémoire",
+      "Unité 2 — Patrimoines",
+      "Tribunal militaire allié : responsabilité individuelle et catégorie juridique des crimes contre l'humanité.",
+      "Ensemble d'outils : vérité, justice, réparation, garanties de non-répétition.",
+      "Débat sur limites : vérité judiciaire n'épuise pas l'analyse historique."
+    ],
+    "summary": "Synthèse de HGGSP (terminale) sur « Histoire, mémoires et justice » : Justice et mémoire et Patrimoines.",
+    "title": "Histoire, mémoires et justice"
+  },
+  "title": "Histoire, mémoires et justice",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Justice et mémoire",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Justice internationale",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Les procès de Nuremberg (1945-1946) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Tribunal militaire allié : responsabilité individuelle et catégorie juridique des crimes contre l'humanité.",
+              "id": "q1",
               "options": [
                 "Jugent des dirigeants nazis",
                 "Posent des principes de droit pénal international",
                 "Absolvent toute l'élite allemande",
                 "Ignorent les crimes contre l'humanité"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Tribunal militaire allié : responsabilité individuelle et catégorie juridique des crimes contre l'humanité."
+              "question": "Les procès de Nuremberg (1945-1946) :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le procès de Tokyo juge surtout :",
+              "correctAnswers": [0],
+              "explanation": "Tribunal pour l'Extrême-Orient, pendant des procès de Nuremberg.",
+              "id": "q2",
               "options": [
                 "Le commandement militaire japonais",
                 "Les responsables du régime nazi",
                 "Les dirigeants de l'URSS",
                 "Les officiers français de Vichy"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tribunal pour l'Extrême-Orient, pendant des procès de Nuremberg."
+              "question": "Le procès de Tokyo juge surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Crime contre l'humanité désigne :",
+              "correctAnswers": [0],
+              "explanation": "Concept consolidé après 1945 pour qualifier exterminations et persécutions systématiques.",
+              "id": "q3",
               "options": [
                 "Atteintes planifiées à des groupes civils",
                 "Simple délit de droit commun",
                 "Infraction uniquement militaire",
                 "Violation de traité commercial"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concept consolidé après 1945 pour qualifier exterminations et persécutions systématiques."
+              "question": "Crime contre l'humanité désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Charter de Londres (1945) :",
+              "correctAnswers": [0],
+              "explanation": "Statut juridique des procès de Nuremberg.",
+              "id": "q4",
               "options": [
                 "Fonde le tribunal militaire international",
                 "Crée l'ONU",
                 "Signe l'armistice de 1918",
                 "Institue l'Union européenne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statut juridique des procès de Nuremberg."
+              "question": "Charter de Londres (1945) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Principe de Nuremberg sur l'ordre reçu :",
+              "correctAnswers": [0],
+              "explanation": "Obéissance hiérarchique n'est pas une excuse devant crimes graves.",
+              "id": "q5",
               "options": [
                 "Ne dispense pas de responsabilité pénale",
                 "Annule toute culpabilité",
                 "S'applique seulement aux civils",
                 "Ignore le droit international"
               ],
-              "correctAnswers": [0],
-              "explanation": "Obéissance hiérarchique n'est pas une excuse devant crimes graves."
+              "question": "Principe de Nuremberg sur l'ordre reçu :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Tribunal pénal international pour l'ex-Yougoslavie (TPIY) :",
+              "correctAnswers": [0],
+              "explanation": "Créé par l'ONU en 1993, clôturé après jugements majeurs (Karadžić, Mladić).",
+              "id": "q6",
               "options": [
                 "Juge crimes commis lors des guerres des Balkans",
                 "Siège à Nuremberg en permanence",
                 "Remplace la Cour permanente de La Haye",
                 "N'a jamais condamné personne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Créé par l'ONU en 1993, clôturé après jugements majeurs (Karadžić, Mladić)."
+              "question": "Tribunal pénal international pour l'ex-Yougoslavie (TPIY) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "TPIR (Rwanda) visait :",
+              "correctAnswers": [0],
+              "explanation": "Tribunal ad hoc onusien pour le génocide rwandais.",
+              "id": "q7",
               "options": [
                 "Génocide des Tutsis en 1994",
                 "Guerre du Golfe",
                 "Conflit israélo-palestinien seul",
                 "Guerre froide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tribunal ad hoc onusien pour le génocide rwandais."
+              "question": "TPIR (Rwanda) visait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Cour pénale internationale (CPI) :",
+              "correctAnswers": [0],
+              "explanation": "Créée en 2002 ; compétence pour génocide, crimes contre l'humanité, crimes de guerre.",
+              "id": "q8",
               "options": [
                 "Institution permanente à La Haye",
                 "Tribunal provisoire de 1945",
                 "Cour nationale française",
                 "Organisme sans Statut de Rome"
               ],
-              "correctAnswers": [0],
-              "explanation": "Créée en 2002 ; compétence pour génocide, crimes contre l'humanité, crimes de guerre."
+              "question": "Cour pénale internationale (CPI) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Statut de Rome (1998) :",
+              "correctAnswers": [0],
+              "explanation": "Adopté par conférence diplomatique ; ratifications variables selon États.",
+              "id": "q9",
               "options": [
                 "Traité fondateur de la CPI",
                 "Armistice de la Seconde Guerre mondiale",
                 "Charte des Nations unies",
                 "Traité de Maastricht"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adopté par conférence diplomatique ; ratifications variables selon États."
+              "question": "Statut de Rome (1998) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Justice victimaire en HGGSP renvoie à :",
+              "correctAnswers": [0],
+              "explanation": "Victimes au centre du débat entre tribunal, commission vérité et politiques mémorielles.",
+              "id": "q10",
               "options": [
                 "Articuler réparation, vérité et mémoire des victimes",
                 "Oublier les survivants",
                 "Exclure les témoins",
                 "Supprimer les procès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Victimes au centre du débat entre tribunal, commission vérité et politiques mémorielles."
+              "question": "Justice victimaire en HGGSP renvoie à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Justice internationale"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Vérité et réconciliation",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Justice transitionnelle après conflit ou dictature :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ensemble d'outils : vérité, justice, réparation, garanties de non-répétition.",
+              "id": "q1",
               "options": [
                 "Combine parfois tribunaux et commissions vérité",
                 "Peut inclure réparations et réformes",
                 "Exclut toute dimension mémorielle",
                 "Interdit tout débat public"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ensemble d'outils : vérité, justice, réparation, garanties de non-répétition."
+              "question": "Justice transitionnelle après conflit ou dictature :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Commission vérité et réconciliation (Afrique du Sud) :",
+              "correctAnswers": [0],
+              "explanation": "Modèle d'échange vérité contre amnistie conditionnelle, post-apartheid.",
+              "id": "q2",
               "options": [
                 "Présidée par Desmond Tutu",
                 "Condamne à mort tous les responsables",
                 "Ignore les victimes d'apartheid",
                 "Remplace intégralement les tribunaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle d'échange vérité contre amnistie conditionnelle, post-apartheid."
+              "question": "Commission vérité et réconciliation (Afrique du Sud) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Amnistie conditionnelle en Afrique du Sud :",
+              "correctAnswers": [0],
+              "explanation": "Mécanisme controversé : vérité vs sanction pénale.",
+              "id": "q3",
               "options": [
                 "Échange témoignage public contre non-poursuite",
                 "Efface toute mémoire",
                 "S'applique sans audition",
                 "Interdit réconciliation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mécanisme controversé : vérité vs sanction pénale."
+              "question": "Amnistie conditionnelle en Afrique du Sud :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Apartheid :",
+              "correctAnswers": [0],
+              "explanation": "Contexte de la TRC sud-africaine.",
+              "id": "q4",
               "options": [
                 "Système de ségrégation raciale en Afrique du Sud",
                 "Guerre mondiale",
                 "Régime nazi",
                 "Organisation humanitaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contexte de la TRC sud-africaine."
+              "question": "Apartheid :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Commission vérité au Chili (post-Pinochet) :",
+              "correctAnswers": [0],
+              "explanation": "Exemple latino-américain de vérité sans justice pénale complète.",
+              "id": "q5",
               "options": [
                 "Documente violations des droits humains",
                 "Efface les disparus",
                 "Interdit les archives",
                 "Crée la CPI"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple latino-américain de vérité sans justice pénale complète."
+              "question": "Commission vérité au Chili (post-Pinochet) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Imprescriptibilité des crimes contre l'humanité :",
+              "correctAnswers": [0],
+              "explanation": "Principe juridique : ces crimes ne se prescrivent pas.",
+              "id": "q6",
               "options": [
                 "Permet poursuites longtemps après les faits",
                 "Interdit tout procès",
                 "Limite la mémoire",
                 "S'applique aux contraventions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe juridique : ces crimes ne se prescrivent pas."
+              "question": "Imprescriptibilité des crimes contre l'humanité :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Réparations aux victimes :",
+              "correctAnswers": [0],
+              "explanation": "Dimension réparatrice de la justice mémorielle.",
+              "id": "q7",
               "options": [
                 "Indemnisations, soins, reconnaissance symbolique",
                 "Uniquement peines de prison",
                 "Sans dimension matérielle",
                 "Interdites en droit international"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension réparatrice de la justice mémorielle."
+              "question": "Réparations aux victimes :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Archives de commission vérité :",
+              "correctAnswers": [0],
+              "explanation": "Témoignages et rapports alimentent mémoire et recherche.",
+              "id": "q8",
               "options": [
                 "Sources pour historiens et société",
                 "Détruites systématiquement",
                 "Sans intérêt public",
                 "Remplacent les procès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Témoignages et rapports alimentent mémoire et recherche."
+              "question": "Archives de commission vérité :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Justice transitionnelle vs justice ordinaire :",
+              "correctAnswers": [0],
+              "explanation": "Choix institutionnels selon capacités de l'État et équilibre social.",
+              "id": "q9",
               "options": [
                 "Adaptée aux régimes sortants de violence massive",
                 "Identique à un tribunal civil",
                 "Sans enjeu politique",
                 "Hors droit international"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix institutionnels selon capacités de l'État et équilibre social."
+              "question": "Justice transitionnelle vs justice ordinaire :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Garanties de non-répétition :",
+              "correctAnswers": [0],
+              "explanation": "Pilier des mécanismes onusiens de justice transitionnelle.",
+              "id": "q10",
               "options": [
                 "Réformes institutionnelles pour éviter la récidive",
                 "Oubli total",
                 "Suppression des droits humains",
                 "Fin des commémorations"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pilier des mécanismes onusiens de justice transitionnelle."
+              "question": "Garanties de non-répétition :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vérité et réconciliation"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Historiens et tribunaux",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Rapport entre historien et juge :",
+              "correctAnswers": [0, 1],
+              "explanation": "Débat sur limites : vérité judiciaire n'épuise pas l'analyse historique.",
+              "id": "q1",
               "options": [
                 "Missions distinctes (comprendre vs trancher)",
                 "Le juge peut mobiliser travaux historiques",
                 "L'historien prononce des peines",
                 "Le tribunal rédige les manuels scolaires"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Débat sur limites : vérité judiciaire n'épuise pas l'analyse historique."
+              "question": "Rapport entre historien et juge :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Charte de Munich (1992) :",
+              "correctAnswers": [0],
+              "explanation": "Historiens européens alertent contre lois mémorielles imposant une vérité.",
+              "id": "q2",
               "options": [
                 "Demande de ne pas légiférer sur le passé",
                 "Crée la CPI",
                 "Reconnaît le génocide arménien",
                 "Abolit les archives"
               ],
-              "correctAnswers": [0],
-              "explanation": "Historiens européens alertent contre lois mémorielles imposant une vérité."
+              "question": "Charte de Munich (1992) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Procès Papon (1997-1998) :",
+              "correctAnswers": [0],
+              "explanation": "Moment où justice pénale rencontre mémoire de Vichy en France.",
+              "id": "q3",
               "options": [
                 "Jugement d'un haut fonctionnaire pour complicité de déportation",
                 "Procès pour négationnisme seul",
                 "Affaire coloniale algérienne",
                 "Tribunal pour ex-Yougoslavie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moment où justice pénale rencontre mémoire de Vichy en France."
+              "question": "Procès Papon (1997-1998) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Procès Barbie (1987) :",
+              "correctAnswers": [0],
+              "explanation": "« Boucher de Lyon », procès tardif illustrant imprescriptibilité.",
+              "id": "q4",
               "options": [
                 "Condamnation d'un criminel nazi en France",
                 "Jugement apartheid",
                 "Affaire rwandaise",
                 "Procès Tokyo"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Boucher de Lyon », procès tardif illustrant imprescriptibilité."
+              "question": "Procès Barbie (1987) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Expert historien au tribunal :",
+              "correctAnswers": [0],
+              "explanation": "Apport scientifique soumis à contradiction judiciaire.",
+              "id": "q5",
               "options": [
                 "Éclaire le contexte sans se substituer au juge",
                 "Décide de la peine",
                 "Remplace les avocats",
                 "Interdit les victimes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apport scientifique soumis à contradiction judiciaire."
+              "question": "Expert historien au tribunal :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Vérité judiciaire :",
+              "correctAnswers": [0],
+              "explanation": "Arrêt ou jugement fixe responsabilités légales, pas tout le débat savant.",
+              "id": "q6",
               "options": [
                 "Décision tranchée pour un dossier donné",
                 "Synonyme de consensus historique",
                 "Oblige tous les historiens",
                 "Ignore les preuves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arrêt ou jugement fixe responsabilités légales, pas tout le débat savant."
+              "question": "Vérité judiciaire :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Loi mémorielle et recherche :",
+              "correctAnswers": [0],
+              "explanation": "Reconnaissance légale d'un crime vs liberté de recherche historique.",
+              "id": "q7",
               "options": [
                 "Peut contraindre le cadre pédagogique et public",
                 "Supprime les archives",
                 "Remplace les universités",
                 "Interdit tout procès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reconnaissance légale d'un crime vs liberté de recherche historique."
+              "question": "Loi mémorielle et recherche :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Négationnisme devant tribunaux français :",
+              "correctAnswers": [0],
+              "explanation": "Loi Gayssot et jurisprudence sur crimes contre l'humanité.",
+              "id": "q8",
               "options": [
                 "Réprimé pénalement dans certains cas",
                 "Encouragé par l'État",
                 "Sans texte",
                 "Hors Shoah"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loi Gayssot et jurisprudence sur crimes contre l'humanité."
+              "question": "Négationnisme devant tribunaux français :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Historien comme témoin expert :",
+              "correctAnswers": [0],
+              "explanation": "Statut procédural spécifique dans procès historiques.",
+              "id": "q9",
               "options": [
                 "Soumis à serment et contre-interrogatoire",
                 "Immunisé de toute critique",
                 "Sans obligation de neutralité",
                 "Remplace le jury"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statut procédural spécifique dans procès historiques."
+              "question": "Historien comme témoin expert :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Débat Faurisson :",
+              "correctAnswers": [0],
+              "explanation": "Affaire emblématique sur négation de la Shoah et liberté d'expression.",
+              "id": "q10",
               "options": [
                 "Illustre tension négationnisme / droit / histoire",
                 "Concerne uniquement l'Algérie",
                 "Sans procès",
                 "Hors France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Affaire emblématique sur négation de la Shoah et liberté d'expression."
+              "question": "Débat Faurisson :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Historiens et tribunaux"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Shoah : justice et mémoire",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Après la Shoah, la justice :",
+              "correctAnswers": [0, 1],
+              "explanation": "Procès, lois, lieux de mémoire : double trajectoire pénale et commémorative.",
+              "id": "q1",
               "options": [
                 "Poursuit des responsables via tribunaux",
                 "S'accompagne de politiques mémorielles fortes",
                 "Efface les camps de la mémoire",
                 "Interdit les musées"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Procès, lois, lieux de mémoire : double trajectoire pénale et commémorative."
+              "question": "Après la Shoah, la justice :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Procès Eichmann (1961, Jérusalem) :",
+              "correctAnswers": [0],
+              "explanation": "Arendt analyse « banalité du mal » à partir de ce procès.",
+              "id": "q2",
               "options": [
                 "Jugement d'un organisateur de la Solution finale",
                 "Tribunal de Nuremberg",
                 "Affaire Papon",
                 "Commission sud-africaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arendt analyse « banalité du mal » à partir de ce procès."
+              "question": "Procès Eichmann (1961, Jérusalem) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Arendt et le procès Eichmann :",
+              "correctAnswers": [0],
+              "explanation": "Ouvrage clé en HGGSP liant justice, philosophie et mémoire.",
+              "id": "q3",
               "options": [
                 "Interroge responsabilité individuelle bureaucratique",
                 "Nie la Shoah",
                 "Refuse tout tribunal",
                 "Ignore la mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ouvrage clé en HGGSP liant justice, philosophie et mémoire."
+              "question": "Arendt et le procès Eichmann :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Spoliation des biens juifs :",
+              "correctAnswers": [0],
+              "explanation": "Commission Mattéoli et restitutions prolongent justice matérielle.",
+              "id": "q4",
               "options": [
                 "Objet de restitutions et procédures",
                 "Sans suite juridique",
                 "Hors mémoire",
                 "Ignorée par les musées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commission Mattéoli et restitutions prolongent justice matérielle."
+              "question": "Spoliation des biens juifs :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Loi Gayssot (1990) :",
+              "correctAnswers": [0],
+              "explanation": "Cadre pénal français contre négationisme sur crimes contre l'humanité.",
+              "id": "q5",
               "options": [
                 "Réprime contestation de crimes nazis commis",
                 "Crée le Memorial de la Shoah",
                 "Institue le 11 novembre",
                 "Reconnaît apartheid"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre pénal français contre négationisme sur crimes contre l'humanité."
+              "question": "Loi Gayssot (1990) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Justice des mineurs ou descendants :",
+              "correctAnswers": [0],
+              "explanation": "Question éthique : punir génération suivante ?",
+              "id": "q6",
               "options": [
                 "Débats sur culpabilité des fils et filles",
                 "Sans procès en Allemagne",
                 "Interdit en Israël",
                 "Hors droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question éthique : punir génération suivante ?"
+              "question": "Justice des mineurs ou descendants :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Mémorial vs tribunal :",
+              "correctAnswers": [0],
+              "explanation": "Complémentarité des dispositifs mémoriels et judiciaires.",
+              "id": "q7",
               "options": [
                 "Mémorial commémore ; tribunal sanctionne",
                 "Rôles identiques",
                 "Mémorial condamne à mort",
                 "Tribunal interdit visite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complémentarité des dispositifs mémoriels et judiciaires."
+              "question": "Mémorial vs tribunal :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Auschwitz comme lieu :",
+              "correctAnswers": [0],
+              "explanation": "Conservation du camp sert mémoire et instruction des procès.",
+              "id": "q8",
               "options": [
                 "À la fois mémorial et preuve matérielle",
                 "Sans archives",
                 "Créé seulement en 2000",
                 "Hors UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation du camp sert mémoire et instruction des procès."
+              "question": "Auschwitz comme lieu :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Négation de la Shoah :",
+              "correctAnswers": [0],
+              "explanation": "Plusieurs États européens légifèrent contre ce discours.",
+              "id": "q9",
               "options": [
                 "Atteinte à la dignité des victimes et aux faits établis",
                 "Méthode historique",
                 "Sans lien juridique",
                 "Encouragée en UE"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plusieurs États européens légifèrent contre ce discours."
+              "question": "Négation de la Shoah :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Juste parmi les nations :",
+              "correctAnswers": [0],
+              "explanation": "Dimension mémorielle et morale complémentaire à la justice pénale.",
+              "id": "q10",
               "options": [
                 "Distinction pour sauveteurs reconnus par Yad Vashem",
                 "Peine prononcée à Nuremberg",
                 "Loi mémorielle",
                 "Tribunal ad hoc"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension mémorielle et morale complémentaire à la justice pénale."
+              "question": "Juste parmi les nations :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Shoah : justice et mémoire"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Génocides récents",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Génocide des Tutsis (1994) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Gacaca locaux et TPIR : modèle mixte justice-mémoire.",
+              "id": "q1",
               "options": [
                 "Fait l'objet de TPIR et de mémoires nationales",
                 "Soulève débats justice vs réconciliation au Rwanda",
                 "Est nié unanimement",
                 "N'a jamais été jugé"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Gacaca locaux et TPIR : modèle mixte justice-mémoire."
+              "question": "Génocide des Tutsis (1994) :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Juridictions gacaca au Rwanda :",
+              "correctAnswers": [0],
+              "explanation": "Tension entre efficacité, vérité et droits de la défense.",
+              "id": "q2",
               "options": [
                 "Justice communautaire sur génocide",
                 "Tribunal de Nuremberg",
                 "Cour permanente seule",
                 "Sans victimes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tension entre efficacité, vérité et droits de la défense."
+              "question": "Juridictions gacaca au Rwanda :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Srebrenica (1995) :",
+              "correctAnswers": [0],
+              "explanation": "Jugements ont reconnu caractère génocidaire pour Bosnie.",
+              "id": "q3",
               "options": [
                 "Massacre qualifié génocide par TPIY",
                 "Bataille de Verdun",
                 "Événement du 11 septembre",
                 "Sans procès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jugements ont reconnu caractère génocidaire pour Bosnie."
+              "question": "Srebrenica (1995) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Convention onusienne sur le génocide (1948) :",
+              "correctAnswers": [0],
+              "explanation": "Texte fondateur du droit international pénal.",
+              "id": "q4",
               "options": [
                 "Définit et engage États à prévenir et punir",
                 "Crée la CPI immédiatement",
                 "Reconnaît apartheid",
                 "Abolit tribunaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte fondateur du droit international pénal."
+              "question": "Convention onusienne sur le génocide (1948) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Responsabilité de l'État vs individu :",
+              "correctAnswers": [0],
+              "explanation": "CPI vise personnes ; autres voies pour responsabilité étatique.",
+              "id": "q5",
               "options": [
                 "Distinctes en droit international",
                 "Identiques toujours",
                 "État seul jugé à La Haye",
                 "Individu seul sans institution"
               ],
-              "correctAnswers": [0],
-              "explanation": "CPI vise personnes ; autres voies pour responsabilité étatique."
+              "question": "Responsabilité de l'État vs individu :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Mémoire rwandaise du génocide :",
+              "correctAnswers": [0],
+              "explanation": "Politique mémorielle étatique forte depuis 1994.",
+              "id": "q6",
               "options": [
                 "Kwibuka et commémorations nationales",
                 "Oubli officiel",
                 "Sans musée",
                 "Interdit toute justice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique mémorielle étatique forte depuis 1994."
+              "question": "Mémoire rwandaise du génocide :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "CPI et Sudan (Darfour) :",
+              "correctAnswers": [0],
+              "explanation": "Exemple de CPI sur conflit en cours.",
+              "id": "q7",
               "options": [
                 "Mandats d'arrêt contre leaders",
                 "Sans enquête",
                 "Interdit par ONU",
                 "Hors génocide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple de CPI sur conflit en cours."
+              "question": "CPI et Sudan (Darfour) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Crime d'apartheid :",
+              "correctAnswers": [0],
+              "explanation": "Qualification juridique liée au régime sud-africain.",
+              "id": "q8",
               "options": [
                 "Catégorie reconnue en droit international",
                 "Sans tribunal",
                 "Hors Afrique",
                 "Concept abandonné"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qualification juridique liée au régime sud-africain."
+              "question": "Crime d'apartheid :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Preuve du génocide devant tribunal :",
+              "correctAnswers": [0],
+              "explanation": "Élément intentio specific du crime de génocide.",
+              "id": "q9",
               "options": [
                 "Intention de détruire un groupe en tout ou partie",
                 "Simple perte humaine de guerre",
                 "Sans documents",
                 "Un témoin suffit toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Élément intentio specific du crime de génocide."
+              "question": "Preuve du génocide devant tribunal :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "ONU et mécanismes de justice :",
+              "correctAnswers": [0],
+              "explanation": "TPIY et TPIR créés sous Chapitre VII.",
+              "id": "q10",
               "options": [
                 "Peut créer tribunaux ad hoc",
                 "Ignore les massacres",
                 "Remplace États souverains partout",
                 "Sans Conseil de sécurité"
               ],
-              "correctAnswers": [0],
-              "explanation": "TPIY et TPIR créés sous Chapitre VII."
+              "question": "ONU et mécanismes de justice :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Génocides récents"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Crimes de guerre",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Crimes de guerre :",
+              "correctAnswers": [0, 1],
+              "explanation": "Conventions de Genève et Statut de Rome encadrent poursuites.",
+              "id": "q1",
               "options": [
                 "Violations graves du droit international humanitaire",
                 "Peuvent être jugés par CPI ou tribunaux nationaux",
                 "Sont toujours amnistiés",
                 "N'incluent pas crimes contre civils"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Conventions de Genève et Statut de Rome encadrent poursuites."
+              "question": "Crimes de guerre :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Conventions de Genève :",
+              "correctAnswers": [0],
+              "explanation": "Base du droit humanitaire applicable aux conflits.",
+              "id": "q2",
               "options": [
                 "Protègent blessés, prisonniers et civils",
                 "Datent uniquement du XXIe siècle",
                 "Sans sanction",
                 "Hors conflits armés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base du droit humanitaire applicable aux conflits."
+              "question": "Conventions de Genève :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Torture en Algérie (guerre 1954-1962) :",
+              "correctAnswers": [0],
+              "explanation": "Question de vérité historique vs impunité partielle.",
+              "id": "q3",
               "options": [
                 "Débat mémoire et responsabilité tardive",
                 "Jugée intégralement en 1962",
                 "Sans archive",
                 "Hors justice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question de vérité historique vs impunité partielle."
+              "question": "Torture en Algérie (guerre 1954-1962) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "My Lai :",
+              "correctAnswers": [0],
+              "explanation": "Affaire emblématique crimes de guerre Vietnam.",
+              "id": "q4",
               "options": [
                 "Massacre de civils vietnamiens par soldats US",
                 "Procès de Nuremberg",
                 "Génocide rwandais",
                 "Chute du mur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Affaire emblématique crimes de guerre Vietnam."
+              "question": "My Lai :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Droit humanitaire vs droits humains :",
+              "correctAnswers": [0],
+              "explanation": "Genève pour conflits armés ; droits humains en temps de paix aussi.",
+              "id": "q5",
               "options": [
                 "Distincts mais complémentaires",
                 "Identiques",
                 "Sans application en conflit",
                 "Hors CPI"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genève pour conflits armés ; droits humains en temps de paix aussi."
+              "question": "Droit humanitaire vs droits humains :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Juge national compétent pour crimes de guerre :",
+              "correctAnswers": [0],
+              "explanation": "Certains États poursuivent auteurs présents sur leur sol.",
+              "id": "q6",
               "options": [
                 "Peut juger via compétence universelle",
                 "Interdit en France",
                 "Sans texte",
                 "Remplace toujours CPI"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certains États poursuivent auteurs présents sur leur sol."
+              "question": "Juge national compétent pour crimes de guerre :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Destruction patrimoine culturel en guerre :",
+              "correctAnswers": [0],
+              "explanation": "Destruction mosquées Timbuktu jugée à la CPI.",
+              "id": "q7",
               "options": [
                 "Crime de guerre possible (ex. Mali, Balkans)",
                 "Encouragée par Genève",
                 "Sans jurisprudence",
                 "Hors UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "Destruction mosquées Timbuktu jugée à la CPI."
+              "question": "Destruction patrimoine culturel en guerre :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Enlèvements et camps en ex-Yougoslavie :",
+              "correctAnswers": [0],
+              "explanation": "Violences systématiques dans conflit bosniaque.",
+              "id": "q8",
               "options": [
                 "Jugés pour crimes de guerre et crimes contre l'humanité",
                 "Amnistiés d'office",
                 "Sans TPIY",
                 "Hors mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Violences systématiques dans conflit bosniaque."
+              "question": "Enlèvements et camps en ex-Yougoslavie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "CPI et crimes en Ukraine (depuis 2022) :",
+              "correctAnswers": [0],
+              "explanation": "Actualité géopolitique de justice pénale internationale.",
+              "id": "q9",
               "options": [
                 "Enquêtes et mandats possibles",
                 "Sans compétence",
                 "Interdit par Russie seulement",
                 "Hors crimes de guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Actualité géopolitique de justice pénale internationale."
+              "question": "CPI et crimes en Ukraine (depuis 2022) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Protection des biens culturels (1954) :",
+              "correctAnswers": [0],
+              "explanation": "Lien patrimoine et justice internationale.",
+              "id": "q10",
               "options": [
                 "Convention Hague pour patrimoine en conflit",
                 "Statut de Rome",
                 "Charte Munich",
                 "Traité Élysée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien patrimoine et justice internationale."
+              "question": "Protection des biens culturels (1954) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Crimes de guerre"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Lois et reconnaissance",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Lois de reconnaissance en France :",
+              "correctAnswers": [0, 1],
+              "explanation": "Taubira, Gayssot : articulation droit, mémoire et recherche.",
+              "id": "q1",
               "options": [
                 "Inscrivent mémoire de crimes (esclavage, Shoah)",
                 "Susceptibles de débats avec historiens",
                 "Remplacent tous les procès",
                 "Sans Parlement"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Taubira, Gayssot : articulation droit, mémoire et recherche."
+              "question": "Lois de reconnaissance en France :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Loi Taubira (2001) :",
+              "correctAnswers": [0],
+              "explanation": "Texte mémoriel ; 10 mai fixé pour commémoration esclavage.",
+              "id": "q2",
               "options": [
                 "Reconnaît traite et esclavage comme crime contre l'humanité",
                 "Crée CPI",
                 "Juge Pétain",
                 "Institue 10 mai commémoration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte mémoriel ; 10 mai fixé pour commémoration esclavage."
+              "question": "Loi Taubira (2001) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Reconnaissance génocide arménien (France) :",
+              "correctAnswers": [0],
+              "explanation": "Tension avec Turquie ; enjeu mémoriel intérieur.",
+              "id": "q3",
               "options": [
                 "Actes législatifs votés",
                 "Sans polémique",
                 "Unanimité turque",
                 "Hors diplomatie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tension avec Turquie ; enjeu mémoriel intérieur."
+              "question": "Reconnaissance génocide arménien (France) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Imprescriptibilité en droit français :",
+              "correctAnswers": [0],
+              "explanation": "Permet procès tardifs Vichy et négationnisme réprimé.",
+              "id": "q4",
               "options": [
                 "Crimes contre l'humanité imprescriptibles",
                 "Tous délits identiques",
                 "Sans code pénal",
                 "Hors Shoah"
               ],
-              "correctAnswers": [0],
-              "explanation": "Permet procès tardifs Vichy et négationnisme réprimé."
+              "question": "Imprescriptibilité en droit français :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Réparation des victimes d'esclavage :",
+              "correctAnswers": [0],
+              "explanation": "Commission Taubira et revendications postcoloniales.",
+              "id": "q5",
               "options": [
                 "Débat indemnitaire et mémoriel",
                 "Clos sans discussion",
                 "Sans diaspora",
                 "Hors Caraïbes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commission Taubira et revendications postcoloniales."
+              "question": "Réparation des victimes d'esclavage :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Loi mémorielle « positif » colonisation (2005) :",
+              "correctAnswers": [0],
+              "explanation": "Mobilisation savante contre légiférer une « fierté » coloniale.",
+              "id": "q6",
               "options": [
                 "Controversée puis révisée",
                 "Unanime chez historiens",
                 "Sans abrogation partielle",
                 "Hors enseignement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mobilisation savante contre légiférer une « fierté » coloniale."
+              "question": "Loi mémorielle « positif » colonisation (2005) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Reconnaissance étatique vs vérité historique :",
+              "correctAnswers": [0],
+              "explanation": "Parlement tranche reconnaissance ; historiens nuancent.",
+              "id": "q7",
               "options": [
                 "Ne coïncident pas toujours",
                 "Identiques par définition",
                 "Sans politique",
                 "Interdit recherche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parlement tranche reconnaissance ; historiens nuancent."
+              "question": "Reconnaissance étatique vs vérité historique :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Journée nationale mémoire esclavage :",
+              "correctAnswers": [0],
+              "explanation": "Liée à loi Taubira et commémoration République.",
+              "id": "q8",
               "options": [
                 "10 mai en France",
                 "11 novembre",
                 "8 mai",
                 "14 juillet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liée à loi Taubira et commémoration République."
+              "question": "Journée nationale mémoire esclavage :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Victimes et associations devant l'État :",
+              "correctAnswers": [0],
+              "explanation": "Plaidoyer pour reconnaissance et réparations.",
+              "id": "q9",
               "options": [
                 "Mobilisent pour lois et procès",
                 "Sans voix",
                 "Interdites",
                 "Hors justice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plaidoyer pour reconnaissance et réparations."
+              "question": "Victimes et associations devant l'État :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Constitution et crimes contre l'humanité :",
+              "correctAnswers": [0],
+              "explanation": "Valeur constitutionnelle renforçant cadre pénal.",
+              "id": "q10",
               "options": [
                 "Principe inscrit dans bloc de constitutionnalité",
                 "Absent",
                 "Postérieur à 2000 seule",
                 "Hors Conseil constitutionnel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Valeur constitutionnelle renforçant cadre pénal."
+              "question": "Constitution et crimes contre l'humanité :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lois et reconnaissance"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Lieux et justice",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Lieux de mémoire liés à la justice :",
+              "correctAnswers": [0, 1],
+              "explanation": "Topographie mémorielle : Auschwitz, Nuremberg, Memorial Shoah.",
+              "id": "q1",
               "options": [
                 "Anciens camps devenus mémoriaux",
                 "Salles de tribunal historiques",
                 "Effacent les procès",
                 "Interdisent visiteurs"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Topographie mémorielle : Auschwitz, Nuremberg, Memorial Shoah."
+              "question": "Lieux de mémoire liés à la justice :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Palais de justice de Nuremberg :",
+              "correctAnswers": [0],
+              "explanation": "Salle 600 mémorialisée pour visiteurs.",
+              "id": "q2",
               "options": [
                 "Lieu symbolique des procès de 1945",
                 "Sans exposition",
                 "Créé en 1990 seulement",
                 "Hors tourisme mémoriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Salle 600 mémorialisée pour visiteurs."
+              "question": "Palais de justice de Nuremberg :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Memorial de la Shoah (Paris) :",
+              "correctAnswers": [0],
+              "explanation": "Institution mémorielle complémentaire aux procès.",
+              "id": "q3",
               "options": [
                 "Combine archive, musée et pédagogie",
                 "Tribunal pénal",
                 "Fort militaire",
                 "Sans lien justice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Institution mémorielle complémentaire aux procès."
+              "question": "Memorial de la Shoah (Paris) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Visite scolaire au mémorial :",
+              "correctAnswers": [0],
+              "explanation": "HGGSP articule lieux, sources et enjeux civiques.",
+              "id": "q4",
               "options": [
                 "Pédagogie de la mémoire et des droits",
                 "Remplace cours d'histoire",
                 "Sans préparation",
                 "Interdit en terminale"
               ],
-              "correctAnswers": [0],
-              "explanation": "HGGSP articule lieux, sources et enjeux civiques."
+              "question": "Visite scolaire au mémorial :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Stèles et noms de déportés :",
+              "correctAnswers": [0],
+              "explanation": "Inscription nominative quand procès ne couvre pas toutes victimes.",
+              "id": "q5",
               "options": [
                 "Mémoire locale complétant justice imparfaite",
                 "Remplacent imprescriptibilité",
                 "Sans commune",
                 "Hors Shoah"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inscription nominative quand procès ne couvre pas toutes victimes."
+              "question": "Stèles et noms de déportés :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Mur des noms au Mémorial Shoah :",
+              "correctAnswers": [0],
+              "explanation": "Dimension commémorative nationale.",
+              "id": "q6",
               "options": [
                 "Hommage aux juifs déportés de France",
                 "Liste de condamnés Nuremberg",
                 "Monument algérien",
                 "Statue coloniale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension commémorative nationale."
+              "question": "Mur des noms au Mémorial Shoah :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Justice et tourisme mémoriel :",
+              "correctAnswers": [0],
+              "explanation": "Question de respect vs marchandisation.",
+              "id": "q7",
               "options": [
                 "Flux visiteurs sur sites de crimes",
                 "Sans débat éthique",
                 "Interdit en Europe",
                 "Hors économie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question de respect vs marchandisation."
+              "question": "Justice et tourisme mémoriel :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Lieu du crime préservé :",
+              "correctAnswers": [0],
+              "explanation": "Conservation matérielle pour mémoire et instruction.",
+              "id": "q8",
               "options": [
                 "Sert de preuve et de transmission",
                 "Toujours détruit",
                 "Sans valeur juridique",
                 "Hors UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation matérielle pour mémoire et instruction."
+              "question": "Lieu du crime préservé :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Plaques commémoratives après procès :",
+              "correctAnswers": [0],
+              "explanation": "Pont entre décision judiciaire et espace civique.",
+              "id": "q9",
               "options": [
                 "Inscrivent mémoire publique des verdicts",
                 "Effacent victimes",
                 "Sans municipalité",
                 "Hors France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pont entre décision judiciaire et espace civique."
+              "question": "Plaques commémoratives après procès :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Cartographie des lieux de déportation :",
+              "correctAnswers": [0],
+              "explanation": "Spatialiser crime et commémoration.",
+              "id": "q10",
               "options": [
                 "Outil géographique mémoire/justice",
                 "Sans source",
                 "Hors HGGSP",
                 "Remplace archives"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spatialiser crime et commémoration."
+              "question": "Cartographie des lieux de déportation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lieux et justice"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Droit pénal et géopolitique",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Géopolitique de la CPI :",
+              "correctAnswers": [0, 1],
+              "explanation": "Tensions entre justice universelle et réalisme politique.",
+              "id": "q1",
               "options": [
                 "Ratifications inégales (USA, Russie, Chine non parties)",
                 "Mandats contestés par certains États",
                 "Compétence acceptée par tous",
                 "Sans enjeu souveraineté"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Tensions entre justice universelle et réalisme politique."
+              "question": "Géopolitique de la CPI :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "États-Unis et CPI :",
+              "correctAnswers": [0],
+              "explanation": "Accords d'immunité et critique du tribunal.",
+              "id": "q2",
               "options": [
                 "Non-partie au Statut de Rome",
                 "Siège de la Cour",
                 "Premier ratifiant",
                 "Sans opposition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accords d'immunité et critique du tribunal."
+              "question": "États-Unis et CPI :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Immunité de chefs d'État :",
+              "correctAnswers": [0],
+              "explanation": "Mandat Omar al-Bashir exemple de friction.",
+              "id": "q3",
               "options": [
                 "Débattue devant CPI et Conseil de sécurité",
                 "Absolue et totale",
                 "Sans exception ONU",
                 "Hors Bashir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mandat Omar al-Bashir exemple de friction."
+              "question": "Immunité de chefs d'État :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Justice « victoriaire » à Nuremberg :",
+              "correctAnswers": [0],
+              "explanation": "Débat sur légitimité et universalisation postérieure.",
+              "id": "q4",
               "options": [
                 "Critiquée comme tribunal des vainqueurs",
                 "Unanimement rejetée sans nuance",
                 "Sans influence droit",
                 "Hors historiographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat sur légitimité et universalisation postérieure."
+              "question": "Justice « victoriaire » à Nuremberg :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Russie et TPIY :",
+              "correctAnswers": [0],
+              "explanation": "Géopolitique des mandats et extraditions.",
+              "id": "q5",
               "options": [
                 "Coopération variable puis retrait",
                 "Créatrice du TPIY",
                 "Sans Bosnie",
                 "Hors Conseil sécurité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géopolitique des mandats et extraditions."
+              "question": "Russie et TPIY :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Chine et justice internationale :",
+              "correctAnswers": [0],
+              "explanation": "Rapport sélectif aux institutions onusiennes.",
+              "id": "q6",
               "options": [
                 "Non-partie CPI, voix au Conseil de sécurité",
                 "Membre fondateur CPI",
                 "Sans veto",
                 "Hors ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rapport sélectif aux institutions onusiennes."
+              "question": "Chine et justice internationale :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Justice pénale et paix négociée :",
+              "correctAnswers": [0],
+              "explanation": "Choix politique post-conflit.",
+              "id": "q7",
               "options": [
                 "Tension amnistie vs poursuites",
                 "Toujours identiques",
                 "Sans Afrique du Sud",
                 "Interdit réconciliation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix politique post-conflit."
+              "question": "Justice pénale et paix négociée :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Euros et mémoire (génocide, Shoah) :",
+              "correctAnswers": [0],
+              "explanation": "Harmonisation limitée ; cadres nationaux persistent.",
+              "id": "q8",
               "options": [
                 "Politiques mémorielles convergentes partiellement",
                 "Identiques juridiquement partout",
                 "Sans loi Gayssot équivalent",
                 "Hors UE"
               ],
-              "correctAnswers": [0],
-              "explanation": "Harmonisation limitée ; cadres nationaux persistent."
+              "question": "Euros et mémoire (génocide, Shoah) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Soft law mémoriel onusien :",
+              "correctAnswers": [0],
+              "explanation": "ONU promeut standards sans toujours sanctionner.",
+              "id": "q9",
               "options": [
                 "Résolutions et rapports sans tribunal",
                 "Remplace CPI",
                 "Sans rapport vérité",
                 "Interdit commissions"
               ],
-              "correctAnswers": [0],
-              "explanation": "ONU promeut standards sans toujours sanctionner."
+              "question": "Soft law mémoriel onusien :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Géopolitique mémorielle :",
+              "correctAnswers": [0],
+              "explanation": "Mémoire et tribunaux au service aussi de rivalités.",
+              "id": "q10",
               "options": [
                 "États instrumentalisent passé et justice",
                 "Sans conflit",
                 "Hors Ukraine",
                 "Neutre toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoire et tribunaux au service aussi de rivalités."
+              "question": "Géopolitique mémorielle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Droit pénal et géopolitique"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse justice et mémoire",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Articuler justice et mémoire en terminale HGGSP :",
+              "correctAnswers": [0, 1],
+              "explanation": "Compétence : comprendre tensions vérité, sanction et transmission.",
+              "id": "q1",
               "options": [
                 "Croiser sources, droit et commémorations",
                 "Analyser choix politiques post-conflit",
                 "Ignorer victimes",
                 "Réduire aux dates"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Compétence : comprendre tensions vérité, sanction et transmission."
+              "question": "Articuler justice et mémoire en terminale HGGSP :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Devoir de mémoire vs devoir de justice :",
+              "correctAnswers": [0],
+              "explanation": "Parfois priorité réconciliation diffère de poursuites.",
+              "id": "q2",
               "options": [
                 "Peuvent se renforcer ou entrer en tension",
                 "Identiques",
                 "Sans débat",
                 "Hors programmes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parfois priorité réconciliation diffère de poursuites."
+              "question": "Devoir de mémoire vs devoir de justice :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Paul Ricœur sur la mémoire :",
+              "correctAnswers": [0],
+              "explanation": "Philosophie utile pour Histoire-mémoires-justice.",
+              "id": "q3",
               "options": [
                 "Travail de mémoire, oubli et justice symbolique",
                 "Négationnisme",
                 "Sans éthique",
                 "Hors conflits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Philosophie utile pour Histoire-mémoires-justice."
+              "question": "Paul Ricœur sur la mémoire :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Archive centrale du crime :",
+              "correctAnswers": [0],
+              "explanation": "Conservation preuves pour procès et recherche.",
+              "id": "q4",
               "options": [
                 "Relie justice future et mémoire",
                 "Inutile",
                 "Détruite d'office",
                 "Hors Shoah"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation preuves pour procès et recherche."
+              "question": "Archive centrale du crime :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Éducation aux génocides :",
+              "correctAnswers": [0],
+              "explanation": "Programme terminale HGGSP thématique justice-mémoire.",
+              "id": "q5",
               "options": [
                 "Prévention via mémoire et droit",
                 "Sans lien CPI",
                 "Interdit lycée",
                 "Hors citoyenneté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Programme terminale HGGSP thématique justice-mémoire."
+              "question": "Éducation aux génocides :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Justice restaurative :",
+              "correctAnswers": [0],
+              "explanation": "Complément ou alternative à justice punitive.",
+              "id": "q6",
               "options": [
                 "Réparation et dialogue hors procès seul",
                 "Peine de mort systématique",
                 "Sans victime",
                 "Hors Afrique du Sud"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complément ou alternative à justice punitive."
+              "question": "Justice restaurative :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Banalité du mal (Arendt) :",
+              "correctAnswers": [0],
+              "explanation": "Concept clé pour comprendre Eichmann et modernité.",
+              "id": "q7",
               "options": [
                 "Responsabilité dans bureaucratie criminelle",
                 "Absence de culpabilité",
                 "Sans procès",
                 "Mythe seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concept clé pour comprendre Eichmann et modernité."
+              "question": "Banalité du mal (Arendt) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Mémoire numérique des procès :",
+              "correctAnswers": [0],
+              "explanation": "Nouveaux accès aux sources judiciaires.",
+              "id": "q8",
               "options": [
                 "Bases en ligne, vidéos de audiences",
                 "Fin archives papier",
                 "Sans public",
                 "Hors TPIY"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nouveaux accès aux sources judiciaires."
+              "question": "Mémoire numérique des procès :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Compétence bac possible :",
+              "correctAnswers": [0],
+              "explanation": "Sujets combinent concepts et études de cas.",
+              "id": "q9",
               "options": [
                 "Dissertation justice transitionnelle / mémoire",
                 "Sans problématique",
                 "Carte seule",
                 "Hors terminale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sujets combinent concepts et études de cas."
+              "question": "Compétence bac possible :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Limite de la justice pénale :",
+              "correctAnswers": [0],
+              "explanation": "D'où rôle mémorial et commissions vérité.",
+              "id": "q10",
               "options": [
                 "Ne restaure pas tous les morts ni toute vérité",
                 "Résout toute mémoire",
                 "Remplace historiens",
                 "Sans victimes"
               ],
-              "correctAnswers": [0],
-              "explanation": "D'où rôle mémorial et commissions vérité."
+              "question": "Limite de la justice pénale :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse justice et mémoire"
         }
-      ]
+      ],
+      "title": "Justice et mémoire"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Patrimoines",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "UNESCO et patrimoine mondial",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Patrimoine mondial UNESCO :",
+              "correctAnswers": [0, 1],
+              "explanation": "Convention de 1972 : identification, protection et valorisation partagées.",
+              "id": "q1",
               "options": [
                 "Liste de biens culturels et naturels exceptionnels",
                 "Outil de coopération internationale",
                 "Liste fermée depuis 1972",
                 "Réservé au seul patrimoine immobilier"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Convention de 1972 : identification, protection et valorisation partagées."
+              "question": "Patrimoine mondial UNESCO :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Convention du patrimoine mondial date de :",
-              "options": ["1972", "1945", "1998", "1919"],
               "correctAnswers": [0],
-              "explanation": "Texte fondateur adopté par l'UNESCO."
+              "explanation": "Texte fondateur adopté par l'UNESCO.",
+              "id": "q2",
+              "options": ["1972", "1945", "1998", "1919"],
+              "question": "Convention du patrimoine mondial date de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Critères d'inscription UNESCO incluent :",
+              "correctAnswers": [0],
+              "explanation": "VUE et plan de gestion requis.",
+              "id": "q3",
               "options": [
                 "Valeur universelle exceptionnelle",
                 "Intérêt uniquement local sans universalité",
                 "Absence de protection étatique",
                 "Interdiction de visite"
               ],
-              "correctAnswers": [0],
-              "explanation": "VUE et plan de gestion requis."
+              "question": "Critères d'inscription UNESCO incluent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine culturel immatériel (2003) :",
+              "correctAnswers": [0],
+              "explanation": "Convention distincte pour traditions orales, rites, artisanat.",
+              "id": "q4",
               "options": [
                 "Traditions, savoir-faire, pratiques vivantes",
                 "Seulement monuments en pierre",
                 "Sans UNESCO",
                 "Hors mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention distincte pour traditions orales, rites, artisanat."
+              "question": "Patrimoine culturel immatériel (2003) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Centre du patrimoine mondial siège à :",
+              "correctAnswers": [0],
+              "explanation": "Secrétariat au sein de l'UNESCO.",
+              "id": "q5",
               "options": [
                 "Paris (UNESCO)",
                 "Genève seule",
                 "La Haye",
                 "New York"
               ],
-              "correctAnswers": [0],
-              "explanation": "Secrétariat au sein de l'UNESCO."
+              "question": "Centre du patrimoine mondial siège à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Liste du patrimoine en péril :",
+              "correctAnswers": [0],
+              "explanation": "Mécanisme d'alerte et de soutien international.",
+              "id": "q6",
               "options": [
                 "Sites menacés nécessitant aide",
                 "Liste de honte sans action",
                 "Tous les sites français",
                 "Sans critères"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mécanisme d'alerte et de soutien international."
+              "question": "Liste du patrimoine en péril :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Mont-Saint-Michel :",
+              "correctAnswers": [0],
+              "explanation": "Exemple français emblématique.",
+              "id": "q7",
               "options": [
                 "Bien inscrit patrimoine mondial",
                 "Sans protection",
                 "Hors France",
                 "Naturel seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple français emblématique."
+              "question": "Mont-Saint-Michel :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Géopolitique de l'inscription :",
+              "correctAnswers": [0],
+              "explanation": "États rivalisent pour reconnaissance internationale.",
+              "id": "q8",
               "options": [
                 "Enjeu soft power et tourisme",
                 "Sans conflit",
                 "Hors États",
                 "Neutre toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "États rivalisent pour reconnaissance internationale."
+              "question": "Géopolitique de l'inscription :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine mixte :",
+              "correctAnswers": [0],
+              "explanation": "Certains sites cumulent valeurs culturelle et naturelle.",
+              "id": "q9",
               "options": [
                 "Culturel et naturel réunis",
                 "Sans définition",
                 "Interdit",
                 "Hors UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certains sites cumulent valeurs culturelle et naturelle."
+              "question": "Patrimoine mixte :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Buffer zone autour d'un site :",
+              "correctAnswers": [0],
+              "explanation": "Contrôle urbanisme et activités adjacentes.",
+              "id": "q10",
               "options": [
                 "Périmètre de protection élargi",
                 "Zone commerciale",
                 "Sans réglementation",
                 "Hors plan gestion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrôle urbanisme et activités adjacentes."
+              "question": "Buffer zone autour d'un site :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "UNESCO et patrimoine mondial"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Patrimoine et mémoire",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Sites de mémoire comme patrimoine :",
+              "correctAnswers": [0, 1],
+              "explanation": "Conservation matérielle sert mémoire des conflits.",
+              "id": "q1",
               "options": [
                 "Auschwitz inscrit UNESCO",
                 "Champs de bataille protégés",
                 "Effacent le passé",
                 "Interdisent pédagogie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Conservation matérielle sert mémoire des conflits."
+              "question": "Sites de mémoire comme patrimoine :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Auschwitz-Birkenau (inscription UNESCO) :",
+              "correctAnswers": [0],
+              "explanation": "1979 : reconnaissance universalité et devoir transmission.",
+              "id": "q2",
               "options": [
                 "Camp nazi devenu patrimoine mondial",
                 "Fort Vauban",
                 "Site préhistorique",
                 "Sans visiteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "1979 : reconnaissance universalité et devoir transmission."
+              "question": "Auschwitz-Birkenau (inscription UNESCO) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Verdun et patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Paysage de bataille et monuments classés ou protégés.",
+              "id": "q3",
               "options": [
                 "Ossuaire et tranchées mémorielles",
                 "Hors tourisme",
                 "Sans commémoration",
                 "Naturel seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paysage de bataille et monuments classés ou protégés."
+              "question": "Verdun et patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Mémorial vs patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Articulation commémoration et conservation.",
+              "id": "q4",
               "options": [
                 "Mémorial peut être classé patrimoine",
                 "Opposition totale",
                 "Sans loi",
                 "Hors HGGSP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Articulation commémoration et conservation."
+              "question": "Mémorial vs patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Mur de Berlin fragments :",
+              "correctAnswers": [0],
+              "explanation": "Conservation morceaux comme témoignages.",
+              "id": "q5",
               "options": [
                 "Patrimoine mémoriel dispersé",
                 "Détruits tous",
                 "Sans musée",
                 "Hors guerre froide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation morceaux comme témoignages."
+              "question": "Mur de Berlin fragments :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Genocide memorial Kigali :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine mémoriel post-génocide.",
+              "id": "q6",
               "options": [
                 "Lieu mémoire et pédagogie",
                 "Sans Rwanda",
                 "Fort colonial",
                 "Hors justice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine mémoriel post-génocide."
+              "question": "Genocide memorial Kigali :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Nécropoles militaires :",
+              "correctAnswers": [0],
+              "explanation": "CWGC, nécropoles nationales : entretien permanent.",
+              "id": "q7",
               "options": [
                 "Patrimoine funéraire et paysager",
                 "Sans entretien",
                 "Hors commémoration",
                 "Commerce seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "CWGC, nécropoles nationales : entretien permanent."
+              "question": "Nécropoles militaires :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Plaques et stèles communales :",
+              "correctAnswers": [0],
+              "explanation": "Inventaires MH parfois incluent monuments aux morts.",
+              "id": "q8",
               "options": [
                 "Patrimoine mémoriel local",
                 "Sans valeur",
                 "Hors patrimoine",
                 "Toujours détruites"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inventaires MH parfois incluent monuments aux morts."
+              "question": "Plaques et stèles communales :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Tourisme sur sites de mémoire :",
+              "correctAnswers": [0],
+              "explanation": "Dark tourism et respect des lieux.",
+              "id": "q9",
               "options": [
                 "Débat éthique et économique",
                 "Interdit UNESCO",
                 "Sans visiteurs",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dark tourism et respect des lieux."
+              "question": "Tourisme sur sites de mémoire :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Oradour-sur-Glane :",
+              "correctAnswers": [0],
+              "explanation": "Décision de ne pas reconstruire : patrimoine mémoriel unique.",
+              "id": "q10",
               "options": [
                 "Ruine conservée comme mémorial",
                 "Reconstruite identique",
                 "Sans massacre",
                 "Hors France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Décision de ne pas reconstruire : patrimoine mémoriel unique."
+              "question": "Oradour-sur-Glane :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Patrimoine et mémoire"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Patrimoine français",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Patrimoine en France :",
+              "correctAnswers": [0, 1],
+              "explanation": "MH depuis 1913 ; divers outils de protection.",
+              "id": "q1",
               "options": [
                 "Monuments historiques (MH)",
                 "Sites UNESCO et espaces protégés",
                 "Sans législation",
                 "Uniquement Paris"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "MH depuis 1913 ; divers outils de protection."
+              "question": "Patrimoine en France :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Loi sur les monuments historiques (1913) :",
+              "correctAnswers": [0],
+              "explanation": "Classés et inscrits sous tutelle État.",
+              "id": "q2",
               "options": [
                 "Cadre protection biens culturels",
                 "Crée UNESCO",
                 "Abolit églises",
                 "Hors État"
               ],
-              "correctAnswers": [0],
-              "explanation": "Classés et inscrits sous tutelle État."
+              "question": "Loi sur les monuments historiques (1913) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Architecte des Bâtiments de France :",
+              "correctAnswers": [0],
+              "explanation": "ABF dans périmètres de protection.",
+              "id": "q3",
               "options": [
                 "Contrôle travaux près monuments",
                 "Sans rôle",
                 "Crée CPI",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "ABF dans périmètres de protection."
+              "question": "Architecte des Bâtiments de France :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Journées européennes du patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "1984 France, généralisées UE : démocratisation accès.",
+              "id": "q4",
               "options": [
                 "Ouverture sites en septembre",
                 "11 novembre",
                 "Sans public",
                 "Hors Europe"
               ],
-              "correctAnswers": [0],
-              "explanation": "1984 France, généralisées UE : démocratisation accès."
+              "question": "Journées européennes du patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "LVMH et restauration Notre-Dame :",
+              "correctAnswers": [0],
+              "explanation": "Financement mixte public-privé controversé.",
+              "id": "q5",
               "options": [
                 "Mécénat privé patrimoine",
                 "Sans débat",
                 "Hors incendie 2019",
                 "Nationalisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Financement mixte public-privé controversé."
+              "question": "LVMH et restauration Notre-Dame :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Centre des monuments nationaux :",
+              "correctAnswers": [0],
+              "explanation": "Versailles, Mont-Saint-Michel, etc.",
+              "id": "q6",
               "options": [
                 "Gère sites ouverts au public",
                 "Tribunal pénal",
                 "Sans châteaux",
                 "Hors France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Versailles, Mont-Saint-Michel, etc."
+              "question": "Centre des monuments nationaux :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Parcs nationaux :",
+              "correctAnswers": [0],
+              "explanation": "Protection paysages et espèces.",
+              "id": "q7",
               "options": [
                 "Patrimoine naturel protégé",
                 "Sans biodiversité",
                 "Hors patrimoine",
                 "Urbanisation libre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protection paysages et espèces."
+              "question": "Parcs nationaux :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "ZPPAUP / AVAP :",
+              "correctAnswers": [0],
+              "explanation": "Règles architecturales locales.",
+              "id": "q8",
               "options": [
                 "Protection urbanisme patrimonial",
                 "Sans plan",
                 "Crée UNESCO",
                 "Hors ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règles architecturales locales."
+              "question": "ZPPAUP / AVAP :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine industriel :",
+              "correctAnswers": [0],
+              "explanation": "Friches et musées de la mine, etc.",
+              "id": "q9",
               "options": [
                 "Usines, mines reconverties",
                 "Ignoré",
                 "Sans mémoire ouvrière",
                 "Hors terminale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Friches et musées de la mine, etc."
+              "question": "Patrimoine industriel :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "DRAC :",
+              "correctAnswers": [0],
+              "explanation": "Pilotage politique patrimoniale régionale.",
+              "id": "q10",
               "options": [
                 "Direction régionale culture/patrimoine",
                 "Organisme militaire",
                 "Sans restauration",
                 "Hors État"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pilotage politique patrimoniale régionale."
+              "question": "DRAC :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Patrimoine français"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Restitutions et débats",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Restitution patrimoine colonial :",
+              "correctAnswers": [0, 1],
+              "explanation": "Rapport Sarr-Savoy (2018) relance question spoliations.",
+              "id": "q1",
               "options": [
                 "Retour œuvres à pays d'origine",
                 "Débat musée du quai Branly",
                 "Unanimité sans polémique",
                 "Sans loi"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Rapport Sarr-Savoy (2018) relance question spoliations."
+              "question": "Restitution patrimoine colonial :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Rapport Sarr-Savoy :",
+              "correctAnswers": [0],
+              "explanation": "Propose cadre pour biens pris en colonisation.",
+              "id": "q2",
               "options": [
                 "Recommande restitutions Afrique",
                 "Crée CPI",
                 "Abolit musées",
                 "Sans France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Propose cadre pour biens pris en colonisation."
+              "question": "Rapport Sarr-Savoy :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Obélisque de Louxor :",
+              "correctAnswers": [0],
+              "explanation": "Cadeau ottoman XIXe ; modèle de rétention.",
+              "id": "q3",
               "options": [
                 "Symbole débat patrimoine transnational",
                 "Restitué en 2020",
                 "Sans histoire coloniale",
                 "Hors Paris"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadeau ottoman XIXe ; modèle de rétention."
+              "question": "Obélisque de Louxor :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Benin et restitutions (2021) :",
+              "correctAnswers": [0],
+              "explanation": "Exemple concret de politique de restitution.",
+              "id": "q4",
               "options": [
                 "Retour de statues royales",
                 "Sans accord",
                 "Tous musées fermés",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple concret de politique de restitution."
+              "question": "Benin et restitutions (2021) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Provenance des objets au musée :",
+              "correctAnswers": [0],
+              "explanation": "Transparence face aux demandes restitution.",
+              "id": "q5",
               "options": [
                 "Fiche obligatoire origine",
                 "Sans trace",
                 "Interdit recherche",
                 "Hors éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transparence face aux demandes restitution."
+              "question": "Provenance des objets au musée :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Partage vs restitution totale :",
+              "correctAnswers": [0],
+              "explanation": "Musées occidentaux proposent parfois prêts.",
+              "id": "q6",
               "options": [
                 "Débat copie, prêt long terme",
                 "Sans alternative",
                 "Toujours destruction",
                 "Hors droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Musées occidentaux proposent parfois prêts."
+              "question": "Partage vs restitution totale :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Spoliation nazie et restitution :",
+              "correctAnswers": [0],
+              "explanation": "Lien justice mémorielle et patrimoine.",
+              "id": "q7",
               "options": [
                 "Commission Mattéoli, recherche provenance",
                 "Sans suite",
                 "Hors Shoah",
                 "Interdit vente"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien justice mémorielle et patrimoine."
+              "question": "Spoliation nazie et restitution :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Elgin marbles :",
+              "correctAnswers": [0],
+              "explanation": "Débat emblématique patrimoine déplacé.",
+              "id": "q8",
               "options": [
                 "Conflit Grèce-Royaume-Uni",
                 "Sans Parthenon",
                 "Restitués 1800",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat emblématique patrimoine déplacé."
+              "question": "Elgin marbles :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "UNESCO et restitution :",
+              "correctAnswers": [0],
+              "explanation": "Cadre soft ; souveraineté musées nationaux.",
+              "id": "q9",
               "options": [
                 "Recommandations éthiques",
                 "Peut saisir tribunaux nationaux",
                 "Sans rôle",
                 "Crée CPI"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre soft ; souveraineté musées nationaux."
+              "question": "UNESCO et restitution :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine et réparation mémorielle :",
+              "correctAnswers": [0],
+              "explanation": "Objet rendu = reconnaissance spoliation passée.",
+              "id": "q10",
               "options": [
                 "Restitution comme acte symbolique",
                 "Sans lien mémoire",
                 "Remplace procès",
                 "Interdit diaspora"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objet rendu = reconnaissance spoliation passée."
+              "question": "Patrimoine et réparation mémorielle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Restitutions et débats"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Destruction et conflits",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Destruction patrimoine en conflit :",
+              "correctAnswers": [0, 1],
+              "explanation": "DAESH et autres : stratégie effacement identitaire.",
+              "id": "q1",
               "options": [
                 "Palmyre, mosquées Timbuktu",
                 "Crime de guerre possible",
                 "Sans mémoire",
                 "Encouragée par UNESCO"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "DAESH et autres : stratégie effacement identitaire."
+              "question": "Destruction patrimoine en conflit :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Palmyre (Syrie) :",
+              "correctAnswers": [0],
+              "explanation": "2015-2017 : dynamitage partiel, débat reconstruction.",
+              "id": "q2",
               "options": [
                 "Site antique endommagé par conflit",
                 "Sans valeur",
                 "Inscrit après destruction",
                 "Hors UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "2015-2017 : dynamitage partiel, débat reconstruction."
+              "question": "Palmyre (Syrie) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Convention Hague 1954 :",
+              "correctAnswers": [0],
+              "explanation": "Obligation respecter patrimoine culturel armé.",
+              "id": "q3",
               "options": [
                 "Protège biens culturels en guerre",
                 "Statut Rome",
                 "Charte Munich",
                 "Traité Rome UE"
               ],
-              "correctAnswers": [0],
-              "explanation": "Obligation respecter patrimoine culturel armé."
+              "question": "Convention Hague 1954 :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Blue Shield :",
+              "correctAnswers": [0],
+              "explanation": "Emblème protection, réseau international.",
+              "id": "q4",
               "options": [
                 "Organisation protection patrimoine en crise",
                 "Parti politique",
                 "Sans ONG",
                 "Hors conflit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Emblème protection, réseau international."
+              "question": "Blue Shield :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Reconstruction post-conflit :",
+              "correctAnswers": [0],
+              "explanation": "Mostar, Beyrouth : choix architecturaux politiques.",
+              "id": "q5",
               "options": [
                 "Enjeu identité et tourisme",
                 "Toujours interdite",
                 "Sans UNESCO",
                 "Identique copie sans débat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mostar, Beyrouth : choix architecturaux politiques."
+              "question": "Reconstruction post-conflit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Bamiyan bouddhas :",
+              "correctAnswers": [0],
+              "explanation": "Symbole destruction idéologique patrimoine.",
+              "id": "q6",
               "options": [
                 "Détruits par Taliban 2001",
                 "Restaurés intégralement",
                 "Sans patrimoine",
                 "Hors Afghanistan"
               ],
-              "correctAnswers": [0],
-              "explanation": "Symbole destruction idéologique patrimoine."
+              "question": "Bamiyan bouddhas :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "ICC et Al Mahdi (Mali) :",
+              "correctAnswers": [0],
+              "explanation": "Première condamnation CPI pour attaques patrimoine.",
+              "id": "q7",
               "options": [
                 "Condamnation destruction mosquées Timbuktu",
                 "Procès Nuremberg",
                 "Sans CPI",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Première condamnation CPI pour attaques patrimoine."
+              "question": "ICC et Al Mahdi (Mali) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Iconoclasme contemporain :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine cible dans guerres identitaires.",
+              "id": "q8",
               "options": [
                 "Destruction symboles adverses",
                 "Sans politique",
                 "Médiéval seul",
                 "Hors mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine cible dans guerres identitaires."
+              "question": "Iconoclasme contemporain :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Documentation 3D du patrimoine détruit :",
+              "correctAnswers": [0],
+              "explanation": "Scan Palmyre, etc.",
+              "id": "q9",
               "options": [
                 "Mémoire numérique de biens perdus",
                 "Remplace toujours original",
                 "Sans intérêt",
                 "Interdit UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "Scan Palmyre, etc."
+              "question": "Documentation 3D du patrimoine détruit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine et paix :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine partagé comme levier coexistence.",
+              "id": "q10",
               "options": [
                 "Reconstruction peut accompagner réconciliation",
                 "Sans lien",
                 "Toujours efface mémoire",
                 "Interdit ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine partagé comme levier coexistence."
+              "question": "Patrimoine et paix :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Destruction et conflits"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Patrimoine immatériel",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Patrimoine culturel immatériel :",
+              "correctAnswers": [0, 1],
+              "explanation": "Savoir-faire vivants vs monuments figés.",
+              "id": "q1",
               "options": [
                 "Gastronomie, danses, rites",
                 "Liste UNESCO depuis 2003",
                 "Uniquement bâtiments",
                 "Sans transmission"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Savoir-faire vivants vs monuments figés."
+              "question": "Patrimoine culturel immatériel :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Exemple PCI français :",
+              "correctAnswers": [0],
+              "explanation": "2010 : repas gastronomique français.",
+              "id": "q2",
               "options": [
                 "Gastronomie française inscrite",
                 "Tour Eiffel seule",
                 "Sans candidature",
                 "Hors UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "2010 : repas gastronomique français."
+              "question": "Exemple PCI français :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Safeguarding vs freezing :",
+              "correctAnswers": [0],
+              "explanation": "Communautés porteuses au centre.",
+              "id": "q3",
               "options": [
                 "PCI vise transmission dynamique",
                 "Museification morte obligatoire",
                 "Interdit évolution",
                 "Sans communautés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communautés porteuses au centre."
+              "question": "Safeguarding vs freezing :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "PCI et globalisation :",
+              "correctAnswers": [0],
+              "explanation": "McDonald's vs cuisine locale : débat patrimoine.",
+              "id": "q4",
               "options": [
                 "Tension homogénéisation / préservation",
                 "Sans impact",
                 "Tue traditions",
                 "Hors géographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "McDonald's vs cuisine locale : débat patrimoine."
+              "question": "PCI et globalisation :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Langues menacées :",
+              "correctAnswers": [0],
+              "explanation": "Disparition langues = perte patrimoniale.",
+              "id": "q5",
               "options": [
                 "Patrimoine immatériel enjeu",
                 "Sans UNESCO",
                 "Toutes officielles ONU",
                 "Hors mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Disparition langues = perte patrimoniale."
+              "question": "Langues menacées :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Artisanat traditionnel :",
+              "correctAnswers": [0],
+              "explanation": "Savoir-faire transmis = patrimoine vivant.",
+              "id": "q6",
               "options": [
                 "Peut être inscrit PCI",
                 "Sans savoir-faire",
                 "Interdit export",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Savoir-faire transmis = patrimoine vivant."
+              "question": "Artisanat traditionnel :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Festival ou carnaval inscrit :",
+              "correctAnswers": [0],
+              "explanation": "Ex. carnaval de Binche (Belgique).",
+              "id": "q7",
               "options": [
                 "Pratique collective reconnue",
                 "Sans public",
                 "Monument seul",
                 "Hors culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. carnaval de Binche (Belgique)."
+              "question": "Festival ou carnaval inscrit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "PCI et États :",
+              "correctAnswers": [0],
+              "explanation": "États proposent éléments à inscrire.",
+              "id": "q8",
               "options": [
                 "Dossier candidature national",
                 "Sans sélection",
                 "Automatique",
                 "Hors ministère culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "États proposent éléments à inscrire."
+              "question": "PCI et États :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Musique et patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Gamelan, flamenco, etc.",
+              "id": "q9",
               "options": [
                 "Traditions musicales inscrites",
                 "Sans enregistrement",
                 "Hors immatériel",
                 "Interdit numérique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gamelan, flamenco, etc."
+              "question": "Musique et patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine oral :",
+              "correctAnswers": [0],
+              "explanation": "Mémoire collective non monumentale.",
+              "id": "q10",
               "options": [
                 "Contes, épopées transmis",
                 "Sans archive",
                 "Remplace écriture",
                 "Hors HGGSP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoire collective non monumentale."
+              "question": "Patrimoine oral :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Patrimoine immatériel"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Économie et tourisme",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Tourisme patrimonial :",
+              "correctAnswers": [0, 1],
+              "explanation": "Venise, Dubrovnik : surtourisme et préservation.",
+              "id": "q1",
               "options": [
                 "Flux économiques majeurs",
                 "Risque surconsommation sites",
                 "Sans emploi",
                 "Interdit UNESCO"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Venise, Dubrovnik : surtourisme et préservation."
+              "question": "Tourisme patrimonial :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Surtourisme :",
+              "correctAnswers": [0],
+              "explanation": "Quotas Venise, débats accès Mont-Saint-Michel.",
+              "id": "q2",
               "options": [
                 "Dégradation sites et qualité vie",
                 "Sans critique",
                 "Encouragé par UNESCO",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quotas Venise, débats accès Mont-Saint-Michel."
+              "question": "Surtourisme :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Industrie du patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Soft power et revenus locaux.",
+              "id": "q3",
               "options": [
                 "Musées, guides, billetterie",
                 "Sans chiffre",
                 "Gratuit partout",
                 "Hors économie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soft power et revenus locaux."
+              "question": "Industrie du patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "UNESCO et développement local :",
+              "correctAnswers": [0],
+              "explanation": "Label attire investissements et visiteurs.",
+              "id": "q4",
               "options": [
                 "Inscription peut booster région",
                 "Sans effet",
                 "Ferme sites",
                 "Interdit visite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Label attire investissements et visiteurs."
+              "question": "UNESCO et développement local :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine numérique :",
+              "correctAnswers": [0],
+              "explanation": "Démocratisation et préservation.",
+              "id": "q5",
               "options": [
                 "Visites virtuelles, bases 3D",
                 "Remplace toujours site",
                 "Sans accès",
                 "Hors économie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Démocratisation et préservation."
+              "question": "Patrimoine numérique :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Géopolitique tourisme culturel :",
+              "correctAnswers": [0],
+              "explanation": "États investissent marketing patrimonial.",
+              "id": "q6",
               "options": [
                 "Rivalité destinations",
                 "Sans conflit",
                 "Monopole France",
                 "Hors HGGSP"
               ],
-              "correctAnswers": [0],
-              "explanation": "États investissent marketing patrimonial."
+              "question": "Géopolitique tourisme culturel :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Billetterie monuments :",
+              "correctAnswers": [0],
+              "explanation": "Équilibre accès public et ressources.",
+              "id": "q7",
               "options": [
                 "Financement entretien",
                 "Sans tarif",
                 "Interdit étudiants",
                 "Hors CMN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Équilibre accès public et ressources."
+              "question": "Billetterie monuments :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine et emploi :",
+              "correctAnswers": [0],
+              "explanation": "Filière économique locale.",
+              "id": "q8",
               "options": [
                 "Restaurateurs, conservateurs, guides",
                 "Sans métier",
                 "Automatisé totalement",
                 "Hors territoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Filière économique locale."
+              "question": "Patrimoine et emploi :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Classement green tourism :",
+              "correctAnswers": [0],
+              "explanation": "Articuler fréquentation et environnement.",
+              "id": "q9",
               "options": [
                 "Tourisme durable patrimoine",
                 "Sans écologie",
                 "Contre UNESCO",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Articuler fréquentation et environnement."
+              "question": "Classement green tourism :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Fake heritage :",
+              "correctAnswers": [0],
+              "explanation": "Copies monuments : attraction vs authenticité.",
+              "id": "q10",
               "options": [
                 "Reconstructions sans authenticité",
                 "Sans débat",
                 "Toujours interdit",
                 "Hors Chine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Copies monuments : attraction vs authenticité."
+              "question": "Fake heritage :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Économie et tourisme"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Patrimoine européen",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Patrimoine européen :",
+              "correctAnswers": [0, 1],
+              "explanation": "JEP, label patrimoine européen, fonds INTERREG.",
+              "id": "q1",
               "options": [
                 "Labels UE et coopération transfrontière",
                 "Sites UNESCO multiples",
                 "Sans politique",
                 "Uniquement Bruxelles"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "JEP, label patrimoine européen, fonds INTERREG."
+              "question": "Patrimoine européen :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Label patrimoine européen (UE) :",
+              "correctAnswers": [0],
+              "explanation": "Complément au patrimoine mondial.",
+              "id": "q2",
               "options": [
                 "Valorise sites symboliques continent",
                 "Remplace UNESCO",
                 "Sans sélection",
                 "Hors histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complément au patrimoine mondial."
+              "question": "Label patrimoine européen (UE) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Route romaine du Rhin :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine linéaire partagé.",
+              "id": "q3",
               "options": [
                 "Itinéraire patrimonial transnational",
                 "Sans archéologie",
                 "Hors Europe",
                 "Guerre seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine linéaire partagé."
+              "question": "Route romaine du Rhin :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Aachen et Charlemagne :",
+              "correctAnswers": [0],
+              "explanation": "Figure fédératrice mémoire continent.",
+              "id": "q4",
               "options": [
                 "Patrimoine mémoire européenne médiévale",
                 "Sans cathédrale",
                 "Hors UE",
                 "Post 2000 seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure fédératrice mémoire continent."
+              "question": "Aachen et Charlemagne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Berlin patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Capitale mémorielle et patrimoniale.",
+              "id": "q5",
               "options": [
                 "Mur, Reichstag, mémoires superposées",
                 "Sans division",
                 "Hors guerre froide",
                 "Naturel seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Capitale mémorielle et patrimoniale."
+              "question": "Berlin patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Strasbourg :",
+              "correctAnswers": [0],
+              "explanation": "Traité Élysée et quartier européen.",
+              "id": "q6",
               "options": [
                 "Patrimoine franco-allemand et institutions UE",
                 "Sans cathédrale",
                 "Hors reconciliation",
                 "Fort seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traité Élysée et quartier européen."
+              "question": "Strasbourg :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Fonds européens restauration :",
+              "correctAnswers": [0],
+              "explanation": "Cofinancement projets transfrontaliers.",
+              "id": "q7",
               "options": [
                 "INTERREG, programmes culture",
                 "Sans subvention",
                 "CPI finance",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cofinancement projets transfrontaliers."
+              "question": "Fonds européens restauration :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Acquis communautaire culture :",
+              "correctAnswers": [0],
+              "explanation": "UE coordonne sans remplacer États.",
+              "id": "q8",
               "options": [
                 "Compétence partagée culture UE",
                 "Totale fédérale",
                 "Absente",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "UE coordonne sans remplacer États."
+              "question": "Acquis communautaire culture :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Mostar pont :",
+              "correctAnswers": [0],
+              "explanation": "Stari Most inscrit, détruit puis reconstruit.",
+              "id": "q9",
               "options": [
                 "Reconstruction symbole coexistence",
                 "Jamais rebâti",
                 "Sans UNESCO",
                 "Hors Balkans"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stari Most inscrit, détruit puis reconstruit."
+              "question": "Mostar pont :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine industriel européen :",
+              "correctAnswers": [0],
+              "explanation": "ERIH et réseaux thématiques.",
+              "id": "q10",
               "options": [
                 "Route sites usines et mines",
                 "Sans mémoire",
                 "Hors terminale",
                 "Uniquement UK"
               ],
-              "correctAnswers": [0],
-              "explanation": "ERIH et réseaux thématiques."
+              "question": "Patrimoine industriel européen :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Patrimoine européen"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Enjeux contemporains",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Patrimoine face changement climatique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Montée eaux, incendies : nouveaux risques.",
+              "id": "q1",
               "options": [
                 "Sites côtiers menacés",
                 "Adaptation plan gestion UNESCO",
                 "Sans impact",
                 "Interdit inscription"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Montée eaux, incendies : nouveaux risques."
+              "question": "Patrimoine face changement climatique :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Incendie Notre-Dame 2019 :",
+              "correctAnswers": [0],
+              "explanation": "Mobilisation internationale reconstruction.",
+              "id": "q2",
               "options": [
                 "Choc patrimonial mondial",
                 "Sans restauration",
                 "Hors patrimoine",
                 "Destruction totale définitive"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mobilisation internationale reconstruction."
+              "question": "Incendie Notre-Dame 2019 :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine et laïcité :",
+              "correctAnswers": [0],
+              "explanation": "Biens cultuels au titre patrimoine laïque.",
+              "id": "q3",
               "options": [
                 "Gestion églises classées MH",
                 "Sans débat",
                 "Toutes démolies",
                 "Hors France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Biens cultuels au titre patrimoine laïque."
+              "question": "Patrimoine et laïcité :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Gentrification et patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Conservation peut exclure populations modestes.",
+              "id": "q4",
               "options": [
                 "Quartiers historiques plus chers",
                 "Sans sociologie",
                 "Toujours inclusif",
                 "Hors ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation peut exclure populations modestes."
+              "question": "Gentrification et patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine numérique natif :",
+              "correctAnswers": [0],
+              "explanation": "Extension notion de patrimoine.",
+              "id": "q5",
               "options": [
                 "Jeux, logiciels patrimoine émergent",
                 "Sans UNESCO",
                 "Interdit",
                 "Hors mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Extension notion de patrimoine."
+              "question": "Patrimoine numérique natif :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Statues coloniales :",
+              "correctAnswers": [0],
+              "explanation": "Mémoire coloniale dans espace public.",
+              "id": "q6",
               "options": [
                 "Débat retrait ou contextualisation",
                 "Unanimité conservation",
                 "Sans politique",
                 "Hors patrimoine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoire coloniale dans espace public."
+              "question": "Statues coloniales :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Biodiversité et patrimoine naturel :",
+              "correctAnswers": [0],
+              "explanation": "Sites naturels patrimoine mondial.",
+              "id": "q7",
               "options": [
                 "Parcs UNESCO protègent écosystèmes",
                 "Sans lien",
                 "Urbanisation libre",
                 "Hors Galapagos"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sites naturels patrimoine mondial."
+              "question": "Biodiversité et patrimoine naturel :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Participation citoyenne patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Sociétés locales d'émulation, etc.",
+              "id": "q8",
               "options": [
                 "Associations, bénévolat restauration",
                 "Sans société civile",
                 "Interdit public",
                 "Hors JEP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sociétés locales d'émulation, etc."
+              "question": "Participation citoyenne patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine carcéral :",
+              "correctAnswers": [0],
+              "explanation": "Mémoire justice et architecture.",
+              "id": "q9",
               "options": [
                 "Anciennes prisons reconverties",
                 "Sans mémoire",
                 "Toujours actives",
                 "Hors HGGSP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoire justice et architecture."
+              "question": "Patrimoine carcéral :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Charte de Venise (1964) :",
+              "correctAnswers": [0],
+              "explanation": "Référence internationale restauration.",
+              "id": "q10",
               "options": [
                 "Principes conservation authentique",
                 "Statut Rome",
                 "Loi Taubira",
                 "Hors restauration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Référence internationale restauration."
+              "question": "Charte de Venise (1964) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Enjeux contemporains"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse patrimoines",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Étudier patrimoines en HGGSP terminale :",
+              "correctAnswers": [0, 1],
+              "explanation": "Patrimoine = objet de pouvoir, identité et droit.",
+              "id": "q1",
               "options": [
                 "Relier mémoire, géopolitique et conservation",
                 "Analyser qui hérite et qui décide",
                 "Ignorer restitutions",
                 "Réduire aux dates UNESCO"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Patrimoine = objet de pouvoir, identité et droit."
+              "question": "Étudier patrimoines en HGGSP terminale :",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine commun vs patrimoine disputé :",
+              "correctAnswers": [0],
+              "explanation": "Biens revendiqués par plusieurs acteurs.",
+              "id": "q2",
               "options": [
                 "Jerusalem, Elgin marbles",
                 "Sans conflit",
                 "Toujours partagé",
                 "Hors géopolitique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Biens revendiqués par plusieurs acteurs."
+              "question": "Patrimoine commun vs patrimoine disputé :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Inventaire général (Inventaire MH) :",
+              "correctAnswers": [0],
+              "explanation": "Base scientifique protection.",
+              "id": "q3",
               "options": [
                 "Recense patrimoine français",
                 "Crée CPI",
                 "Sans photo",
                 "Hors régions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base scientifique protection."
+              "question": "Inventaire général (Inventaire MH) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine et identité nationale :",
+              "correctAnswers": [0],
+              "explanation": "Mont-Saint-Michel, Marianne, sites fondateurs.",
+              "id": "q4",
               "options": [
                 "Symboles construisent appartenance",
                 "Sans politique",
                 "Neutre toujours",
                 "Hors école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mont-Saint-Michel, Marianne, sites fondateurs."
+              "question": "Patrimoine et identité nationale :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Musée comme patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Louvre, quai Branly : enjeux exposition.",
+              "id": "q5",
               "options": [
                 "Bâtiment et collections",
                 "Sans public",
                 "Tribunal",
                 "Hors mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Louvre, quai Branly : enjeux exposition."
+              "question": "Musée comme patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Droit du patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Contrôle sortie territoire biens culturels.",
+              "id": "q6",
               "options": [
                 "Code patrimoine, exportations",
                 "Sans régulation",
                 "Libre vente totale",
                 "Hors spoliation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrôle sortie territoire biens culturels."
+              "question": "Droit du patrimoine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine mondial vs local :",
+              "correctAnswers": [0],
+              "explanation": "Qui décide valeur : ONU, État, communauté ?",
+              "id": "q7",
               "options": [
                 "Tension universalité / ancrage",
                 "Identiques",
                 "Sans commune",
                 "Hors UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qui décide valeur : ONU, État, communauté ?"
+              "question": "Patrimoine mondial vs local :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Lien chapitre justice-mémoire :",
+              "correctAnswers": [0],
+              "explanation": "Thématique terminale unit patrimoine et justice.",
+              "id": "q8",
               "options": [
                 "Sites crimes = patrimoine mémoriel",
                 "Sans lien",
                 "Patrimoine ignore conflits",
                 "Hors Auschwitz"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thématique terminale unit patrimoine et justice."
+              "question": "Lien chapitre justice-mémoire :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Compétence terminale :",
+              "correctAnswers": [0],
+              "explanation": "Dissertation et études de cas attendues.",
+              "id": "q9",
               "options": [
                 "Argumenter enjeux patrimoniaux géopolitiques",
                 "Réciter listes",
                 "Sans carte",
                 "Hors restitution"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dissertation et études de cas attendues."
+              "question": "Compétence terminale :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Patrimoine demain :",
+              "correctAnswers": [0],
+              "explanation": "Mutations contemporaines du patrimoine global.",
+              "id": "q10",
               "options": [
                 "Climat, numérique, restitutions",
                 "Figé définitivement",
                 "Sans UNESCO",
                 "Fin tourisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mutations contemporaines du patrimoine global."
+              "question": "Patrimoine demain :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse patrimoines"
         }
-      ]
+      ],
+      "title": "Patrimoines"
     }
-  ]
+  ],
+  "year": "terminale"
 }

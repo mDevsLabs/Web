@@ -36,6 +36,7 @@ import "server-only";
  * email plutôt que par identifiant.
  */
 
+import * as connection from "@/lib/db/queries/connection";
 import {
   listHostEmailsWithUnreadNotifications,
   listUnreadReplicatedSourceIds,
@@ -136,6 +137,102 @@ function vibeLink(row: any): string | null {
   return "/vibe/notifications";
 }
 
+type InsertedNotificationPushItem = {
+  body?: string | null;
+  id?: string;
+  link?: string | null;
+  title?: string;
+  userId?: string;
+};
+
+function dispatchWebPushForInserted(rows: unknown): void {
+  if (!Array.isArray(rows) || rows.length === 0) {
+    return;
+  }
+  const items = rows as InsertedNotificationPushItem[];
+  import("@/lib/notifications/push")
+    .then(async ({ isWebPushConfigured, sendWebPushToUser }) => {
+      if (!isWebPushConfigured()) {
+        return;
+      }
+      await Promise.all(
+        items.slice(0, 20).map((item) =>
+          item.userId && item.title
+            ? sendWebPushToUser({
+                body: item.body ?? null,
+                link: item.link ?? null,
+                title: item.title,
+                userId: item.userId,
+              })
+            : Promise.resolve()
+        )
+      );
+    })
+    .catch(() => undefined);
+}
+
+/**
+ * Exécute la réplication ensembliste Vibe → `Notification` en UNE seule requête
+ * PostgreSQL (`replicate_vibe_notifications_set`), couvrant l'insertion
+ * idempotente ET la propagation de l'état lu.
+ * Retourne `null` si la fonction SQL n'est pas disponible (repli JS).
+ */
+async function tryRunSetBasedReplication(
+  email: string | null,
+  limit: number
+): Promise<{ inserted: number; markedRead: number } | null> {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (!(hasDbUrl && typeof connection.getHttpSql === "function")) {
+    return null;
+  }
+  try {
+    const httpSql = connection.getHttpSql();
+    const rows = (await httpSql.query(
+      "SELECT inserted_count, marked_read_count, inserted_rows FROM replicate_vibe_notifications_set($1::text, $2::int)",
+      [email, limit]
+    )) as Array<{
+      inserted_count?: number | string;
+      inserted_rows?: unknown;
+      marked_read_count?: number | string;
+    }>;
+    const row = rows[0];
+    if (!row || row.inserted_count === undefined) {
+      return null;
+    }
+    const inserted = Number(row.inserted_count ?? 0);
+    const markedRead = Number(row.marked_read_count ?? 0);
+    if (inserted > 0) {
+      dispatchWebPushForInserted(row.inserted_rows);
+    }
+    return { inserted, markedRead };
+  } catch (error) {
+    const code = String(
+      (error as { code?: unknown; cause?: { code?: unknown } })?.code ??
+        (error as { cause?: { code?: unknown } })?.cause?.code ??
+        ""
+    );
+    if (code && code !== "42883" && code !== "42P01") {
+      console.warn(
+        "[notifications] Repli JS pour replicate_vibe_notifications_set:",
+        replicationErrorCause(error)
+      );
+    }
+    return null;
+  }
+}
+
+/**
+ * Réplication globale en 1 requête SQL pour tous les utilisateurs (CRON).
+ * Retourne `null` si la fonction SQL n'existe pas encore.
+ */
+export async function replicateAllVibeNotificationsSet(
+  limit = 5000
+): Promise<{ inserted: number; markedRead: number } | null> {
+  return tryRunSetBasedReplication(null, limit);
+}
+
 /**
  * Réplique les notifications Vibe non lues d'un compte.
  *
@@ -146,12 +243,22 @@ function vibeLink(row: any): string | null {
 export async function replicateVibeNotifications(
   email: string
 ): Promise<number> {
-  const sql = vibeSql();
-  if (!sql) {
-    return 0;
-  }
   const normalized = email.trim().toLowerCase();
   if (!normalized) {
+    return 0;
+  }
+
+  // Chemin rapide 1 aller-retour SQL via la fonction ensembliste PostgreSQL.
+  const setBased = await tryRunSetBasedReplication(
+    normalized,
+    VIBE_REPLICATION_ACCOUNT_LIMIT
+  );
+  if (setBased !== null) {
+    return setBased.inserted;
+  }
+
+  const sql = vibeSql();
+  if (!sql) {
     return 0;
   }
 

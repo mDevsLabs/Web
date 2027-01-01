@@ -14,6 +14,7 @@ import { Bus } from "./bus.js"
 import { Watcher } from "./filesystem/watcher.js"
 import { FSUtil } from "@mdevs/mai-util/fs-util"
 import { Global } from "@mdevs/mai-util/global"
+import { EnvironmentHost } from "./environment/host.js"
 import { Location } from "./location.js"
 import { AbsolutePath } from "./schema.js"
 import { ConfigVariable } from "./config/variable.js"
@@ -26,6 +27,14 @@ import { Connection } from "@mdevs/mai-schema/connection"
 import { WellKnown } from "./wellknown.js"
 import { AppProcess } from "@mdevs/mai-util/process"
 import { ChildProcess } from "effect/process"
+import { ConfigHost } from "#config-host"
+import {
+  type ConfigOrigin,
+  isCanonicalPathWithin,
+  isRemoteExecution,
+  isWorkspaceExplicitlyTrusted,
+  stampConfigOrigin,
+} from "./security/workspace-trust.js"
 
 const decodeOptions = { errors: "all", onExcessProperty: "ignore" } as const
 const decodeInfo = Schema.decodeUnknownOption(Info, decodeOptions)
@@ -145,6 +154,7 @@ export const layer = (options?: Options) =>
     Service,
     Effect.gen(function* () {
       const fs = yield* FSUtil.Service
+      const host = yield* EnvironmentHost.Service
       const location = yield* Location.Service
       const watcher = yield* Watcher.Service
       const bus = yield* Bus.Service
@@ -194,14 +204,35 @@ export const layer = (options?: Options) =>
         })
       })
 
-      const loadFile = Effect.fnUntraced(function* (filepath: string, references: Set<string>) {
+      const loadDocument = Effect.fnUntraced(function* (
+        substitute: Parameters<typeof ConfigVariable.substitute>[0],
+        origin: ConfigOrigin,
+        path?: AbsolutePath,
+      ) {
+        const text = yield* ConfigVariable.substitute(substitute)
+        const source = substitute.type === "path" ? substitute.path : substitute.source
+        const info = yield* parseInfo(text, source)
+        if (!info) return
+        return stampConfigOrigin(new Document({ type: "document", ...(path ? { path } : {}), info }), origin)
+      })
+
+      const loadFile = Effect.fnUntraced(function* (filepath: string, references: Set<string>, origin: ConfigOrigin) {
         const text = yield* fs.readFileStringSafe(filepath)
         if (text === undefined) return
         references.add(filepath)
-        const substituted = yield* ConfigVariable.substitute({ type: "path", path: filepath, text, references })
-        const info = yield* parseInfo(substituted, filepath)
-        if (!info) return
-        return new Document({ type: "document", path: AbsolutePath.make(filepath), info })
+        return yield* loadDocument(
+          {
+            type: "path",
+            path: filepath,
+            text,
+            references,
+            origin,
+            workspaceDir: location.project.directory,
+            homeDir: globalService.home,
+          },
+          origin,
+          AbsolutePath.make(filepath),
+        )
       })
 
       const loadWellknownEntry = Effect.fnUntraced(function* (entry: WellKnown.Entry, references: Set<string>) {
@@ -221,22 +252,29 @@ export const layer = (options?: Options) =>
             ),
           )
         return yield* Effect.forEach(configs, (config) =>
-          ConfigVariable.substitute({
-            type: "virtual",
-            source: entry.origin,
-            dir: entry.origin,
-            text: JSON.stringify(config),
-            env: variables,
-            references,
-          }).pipe(
-            Effect.flatMap((text) => parseInfo(text, entry.origin)),
-            Effect.map((info) =>
-              info
-                ? new ConfigIntegration.WellKnownDocument({
-                    type: "document",
-                    info,
-                    integrationID: entry.integrationID,
-                  })
+          loadDocument(
+            {
+              type: "virtual",
+              source: entry.origin,
+              dir: entry.origin,
+              text: JSON.stringify(config),
+              env: variables,
+              references,
+              origin: "integration",
+              homeDir: globalService.home,
+            },
+            "integration",
+          ).pipe(
+            Effect.map((document) =>
+              document
+                ? stampConfigOrigin(
+                    new ConfigIntegration.WellKnownDocument({
+                      type: "document",
+                      info: document.info,
+                      integrationID: entry.integrationID,
+                    }),
+                    "integration",
+                  )
                 : undefined,
             ),
           ),
@@ -289,89 +327,147 @@ export const layer = (options?: Options) =>
           return []
         }
         references.add(plist)
-        const text = yield* ConfigVariable.substitute({
-          type: "virtual",
-          source: plist,
-          dir: path.dirname(plist),
-          text: ConfigDiscovery.stripPreferenceMetadata(result.value.stdout.toString()),
-          references,
-        })
-        const info = yield* parseInfo(text, plist)
-        return info ? [new Document({ type: "document", path: plist, info })] : []
+        const document = yield* loadDocument(
+          {
+            type: "virtual",
+            source: plist,
+            dir: path.dirname(plist),
+            text: ConfigDiscovery.stripPreferenceMetadata(result.value.stdout.toString()),
+            references,
+            origin: "system",
+            homeDir: globalService.home,
+          },
+          "system",
+          plist,
+        )
+        return document ? [document] : []
       })
 
-      const loadDirectory = Effect.fnUntraced(function* (directory: AbsolutePath, references: Set<string>) {
+      const loadRegistry = Effect.fn("Config.loadRegistry")(function* (references: Set<string>) {
+        const value = yield* Effect.tryPromise({ try: () => ConfigHost.registryConfig(), catch: String }).pipe(
+          Effect.catch((error) =>
+            Effect.logWarning("failed to read managed registry config", {
+              source: ConfigDiscovery.registryKey,
+              error,
+            }).pipe(Effect.as(undefined)),
+          ),
+        )
+        if (value === undefined) return []
+        const document = yield* loadDocument(
+          {
+            type: "virtual",
+            source: ConfigDiscovery.registryKey,
+            dir: ConfigDiscovery.systemDirectory(),
+            text: value,
+            references,
+            origin: "system",
+            homeDir: globalService.home,
+          },
+          "system",
+        )
+        return document ? [document] : []
+      })
+
+      const loadDirectory = Effect.fnUntraced(function* (
+        directory: AbsolutePath,
+        references: Set<string>,
+        origin: ConfigOrigin,
+      ) {
         return [
           ...(yield* Effect.forEach(ConfigDiscovery.names, (file) =>
-            loadFile(path.join(directory, file), references),
+            loadFile(path.join(directory, file), references, origin),
           ).pipe(Effect.map((configs) => configs.filter((config): config is Document => config !== undefined)))),
-          new Directory({ type: "directory", path: directory }),
+          stampConfigOrigin(new Directory({ type: "directory", path: directory }), origin),
         ]
       })
 
       const load = Effect.fn("Config.load")(function* (sources: ConfigDiscovery.Sources) {
         const references = new Set<string>()
-        const direct = yield* Effect.forEach(sources.direct, (filepath) => loadFile(filepath, references)).pipe(
+        const remote = isRemoteExecution({ workspaceID: location.workspaceID })
+        const workspaceTrusted = isWorkspaceExplicitlyTrusted(location.directory, globalService.data, {
+          isRemoteRun: remote,
+          workspaceID: location.workspaceID,
+        })
+        const projectOriginFor = (targetPath: string): ConfigOrigin =>
+          workspaceTrusted && isCanonicalPathWithin(location.directory, targetPath)
+            ? "project_trusted"
+            : "project_untrusted"
+        const direct = yield* Effect.forEach(sources.direct, (filepath) =>
+          loadFile(filepath, references, projectOriginFor(filepath)),
+        ).pipe(
           Effect.orDie,
           Effect.map((entries) => entries.filter((entry): entry is Document => entry !== undefined)),
         )
 
         const explicit = sources.explicit
-          ? yield* loadFile(sources.explicit, references).pipe(
+          ? yield* loadFile(sources.explicit, references, "explicit").pipe(
               Effect.map((config) => (config ? [config] : [])),
               Effect.orDie,
             )
           : []
         const content =
           options?.content !== undefined
-            ? yield* ConfigVariable.substitute({
-                type: "virtual",
-                source: "MAI_CODE_CONFIG_CONTENT",
-                dir: location.directory,
-                text: options.content,
-                references,
-              }).pipe(
-                Effect.flatMap((text) => parseInfo(text, "MAI_CODE_CONFIG_CONTENT")),
-                Effect.map((info) => (info ? [new Document({ type: "document", info })] : [])),
+            ? yield* loadDocument(
+                {
+                  type: "virtual",
+                  source: "MAI_CODE_CONFIG_CONTENT",
+                  dir: location.directory,
+                  text: options.content,
+                  references,
+                  origin: "env_content",
+                  homeDir: globalService.home,
+                },
+                "env_content",
+              ).pipe(
+                Effect.map((document) => (document ? [document] : [])),
                 Effect.orDie,
               )
             : []
 
         // Managed settings load last so they override everything, and MDM
-        // preferences outrank the system directory as in V1. Policies evaluate
-        // in reverse load order, so managed policies split off and load first
-        // to keep final file-based authority.
+        // preferences and Group Policy outrank the system directory as in V1.
+        // Policies evaluate in reverse load order, so managed policies split
+        // off and load first to keep final file-based authority.
         const managed = [
-          ...(sources.system?.present ? yield* loadDirectory(sources.system.path, references).pipe(Effect.orDie) : []),
+          ...(sources.system?.present
+            ? yield* loadDirectory(sources.system.path, references, "system").pipe(Effect.orDie)
+            : []),
           ...(sources.preferences ? yield* loadPreferences(sources.preferences, references).pipe(Effect.orDie) : []),
+          ...(sources.registry ? yield* loadRegistry(references).pipe(Effect.orDie) : []),
         ]
         const managedPolicies = managed
           .flatMap((entry) =>
             entry.type === "document" && entry.info.policies
               ? [
-                  new Document({
-                    type: "document",
-                    path: entry.path,
-                    info: new Info({ policies: entry.info.policies }),
-                  }),
+                  stampConfigOrigin(
+                    new Document({
+                      type: "document",
+                      path: entry.path,
+                      info: new Info({ policies: entry.info.policies }),
+                    }),
+                    "system",
+                  ),
                 ]
               : [],
           )
           .toReversed()
         const managedSettings = managed.map((entry) =>
           entry.type === "document"
-            ? new Document({ ...entry, info: new Info({ ...entry.info, policies: undefined }) })
-            : entry,
+            ? stampConfigOrigin(
+                new Document({ ...entry, info: new Info({ ...entry.info, policies: undefined }) }),
+                "system",
+              )
+            : stampConfigOrigin(entry, "system"),
         )
         // Integration documents load right after managed policies: every remote, user, and project layer overrides
         // their settings, and since policies evaluate earliest-loaded first, only managed policies outrank theirs.
         // Global entries sit below explicit and direct files; project directories rank above them.
         const globalSupplementary = sources.global
-          ? yield* loadDirectory(sources.global, references).pipe(Effect.orDie)
+          ? yield* loadDirectory(sources.global, references, "global").pipe(Effect.orDie)
           : []
         const projectSupplementary = yield* Effect.forEach(
           sources.project.filter((root) => root.present),
-          (root) => loadDirectory(root.path, references),
+          (root) => loadDirectory(root.path, references, projectOriginFor(root.path)),
         ).pipe(
           Effect.orDie,
           Effect.map((entries) => entries.flat()),
@@ -379,7 +475,11 @@ export const layer = (options?: Options) =>
         const lockdown = ManagedPolicy.statements(managedPolicies)
         const integrated = yield* Effect.forEach(integrations.values(), (document) =>
           supplies(lockdown, document.integrationID, document.connection).pipe(
-            Effect.map((allowed) => ConfigIntegration.result(document, allowed)),
+            Effect.map((allowed) => {
+              const res = ConfigIntegration.result(document, allowed)
+              stampConfigOrigin(res.document, "integration")
+              return res
+            }),
           ),
         )
         const wellknownDocuments = yield* Effect.forEach(yield* loadWellknown(references).pipe(Effect.orDie), (entry) =>
@@ -387,12 +487,14 @@ export const layer = (options?: Options) =>
             Effect.map((allowed) =>
               allowed
                 ? entry.documents
-                : entry.documents.map(
-                    (document) =>
+                : entry.documents.map((document) =>
+                    stampConfigOrigin(
                       new ConfigIntegration.WellKnownDocument({
                         ...document,
                         info: new Info({ policies: document.info.policies }),
                       }),
+                      "integration",
+                    ),
                   ),
             ),
           ),
@@ -414,27 +516,40 @@ export const layer = (options?: Options) =>
           ? yield* ConfigDiscovery.overlay(options)
           : undefined
         const effective = overlay ? { ...sources, project: [...sources.project, overlay] } : sources
+        const documents = [
+          ...below,
+          ...(overlay?.present ? yield* loadDirectory(overlay.path, references, "global").pipe(Effect.orDie) : []),
+          ...above,
+        ]
+        // Resolve after every document, overlay included, has added its references.
+        const targets = yield* ConfigWatch.targets(references)
         return {
           integrationResults: new Map(integrated.map((result) => [result.document.integrationID, result])),
-          configs: [
-            ...below,
-            ...(overlay?.present ? yield* loadDirectory(overlay.path, references).pipe(Effect.orDie) : []),
-            ...above,
-          ],
+          configs: documents,
           sources: effective,
-          isInput: yield* ConfigWatch.inputs(effective, references),
+          targets,
+          isInput: ConfigWatch.inputs(effective, references, targets),
         }
       })
 
       const initial = yield* ConfigDiscovery.discover(options)
-      let { configs, isInput, sources, integrationResults } = yield* load(initial)
+      let { configs, isInput, sources, targets, integrationResults } = yield* load(initial)
       const updates = yield* PubSub.unbounded<Watcher.Update>()
       const reloads = yield* PubSub.sliding<void>(1)
       // Readiness rescans recover writes made before a watch attached.
       const requestReload = PubSub.publish(reloads, undefined).pipe(Effect.asVoid)
       const watched = yield* FiberMap.make<string>()
-      const reconcile = Effect.fn("Config.reconcileWatches")(function* (sources: ConfigDiscovery.Sources) {
-        const plan = ConfigWatch.plan(sources)
+      const reconcile = Effect.fn("Config.reconcileWatches")(function* (
+        sources: ConfigDiscovery.Sources,
+        targets: readonly string[],
+      ) {
+        // Config.node builds concurrently with FileSystem.node; skip watching ancestor/global roots when a local
+        // location directory is missing so failed Location boots do not subscribe before FileSystem rejects them.
+        if (location.workspaceID === undefined && host.available && !(yield* fs.isDir(location.directory))) {
+          yield* FiberMap.clear(watched)
+          return
+        }
+        const plan = ConfigWatch.plan(sources, targets)
         for (const key of Array.from(watched, ([key]) => key)) {
           if (!plan.has(key)) yield* FiberMap.remove(watched, key)
         }
@@ -464,8 +579,9 @@ export const layer = (options?: Options) =>
       const reloadUnlocked = Effect.fn("Config.reload")(function* () {
         const next = yield* load(yield* ConfigDiscovery.discover(options))
         isInput = next.isInput
+        targets = next.targets
         integrationResults = next.integrationResults
-        yield* reconcile(next.sources)
+        yield* reconcile(next.sources, next.targets)
         const compatibilityChanged =
           !isDeepStrictEqual(sources.claude, next.sources.claude) ||
           !isDeepStrictEqual(sources.agents, next.sources.agents)
@@ -530,7 +646,7 @@ export const layer = (options?: Options) =>
         Effect.forkScoped({ startImmediately: true }),
       )
       yield* syncWellknownPoll
-      yield* reloadLock.withPermit(reconcile(sources))
+      yield* reloadLock.withPermit(Effect.suspend(() => reconcile(sources, targets)))
 
       const update = Effect.fn("Config.update")(
         function* (patch: Patch) {
@@ -599,6 +715,7 @@ export function configured(options?: Options) {
     deps: [
       Watcher.node,
       Bus.node,
+      EnvironmentHost.node,
       FSUtil.node,
       Global.node,
       Location.node,
@@ -621,12 +738,8 @@ function applyPatch(text: string, patch: Patch) {
         withShell,
       )
     : withShell
-  const withMcpApps =
-    patch.experimental?.mcp_apps === undefined
-      ? withAgents
-      : editConfigJson(withAgents, ["experimental", "mcp_apps"], patch.experimental.mcp_apps ?? undefined)
-  if (patch.experimental?.env_secrets === undefined) return withMcpApps
-  return editConfigJson(withMcpApps, ["experimental", "env_secrets"], patch.experimental.env_secrets ?? undefined)
+  if (patch.experimental?.mcp_apps === undefined) return withAgents
+  return editConfigJson(withAgents, ["experimental", "mcp_apps"], patch.experimental.mcp_apps ?? undefined)
 }
 
 function applyAgentModelPatch(text: string, id: string, model: string | null) {
@@ -711,5 +824,15 @@ function pruneEmptyObjectPath(text: string, [rootKey, childKey]: readonly [strin
 }
 
 function editConfigJson(text: string, jsonPath: string[], value: unknown) {
+  if (value === undefined && !hasConfigPath(text, jsonPath)) return text
   return applyEdits(text, modify(text, jsonPath, value, { formattingOptions: { tabSize: 2, insertSpaces: true } }))
+}
+
+function hasConfigPath(text: string, jsonPath: string[]) {
+  let current: unknown = parse(text, [], { allowTrailingComma: true })
+  for (const segment of jsonPath) {
+    if (!isRecord(current) || !Object.hasOwn(current, segment)) return false
+    current = current[segment]
+  }
+  return true
 }

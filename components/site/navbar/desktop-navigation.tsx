@@ -81,24 +81,49 @@ export function DesktopNavigation({ pathname }: { pathname: string }) {
                 setOpenNested(null);
               }}
             >
-              <Link
-                aria-expanded={isOpen}
-                className={`relative flex items-center gap-1 transition-opacity ${
-                  isActive
-                    ? "text-slate-900"
-                    : "hover:text-slate-900 active:opacity-70"
-                }`}
-                href={link.href}
-                onClick={closeAll}
-              >
-                {isActive && <NavPill />}
-                <span className="relative z-10">{link.name}</span>
-                <ChevronDown
-                  className={`relative z-10 w-4 h-4 opacity-60 transition-transform duration-200 ${
-                    isOpen ? "rotate-180" : ""
+              {link.name === "Plus" ? (
+                <button
+                  aria-expanded={isOpen}
+                  aria-haspopup="menu"
+                  className={`relative flex min-h-[40px] items-center gap-1 rounded-full px-3 transition-colors ${
+                    isActive
+                      ? "text-zinc-950 font-semibold"
+                      : "hover:text-zinc-950"
                   }`}
-                />
-              </Link>
+                  onClick={() => setOpenMenu(isOpen ? null : link.name)}
+                  type="button"
+                >
+                  {isActive && <NavPill />}
+                  <span className="relative z-10">{link.name}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`relative z-10 h-4 w-4 opacity-70 transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              ) : (
+                <Link
+                  aria-current={isActive ? "page" : undefined}
+                  aria-expanded={isOpen}
+                  className={`relative flex min-h-[40px] items-center gap-1 rounded-full px-3 transition-colors ${
+                    isActive
+                      ? "text-zinc-950 font-semibold"
+                      : "hover:text-zinc-950"
+                  }`}
+                  href={link.href}
+                  onClick={closeAll}
+                >
+                  {isActive && <NavPill />}
+                  <span className="relative z-10">{link.name}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`relative z-10 h-4 w-4 opacity-70 transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </Link>
+              )}
 
               {/* Premier niveau de Dropdown */}
               <div
@@ -135,8 +160,8 @@ export function DesktopNavigation({ pathname }: { pathname: string }) {
                             aria-expanded={isNestedOpen}
                             className={`px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all flex items-center justify-between gap-2 ${
                               isSubActive
-                                ? "bg-purple-50 text-purple-600 font-extrabold shadow-2xs"
-                                : "text-slate-700 hover:bg-purple-50/70 hover:text-purple-700"
+                                ? "bg-zinc-50 text-zinc-900 font-extrabold shadow-2xs"
+                                : "text-slate-700 hover:bg-zinc-50/70 hover:text-zinc-800"
                             }`}
                             href={subitem.href}
                             onClick={closeAll}
@@ -162,8 +187,8 @@ export function DesktopNavigation({ pathname }: { pathname: string }) {
                                 <Link
                                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                                     pathname === nested.href
-                                      ? "bg-purple-50 text-purple-600 font-extrabold shadow-2xs"
-                                      : "text-slate-700 hover:bg-purple-50/70 hover:text-purple-700"
+                                      ? "bg-zinc-50 text-zinc-900 font-extrabold shadow-2xs"
+                                      : "text-slate-700 hover:bg-zinc-50/70 hover:text-zinc-800"
                                   }`}
                                   href={nested.href}
                                   key={nested.name}
@@ -182,8 +207,8 @@ export function DesktopNavigation({ pathname }: { pathname: string }) {
                       <Link
                         className={`px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
                           isSubActive
-                            ? "bg-purple-50 text-purple-600 font-extrabold shadow-2xs"
-                            : "text-slate-700 hover:bg-purple-50/70 hover:text-purple-700"
+                            ? "bg-zinc-50 text-zinc-900 font-extrabold shadow-2xs"
+                            : "text-slate-700 hover:bg-zinc-50/70 hover:text-zinc-800"
                         }`}
                         href={subitem.href}
                         key={subitem.name}
@@ -201,15 +226,14 @@ export function DesktopNavigation({ pathname }: { pathname: string }) {
 
         return (
           <Link
-            className={`relative transition-opacity ${
-              isActive
-                ? "text-slate-900"
-                : "hover:text-slate-900 active:opacity-70"
+            aria-current={isActive ? "page" : undefined}
+            className={`relative flex min-h-[40px] items-center rounded-full px-3 transition-colors ${
+              isActive ? "text-zinc-950 font-semibold" : "hover:text-zinc-950"
             }`}
             href={link.href}
             key={link.name}
           >
-            {isActive && <NavPill />}
+            {isActive ? <NavPill /> : null}
             <span className="relative z-10">{link.name}</span>
           </Link>
         );

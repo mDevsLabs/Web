@@ -7,7 +7,7 @@ import {
   type UIMessage,
 } from "ai";
 import { z } from "zod";
-import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { createReasoningDetailsSink } from "@/lib/ai/reasoning-details";
@@ -15,15 +15,19 @@ import { createReasoningChunkWriter } from "@/lib/ai/reasoning-stream";
 import { getModelCapabilitiesFor } from "@/lib/ai/registry";
 import { resolveReasoningEffort } from "@/lib/ai/registry/capabilities";
 import { resolveReasoningProviderOptions } from "@/lib/ai/registry/reasoning";
-import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
   enforceChatRateLimit,
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
-import { replacePageMessages } from "@/lib/db/queries/pages";
+import { buildProjectPagesPromptBlock } from "@/lib/chat/project-pages-context";
+import {
+  getProjectPagesForInjection,
+  replacePageMessages,
+} from "@/lib/db/queries/pages";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { getPageAccess } from "@/lib/pages/access";
 import { pageErrorResponse, requirePageSession } from "@/lib/pages/http";
@@ -35,8 +39,6 @@ import { createPageTools } from "@/lib/pages/tools";
 import { recordPageTokenUsage } from "@/lib/pages/usage";
 import { buildPageSystemPrompt } from "@/lib/prompts/pages";
 import { generateUUID } from "@/lib/utils";
-
-export const maxDuration = 60;
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -61,34 +63,20 @@ const bodySchema = z.object({
     .optional(),
 });
 
-async function resolveModel(params: {
-  requested?: string;
-  tier: string;
-  userId: string;
-}) {
-  const [catalogue, prefs] = await Promise.all([
+async function resolvePagesRuntime(params: { tier: string; userId: string }) {
+  const [catalogue, prefs, modelId] = await Promise.all([
     fetchUserModels({ tier: params.tier }).catch(() => []),
     getUserPreferences(params.userId).catch(() => null),
+    getInternalModelId("pages_default"),
   ]);
-  const preferred = prefs?.defaultChatModel;
-  const fallback =
-    preferred && isModelAllowedForTier(preferred, params.tier)
-      ? preferred
-      : DEFAULT_CHAT_MODEL;
-  const requested = params.requested?.trim();
-  if (!requested) {
-    return { catalogue, modelId: fallback, prefs };
-  }
-  const known = catalogue.some((model) => model.id === requested);
-  const allowed = isModelAllowedForTier(requested, params.tier);
-  return {
-    catalogue,
-    modelId: known && allowed ? requested : fallback,
-    prefs,
-  };
+  return { catalogue, modelId, prefs };
 }
 
 export async function POST(request: Request, { params }: Params) {
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOff = false;
   try {
     const auth = await requirePageSession();
     if ("error" in auth) {
@@ -98,14 +86,15 @@ export async function POST(request: Request, { params }: Params) {
     if (!tierResult.ok) {
       return tierResult.response;
     }
-    const quotaResponse = await enforceWeeklyTokenQuota({
+    quotaReservation = await reserveWeeklyTokenQuota({
+      reserveTokens: 1024,
       resetAt: auth.session.user.resetAt,
       tier: tierResult.tier,
       tokensUsedHint: auth.session.user.tokensUsed,
       userId: auth.userId,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    if (quotaReservation.response) {
+      return quotaReservation.response;
     }
     await enforceChatRateLimit(request, auth.userId);
     const { id } = await params;
@@ -117,7 +106,17 @@ export async function POST(request: Request, { params }: Params) {
     if (!access || !canUsePageAssistant(access.role)) {
       return errorResponse("not_found", { message: "Page introuvable." });
     }
-    const body = bodySchema.parse(await request.json().catch(() => ({})));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodySchema.parse(bodyResult.data);
     const incoming = body.messages.slice(-PAGE_MESSAGE_KEEP);
     const last = incoming.at(-1);
     if (last?.role !== "user") {
@@ -125,9 +124,7 @@ export async function POST(request: Request, { params }: Params) {
         message: "Le dernier message doit venir de vous.",
       });
     }
-    const requestedModel = body.modelId || access.page.modelId || undefined;
-    const { catalogue, modelId, prefs } = await resolveModel({
-      requested: requestedModel,
+    const { catalogue, modelId, prefs } = await resolvePagesRuntime({
       tier: tierResult.tier,
       userId: auth.userId,
     });
@@ -142,10 +139,21 @@ export async function POST(request: Request, { params }: Params) {
     const providerOptions = effort.effort
       ? resolveReasoningProviderOptions(effort.effort)
       : undefined;
-    const memoryBlock = await memoryBlockForPage({
-      projectId: access.page.projectId ?? null,
-      tier: tierResult.tier,
-      userId: auth.userId,
+    const [memoryBlock, projectPages] = await Promise.all([
+      memoryBlockForPage({
+        projectId: access.page.projectId ?? null,
+        tier: tierResult.tier,
+        userId: auth.userId,
+      }),
+      access.page.projectId
+        ? getProjectPagesForInjection({
+            projectId: access.page.projectId,
+          }).catch(() => [])
+        : Promise.resolve([]),
+    ]);
+    const projectPagesBlock = buildProjectPagesPromptBlock({
+      excludePageId: access.page.id,
+      pages: projectPages,
     });
     const system = buildPageSystemPrompt({
       accountEnabled: Boolean(prefs?.enabled),
@@ -155,6 +163,7 @@ export async function POST(request: Request, { params }: Params) {
       memoryBlock,
       pagePrompt: access.page.customPrompt,
       projectInstructions: access.projectInstructions,
+      projectPagesBlock,
       selection: body.selection ?? null,
       selectionAnchor: body.selectionAnchor ?? null,
     });
@@ -207,7 +216,10 @@ export async function POST(request: Request, { params }: Params) {
             try {
               await recordPageTokenUsage({
                 model: modelId,
+                onReleaseReservation: quotaReservation?.release,
+                onReservationSettled: quotaReservation?.markCommitted,
                 projectId,
+                reservedTokens: quotaReservation?.reservedTokens,
                 sessionToken,
                 usage,
                 usageEventKey,
@@ -219,6 +231,7 @@ export async function POST(request: Request, { params }: Params) {
             }
           },
           onError() {
+            void quotaReservation?.release();
             reasoningWriter.finish();
           },
           stopWhen: stepCountIs(8),
@@ -236,6 +249,7 @@ export async function POST(request: Request, { params }: Params) {
       },
       generateId: () => generateUUID(),
       onEnd: async ({ responseMessage }) => {
+        await quotaReservation?.release();
         const thread = [...incoming];
         if (responseMessage?.id && responseMessage.parts.length > 0) {
           const index = thread.findIndex(
@@ -279,8 +293,16 @@ export async function POST(request: Request, { params }: Params) {
       },
       originalMessages: uiMessages,
     });
+    quotaHandedOff = true;
     return createUIMessageStreamResponse({ stream });
   } catch (error) {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
     return pageErrorResponse(error);
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
   }
 }

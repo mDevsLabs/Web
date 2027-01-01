@@ -2,7 +2,11 @@ import "server-only";
 
 import { getPageById } from "@/lib/db/queries/pages";
 import { isPageAuthor } from "@/lib/pages/identity";
-import { canDetachPage, type PageRole } from "@/lib/pages/permissions";
+import {
+  canDetachPage,
+  type PageRole,
+  resolvePageRole,
+} from "@/lib/pages/permissions";
 import { getProjectAccess } from "@/lib/projects/access";
 import type { ProjectRole } from "@/lib/projects/permissions";
 
@@ -38,11 +42,10 @@ export async function getPageAccess(params: {
     projectInstructions = projectAccess?.project.customInstructions ?? null;
   }
   const author = isPageAuthor(row.userId, params.userId, params.userEmail);
-  const role: PageRole | null = author
-    ? "author"
-    : projectRole
-      ? "viewer"
-      : null;
+  const role = resolvePageRole({
+    isAuthor: author,
+    projectRole,
+  });
   if (!role) {
     return null;
   }

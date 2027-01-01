@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { AlertCircleIcon as AlertCircle, PenSquareIcon as PenSquare, TrendingUpIcon as TrendingUp, XIcon as X, ArrowUpIcon as ArrowUp } from "@mdevs/icons";
+import { AlertCircleIcon as AlertCircle, PenSquareIcon as PenSquare, RefreshCwIcon as RefreshCw, TrendingUpIcon as TrendingUp, XIcon as X, ArrowUpIcon as ArrowUp } from "@mdevs/icons";
 import { PostComposer } from '../components/feed/PostComposer';
 import { PostCard } from '../components/feed/PostCard';
 import { ExplainModal } from '../components/feed/ExplainModal';
@@ -118,6 +118,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
   // Bouton « N nouvelles vibes » : détection discrète de nouveaux posts
   const [newCount, setNewCount] = useState(0);
   const lastTopIdRef = useRef<string | null>(null);
+  // BUG-68 : réinitialiser la référence de tête au changement d'onglet/filtre.
+  useEffect(() => {
+    lastTopIdRef.current = null;
+    setNewCount(0);
+  }, [feedType, selectedTag]);
   useEffect(() => {
     if (posts.length > 0 && !lastTopIdRef.current) lastTopIdRef.current = String(posts[0].id);
   }, [posts]);
@@ -131,8 +136,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
         const topId = lastTopIdRef.current;
         if (!topId) return;
         const count = fresh.findIndex((p) => String(p.id) === topId);
-        setNewCount(count === -1 ? Math.min(20, fresh.length) : count);
-      } catch {}
+        // Si le post de tête n'est plus dans la page (inconnu), ne pas inventer un compteur de 20.
+        setNewCount(count === -1 ? 0 : count);
+      } catch (err) {
+        console.warn('[HomePage] Échec vérification nouveaux posts:', err);
+      }
     }, 45000);
     return () => clearInterval(interval);
   }, [feedType, selectedTag, isLoading]);
@@ -146,6 +154,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
         setNewCount(0);
         prependItems([e.detail.post]);
       } else {
+        lastTopIdRef.current = null;
+        setNewCount(0);
         refresh();
       }
     };
@@ -197,7 +207,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
           className="flex justify-center items-center overflow-hidden transition-[height]"
           style={{ height: isRefreshing ? 44 : pullDistance }}
         >
-          <RefreshIcon spinning={isRefreshing || pullDistance >= 60} />
+          <RefreshCw className={`w-4 h-4 ${isRefreshing || pullDistance >= 60 ? 'animate-spin' : ''}`} />
         </div>
       )}
 
@@ -232,7 +242,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
             title="Rafraîchir le flux"
             className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
           >
-            <RefreshIcon spinning={isLoading} />
+            <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
         </div>
 
@@ -416,18 +426,3 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
     </div>
   );
 };
-
-const RefreshIcon: React.FC<{ spinning?: boolean }> = ({ spinning }) => (
-  <svg
-    className={`w-4 h-4 ${spinning ? 'animate-spin' : ''}`}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-    <path d="M21 3v6h-6" />
-  </svg>
-);

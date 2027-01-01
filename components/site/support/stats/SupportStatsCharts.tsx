@@ -30,14 +30,14 @@ import type {
 } from "@/components/site/support/stats/stats-types";
 
 const DONUT_COLORS = [
-  "#9333ea",
-  "#3b82f6",
-  "#10b981",
-  "#f59e0b",
-  "#ec4899",
-  "#6366f1",
-  "#14b8a6",
-  "#64748b",
+  "#09090b",
+  "#27272a",
+  "#3f3f46",
+  "#52525b",
+  "#71717a",
+  "#a1a1aa",
+  "#d4d4d8",
+  "#e4e4e7",
 ];
 
 export function SupportStatsCharts({ stats }: { stats: SupportStatsData }) {
@@ -63,13 +63,13 @@ export function SupportStatsCharts({ stats }: { stats: SupportStatsData }) {
       : [
           { name: "mAI Web", value: Math.max(1, stats.total || 1) },
           { name: "mAI Pulse", value: 0 },
-          { name: "mAI CLI", value: 0 },
+          { name: "Vibe", value: 0 },
         ];
   const priorityData: SupportPriorityDatum[] =
     stats.byPriority && stats.byPriority.length > 0
       ? stats.byPriority
       : [
-          { color: "#3b82f6", name: "Faible", value: 1 },
+          { color: "#52525b", name: "Faible", value: 1 },
           {
             color: "#10b981",
             name: "Normale",
@@ -93,7 +93,7 @@ export function SupportStatsCharts({ stats }: { stats: SupportStatsData }) {
         <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
           <div>
             <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-              <TrendingUp className="h-5 w-5 text-purple-600" /> Évolution des
+              <TrendingUp className="h-5 w-5 text-zinc-900" /> Évolution des
               créations et résolutions de tickets
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -110,8 +110,8 @@ export function SupportStatsCharts({ stats }: { stats: SupportStatsData }) {
             >
               <defs>
                 <linearGradient id="creesGradient" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="5%" stopColor="#9333ea" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#9333ea" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#09090b" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#09090b" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient
                   id="resolusGradient"
@@ -156,7 +156,7 @@ export function SupportStatsCharts({ stats }: { stats: SupportStatsData }) {
                 fill="url(#creesGradient)"
                 fillOpacity={1}
                 name="Tickets créés"
-                stroke="#9333ea"
+                stroke="#09090b"
                 strokeWidth={2.5}
                 type="monotone"
               />
@@ -178,7 +178,7 @@ export function SupportStatsCharts({ stats }: { stats: SupportStatsData }) {
         <div className="space-y-4 rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-8">
           <div>
             <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-              <PieIcon className="h-5 w-5 text-blue-600" /> Distribution par
+              <PieIcon className="h-5 w-5 text-zinc-900" /> Distribution par
               projet
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -283,8 +283,8 @@ export function SupportStatsCharts({ stats }: { stats: SupportStatsData }) {
       <section className="space-y-4 rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-8">
         <div>
           <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-            <Layers className="h-5 w-5 text-indigo-600" /> Répartition par
-            domaine technique / section
+            <Layers className="h-5 w-5 text-zinc-900" /> Répartition par domaine
+            technique / section
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">
             Identification des modules applicatifs mobilisant le plus

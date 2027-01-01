@@ -2,34 +2,35 @@
 
 import {
   AlertTriangleIcon,
+  AtSignIcon,
   CheckIcon,
   CircleCheckIcon,
+  CopyIcon,
   DatabaseIcon,
   Globe2Icon,
   InfoIcon,
   KeyRoundIcon,
   Loader2Icon,
-  LockIcon,
   PlusIcon,
-  RefreshCwIcon,
   ShieldCheckIcon,
   Trash2Icon,
-  UnlinkIcon,
 } from "@mdevs/icons";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { PageBackButton } from "@/components/chat/page-back-button";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Stat } from "@/components/ui/stat";
+import { Switch } from "@/components/ui/switch";
+import { Tabs } from "@/components/ui/tabs";
 import { IntegrationLogo } from "@/lib/integrations/logo";
 import { getIntegrationByPluginId } from "@/lib/integrations/providers";
 import type { IntegrationStatus } from "@/lib/integrations/status";
-import { validateTokenFields } from "@/lib/integrations/token-fields";
 import { getCategoryLabel } from "@/lib/plugins/core/catalog";
 import { PluginIcon } from "@/lib/plugins/core/icon";
 import type { PluginManifest } from "@/lib/plugins/core/types";
 import { cn, fetcher } from "@/lib/utils";
+import { ConnectorPanel } from "./connector-panel";
 
 function networkLabel(manifest: PluginManifest): string {
   if (manifest.permissions.network === "none") return "Aucun accès réseau";
@@ -125,12 +126,8 @@ export default function PluginDetailClient({
 }) {
   const { mutate: mutatePlugins } = useSWRConfig();
   const [isBusy, setIsBusy] = useState(false);
-  const [isDisconnecting, setIsDisconnecting] = useState(false);
-  const [isSavingToken, setIsSavingToken] = useState(false);
-  const [tokenDraft, setTokenDraft] = useState("");
-  const [fieldDrafts, setFieldDrafts] = useState<Record<string, string>>({});
-  const [isTokenFormOpen, setIsTokenFormOpen] = useState(false);
   const [confirmUninstall, setConfirmUninstall] = useState(false);
+  const [copiedMention, setCopiedMention] = useState(false);
   const [state, setState] = useState({ enabled, installed, installedVersion });
   const risk = riskLabel(manifest);
   const permissions = permissionRows(manifest);
@@ -151,6 +148,28 @@ export default function PluginDetailClient({
     (item) => item.pluginId === manifest.id
   );
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !connector) {
+      return;
+    }
+    const url = new URL(window.location.href);
+    const connectedParam = url.searchParams.get("connected");
+    const errorParam = url.searchParams.get("error");
+    if (!connectedParam && !errorParam) {
+      return;
+    }
+    if (connectedParam === "1") {
+      toast.success(`${manifest.name} connecté avec succès.`);
+      void mutateIntegrations();
+      void mutatePlugins("/api/plugins");
+    } else if (errorParam) {
+      toast.error(errorParam);
+    }
+    url.searchParams.delete("connected");
+    url.searchParams.delete("error");
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+  }, [connector, manifest.name, mutateIntegrations, mutatePlugins]);
 
   const runAction = async (
     action: () => Promise<Response>,
@@ -240,152 +259,317 @@ export default function PluginDetailClient({
     );
   };
 
-  const handleSaveToken = async () => {
-    if (!connector?.token) {
-      return;
-    }
-    const token = tokenDraft.trim();
-    if (
-      token.length < connector.token.minLength ||
-      token.length > connector.token.maxLength
-    ) {
-      toast.error(
-        `Le jeton doit contenir entre ${connector.token.minLength} et ${connector.token.maxLength} caractères.`
-      );
-      return;
-    }
-    const fields = validateTokenFields(
-      connector.token.fields ?? [],
-      fieldDrafts
-    );
-    if (!fields.ok) {
-      toast.error(fields.error);
-      return;
-    }
-    setIsSavingToken(true);
+  const handleCopyMention = async () => {
+    const mention = `@${manifest.name}`;
     try {
-      const response = await fetch(
-        `${basePath}/api/integration/${connector.id}/token`,
-        {
-          body: JSON.stringify({ fields: fields.fields, token }),
-          headers: { "Content-Type": "application/json" },
-          method: "POST",
-        }
-      );
-      const payload = (await response.json().catch(() => null)) as {
-        accountLabel?: string;
-        message?: string;
-      } | null;
-      if (!response.ok) {
-        throw new Error(payload?.message ?? "Jeton refusé.");
-      }
-      setTokenDraft("");
-      setFieldDrafts({});
-      setIsTokenFormOpen(false);
-      await mutateIntegrations();
-      toast.success(
-        payload?.accountLabel
-          ? `${connector.label} connecté : ${payload.accountLabel}`
-          : `${connector.label} connecté.`
-      );
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Jeton refusé.");
-    } finally {
-      setIsSavingToken(false);
+      await navigator.clipboard.writeText(mention);
+      setCopiedMention(true);
+      toast.success(`Mention « ${mention} » copiée.`);
+      setTimeout(() => setCopiedMention(false), 1500);
+    } catch {
+      toast.error("Impossible de copier la mention.");
     }
   };
 
-  const handleDisconnect = async () => {
-    if (!connector) {
-      return;
-    }
-    setIsDisconnecting(true);
-    try {
-      const response = await fetch(
-        `${basePath}/api/integration/${connector.id}/disconnect`,
-        { method: "POST" }
-      );
-      const payload = (await response.json().catch(() => null)) as {
-        message?: string;
-      } | null;
-      if (!response.ok) {
-        throw new Error(payload?.message ?? "Déconnexion impossible.");
-      }
-      toast.success(payload?.message ?? `${connector.label} déconnecté.`);
-      await mutateIntegrations();
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Une erreur est survenue."
-      );
-    } finally {
-      setIsDisconnecting(false);
-    }
-  };
+  const overviewAndToolsTab = (
+    <div className="flex flex-col gap-6 pt-4">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="Version" value={`v${manifest.version}`} />
+        <Stat label="Catégorie" value={getCategoryLabel(manifest.category)} />
+        <Stat label="Outils exposés" value={manifest.tools.length} />
+        <Stat label="Auteur" value={manifest.author} />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-base font-semibold">Outils et capacités</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Agent ne peut utiliser que les outils listés ici, avec les
+            permissions déclarées par le manifeste.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {manifest.tools.map((pluginTool) => (
+            <article
+              className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border/50 bg-card p-4"
+              key={pluginTool.id}
+            >
+              <div className="flex items-start gap-3">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <InfoIcon className="size-4" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-semibold">{pluginTool.label}</h3>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                    {pluginTool.description}
+                  </p>
+                </div>
+              </div>
+              <div className="min-w-0 rounded-xl bg-muted/50 p-3">
+                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  Identifiant
+                </p>
+                <p className="mt-1 break-all font-mono text-xs text-foreground">
+                  {pluginTool.id}
+                </p>
+                <p className="mt-3 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  Instruction Agent
+                </p>
+                <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">
+                  {pluginTool.systemHint}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-border/50 bg-muted/20 p-4 sm:p-5">
+        <div className="flex items-start gap-3">
+          <CircleCheckIcon className="mt-0.5 size-5 shrink-0 text-success" />
+          <div>
+            <h2 className="text-sm font-semibold">Utilisation</h2>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              Mentionnez ce plugin dans le chat avec{" "}
+              <span className="font-semibold text-foreground">
+                @{manifest.name}
+              </span>{" "}
+              pour l&apos;utiliser dans une tâche. Agent choisira l&apos;outil
+              adapté à votre demande et appliquera les permissions déclarées.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {manifest.tags.length > 0 ? (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-base font-semibold">Mots-clés</h2>
+          <div className="flex flex-wrap gap-1.5">
+            {manifest.tags.map((tag) => (
+              <span
+                className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                key={tag}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+
+  const permissionsTab = (
+    <div className="flex flex-col gap-4 pt-4">
+      <div>
+        <h2 className="text-base font-semibold">Permissions et sécurité</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Ces informations proviennent du manifeste contrôlé par le serveur.
+          Elles décrivent les capacités déclarées, pas les actions réellement
+          choisies par le modèle.
+        </p>
+      </div>
+      <div className="overflow-hidden rounded-2xl border border-border/50 bg-card">
+        <div className="divide-y divide-border/50">
+          {permissions.map((permission) => {
+            const Icon = permission.icon;
+            return (
+              <div
+                className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:gap-4"
+                key={permission.label}
+              >
+                <span
+                  className={cn(
+                    "flex size-9 shrink-0 items-center justify-center rounded-xl",
+                    permission.tone === "positive"
+                      ? "bg-success/10 text-success"
+                      : permission.tone === "danger"
+                        ? "bg-destructive/10 text-destructive"
+                        : "bg-warning/10 text-warning"
+                  )}
+                >
+                  <Icon className="size-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <p className="font-medium">{permission.label}</p>
+                    <span className="text-xs text-muted-foreground">
+                      {permission.value}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                    {permission.detail}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div className="flex items-start gap-3 rounded-2xl border border-border/50 bg-muted/20 p-4 text-sm leading-6 text-muted-foreground">
+        <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />
+        <p>
+          Les outils qui modifient des données ou effectuent une action sensible
+          restent bloqués tant que leur approbation n&apos;a pas été accordée
+          pour les paramètres exacts de l&apos;appel.
+        </p>
+      </div>
+    </div>
+  );
+
+  const tabItems = [
+    ...(connector
+      ? [
+          {
+            content: (
+              <div className="pt-4">
+                <ConnectorPanel
+                  basePath={basePath}
+                  connection={connection}
+                  connector={connector}
+                  integrationError={integrationError}
+                  isIntegrationLoading={isIntegrationLoading}
+                  onMutateIntegrations={() => mutateIntegrations()}
+                  pluginId={manifest.id}
+                />
+              </div>
+            ),
+            id: "connection",
+            label: connection?.connected
+              ? "Connexion & Comptes ✓"
+              : "Connexion & Comptes",
+          },
+        ]
+      : []),
+    {
+      content: overviewAndToolsTab,
+      id: "tools",
+      label: `Aperçu & Outils (${manifest.tools.length})`,
+    },
+    {
+      content: permissionsTab,
+      id: "security",
+      label: "Permissions & Sécurité",
+    },
+  ];
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-border/40 bg-background/90 px-4 py-3 backdrop-blur-md sm:px-6 sm:py-4">
-        <PageBackButton
-          fallbackHref="/tools?tab=plugins"
-          label="Retour aux plugins"
-        />
+      <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-border/40 bg-background/90 px-4 py-3 backdrop-blur-md sm:px-6 sm:py-4">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-card shadow-sm">
-            <PluginIcon className="size-5" icon={manifest.icon} />
-          </span>
-          <div className="min-w-0">
-            <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">
-              {manifest.name}
-            </h1>
-            <p className="truncate text-xs text-muted-foreground">
-              Plugin · {getCategoryLabel(manifest.category)}
-            </p>
+          <PageBackButton
+            fallbackHref="/tools?tab=plugins"
+            label="Retour aux plugins"
+          />
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-card shadow-sm">
+              {connector ? (
+                <IntegrationLogo className="size-6" descriptor={connector} />
+              ) : (
+                <PluginIcon className="size-5" icon={manifest.icon} />
+              )}
+            </span>
+            <div className="min-w-0">
+              <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">
+                {manifest.name}
+              </h1>
+              <p className="truncate text-xs text-muted-foreground">
+                Plugin · {getCategoryLabel(manifest.category)}
+              </p>
+            </div>
           </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <Button
+            className="hidden h-8 gap-1.5 font-mono text-xs sm:inline-flex"
+            onClick={() => void handleCopyMention()}
+            size="sm"
+            type="button"
+            variant="outline"
+          >
+            {copiedMention ? (
+              <CheckIcon className="size-3.5 text-success" />
+            ) : (
+              <CopyIcon className="size-3.5" />
+            )}
+            @{manifest.name}
+          </Button>
+          {state.installed ? (
+            <div className="flex items-center gap-2 rounded-full border border-border/60 bg-card px-3 py-1">
+              <span className="text-xs font-medium text-muted-foreground">
+                {state.enabled ? "Actif" : "En pause"}
+              </span>
+              <Switch
+                aria-label={
+                  state.enabled
+                    ? `Désactiver ${manifest.name}`
+                    : `Activer ${manifest.name}`
+                }
+                checked={state.enabled}
+                disabled={isBusy}
+                onCheckedChange={handleToggleEnabled}
+              />
+            </div>
+          ) : null}
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-4xl flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-8">
         <div className="flex flex-col gap-6 pb-28 sm:gap-8 sm:pb-8">
           <section className="flex flex-col gap-4 rounded-3xl border border-border/60 bg-card p-5 shadow-sm sm:p-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold",
-                  state.installed
-                    ? state.enabled
-                      ? "bg-success/10 text-success"
-                      : "bg-muted text-muted-foreground"
-                    : "bg-muted text-muted-foreground"
-                )}
-              >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={cn(
-                    "size-1.5 rounded-full",
-                    state.enabled ? "bg-success" : "bg-muted-foreground"
+                    "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                    state.installed
+                      ? state.enabled
+                        ? "bg-success/10 text-success"
+                        : "bg-muted text-muted-foreground"
+                      : "bg-muted text-muted-foreground"
                   )}
-                />
-                {state.enabled
-                  ? "Activé"
-                  : state.installed
-                    ? "Installé (désactivé)"
-                    : "Non installé"}
-              </span>
-              <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
-                v{state.installedVersion ?? manifest.version}
-              </span>
-              <span
-                className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold",
-                  risk.tone === "high"
-                    ? "bg-destructive/10 text-destructive"
-                    : risk.tone === "medium"
-                      ? "bg-warning/10 text-warning"
-                      : "bg-success/10 text-success"
-                )}
+                >
+                  <span
+                    className={cn(
+                      "size-1.5 rounded-full",
+                      state.enabled ? "bg-success" : "bg-muted-foreground"
+                    )}
+                  />
+                  {state.enabled
+                    ? "Activé"
+                    : state.installed
+                      ? "Installé (désactivé)"
+                      : "Non installé"}
+                </span>
+                <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                  v{state.installedVersion ?? manifest.version}
+                </span>
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                    risk.tone === "high"
+                      ? "bg-destructive/10 text-destructive"
+                      : risk.tone === "medium"
+                        ? "bg-warning/10 text-warning"
+                        : "bg-success/10 text-success"
+                  )}
+                >
+                  <ShieldCheckIcon className="size-3" />
+                  {risk.label}
+                </span>
+              </div>
+
+              <Button
+                className="h-7 gap-1 font-mono text-[11px] sm:hidden"
+                onClick={() => void handleCopyMention()}
+                size="sm"
+                type="button"
+                variant="outline"
               >
-                <ShieldCheckIcon className="size-3" />
-                {risk.label}
-              </span>
+                <AtSignIcon className="size-3" />
+                {copiedMention ? "Copié" : manifest.name}
+              </Button>
             </div>
 
             <div className="max-w-3xl">
@@ -398,397 +582,13 @@ export default function PluginDetailClient({
             </div>
           </section>
 
-          {/* ─── Connexion par jeton personnel ───────────────────────────── */}
-          {connector ? (
-            <section className="flex flex-col gap-4 rounded-3xl border border-border/60 bg-card p-5 shadow-sm sm:p-6">
-              <div className="flex items-start gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-muted/30 p-2">
-                  <IntegrationLogo className="size-6" descriptor={connector} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-semibold">
-                    Compte {connector.label}
-                  </h2>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    {connector.accessSummary}
-                  </p>
-                </div>
-                {connection?.connected ? (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success">
-                    <CheckIcon className="size-3" />
-                    Connecté
-                  </span>
-                ) : (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
-                    Non connecté
-                  </span>
-                )}
-              </div>
-
-              {isIntegrationLoading ? (
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2Icon className="size-4 animate-spin" />
-                  Chargement de l'état de connexion…
-                </div>
-              ) : null}
-
-              {integrationError ? (
-                <div
-                  className="flex flex-col gap-2 rounded-2xl border border-destructive/25 bg-destructive/5 p-3 text-sm"
-                  role="alert"
-                >
-                  <p className="flex items-center gap-2 font-medium">
-                    <AlertTriangleIcon className="size-4 text-destructive" />
-                    Impossible de lire l'état des connexions.
-                  </p>
-                  <p className="text-muted-foreground leading-6">
-                    La fiche ne peut pas savoir si le compte est relié. Vérifiez
-                    la session, puis réessayez.
-                  </p>
-                  <div>
-                    <Button
-                      onClick={() => void mutateIntegrations()}
-                      size="sm"
-                      type="button"
-                      variant="outline"
-                    >
-                      <RefreshCwIcon className="size-4" />
-                      Réessayer
-                    </Button>
-                  </div>
-                </div>
-              ) : null}
-
-              {connection?.connected ? (
-                <div className="flex flex-col gap-2 rounded-2xl bg-muted/30 p-3 text-sm">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-muted-foreground">Compte</span>
-                    <span className="font-medium">
-                      {connection.accountLabel ??
-                        connection.accountEmail ??
-                        "—"}
-                    </span>
-                  </div>
-                </div>
-              ) : null}
-
-              {connection && !connection.vaultConfigured ? (
-                <div className="flex items-start gap-3 rounded-2xl border border-warning/25 bg-warning/10 p-3 text-sm">
-                  <LockIcon className="mt-0.5 size-4 shrink-0 text-warning" />
-                  <div className="min-w-0 space-y-1">
-                    <p className="font-medium">
-                      Coffre de secrets non configuré sur cette instance
-                    </p>
-                    <p className="text-muted-foreground leading-6">
-                      Les jetons {connector.label} ne peuvent être ni scellés ni
-                      stockés. L'administrateur doit poser la variable
-                      d'environnement <code>MCP_ENCRYPTION_KEY</code> sur le
-                      serveur, puis redémarrer l'application. Aucune connexion
-                      n'est possible d'ici là.
-                    </p>
-                  </div>
-                </div>
-              ) : null}
-
-              {connection?.connected ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button
-                    disabled={isDisconnecting}
-                    onClick={handleDisconnect}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    {isDisconnecting ? (
-                      <Loader2Icon className="size-4 animate-spin" />
-                    ) : (
-                      <UnlinkIcon className="size-4" />
-                    )}
-                    Supprimer le jeton
-                  </Button>
-                </div>
-              ) : connection?.vaultConfigured ? (
-                isTokenFormOpen ? (
-                  <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-muted/20 p-4">
-                    <div className="space-y-1">
-                      <p className="text-sm font-medium">
-                        Coller un jeton personnel
-                      </p>
-                      <p className="text-sm leading-6 text-muted-foreground">
-                        Le jeton est validé chez {connector.label}, puis chiffré
-                        sur le serveur. Il n'est jamais renvoyé au navigateur ni
-                        écrit dans un journal.{" "}
-                        <a
-                          className="underline underline-offset-2"
-                          href={connector.token.helpUrl}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
-                          Créer un jeton chez {connector.label}
-                        </a>
-                      </p>
-                    </div>
-                    <form
-                      className="flex flex-col gap-3"
-                      onSubmit={(event) => {
-                        event.preventDefault();
-                        void handleSaveToken();
-                      }}
-                    >
-                      {connector.token.fields?.map((field) => (
-                        <label
-                          className="flex flex-col gap-1 text-sm"
-                          key={field.id}
-                        >
-                          <span>{field.label}</span>
-                          <Input
-                            autoComplete="off"
-                            disabled={isSavingToken}
-                            maxLength={300}
-                            onChange={(event) =>
-                              setFieldDrafts((current) => ({
-                                ...current,
-                                [field.id]: event.target.value,
-                              }))
-                            }
-                            placeholder={field.placeholder}
-                            spellCheck={false}
-                            type={field.secret ? "password" : "text"}
-                            value={fieldDrafts[field.id] ?? ""}
-                          />
-                        </label>
-                      ))}
-                      <div className="flex flex-col gap-2 sm:flex-row">
-                        <Input
-                          autoComplete="off"
-                          className="font-mono text-xs"
-                          disabled={isSavingToken}
-                          maxLength={connector.token.maxLength}
-                          onChange={(event) =>
-                            setTokenDraft(event.target.value)
-                          }
-                          placeholder={connector.token.placeholder}
-                          spellCheck={false}
-                          type="password"
-                          value={tokenDraft}
-                        />
-                        <div className="flex gap-2">
-                          <Button
-                            disabled={isSavingToken || !tokenDraft.trim()}
-                            size="sm"
-                            type="submit"
-                          >
-                            {isSavingToken ? (
-                              <Loader2Icon className="size-4 animate-spin" />
-                            ) : (
-                              <KeyRoundIcon className="size-4" />
-                            )}
-                            Enregistrer
-                          </Button>
-                          <Button
-                            disabled={isSavingToken}
-                            onClick={() => {
-                              setTokenDraft("");
-                              setFieldDrafts({});
-                              setIsTokenFormOpen(false);
-                            }}
-                            size="sm"
-                            type="button"
-                            variant="ghost"
-                          >
-                            Annuler
-                          </Button>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                ) : (
-                  <Button
-                    onClick={() => setIsTokenFormOpen(true)}
-                    size="sm"
-                    type="button"
-                  >
-                    <KeyRoundIcon className="size-4" />
-                    Enregistrer un jeton
-                  </Button>
-                )
-              ) : null}
-
-              <p className="text-xs leading-5 text-muted-foreground">
-                Les actions qui modifient une donnée chez {connector.label} ne
-                sont proposées que dans l'Agent, et chacune demande votre
-                approbation avant de s'exécuter.
-              </p>
-            </section>
-          ) : null}
-
-          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-border/50 bg-muted/20 p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                Version disponible
-              </p>
-              <p className="mt-1 text-lg font-semibold">v{manifest.version}</p>
-            </div>
-            <div className="rounded-2xl border border-border/50 bg-muted/20 p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                Catégorie
-              </p>
-              <p className="mt-1 text-lg font-semibold">
-                {getCategoryLabel(manifest.category)}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-border/50 bg-muted/20 p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                Outils exposés
-              </p>
-              <p className="mt-1 text-lg font-semibold">
-                {manifest.tools.length}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-border/50 bg-muted/20 p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                Auteur
-              </p>
-              <p className="mt-1 truncate text-lg font-semibold">
-                {manifest.author}
-              </p>
-            </div>
-          </section>
-
-          <section className="flex flex-col gap-4">
-            <div>
-              <h2 className="text-base font-semibold">Outils et capacités</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Agent ne peut utiliser que les outils listés ici, avec les
-                permissions déclarées par le manifeste.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {manifest.tools.map((pluginTool) => (
-                <article
-                  className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border/50 bg-card p-4"
-                  key={pluginTool.id}
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <InfoIcon className="size-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="font-semibold">{pluginTool.label}</h3>
-                      <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                        {pluginTool.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="min-w-0 rounded-xl bg-muted/50 p-3">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                      Identifiant
-                    </p>
-                    <p className="mt-1 break-all font-mono text-xs text-foreground">
-                      {pluginTool.id}
-                    </p>
-                    <p className="mt-3 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                      Instruction Agent
-                    </p>
-                    <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">
-                      {pluginTool.systemHint}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="flex flex-col gap-4">
-            <div>
-              <h2 className="text-base font-semibold">
-                Permissions et sécurité
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Ces informations proviennent du manifeste contrôlé par le
-                serveur. Elles décrivent les capacités déclarées, pas les
-                actions réellement choisies par le modèle.
-              </p>
-            </div>
-            <div className="overflow-hidden rounded-2xl border border-border/50 bg-card">
-              <div className="divide-y divide-border/50">
-                {permissions.map((permission) => {
-                  const Icon = permission.icon;
-                  return (
-                    <div
-                      className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:gap-4"
-                      key={permission.label}
-                    >
-                      <span
-                        className={cn(
-                          "flex size-9 shrink-0 items-center justify-center rounded-xl",
-                          permission.tone === "positive"
-                            ? "bg-success/10 text-success"
-                            : permission.tone === "danger"
-                              ? "bg-destructive/10 text-destructive"
-                              : "bg-warning/10 text-warning"
-                        )}
-                      >
-                        <Icon className="size-4" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <p className="font-medium">{permission.label}</p>
-                          <span className="text-xs text-muted-foreground">
-                            {permission.value}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                          {permission.detail}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="flex items-start gap-3 rounded-2xl border border-border/50 bg-muted/20 p-4 text-sm leading-6 text-muted-foreground">
-              <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />
-              <p>
-                Les outils qui modifient des données ou effectuent une action
-                sensible restent bloqués tant que leur approbation n'a pas été
-                accordée pour les paramètres exacts de l'appel.
-              </p>
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-border/50 bg-muted/20 p-4 sm:p-5">
-            <div className="flex items-start gap-3">
-              <CircleCheckIcon className="mt-0.5 size-5 shrink-0 text-success" />
-              <div>
-                <h2 className="text-sm font-semibold">Utilisation</h2>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  Mentionnez ce plugin dans le chat avec{" "}
-                  <span className="font-semibold text-foreground">
-                    @{manifest.name}
-                  </span>{" "}
-                  pour l'utiliser dans une tâche. Agent choisira l'outil adapté
-                  à votre demande et appliquera les permissions ci-dessus.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {manifest.tags.length > 0 ? (
-            <section className="flex flex-col gap-3">
-              <h2 className="text-base font-semibold">Mots-clés</h2>
-              <div className="flex flex-wrap gap-1.5">
-                {manifest.tags.map((tag) => (
-                  <span
-                    className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
-                    key={tag}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </section>
-          ) : null}
+          <Tabs
+            defaultValue={
+              connector && !connection?.connected ? "connection" : "tools"
+            }
+            items={tabItems}
+            label={`Sections du plugin ${manifest.name}`}
+          />
 
           {confirmUninstall ? (
             <div

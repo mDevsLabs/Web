@@ -1,9 +1,6 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
-// Schéma de mot de passe PARTAGÉ avec le backend Hono (auth.ts) : les deux
-// parcours appliquent les mêmes bornes et ne peuvent pas diverger.
-import { checkPasswordPolicy } from "@/auth-password-policy";
 import type { ApiErrorCode } from "@/lib/api/error-codes";
 import { DEFAULT_MESSAGES_FR } from "@/lib/api/error-messages";
 import {
@@ -11,10 +8,14 @@ import {
   getClientIp,
   guardAuthAction,
 } from "@/lib/auth/actions-guard";
+import { setLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import {
+  LOGIN_VERIFY_COOKIE,
   OTP_CHALLENGE_COOKIE,
   TOTP_CHALLENGE_COOKIE,
 } from "@/lib/auth/otp-challenge";
+// Schéma de mot de passe partagé entre l'interface et les actions serveur.
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
 import {
   loginUser,
   registerUser,
@@ -53,10 +54,25 @@ async function setTotpChallengeCookie(challengeToken: string | undefined) {
   });
 }
 
+async function setLoginVerifyCookie(challengeToken: string | undefined) {
+  if (!challengeToken) {
+    return;
+  }
+  const cookieStore = await cookies();
+  cookieStore.set(LOGIN_VERIFY_COOKIE, challengeToken, {
+    httpOnly: true,
+    maxAge: 600,
+    path: "/",
+    sameSite: "lax",
+    secure: isProductionEnvironment,
+  });
+}
+
 async function clearOtpChallengeCookie() {
   try {
     const cookieStore = await cookies();
     cookieStore.delete(OTP_CHALLENGE_COOKIE);
+    cookieStore.delete(LOGIN_VERIFY_COOKIE);
   } catch {
     // Lecture seule en test ou contexte sans cookies.
   }
@@ -118,6 +134,8 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
   ).trim();
   const password = String(formData.get("password") || "");
   const acceptedTerms = formData.get("acceptedTerms");
+  const rawReturnTo = formData.get("returnTo");
+  const returnTo = typeof rawReturnTo === "string" ? rawReturnTo : undefined;
 
   if (acceptedTerms !== "true") {
     return {
@@ -150,6 +168,7 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
       identifier,
       ip: await getClientIp(),
       password,
+      ...(returnTo ? { returnTo } : {}),
       userAgent: headerStore.get("user-agent") || "",
     });
     if (!result.success) {
@@ -169,11 +188,21 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
       };
     }
 
+    if (result.status === "passkey_required" && result.loginVerifyToken) {
+      await setLoginVerifyCookie(result.loginVerifyToken);
+      return {
+        email: result.email || identifier,
+        status: "passkey_required",
+        success: true,
+      };
+    }
+
     // Réglage administrateur `require_login_verification = false` : un jeton a
     // été émis sans OTP, il doit être posé en session immédiatement (sinon le
     // formulaire attendrait un code qui ne viendra jamais).
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
       return {
         success: true,
         status: "authenticated",
@@ -181,7 +210,10 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
       };
     }
 
-    await setOtpChallengeCookie(result.challengeToken);
+    await Promise.all([
+      setOtpChallengeCookie(result.challengeToken),
+      setLoginVerifyCookie(result.loginVerifyToken),
+    ]);
 
     return {
       email: result.email || identifier,
@@ -254,6 +286,7 @@ export async function verifyLoginAction(
 
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
     }
     await clearOtpChallengeCookie();
 
@@ -262,7 +295,7 @@ export async function verifyLoginAction(
     console.error("Erreur verifyLoginAction:", err);
     return {
       code: "service_unavailable",
-      error: "Erreur serveur lors de la vérification du code.",
+      error: "Impossible de vérifier le code pour le moment.",
       success: false,
     };
   }
@@ -396,6 +429,7 @@ export async function verifyRegisterAction(
 
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
     }
     await clearOtpChallengeCookie();
     return { success: true, tier: result.tier };
@@ -412,7 +446,7 @@ export async function verifyRegisterAction(
     console.error("Erreur verifyRegisterAction:", err);
     return {
       code: "service_unavailable",
-      error: "Erreur serveur lors de la finalisation de l'inscription.",
+      error: "Impossible de finaliser l'inscription pour le moment.",
       success: false,
     };
   }

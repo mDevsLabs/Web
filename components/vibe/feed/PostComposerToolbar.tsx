@@ -158,7 +158,7 @@ export function PostComposerToolbar(props: PostComposerToolbarProps) {
             <button
               className={`p-2 rounded-full transition-colors ${
                 aiMenuOpen || aiBusy
-                  ? "bg-violet-500/20 text-violet-300"
+                  ? "bg-zinc-500/20 text-zinc-200"
                   : "text-zinc-400 hover:text-white hover:bg-zinc-900"
               }`}
               disabled={aiBusy}
@@ -375,7 +375,7 @@ export function PostComposerToolbar(props: PostComposerToolbarProps) {
             <button
               className={`p-2 rounded-full transition-colors ${
                 isAIGenerated
-                  ? "bg-violet-500/20 text-violet-300"
+                  ? "bg-zinc-500/20 text-zinc-200"
                   : "text-zinc-400 hover:text-white hover:bg-zinc-900"
               }`}
               onClick={() => setIsAIGenerated(!isAIGenerated)}
@@ -413,7 +413,7 @@ export function PostComposerToolbar(props: PostComposerToolbarProps) {
         <div className="flex items-center gap-3">
           <span className="text-[11px] font-mono text-zinc-500 max-w-24 truncate">
             {scheduledAt && validateSchedule() === null
-              ? `⏱ ${formatScheduleLabel(scheduledAt)}`
+              ? formatScheduleLabel(scheduledAt)
               : ""}
           </span>
 

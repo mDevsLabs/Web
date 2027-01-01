@@ -15,7 +15,7 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   server: {
     // URL distante cible chargée en production
-    url: process.env.VIBE_WEB_URL || 'https://mai-vibe.vercel.app',
+    url: process.env.VIBE_WEB_URL || 'https://app.mai.example/vibe',
     cleartext: false,
     androidScheme: 'https'
   },

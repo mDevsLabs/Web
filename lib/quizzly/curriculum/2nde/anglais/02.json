@@ -1,2548 +1,2589 @@
 {
+  "flashcards": [
+    {
+      "answer": "heritage / background",
+      "hint": "Heritage et background sont centraux dans les textes sur l'identité et les origines.",
+      "id": "2nde-anglais-02-fc-1",
+      "question": "Quels mots anglais renvoient à l'héritage et au parcours personnel ?"
+    },
+    {
+      "answer": "sibling / cousin",
+      "hint": "Sibling (frère ou sœur) et cousin sont du lexique familial de base.",
+      "id": "2nde-anglais-02-fc-2",
+      "question": "Quels mots anglais désignent des proches de la famille ?"
+    },
+    {
+      "answer": "recall / remind",
+      "hint": "Recall et remind expriment se remémorer ou rappeler quelque chose.",
+      "id": "2nde-anglais-02-fc-3",
+      "question": "Quels mots anglais se rattachent à la mémoire ?"
+    },
+    {
+      "answer": "migration / immigrant",
+      "hint": "Migration et immigrant appartiennent au lexique des mouvements de population.",
+      "id": "2nde-anglais-02-fc-4",
+      "question": "Quels termes évoquent le déplacement de populations ?"
+    }
+  ],
   "id": "2nde-anglais-02",
-  "year": "2nde",
-  "subject": "anglais",
-  "title": "Identité et échanges",
   "order": 2,
+  "subject": "anglais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Mémoire et identité » et « Voyager et échanger »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Mémoire et identité",
+      "Unité 2 — Voyager et échanger",
+      "Heritage et background sont centraux dans les textes sur l'identité et les origines.",
+      "Sibling (frère ou sœur) et cousin sont du lexique familial de base.",
+      "Recall et remind expriment se remémorer ou rappeler quelque chose."
+    ],
+    "summary": "Synthèse de Anglais (2nde) sur « Identité et échanges » : Mémoire et identité et Voyager et échanger.",
+    "title": "Identité et échanges"
+  },
+  "title": "Identité et échanges",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Mémoire et identité",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Vocabulaire de l'identité",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots anglais renvoient à l'héritage et au parcours personnel ?",
-              "options": ["heritage", "background", "boarding pass", "runway"],
               "correctAnswers": [0, 1],
-              "explanation": "Heritage et background sont centraux dans les textes sur l'identité et les origines."
+              "explanation": "Heritage et background sont centraux dans les textes sur l'identité et les origines.",
+              "id": "q1",
+              "options": ["heritage", "background", "boarding pass", "runway"],
+              "question": "Quels mots anglais renvoient à l'héritage et au parcours personnel ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Identity est le nom ; identify est le verbe.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment traduit-on « identité » en anglais ?",
               "options": [
                 "identity",
                 "identical",
                 "identify",
                 "identification"
               ],
-              "correctAnswers": [0],
-              "explanation": "Identity est le nom ; identify est le verbe."
+              "question": "Comment traduit-on « identité » en anglais ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Roots désigne les racines familiales ou culturelles.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Roots » évoque surtout :",
               "options": [
                 "les origines",
                 "les routes",
                 "les toits",
                 "les bottes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Roots désigne les racines familiales ou culturelles."
+              "question": "« Roots » évoque surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Belong to exprime l'appartenance à un groupe.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Belong to » signifie :",
               "options": [
                 "appartenir à",
                 "croire en",
                 "partir de",
                 "ressembler à"
               ],
-              "correctAnswers": [0],
-              "explanation": "Belong to exprime l'appartenance à un groupe."
+              "question": "« Belong to » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Self-esteem est fréquent dans les textes sur la confiance en soi.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Self-esteem » correspond à :",
               "options": [
                 "l'estime de soi",
                 "un autoportrait",
                 "l'égoïsme",
                 "la timidité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Self-esteem est fréquent dans les textes sur la confiance en soi."
+              "question": "« Self-esteem » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Self- compose des mots liés à la personne (self-confidence).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le préfixe « self- » indique :",
               "options": ["soi / de soi", "encore", "demi", "anti"],
-              "correctAnswers": [0],
-              "explanation": "Self- compose des mots liés à la personne (self-confidence)."
+              "question": "Le préfixe « self- » indique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Upbringing parle de la manière dont on a été élevé.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Upbringing » désigne :",
               "options": [
                 "l'éducation reçue dans l'enfance",
                 "un voyage",
                 "une révolte",
                 "un testament"
               ],
-              "correctAnswers": [0],
-              "explanation": "Upbringing parle de la manière dont on a été élevé."
+              "question": "« Upbringing » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Memory est le souvenir ; memorize signifie apprendre par cœur.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Quel nom anglais traduit « un souvenir » ?",
               "options": ["memory", "memorize", "memorial", "memorandum"],
-              "correctAnswers": [0],
-              "explanation": "Memory est le souvenir ; memorize signifie apprendre par cœur."
+              "question": "Quel nom anglais traduit « un souvenir » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ancestry désigne la filiation.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Ancestry » renvoie à :",
               "options": [
                 "les ancêtres / la lignée",
                 "l'avenir",
                 "la citoyenneté",
                 "un passeport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ancestry désigne la filiation."
+              "question": "« Ancestry » renvoie à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Background inclut le parcours et le contexte social.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Dans « cultural background », background signifie :",
               "options": [
                 "le contexte culturel",
                 "un fond d'écran",
                 "un recul",
                 "un décor de studio"
               ],
-              "correctAnswers": [0],
-              "explanation": "Background inclut le parcours et le contexte social."
+              "question": "Dans « cultural background », background signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vocabulaire de l'identité"
         },
         {
           "id": "q02",
-          "title": "Famille et générations",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots anglais désignent des proches de la famille ?",
-              "options": ["sibling", "cousin", "platform", "runway"],
               "correctAnswers": [0, 1],
-              "explanation": "Sibling (frère ou sœur) et cousin sont du lexique familial de base."
+              "explanation": "Sibling (frère ou sœur) et cousin sont du lexique familial de base.",
+              "id": "q1",
+              "options": ["sibling", "cousin", "platform", "runway"],
+              "question": "Quels mots anglais désignent des proches de la famille ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sibling est neutre pour frère ou sœur.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Sibling » désigne :",
               "options": [
                 "un frère ou une sœur",
                 "un cousin",
                 "un grand-parent",
                 "un beau-parent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sibling est neutre pour frère ou sœur."
+              "question": "« Sibling » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Generation gap traduit l'écart de valeurs entre générations.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Generation gap » évoque :",
               "options": [
                 "l'écart entre générations",
                 "un trou de mémoire",
                 "un fossé géographique",
                 "une panne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Generation gap traduit l'écart de valeurs entre générations."
+              "question": "« Generation gap » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Grandparents regroupe grand-mère et grand-père.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Comment dit-on « les grands-parents » ?",
               "options": [
                 "grandparents",
                 "grandchildren",
                 "grandstand",
                 "grandmaster"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grandparents regroupe grand-mère et grand-père."
+              "question": "Comment dit-on « les grands-parents » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Foster family désigne l'accueil temporaire d'enfants.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Foster family » renvoie à :",
               "options": [
                 "une famille d'accueil",
                 "une famille nombreuse",
                 "une famille royale",
                 "une famille d'expatriés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Foster family désigne l'accueil temporaire d'enfants."
+              "question": "« Foster family » renvoie à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Single-parent family = un seul parent assume l'éducation.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Single-parent family » signifie :",
               "options": [
                 "famille monoparentale",
                 "famille sans enfant",
                 "famille recomposée",
                 "famille multiculturelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Single-parent family = un seul parent assume l'éducation."
+              "question": "« Single-parent family » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nephew = neveu ; niece = nièce.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Nephew » est :",
               "options": ["le neveu", "la nièce", "le cousin", "le gendre"],
-              "correctAnswers": [0],
-              "explanation": "Nephew = neveu ; niece = nièce."
+              "question": "« Nephew » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "In-laws regroupe beaux-parents, beau-frère, etc.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« In-laws » désigne :",
               "options": [
                 "la belle-famille",
                 "les voisins",
                 "les héritiers",
                 "les colocataires"
               ],
-              "correctAnswers": [0],
-              "explanation": "In-laws regroupe beaux-parents, beau-frère, etc."
+              "question": "« In-laws » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Descendant = personne issue d'une lignée.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Descendant » signifie :",
               "options": [
                 "un descendant",
                 "un ancêtre",
                 "un collègue",
                 "un étranger"
               ],
-              "correctAnswers": [0],
-              "explanation": "Descendant = personne issue d'une lignée."
+              "question": "« Descendant » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Family tree visualise les générations et liens familiaux.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Family tree » correspond à :",
               "options": [
                 "un arbre généalogique",
                 "un arbre en forêt",
                 "un plan de maison",
                 "un organigramme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Family tree visualise les générations et liens familiaux."
+              "question": "« Family tree » correspond à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Famille et générations"
         },
         {
           "id": "q03",
-          "title": "Mémoire et souvenirs",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots anglais se rattachent à la mémoire ?",
-              "options": ["recall", "remind", "refund", "reboot"],
               "correctAnswers": [0, 1],
-              "explanation": "Recall et remind expriment se remémorer ou rappeler quelque chose."
+              "explanation": "Recall et remind expriment se remémorer ou rappeler quelque chose.",
+              "id": "q1",
+              "options": ["recall", "remind", "refund", "reboot"],
+              "question": "Quels mots anglais se rattachent à la mémoire ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Childhood memories = souvenirs de la petite enfance.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Childhood memories » signifie :",
               "options": [
                 "souvenirs d'enfance",
                 "enfants célèbres",
                 "jeux scolaires",
                 "punitions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Childhood memories = souvenirs de la petite enfance."
+              "question": "« Childhood memories » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Remember peut être transitif ou suivi d'une proposition.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le verbe « remember » peut être suivi de :",
               "options": [
                 "un complément (remember something)",
                 "jamais d'objet",
                 "only must",
                 "only -ing obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Remember peut être transitif ou suivi d'une proposition."
+              "question": "Le verbe « remember » peut être suivi de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forget = oublier, opposé de remember.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Forget » signifie :",
               "options": ["oublier", "pardonner", "interdire", "prévoir"],
-              "correctAnswers": [0],
-              "explanation": "Forget = oublier, opposé de remember."
+              "question": "« Forget » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Memoir est un récit centré sur la mémoire personnelle.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un « memoir » est :",
               "options": [
                 "un récit autobiographique",
                 "un monument",
                 "une loi",
                 "un visa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Memoir est un récit centré sur la mémoire personnelle."
+              "question": "Un « memoir » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nostalgic = nostalgique, attaché au passé.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Nostalgic » décrit quelqu'un :",
               "options": [
                 "nostalgique",
                 "indifférent au passé",
                 "sans bagages",
                 "polyglotte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nostalgic = nostalgique, attaché au passé."
+              "question": "« Nostalgic » décrit quelqu'un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Flashback = analepse, scène du passé insérée.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Flashback » dans un récit désigne :",
               "options": [
                 "un retour en arrière temporel",
                 "un éclair",
                 "une photo",
                 "un accident"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flashback = analepse, scène du passé insérée."
+              "question": "« Flashback » dans un récit désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Keep in mind = ne pas oublier une information.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Keep in mind » veut dire :",
               "options": [
                 "garder à l'esprit",
                 "garder en main",
                 "mettre en ligne",
                 "jeter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Keep in mind = ne pas oublier une information."
+              "question": "« Keep in mind » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Commemorate = honorer un souvenir collectif.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Commemorate » signifie :",
               "options": ["commémorer", "commenter", "commencer", "commercer"],
-              "correctAnswers": [0],
-              "explanation": "Commemorate = honorer un souvenir collectif."
+              "question": "« Commemorate » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Unforgettable = qui ne peut être oublié.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Unforgettable » qualifie :",
               "options": [
                 "quelque chose d'inoubliable",
                 "quelque chose d'oubliable",
                 "un billet perdu",
                 "un retard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unforgettable = qui ne peut être oublié."
+              "question": "« Unforgettable » qualifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mémoire et souvenirs"
         },
         {
           "id": "q04",
-          "title": "Origines et migration",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes évoquent le déplacement de populations ?",
-              "options": ["migration", "immigrant", "elevator", "invoice"],
               "correctAnswers": [0, 1],
-              "explanation": "Migration et immigrant appartiennent au lexique des mouvements de population."
+              "explanation": "Migration et immigrant appartiennent au lexique des mouvements de population.",
+              "id": "q1",
+              "options": ["migration", "immigrant", "elevator", "invoice"],
+              "question": "Quels termes évoquent le déplacement de populations ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Homeland = terre natale ou pays d'origine.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Homeland » désigne :",
               "options": [
                 "le pays d'origine",
                 "la maison d'hôtes",
                 "le domicile secondaire",
                 "la banlieue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Homeland = terre natale ou pays d'origine."
+              "question": "« Homeland » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Diaspora = population dispersée hors de son pays d'origine.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Diaspora » renvoie à :",
               "options": [
                 "une communauté dispersée",
                 "une fête nationale",
                 "un dialecte",
                 "un passeport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diaspora = population dispersée hors de son pays d'origine."
+              "question": "« Diaspora » renvoie à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Native = né sur un territoire ou langue maternelle.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Native » peut signifier :",
               "options": ["natif / originaire", "navire", "nocturne", "neutre"],
-              "correctAnswers": [0],
-              "explanation": "Native = né sur un territoire ou langue maternelle."
+              "question": "« Native » peut signifier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Settle down = s'installer, fonder un foyer.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Settle down » suggère :",
               "options": [
                 "s'installer durablement",
                 "s'endormir vite",
                 "régler une addition",
                 "partir en courant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Settle down = s'installer, fonder un foyer."
+              "question": "« Settle down » suggère :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Expat = expatrié vivant à l'étranger.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Expat » est une abréviation de :",
               "options": ["expatriate", "expert", "export", "expense"],
-              "correctAnswers": [0],
-              "explanation": "Expat = expatrié vivant à l'étranger."
+              "question": "« Expat » est une abréviation de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Border = frontière entre pays ou régions.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Border » signifie :",
               "options": [
                 "frontière",
                 "bordure de page",
                 "ordre",
                 "bordure de route seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Border = frontière entre pays ou régions."
+              "question": "« Border » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Citizenship = statut de citoyen d'un État.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Citizenship » correspond à :",
               "options": [
                 "la citoyenneté",
                 "la politesse",
                 "la célébrité",
                 "la censure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Citizenship = statut de citoyen d'un État."
+              "question": "« Citizenship » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Multicultural = plusieurs cultures coexistent.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Multicultural » décrit une société :",
               "options": [
                 "multiculturelle",
                 "monolingue",
                 "uniforme",
                 "fermée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multicultural = plusieurs cultures coexistent."
+              "question": "« Multicultural » décrit une société :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "First-generation distingue les migrants ou enfants de migrants.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« First-generation » désigne souvent :",
               "options": [
                 "la première génération née ou installée dans un nouveau pays",
                 "les ancêtres lointains",
                 "les touristes",
                 "les diplomates"
               ],
-              "correctAnswers": [0],
-              "explanation": "First-generation distingue les migrants ou enfants de migrants."
+              "question": "« First-generation » désigne souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Origines et migration"
         },
         {
           "id": "q05",
-          "title": "Personnalité et caractère",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adjectifs décrivent une personnalité en anglais ?",
-              "options": ["outgoing", "shy", "runway", "departure gate"],
               "correctAnswers": [0, 1],
-              "explanation": "Outgoing (sociable) et shy (timide) décrivent des traits de caractère."
+              "explanation": "Outgoing (sociable) et shy (timide) décrivent des traits de caractère.",
+              "id": "q1",
+              "options": ["outgoing", "shy", "runway", "departure gate"],
+              "question": "Quels adjectifs décrivent une personnalité en anglais ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Outgoing = qui aime la compagnie des autres.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Outgoing » signifie :",
               "options": [
                 "sociable / ouvert",
                 "sortant du bâtiment",
                 "en retard",
                 "silencieux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outgoing = qui aime la compagnie des autres."
+              "question": "« Outgoing » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Determined = qui persévère pour atteindre un but.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Determined » veut dire :",
               "options": ["déterminé", "détruit", "détendu", "déçu"],
-              "correctAnswers": [0],
-              "explanation": "Determined = qui persévère pour atteindre un but."
+              "question": "« Determined » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stubborn = obstiné, têtu.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Stubborn » est :",
               "options": ["têtu", "studieux", "stupide", "stérile"],
-              "correctAnswers": [0],
-              "explanation": "Stubborn = obstiné, têtu."
+              "question": "« Stubborn » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sensitive = réceptif émotionnellement ou aux stimuli.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Sensitive » peut signifier :",
               "options": [
                 "sensible / sensible émotionnellement",
                 "insensible",
                 "soldat",
                 "solide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sensitive = réceptif émotionnellement ou aux stimuli."
+              "question": "« Sensitive » peut signifier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Trait = caractéristique stable de la personnalité.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Trait » dans « personality trait » est :",
               "options": [
                 "un trait de caractère",
                 "un trait de pinceau",
                 "un traité",
                 "un ticket"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trait = caractéristique stable de la personnalité."
+              "question": "« Trait » dans « personality trait » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Introvert = qui recharge son énergie dans la solitude.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Introvert » désigne :",
               "options": [
                 "une personne introvertie",
                 "un verbe",
                 "un pays",
                 "un sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Introvert = qui recharge son énergie dans la solitude."
+              "question": "« Introvert » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Extrovert = sociable, à l'aise en groupe.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Extrovert » est l'opposé conceptuel de :",
               "options": ["introvert", "invert", "advert", "convert"],
-              "correctAnswers": [0],
-              "explanation": "Extrovert = sociable, à l'aise en groupe."
+              "question": "« Extrovert » est l'opposé conceptuel de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Reliable = sur qui on peut compter.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Reliable » signifie :",
               "options": ["fiable", "rapide", "riche", "ridicule"],
-              "correctAnswers": [0],
-              "explanation": "Reliable = sur qui on peut compter."
+              "question": "« Reliable » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Mood » correspond à :",
-              "options": ["l'humeur", "la lune", "la mode", "le bois"],
               "correctAnswers": [0],
-              "explanation": "Mood = état d'esprit momentané."
+              "explanation": "Mood = état d'esprit momentané.",
+              "id": "q10",
+              "options": ["l'humeur", "la lune", "la mode", "le bois"],
+              "question": "« Mood » correspond à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Personnalité et caractère"
         },
         {
           "id": "q06",
-          "title": "Nationalité et appartenance",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Nationality et citizenship relient identité et statut politique.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots relient une personne à un pays ?",
               "options": [
                 "nationality",
                 "citizenship",
                 "luggage tag",
                 "jet lag"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nationality et citizenship relient identité et statut politique."
+              "question": "Quels mots relient une personne à un pays ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "British = britannique (UK).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« British » décrit :",
               "options": [
                 "une personne ou chose du Royaume-Uni",
                 "une personne de Belgique",
                 "un dialecte allemand",
                 "un plat italien"
               ],
-              "correctAnswers": [0],
-              "explanation": "British = britannique (UK)."
+              "question": "« British » décrit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En cours d'anglais, American désigne surtout les USA.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« American » renvoie aux :",
               "options": [
                 "États-Unis (usage courant)",
                 "Amériques entières toujours",
                 "Antilles seulement",
                 "Amazone"
               ],
-              "correctAnswers": [0],
-              "explanation": "En cours d'anglais, American désigne surtout les USA."
+              "question": "« American » renvoie aux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Flag = drapeau national.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Flag » signifie :",
               "options": ["drapeau", "flaque", "flamme", "flair"],
-              "correctAnswers": [0],
-              "explanation": "Flag = drapeau national."
+              "question": "« Flag » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "National anthem = hymne national.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Anthem » dans « national anthem » est :",
               "options": ["l'hymne", "l'antenne", "l'anecdote", "l'antidote"],
-              "correctAnswers": [0],
-              "explanation": "National anthem = hymne national."
+              "question": "« Anthem » dans « national anthem » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Patriotism = attachement à son pays.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Patriotism » désigne :",
               "options": [
                 "le patriotisme",
                 "le tourisme",
                 "le pétrissage",
                 "le patronat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patriotism = attachement à son pays."
+              "question": "« Patriotism » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dual nationality = deux nationalités reconnues.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Dual nationality » signifie :",
               "options": [
                 "double nationalité",
                 "double langue",
                 "double voyage",
                 "double chambre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dual nationality = deux nationalités reconnues."
+              "question": "« Dual nationality » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Minority = groupe minoritaire au sein d'une société.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Minority » dans un texte social désigne :",
               "options": [
                 "une minorité",
                 "une minuterie",
                 "un mineur d'âge seulement",
                 "un minibus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Minority = groupe minoritaire au sein d'une société."
+              "question": "« Minority » dans un texte social désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Community = groupe partageant un lieu ou des intérêts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Community » veut dire :",
               "options": ["communauté", "commodité", "communiqué", "communion"],
-              "correctAnswers": [0],
-              "explanation": "Community = groupe partageant un lieu ou des intérêts."
+              "question": "« Community » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Identity card = pièce officielle d'identification.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Identity card » correspond à :",
               "options": [
                 "une carte d'identité",
                 "une carte bancaire",
                 "une carte postale",
                 "un permis de conduire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Identity card = pièce officielle d'identification."
+              "question": "« Identity card » correspond à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nationalité et appartenance"
         },
         {
           "id": "q07",
-          "title": "Traditions et héritage culturel",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots évoquent la transmission culturelle ?",
-              "options": ["tradition", "heritage", "hand luggage", "stopover"],
               "correctAnswers": [0, 1],
-              "explanation": "Tradition et heritage désignent ce qui se transmet entre générations."
+              "explanation": "Tradition et heritage désignent ce qui se transmet entre générations.",
+              "id": "q1",
+              "options": ["tradition", "heritage", "hand luggage", "stopover"],
+              "question": "Quels mots évoquent la transmission culturelle ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Custom = usage social répété (coutume).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Custom » (nom) signifie souvent :",
               "options": [
                 "une coutume",
                 "un client",
                 "une douane",
                 "un costume uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Custom = usage social répété (coutume)."
+              "question": "« Custom » (nom) signifie souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Folklore = danses, récits et pratiques populaires.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Folklore » désigne :",
               "options": ["traditions populaires", "folie", "forêt", "forum"],
-              "correctAnswers": [0],
-              "explanation": "Folklore = danses, récits et pratiques populaires."
+              "question": "« Folklore » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ceremony = rituel officiel ou symbolique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Ceremony » correspond à :",
               "options": [
                 "une cérémonie",
                 "une cerise",
                 "une cérémonie secrète only",
                 "un ciment"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ceremony = rituel officiel ou symbolique."
+              "question": "« Ceremony » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Celebrate = fêter un événement.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Celebrate » signifie :",
               "options": [
                 "célébrer",
                 "accélérer",
                 "censurer",
                 "célébrer uniquement un anniversaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Celebrate = fêter un événement."
+              "question": "« Celebrate » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hand down = transmettre de génération en génération.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Hand down » (traditions) veut dire :",
               "options": [
                 "transmettre",
                 "abattre",
                 "remettre en main propre un colis",
                 "descendre un escalier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hand down = transmettre de génération en génération."
+              "question": "« Hand down » (traditions) veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Native speaker = langue apprise dès l'enfance.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Native speaker » est :",
               "options": [
                 "un locuteur natif",
                 "un orateur en public",
                 "un traducteur",
                 "un touriste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Native speaker = langue apprise dès l'enfance."
+              "question": "« Native speaker » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dialect = variante régionale d'une langue.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Dialect » désigne :",
               "options": [
                 "un dialecte",
                 "un dialogue",
                 "un diabète",
                 "un diamant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dialect = variante régionale d'une langue."
+              "question": "« Dialect » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sacred = considéré comme saint ou inviolable.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Sacred » signifie :",
               "options": [
                 "sacré",
                 "sacré uniquement religieux strict",
                 "sale",
                 "sec"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sacred = considéré comme saint ou inviolable."
+              "question": "« Sacred » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Legacy = ce qui est transmis après une personne ou époque.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Legacy » renvoie à :",
               "options": [
                 "un héritage laissé aux suivants",
                 "une légende seulement",
                 "une légion",
                 "un legs fiscal only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Legacy = ce qui est transmis après une personne ou époque."
+              "question": "« Legacy » renvoie à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Traditions et héritage culturel"
         },
         {
           "id": "q08",
-          "title": "Biographie et temps du récit",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Past simple et present perfect situent des faits biographiques.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels temps anglais servent souvent à raconter une vie passée ?",
               "options": [
                 "past simple",
                 "present perfect",
                 "future perfect",
                 "future continuous only"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Past simple et present perfect situent des faits biographiques."
+              "question": "Quels temps anglais servent souvent à raconter une vie passée ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Was born = naissance située dans le passé.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Was born » est au :",
               "options": [
                 "past simple",
                 "present simple",
                 "future",
                 "present continuous"
               ],
-              "correctAnswers": [0],
-              "explanation": "Was born = naissance située dans le passé."
+              "question": "« Was born » est au :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Present perfect relie un passé au moment présent.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Has lived » (He has lived in London) suggère :",
               "options": [
                 "un lien avec le présent",
                 "un futur certain",
                 "une habitude uniquement passée",
                 "une négation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Present perfect relie un passé au moment présent."
+              "question": "« Has lived » (He has lived in London) suggère :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Used to = quelque chose vrai avant, plus maintenant.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Used to » exprime :",
               "options": [
                 "une habitude passée",
                 "une obligation",
                 "un futur proche",
                 "une permission"
               ],
-              "correctAnswers": [0],
-              "explanation": "Used to = quelque chose vrai avant, plus maintenant."
+              "question": "« Used to » exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Autobiography = l'auteur raconte sa vie.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Autobiography » est :",
               "options": [
                 "récit de sa propre vie",
                 "biographie d'un autre",
                 "roman policier",
                 "poème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autobiography = l'auteur raconte sa vie."
+              "question": "« Autobiography » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Biography = vie racontée par un tiers.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Biography » est :",
               "options": [
                 "récit de la vie d'une autre personne",
                 "récit de sa propre vie",
                 "carte d'identité",
                 "journal intime obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Biography = vie racontée par un tiers."
+              "question": "« Biography » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Childhood = période de l'enfance.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Childhood » signifie :",
               "options": [
                 "enfance",
                 "enfantillage",
                 "enfantement",
                 "enfantine seulement adjectif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Childhood = période de l'enfance."
+              "question": "« Childhood » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Achievement = accomplissement notable.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Achievement » désigne :",
               "options": [
                 "une réussite",
                 "un achat",
                 "un acheminement",
                 "un achèvement négatif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Achievement = accomplissement notable."
+              "question": "« Achievement » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Struggle = effort contre des obstacles.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Struggle » peut signifier :",
               "options": [
                 "une lutte / des difficultés",
                 "une structure",
                 "un struggle uniquement sportif",
                 "un stage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Struggle = effort contre des obstacles."
+              "question": "« Struggle » peut signifier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Milestone = moment clé du parcours personnel.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Milestone » dans une vie évoque :",
               "options": [
                 "une étape importante",
                 "une pierre tombale",
                 "un kilomètre",
                 "un poteau indicateur routier seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Milestone = moment clé du parcours personnel."
+              "question": "« Milestone » dans une vie évoque :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Biographie et temps du récit"
         },
         {
           "id": "q09",
-          "title": "Diversité et inclusion",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Diversity et inclusion sont des mots-clés du thème identité collective.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes relèvent de la diversité sociale ?",
               "options": [
                 "diversity",
                 "inclusion",
                 "departure lounge",
                 "runway"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Diversity et inclusion sont des mots-clés du thème identité collective."
+              "question": "Quels termes relèvent de la diversité sociale ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gender = genre (identité ou catégorie sociale).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Gender » correspond à :",
               "options": [
                 "le genre",
                 "le gendarme",
                 "le genou",
                 "la génération"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gender = genre (identité ou catégorie sociale)."
+              "question": "« Gender » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Equality = égalité de droits ou de traitement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Equality » signifie :",
               "options": [
                 "égalité",
                 "équité financière seulement",
                 "équation",
                 "équilibre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Equality = égalité de droits ou de traitement."
+              "question": "« Equality » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Discrimination = traitement défavorable d'un groupe.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Discrimination » en anglais désigne :",
               "options": [
                 "discrimination / traitement injuste",
                 "discussion",
                 "discretion",
                 "distinction positive only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discrimination = traitement défavorable d'un groupe."
+              "question": "« Discrimination » en anglais désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Respect = considération envers autrui.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Respect » se traduit par :",
               "options": ["respect", "inspect", "aspect", "suspect"],
-              "correctAnswers": [0],
-              "explanation": "Respect = considération envers autrui."
+              "question": "« Respect » se traduit par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tolerance = acceptation des différences.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Tolerance » veut dire :",
               "options": [
                 "tolérance",
                 "tolérance médicale only",
                 "totalité",
                 "tôle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tolerance = acceptation des différences."
+              "question": "« Tolerance » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stereotype = image simplifiée d'un groupe.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Stereotype » est :",
               "options": [
                 "un stéréotype",
                 "un stéréo",
                 "un stérilet",
                 "un stéril"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stereotype = image simplifiée d'un groupe."
+              "question": "« Stereotype » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Identity politics = enjeux liés au genre, origine, etc.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Identity politics » évoque :",
               "options": [
                 "revendications liées à l'identité collective",
                 "politique des passeports",
                 "politique économique",
                 "sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Identity politics = enjeux liés au genre, origine, etc."
+              "question": "« Identity politics » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "LGBTQ+ regroupe des identités minoritaires de genre et orientation.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« LGBTQ+ » dans un texte scolaire renvoie à :",
               "options": [
                 "communautés et identités de genre/orientation",
                 "un club sportif",
                 "une langue",
                 "une monnaie"
               ],
-              "correctAnswers": [0],
-              "explanation": "LGBTQ+ regroupe des identités minoritaires de genre et orientation."
+              "question": "« LGBTQ+ » dans un texte scolaire renvoie à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Empowerment = renforcer la capacité d'agir.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Empowerment » signifie :",
               "options": [
                 "autonomisation / prise de pouvoir",
                 "emploi",
                 "emprisonnement",
                 "empire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Empowerment = renforcer la capacité d'agir."
+              "question": "« Empowerment » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Diversité et inclusion"
         },
         {
           "id": "q10",
-          "title": "Bilan — mémoire et identité",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Heritage/roots et memory/identity résument le lexique du thème.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels groupes de mots relient mémoire et identité ?",
               "options": [
                 "heritage — roots",
                 "memory — identity",
                 "runway — gate",
                 "refund — receipt"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Heritage/roots et memory/identity résument le lexique du thème."
+              "question": "Quels groupes de mots relient mémoire et identité ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Who am I? interroge le sens de soi et du parcours.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Who am I? » est une question typique sur :",
               "options": [
                 "l'identité",
                 "l'horaire des vols",
                 "la météo",
                 "les maths"
               ],
-              "correctAnswers": [0],
-              "explanation": "Who am I? interroge le sens de soi et du parcours."
+              "question": "« Who am I? » est une question typique sur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Life story = récit biographique personnel.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Life story » signifie :",
               "options": [
                 "histoire de vie",
                 "histoire naturelle",
                 "nouvelle policier",
                 "liste de courses"
               ],
-              "correctAnswers": [0],
-              "explanation": "Life story = récit biographique personnel."
+              "question": "« Life story » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Values = principes qui guident une personne ou un groupe.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Values » dans un texte identitaire désigne :",
               "options": [
                 "les valeurs",
                 "les valises",
                 "les vallées",
                 "les votes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Values = principes qui guident une personne ou un groupe."
+              "question": "« Values » dans un texte identitaire désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Witness = personne qui a vu ou vécu un événement.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Witness » (nom) peut désigner :",
               "options": ["un témoin", "un bracelet", "un week-end", "un wig"],
-              "correctAnswers": [0],
-              "explanation": "Witness = personne qui a vu ou vécu un événement."
+              "question": "« Witness » (nom) peut désigner :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Oral history = témoignages recueillis à l'oral.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Oral history » est :",
               "options": [
                 "histoire orale",
                 "histoire officielle only",
                 "histoire géologique",
                 "histoire sportive"
               ],
-              "correctAnswers": [0],
-              "explanation": "Oral history = témoignages recueillis à l'oral."
+              "question": "« Oral history » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sense of belonging = se sentir membre d'un groupe.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Sense of belonging » traduit :",
               "options": [
                 "sentiment d'appartenance",
                 "sens de l'odorat",
                 "sens de l'humour",
                 "direction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sense of belonging = se sentir membre d'un groupe."
+              "question": "« Sense of belonging » traduit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mixed heritage = plusieurs origines culturelles ou familiales.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Mixed heritage » évoque :",
               "options": [
                 "un héritage mixte / origines multiples",
                 "un héritage monétaire",
                 "un mélange de couleurs only",
                 "un plat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mixed heritage = plusieurs origines culturelles ou familiales."
+              "question": "« Mixed heritage » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Remembrance = acte de se souvenir solennellement.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Remembrance » se rapproche de :",
               "options": [
                 "commémoration / souvenir",
                 "remboursement",
                 "remerciement only",
                 "remplacement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Remembrance = acte de se souvenir solennellement."
+              "question": "« Remembrance » se rapproche de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Define yourself = expliquer qui l'on est.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Define yourself » invite à :",
               "options": [
                 "se définir",
                 "se défiler",
                 "se défendre en justice",
                 "se déconnecter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Define yourself = expliquer qui l'on est."
+              "question": "« Define yourself » invite à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bilan — mémoire et identité"
         }
-      ]
+      ],
+      "title": "Mémoire et identité"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Voyager et échanger",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Voyager — vocabulaire de base",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots appartiennent au lexique du voyage ?",
-              "options": ["journey", "trip", "spreadsheet", "blackboard"],
               "correctAnswers": [0, 1],
-              "explanation": "Journey et trip désignent un déplacement ou un voyage."
+              "explanation": "Journey et trip désignent un déplacement ou un voyage.",
+              "id": "q1",
+              "options": ["journey", "trip", "spreadsheet", "blackboard"],
+              "question": "Quels mots appartiennent au lexique du voyage ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Travel = voyager / le voyage en général.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Travel » est surtout :",
               "options": [
                 "un verbe / nom de déplacement",
                 "un adjectif",
                 "une préposition",
                 "un adverbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Travel = voyager / le voyage en général."
+              "question": "« Travel » est surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Abroad = hors de son pays.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Abroad » signifie :",
               "options": ["à l'étranger", "à bord", "abordé", "au-dessus"],
-              "correctAnswers": [0],
-              "explanation": "Abroad = hors de son pays."
+              "question": "« Abroad » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Destination = lieu où l'on se rend.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Destination » correspond à :",
               "options": [
                 "destination",
                 "destitution",
                 "distinction",
                 "disposition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Destination = lieu où l'on se rend."
+              "question": "« Destination » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Luggage/baggage = bagages en voyage.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Luggage » (UK) et « baggage » (US) désignent :",
               "options": [
                 "les bagages",
                 "les billets",
                 "les passagers",
                 "les pilotes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Luggage/baggage = bagages en voyage."
+              "question": "« Luggage » (UK) et « baggage » (US) désignent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sightseeing = tourisme culturel sur place.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Sightseeing » veut dire :",
               "options": [
                 "visiter les curiosités",
                 "voir mal",
                 "perdre de vue",
                 "regarder la télé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sightseeing = tourisme culturel sur place."
+              "question": "« Sightseeing » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Guidebook = livre de conseils pour voyageurs.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Guidebook » est :",
               "options": [
                 "un guide touristique",
                 "un manuel scolaire",
                 "un carnet de notes",
                 "un passeport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Guidebook = livre de conseils pour voyageurs."
+              "question": "« Guidebook » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Backpacker = touriste économique avec sac à dos.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Backpacker » désigne :",
               "options": [
                 "un voyageur avec sac à dos",
                 "un randonneur en montagne only",
                 "un coursier",
                 "un pilote"
               ],
-              "correctAnswers": [0],
-              "explanation": "Backpacker = touriste économique avec sac à dos."
+              "question": "« Backpacker » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Itinerary = plan détaillé du voyage.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Itinerary » signifie :",
               "options": ["itinéraire", "ironie", "irritation", "intervalle"],
-              "correctAnswers": [0],
-              "explanation": "Itinerary = plan détaillé du voyage."
+              "question": "« Itinerary » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Foreign » qualifie :",
-              "options": ["étranger", "forestier", "formel", "fortuit"],
               "correctAnswers": [0],
-              "explanation": "Foreign = qui vient d'un autre pays."
+              "explanation": "Foreign = qui vient d'un autre pays.",
+              "id": "q10",
+              "options": ["étranger", "forestier", "formel", "fortuit"],
+              "question": "« Foreign » qualifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Voyager — vocabulaire de base"
         },
         {
           "id": "q02",
-          "title": "Transports et aéroport",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes sont liés à l'aéroport ?",
-              "options": ["boarding pass", "runway", "blackboard", "worksheet"],
               "correctAnswers": [0, 1],
-              "explanation": "Boarding pass (carte d'embarquement) et runway (piste) sont du lexique aéroportuaire."
+              "explanation": "Boarding pass (carte d'embarquement) et runway (piste) sont du lexique aéroportuaire.",
+              "id": "q1",
+              "options": ["boarding pass", "runway", "blackboard", "worksheet"],
+              "question": "Quels termes sont liés à l'aéroport ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Check-in = s'enregistrer avant le vol.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Check-in » désigne :",
               "options": [
                 "l'enregistrement (vol ou hôtel)",
                 "la caisse",
                 "la fin du vol",
                 "la douane"
               ],
-              "correctAnswers": [0],
-              "explanation": "Check-in = s'enregistrer avant le vol."
+              "question": "« Check-in » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Delay = retard par rapport à l'horaire prévu.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Delay » signifie :",
               "options": [
                 "retard",
                 "délai positif only",
                 "départ",
                 "décollage immédiat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Delay = retard par rapport à l'horaire prévu."
+              "question": "« Delay » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gate = zone d'embarquement numérotée.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Gate » à l'aéroport est :",
               "options": [
                 "la porte d'embarquement",
                 "un portail web",
                 "une barrière de péage",
                 "une clôture de jardin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gate = zone d'embarquement numérotée."
+              "question": "« Gate » à l'aéroport est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Customs = douanes dans un récit de voyage international.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Customs » (douane) se distingue de « customs » (coutumes) par :",
               "options": [
                 "le contexte du voyage",
                 "la prononciation uniquement",
                 "l'orthographe différente",
                 "aucune ambiguïté jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Customs = douanes dans un récit de voyage international."
+              "question": "« Customs » (douane) se distingue de « customs » (coutumes) par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Layover/stopover = pause entre deux vols.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Layover » / « stopover » évoque :",
               "options": [
                 "une escale",
                 "un atterrissage d'urgence",
                 "un vol direct",
                 "un remboursement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Layover/stopover = pause entre deux vols."
+              "question": "« Layover » / « stopover » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Round trip = billet aller-retour.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Round trip » (US) correspond souvent au UK :",
               "options": [
                 "return ticket / aller-retour",
                 "one-way",
                 "single room",
                 "round table"
               ],
-              "correctAnswers": [0],
-              "explanation": "Round trip = billet aller-retour."
+              "question": "« Round trip » (US) correspond souvent au UK :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Platform = quai de train.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Platform » en gare signifie :",
               "options": [
                 "quai",
                 "plateforme numérique",
                 "estrade",
                 "plan de travail"
               ],
-              "correctAnswers": [0],
-              "explanation": "Platform = quai de train."
+              "question": "« Platform » en gare signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Commute = se déplacer régulièrement pour le travail.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Commute » désigne :",
               "options": [
                 "trajet domicile-travail",
                 "communier",
                 "commenter",
                 "commettre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commute = se déplacer régulièrement pour le travail."
+              "question": "« Commute » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jet lag = fatigue due au changement de fuseau.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Jet lag » est :",
               "options": [
                 "le décalage horaire",
                 "un retard de jet",
                 "un bagage perdu",
                 "un type de visa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jet lag = fatigue due au changement de fuseau."
+              "question": "« Jet lag » est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Transports et aéroport"
         },
         {
           "id": "q03",
-          "title": "Hébergement et séjour",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots concernent le logement en voyage ?",
-              "options": ["accommodation", "hostel", "runway", "departure tax"],
               "correctAnswers": [0, 1],
-              "explanation": "Accommodation et hostel relèvent de l'hébergement touristique."
+              "explanation": "Accommodation et hostel relèvent de l'hébergement touristique.",
+              "id": "q1",
+              "options": ["accommodation", "hostel", "runway", "departure tax"],
+              "question": "Quels mots concernent le logement en voyage ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Book = réserver (book a room).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Book a room » signifie :",
               "options": [
                 "réserver une chambre",
                 "lire une chambre",
                 "peindre une chambre",
                 "louer un avion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Book = réserver (book a room)."
+              "question": "« Book a room » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Check out = fin de séjour et paiement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Check out » à l'hôtel veut dire :",
               "options": [
                 "régler et quitter l'hôtel",
                 "vérifier dehors",
                 "sortir discrètement sans payer",
                 "chercher"
               ],
-              "correctAnswers": [0],
-              "explanation": "Check out = fin de séjour et paiement."
+              "question": "« Check out » à l'hôtel veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Single room = une personne.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Single room » est :",
               "options": [
                 "chambre simple",
                 "chambre pour deux",
                 "salle de classe",
                 "billet simple"
               ],
-              "correctAnswers": [0],
-              "explanation": "Single room = une personne."
+              "question": "« Single room » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Twin room = deux lits individuels.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Twin room » propose :",
               "options": [
                 "deux lits séparés",
                 "un lit double",
                 "deux salles de bain",
                 "deux hôtels"
               ],
-              "correctAnswers": [0],
-              "explanation": "Twin room = deux lits individuels."
+              "question": "« Twin room » propose :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Guesthouse = petit hébergement familial.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Guesthouse » désigne :",
               "options": [
                 "maison d'hôtes",
                 "maison d'édition",
                 "guest star",
                 "guest wifi only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Guesthouse = petit hébergement familial."
+              "question": "« Guesthouse » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Complimentary = gratuit / inclus.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Complimentary breakfast » signifie :",
               "options": [
                 "petit-déjeuner offert",
                 "petit-déjeuner obligatoire payant",
                 "compliment au chef",
                 "breakfast only UK"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complimentary = gratuit / inclus."
+              "question": "« Complimentary breakfast » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Reservation = booking confirmé.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Reservation » correspond à :",
               "options": [
                 "réservation",
                 "préservation",
                 "observation",
                 "conservation alimentaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reservation = booking confirmé."
+              "question": "« Reservation » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "No vacancy = complet, plus de place.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Vacancy » (No vacancy) indique :",
               "options": [
                 "pas de chambre libre",
                 "poste vacant au travail",
                 "vacance scolaire",
                 "vacuité philosophique"
               ],
-              "correctAnswers": [0],
-              "explanation": "No vacancy = complet, plus de place."
+              "question": "« Vacancy » (No vacancy) indique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Homestay = vivre chez une famille d'accueil.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Homestay » lors d'un échange scolaire est :",
               "options": [
                 "logement chez l'habitant",
                 "hôtel de luxe",
                 "auberge de jeunesse only",
                 "camping"
               ],
-              "correctAnswers": [0],
-              "explanation": "Homestay = vivre chez une famille d'accueil."
+              "question": "« Homestay » lors d'un échange scolaire est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hébergement et séjour"
         },
         {
           "id": "q04",
-          "title": "Échanges et mobilité scolaire",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Exchange student et host family structurent le vocabulaire d'échange.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes désignent un échange international ?",
               "options": [
                 "exchange student",
                 "host family",
                 "black hole",
                 "whiteboard"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Exchange student et host family structurent le vocabulaire d'échange."
+              "question": "Quels termes désignent un échange international ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pen pal = correspondant par écrit (traditionnellement).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Pen pal » (penfriend) est :",
               "options": [
                 "un correspondant",
                 "un stylo",
                 "un ami sur les réseaux only",
                 "un professeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pen pal = correspondant par écrit (traditionnellement)."
+              "question": "« Pen pal » (penfriend) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Twinning = jumelage de communes ou écoles.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Twinning » entre villes signifie :",
               "options": [
                 "jumelage",
                 "doublage cinéma",
                 "construction jumelle",
                 "twin bed only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Twinning = jumelage de communes ou écoles."
+              "question": "« Twinning » entre villes signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Culture shock = dépaysement face à une autre culture.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Cultural shock » (culture shock) désigne :",
               "options": [
                 "choc culturel",
                 "choc électrique",
                 "choc frontal",
                 "choc des titres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Culture shock = dépaysement face à une autre culture."
+              "question": "« Cultural shock » (culture shock) désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Host country = où séjourne l'échange.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Host country » est :",
               "options": [
                 "pays d'accueil",
                 "pays hôte sportif",
                 "pays d'origine",
                 "pays voisin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Host country = où séjourne l'échange."
+              "question": "« Host country » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Farewell = prise de congé émue.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Farewell » correspond à :",
               "options": [
                 "adieu / au revoir",
                 "fair trade",
                 "far away",
                 "fare price"
               ],
-              "correctAnswers": [0],
-              "explanation": "Farewell = prise de congé émue."
+              "question": "« Farewell » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Welcome = accueillir chaleureusement.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Welcome » dans « welcome party » exprime :",
               "options": [
                 "accueil",
                 "bienvenue interdite",
                 "retour",
                 "avertissement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Welcome = accueillir chaleureusement."
+              "question": "« Welcome » dans « welcome party » exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Language barrier = difficulté due à la langue.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Language barrier » signifie :",
               "options": [
                 "barrière linguistique",
                 "barrière de sécurité",
                 "barrière douanière",
                 "barrière tarifaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Language barrier = difficulté due à la langue."
+              "question": "« Language barrier » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stay abroad = vivre temporairement hors de son pays.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Stay abroad » veut dire :",
               "options": [
                 "séjourner à l'étranger",
                 "rester dehors",
                 "rester silencieux",
                 "rester chez soi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stay abroad = vivre temporairement hors de son pays."
+              "question": "« Stay abroad » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Immersion = pratique intensive sur place.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Immersion » en cours d'anglais évoque :",
               "options": [
                 "plongée dans la langue et culture",
                 "immersion dans l'eau only",
                 "immigration",
                 "immunité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Immersion = pratique intensive sur place."
+              "question": "« Immersion » en cours d'anglais évoque :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Échanges et mobilité scolaire"
         },
         {
           "id": "q05",
-          "title": "Communication et politesse",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formules servent à échanger poliment ?",
-              "options": ["please", "thank you", "runway", "gate crash"],
               "correctAnswers": [0, 1],
-              "explanation": "Please et thank you sont essentielles à la politesse anglaise."
+              "explanation": "Please et thank you sont essentielles à la politesse anglaise.",
+              "id": "q1",
+              "options": ["please", "thank you", "runway", "gate crash"],
+              "question": "Quelles formules servent à échanger poliment ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Excuse me = pardon ou demander l'attention.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Excuse me » sert surtout à :",
               "options": [
                 "excuser / attirer l'attention",
                 "accuser",
                 "exclure",
                 "exécuter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Excuse me = pardon ou demander l'attention."
+              "question": "« Excuse me » sert surtout à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Could you = formule courtoise de demande.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Could you…? » est :",
               "options": [
                 "une demande polie",
                 "un ordre impératif",
                 "une interdiction",
                 "une affirmation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Could you = formule courtoise de demande."
+              "question": "« Could you…? » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nice to meet you = plaisir de faire connaissance.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Nice to meet you » se dit :",
               "options": [
                 "lors d'une première rencontre",
                 "en quittant définitivement",
                 "au téléphone only",
                 "dans un email formel only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nice to meet you = plaisir de faire connaissance."
+              "question": "« Nice to meet you » se dit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small talk = bavardage social banal.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Small talk » désigne :",
               "options": [
                 "conversation légère",
                 "petit discours politique",
                 "petit texte",
                 "petite musique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Small talk = bavardage social banal."
+              "question": "« Small talk » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Get in touch = reprendre contact.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Get in touch » signifie :",
               "options": [
                 "prendre contact",
                 "entrer en conflit",
                 "toucher un fil",
                 "débrancher"
               ],
-              "correctAnswers": [0],
-              "explanation": "Get in touch = reprendre contact."
+              "question": "« Get in touch » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Reply = répondre à un message.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Reply » (nom/verbe) correspond à :",
               "options": [
                 "réponse / répondre",
                 "pli",
                 "repli",
                 "réplique théâtrale only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reply = répondre à un message."
+              "question": "« Reply » (nom/verbe) correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Apologize = présenter ses excuses.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Apologize » veut dire :",
               "options": [
                 "s'excuser",
                 "s'applaudir",
                 "s'appeler",
                 "s'appliquer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apologize = présenter ses excuses."
+              "question": "« Apologize » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formal letter = registre soutenu (administration, école).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Formal letter » est :",
               "options": [
                 "lettre formelle",
                 "lettre informelle",
                 "lettre d'amour obligatoire",
                 "email only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formal letter = registre soutenu (administration, école)."
+              "question": "« Formal letter » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Informal chat = registre familier entre proches.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Informal chat » suggère :",
               "options": [
                 "discussion décontractée",
                 "chat (animal)",
                 "chat room only",
                 "discours officiel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Informal chat = registre familier entre proches."
+              "question": "« Informal chat » suggère :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Communication et politesse"
         },
         {
           "id": "q06",
-          "title": "Tourisme et patrimoine anglophone",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Big Ben (Londres) et la Statue de la Liberté (USA) sont des repères culturels.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels lieux relèvent du patrimoine anglophone ?",
               "options": [
                 "Big Ben",
                 "Statue of Liberty",
                 "Eiffel Tower only UK",
                 "Mont Blanc UK"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Big Ben (Londres) et la Statue de la Liberté (USA) sont des repères culturels."
+              "question": "Quels lieux relèvent du patrimoine anglophone ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Landmark = site emblématique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Landmark » signifie :",
               "options": [
                 "monument repère",
                 "lande",
                 "frontière",
                 "lande agricole only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Landmark = site emblématique."
+              "question": "« Landmark » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "UNESCO WH Site = patrimoine culturel ou naturel protégé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« UNESCO World Heritage Site » désigne :",
               "options": [
                 "site classé au patrimoine mondial",
                 "parc d'attractions",
                 "base militaire",
                 "centre commercial"
               ],
-              "correctAnswers": [0],
-              "explanation": "UNESCO WH Site = patrimoine culturel ou naturel protégé."
+              "question": "« UNESCO World Heritage Site » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Borough = division administrative londonienne.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Borough » (London) correspond à :",
               "options": [
                 "arrondissement / district",
                 "bourgade française",
                 "borde",
                 "bordeaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Borough = division administrative londonienne."
+              "question": "« Borough » (London) correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "State = Californie, Texas, etc.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« State » aux USA désigne :",
               "options": ["État fédéré", "statut", "état d'esprit", "stade"],
-              "correctAnswers": [0],
-              "explanation": "State = Californie, Texas, etc."
+              "question": "« State » aux USA désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Native American = Premières Nations / peuples autochtones.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Native American » renvoie aux :",
               "options": [
                 "peuples autochtones des Amériques",
                 "Américains nés à l'étranger",
                 "Anglais",
                 "Australiens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Native American = Premières Nations / peuples autochtones."
+              "question": "« Native American » renvoie aux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tea culture = afternoon tea et habitudes sociales.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Tea culture » au Royaume-Uni évoque :",
               "options": [
                 "tradition du thé",
                 "culture de thé only en Chine",
                 "théâtre",
                 "théorème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tea culture = afternoon tea et habitudes sociales."
+              "question": "« Tea culture » au Royaume-Uni évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Road trip = long trajet routier touristique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Road trip » est typique de :",
               "options": [
                 "voyage en voiture (souvent USA)",
                 "vol intercontinental",
                 "métro only",
                 "croisière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Road trip = long trajet routier touristique."
+              "question": "« Road trip » est typique de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "National park = espace naturel protégé.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« National park » (Yellowstone) est :",
               "options": [
                 "parc national",
                 "parc d'attractions",
                 "parking",
                 "jardin privé"
               ],
-              "correctAnswers": [0],
-              "explanation": "National park = espace naturel protégé."
+              "question": "« National park » (Yellowstone) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Currency = dollar, pound, etc.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Currency » en voyage désigne :",
               "options": [
                 "monnaie",
                 "courant électrique",
                 "curiosité",
                 "cursus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Currency = dollar, pound, etc."
+              "question": "« Currency » en voyage désigne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tourisme et patrimoine anglophone"
         },
         {
           "id": "q07",
-          "title": "Environnement et tourisme responsable",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Sustainable tourism et carbon footprint apparaissent dans les débats sur le voyage responsable.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes relient voyage et environnement ?",
               "options": [
                 "sustainable tourism",
                 "carbon footprint",
                 "boarding gate",
                 "duty-free only"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Sustainable tourism et carbon footprint apparaissent dans les débats sur le voyage responsable."
+              "question": "Quels termes relient voyage et environnement ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Eco-friendly = peu impactant pour la planète.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Eco-friendly » signifie :",
               "options": [
                 "respectueux de l'environnement",
                 "ami des économies",
                 "égoïste",
                 "écologique only science"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eco-friendly = peu impactant pour la planète."
+              "question": "« Eco-friendly » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pollution = dégradation de l'environnement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Pollution » se traduit par :",
               "options": ["pollution", "polition", "position", "polisson"],
-              "correctAnswers": [0],
-              "explanation": "Pollution = dégradation de l'environnement."
+              "question": "« Pollution » se traduit par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Waste = déchets ou gaspillage selon le contexte.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Waste » dans un texte écologique désigne :",
               "options": [
                 "déchets",
                 "gaspillage / perdre du temps",
                 "waist (taille)",
                 "tous sens à la fois selon contexte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Waste = déchets ou gaspillage selon le contexte."
+              "question": "« Waste » dans un texte écologique désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Public transport = bus, train, métro partagés.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Public transport » encourage :",
               "options": [
                 "transports en commun",
                 "voiture solo",
                 "jet privé",
                 "hélicoptère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Public transport = bus, train, métro partagés."
+              "question": "« Public transport » encourage :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Carbon offset = compensation financière ou projet vert.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Offset carbon emissions » évoque :",
               "options": [
                 "compenser les émissions de CO₂",
                 "décaler un vol",
                 "effacer un passeport",
                 "compter l'argent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Carbon offset = compensation financière ou projet vert."
+              "question": "« Offset carbon emissions » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Single-use plastic = pailles, gobelets jetables.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Single-use plastic » désigne :",
               "options": [
                 "plastique à usage unique",
                 "plastique réutilisable",
                 "verre",
                 "métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Single-use plastic = pailles, gobelets jetables."
+              "question": "« Single-use plastic » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wildlife = animaux dans leur habitat naturel.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Wildlife » signifie :",
               "options": [
                 "faune sauvage",
                 "vie sauvage humaine",
                 "wild internet",
                 "wild guess"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wildlife = animaux dans leur habitat naturel."
+              "question": "« Wildlife » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Preserve = conserver un patrimoine naturel.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Preserve » un site veut dire :",
               "options": [
                 "préserver / protéger",
                 "servir en conserve",
                 "préserver only nourriture",
                 "prévoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Preserve = conserver un patrimoine naturel."
+              "question": "« Preserve » un site veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Overtourism = trop de visiteurs nuisant aux sites.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Overtourism » critique :",
               "options": [
                 "surfréquentation touristique",
                 "tourisme de luxe",
                 "absence de touristes",
                 "tourisme d'affaires"
               ],
-              "correctAnswers": [0],
-              "explanation": "Overtourism = trop de visiteurs nuisant aux sites."
+              "question": "« Overtourism » critique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Environnement et tourisme responsable"
         },
         {
           "id": "q08",
-          "title": "Nourriture et coutumes",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots relient échanges et gastronomie ?",
-              "options": ["local dish", "custom", "runway", "check-in desk"],
               "correctAnswers": [0, 1],
-              "explanation": "Local dish et custom (coutume) structurent les textes sur food culture."
+              "explanation": "Local dish et custom (coutume) structurent les textes sur food culture.",
+              "id": "q1",
+              "options": ["local dish", "custom", "runway", "check-in desk"],
+              "question": "Quels mots relient échanges et gastronomie ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fast food = restauration rapide type burger.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Fast food » désigne :",
               "options": [
                 "restauration rapide",
                 "jeûne",
                 "nourriture lente",
                 "food truck only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fast food = restauration rapide type burger."
+              "question": "« Fast food » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Street food = vendue sur marchés ou stands.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Street food » est :",
               "options": [
                 "nourriture de rue",
                 "nourriture de supermarché",
                 "nourriture chère",
                 "nourriture UK only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Street food = vendue sur marchés ou stands."
+              "question": "« Street food » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tip = pourboire, usage fort aux États-Unis.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Tip » (pourboire) aux USA est :",
               "options": [
                 "gratuity attendue dans la restauration",
                 "conseil de voyage",
                 "bouts de papier",
                 "TIPS bond"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tip = pourboire, usage fort aux États-Unis."
+              "question": "« Tip » (pourboire) aux USA est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Food allergy = allergie alimentaire.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Allergy » (food allergy) signifie :",
               "options": ["allergie", "allégorie", "allegiance", "allegro"],
-              "correctAnswers": [0],
-              "explanation": "Food allergy = allergie alimentaire."
+              "question": "« Allergy » (food allergy) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vegetarian = ne mange pas de viande (poisson parfois selon type).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Vegetarian » correspond à :",
               "options": [
                 "végétarien",
                 "végétal",
                 "végan always same",
                 "viandeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vegetarian = ne mange pas de viande (poisson parfois selon type)."
+              "question": "« Vegetarian » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Recipe = instructions pour préparer un plat.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Recipe » est :",
               "options": [
                 "recette de cuisine",
                 "réception",
                 "recipient",
                 "répit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Recipe = instructions pour préparer un plat."
+              "question": "« Recipe » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tasting = déguster pour apprécier.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Tasting » (wine tasting) évoque :",
               "options": [
                 "dégustation",
                 "test scolaire",
                 "goût unique",
                 "température"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tasting = déguster pour apprécier."
+              "question": "« Tasting » (wine tasting) évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Potluck = chacun contribue avec un plat.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Potluck dinner » (US) est :",
               "options": [
                 "repas où chacun apporte un plat",
                 "repas au hasard",
                 "repas au pot ironique",
                 "repas payant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Potluck = chacun contribue avec un plat."
+              "question": "« Potluck dinner » (US) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mind your manners = respecter la politesse à table.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Mind your manners » rappelle :",
               "options": [
                 "faire preuve de bonnes manières",
                 "faire attention aux mains",
                 "regarder la météo",
                 "compter l'argent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mind your manners = respecter la politesse à table."
+              "question": "« Mind your manners » rappelle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nourriture et coutumes"
         },
         {
           "id": "q09",
-          "title": "Argent, achats et formalités",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Exchange rate et receipt (reçu) apparaissent dans les situations pratiques.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes sont utiles lors d'un échange ou voyage ?",
               "options": [
                 "exchange rate",
                 "receipt",
                 "runway lights",
                 "jet bridge only"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Exchange rate et receipt (reçu) apparaissent dans les situations pratiques."
+              "question": "Quels termes sont utiles lors d'un échange ou voyage ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Duty-free = hors taxes douanières dans zones dédiées.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Duty-free shop » vend :",
               "options": [
                 "produits sans certaines taxes (aéroport)",
                 "produits interdits",
                 "produits lourds only",
                 "produits UK only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Duty-free = hors taxes douanières dans zones dédiées."
+              "question": "« Duty-free shop » vend :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cash = monnaie liquide.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Cash » désigne :",
               "options": ["espèces", "cache", "casque", "cendrier"],
-              "correctAnswers": [0],
-              "explanation": "Cash = monnaie liquide."
+              "question": "« Cash » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Credit card = paiement différé ou crédit.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Credit card » est :",
               "options": [
                 "carte bancaire de crédit",
                 "carte de transport",
                 "carte d'identité",
                 "carte SIM"
               ],
-              "correctAnswers": [0],
-              "explanation": "Credit card = paiement différé ou crédit."
+              "question": "« Credit card » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refund = récupérer de l'argent payé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Refund » signifie :",
               "options": ["remboursement", "refus", "refuge", "reforme"],
-              "correctAnswers": [0],
-              "explanation": "Refund = récupérer de l'argent payé."
+              "question": "« Refund » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Visa = document pour entrer dans un pays.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Visa » (document) est :",
               "options": [
                 "autorisation de séjour",
                 "carte de crédit brand",
                 "ville",
                 "visage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Visa = document pour entrer dans un pays."
+              "question": "« Visa » (document) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Passport = document de voyage international.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Passport » correspond à :",
               "options": [
                 "passeport",
                 "passe-partout",
                 "password",
                 "passerelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passport = document de voyage international."
+              "question": "« Passport » correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bargain = prix avantageux.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Bargain » (nom) peut signifier :",
               "options": ["bonne affaire", "dispute", "bagage", "barrière"],
-              "correctAnswers": [0],
-              "explanation": "Bargain = prix avantageux."
+              "question": "« Bargain » (nom) peut signifier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Expensive = cher ; cheap = bon marché.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Expensive » est l'opposé de :",
               "options": ["cheap / affordable", "fast", "large", "loud"],
-              "correctAnswers": [0],
-              "explanation": "Expensive = cher ; cheap = bon marché."
+              "question": "« Expensive » est l'opposé de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Travel insurance = protection financière en voyage.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Travel insurance » sert à :",
               "options": [
                 "couvrir risques (santé, annulation)",
                 "assurer un avion",
                 "payer l'hôtel",
                 "remplacer un passeport always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Travel insurance = protection financière en voyage."
+              "question": "« Travel insurance » sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Argent, achats et formalités"
         },
         {
           "id": "q10",
-          "title": "Bilan — voyager et échanger",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Trip/exchange et host family/abroad couvrent mobilité et échanges.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples de mots résument « Voyager et échanger » ?",
               "options": [
                 "trip — exchange",
                 "host family — abroad",
                 "blackboard — chalk",
                 "homework — desk"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Trip/exchange et host family/abroad couvrent mobilité et échanges."
+              "question": "Quels couples de mots résument « Voyager et échanger » ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Broaden one's horizons = découvrir de nouvelles perspectives.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Broaden one's horizons » signifie :",
               "options": [
                 "élargir ses horizons",
                 "élargir son appartement",
                 "perdre ses lunettes",
                 "rétrécir sa vue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Broaden one's horizons = découvrir de nouvelles perspectives."
+              "question": "« Broaden one's horizons » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Once-in-a-lifetime = occasion rare.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Once-in-a-lifetime trip » décrit :",
               "options": [
                 "voyage unique / exceptionnel",
                 "voyage quotidien",
                 "trajet bus",
                 "visite médicale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Once-in-a-lifetime = occasion rare."
+              "question": "« Once-in-a-lifetime trip » décrit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Open-minded = accepte les idées et cultures différentes.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Open-minded » qualifie quelqu'un :",
               "options": [
                 "ouvert d'esprit",
                 "à l'esprit fermé",
                 "sans esprit",
                 "têtu always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Open-minded = accepte les idées et cultures différentes."
+              "question": "« Open-minded » qualifie quelqu'un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Share experiences = raconter ce qu'on a vécu.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Share experiences » veut dire :",
               "options": [
                 "partager des expériences",
                 "partager des parts de gâteau only",
                 "partager un taxi only",
                 "partager secrets only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Share experiences = raconter ce qu'on a vécu."
+              "question": "« Share experiences » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Global citizen = conscience des enjeux mondiaux.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Global citizen » évoque :",
               "options": [
                 "citoyen du monde",
                 "citoyen d'une ville",
                 "citoyen sans passeport",
                 "citoyen robot"
               ],
-              "correctAnswers": [0],
-              "explanation": "Global citizen = conscience des enjeux mondiaux."
+              "question": "« Global citizen » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Borderless world = métaphore de globalisation culturelle.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Borderless world » (expression vue en classe) suggère :",
               "options": [
                 "monde interconnecté",
                 "monde sans cartes",
                 "monde sans douanes réel",
                 "monde sans internet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Borderless world = métaphore de globalisation culturelle."
+              "question": "« Borderless world » (expression vue en classe) suggère :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Proverbe courant : le voyage enrichit intellectuellement.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Travel broadens the mind » affirme que :",
               "options": [
                 "voyager ouvre l'esprit",
                 "voyager fatigue",
                 "voyager coûte cher",
                 "voyager est dangereux always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Proverbe courant : le voyage enrichit intellectuellement."
+              "question": "« Travel broadens the mind » affirme que :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exchange program = séjour dans une école partenaire.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Exchange program » désigne :",
               "options": [
                 "programme d'échange scolaire",
                 "programme télé",
                 "change monétaire",
                 "programme sportif only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exchange program = séjour dans une école partenaire."
+              "question": "« Exchange program » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Safe travels! = bon voyage (sois prudent).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Safe travels! » est :",
               "options": [
                 "formule pour souhaiter bon voyage",
                 "ordre de police",
                 "avertissement météo",
                 "titre de film only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Safe travels! = bon voyage (sois prudent)."
+              "question": "« Safe travels! » est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bilan — voyager et échanger"
         }
-      ]
+      ],
+      "title": "Voyager et échanger"
     }
-  ]
+  ],
+  "year": "2nde"
 }

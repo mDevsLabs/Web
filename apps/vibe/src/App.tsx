@@ -20,12 +20,15 @@ import { HomePage } from './pages/HomePage';
 import { AuthModal } from './pages/AuthModal';
 import { PageSkeleton } from './components/common/PageSkeleton';
 import { Post } from './types/vibe';
-import { XIcon as X, CheckCircleIcon as CheckCircle, AlertCircleIcon as AlertCircle, InfoIcon as Info, Loader2Icon as Loader2 } from "@mdevs/icons";
+import { Dialog } from '@mdevs/ui/primitives/dialog';
+import { ToastProvider, useToast } from '@mdevs/ui/primitives/toast-provider';
+import { Loader2Icon as Loader2 } from "@mdevs/icons";
 import { InAppToast } from './services/notificationService';
 import { ApiService } from './services/api';
 import { RealtimeService } from './services/realtimeService';
 import { OfflineBanner } from './components/common/OfflineBanner';
 import { PWAUpdatePrompt } from './components/common/PWAUpdatePrompt';
+import { useVibePortalContainer } from './components/common/portal-container';
 import { applyAnimationsAttribute } from './services/animationPrefs';
 import { useVisualViewport } from './hooks/useVisualViewport';
 
@@ -104,7 +107,8 @@ function VibeApp() {
     editPost?: Post;
   } | null>(null);
   const [maiAttachedPostId, setMaiAttachedPostId] = useState<string | null>(null);
-  const [toasts, setToasts] = useState<InAppToast[]>([]);
+  const { notify } = useToast();
+  const portalContainer = useVibePortalContainer();
   const editingPost = composerDraft?.editPost || null;
   // Compteurs non lus pour les badges de la navigation
   const [unreadNotifications, setUnreadNotifications] = useState(0);
@@ -254,17 +258,24 @@ function VibeApp() {
     const handleToast = (e: any) => {
       const newToast: InAppToast = e.detail;
       if (!newToast) return;
-      setToasts((prev) => [...prev, newToast]);
-      setTimeout(() => {
-        setToasts((prev) => prev.filter((t) => t.id !== newToast.id));
-      }, 4000);
+      notify({
+        title: newToast.title,
+        description: newToast.message,
+        duration: 4000,
+        tone:
+          newToast.type === 'error'
+            ? 'danger'
+            : newToast.type === 'info'
+            ? 'info'
+            : 'success',
+      });
     };
 
     window.addEventListener('vibe:in_app_toast', handleToast);
     return () => {
       window.removeEventListener('vibe:in_app_toast', handleToast);
     };
-  }, []);
+  }, [notify]);
 
   // Navigation adossée au routeur — deep-links et bouton retour natifs
   const handleOpenThread = useCallback(
@@ -362,77 +373,32 @@ function VibeApp() {
         />
 
         {/* Modal Post Composer (hauteur et largeur étendues pour la rédaction) */}
-        {isComposerModalOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4 animate-fadeIn h-dvh"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setIsComposerModalOpen(false);
-            }}
-          >
-            <div className="w-full max-w-2xl lg:max-w-3xl bg-zinc-950 border border-zinc-800 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl animate-scaleUp h-[94dvh] sm:h-[86dvh] max-h-[94dvh] flex flex-col">
-              <div className="p-3.5 pt-safe sm:pt-3.5 border-b border-zinc-800 flex justify-between items-center bg-black/60 shrink-0">
-                <span className="text-xs font-bold text-white uppercase font-mono tracking-wider">
-                  {editingPost ? 'Modifier la vibe' : 'Poster une vibe'}
-                </span>
-                <button
-                  onClick={() => setIsComposerModalOpen(false)}
-                  className="p-1 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-                  title="Fermer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-y-auto flex-1 flex flex-col min-h-0">
-                <PostComposer
-                  isModal
-                  editingPost={editingPost}
-                  initialContent={composerDraft?.content}
-                  initialMediaUrl={composerDraft?.imageUrl}
-                  initialQuotedPost={composerDraft?.quotedPost}
-                  onPostCreated={() => {
-                    setIsComposerModalOpen(false);
-                    setComposerDraft(null);
-                    window.dispatchEvent(new CustomEvent('vibe:feed_refresh'));
-                  }}
-                />
-              </div>
-            </div>
+        <Dialog
+          open={isComposerModalOpen}
+          onOpenChange={(open) => {
+            setIsComposerModalOpen(open);
+            if (!open) setComposerDraft(null);
+          }}
+          container={portalContainer}
+          closeLabel="Fermer"
+          title={editingPost ? 'Modifier la vibe' : 'Poster une vibe'}
+          className="w-[min(48rem,calc(100vw-1rem))] bg-zinc-950 border border-zinc-800 text-white rounded-t-3xl sm:rounded-3xl overflow-hidden h-[94dvh] sm:h-[86dvh] max-h-[94dvh] flex flex-col p-4"
+        >
+          <div className="overflow-y-auto flex-1 flex flex-col min-h-0 pt-2">
+            <PostComposer
+              isModal
+              editingPost={editingPost}
+              initialContent={composerDraft?.content}
+              initialMediaUrl={composerDraft?.imageUrl}
+              initialQuotedPost={composerDraft?.quotedPost}
+              onPostCreated={() => {
+                setIsComposerModalOpen(false);
+                setComposerDraft(null);
+                window.dispatchEvent(new CustomEvent('vibe:feed_refresh'));
+              }}
+            />
           </div>
-        )}
-        {/* Floating In-App Toast Notifications */}
-        {toasts.length > 0 && (
-          <div className="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none">
-            {toasts.map((toast) => {
-              const toastType = toast.type || 'success';
-              const ToastIcon =
-                toastType === 'error' ? AlertCircle : toastType === 'info' ? Info : CheckCircle;
-              const iconClass =
-                toastType === 'error'
-                  ? 'text-red-400'
-                  : toastType === 'info'
-                  ? 'text-sky-400'
-                  : 'text-emerald-400';
-              return (
-                <div
-                  key={toast.id}
-                  className="pointer-events-auto p-4 rounded-2xl bg-zinc-950/95 border border-zinc-700 shadow-2xl backdrop-blur-md flex items-start gap-3 text-xs text-white animate-fadeIn"
-                >
-                  <ToastIcon className={`w-4 h-4 shrink-0 mt-0.5 ${iconClass}`} />
-                  <div className="flex-1">
-                    <p className="font-bold text-white text-xs">{toast.title}</p>
-                    <p className="text-zinc-300 text-[11px] mt-0.5 leading-relaxed">{toast.message}</p>
-                  </div>
-                  <button
-                    onClick={() => setToasts((prev) => prev.filter((t) => t.id !== toast.id))}
-                    className="text-zinc-400 hover:text-white p-0.5"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        </Dialog>
         {/* Mini-lecteur audio flottant mAI (posts & fils de discussion) */}
         <FloatingAudioPlayer />
 
@@ -487,7 +453,9 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <AudioPlayerProvider>
-            <VibeApp />
+            <ToastProvider>
+              <VibeApp />
+            </ToastProvider>
           </AudioPlayerProvider>
         </BrowserRouter>
       </AuthProvider>

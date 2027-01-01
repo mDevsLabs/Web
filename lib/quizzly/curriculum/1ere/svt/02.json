@@ -1,2753 +1,2775 @@
 {
+  "flashcards": [
+    {
+      "answer": "Biotope et biocénose en interaction / Flux de matière et d'énergie",
+      "hint": "Écosystème = milieu + communauté vivante + échanges dynamiques.",
+      "id": "1ere-svt-02-fc-1",
+      "question": "Quels éléments caractérisent un écosystème ?"
+    },
+    {
+      "answer": "Phytoplancton photosynthétique / Végétaux terrestres",
+      "hint": "Fixation primaire d'énergie lumineuse.",
+      "id": "1ere-svt-02-fc-2",
+      "question": "Producteurs primaires typiques :"
+    },
+    {
+      "answer": "Mycorhizes / Lichen algue–champignon",
+      "hint": "Bénéfice réciproque (+/+).",
+      "id": "1ere-svt-02-fc-3",
+      "question": "Relations mutualistes :"
+    },
+    {
+      "answer": "Diversité spécifique / Diversité génétique",
+      "hint": "Plusieurs niveaux d'organisation.",
+      "id": "1ere-svt-02-fc-4",
+      "question": "Dimensions de la biodiversité :"
+    }
+  ],
   "id": "1ere-svt-02",
-  "year": "1ere",
-  "subject": "svt",
-  "title": "Enjeux contemporains",
   "order": 2,
+  "subject": "svt",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre mitose (division conforme produisant 2 cellules identiques 2n) et méiose (production de 4 gamètes haploïdes n).",
+      "Confondre gène (portion d'ADN) et allèle (version d'un gène)."
+    ],
+    "formulaOrRule": "Cellule somatique = 2n chromosomes (diploïde) | Gamète = n chromosomes (haploïde)",
+    "keyPoints": [
+      "L'ADN est constitué d'une double hélice de nucléotides (Adénine-Thymine, Guanine-Cytosine).",
+      "La mitose assure la reproduction cellulaire à l'identique pour la croissance et le renouvellement tissulaire.",
+      "La méiose et la fécondation brassent les allèles et assurent la diversité génétique des individus."
+    ],
+    "mnemonic": "A avec T, G avec C : les paires de bases sont inséparables !",
+    "summary": "La génétique explique la transmission des caractères héréditaires à travers la réplication de l'ADN, la division cellulaire et les brassages alléliques.",
+    "title": "Génétique, ADN & Divisions cellulaires"
+  },
+  "title": "Enjeux contemporains",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Écosystèmes",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Notion d'écosystème",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "question": "Quels éléments caractérisent un écosystème ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Écosystème = milieu + communauté vivante + échanges dynamiques.",
+              "id": "q1",
               "options": [
                 "Biotope et biocénose en interaction",
                 "Uniquement les plantes",
                 "Flux de matière et d'énergie",
                 "Un milieu sans aucun organisme"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Écosystème = milieu + communauté vivante + échanges dynamiques."
+              "question": "Quels éléments caractérisent un écosystème ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "question": "Le biotope correspond à :",
+              "correctAnswers": [0],
+              "explanation": "Support abiotique du vivant.",
+              "id": "q2",
               "options": [
                 "Le milieu physique et chimique",
                 "L'ensemble des espèces",
                 "Les prédateurs seuls",
                 "La biomasse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Support abiotique du vivant."
+              "question": "Le biotope correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "question": "La biocénose est :",
+              "correctAnswers": [0],
+              "explanation": "Communauté biologique d'un écosystème.",
+              "id": "q3",
               "options": [
                 "L'ensemble des organismes du milieu",
                 "Le substrat rocheux",
                 "La pluie",
                 "L'ozone"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communauté biologique d'un écosystème."
+              "question": "La biocénose est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "question": "Un biome regroupe :",
+              "correctAnswers": [0],
+              "explanation": "Grande zone écologique (savane, taïga…).",
+              "id": "q4",
               "options": [
                 "Écosystèmes à climat comparable",
                 "Une seule mare",
                 "Un gène",
                 "Un parasite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grande zone écologique (savane, taïga…)."
+              "question": "Un biome regroupe :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "question": "L'énergie dans un écosystème :",
+              "correctAnswers": [0],
+              "explanation": "Flux unidirectionnel avec pertes.",
+              "id": "q5",
               "options": [
                 "Se dissipe en chaleur",
                 "Est entièrement recyclée",
                 "Ne vient jamais du Soleil",
                 "Augmente à chaque niveau sans limite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flux unidirectionnel avec pertes."
+              "question": "L'énergie dans un écosystème :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "question": "La matière organique :",
+              "correctAnswers": [0],
+              "explanation": "Cycle des éléments via décomposition.",
+              "id": "q6",
               "options": [
                 "Est recyclée par décomposeurs",
                 "Disparaît définitivement chaque hiver",
                 "N'existe qu'en mer",
                 "Ignore le sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cycle des éléments via décomposition."
+              "question": "La matière organique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "question": "Résilience écologique :",
+              "correctAnswers": [0],
+              "explanation": "Retour ou nouvel équilibre dynamique.",
+              "id": "q7",
               "options": [
                 "Capacité à absorber une perturbation",
                 "Absence de toute variation",
                 "Disparition immédiate des espèces",
                 "Climat figé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Retour ou nouvel équilibre dynamique."
+              "question": "Résilience écologique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "question": "Anthropisation :",
+              "correctAnswers": [0],
+              "explanation": "Pression humaine sur écosystèmes.",
+              "id": "q8",
               "options": [
                 "Transformation du milieu par l'homme",
                 "Volcanisme seul",
                 "Photosynthèse marine",
                 "Mitose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression humaine sur écosystèmes."
+              "question": "Anthropisation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "question": "Échelle d'étude d'un écosystème :",
+              "correctAnswers": [0],
+              "explanation": "Étang, parcelle forestière ou biome.",
+              "id": "q9",
               "options": [
                 "Dépend de la question posée",
                 "Toujours planétaire",
                 "Toujours microscopique",
                 "Imposée par la loi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Étang, parcelle forestière ou biome."
+              "question": "Échelle d'étude d'un écosystème :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "question": "Équilibre dynamique signifie :",
+              "correctAnswers": [0],
+              "explanation": "Stabilité ≠ immobilité.",
+              "id": "q10",
               "options": [
                 "Flux et populations varient autour d'une moyenne",
                 "Aucun changement jamais",
                 "Zéro espèce",
                 "Énergie infinie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stabilité ≠ immobilité."
+              "question": "Équilibre dynamique signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Notion d'écosystème"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Niveaux trophiques",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "question": "Producteurs primaires typiques :",
+              "correctAnswers": [0, 2],
+              "explanation": "Fixation primaire d'énergie lumineuse.",
+              "id": "q1",
               "options": [
                 "Phytoplancton photosynthétique",
                 "Loup",
                 "Végétaux terrestres",
                 "Champignons saprotrophes"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Fixation primaire d'énergie lumineuse."
+              "question": "Producteurs primaires typiques :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "question": "Consommateur primaire :",
+              "correctAnswers": [0],
+              "explanation": "Mange directement les producteurs.",
+              "id": "q2",
               "options": [
                 "Herbivore",
                 "Producteur",
                 "Décomposeur du sol",
                 "Roche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mange directement les producteurs."
+              "question": "Consommateur primaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "question": "Consommateur secondaire :",
+              "correctAnswers": [0],
+              "explanation": "Carnivore de niveau 2.",
+              "id": "q3",
               "options": [
                 "Se nourrit surtout d'herbivores",
                 "Fixe le CO₂",
                 "Photosynthétise",
                 "Est toujours décomposeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Carnivore de niveau 2."
+              "question": "Consommateur secondaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "question": "Décomposeurs :",
+              "correctAnswers": [0],
+              "explanation": "Libèrent ions pour producteurs.",
+              "id": "q4",
               "options": [
                 "Minéralisent matière organique",
                 "Bloquent le cycle",
                 "Produisent pétrole direct",
                 "Ignorent l'azote"
               ],
-              "correctAnswers": [0],
-              "explanation": "Libèrent ions pour producteurs."
+              "question": "Décomposeurs :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "question": "Règle des 10 % :",
+              "correctAnswers": [0],
+              "explanation": "Respiration et chaleur.",
+              "id": "q5",
               "options": [
                 "~10 % énergie passe au niveau suivant",
                 "100 % transférés",
                 "0 % perdu",
                 "50 % toujours biomasse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Respiration et chaleur."
+              "question": "Règle des 10 % :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "question": "Pyramide de biomasse inversée si :",
+              "correctAnswers": [0],
+              "explanation": "Biomasse instantanée faible mais production élevée.",
+              "id": "q6",
               "options": [
                 "Producteurs à turnover rapide",
                 "Pas de producteurs",
                 "Pas d'eau",
                 "Pas de lumière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Biomasse instantanée faible mais production élevée."
+              "question": "Pyramide de biomasse inversée si :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "question": "Réseau trophique :",
+              "correctAnswers": [0],
+              "explanation": "Interconnexions réalistes.",
+              "id": "q7",
               "options": [
                 "Liens alimentaires multiples",
                 "Chaîne linéaire unique",
                 "Sans décomposeurs",
                 "Sans producteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interconnexions réalistes."
+              "question": "Réseau trophique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "question": "PPB :",
+              "correctAnswers": [0],
+              "explanation": "Énergie fixée avant respiration.",
+              "id": "q8",
               "options": [
                 "Production primaire brute",
                 "Biomasse des prédateurs",
                 "Pluie annuelle",
                 "Température seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Énergie fixée avant respiration."
+              "question": "PPB :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "question": "Omnivore :",
+              "correctAnswers": [0],
+              "explanation": "Régime mixte.",
+              "id": "q9",
               "options": [
                 "Plusieurs niveaux trophiques",
                 "Un seul aliment toujours",
                 "Producteur",
                 "Abiotique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Régime mixte."
+              "question": "Omnivore :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "question": "Superprédateur :",
+              "correctAnswers": [0],
+              "explanation": "Sommet de la pyramide.",
+              "id": "q10",
               "options": [
                 "Peu abondant, fort impact",
                 "Le plus nombreux",
                 "Toujours herbivore",
                 "Absent en mer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sommet de la pyramide."
+              "question": "Superprédateur :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Niveaux trophiques"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Relations interspécifiques",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "question": "Relations mutualistes :",
+              "correctAnswers": [0, 1],
+              "explanation": "Bénéfice réciproque (+/+).",
+              "id": "q1",
               "options": [
                 "Mycorhizes",
                 "Lichen algue–champignon",
                 "Parasitisme du paludisme",
                 "Prédation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Bénéfice réciproque (+/+)."
+              "question": "Relations mutualistes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "question": "Parasitisme :",
-              "options": ["+/− pour l'hôte", "+/+", "0/0", "−/− toujours"],
               "correctAnswers": [0],
-              "explanation": "Un partenaire lésé."
+              "explanation": "Un partenaire lésé.",
+              "id": "q2",
+              "options": ["+/− pour l'hôte", "+/+", "0/0", "−/− toujours"],
+              "question": "Parasitisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "question": "Compétition :",
+              "correctAnswers": [0],
+              "explanation": "Exclusion possible.",
+              "id": "q3",
               "options": [
                 "Ressource limitée partagée",
                 "Sans contact",
                 "Toujours mutualisme",
                 "Sans effet démographique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exclusion possible."
+              "question": "Compétition :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "question": "Commensalisme :",
+              "correctAnswers": [0],
+              "explanation": "Un bénéficiaire, neutre pour l'autre.",
+              "id": "q4",
               "options": ["+/0", "+/+", "−/−", "+/−"],
-              "correctAnswers": [0],
-              "explanation": "Un bénéficiaire, neutre pour l'autre."
+              "question": "Commensalisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "question": "Prédation :",
+              "correctAnswers": [0],
+              "explanation": "Relation consommateur–proie.",
+              "id": "q5",
               "options": [
                 "+/− avec régulation proies",
                 "0/0",
                 "Sans mortalité",
                 "Toujours mutualiste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relation consommateur–proie."
+              "question": "Prédation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "question": "Coévolution :",
+              "correctAnswers": [0],
+              "explanation": "Ex. défenses et contre-adaptations.",
+              "id": "q6",
               "options": [
                 "Sélection réciproque",
                 "Sans gènes",
                 "Instantanée",
                 "Uniquement humaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. défenses et contre-adaptations."
+              "question": "Coévolution :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "question": "Espèce invasive :",
+              "correctAnswers": [0],
+              "explanation": "Expansion hors aire + faibles régulateurs.",
+              "id": "q7",
               "options": [
                 "Déséquilibre réseaux locaux",
                 "Toujours bénéfique",
                 "Native par définition",
                 "Sans compétition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expansion hors aire + faibles régulateurs."
+              "question": "Espèce invasive :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "question": "Niche écologique :",
+              "correctAnswers": [0],
+              "explanation": "Multidimensionnelle.",
+              "id": "q8",
               "options": [
                 "Rôle et conditions de vie",
                 "Nid seulement",
                 "Un gène",
                 "Température moyenne seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multidimensionnelle."
+              "question": "Niche écologique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "question": "Symbiose (large) :",
+              "correctAnswers": [0],
+              "explanation": "Inclut mutualisme, commensalisme, parasitisme.",
+              "id": "q9",
               "options": [
                 "Contact intime durable",
                 "Rencontre unique",
                 "Sans organismes",
                 "Toujours prédation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inclut mutualisme, commensalisme, parasitisme."
+              "question": "Symbiose (large) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "question": "Facilitation :",
+              "correctAnswers": [0],
+              "explanation": "Espèces pionnières stabilisant le sol.",
+              "id": "q10",
               "options": [
                 "Une espèce améliore le milieu pour une autre",
                 "Bloque colonisation",
                 "Supprime l'eau",
                 "Empêche photosynthèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espèces pionnières stabilisant le sol."
+              "question": "Facilitation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Relations interspécifiques"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Biodiversité",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "question": "Dimensions de la biodiversité :",
+              "correctAnswers": [0, 1],
+              "explanation": "Plusieurs niveaux d'organisation.",
+              "id": "q1",
               "options": [
                 "Diversité spécifique",
                 "Diversité génétique",
                 "Diversité des écosystèmes",
                 "Diversité des atomes du noyau"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Plusieurs niveaux d'organisation."
+              "question": "Dimensions de la biodiversité :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "question": "Richesse spécifique :",
+              "correctAnswers": [0],
+              "explanation": "Comptage taxonomique.",
+              "id": "q2",
               "options": [
                 "Nombre d'espèces",
                 "Masse totale",
                 "Vitesse du vent",
                 "pH seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comptage taxonomique."
+              "question": "Richesse spécifique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "question": "Hotspot de biodiversité :",
+              "correctAnswers": [0],
+              "explanation": "Priorité conservation.",
+              "id": "q3",
               "options": [
                 "Fort endémisme et menace",
                 "Désert sans vie",
                 "Zone urbaine seule",
                 "Pôle Nord glacial seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Priorité conservation."
+              "question": "Hotspot de biodiversité :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "question": "Fragmentation d'habitat :",
+              "correctAnswers": [0],
+              "explanation": "Effets démographiques et génétiques.",
+              "id": "q4",
               "options": [
                 "Isole populations",
                 "Augmente toujours diversité",
                 "Sans effet génétique",
                 "Crée biomes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effets démographiques et génétiques."
+              "question": "Fragmentation d'habitat :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "question": "Indice de diversité (Shannon) intègre :",
+              "correctAnswers": [0],
+              "explanation": "Abondance relative des espèces.",
+              "id": "q5",
               "options": [
                 "Richesse et équilibre",
                 "Température seule",
                 "Salinité seule",
                 "Altitude seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Abondance relative des espèces."
+              "question": "Indice de diversité (Shannon) intègre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "question": "Extinction locale :",
+              "correctAnswers": [0],
+              "explanation": "Échelle régionale.",
+              "id": "q6",
               "options": [
                 "Espèce disparaît d'un site",
                 "Disparition mondiale",
                 "Nouvelle espèce",
                 "Mutation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échelle régionale."
+              "question": "Extinction locale :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "question": "Corridor écologique sert à :",
+              "correctAnswers": [0],
+              "explanation": "Connectivité du paysage.",
+              "id": "q7",
               "options": [
                 "Relier habitats fragmentés",
                 "Bloquer migrations",
                 "Augmenter pesticides",
                 "Saliniser sols"
               ],
-              "correctAnswers": [0],
-              "explanation": "Connectivité du paysage."
+              "question": "Corridor écologique sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "question": "Espèce clé de voûte :",
+              "correctAnswers": [0],
+              "explanation": "Ex. prédateur régulateur.",
+              "id": "q8",
               "options": [
                 "Impact disproportionné sur communauté",
                 "Toujours la plus petite",
                 "Sans interactions",
                 "Uniquement plante"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. prédateur régulateur."
+              "question": "Espèce clé de voûte :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "question": "Sixième extinction de masse :",
+              "correctAnswers": [0],
+              "explanation": "Taux d'extinction actuel élevé.",
+              "id": "q9",
               "options": [
                 "Liée surtout aux activités humaines",
                 "Sans cause",
                 "Uniquement météorite",
                 "Terminée au Crétacé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Taux d'extinction actuel élevé."
+              "question": "Sixième extinction de masse :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "question": "In situ (conservation) :",
+              "correctAnswers": [0],
+              "explanation": "Parcs, réserves.",
+              "id": "q10",
               "options": [
                 "Protection dans habitat naturel",
                 "Uniquement zoo",
                 "Banque gène seule",
                 "Laboratoire ADN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parcs, réserves."
+              "question": "In situ (conservation) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Biodiversité"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Cycles biogéochimiques",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "question": "Cycle du carbone inclut :",
+              "correctAnswers": [0, 1],
+              "explanation": "Pools atmosphère, biosphère, géosphère.",
+              "id": "q1",
               "options": [
                 "Photosynthèse et respiration",
                 "Combustion fossiles",
                 "Mitose seule",
                 "Traduction"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Pools atmosphère, biosphère, géosphère."
+              "question": "Cycle du carbone inclut :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "question": "Fixation biologique de l'azote :",
+              "correctAnswers": [0],
+              "explanation": "N₂ → NH₃ ou assimilables.",
+              "id": "q2",
               "options": [
                 "Certaines bactéries",
                 "Tous les vertébrés",
                 "Roche mère",
                 "Ozone"
               ],
-              "correctAnswers": [0],
-              "explanation": "N₂ → NH₃ ou assimilables."
+              "question": "Fixation biologique de l'azote :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "question": "Nitrification :",
+              "correctAnswers": [0],
+              "explanation": "Bactéries aérobies.",
+              "id": "q3",
               "options": [
                 "NH₄⁺ → NO₃⁻",
                 "NO₃⁻ → N₂ seul",
                 "Photosynthèse",
                 "Respiration anaérobie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bactéries aérobies."
+              "question": "Nitrification :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "question": "Dénitrification :",
+              "correctAnswers": [0],
+              "explanation": "Milieu souvent anaérobie.",
+              "id": "q4",
               "options": [
                 "Retour N₂ atmosphère",
                 "Fixation N₂",
                 "Calcium seul",
                 "Oxygène produit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Milieu souvent anaérobie."
+              "question": "Dénitrification :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "question": "Cycle de l'eau :",
+              "correctAnswers": [0],
+              "explanation": "Flux solaire entraîne cycle.",
+              "id": "q5",
               "options": [
                 "Évaporation–précipitations–ruissellement",
                 "Uniquement souterrain",
                 "Sans océan",
                 "Sans transpiration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flux solaire entraîne cycle."
+              "question": "Cycle de l'eau :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "question": "Eutrophisation :",
+              "correctAnswers": [0],
+              "explanation": "O₂ peut chuter (hypoxie).",
+              "id": "q6",
               "options": [
                 "Excès nutriments → blooms algaux",
                 "Manque total d'azote",
                 "Refroidissement global",
                 "Sécheresse seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "O₂ peut chuter (hypoxie)."
+              "question": "Eutrophisation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "question": "Phosphore en écosystème :",
+              "correctAnswers": [0],
+              "explanation": "Cycle surtout lithosphère–eau–vivant.",
+              "id": "q7",
               "options": [
                 "Souvent limitant, peu gazeux",
                 "Très volatile en N₂",
                 "Absent du sol",
                 "Uniquement air"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cycle surtout lithosphère–eau–vivant."
+              "question": "Phosphore en écosystème :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "question": "Décomposeurs dans cycle C :",
+              "correctAnswers": [0],
+              "explanation": "Minéralisation matière organique.",
+              "id": "q8",
               "options": [
                 "Libèrent CO₂ par respiration",
                 "Fixent N₂ obligatoire",
                 "Produisent O₃",
                 "Bloquent H₂O"
               ],
-              "correctAnswers": [0],
-              "explanation": "Minéralisation matière organique."
+              "question": "Décomposeurs dans cycle C :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "question": "Puits de carbone :",
+              "correctAnswers": [0],
+              "explanation": "Atténuation partielle émissions.",
+              "id": "q9",
               "options": [
                 "Stockent C (forêts, océans)",
                 "Émettent toujours",
                 "Sans biosphère",
                 "Uniquement métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Atténuation partielle émissions."
+              "question": "Puits de carbone :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "question": "Biodiversité et cycles :",
+              "correctAnswers": [0],
+              "explanation": "Redondance fonctionnelle possible.",
+              "id": "q10",
               "options": [
                 "Diversité stabilise certains flux",
                 "Empêche tout cycle",
                 "Supprime décomposeurs",
                 "Annule pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Redondance fonctionnelle possible."
+              "question": "Biodiversité et cycles :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cycles biogéochimiques"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Productivité et flux",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "question": "Facteurs limitant productivité primaire :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ressources et conditions physiques.",
+              "id": "q1",
               "options": [
                 "Lumière",
                 "Nutriments (N, P)",
                 "Température (dans une plage)",
                 "Distance à la Lune"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ressources et conditions physiques."
+              "question": "Facteurs limitant productivité primaire :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "question": "PPN :",
+              "correctAnswers": [0],
+              "explanation": "Énergie nette stockée.",
+              "id": "q2",
               "options": [
                 "PPB moins respiration producteurs",
                 "Biomasse loups",
                 "Pluie",
                 "Vent seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Énergie nette stockée."
+              "question": "PPN :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "question": "Mer très productive (upwelling) :",
+              "correctAnswers": [0],
+              "explanation": "Fertilisation surface.",
+              "id": "q3",
               "options": [
                 "Remontée eaux riches en nutriments",
                 "Sans plancton",
                 "Sans lumière",
                 "Eau stagnante profonde seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fertilisation surface."
+              "question": "Mer très productive (upwelling) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "question": "Désert : productivité souvent faible car :",
+              "correctAnswers": [0],
+              "explanation": "Stress hydrique.",
+              "id": "q4",
               "options": [
                 "Eau limitante",
                 "Trop de prédateurs",
                 "Excès phosphore",
                 "Trop de lumière seule suffit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stress hydrique."
+              "question": "Désert : productivité souvent faible car :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "question": "Effet de bordure (lisière) :",
+              "correctAnswers": [0],
+              "explanation": "Mosaïque d'habitats.",
+              "id": "q5",
               "options": [
                 "Plus grande diversité locale possible",
                 "Zéro espèce",
                 "Sans microclimat",
                 "Sans lumière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mosaïque d'habitats."
+              "question": "Effet de bordure (lisière) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "question": "Biomasse ≠ production si :",
+              "correctAnswers": [0],
+              "explanation": "Stock instantané vs flux annuel.",
+              "id": "q6",
               "options": [
                 "Turnover rapide",
                 "Pas de respiration",
                 "Pas de consommateurs",
                 "Pas de producteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stock instantané vs flux annuel."
+              "question": "Biomasse ≠ production si :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "question": "Herbivorie contrôle parfois :",
+              "correctAnswers": [0],
+              "explanation": "Pression consommation.",
+              "id": "q7",
               "options": [
                 "Biomasse végétale",
                 "Rotation Terre",
                 "Marées lunaires",
                 "Fusion noyau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression consommation."
+              "question": "Herbivorie contrôle parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "question": "Export de matière (récolte, érosion) :",
+              "correctAnswers": [0],
+              "explanation": "Sortie de boucles locales.",
+              "id": "q8",
               "options": [
                 "Peut appauvrir écosystème",
                 "Enrichit toujours",
                 "Sans effet",
                 "Crée biome"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sortie de boucles locales."
+              "question": "Export de matière (récolte, érosion) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "question": "Méthane en zone humide :",
+              "correctAnswers": [0],
+              "explanation": "Gaz à effet de serre.",
+              "id": "q9",
               "options": [
                 "Produit en anaérobie",
                 "Fixé par photosynthèse directe",
                 "Métal lourd",
                 "Oxygène pur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gaz à effet de serre."
+              "question": "Méthane en zone humide :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "question": "Mesurer flux énergétique :",
+              "correctAnswers": [0],
+              "explanation": "Quantifier transferts.",
+              "id": "q10",
               "options": [
                 "Calorimétrie / bilans",
                 "Caryotype",
                 "PCR seule",
                 "Centrifuge ADN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quantifier transferts."
+              "question": "Mesurer flux énergétique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Productivité et flux"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Succession écologique",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "question": "Succession primaire :",
+              "correctAnswers": [0, 2],
+              "explanation": "Secondaire = sol déjà présent.",
+              "id": "q1",
               "options": [
                 "Colonisation substrat vierge",
                 "Après incendie sur sol existant (secondaire)",
                 "Lave ou roche nue",
                 "Toujours instantanée"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Secondaire = sol déjà présent."
+              "question": "Succession primaire :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "question": "Espèces pionnières :",
+              "correctAnswers": [0],
+              "explanation": "Lichens, mousses…",
+              "id": "q2",
               "options": [
                 "Tolèrent conditions rudes",
                 "Climax uniquement",
                 "Sans reproduction",
                 "Uniquement prédateurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lichens, mousses…"
+              "question": "Espèces pionnières :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "question": "Climax (concept) :",
+              "correctAnswers": [0],
+              "explanation": "Équilibre dynamique tardif.",
+              "id": "q3",
               "options": [
                 "Communauté relativement stable",
                 "Première colonisation",
                 "Sol vierge lave",
                 "Océan sans vie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Équilibre dynamique tardif."
+              "question": "Climax (concept) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "question": "Succession secondaire après feu :",
+              "correctAnswers": [0],
+              "explanation": "Regeneration plus rapide.",
+              "id": "q4",
               "options": [
                 "Sol et graines restent",
                 "Substrat sans vie jamais",
                 "Sans espèces",
                 "Ignore climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regeneration plus rapide."
+              "question": "Succession secondaire après feu :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "question": "Facilitation en succession :",
+              "correctAnswers": [0],
+              "explanation": "Changement graduel conditions.",
+              "id": "q5",
               "options": [
                 "Espèces précoces préparent milieu",
                 "Bloque toute vie",
                 "Tue toutes graines",
                 "Sans interaction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Changement graduel conditions."
+              "question": "Facilitation en succession :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "question": "Inhibition possible :",
+              "correctAnswers": [0],
+              "explanation": "Chimiques ou occupation espace.",
+              "id": "q6",
               "options": [
                 "Espèce early empêche autres",
                 "Toujours facilitation",
                 "Sans compétition",
                 "Sans allelopathie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chimiques ou occupation espace."
+              "question": "Inhibition possible :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "question": "Diversité souvent augmente puis :",
+              "correctAnswers": [0],
+              "explanation": "Courbe typique succession.",
+              "id": "q7",
               "options": [
                 "Peut se stabiliser en climax",
                 "Tombe à zéro obligatoire",
                 "Sans variation",
                 "Ignore perturbations"
               ],
-              "correctAnswers": [0],
-              "explanation": "Courbe typique succession."
+              "question": "Diversité souvent augmente puis :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "question": "Perturbation moyenne (MGP) :",
+              "correctAnswers": [0],
+              "explanation": "Hypothèse historique écologie.",
+              "id": "q8",
               "options": [
                 "Diversité max à intensité intermédiaire",
                 "Zéro feu toujours",
                 "Feu permanent total",
                 "Sans modèle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypothèse historique écologie."
+              "question": "Perturbation moyenne (MGP) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "question": "Régénération forêt :",
+              "correctAnswers": [0],
+              "explanation": "Stades structurels.",
+              "id": "q9",
               "options": [
                 "Grainier, gaulis, arbres",
                 "Uniquement loup",
                 "Roche nue seule",
                 "Sans soleil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stades structurels."
+              "question": "Régénération forêt :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "question": "Succession ≠ évolution biologique car :",
+              "correctAnswers": [0],
+              "explanation": "Échelle écologique vs évolutive.",
+              "id": "q10",
               "options": [
                 "Changement communauté, pas spéciation directe",
                 "Identique génétique",
                 "Sans espèces",
                 "ADN ne change pas instantanément"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échelle écologique vs évolutive."
+              "question": "Succession ≠ évolution biologique car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Succession écologique"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Pressions humaines",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "question": "Menaces sur écosystèmes :",
+              "correctAnswers": [0, 1],
+              "explanation": "Triple pression majeure (+ climat).",
+              "id": "q1",
               "options": [
                 "Destruction d'habitats",
                 "Pollution",
                 "Changement climatique",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Triple pression majeure (+ climat)."
+              "question": "Menaces sur écosystèmes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "question": "Eutrophisation agricole :",
+              "correctAnswers": [0],
+              "explanation": "Run-off fertilisants.",
+              "id": "q2",
               "options": [
                 "Nitrates/phosphates en eau",
                 "Manque CO₂",
                 "Excès O₃ stratosphérique",
                 "Refroidissement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Run-off fertilisants."
+              "question": "Eutrophisation agricole :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "question": "Biomagnification :",
+              "correctAnswers": [0],
+              "explanation": "Ex. mercure, PCB.",
+              "id": "q3",
               "options": [
                 "Polluant concentre aux niveaux élevés",
                 "Dilue toujours",
                 "Sans réseau trophique",
                 "Uniquement chez plantes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. mercure, PCB."
+              "question": "Biomagnification :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "question": "Surpêche :",
+              "correctAnswers": [0],
+              "explanation": "Dépletion ressource.",
+              "id": "q4",
               "options": [
                 "Effondre stocks proies",
                 "Augmente toujours diversité",
                 "Sans effet réseau",
                 "Crée producteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dépletion ressource."
+              "question": "Surpêche :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "question": "Urbanisation :",
+              "correctAnswers": [0],
+              "explanation": "Fragmentation + microclimat.",
+              "id": "q5",
               "options": [
                 "Imperméabilise sols",
                 "Augmente milieux humides",
                 "Sans îlot chaleur",
                 "Sans espèces"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fragmentation + microclimat."
+              "question": "Urbanisation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "question": "Acidification océans :",
+              "correctAnswers": [0],
+              "explanation": "Impact calcaires.",
+              "id": "q6",
               "options": [
                 "CO₂ dissous → pH baisse",
                 "pH augmente",
                 "Sans coraux",
                 "Sans plancton"
               ],
-              "correctAnswers": [0],
-              "explanation": "Impact calcaires."
+              "question": "Acidification océans :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "question": "Espèce introduite sans contrôle :",
+              "correctAnswers": [0],
+              "explanation": "Risque écologique.",
+              "id": "q7",
               "options": [
                 "Peut devenir invasive",
                 "Toujours native",
                 "Sans reproduction",
                 "Toujours mutualiste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Risque écologique."
+              "question": "Espèce introduite sans contrôle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "question": "Déforestation tropicale :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu global.",
+              "id": "q8",
               "options": [
                 "Perte habitat + émissions C",
                 "Augmente toujours pluie locale",
                 "Sans érosion",
                 "Sans espèces endémiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu global."
+              "question": "Déforestation tropicale :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "question": "Plastique en milieu marin :",
+              "correctAnswers": [0],
+              "explanation": "Persistance et ingestion.",
+              "id": "q9",
               "options": [
                 "Microplastiques entrent réseau trophique",
                 "Se dégrade instantanément partout",
                 "Sans impact",
                 "Nutriment"
               ],
-              "correctAnswers": [0],
-              "explanation": "Persistance et ingestion."
+              "question": "Plastique en milieu marin :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "question": "Restauration écologique vise :",
+              "correctAnswers": [0],
+              "explanation": "Réhabilitation habitats.",
+              "id": "q10",
               "options": [
                 "Fonctions et biodiversité",
                 "Bétonner rivières",
                 "Zéro espèce",
                 "Monoculture seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réhabilitation habitats."
+              "question": "Restauration écologique vise :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pressions humaines"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Services écosystémiques",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "question": "Services provisioning :",
+              "correctAnswers": [0, 1],
+              "explanation": "Produits tangibles ; pollinisation = service régulation.",
+              "id": "q1",
               "options": [
                 "Nourriture",
                 "Bois",
                 "Pollinisation",
                 "Régulation climat"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Produits tangibles ; pollinisation = service régulation."
+              "question": "Services provisioning :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "question": "Service régulation :",
+              "correctAnswers": [0],
+              "explanation": "Maintien conditions favorables.",
+              "id": "q2",
               "options": [
                 "Pollinisation, contrôle ravageurs",
                 "Bois uniquement",
                 "Tourisme seul",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maintien conditions favorables."
+              "question": "Service régulation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "question": "Service culturel :",
+              "correctAnswers": [0],
+              "explanation": "Valeurs non matérielles.",
+              "id": "q3",
               "options": [
                 "Loisirs, esthétique, spiritualité",
                 "Nitrification",
                 "Respiration seule",
                 "Érosion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Valeurs non matérielles."
+              "question": "Service culturel :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "question": "Service support :",
+              "correctAnswers": [0],
+              "explanation": "Fondations écologiques.",
+              "id": "q4",
               "options": [
                 "Cycles nutriments, production primaire",
                 "Ticket cinéma",
                 "Plastique",
                 "Béton"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fondations écologiques."
+              "question": "Service support :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "question": "Zones humides filtrent :",
+              "correctAnswers": [0],
+              "explanation": "Épuration naturelle.",
+              "id": "q5",
               "options": [
                 "Polluants et sédiments",
                 "Uniquement CO₂",
                 "Métaux lourds sans limite",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Épuration naturelle."
+              "question": "Zones humides filtrent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "question": "Forêts montagne :",
+              "correctAnswers": [0],
+              "explanation": "Protection contre glissements.",
+              "id": "q6",
               "options": [
                 "Stabilisent sols",
                 "Augmentent toujours érosion",
                 "Sans eau",
                 "Sans biodiversité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protection contre glissements."
+              "question": "Forêts montagne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "question": "Pollinisateurs en déclin menacent :",
+              "correctAnswers": [0],
+              "explanation": "Dépendance cultures.",
+              "id": "q7",
               "options": [
                 "Rendements agricoles",
                 "Rotation terrestre",
                 "Gravité",
                 "Marées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dépendance cultures."
+              "question": "Pollinisateurs en déclin menacent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "question": "Valuation économique des services :",
+              "correctAnswers": [0],
+              "explanation": "Outil, pas vérité unique.",
+              "id": "q8",
               "options": [
                 "Aide décisions publiques",
                 "Remplace écologie",
                 "Sans limite",
                 "Ignore biodiversité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil, pas vérité unique."
+              "question": "Valuation économique des services :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "question": "TEEB / IPBES :",
+              "correctAnswers": [0],
+              "explanation": "Synthèses scientifiques.",
+              "id": "q9",
               "options": [
                 "Rapports biodiversité et services",
                 "Catalogue gènes",
                 "Carte ADN",
                 "Table périodique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Synthèses scientifiques."
+              "question": "TEEB / IPBES :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "question": "Dégradation service régulation entraîne :",
+              "correctAnswers": [0],
+              "explanation": "Lien écologie–société.",
+              "id": "q10",
               "options": [
                 "Coûts humains (santé, catastrophes)",
                 "Gain automatique",
                 "Sans lien société",
                 "Plus de pollinisateurs garantis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien écologie–société."
+              "question": "Dégradation service régulation entraîne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Services écosystémiques"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Gestion et conservation",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "question": "Outils conservation :",
+              "correctAnswers": [0, 1],
+              "explanation": "Combinaison in situ et gestion.",
+              "id": "q1",
               "options": [
                 "Aires protégées",
                 "Reintroduction",
                 "Lois et quotas",
                 "Ignorer monitoring"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Combinaison in situ et gestion."
+              "question": "Outils conservation :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "question": "Ex situ :",
+              "correctAnswers": [0],
+              "explanation": "Hors habitat naturel.",
+              "id": "q2",
               "options": [
                 "Zoos, banques de graines",
                 "Forêt intacte seule",
                 "Océan libre",
                 "Sans élevage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hors habitat naturel."
+              "question": "Ex situ :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "question": "Gestion adaptative :",
+              "correctAnswers": [0],
+              "explanation": "Apprentissage iteratif.",
+              "id": "q3",
               "options": [
                 "Ajuster selon retours monitoring",
                 "Plan figé sans données",
                 "Sans indicateurs",
                 "Sans population"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprentissage iteratif."
+              "question": "Gestion adaptative :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "question": "Quota de pêche :",
+              "correctAnswers": [0],
+              "explanation": "Durabilité ressource.",
+              "id": "q4",
               "options": [
                 "Limiter prélèvement",
                 "Augmenter toujours prises",
                 "Sans science",
                 "Tuer producteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Durabilité ressource."
+              "question": "Quota de pêche :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "question": "CITES concerne :",
+              "correctAnswers": [0],
+              "explanation": "Convention commerce international.",
+              "id": "q5",
               "options": [
                 "Commerce espèces menacées",
                 "Climat seul",
                 "Ozone seul",
                 "Pesticides seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention commerce international."
+              "question": "CITES concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "question": "Réintroduction réussie nécessite :",
+              "correctAnswers": [0],
+              "explanation": "Conditions multiples.",
+              "id": "q6",
               "options": [
                 "Habitat viable + génétique",
                 "Zoo seul",
                 "Sans proies",
                 "Sans suivi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conditions multiples."
+              "question": "Réintroduction réussie nécessite :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "question": "Braconnage menace :",
+              "correctAnswers": [0],
+              "explanation": "Pression illégale.",
+              "id": "q7",
               "options": [
                 "Grands mammifères (ivoire, cornes)",
                 "Plancton seul",
                 "Bactéries",
                 "Roches"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression illégale."
+              "question": "Braconnage menace :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "question": "Écotourisme bien encadré :",
+              "correctAnswers": [0],
+              "explanation": "Valorisation durable.",
+              "id": "q8",
               "options": [
                 "Finance protection locale",
                 "Détruit toujours habitat",
                 "Sans réglementation",
                 "Sans éducation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Valorisation durable."
+              "question": "Écotourisme bien encadré :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "question": "Indicateurs écologiques suivent :",
+              "correctAnswers": [0],
+              "explanation": "Mesure état écosystème.",
+              "id": "q9",
               "options": [
                 "Populations, qualité eau",
                 "Couleur mode",
                 "Musique",
                 "Vitesse F1"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mesure état écosystème."
+              "question": "Indicateurs écologiques suivent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "question": "Objectif unité Écosystèmes :",
+              "correctAnswers": [0],
+              "explanation": "Base écologie contemporaine.",
+              "id": "q10",
               "options": [
                 "Comprendre structure, fonctionnement, enjeux",
                 "Ignorer réseaux trophiques",
                 "Supprimer cycles",
                 "Étudier ADN seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base écologie contemporaine."
+              "question": "Objectif unité Écosystèmes :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Gestion et conservation"
         }
-      ]
+      ],
+      "title": "Écosystèmes"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Agrosystèmes",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Agrosystème et flux",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "Un agrosystème comprend :",
+              "correctAnswers": [0, 1],
+              "explanation": "Écosystème modifié pour production.",
+              "id": "q1",
               "options": [
                 "Cultures et élevage",
                 "Homme et choix techniques",
                 "Uniquement la forêt vierge",
                 "Aucun flux de matière"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Écosystème modifié pour production."
+              "question": "Un agrosystème comprend :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "Différence avec écosystème naturel :",
+              "correctAnswers": [0],
+              "explanation": "Gestion anthropique forte.",
+              "id": "q2",
               "options": [
                 "Objectif production alimentaire",
                 "Sans énergie solaire",
                 "Sans sol",
                 "Sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gestion anthropique forte."
+              "question": "Différence avec écosystème naturel :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Entrées externes typiques :",
+              "correctAnswers": [0],
+              "explanation": "Compensent export récolte.",
+              "id": "q3",
               "options": [
                 "Engrais, eau, énergie",
                 "Uniquement roche mère",
                 "Vent seul",
                 "Sans intrants"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compensent export récolte."
+              "question": "Entrées externes typiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "Sorties principales :",
+              "correctAnswers": [0],
+              "explanation": "Biomasse exportée.",
+              "id": "q4",
               "options": [
                 "Récoltes et émissions",
                 "Rien ne sort",
                 "Uniquement pluie",
                 "Roches"
               ],
-              "correctAnswers": [0],
-              "explanation": "Biomasse exportée."
+              "question": "Sorties principales :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Monoculture :",
+              "correctAnswers": [0],
+              "explanation": "Simplification écosystème.",
+              "id": "q5",
               "options": [
                 "Une espèce dominante",
                 "Toujours polyculture",
                 "Sans sol",
                 "Sans ravageurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Simplification écosystème."
+              "question": "Monoculture :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Polyculture :",
+              "correctAnswers": [0],
+              "explanation": "Diversification parcelle.",
+              "id": "q6",
               "options": [
                 "Plusieurs cultures associées",
                 "Une seule plante",
                 "Sans rotation",
                 "Sans sol vivant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diversification parcelle."
+              "question": "Polyculture :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "Bilan azoté positif chronique peut :",
+              "correctAnswers": [0],
+              "explanation": "Lixiviation des nitrates vers les eaux.",
+              "id": "q7",
               "options": [
                 "Polluer eaux",
                 "Fixer N₂ seul",
                 "Sans nitrate",
                 "Refroidir climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lixiviation des nitrates vers les eaux."
+              "question": "Bilan azoté positif chronique peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Machinisme agricole consomme :",
+              "correctAnswers": [0],
+              "explanation": "Empreinte carbone.",
+              "id": "q8",
               "options": [
                 "Énergie fossile",
                 "Uniquement vent",
                 "Sans carburant",
                 "Lumière directe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Empreinte carbone."
+              "question": "Machinisme agricole consomme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "Élevage intensif concentre :",
+              "correctAnswers": [0],
+              "explanation": "Gestion déjections.",
+              "id": "q9",
               "options": [
                 "Effluents et risques sanitaires",
                 "Sans métaux",
                 "Sans antibiotiques possibles",
                 "Sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gestion déjections."
+              "question": "Élevage intensif concentre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Agrosystème ouvert :",
+              "correctAnswers": [0],
+              "explanation": "Intrants et export.",
+              "id": "q10",
               "options": [
                 "Échanges importants avec extérieur",
                 "Totalement fermé",
                 "Sans climat",
                 "Sans humains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intrants et export."
+              "question": "Agrosystème ouvert :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Agrosystème et flux"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Sol et fertilité",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Composantes sol fertile :",
+              "correctAnswers": [0, 1],
+              "explanation": "Sol vivant et structuré.",
+              "id": "q1",
               "options": [
                 "Matière organique",
                 "Microorganismes",
                 "Structure (agrégats)",
                 "Uniquement sable sans eau"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Sol vivant et structuré."
+              "question": "Composantes sol fertile :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "Humus :",
+              "correctAnswers": [0],
+              "explanation": "Rétention eau et nutriments.",
+              "id": "q2",
               "options": [
                 "Matière organique décomposée",
                 "Roche mère",
                 "Plastique",
                 "Sel de table seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rétention eau et nutriments."
+              "question": "Humus :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Érosion accélérée :",
+              "correctAnswers": [0],
+              "explanation": "Sol nu, labour mal adapté.",
+              "id": "q3",
               "options": [
                 "Perte sol et fertilité",
                 "Enrichit toujours",
                 "Sans pluie",
                 "Sans vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sol nu, labour mal adapté."
+              "question": "Érosion accélérée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "pH acide limite parfois :",
+              "correctAnswers": [0],
+              "explanation": "Chimie du sol.",
+              "id": "q4",
               "options": [
                 "Disponibilité phosphore",
                 "Gravité",
                 "Rotation Terre",
                 "Marées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chimie du sol."
+              "question": "pH acide limite parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "Légumineuses en rotation :",
+              "correctAnswers": [0],
+              "explanation": "Rhizobiums.",
+              "id": "q5",
               "options": [
                 "Fixent azote symbiotique",
                 "Consomment N₂ sans fixer",
                 "Sans bactéries",
                 "Empoisonnent sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rhizobiums."
+              "question": "Légumineuses en rotation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Compactage par engins :",
+              "correctAnswers": [0],
+              "explanation": "Stress racinaire.",
+              "id": "q6",
               "options": [
                 "Réduit porosité",
                 "Augmente toujours infiltration",
                 "Sans racines",
                 "Sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stress racinaire."
+              "question": "Compactage par engins :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Salinisation irrigation :",
+              "correctAnswers": [0],
+              "explanation": "Aridification chimique.",
+              "id": "q7",
               "options": [
                 "Accumulation sels",
                 "Eau douce garantie",
                 "Sans évaporation",
                 "Sans stress plante"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aridification chimique."
+              "question": "Salinisation irrigation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Couvert végétal permanent :",
+              "correctAnswers": [0],
+              "explanation": "Agriculture conservation.",
+              "id": "q8",
               "options": [
                 "Protège sol érosion",
                 "Augmente toujours érosion",
                 "Sans racines",
                 "Sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agriculture conservation."
+              "question": "Couvert végétal permanent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "Analyser sol (NPK) sert à :",
+              "correctAnswers": [0],
+              "explanation": "Prescription raisonnée.",
+              "id": "q9",
               "options": [
                 "Adapter fertilisation",
                 "Choisir mode",
                 "Ignorer cultures",
                 "Sans agronomie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prescription raisonnée."
+              "question": "Analyser sol (NPK) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "Mycorhizes en culture :",
+              "correctAnswers": [0],
+              "explanation": "Symbiose utile.",
+              "id": "q10",
               "options": [
                 "Améliorent prise P et eau",
                 "Tuent plantes",
                 "Sans champignons",
                 "Sans racines"
               ],
-              "correctAnswers": [0],
-              "explanation": "Symbiose utile."
+              "question": "Mycorhizes en culture :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sol et fertilité"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Phytoprotection",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Ravageurs et maladies :",
+              "correctAnswers": [0, 1],
+              "explanation": "Les ravageurs et les maladies diminuent souvent le rendement ; la météo n'est pas un organisme nuisible.",
+              "id": "q1",
               "options": [
                 "Insectes, champignons et virus peuvent attaquer une culture",
                 "Ils peuvent réduire le rendement",
                 "Ils sont toujours bénéfiques",
                 "Ils se limitent à la météo"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les ravageurs et les maladies diminuent souvent le rendement ; la météo n'est pas un organisme nuisible."
+              "question": "Ravageurs et maladies :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Pesticide :",
+              "correctAnswers": [0],
+              "explanation": "Large catégorie réglementée.",
+              "id": "q2",
               "options": [
                 "Substance lutte organismes nuisibles",
                 "Engrais azoté",
                 "Eau seule",
                 "Humus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Large catégorie réglementée."
+              "question": "Pesticide :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Résistance aux pesticides :",
+              "correctAnswers": [0],
+              "explanation": "Évolution rapide.",
+              "id": "q3",
               "options": [
                 "Sélection populations résistantes",
                 "Impossible",
                 "Sans gènes",
                 "Uniquement plantes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évolution rapide."
+              "question": "Résistance aux pesticides :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "IPM (protection intégrée) :",
+              "correctAnswers": [0],
+              "explanation": "Réduction intrants.",
+              "id": "q4",
               "options": [
                 "Combiner prévention, biocontrôle, chimie ciblée",
                 "Pulvériser systématique",
                 "Ignorer monitoring",
                 "Sans seuils"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduction intrants."
+              "question": "IPM (protection intégrée) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Effet pesticide sur non-cibles :",
+              "correctAnswers": [0],
+              "explanation": "Externalités écologiques.",
+              "id": "q5",
               "options": [
                 "Pollinisateurs, auxiliaires",
                 "Sans impact",
                 "Toujours positif",
                 "Uniquement sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Externalités écologiques."
+              "question": "Effet pesticide sur non-cibles :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Biocontrôle :",
+              "correctAnswers": [0],
+              "explanation": "Auxiliaires (coccinelles…).",
+              "id": "q6",
               "options": [
                 "Ennemis naturels, pièges",
                 "Uniquement glyphosate",
                 "Sans espèces",
                 "Sans régulation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Auxiliaires (coccinelles…)."
+              "question": "Biocontrôle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Rotation cultures limite :",
+              "correctAnswers": [0],
+              "explanation": "Rupture hôte.",
+              "id": "q7",
               "options": [
                 "Cycle parasites spécifiques",
                 "Tous ravageurs identiques",
                 "Sans effet",
                 "Erosion seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rupture hôte."
+              "question": "Rotation cultures limite :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "OGM Bt exprime :",
+              "correctAnswers": [0],
+              "explanation": "Transgène insecticide.",
+              "id": "q8",
               "options": [
                 "Toxine sélective certains insectes",
                 "Antibiotique humain",
                 "Sans protéine",
                 "Humus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transgène insecticide."
+              "question": "OGM Bt exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Mildiou (oomycète) :",
+              "correctAnswers": [0],
+              "explanation": "Humidité favorise.",
+              "id": "q9",
               "options": [
                 "Maladie fongique-like cultures",
                 "Insecte",
                 "Virus seul",
                 "Roche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Humidité favorise."
+              "question": "Mildiou (oomycète) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Phytosanitaire en UE :",
+              "correctAnswers": [0],
+              "explanation": "Cadre réglementaire.",
+              "id": "q10",
               "options": [
                 "Homologation et doses max",
                 "Sans règle",
                 "Vente libre toujours",
                 "Sans étiquette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre réglementaire."
+              "question": "Phytosanitaire en UE :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phytoprotection"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Irrigation et eau",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "Irrigation intensive peut :",
+              "correctAnswers": [0, 2],
+              "explanation": "Gains et risques hydriques.",
+              "id": "q1",
               "options": [
                 "Prélèvement nappes",
                 "Salinisation",
                 "Augmenter rendements à court terme",
                 "Créer forêt amazonienne"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Gains et risques hydriques."
+              "question": "Irrigation intensive peut :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "Goutte-à-goutte :",
+              "correctAnswers": [0],
+              "explanation": "Apport localisé.",
+              "id": "q2",
               "options": [
                 "Économise eau",
                 "Gaspi maximal",
                 "Sans tuyaux",
                 "Inonde toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apport localisé."
+              "question": "Goutte-à-goutte :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Stress hydrique plante :",
+              "correctAnswers": [0],
+              "explanation": "Régulation transpiration.",
+              "id": "q3",
               "options": [
                 "Ferme stomates, baisse croissance",
                 "Croissance infinie",
                 "Sans photosynthèse jamais",
                 "Plus eau interne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Régulation transpiration."
+              "question": "Stress hydrique plante :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Besoins en eau varient selon :",
+              "correctAnswers": [0],
+              "explanation": "Phénologie.",
+              "id": "q4",
               "options": [
                 "Espèce et stade",
                 "Couleur tracteur",
                 "Marque semence seule",
                 "Jour semaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phénologie."
+              "question": "Besoins en eau varient selon :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Bassin versant agricole :",
+              "correctAnswers": [0],
+              "explanation": "Continuum terre–eau.",
+              "id": "q5",
               "options": [
                 "Run-off engrais vers rivières",
                 "Sans eau",
                 "Fermé totalement",
                 "Sans sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Continuum terre–eau."
+              "question": "Bassin versant agricole :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Zone riparienne protégée :",
+              "correctAnswers": [0],
+              "explanation": "Tampon écologique.",
+              "id": "q6",
               "options": [
                 "Filtre sédiments et nutriments",
                 "Augmente érosion",
                 "Sans végétation",
                 "Sans biodiversité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tampon écologique."
+              "question": "Zone riparienne protégée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Sécheresse récurrente pousse à :",
+              "correctAnswers": [0],
+              "explanation": "Changement climatique.",
+              "id": "q7",
               "options": [
                 "Varietés tolérantes, gestion eau",
                 "Ignorer climat",
                 "Plus gaspillage",
                 "Sans adaptation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Changement climatique."
+              "question": "Sécheresse récurrente pousse à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "Eau virtuelle exportée via :",
+              "correctAnswers": [0],
+              "explanation": "Eau incorporée récolte.",
+              "id": "q8",
               "options": [
                 "Produits agricoles",
                 "Roches",
                 "Air seul",
                 "Sans culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau incorporée récolte."
+              "question": "Eau virtuelle exportée via :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Météo vs climat en agriculture :",
+              "correctAnswers": [0],
+              "explanation": "Aléas vs moyennes.",
+              "id": "q9",
               "options": [
                 "Climat = tendance long terme",
                 "Identiques",
                 "Sans effet",
                 "Uniquement vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aléas vs moyennes."
+              "question": "Météo vs climat en agriculture :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Capteurs sol humidité :",
+              "correctAnswers": [0],
+              "explanation": "Agriculture de précision.",
+              "id": "q10",
               "options": [
                 "Irrigation raisonnée",
                 "Sans données",
                 "Augmentent gaspillage",
                 "Remplacent plantes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agriculture de précision."
+              "question": "Capteurs sol humidité :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Irrigation et eau"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Rotation et assolements",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Rotation des cultures :",
+              "correctAnswers": [0, 1],
+              "explanation": "Diversité temporelle.",
+              "id": "q1",
               "options": [
                 "Améliore structure sol",
                 "Limite maladies spécifiques",
                 "Toujours monoculture",
                 "Sans légumineuses"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Diversité temporelle."
+              "question": "Rotation des cultures :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Assolement triennal type :",
+              "correctAnswers": [0],
+              "explanation": "Modèle pédagogique courant.",
+              "id": "q2",
               "options": [
                 "Céréale – oléagineux – légumineuse",
                 "Même plante 10 ans",
                 "Sans sol",
                 "Sans récolte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle pédagogique courant."
+              "question": "Assolement triennal type :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "Jachère (historique) :",
+              "correctAnswers": [0],
+              "explanation": "Régénération partielle.",
+              "id": "q3",
               "options": [
                 "Repos du sol",
                 "Irrigation",
                 "Récolte double",
                 "Sans végétation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Régénération partielle."
+              "question": "Jachère (historique) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Interculture :",
+              "correctAnswers": [0],
+              "explanation": "Fixe azote, couvre sol.",
+              "id": "q4",
               "options": [
                 "Couvert entre deux cultures",
                 "Culture sous eau",
                 "Sans racines",
                 "Sans semis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fixe azote, couvre sol."
+              "question": "Interculture :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "Succession même famille (solanacées) :",
+              "correctAnswers": [0],
+              "explanation": "Éviter répétition hôte.",
+              "id": "q5",
               "options": [
                 "Favorise maladies communes",
                 "Sans effet",
                 "Tue toujours sol",
                 "Fixe azote"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éviter répétition hôte."
+              "question": "Succession même famille (solanacées) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "Rotation + TCS réduit :",
+              "correctAnswers": [0],
+              "explanation": "TCS = travail direct semis.",
+              "id": "q6",
               "options": [
                 "Travail sol et érosion",
                 "Rendement toujours",
                 "Biodiversité toujours",
                 "Eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "TCS = travail direct semis."
+              "question": "Rotation + TCS réduit :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Planification rotation tient compte :",
+              "correctAnswers": [0],
+              "explanation": "Contraintes agronomiques et éco.",
+              "id": "q7",
               "options": [
                 "Marché, climat, sanitaire",
                 "Mode vestimentaire",
                 "Sport",
                 "Musique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraintes agronomiques et éco."
+              "question": "Planification rotation tient compte :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "Culture de service (phacélie) :",
+              "correctAnswers": [0],
+              "explanation": "Interculture mellifère.",
+              "id": "q8",
               "options": [
                 "Couverture et pollinisateurs",
                 "Récolte blé",
                 "Sans fleurs",
                 "Sans insectes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interculture mellifère."
+              "question": "Culture de service (phacélie) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Rotation longue (prairie) :",
+              "correctAnswers": [0],
+              "explanation": "Systèmes herbagers.",
+              "id": "q9",
               "options": [
                 "Restaure matière organique",
                 "Épuise instantanément",
                 "Sans racines",
                 "Sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Systèmes herbagers."
+              "question": "Rotation longue (prairie) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Sans rotation en monoculture :",
+              "correctAnswers": [0],
+              "explanation": "Spécialisation nuisible.",
+              "id": "q10",
               "options": [
                 "Pression ravageurs augmente",
                 "Diversité sanitaire monte",
                 "Sans pathogènes",
                 "Sol toujours neuf"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spécialisation nuisible."
+              "question": "Sans rotation en monoculture :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Rotation et assolements"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Agriculture biologique",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "Agriculture biologique (AB) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Cadre européen strict.",
+              "id": "q1",
               "options": [
                 "Sans pesticides de synthèse (règles)",
                 "Valorise biodiversité",
                 "Utilise n'importe quel pesticide",
                 "Ignore certification"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Cadre européen strict."
+              "question": "Agriculture biologique (AB) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "Engrais AB autorisés :",
+              "correctAnswers": [0],
+              "explanation": "Liste positive.",
+              "id": "q2",
               "options": [
                 "Compost, fumier mature",
                 "Tous N minéraux sans limite",
                 "Plastique",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liste positive."
+              "question": "Engrais AB autorisés :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "Rendement AB vs conventionnel :",
+              "correctAnswers": [0],
+              "explanation": "Dépend système et culture.",
+              "id": "q3",
               "options": [
                 "Souvent légèrement inférieur",
                 "Toujours double",
                 "Zéro",
                 "Identique partout sans contexte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dépend système et culture."
+              "question": "Rendement AB vs conventionnel :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "Label AB garantit :",
+              "correctAnswers": [0],
+              "explanation": "Certification tierce.",
+              "id": "q4",
               "options": [
                 "Contrôles et traçabilité",
                 "Zéro impact",
                 "Sans travail",
                 "Sans sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certification tierce."
+              "question": "Label AB garantit :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Auxiliaires en AB :",
+              "correctAnswers": [0],
+              "explanation": "Régulation naturelle.",
+              "id": "q5",
               "options": [
                 "Haies, habitats favorisés",
                 "Tués systématiquement",
                 "Sans importance",
                 "Interdits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Régulation naturelle."
+              "question": "Auxiliaires en AB :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Semences AB :",
+              "correctAnswers": [0],
+              "explanation": "Réglementation semences.",
+              "id": "q6",
               "options": [
                 "Non OGM, critères spécifiques",
                 "Toutes OGM",
                 "Sans variété",
                 "Importées sans règle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réglementation semences."
+              "question": "Semences AB :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "Conversion AB dure :",
+              "correctAnswers": [0],
+              "explanation": "Assainissement parcelle.",
+              "id": "q7",
               "options": [
                 "Période transition (≈3 ans)",
                 "24 h",
                 "Sans contrôle",
                 "10 jours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Assainissement parcelle."
+              "question": "Conversion AB dure :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Biodiversité fermière AB :",
+              "correctAnswers": [0],
+              "explanation": "Pratiques diversifiées.",
+              "id": "q8",
               "options": [
                 "Souvent plus élevée (études)",
                 "Toujours nulle",
                 "Sans oiseaux",
                 "Sans insectes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pratiques diversifiées."
+              "question": "Biodiversité fermière AB :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "Cuivre (bouillie) en AB :",
+              "correctAnswers": [0],
+              "explanation": "Métal trace régulé.",
+              "id": "q9",
               "options": [
                 "Autorisé avec plafonds",
                 "Illimité",
                 "Interdit partout",
                 "Engrais azoté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métal trace régulé."
+              "question": "Cuivre (bouillie) en AB :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "AB ≠ agroécologie mais :",
+              "correctAnswers": [0],
+              "explanation": "AB = certification ; agroécologie = démarche.",
+              "id": "q10",
               "options": [
                 "Objectifs durabilité proches",
                 "Identiques juridiquement",
                 "Sans écologie",
                 "Sans production"
               ],
-              "correctAnswers": [0],
-              "explanation": "AB = certification ; agroécologie = démarche."
+              "question": "AB ≠ agroécologie mais :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Agriculture biologique"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "OGM et sélection",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "OGM en Europe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Cadre strict UE.",
+              "id": "q1",
               "options": [
                 "Culture très restreinte",
                 "Autorisation au cas par cas",
                 "Tous libres sans étude",
                 "Dans tous les jardins"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Cadre strict UE."
+              "question": "OGM en Europe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Transgénèse :",
+              "correctAnswers": [0],
+              "explanation": "Ingénierie génétique.",
+              "id": "q2",
               "options": [
                 "Gène d'une espèce inséré dans autre",
                 "Croisement naturel seul",
                 "Sans ADN",
                 "Mutation aléatoire seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ingénierie génétique."
+              "question": "Transgénèse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "Sélection variétale classique :",
+              "correctAnswers": [0],
+              "explanation": "Amélioration génétique traditionnelle.",
+              "id": "q3",
               "options": [
                 "Croisements et choix phénotypes",
                 "Insertion gène artificiel obligatoire",
                 "Sans diversité",
                 "Un an seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Amélioration génétique traditionnelle."
+              "question": "Sélection variétale classique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "OGM tolérant herbicide :",
+              "correctAnswers": [0],
+              "explanation": "Débat usage herbicides.",
+              "id": "q4",
               "options": [
                 "Résistance à glyphosate (ex.)",
                 "Fixe azote",
                 "Sans gène",
                 "Rend inerte sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat usage herbicides."
+              "question": "OGM tolérant herbicide :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Traçabilité OGM :",
+              "correctAnswers": [0],
+              "explanation": "Règle seuil UE.",
+              "id": "q5",
               "options": [
                 "Étiquetage si >0,9 %",
                 "Sans étiquette",
                 "Toujours 100 %",
                 "Interdit de mentionner"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règle seuil UE."
+              "question": "Traçabilité OGM :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Risque fuite transgènes :",
+              "correctAnswers": [0],
+              "explanation": "Coexistence difficile.",
+              "id": "q6",
               "options": [
                 "Pollen vers espèces proches",
                 "Impossible",
                 "Sans reproduction",
                 "Uniquement animaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coexistence difficile."
+              "question": "Risque fuite transgènes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "New Breeding Techniques :",
+              "correctAnswers": [0],
+              "explanation": "Évolution cadre légal.",
+              "id": "q7",
               "options": [
                 "Édition génome débattue réglementairement",
                 "Sans ADN",
                 "Interdites partout",
                 "Identiques OGM 1990 sans discussion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évolution cadre légal."
+              "question": "New Breeding Techniques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Biodiversité variétale ancienne :",
+              "correctAnswers": [0],
+              "explanation": "Conservation mesures.",
+              "id": "q8",
               "options": [
                 "Ressource génétique patrimoine",
                 "Sans intérêt",
                 "Toujours moins productive",
                 "Un gène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation mesures."
+              "question": "Biodiversité variétale ancienne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "Évaluation OGM inclut :",
+              "correctAnswers": [0],
+              "explanation": "EFSA en UE.",
+              "id": "q9",
               "options": [
                 "Santé, environnement",
                 "Couleur packaging",
                 "Logo",
                 "Prix mode"
               ],
-              "correctAnswers": [0],
-              "explanation": "EFSA en UE."
+              "question": "Évaluation OGM inclut :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "Choix sociétal OGM :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu contemporain.",
+              "id": "q10",
               "options": [
                 "Débat précaution + utilité",
                 "Sans science",
                 "Uniquement marketing",
                 "Sans agriculture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu contemporain."
+              "question": "Choix sociétal OGM :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "OGM et sélection"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Élevage et alimentation",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Impacts élevage intensif :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ruminants et flux entériques.",
+              "id": "q1",
               "options": [
                 "Émissions CH₄",
                 "Consommation aliments concentrés",
                 "Sans eau",
                 "Sans antibiorésistance possible"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ruminants et flux entériques."
+              "question": "Impacts élevage intensif :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Pâturage extensif :",
+              "correctAnswers": [0],
+              "explanation": "Systèmes herbagers.",
+              "id": "q2",
               "options": [
                 "Entretien prairies, biodiversité",
                 "Toujours désert",
                 "Sans herbivores",
                 "Sans plantes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Systèmes herbagers."
+              "question": "Pâturage extensif :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "Aliment bétail (soja) :",
+              "correctAnswers": [0],
+              "explanation": "Chaîne valeur globale.",
+              "id": "q3",
               "options": [
                 "Importations, déforestation possible",
                 "Sans empreinte",
                 "Uniquement local toujours",
                 "Sans protéines"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaîne valeur globale."
+              "question": "Aliment bétail (soja) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Bien-être animal réglemente :",
+              "correctAnswers": [0],
+              "explanation": "Normes européennes.",
+              "id": "q4",
               "options": [
                 "Densité, transport, abattage",
                 "Couleur grange",
                 "Musique seule",
                 "Sans contrôle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Normes européennes."
+              "question": "Bien-être animal réglemente :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Effluents d'élevage :",
+              "correctAnswers": [0],
+              "explanation": "Gestion agronomique.",
+              "id": "q5",
               "options": [
                 "Spreading raisonné ou méthanisation",
                 "Verser en rivière",
                 "Sans azote",
                 "Sans pathogènes jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gestion agronomique."
+              "question": "Effluents d'élevage :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Antibiotiques prophylactiques :",
+              "correctAnswers": [0],
+              "explanation": "Santé publique One Health.",
+              "id": "q6",
               "options": [
                 "Réduits par réglementation",
                 "Encouragés sans limite",
                 "Sans résistance",
                 "Pour plantes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Santé publique One Health."
+              "question": "Antibiotiques prophylactiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Élevage-culture couplé :",
+              "correctAnswers": [0],
+              "explanation": "Boucle nutriments ferme.",
+              "id": "q7",
               "options": [
                 "Fumier fertilise cultures",
                 "Sans cycle",
                 "Sans énergie",
                 "Sans sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Boucle nutriments ferme."
+              "question": "Élevage-culture couplé :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Alimentation humaine et rendement :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu alimentation mondiale.",
+              "id": "q8",
               "options": [
                 "Demande protéines influence systèmes",
                 "Sans lien",
                 "Uniquement poisson",
                 "Sans céréales"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu alimentation mondiale."
+              "question": "Alimentation humaine et rendement :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "Gaspillage alimentaire :",
+              "correctAnswers": [0],
+              "explanation": "Chaîne post-récolte.",
+              "id": "q9",
               "options": [
                 "Ressources agricoles perdues",
                 "Sans CO₂",
                 "Sans eau gaspillée",
                 "Sans impact"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaîne post-récolte."
+              "question": "Gaspillage alimentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Régime végétarien global massif :",
+              "correctAnswers": [0],
+              "explanation": "Scénarios alimentation.",
+              "id": "q10",
               "options": [
                 "Réduirait pression terres (modèles)",
                 "Sans effet climat",
                 "Double élevage obligatoire",
                 "Sans agriculture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Scénarios alimentation."
+              "question": "Régime végétarien global massif :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Élevage et alimentation"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Durabilité et climat",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "Agriculture et climat :",
+              "correctAnswers": [0, 1],
+              "explanation": "Atténuation et adaptation.",
+              "id": "q1",
               "options": [
                 "Source GHG (élevage, sols)",
                 "Puits carbone possible (sol, boisement)",
                 "Sans émissions jamais",
                 "Ignore CO₂"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Atténuation et adaptation."
+              "question": "Agriculture et climat :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "Stockage carbone sol :",
+              "correctAnswers": [0],
+              "explanation": "4 pour 1000 initiative.",
+              "id": "q2",
               "options": [
                 "Agroforesterie, couverts",
                 "Labour intensif permanent",
                 "Sans plantes",
                 "Béton champs"
               ],
-              "correctAnswers": [0],
-              "explanation": "4 pour 1000 initiative."
+              "question": "Stockage carbone sol :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Bilan carbone ferme :",
+              "correctAnswers": [0],
+              "explanation": "Comptabilité GES.",
+              "id": "q3",
               "options": [
                 "Entrées/sorties GES",
                 "Couleur tracteur",
                 "Nombre vaches seul sans contexte",
                 "Sans méthane"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comptabilité GES."
+              "question": "Bilan carbone ferme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "Adaptation sécheresse :",
+              "correctAnswers": [0],
+              "explanation": "Stratégies locales.",
+              "id": "q4",
               "options": [
                 "Varietés, stockage eau",
                 "Ignorer",
                 "Plus irrigation sans limite",
                 "Sans sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stratégies locales."
+              "question": "Adaptation sécheresse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "PAC (politique agricole commune) :",
+              "correctAnswers": [0],
+              "explanation": "Greening, eco-schemes.",
+              "id": "q5",
               "options": [
                 "Soutiens et conditionnalité environnementale",
                 "Sans Europe",
                 "Sans paysans",
                 "Sans règles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Greening, eco-schemes."
+              "question": "PAC (politique agricole commune) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Agroforesterie :",
+              "correctAnswers": [0],
+              "explanation": "Multifonctionnalité.",
+              "id": "q6",
               "options": [
                 "Arbres + cultures/ pâturage",
                 "Forêt dense sans agriculture",
                 "Sans ombre",
                 "Sans racines"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multifonctionnalité."
+              "question": "Agroforesterie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "Réduire intrants :",
+              "correctAnswers": [0],
+              "explanation": "Efficience ressources.",
+              "id": "q7",
               "options": [
                 "Précision, rotation, AB partielle",
                 "Pulvériser plus",
                 "Sans monitoring",
                 "Sans sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Efficience ressources."
+              "question": "Réduire intrants :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Sécurité alimentaire :",
+              "correctAnswers": [0],
+              "explanation": "Trois piliers FAO.",
+              "id": "q8",
               "options": [
                 "Accès nourriture suffisante saine",
                 "Surplus uniquement",
                 "Sans distribution",
                 "Sans production"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trois piliers FAO."
+              "question": "Sécurité alimentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Empreinte écologique agriculture :",
+              "correctAnswers": [0],
+              "explanation": "Multicritère.",
+              "id": "q9",
               "options": [
                 "Surfaces, eau, énergie",
                 "Sans indicateur",
                 "Uniquement prix",
                 "Sans biodiversité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multicritère."
+              "question": "Empreinte écologique agriculture :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Transition agroécologique :",
+              "correctAnswers": [0],
+              "explanation": "Co-construction savoirs.",
+              "id": "q10",
               "options": [
                 "Changement système à long terme",
                 "Un seul produit",
                 "Sans farmers",
                 "Sans recherche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Co-construction savoirs."
+              "question": "Transition agroécologique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Durabilité et climat"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Agroécologie et enjeux",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Principes agroécologie :",
+              "correctAnswers": [0, 1],
+              "explanation": "Mimique écosystèmes naturels.",
+              "id": "q1",
               "options": [
                 "Recyclage nutriments",
                 "Diversification",
                 "Ignorer contexte local",
                 "Maximiser intrants sans limite"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Mimique écosystèmes naturels."
+              "question": "Principes agroécologie :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "Agroécologie vs productivisme :",
+              "correctAnswers": [0],
+              "explanation": "Triple bottom line.",
+              "id": "q2",
               "options": [
                 "Intègre durabilité sociale et écologique",
                 "Rendement seul",
                 "Sans paysans",
                 "Sans consommateurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Triple bottom line."
+              "question": "Agroécologie vs productivisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "Circuits courts :",
+              "correctAnswers": [0],
+              "explanation": "Relocalisation partielle.",
+              "id": "q3",
               "options": [
                 "Moins intermédiaires, lien consommateur",
                 "Toujours import",
                 "Sans empreinte",
                 "Sans qualité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relocalisation partielle."
+              "question": "Circuits courts :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Agriculture urbaine :",
+              "correctAnswers": [0],
+              "explanation": "Complément alimentaire local.",
+              "id": "q4",
               "options": [
                 "Potagers, toitures, périurbain",
                 "Sans sol jamais",
                 "Remplace toute campagne",
                 "Sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complément alimentaire local."
+              "question": "Agriculture urbaine :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "Savoirs paysans :",
+              "correctAnswers": [0],
+              "explanation": "Agroécologie participative.",
+              "id": "q5",
               "options": [
                 "Complément science agronomique",
                 "Obsoletes sans intérêt",
                 "Sans observation",
                 "Interdits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agroécologie participative."
+              "question": "Savoirs paysans :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Système agroforestier riz :",
+              "correctAnswers": [0],
+              "explanation": "Pratiques traditionnelles modernisées.",
+              "id": "q6",
               "options": [
                 "Exemple diversification Asie",
                 "Monoculture riz seule",
                 "Sans eau",
                 "Désert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pratiques traditionnelles modernisées."
+              "question": "Système agroforestier riz :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Justice alimentaire :",
+              "correctAnswers": [0],
+              "explanation": "Dimension sociale.",
+              "id": "q7",
               "options": [
                 "Accès équitable ressources",
                 "Profit seul",
                 "Sans nutrition",
                 "Sans farmers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension sociale."
+              "question": "Justice alimentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Indicateurs agroécologiques :",
+              "correctAnswers": [0],
+              "explanation": "Évaluation holistique.",
+              "id": "q8",
               "options": [
                 "Biodiversité, sol, eau, revenu",
                 "Couleur logo",
                 "Vitesse tracteur",
                 "Nombre likes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évaluation holistique."
+              "question": "Indicateurs agroécologiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Recherche INRAE-type :",
+              "correctAnswers": [0],
+              "explanation": "Appui transition.",
+              "id": "q9",
               "options": [
                 "Varietés, agroécologie, sols",
                 "Sans agriculture",
                 "Uniquement mode",
                 "Sans données"
               ],
-              "correctAnswers": [0],
-              "explanation": "Appui transition."
+              "question": "Recherche INRAE-type :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Objectif unité Agrosystèmes :",
+              "correctAnswers": [0],
+              "explanation": "Enjeux SVT première.",
+              "id": "q10",
               "options": [
                 "Relier production, écologie, société",
                 "Ignorer sols",
                 "Supprimer élevage étude",
                 "Sans enjeux contemporains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeux SVT première."
+              "question": "Objectif unité Agrosystèmes :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Agroécologie et enjeux"
         }
-      ]
+      ],
+      "title": "Agrosystèmes"
     }
-  ]
+  ],
+  "year": "1ere"
 }

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { valeurParametreAcceptable } from "@/lib/ai/skill-params";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { getMaiUser } from "@/lib/auth/session";
@@ -84,7 +85,14 @@ export async function PATCH(
   const { id } = await params;
 
   try {
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody<Record<string, any>>(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
 
     // Cas spécial: bascule rapide d'épinglage
     if (json.togglePin) {

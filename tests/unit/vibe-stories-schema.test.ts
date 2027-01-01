@@ -3,122 +3,143 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 /**
- * Concordance du schéma de stories.
+ * Compare la migration historique `026_vibe_stories.sql` (immuable à cause des
+ * sommes de contrôle du migrateur Vibe) avec `ensureStoriesTables()` dans
+ * `lib/vibe/server/api/backend/stories/helpers.ts`.
  *
- * Le DDL Vibe vit à DEUX endroits : `ensureStoriesTables()` dans le module
- * backend (qui crée les tables au chargement) et la migration numérotée appliquée
- * par `apps/vibe/lib/db/migrator.ts` (qui équipe la base de l'app mobile). Les
- * deux doivent décrire la même structure — une divergence ne se voit qu'au
- * premier environnement où l'un des deux seulement a tourné.
+ * Les ajouts ultérieurs (`poll`, `stickers`, `style`, `vibe_story_poll_votes`)
+ * sont explicitement listés comme extensions additives afin de détecter toute
+ * divergence silencieuse sur la structure de base ou sur ces extensions.
  */
 
-const RACINE = path.resolve(import.meta.dirname, "..", "..");
+const ROOT = path.resolve(import.meta.dirname, "..", "..");
+const MIGRATION_PATH = path.join(
+  ROOT,
+  "apps/vibe/lib/db/migrations/026_vibe_stories.sql"
+);
+const HELPERS_PATH = path.join(
+  ROOT,
+  "lib/vibe/server/api/backend/stories/helpers.ts"
+);
 
-function source(chemin: string): string {
-  return readFileSync(path.join(RACINE, chemin), "utf8");
+const ALLOWED_EXTRA_TABLES = new Set(["vibe_story_poll_votes"]);
+const ALLOWED_EXTRA_INDEXES = new Set(["idx_story_poll_votes_story"]);
+const ALLOWED_EXTRA_COLUMNS: Record<string, string[]> = {
+  vibe_stories: ["poll", "stickers", "style"],
+};
+
+function normalizeSql(fragment: string): string {
+  return fragment
+    .replace(/--.*$/gm, "")
+    .replace(/\s+/g, " ")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .replace(/,\s+/g, ", ")
+    .trim();
 }
 
-const migration = source("apps/vibe/lib/db/migrations/026_vibe_stories.sql");
-const stories = source("vibe-stories.ts");
-
-const TABLES = [
-  "vibe_stories",
-  "vibe_story_media",
-  "vibe_story_views",
-  "vibe_story_reactions",
-  "vibe_story_usage_daily",
-];
-
-describe("Schéma des stories", () => {
-  it.each(TABLES)("crée %s dans la migration et dans le runtime", (table) => {
-    expect(migration).toContain(`CREATE TABLE IF NOT EXISTS ${table}`);
-    expect(stories).toContain(`CREATE TABLE IF NOT EXISTS ${table}`);
-  });
-
-  it("est additif et idempotent", () => {
-    // Règle des migrations de ce dépôt : jamais de DROP, et un rejeu ne doit
-    // rien casser (le migrateur Vibe rejoue sur chaque environnement).
-    expect(migration).not.toMatch(/DROP\s+(TABLE|COLUMN|INDEX)/i);
-    const creations = migration.match(/CREATE TABLE IF NOT EXISTS/g) || [];
-    expect(creations.length).toBe(TABLES.length);
-    expect(
-      migration.match(/CREATE INDEX IF NOT EXISTS/g)?.length
-    ).toBeGreaterThan(0);
-  });
-
-  it("dédoublonne les vues par une clé composée", () => {
-    // Sans elle, revoir une story gonflerait le compteur de l'auteur à chaque
-    // ouverture. La PRIMARY KEY (story_id, viewer_id) rend la vue idempotente.
-    const vues = migration.slice(
-      migration.indexOf("CREATE TABLE IF NOT EXISTS vibe_story_views"),
-      migration.indexOf("CREATE TABLE IF NOT EXISTS vibe_story_reactions")
-    );
-    expect(vues).toContain("PRIMARY KEY (story_id, viewer_id)");
-    expect(stories).toContain("ON CONFLICT (story_id, viewer_id) DO NOTHING");
-  });
-
-  it("plafonne une réaction par emoji, spectateur et story", () => {
-    expect(migration).toContain("UNIQUE (story_id, user_id, emoji)");
-    expect(stories).toContain(
-      "ON CONFLICT (story_id, user_id, emoji) DO NOTHING"
-    );
-  });
-
-  it("donne une clé naturelle au compteur journalier", () => {
-    const usage = migration.slice(
-      migration.indexOf("CREATE TABLE IF NOT EXISTS vibe_story_usage_daily")
-    );
-    expect(usage).toContain("PRIMARY KEY (user_id, usage_date)");
-    expect(usage).toContain("stories_created INTEGER NOT NULL DEFAULT 0");
-    expect(stories).toContain("ON CONFLICT (user_id, usage_date)");
-  });
-
-  it("stocke une expiration calculée, sans cron", () => {
-    // L'archivage est un prédicat de lecture (`expires_at <= NOW()`) : aucun job
-    // n'est nécessaire pour faire disparaître une story du rail.
-    expect(migration).toContain("expires_at TIMESTAMPTZ NOT NULL");
-    expect(migration).toContain("deleted_at TIMESTAMPTZ");
-    expect(migration).toContain("archived_at TIMESTAMPTZ");
-    expect(stories).toMatch(/make_interval\(hours => \$\{STORY_TTL_HOURS\}\)/);
-    expect(stories).toContain("s.expires_at > NOW()");
-  });
-
-  it("n'ancre aucun index partiel sur une fonction non immuable", () => {
-    // `WHERE expires_at > NOW()` est refusé par PostgreSQL pour un index partiel
-    // (prédicat doit être constant). Le filtre d'expiration vit dans la requête.
-    const partiels = migration.match(/CREATE INDEX[^;]*WHERE[^;]*;/g) || [];
-    for (const index of partiels) {
-      expect(index).not.toMatch(/NOW\(\)/);
+function extractTables(source: string): Map<string, string> {
+  const tables = new Map<string, string>();
+  const re =
+    /CREATE TABLE IF NOT EXISTS\s+([a-z_][a-z0-9_]*)\s*\(([\s\S]*?)\n\s*\)/gi;
+  for (const match of source.matchAll(re)) {
+    const name = match[1]?.toLowerCase();
+    const body = match[2];
+    if (name && body) {
+      tables.set(name, normalizeSql(body));
     }
-    expect(partiels.length).toBeGreaterThan(0);
-  });
+  }
+  return tables;
+}
 
-  it("aligne les types de clés étrangères sur ceux de Vibe", () => {
-    // `users.id` est un INTEGER côté Vibe : une BIGINT ici casserait les jointures
-    // sur les environnements où la colonne hôte est un entier 32 bits.
-    const blocs = TABLES.map((t) => migration.slice(migration.indexOf(t)));
-    for (const bloc of blocs) {
-      expect(bloc).not.toMatch(/user_id BIGINT|viewer_id BIGINT/);
+function extractIndexes(source: string): Map<string, string> {
+  const indexes = new Map<string, string>();
+  const re =
+    /CREATE INDEX IF NOT EXISTS\s+([a-z_][a-z0-9_]*)\s+ON\s+([\s\S]*?)(?:;|`)/gi;
+  for (const match of source.matchAll(re)) {
+    const name = match[1]?.toLowerCase();
+    const def = match[2];
+    if (name && def) {
+      indexes.set(name, normalizeSql(def));
     }
-    expect(migration).toMatch(
-      /user_id INTEGER NOT NULL REFERENCES users\(id\)/
-    );
+  }
+  return indexes;
+}
+
+function extractAddedColumns(source: string): Map<string, string[]> {
+  const added = new Map<string, string[]>();
+  const re =
+    /ALTER TABLE\s+([a-z_][a-z0-9_]*)\s+ADD COLUMN IF NOT EXISTS\s+([a-z_][a-z0-9_]*)/gi;
+  for (const match of source.matchAll(re)) {
+    const table = match[1]?.toLowerCase();
+    const col = match[2]?.toLowerCase();
+    if (table && col) {
+      added.set(table, [...(added.get(table) ?? []), col].sort());
+    }
+  }
+  return added;
+}
+
+function extractEnsureStoriesBody(source: string): string {
+  const start = source.indexOf("export async function ensureStoriesTables()");
+  expect(start).toBeGreaterThan(-1);
+  const end = source.indexOf("export function getStoryDayKey", start);
+  expect(end).toBeGreaterThan(start);
+  return source.slice(start, end);
+}
+
+describe("Stories Vibe — cohérence ensureStoriesTables() / migration 026", () => {
+  const migrationSql = readFileSync(MIGRATION_PATH, "utf8");
+  const helpersBody = extractEnsureStoriesBody(
+    readFileSync(HELPERS_PATH, "utf8")
+  );
+
+  it("reprend à l'identique toutes les tables et contraintes de la migration 026", () => {
+    const migrationTables = extractTables(migrationSql);
+    const runtimeTables = extractTables(helpersBody);
+
+    expect(migrationTables.size).toBe(5);
+    for (const [tableName, migrationDef] of migrationTables) {
+      expect(
+        runtimeTables.has(tableName),
+        `table ${tableName} absente de ensureStoriesTables()`
+      ).toBe(true);
+      expect(
+        runtimeTables.get(tableName),
+        `définition divergente pour ${tableName}`
+      ).toBe(migrationDef);
+    }
+
+    const extraTables = [...runtimeTables.keys()]
+      .filter((name) => !migrationTables.has(name))
+      .sort();
+    expect(extraTables).toEqual([...ALLOWED_EXTRA_TABLES].sort());
   });
 
-  it("contraint visibilité et type de média par CHECK", () => {
-    expect(migration).toContain("vibe_stories_visibility_check");
-    expect(migration).toContain("vibe_story_media_type_check");
-    // Les mêmes valeurs côté module, pour que le runtime et le client Vibe
-    // (StoryComposer) ne puissent pas proposer une option que la base refuse.
-    expect(stories).toContain(
-      'STORY_VISIBILITIES = ["followers", "public", "private"]'
-    );
-    expect(stories).toContain("STORY_TTL_HOURS = 24");
+  it("reprend à l'identique tous les index (y compris le prédicat partiel) de la migration 026", () => {
+    const migrationIndexes = extractIndexes(migrationSql);
+    const runtimeIndexes = extractIndexes(helpersBody);
+
+    expect(migrationIndexes.size).toBe(5);
+    for (const [indexName, migrationDef] of migrationIndexes) {
+      expect(
+        runtimeIndexes.has(indexName),
+        `index ${indexName} absent de ensureStoriesTables()`
+      ).toBe(true);
+      expect(
+        runtimeIndexes.get(indexName),
+        `définition divergente pour l'index ${indexName}`
+      ).toBe(migrationDef);
+    }
+
+    const extraIndexes = [...runtimeIndexes.keys()]
+      .filter((name) => !migrationIndexes.has(name))
+      .sort();
+    expect(extraIndexes).toEqual([...ALLOWED_EXTRA_INDEXES].sort());
   });
 
-  it("cascade la suppression de l'auteur et de la story", () => {
-    expect(
-      migration.match(/ON DELETE CASCADE/g)!.length
-    ).toBeGreaterThanOrEqual(6);
+  it("déclare exactement les colonnes additives documentées hors migration 026", () => {
+    const addedColumns = extractAddedColumns(helpersBody);
+    expect(Object.fromEntries(addedColumns)).toEqual(ALLOWED_EXTRA_COLUMNS);
   });
 });

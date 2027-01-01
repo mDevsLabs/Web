@@ -16,16 +16,27 @@ function readSource(relPath: string): string {
   return readFileSync(path.join(ROOT, relPath), "utf8");
 }
 
-describe("label Recommandé sur mAI-2.5 vs mAI-2", () => {
-  it("recommande les trois modèles mAI-2.5 (Opal, Apex, Omni)", () => {
-    expect(isRecommendedModelId("mai-2.5-opal")).toBe(true);
-    expect(isRecommendedModelId("mai-2.5-apex")).toBe(true);
-    expect(isRecommendedModelId("mai-2.5-omni")).toBe(true);
-    expect(isRecommendedModelId("mdevslabs/mai-2.5-opal")).toBe(true);
-    expect(isRecommendedModelId("mAI-2.5-Apex")).toBe(true);
+describe("label Recommandé sur mAI-3 vs mAI-2.5 et mAI-2", () => {
+  it("recommande les modèles mAI-3 (Cloud et OSS) et retire le badge des générations précédentes", () => {
+    expect(isRecommendedModelId("mai-3-opal")).toBe(true);
+    expect(isRecommendedModelId("mai-3-apex")).toBe(true);
+    expect(isRecommendedModelId("mai-3-omni")).toBe(true);
+    expect(isRecommendedModelId("mai-3-oss")).toBe(true);
+    expect(isRecommendedModelId("mai-3-coder-oss")).toBe(true);
+    expect(isRecommendedModelId("mai-3-omni-oss")).toBe(true);
+    expect(isRecommendedModelId("mdevslabs/mai-3-opal")).toBe(true);
+    expect(isRecommendedModelId("mAI-3-Apex")).toBe(true);
+    expect(isRecommendedModel({ id: "mai-3-omni", name: "mAI-3-Omni" })).toBe(
+      true
+    );
+
+    expect(isRecommendedModelId("mai-2.5-opal")).toBe(false);
+    expect(isRecommendedModelId("mai-2.5-apex")).toBe(false);
+    expect(isRecommendedModelId("mai-2.5-omni")).toBe(false);
+    expect(isRecommendedModelId("mdevslabs/mai-2.5-opal")).toBe(false);
     expect(
       isRecommendedModel({ id: "mai-2.5-omni", name: "mAI-2.5-Omni" })
-    ).toBe(true);
+    ).toBe(false);
   });
 
   it("retire le label Recommandé de la génération mAI-2 et mAI-2-Mini", () => {
@@ -46,7 +57,7 @@ describe("label Recommandé sur mAI-2.5 vs mAI-2", () => {
     expect(isRecommendedModelId("openai/gpt-4o")).toBe(false);
   });
 
-  it("affiche mAI-2.5 avant mAI-2 et garde le groupe mAI en tête", () => {
+  it("affiche mAI-3 avant mAI-2.5 puis mAI-2 et garde le groupe mAI en tête", () => {
     const unsorted = [
       {
         id: "google/gemini-2.5-flash",
@@ -58,9 +69,15 @@ describe("label Recommandé sur mAI-2.5 vs mAI-2", () => {
       { id: "mai-2.5-omni", name: "mAI-2.5-Omni", provider: "mdevslabs" },
       { id: "mai-2.5-opal", name: "mAI-2.5-Opal", provider: "mdevslabs" },
       { id: "mai-2.5-apex", name: "mAI-2.5-Apex", provider: "mdevslabs" },
+      { id: "mai-3-omni", name: "mAI-3-Omni", provider: "mdevslabs" },
+      { id: "mai-3-opal", name: "mAI-3-Opal", provider: "mdevslabs" },
+      { id: "mai-3-apex", name: "mAI-3-Apex", provider: "mdevslabs" },
     ];
 
     expect(sortModelsForDisplay(unsorted).map((m) => m.id)).toEqual([
+      "mai-3-opal",
+      "mai-3-apex",
+      "mai-3-omni",
       "mai-2.5-opal",
       "mai-2.5-apex",
       "mai-2.5-omni",
@@ -72,6 +89,9 @@ describe("label Recommandé sur mAI-2.5 vs mAI-2", () => {
     const grouped = groupModelsByProvider(unsorted);
     expect(grouped[0].providerKey).toBe("mai");
     expect(grouped[0].models.map((m) => m.id)).toEqual([
+      "mai-3-opal",
+      "mai-3-apex",
+      "mai-3-omni",
       "mai-2.5-opal",
       "mai-2.5-apex",
       "mai-2.5-omni",

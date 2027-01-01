@@ -7,7 +7,7 @@ import {
   DEFAULT_REASONING_LEVEL,
   getModelEntry,
   isAgentCompatible,
-  isModelAllowedForUser,
+  isModelAllowedForTier,
   type ModelCapabilities,
   normalizeReasoningLevel,
   type ReasoningLevel,
@@ -16,15 +16,21 @@ import {
 import { errorResponse } from "@/lib/api/error-response";
 import { isPaidTier } from "@/lib/auth/plan";
 import type { ChatAuth } from "@/lib/chat/auth";
-import { enforceWeeklyTokenQuota, weeklyQuotaExceeded } from "@/lib/chat/auth";
+import {
+  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
+  type WeeklyTokenQuotaReservation,
+} from "@/lib/chat/auth";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
 
-// Garde d'accès Agent : intégralement côté serveur. Le curseur Chat | Agent est
-// visible pour tous, mais l'usage réel est refusé ici — c'est cette fonction,
-// et non l'interface, qui fait autorité.
+// Garde d'accès Agent / Plan : intégralement côté serveur. Le curseur
+// Chat | Agent | Plan | May est visible pour tous, mais l'usage réel est
+// refusé ici — c'est cette fonction, et non l'interface, qui fait autorité.
 
 export const AGENT_PLAN_REQUIRED_MESSAGE =
   "Agent est disponible avec mAI Plus, Pro et Max.";
+export const PLAN_PLAN_REQUIRED_MESSAGE =
+  "Plan est disponible avec mAI Plus, Pro et Max.";
 
 export function buildAgentUpgradeDetails(): {
   limit?: number;
@@ -60,7 +66,10 @@ export function agentTierFailureResponse(reason: AgentTierFailure): Response {
   });
 }
 
-export function checkAgentAccess(auth: ChatAuth): AgentAccess {
+export function checkAgentAccess(
+  auth: ChatAuth,
+  options?: { mode?: "agent" | "plan" }
+): AgentAccess {
   const flags = getAgentFlags();
 
   if (!flags["agent.enabled"]) {
@@ -77,27 +86,17 @@ export function checkAgentAccess(auth: ChatAuth): AgentAccess {
       allowed: false,
       response: errorResponse("plan_required", {
         details: buildAgentUpgradeDetails(),
-        message: AGENT_PLAN_REQUIRED_MESSAGE,
-      }),
-    };
-  }
-
-  if (weeklyQuotaExceeded(auth.maiUser)) {
-    return {
-      allowed: false,
-      response: errorResponse("quota_exceeded", {
-        details: {
-          limit: auth.maiUser.limit,
-          resetAt: auth.maiUser.resetAt,
-          upgradeUrl: MAI_UPGRADE_URL,
-          used: auth.maiUser.tokensUsed,
-        },
         message:
-          "Votre limite hebdomadaire de tokens est atteinte. Agent réutilise le même quota que le Chat.",
+          options?.mode === "plan"
+            ? PLAN_PLAN_REQUIRED_MESSAGE
+            : AGENT_PLAN_REQUIRED_MESSAGE,
       }),
     };
   }
 
+  // Le quota n'est pas contrôlé ici : `maiUser.limit` ignore les boosts actifs
+  // (`user_quota_boosts`). L'appelant doit utiliser `reserveAgentWeeklyQuota`
+  // ou `checkAgentWeeklyQuota`, qui les appliquent.
   return { allowed: true, flags, tier: auth.maiUser.tier };
 }
 
@@ -108,6 +107,23 @@ export async function checkAgentWeeklyQuota(
   return enforceWeeklyTokenQuota({
     message:
       "Votre limite hebdomadaire de tokens est atteinte. Agent réutilise le même quota que le Chat.",
+    resetAt: auth.maiUser.resetAt,
+    tier: auth.maiUser.tier,
+    tokensUsedHint: auth.maiUser.tokensUsed,
+    upgradeUrl: MAI_UPGRADE_URL,
+    userId: auth.userId,
+  });
+}
+
+/** Réservation atomique DB du quota hebdomadaire partagé Chat/Agent (C-19). */
+export async function reserveAgentWeeklyQuota(
+  auth: ChatAuth,
+  reserveTokens = 1024
+): Promise<WeeklyTokenQuotaReservation> {
+  return reserveWeeklyTokenQuota({
+    message:
+      "Votre limite hebdomadaire de tokens est atteinte. Agent réutilise le même quota que le Chat.",
+    reserveTokens,
     resetAt: auth.maiUser.resetAt,
     tier: auth.maiUser.tier,
     tokensUsedHint: auth.maiUser.tokensUsed,
@@ -145,7 +161,14 @@ export function checkAgentModelAccess(params: {
     params.capabilitiesOverride ??
     entry.capabilities;
 
-  if (!isModelAllowedForUser(entry.id, params.tier)) {
+  if (
+    !isModelAllowedForTier(entry.id, params.tier, {
+      fournisseur: entry.fournisseur,
+      isFree: entry.isFree,
+      minTier: entry.promo?.minTier ?? null,
+      promo: entry.promo ?? null,
+    })
+  ) {
     return {
       capabilities,
       error: `Le modèle « ${entry.name} » n'est pas disponible avec votre forfait.`,

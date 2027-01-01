@@ -1,1386 +1,2749 @@
 {
+  "flashcards": [
+    {
+      "answer": "Ouverture d'une bibliothèque de quartier au prêt gratuit. / Les habitants peuvent emprunter des livres sans payer.",
+      "hint": "Le texte annonce un nouveau lieu de lecture accessible sans frais.",
+      "id": "4e-francais-05-fc-1",
+      "question": "« La mairie ouvre une bibliothèque de quartier ; l'emprunt y est gratuit pour tous. » Quelles réponses expriment l'idée principale ?"
+    },
+    {
+      "answer": "Léo secourt un chaton trouvé au garage. / Léo aide un animal en détresse chez lui.",
+      "hint": "Léo découvre un chaton et prend soin de lui.",
+      "id": "4e-francais-05-fc-2",
+      "question": "« Léo entend un bruit au garage, trouve un chaton tremblant et lui apporte eau et coussin. » Idée principale ?"
+    },
+    {
+      "answer": "L'équipe locale gagne le tournoi après un match serré. / Le club célèbre un titre obtenu lors d'une finale difficile.",
+      "hint": "Victoire de l'équipe lors d'une finale difficile.",
+      "id": "4e-francais-05-fc-3",
+      "question": "« L'équipe locale remporte le tournoi après un match serré samedi soir. » Idée principale ?"
+    },
+    {
+      "answer": "Un train en retard et des voyageurs qui attendent. / Un retard de train pousse les passagers à patienter.",
+      "hint": "Retard ferroviaire et attente des passagers.",
+      "id": "4e-francais-05-fc-4",
+      "question": "« Le train arrive avec vingt minutes de retard ; les voyageurs patientent en lisant. » Idée principale ?"
+    }
+  ],
   "id": "4e-francais-05",
-  "year": "4e",
-  "subject": "francais",
-  "title": "Lire et comprendre",
   "order": 5,
+  "subject": "francais",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « Idée principale » et « Inférer »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Idée principale",
+      "Unité 2 — Inférer",
+      "Le texte annonce un nouveau lieu de lecture accessible sans frais.",
+      "Léo découvre un chaton et prend soin de lui.",
+      "Victoire de l'équipe lors d'une finale difficile."
+    ],
+    "summary": "Synthèse de Français (4e) sur « Lire et comprendre » : Idée principale et Inférer.",
+    "title": "Lire et comprendre"
+  },
+  "title": "Lire et comprendre",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Idée principale",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Bibliothèque",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« La mairie ouvre une bibliothèque de quartier ; l'emprunt y est gratuit pour tous. » Quelles réponses expriment l'idée principale ?",
+              "correctAnswers": [0, 3],
               "explanation": "Le texte annonce un nouveau lieu de lecture accessible sans frais.",
+              "id": "q1",
               "options": [
                 "Ouverture d'une bibliothèque de quartier au prêt gratuit.",
                 "Fermeture de toutes les bibliothèques de la ville.",
                 "Obligation d'acheter trois livres par mois.",
                 "Les habitants peuvent emprunter des livres sans payer."
               ],
-              "correctAnswers": [0, 3]
+              "question": "« La mairie ouvre une bibliothèque de quartier ; l'emprunt y est gratuit pour tous. » Quelles réponses expriment l'idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« gratuit » dans ce paragraphe est surtout…",
+              "correctAnswers": [0],
               "explanation": "Ce mot précise un détail du service, pas le sujet global.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le titre du chapitre",
                 "une citation"
               ],
-              "correctAnswers": [0]
+              "question": "« gratuit » dans ce paragraphe est surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Le bus scolaire accuse trente minutes de retard ; le principal propose un encas. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Un retard perturbe l'arrivée et l'établissement réagit.",
+              "id": "q3",
               "options": [
                 "Retard du bus et accueil des élèves tardifs.",
                 "Annulation définitive des cours.",
                 "Neige en plein été.",
                 "Les élèves conduisent le bus."
               ],
-              "correctAnswers": [0]
+              "question": "« Le bus scolaire accuse trente minutes de retard ; le principal propose un encas. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Choisir l'idée principale, c'est retenir ce qui…",
+              "correctAnswers": [0],
               "explanation": "Elle résume le paragraphe entier.",
+              "id": "q4",
               "options": [
                 "concerne tout le paragraphe",
                 "ne concerne qu'un chiffre",
                 "est écrit en italique",
                 "est un dialogue seul"
               ],
-              "correctAnswers": [0]
+              "question": "Choisir l'idée principale, c'est retenir ce qui…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Maya prépare son sac pour la classe verte de demain. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Maya s'organise pour un départ scolaire.",
+              "id": "q5",
               "options": [
                 "Maya se prépare à partir en classe verte.",
                 "Maya vend son sac à un voisin.",
                 "La classe verte est interdite.",
                 "Maya oublie tous ses affaires."
               ],
-              "correctAnswers": [0]
+              "question": "« Maya prépare son sac pour la classe verte de demain. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« demain » ici fonctionne comme…",
+              "correctAnswers": [0],
               "explanation": "Indication de temps = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le résumé du livre",
                 "le genre poétique"
               ],
-              "correctAnswers": [0]
+              "question": "« demain » ici fonctionne comme…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Le club de lecture débat d'un roman d'aventure mercredi. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Séance du club centrée sur un livre.",
+              "id": "q7",
               "options": [
                 "Le club discute d'un roman lors de sa réunion.",
                 "Le roman est brûlé en public.",
                 "Mercredi devient jour férié.",
                 "Personne ne lit au club."
               ],
-              "correctAnswers": [0]
+              "question": "« Le club de lecture débat d'un roman d'aventure mercredi. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un détail peut disparaître sans effacer…",
+              "correctAnswers": [0],
               "explanation": "L'idée principale reste si le cœur du message demeure.",
+              "id": "q8",
               "options": [
                 "l'idée principale du paragraphe",
                 "toutes les lettres du texte",
                 "le sujet du dictionnaire",
                 "la langue utilisée"
               ],
-              "correctAnswers": [0]
+              "question": "Un détail peut disparaître sans effacer…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Des bénévoles plantent des arbres le long du stade municipal. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Action de plantation collective près du stade.",
+              "id": "q9",
               "options": [
                 "Des bénévoles plantent des arbres près du stade.",
                 "Le stade est démoli.",
                 "Les arbres remplacent le football.",
                 "Il n'y a plus de bénévoles."
               ],
-              "correctAnswers": [0]
+              "question": "« Des bénévoles plantent des arbres le long du stade municipal. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Reformuler l'idée principale permet de…",
+              "correctAnswers": [0],
               "explanation": "Vérifier qu'on a saisi le sens global.",
+              "id": "q10",
               "options": [
                 "tester sa compréhension globale",
                 "copier sans comprendre",
                 "ignorer les détails utiles",
                 "compter les mots"
               ],
-              "correctAnswers": [0]
+              "question": "Reformuler l'idée principale permet de…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bibliothèque"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Chaton",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Léo entend un bruit au garage, trouve un chaton tremblant et lui apporte eau et coussin. » Idée principale ?",
+              "correctAnswers": [0, 2],
               "explanation": "Léo découvre un chaton et prend soin de lui.",
+              "id": "q1",
               "options": [
                 "Léo secourt un chaton trouvé au garage.",
                 "Léo répare une panne moteur.",
                 "Léo aide un animal en détresse chez lui.",
                 "Léo part en croisière sans le chaton."
               ],
-              "correctAnswers": [0, 2]
+              "question": "« Léo entend un bruit au garage, trouve un chaton tremblant et lui apporte eau et coussin. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« coussin » est…",
+              "correctAnswers": [0],
               "explanation": "Objet concret = détail.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le moral du conte",
                 "le titre"
               ],
-              "correctAnswers": [0]
+              "question": "« coussin » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Inès a peur mais chante dès que la musique commence. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Elle surmonte sa peur pour chanter.",
+              "id": "q3",
               "options": [
                 "Inès surmonte sa peur et chante.",
                 "Inès casse le micro.",
                 "La musique ne démarre jamais.",
                 "Inès quitte la scène sans chanter."
               ],
-              "correctAnswers": [0]
+              "question": "« Inès a peur mais chante dès que la musique commence. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Dans un récit court, l'idée principale correspond souvent à…",
+              "correctAnswers": [0],
               "explanation": "Ce qui arrive ou change pour le personnage.",
+              "id": "q4",
               "options": [
                 "l'action centrale",
                 "la couleur des yeux",
                 "le nombre de phrases",
                 "un mot au hasard"
               ],
-              "correctAnswers": [0]
+              "question": "Dans un récit court, l'idée principale correspond souvent à…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Sam lit près de la lampe pendant que l'orage gronde dehors. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Sam reste à lire chez lui malgré l'orage.",
+              "id": "q5",
               "options": [
                 "Sam lit chez lui pendant l'orage.",
                 "Sam court sous la pluie.",
                 "La lampe reste éteinte.",
                 "Sam déteste les livres."
               ],
-              "correctAnswers": [0]
+              "question": "« Sam lit près de la lampe pendant que l'orage gronde dehors. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« près de la lampe » précise…",
+              "correctAnswers": [0],
               "explanation": "Lieu = détail.",
+              "id": "q6",
               "options": [
                 "un détail de situation",
                 "l'idée principale",
                 "le thème du roman entier",
                 "une note de bas de page"
               ],
-              "correctAnswers": [0]
+              "question": "« près de la lampe » précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Nora rend le vélo emprunté et promet d'être prudente. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Restitution et reconnaissance d'imprudence.",
+              "id": "q7",
               "options": [
                 "Nora rend le vélo et s'excuse.",
                 "Nora vole un vélo.",
                 "Le voisin disparaît.",
                 "Nora apprend le piano."
               ],
-              "correctAnswers": [0]
+              "question": "« Nora rend le vélo emprunté et promet d'être prudente. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Si une réponse ne vise qu'un mot du texte, c'est souvent…",
+              "correctAnswers": [0],
               "explanation": "Un mot isolé ne résume pas le paragraphe.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "forcément l'idée principale",
                 "le titre",
                 "le résumé du tome"
               ],
-              "correctAnswers": [0]
+              "question": "Si une réponse ne vise qu'un mot du texte, c'est souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Karim range sa chambre avant l'arrivée de sa grand-mère. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Préparation de la chambre pour la visite.",
+              "id": "q9",
               "options": [
                 "Karim prépare sa chambre pour sa grand-mère.",
                 "Karim part sans laver.",
                 "La grand-mère annule.",
                 "Karim peint le toit."
               ],
-              "correctAnswers": [0]
+              "question": "« Karim range sa chambre avant l'arrivée de sa grand-mère. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Distinguer idée et détail aide à…",
+              "correctAnswers": [0],
               "explanation": "Comprendre le message global du texte.",
+              "id": "q10",
               "options": [
                 "saisir le sens d'ensemble",
                 "trouver les fautes",
                 "mémoriser l'alphabet",
                 "compter les rimes"
               ],
-              "correctAnswers": [0]
+              "question": "Distinguer idée et détail aide à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Chaton"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Tournoi",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« L'équipe locale remporte le tournoi après un match serré samedi soir. » Idée principale ?",
+              "correctAnswers": [0, 3],
               "explanation": "Victoire de l'équipe lors d'une finale difficile.",
+              "id": "q1",
               "options": [
                 "L'équipe locale gagne le tournoi après un match serré.",
                 "L'équipe refuse de jouer.",
                 "Le tournoi dure un mois entier sans score.",
                 "Le club célèbre un titre obtenu lors d'une finale difficile."
               ],
-              "correctAnswers": [0, 3]
+              "question": "« L'équipe locale remporte le tournoi après un match serré samedi soir. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« samedi soir » est…",
+              "correctAnswers": [0],
               "explanation": "Moment précis = détail.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le résumé de la saison",
                 "une opinion"
               ],
-              "correctAnswers": [0]
+              "question": "« samedi soir » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Des élèves ramassent des déchets le long de la rivière. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Action de nettoyage le long de la rivière.",
+              "id": "q3",
               "options": [
                 "Des élèves nettoient les abords de la rivière.",
                 "La rivière est asséchée.",
                 "Les élèves jettent des déchets.",
                 "Personne ne participe."
               ],
-              "correctAnswers": [0]
+              "question": "« Des élèves ramassent des déchets le long de la rivière. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un paragraphe d'information a pour idée principale…",
+              "correctAnswers": [0],
               "explanation": "Le fait annoncé ou l'événement central.",
+              "id": "q4",
               "options": [
                 "le fait principal annoncé",
                 "la taille de la police",
                 "le premier adverbe",
                 "un jeu de mots"
               ],
-              "correctAnswers": [0]
+              "question": "Un paragraphe d'information a pour idée principale…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Sofia corrige des copies alors que la cloche a sonné. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Sofia aide après la fin des cours.",
+              "id": "q5",
               "options": [
                 "Sofia reste pour corriger après les cours.",
                 "Sofia quitte avant la cloche.",
                 "La cloche ne sonne jamais.",
                 "Sofia brûle les copies."
               ],
-              "correctAnswers": [0]
+              "question": "« Sofia corrige des copies alors que la cloche a sonné. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« cloche » dans ce texte est…",
+              "correctAnswers": [0],
               "explanation": "Élément concret = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le titre du journal",
                 "le nom de l'auteur"
               ],
-              "correctAnswers": [0]
+              "question": "« cloche » dans ce texte est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Le ciel gris annonce la pluie ; les passants ouvrent leurs parapluies. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Temps menaçant et réaction des passants.",
+              "id": "q7",
               "options": [
                 "Pluie annoncée et passants qui se protègent.",
                 "Soleil éclatant toute la journée.",
                 "Interdiction des parapluies.",
                 "Les passants nagent dans la rue."
               ],
-              "correctAnswers": [0]
+              "question": "« Le ciel gris annonce la pluie ; les passants ouvrent leurs parapluies. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« parapluies colorés » est plutôt…",
+              "correctAnswers": [0],
               "explanation": "Précision visuelle = détail.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le message moral",
                 "le résumé du pays"
               ],
-              "correctAnswers": [0]
+              "question": "« parapluies colorés » est plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Un incendie de poubelles a été éteint rapidement par les pompiers hier matin. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Feu maîtrisé par les secours.",
+              "id": "q9",
               "options": [
                 "Les pompiers ont éteint un incendie hier.",
                 "Les pompiers partent en vacances.",
                 "L'incendie dure une semaine.",
                 "Personne n'intervient."
               ],
-              "correctAnswers": [0]
+              "question": "« Un incendie de poubelles a été éteint rapidement par les pompiers hier matin. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour vérifier une idée principale, demande-toi si elle…",
+              "correctAnswers": [0],
               "explanation": "Elle doit couvrir l'ensemble du passage.",
+              "id": "q10",
               "options": [
                 "résume tout le passage",
                 "cite un seul mot",
                 "ignore le sujet",
                 "change le genre du texte"
               ],
-              "correctAnswers": [0]
+              "question": "Pour vérifier une idée principale, demande-toi si elle…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tournoi"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Train",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Le train arrive avec vingt minutes de retard ; les voyageurs patientent en lisant. » Idée principale ?",
+              "correctAnswers": [0, 3],
               "explanation": "Retard ferroviaire et attente des passagers.",
+              "id": "q1",
               "options": [
                 "Un train en retard et des voyageurs qui attendent.",
                 "Le train avance avec avance.",
                 "Les voyageurs courent sur les rails.",
                 "Un retard de train pousse les passagers à patienter."
               ],
-              "correctAnswers": [0, 3]
+              "question": "« Le train arrive avec vingt minutes de retard ; les voyageurs patientent en lisant. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« vingt minutes » est…",
+              "correctAnswers": [0],
               "explanation": "Durée précise = détail.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le titre",
                 "une blague"
               ],
-              "correctAnswers": [0]
+              "question": "« vingt minutes » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« La médiathèque propose un atelier d'écriture pour les collégiens du quartier. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Atelier d'écriture ouvert aux collégiens.",
+              "id": "q3",
               "options": [
                 "Atelier d'écriture proposé aux collégiens.",
                 "Fermeture de la médiathèque.",
                 "Interdiction d'écrire.",
                 "Atelier réservé aux adultes uniquement."
               ],
-              "correctAnswers": [0]
+              "question": "« La médiathèque propose un atelier d'écriture pour les collégiens du quartier. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "L'idée principale n'est pas…",
+              "correctAnswers": [0],
               "explanation": "Elle dépasse une simple précision.",
+              "id": "q4",
               "options": [
                 "un simple détail isolé",
                 "le sujet global",
                 "une reformulation possible",
                 "le cœur du message"
               ],
-              "correctAnswers": [0]
+              "question": "L'idée principale n'est pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Après la tempête, les équipes municipales réparent les toitures endommagées. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Réparations suite à la tempête.",
+              "id": "q5",
               "options": [
                 "La ville répare les toitures après la tempête.",
                 "La tempête n'a rien cassé.",
                 "Les toitures sont démolies pour le plaisir.",
                 "Aucune équipe n'intervient."
               ],
-              "correctAnswers": [0]
+              "question": "« Après la tempête, les équipes municipales réparent les toitures endommagées. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« toitures endommagées » précise…",
+              "correctAnswers": [0],
               "explanation": "Objet des réparations = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le nom de l'auteur",
                 "le nombre de pages"
               ],
-              "correctAnswers": [0]
+              "question": "« toitures endommagées » précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Le collège organise une collecte de vêtements pour une association. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Collecte solidaire au collège.",
+              "id": "q7",
               "options": [
                 "Collecte de vêtements au collège pour une association.",
                 "Vente de téléphones au collège.",
                 "Interdiction de donner.",
                 "L'association ferme."
               ],
-              "correctAnswers": [0]
+              "question": "« Le collège organise une collecte de vêtements pour une association. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« association » ici est…",
+              "correctAnswers": [0],
               "explanation": "Précision du destinataire = détail.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "un personnage",
                 "le climax du roman"
               ],
-              "correctAnswers": [0]
+              "question": "« association » ici est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Un exposé sur le climat attire une salle comble au CDI. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Exposé sur le climat très suivi.",
+              "id": "q9",
               "options": [
                 "Un exposé sur le climat intéresse beaucoup d'élèves.",
                 "Le CDI est vide.",
                 "Le climat n'est jamais étudié.",
                 "L'exposé est annulé."
               ],
-              "correctAnswers": [0]
+              "question": "« Un exposé sur le climat attire une salle comble au CDI. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En 4e, dégager l'idée principale sert surtout à…",
+              "correctAnswers": [0],
               "explanation": "Comprendre le message avant les précisions.",
+              "id": "q10",
               "options": [
                 "comprendre le message global",
                 "copier le texte",
                 "trouver les synonymes",
                 "compter les paragraphes du dictionnaire"
               ],
-              "correctAnswers": [0]
+              "question": "En 4e, dégager l'idée principale sert surtout à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Train"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Cantine",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« La cantine teste un menu végétarien une fois par semaine pour réduire le gaspillage. » Idée principale ?",
+              "correctAnswers": [0, 3],
               "explanation": "Nouveau menu végétarien hebdomadaire et lutte contre le gaspillage.",
+              "id": "q1",
               "options": [
                 "Menu végétarien hebdomadaire à la cantine pour limiter le gaspillage.",
                 "Suppression de toute cantine.",
                 "Interdiction de manger des légumes.",
                 "La cantine expérimente un repas sans viande chaque semaine."
               ],
-              "correctAnswers": [0, 3]
+              "question": "« La cantine teste un menu végétarien une fois par semaine pour réduire le gaspillage. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« une fois par semaine » est…",
+              "correctAnswers": [0],
               "explanation": "Fréquence = détail.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le résumé du roman",
                 "une citation"
               ],
-              "correctAnswers": [0]
+              "question": "« une fois par semaine » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Les élèves découvrent un atelier théâtre dans le gymnase vendredi. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Atelier théâtre proposé aux élèves.",
+              "id": "q3",
               "options": [
                 "Atelier théâtre au gymnase pour les élèves.",
                 "Le gymnase devient piscine.",
                 "Théâtre interdit au collège.",
                 "Personne ne participe."
               ],
-              "correctAnswers": [0]
+              "question": "« Les élèves découvrent un atelier théâtre dans le gymnase vendredi. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une mauvaise idée principale…",
+              "correctAnswers": [0],
               "explanation": "Elle contredit ou ignore le texte.",
+              "id": "q4",
               "options": [
                 "ne correspond pas au contenu",
                 "reformule fidèlement",
                 "résume le paragraphe",
                 "annonce le sujet"
               ],
-              "correctAnswers": [0]
+              "question": "Une mauvaise idée principale…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Un orage a coupé l'électricité ; les cours continuent à la lueur des lampes. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Coupure d'électricité et poursuite des cours.",
+              "id": "q5",
               "options": [
                 "Coupure de courant et cours maintenus.",
                 "Électricité renforcée partout.",
                 "Les cours s'arrêtent une semaine.",
                 "Les lampes sont interdites."
               ],
-              "correctAnswers": [0]
+              "question": "« Un orage a coupé l'électricité ; les cours continuent à la lueur des lampes. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« lueur des lampes » est…",
+              "correctAnswers": [0],
               "explanation": "Moyen utilisé = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le titre du chapitre",
                 "le genre épique"
               ],
-              "correctAnswers": [0]
+              "question": "« lueur des lampes » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Le journal du collège relate une journée sans téléphone au lycée voisin. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Article sur une journée sans téléphone.",
+              "id": "q7",
               "options": [
                 "Le journal parle d'une journée sans téléphone.",
                 "Tous les téléphones sont vendus.",
                 "Le collège ferme.",
                 "Aucun article n'est publié."
               ],
-              "correctAnswers": [0]
+              "question": "« Le journal du collège relate une journée sans téléphone au lycée voisin. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« lycée voisin » précise…",
+              "correctAnswers": [0],
               "explanation": "Lieu = détail.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le moral",
                 "le résumé du tome III"
               ],
-              "correctAnswers": [0]
+              "question": "« lycée voisin » précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Des parents animent un atelier de lecture le samedi à la bibliothèque. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Atelier de lecture animé par des parents.",
+              "id": "q9",
               "options": [
                 "Atelier de lecture animé par des parents le samedi.",
                 "Bibliothèque fermée le samedi.",
                 "Lecture interdite.",
                 "Les parents interdisent les livres."
               ],
-              "correctAnswers": [0]
+              "question": "« Des parents animent un atelier de lecture le samedi à la bibliothèque. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L'idée principale peut être reformulée avec…",
+              "correctAnswers": [0],
               "explanation": "D'autres mots peuvent dire la même idée.",
+              "id": "q10",
               "options": [
                 "d'autres mots que le texte",
                 "exactement les mêmes mots seulement",
                 "aucun verbe",
                 "uniquement des chiffres"
               ],
-              "correctAnswers": [0]
+              "question": "L'idée principale peut être reformulée avec…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cantine"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Parc",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« La ville rénove le parc : nouveaux bancs, aire de jeux et sentiers sécurisés. » Idée principale ?",
+              "correctAnswers": [0, 3],
               "explanation": "Rénovation globale du parc public.",
+              "id": "q1",
               "options": [
                 "Rénovation du parc avec de nouveaux aménagements.",
                 "Destruction complète du parc.",
                 "Interdiction d'y entrer.",
                 "Le parc est modernisé pour accueillir les habitants."
               ],
-              "correctAnswers": [0, 3]
+              "question": "« La ville rénove le parc : nouveaux bancs, aire de jeux et sentiers sécurisés. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« aire de jeux » est…",
+              "correctAnswers": [0],
               "explanation": "Aménagement cité = détail.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le titre",
                 "une opinion obligée"
               ],
-              "correctAnswers": [0]
+              "question": "« aire de jeux » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Le principal rappelle les règles de respect dans la cour à la rentrée. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Rappel des règles de respect en cour.",
+              "id": "q3",
               "options": [
                 "Rappel des règles de respect à la rentrée.",
                 "Suppression de toutes les règles.",
                 "La cour est fermée.",
                 "Aucun discours n'est prononcé."
               ],
-              "correctAnswers": [0]
+              "question": "« Le principal rappelle les règles de respect dans la cour à la rentrée. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Plusieurs détails servent à…",
+              "correctAnswers": [0],
               "explanation": "Ils illustrent l'idée centrale.",
+              "id": "q4",
               "options": [
                 "illustrer l'idée principale",
                 "remplacer le sujet",
                 "effacer le sens",
                 "devenir le titre"
               ],
-              "correctAnswers": [0]
+              "question": "Plusieurs détails servent à…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Une panne d'ascenseur retarde la livraison de matériel au troisième étage. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Panne d'ascenseur qui retarde une livraison.",
+              "id": "q5",
               "options": [
                 "Panne d'ascenseur retardant une livraison.",
                 "Ascenseur plus rapide qu'avant.",
                 "Livraison interdite.",
                 "Troisième étage supprimé."
               ],
-              "correctAnswers": [0]
+              "question": "« Une panne d'ascenseur retarde la livraison de matériel au troisième étage. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« troisième étage » est…",
+              "correctAnswers": [0],
               "explanation": "Étage précis = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le résumé",
                 "le genre théâtral"
               ],
-              "correctAnswers": [0]
+              "question": "« troisième étage » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« L'équipe de handball se qualifie pour la demi-finale départementale. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Qualification pour la demi-finale.",
+              "id": "q7",
               "options": [
                 "Qualification de l'équipe de handball en demi-finale.",
                 "Défaite en finale nationale.",
                 "Handball interdit.",
                 "Aucun match joué."
               ],
-              "correctAnswers": [0]
+              "question": "« L'équipe de handball se qualifie pour la demi-finale départementale. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« départementale » précise…",
+              "correctAnswers": [0],
               "explanation": "Niveau de compétition = détail.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le nom de l'auteur",
                 "le nombre de chapitres"
               ],
-              "correctAnswers": [0]
+              "question": "« départementale » précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Les sciences-po organisent un débat sur l'eau potable avec des experts. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Débat scolaire sur l'eau potable.",
+              "id": "q9",
               "options": [
                 "Débat sur l'eau potable avec des experts.",
                 "Interdiction de parler d'eau.",
                 "Experts absents.",
                 "Aucun débat prévu."
               ],
-              "correctAnswers": [0]
+              "question": "« Les sciences-po organisent un débat sur l'eau potable avec des experts. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Si tu ne peux pas reformuler l'idée principale, c'est que…",
+              "correctAnswers": [0],
               "explanation": "La compréhension globale est probablement incomplète.",
+              "id": "q10",
               "options": [
                 "tu n'as peut-être pas saisi le sens global",
                 "le texte n'a aucun sens",
                 "tous les détails sont inutiles",
                 "le titre suffit toujours"
               ],
-              "correctAnswers": [0]
+              "question": "Si tu ne peux pas reformuler l'idée principale, c'est que…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parc"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Mémoire",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Le collège commémore une figure locale ; une plaque est dévoilée dans le hall. » Idée principale ?",
+              "correctAnswers": [0, 3],
               "explanation": "Commémoration avec dévoilement d'une plaque.",
+              "id": "q1",
               "options": [
                 "Commémoration d'une figure locale au collège.",
                 "Le hall est démoli.",
                 "Aucune cérémonie n'a lieu.",
                 "Une cérémonie rend hommage à une personnalité du quartier."
               ],
-              "correctAnswers": [0, 3]
+              "question": "« Le collège commémore une figure locale ; une plaque est dévoilée dans le hall. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« dans le hall » est…",
+              "correctAnswers": [0],
               "explanation": "Lieu précis = détail.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le résumé du cycle",
                 "une citation"
               ],
-              "correctAnswers": [0]
+              "question": "« dans le hall » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Un atelier numérique apprend aux élèves à vérifier une info en ligne. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Atelier pour vérifier les informations en ligne.",
+              "id": "q3",
               "options": [
                 "Atelier pour apprendre à vérifier une info en ligne.",
                 "Interdiction d'Internet.",
                 "Aucun élève ne participe.",
                 "Atelier de cuisine seulement."
               ],
-              "correctAnswers": [0]
+              "question": "« Un atelier numérique apprend aux élèves à vérifier une info en ligne. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "L'idée principale d'un paragraphe se teste en…",
+              "correctAnswers": [0],
               "explanation": "On vérifie si elle couvre tout le texte.",
+              "id": "q4",
               "options": [
                 "voyant si elle couvre tout le texte",
                 "comptant les virgules",
                 "cherchant la rime",
                 "ignorant le début"
               ],
-              "correctAnswers": [0]
+              "question": "L'idée principale d'un paragraphe se teste en…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« La piscine municipale rouvre après des travaux de filtration. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Réouverture de la piscine après travaux.",
+              "id": "q5",
               "options": [
                 "Réouverture de la piscine après travaux.",
                 "Piscine fermée définitivement.",
                 "Travaux annulés sans fin.",
                 "Filtration supprimée."
               ],
-              "correctAnswers": [0]
+              "question": "« La piscine municipale rouvre après des travaux de filtration. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« filtration » est…",
+              "correctAnswers": [0],
               "explanation": "Type de travaux = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le titre du poème",
                 "le narrateur"
               ],
-              "correctAnswers": [0]
+              "question": "« filtration » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Des élèves présentent un journal télévisé fictif sur la vie du collège. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Projet de JT fictif sur le collège.",
+              "id": "q7",
               "options": [
                 "Projet de journal télévisé fictif au collège.",
                 "Télévision interdite.",
                 "Aucune présentation.",
                 "Le collège ferme le soir."
               ],
-              "correctAnswers": [0]
+              "question": "« Des élèves présentent un journal télévisé fictif sur la vie du collège. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« fictif » précise…",
+              "correctAnswers": [0],
               "explanation": "Nature du projet = détail.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le dénouement",
                 "le lexique"
               ],
-              "correctAnswers": [0]
+              "question": "« fictif » précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Un échange avec une classe allemande se prépare par visioconférence. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Préparation d'un échange international.",
+              "id": "q9",
               "options": [
                 "Préparation d'un échange avec une classe allemande.",
                 "Interdiction de parler allemand.",
                 "Aucun contact étranger.",
                 "Visioconférence interdite."
               ],
-              "correctAnswers": [0]
+              "question": "« Un échange avec une classe allemande se prépare par visioconférence. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Un détail intéressant reste…",
+              "correctAnswers": [0],
               "explanation": "Il complète l'idée principale sans la remplacer.",
+              "id": "q10",
               "options": [
                 "secondaire par rapport à l'idée principale",
                 "toujours l'idée principale",
                 "inutile à lire",
                 "le titre automatique"
               ],
-              "correctAnswers": [0]
+              "question": "Un détail intéressant reste…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mémoire"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Vélo",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« La mairie installe dix arceaux vélo devant le collège pour encourager le cyclisme. » Idée principale ?",
+              "correctAnswers": [0, 2],
               "explanation": "Installation d'arceaux pour favoriser le vélo.",
+              "id": "q1",
               "options": [
                 "Installation d'arceaux vélo pour encourager le cyclisme.",
                 "Interdiction du vélo.",
                 "Dix arceaux sont posés pour faciliter le stationnement des vélos.",
                 "Destruction de tous les vélos."
               ],
-              "correctAnswers": [0, 2]
+              "question": "« La mairie installe dix arceaux vélo devant le collège pour encourager le cyclisme. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« dix arceaux » est…",
+              "correctAnswers": [0],
               "explanation": "Quantité = détail.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le résumé",
                 "le genre fantastique"
               ],
-              "correctAnswers": [0]
+              "question": "« dix arceaux » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Le CDI lance un concours de nouvelles avec remise des prix en juin. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Concours de nouvelles au CDI.",
+              "id": "q3",
               "options": [
                 "Concours de nouvelles au CDI avec remise des prix.",
                 "CDI fermé en juin.",
                 "Nouvelles interdites.",
                 "Aucun prix remis."
               ],
-              "correctAnswers": [0]
+              "question": "« Le CDI lance un concours de nouvelles avec remise des prix en juin. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Choisir entre idée et détail, c'est…",
+              "correctAnswers": [0],
               "explanation": "Hiérarchiser l'information du paragraphe.",
+              "id": "q4",
               "options": [
                 "hiérarchiser l'information",
                 "ignorer le texte",
                 "copier la dernière phrase",
                 "ne lire que les chiffres"
               ],
-              "correctAnswers": [0]
+              "question": "Choisir entre idée et détail, c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Un speaker annonce l'annulation du match à cause du vent fort. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Match annulé pour cause de vent.",
+              "id": "q5",
               "options": [
                 "Match annulé à cause du vent.",
                 "Match joué sous un soleil fixe.",
                 "Vent interdit.",
                 "Speaker absent."
               ],
-              "correctAnswers": [0]
+              "question": "« Un speaker annonce l'annulation du match à cause du vent fort. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« vent fort » est…",
+              "correctAnswers": [0],
               "explanation": "Cause météo = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le titre",
                 "le narrateur"
               ],
-              "correctAnswers": [0]
+              "question": "« vent fort » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Les élèves mesurent la qualité de l'air près de la cour pendant une séance de sciences. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Mesure de la qualité de l'air en cours de sciences.",
+              "id": "q7",
               "options": [
                 "Mesure de la qualité de l'air lors d'une séance de sciences.",
                 "Air interdit à mesurer.",
                 "Cour détruite.",
                 "Sciences supprimées."
               ],
-              "correctAnswers": [0]
+              "question": "« Les élèves mesurent la qualité de l'air près de la cour pendant une séance de sciences. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« près de la cour » précise…",
+              "correctAnswers": [0],
               "explanation": "Lieu de mesure = détail.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le climax",
                 "le registre comique"
               ],
-              "correctAnswers": [0]
+              "question": "« près de la cour » précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Une association sensibilise au tri des emballages dans le self. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Sensibilisation au tri au self.",
+              "id": "q9",
               "options": [
                 "Sensibilisation au tri des emballages au self.",
                 "Tri interdit.",
                 "Self fermé.",
                 "Aucune association."
               ],
-              "correctAnswers": [0]
+              "question": "« Une association sensibilise au tri des emballages dans le self. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L'idée principale répond à la question…",
+              "correctAnswers": [0],
               "explanation": "Elle dit de quoi parle le paragraphe.",
+              "id": "q10",
               "options": [
                 "De quoi parle ce paragraphe ?",
                 "Quelle est la plus longue voyelle ?",
                 "Combien de pages a le dictionnaire ?",
                 "Quel est le premier mot du texte ?"
               ],
-              "correctAnswers": [0]
+              "question": "L'idée principale répond à la question…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vélo"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Concert",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Le chorale du collège donne un concert caritatif pour financer un voyage scolaire. » Idée principale ?",
+              "correctAnswers": [0, 3],
               "explanation": "Concert caritatif pour financer un voyage.",
+              "id": "q1",
               "options": [
                 "Concert caritatif pour financer un voyage scolaire.",
                 "Chorale dissoute.",
                 "Voyage interdit.",
                 "Un concert solidaire permet de réunir des fonds pour le voyage."
               ],
-              "correctAnswers": [0, 3]
+              "question": "« Le chorale du collège donne un concert caritatif pour financer un voyage scolaire. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« caritatif » précise…",
+              "correctAnswers": [0],
               "explanation": "But du concert = détail nuancé.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale absolue seule",
                 "le titre du roman",
                 "le narrateur"
               ],
-              "correctAnswers": [0]
+              "question": "« caritatif » précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Le principal félicite les élèves mobilisés après les inondations dans la région. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Félicitations pour la mobilisation après inondations.",
+              "id": "q3",
               "options": [
                 "Félicitations aux élèves mobilisés après les inondations.",
                 "Inondations inventées.",
                 "Aucune mobilisation.",
                 "Principal absent."
               ],
-              "correctAnswers": [0]
+              "question": "« Le principal félicite les élèves mobilisés après les inondations dans la région. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une idée principale trop étroite…",
+              "correctAnswers": [0],
               "explanation": "Elle ne couvre pas tout le paragraphe.",
+              "id": "q4",
               "options": [
                 "ne couvre pas tout le paragraphe",
                 "est toujours meilleure",
                 "remplace le texte",
                 "est un détail"
               ],
-              "correctAnswers": [0]
+              "question": "Une idée principale trop étroite…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Un romancier local lit un extrait de son livre au CDI mardi. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Lecture d'auteur au CDI.",
+              "id": "q5",
               "options": [
                 "Lecture d'un auteur local au CDI.",
                 "CDI interdit aux romans.",
                 "Aucune lecture.",
                 "Livre brûlé."
               ],
-              "correctAnswers": [0]
+              "question": "« Un romancier local lit un extrait de son livre au CDI mardi. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« mardi » est…",
+              "correctAnswers": [0],
               "explanation": "Jour = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le résumé",
                 "le genre policier"
               ],
-              "correctAnswers": [0]
+              "question": "« mardi » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Les élèves créent une fresque sur le thème de la biodiversité dans le couloir des arts. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Fresque sur la biodiversité réalisée par les élèves.",
+              "id": "q7",
               "options": [
                 "Fresque sur la biodiversité réalisée par les élèves.",
                 "Couloir peint en noir uniquement.",
                 "Biodiversité interdite.",
                 "Aucune fresque."
               ],
-              "correctAnswers": [0]
+              "question": "« Les élèves créent une fresque sur le thème de la biodiversité dans le couloir des arts. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« couloir des arts » est…",
+              "correctAnswers": [0],
               "explanation": "Lieu = détail.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le dénouement",
                 "le lexique latin"
               ],
-              "correctAnswers": [0]
+              "question": "« couloir des arts » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« La classe de 4e B prépare un débat sur les réseaux sociaires et le temps d'écran. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Préparation d'un débat sur les écrans.",
+              "id": "q9",
               "options": [
                 "Préparation d'un débat sur les réseaux et le temps d'écran.",
                 "Réseaux sociaux obligatoires en cours.",
                 "Aucun débat.",
                 "Classe dissoute."
               ],
-              "correctAnswers": [0]
+              "question": "« La classe de 4e B prépare un débat sur les réseaux sociaires et le temps d'écran. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Avant de choisir, relire le paragraphe aide à…",
+              "correctAnswers": [0],
               "explanation": "Relire confirme le sens global.",
+              "id": "q10",
               "options": [
                 "confirmer le sens global",
                 "effacer les détails",
                 "changer le genre",
                 "compter les lettres muettes"
               ],
-              "correctAnswers": [0]
+              "question": "Avant de choisir, relire le paragraphe aide à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Concert"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Bilan",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Pour clore l'année, le collège publie un bilan des projets menés en classe et en club. » Idée principale ?",
+              "correctAnswers": [0, 3],
               "explanation": "Publication d'un bilan des projets de l'année.",
+              "id": "q1",
               "options": [
                 "Publication d'un bilan des projets du collège.",
                 "Aucun projet n'a existé.",
                 "Le collège ferme sans bilan.",
                 "Un bilan retrace les activités réalisées durant l'année."
               ],
-              "correctAnswers": [0, 3]
+              "question": "« Pour clore l'année, le collège publie un bilan des projets menés en classe et en club. » Idée principale ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« en club » précise…",
+              "correctAnswers": [0],
               "explanation": "Cadre des projets = détail.",
+              "id": "q2",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le titre",
                 "une citation grecque"
               ],
-              "correctAnswers": [0]
+              "question": "« en club » précise…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Un élu visite les travaux de la nouvelle cour de récréation sécurisée. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Visite des travaux de la cour.",
+              "id": "q3",
               "options": [
                 "Visite des travaux de la nouvelle cour de récréation.",
                 "Cour supprimée.",
                 "Élu absent.",
                 "Travaux jamais commencés."
               ],
-              "correctAnswers": [0]
+              "question": "« Un élu visite les travaux de la nouvelle cour de récréation sécurisée. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "L'idée principale se distingue du titre car…",
+              "correctAnswers": [0],
               "explanation": "Le titre annonce, le paragraphe développe.",
+              "id": "q4",
               "options": [
                 "le paragraphe développe le contenu",
                 "le titre remplace toujours l'idée",
                 "ils sont identiques obligatoirement",
                 "le titre est un détail"
               ],
-              "correctAnswers": [0]
+              "question": "L'idée principale se distingue du titre car…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Les élèves échangent des livres lors d'une bourse au profit du fonds social. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Bourse aux livres au profit du fonds social.",
+              "id": "q5",
               "options": [
                 "Bourse aux livres pour le fonds social.",
                 "Livres interdits.",
                 "Fonds social supprimé.",
                 "Aucun échange."
               ],
-              "correctAnswers": [0]
+              "question": "« Les élèves échangent des livres lors d'une bourse au profit du fonds social. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« fonds social » est…",
+              "correctAnswers": [0],
               "explanation": "Bénéficiaire = détail.",
+              "id": "q6",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le narrateur",
                 "le registre épique"
               ],
-              "correctAnswers": [0]
+              "question": "« fonds social » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Un exercice de lecture compare deux brèves sur le même événement sportif. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Comparaison de deux brèves sur un même événement.",
+              "id": "q7",
               "options": [
                 "Comparaison de deux brèves sur un même événement sportif.",
                 "Aucune brève.",
                 "Sport interdit.",
                 "Exercice annulé."
               ],
-              "correctAnswers": [0]
+              "question": "« Un exercice de lecture compare deux brèves sur le même événement sportif. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« brèves » indique…",
+              "correctAnswers": [0],
               "explanation": "Format de texte = détail.",
+              "id": "q8",
               "options": [
                 "un détail",
                 "l'idée principale",
                 "le dénouement",
                 "le style oral"
               ],
-              "correctAnswers": [0]
+              "question": "« brèves » indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« La direction rappelle l'importance du respect mutuel après un incident en cour. » Idée principale ?",
+              "correctAnswers": [0],
               "explanation": "Rappel du respect après un incident.",
+              "id": "q9",
               "options": [
                 "Rappel du respect mutuel après un incident.",
                 "Incident célébré.",
                 "Respect interdit.",
                 "Cour fermée."
               ],
-              "correctAnswers": [0]
+              "question": "« La direction rappelle l'importance du respect mutuel après un incident en cour. » Idée principale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Maîtriser l'idée principale en 4e prépare à…",
+              "correctAnswers": [0],
               "explanation": "Comprendre un texte avant d'aller plus loin.",
+              "id": "q10",
               "options": [
                 "comprendre des textes plus longs ensuite",
                 "ignorer les paragraphes",
                 "ne lire que les titres",
                 "supprimer les détails utiles"
               ],
-              "correctAnswers": [0]
+              "question": "Maîtriser l'idée principale en 4e prépare à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bilan"
         }
-      ]
+      ],
+      "title": "Idée principale"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Lieu implicite] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les romans rangés en rayons et la consigne de silence désignent une bibliothèque.",
+              "id": "q2",
+              "options": [
+                "Dans une bibliothèque",
+                "Dans une salle de concert",
+                "Dans un stade municipal",
+                "Au rayon boucherie"
+              ],
+              "question": "« Chut ! Rangez vos romans dans les rayons sans faire de bruit. » Où se trouvent les locuteurs ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La passerelle et les moteurs avec ceintures renvoient à l'embarquement aérien.",
+              "id": "q3",
+              "options": [
+                "Dans un avion au décollage",
+                "Dans un métro souterrain",
+                "Dans une barque à rames",
+                "Dans un ascenseur"
+              ],
+              "question": "« Attachez vos ceintures, la passerelle vient de se détacher et les moteurs vrombissent. » Où sommes-nous ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La clé mécanique et le capot évoquent une réparation de voiture.",
+              "id": "q4",
+              "options": [
+                "Dans un garage automobile",
+                "Dans une boulangerie",
+                "Dans une salle de théâtre",
+                "Dans une piscine"
+              ],
+              "question": "« Passe-moi la clé de 12 et inspecte le joint sous le capot. » Où se passe la scène ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Rideau rouge, projecteurs et coulisses caractérisent un théâtre.",
+              "id": "q5",
+              "options": [
+                "Un théâtre",
+                "Une gare routière",
+                "Un laboratoire chimique",
+                "Une ferme"
+              ],
+              "question": "« Le rideau rouge frémit, les projecteurs chauffent et les acteurs chuchotent en coulisses. » Quel lieu ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Vagues, sable et phare désignent le bord de mer.",
+              "id": "q6",
+              "options": [
+                "Sur le littoral",
+                "En haute montagne",
+                "Dans une mine",
+                "Au centre commercial"
+              ],
+              "question": "« Les vagues lèchent le sable tandis qu'un phare balaie l'horizon. » Où se situe l'action ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le plateau débarrassé sur une desserte est typique d'une restauration collective.",
+              "id": "q7",
+              "options": [
+                "Une cantine ou un self",
+                "Une bijouterie",
+                "Un tribunal",
+                "Un observatoire"
+              ],
+              "question": "« Il posa son plateau sur la desserte après avoir débarrassé son yaourt et son verre d'eau. » Quel lieu ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un quai et une rame entrant en gare indiquent un train.",
+              "id": "q8",
+              "options": [
+                "Une gare ferroviaire",
+                "Un port de pêche",
+                "Un stade olympique",
+                "Une clinique"
+              ],
+              "question": "« Sur le quai numéro 4, la rame entre en gare avec trois minutes d'avance. » De quel endroit s'agit-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sauce, cuillère et casserole désignent une cuisine.",
+              "id": "q9",
+              "options": [
+                "Dans une cuisine",
+                "Dans une librairie",
+                "Dans une banque",
+                "Dans un gymnase"
+              ],
+              "question": "« Le chef goûte la sauce du bout d'une cuillère puis ajuste le feu sous la casserole. » Où est-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pinceau, ocre et toile tendue caractérisent la peinture.",
+              "id": "q10",
+              "options": [
+                "Un atelier de peinture",
+                "Une salle d'audience",
+                "Une station-service",
+                "Un cabinet dentaire"
+              ],
+              "question": "« À l'aide de son pinceau, elle pose une touche d'ocre sur la toile tendue. » Quel lieu probable ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Lieu implicite"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Émotions sous-entendues] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Mains tremblantes et sourire effacé traduisent une mauvaise nouvelle.",
+              "id": "q2",
+              "options": [
+                "La stupeur ou la déception",
+                "La joie euphorique",
+                "L'ennui profond",
+                "La sérénité absolue"
+              ],
+              "question": "« Ses mains tremblent devant l'enveloppe ouverte et son sourire s'efface aussitôt. » Quelle émotion domine ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Bondir et rire aux éclats révèlent un grand bonheur.",
+              "id": "q3",
+              "options": [
+                "Une immense joie",
+                "Une colère noire",
+                "De la méfiance",
+                "De l'indifférence"
+              ],
+              "question": "« Elle bondit de sa chaise, serre la lettre contre son cœur et rit aux éclats. » Que ressent-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Surveiller l'heure et taper du pied montrent l'impatience.",
+              "id": "q4",
+              "options": [
+                "L'impatience",
+                "La gratitude",
+                "La tendresse",
+                "Le soulagement"
+              ],
+              "question": "« Il regarde sans cesse sa montre, tape du pied et soupire toutes les dix secondes. » Quel état ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Rougir et baisser les yeux marquent la pudeur ou la gêne.",
+              "id": "q5",
+              "options": [
+                "La gêne ou la honte",
+                "L'orgueil triomphant",
+                "La fureur",
+                "L'amusement"
+              ],
+              "question": "« Elle détourne les yeux, baisse la tête et ses joues deviennent écarlates. » Que traduit cette attitude ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Claquer la porte et serrer les poings révèlent la colère.",
+              "id": "q6",
+              "options": [
+                "La colère",
+                "L'émerveillement",
+                "La lassitude joyeuse",
+                "La curiosité"
+              ],
+              "question": "« Il claque la porte, serre les poings et refuse d'adresser la parole à quiconque. » Quelle émotion ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Relâcher les épaules en expirant traduit le soulagement après le stress.",
+              "id": "q7",
+              "options": [
+                "Le soulagement",
+                "La terreur",
+                "La jalousie",
+                "L'agacement"
+              ],
+              "question": "« Après l'annonce des résultats, elle pousse un long souffle et ses épaules retombent doucement. » Que vit-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pas feutrés et sursauts dans le noir traduisent la crainte.",
+              "id": "q8",
+              "options": ["La peur", "L'enthousiasme", "La fierté", "L'ennui"],
+              "question": "« Il avance à pas feutrés dans le couloir noir et sursaute au moindre craquement. » Quel sentiment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les yeux brillants silencieux suggèrent l'émerveillement.",
+              "id": "q9",
+              "options": [
+                "L'admiration ou l'émerveillement",
+                "Le dégoût",
+                "La rancune",
+                "L'ennui"
+              ],
+              "question": "« Elle fixe la vitrine avec de grands yeux brillants sans prononcer un mot. » Que ressent-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Bâiller et gribouiller sans but expriment l'ennui.",
+              "id": "q10",
+              "options": [
+                "Il s'ennuie profondément",
+                "Il est terrorisé",
+                "Il est fou de joie",
+                "Il est très concentré"
+              ],
+              "question": "« Il bâille à s'en décrocher la mâchoire et trace des cercles sans but sur son cahier. » Que déduire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Émotions sous-entendues"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Temps et saisons] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Feuilles rousses et rentrée situent l'automne.",
+              "id": "q2",
+              "options": [
+                "L'automne",
+                "Le cœur de l'été",
+                "Le printemps fleuri",
+                "La canicule d'août"
+              ],
+              "question": "« Les feuilles rousses tourbillonnent sous un vent vif pendant la rentrée scolaire. » Quelle saison ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Cigales et chaleur accablante désignent l'été.",
+              "id": "q3",
+              "options": [
+                "L'été",
+                "L'hiver glacial",
+                "Novembre pluvieux",
+                "Février enneigé"
+              ],
+              "question": "« Les cigales chantent à midi et la route fond presque sous le soleil vertical. » Quelle période ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Bourgeons et retour des hirondelles signalent le printemps.",
+              "id": "q4",
+              "options": [
+                "Le printemps",
+                "L'hiver",
+                "La fin d'automne",
+                "Janvier"
+              ],
+              "question": "« Les bourgeons éclatent sur les cerisiers et les hirondelles reviennent enfin. » Quelle saison ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Givre, gants et bonnet renvoient à l'hiver.",
+              "id": "q5",
+              "options": [
+                "L'hiver",
+                "Juillet",
+                "L'été indien",
+                "La moisson d'août"
+              ],
+              "question": "« Il enfile gants, bonnet et manteau avant de gratter le givre sur le pare-brise. » Quelle saison ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sortie des classes et lampadaires qui s'allument indiquent le crépuscule.",
+              "id": "q6",
+              "options": [
+                "La fin d'après-midi / le crépuscule",
+                "Le plein midi",
+                "L'aube à 5 h du matin",
+                "Minuit passé"
+              ],
+              "question": "« Les lampadaires s'allument une à une dans la brume orangée quand l'école ferme ses grilles. » Quel moment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Rosée, coq et ouverture des volets marquent l'aube.",
+              "id": "q7",
+              "options": [
+                "Le petit matin",
+                "La soirée de réveillon",
+                "Le milieu de nuit",
+                "17 h d'hiver"
+              ],
+              "question": "« Le coq chante, l'herbe est couverte de rosée et les boulangeries ouvrent leurs volets. » Quel moment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Lune et commerces fermés désignent la nuit.",
+              "id": "q8",
+              "options": [
+                "La nuit",
+                "La récréation du matin",
+                "L'heure du déjeuner",
+                "Le marché du dimanche"
+              ],
+              "question": "« Les rues sont désertes, les commerces baissés, seule la lune éclaire les façades. » Quel moment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Maillot et crème solaire impliquent le temps des bains de soleil.",
+              "id": "q9",
+              "options": [
+                "Des vacances estivales",
+                "Une sortie de ski",
+                "Un examen d'hiver",
+                "Une soirée de Noël"
+              ],
+              "question": "« Il prépare son sac avec maillot, crème solaire et serviette de plage pour le lendemain. » Quelle période ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sapins illuminés et -5 °C situent la fin décembre.",
+              "id": "q10",
+              "options": [
+                "Décembre / fêtes d'hiver",
+                "Le mois de mai",
+                "La moisson d'été",
+                "Septembre"
+              ],
+              "question": "« Les guirlandes clignotent sur les sapins et la vitrine affiche -5 °C dehors. » Quel moment de l'année ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Temps et saisons"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Causes implicites] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'eau recouvrant route et champs déduit une inondation.",
+              "id": "q2",
+              "options": [
+                "De très fortes pluies ou une crue",
+                "Une longue sécheresse",
+                "Une gelée printanière légère",
+                "Un simple coup de vent sec"
+              ],
+              "question": "« La route est coupée et les champs sont devenus un vaste lac boueux. » Qu'est-il arrivé la veille ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Boiter à côté du ballon laisse déduire une entorse ou un coup.",
+              "id": "q3",
+              "options": [
+                "Il s'est blessé en jouant",
+                "Il a trop dormi la nuit",
+                "Il vient de réussir une dictée",
+                "Il a oublié son cartable"
+              ],
+              "question": "« Léo boite en se tenant la cheville près de son ballon posé sur le bitume. » Que s'est-il passé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les miettes et le plat vide trahissent une gourmandise récente.",
+              "id": "q4",
+              "options": [
+                "Quelqu'un a mangé le gâteau",
+                "Personne n'a touché à la table",
+                "Le gâteau n'a pas été cuit",
+                "Les invités sont déjà repartis"
+              ],
+              "question": "« Des miettes jonchent la table et le plat de gâteau est déjà vide avant l'arrivée des invités. » Qu'inférer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La sonnette indique l'arrivée d'un visiteur.",
+              "id": "q5",
+              "options": [
+                "Quelqu'un vient d'arriver devant la maison",
+                "Il demande sa sieste",
+                "Il pleut dans le jardin",
+                "Il regarde un poisson rouge"
+              ],
+              "question": "« Le chien aboie furieusement contre le portail juste après un tintement de sonnette. » Pourquoi aboie-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Volets fermés + courrier accumulé signalent une absence prolongée.",
+              "id": "q6",
+              "options": [
+                "Les occupants sont absents depuis plusieurs jours",
+                "Ils organisent une fête maintenant",
+                "Le facteur est en grève depuis 1 heure",
+                "Il fait trop froid à l'extérieur"
+              ],
+              "question": "« Les volets restent clos en plein midi et la boîte aux lettres déborde de journaux. » Que déduire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Ajouter des guillemets signale une citation textuelle.",
+              "id": "q7",
+              "options": [
+                "Elle cite un passage du texte étudié",
+                "Elle efface tout son travail",
+                "Elle dessine la marge",
+                "Elle range son stylo pour sortir"
+              ],
+              "question": "« Clara relit sa feuille avec fièvre et ajoute des guillemets avant de remettre son devoir. » Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'odeur d'herbe coupée et la tondeuse tiède déduisent une tonte récente.",
+              "id": "q8",
+              "options": [
+                "On vient de tondre la pelouse",
+                "Il vient de neiger",
+                "On a planté des arbres centenaires",
+                "La sécheresse a brûlé le pré"
+              ],
+              "question": "« L'herbe sent fort le coupé et la tondeuse tiède est garée sous l'appentis. » Que vient-on de faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sortir le parapluie au seuil implique une averse extérieure.",
+              "id": "q9",
+              "options": [
+                "Il pleut dehors",
+                "Le soleil brille sans nuages",
+                "La cloche vient de sonner minuit",
+                "Il y a un cours de gymnastique"
+              ],
+              "question": "« Tous les élèves sortent leur parapluie dès qu'ils franchissent le seuil du bâtiment. » Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La marmite qui siffle libère de la vapeur qui condense sur la vitre.",
+              "id": "q10",
+              "options": [
+                "De la vapeur chaude s'échappe de la cuisson",
+                "La fenêtre vient d'être repeinte",
+                "Il fait -15 °C dans la cuisine",
+                "Le robinet est coupé"
+              ],
+              "question": "« La vitre est embuée de l'intérieur et une marmite siffle sur le gaz. » Quelle cause ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Causes implicites"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Métiers et rôles] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Ausculter et prescrire une ordonnance caractérisent le médecin.",
+              "id": "q2",
+              "options": ["Médecin", "Avocat", "Boulanger", "Journaliste"],
+              "question": "« Elle examine la gorge de l'enfant avec un abaisse-langue puis rédige une ordonnance. » Quel métier ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Robe noire, barre et plaidoirie décrivent un avocat.",
+              "id": "q3",
+              "options": ["Avocat", "Architecte", "Vétérinaire", "Agronome"],
+              "question": "« Il ajuste sa robe noire, se lève devant la barre et plaide la relaxe de son client. » Quel rôle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Recueillir témoignages et photos sur place relève du journalisme.",
+              "id": "q4",
+              "options": [
+                "Une journaliste",
+                "Une chirurgienne",
+                "Une contrôleuse aérienne",
+                "Une plombière"
+              ],
+              "question": "« Munie de son appareil photo et de son carnet, elle interroge les témoins sur place. » Qui est-ce ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dessiner les plans d'un bâtiment revient à l'architecte.",
+              "id": "q5",
+              "options": ["Architecte", "Pompier", "Musicien", "Comédien"],
+              "question": "« Il trace des coupes à l'échelle 1:100 et calcule les surfaces d'un futur immeuble. » Quel métier ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Casque, lance à eau et évacuation caractérisent les pompiers.",
+              "id": "q6",
+              "options": [
+                "Une sapeuse-pompière",
+                "Une bibliothécaire",
+                "Une chercheuse en astronomie",
+                "Une factrice"
+              ],
+              "question": "« Casquée, elle déroule la lance à eau et coordonne l'évacuation de l'immeuble enfumé. » Qui est-ce ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Archet, cordes et quatuor relèvent du musicien d'ensemble.",
+              "id": "q7",
+              "options": [
+                "Musicien (violoniste/altiste)",
+                "Boulanger",
+                "Ingénieur civil",
+                "Géomètre"
+              ],
+              "question": "« Il règle l'archet, accorde les cordes et fait signe au reste du quatuor de commencer. » Quel rôle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Fournée de pains à l'aube désigne la boulangerie.",
+              "id": "q8",
+              "options": [
+                "Boulangère",
+                "Opticienne",
+                "Pharmacienne",
+                "Notaire"
+              ],
+              "question": "« Elle sort une fournée de pains dorés au lever du jour et ouvre la boutique. » Quel métier ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Microscope et division cellulaire caractérisent la recherche biologique.",
+              "id": "q9",
+              "options": [
+                "Un biologiste ou chercheur",
+                "Un menuisier",
+                "Un arbitre sportif",
+                "Un postier"
+              ],
+              "question": "« Il observe une lame au microscope puis note la division cellulaire dans son rapport. » Qui est-ce ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "CDI, revues et conseils de lecture sont ses missions.",
+              "id": "q10",
+              "options": [
+                "Professeure documentaliste",
+                "Cuisinière",
+                "Infirmière",
+                "Concierge"
+              ],
+              "question": "« Elle accueille les classes au CDI, classe les revues et conseille des romans pour l'exposé. » Qui est-ce ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Métiers et rôles"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Intentions des personnages] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Agir discrètement quand on tourne le dos révèle la dissimulation.",
+              "id": "q2",
+              "options": [
+                "Cacher quelque chose ou le prendre à l'insu d'autrui",
+                "Offrir la boîte publiquement",
+                "Montrer sa trouvaille à tout le monde",
+                "Ranger un colis attendu par tous"
+              ],
+              "question": "« Il glisse discrètement la boîte dans son sac dès qu'on lui tourne le dos. » Quelle intention ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Répéter face au miroir vise à maîtriser son intervention.",
+              "id": "q3",
+              "options": [
+                "Se préparer pour réussir sa prise de parole",
+                "Abandonner son exposé",
+                "Faire peur à son reflet",
+                "S'endormir avant l'heure"
+              ],
+              "question": "« Elle relit trois fois son discours devant le miroir en contrôlant sa respiration. » Quel objectif ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sécuriser fenêtres et compteur précède un départ.",
+              "id": "q4",
+              "options": [
+                "Partir sereinement en protégeant son logement",
+                "Préparer un goûter dans le salon",
+                "Inviter ses voisins à entrer",
+                "Réparer l'éclairage public"
+              ],
+              "question": "« Il vérifie toutes les fenêtres et coupe le compteur avant de charger ses valises. » Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Complimenter juste avant une faveur révèle une flatterie intéressée.",
+              "id": "q5",
+              "options": [
+                "Flatter pour obtenir un service",
+                "Critiquer l'autre",
+                "Refuser poliment une invitation",
+                "Mettre fin à l'amitié"
+              ],
+              "question": "« Elle multiplie les compliments exagérés juste avant de demander à emprunter sa console. » Quelle stratégie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Annoter et marquer permet de structurer ses révisions.",
+              "id": "q6",
+              "options": [
+                "Retrouver rapidement les passages clés pour réviser",
+                "Détruire l'ouvrage",
+                "Colorier au hasard",
+                "Cacher les mots"
+              ],
+              "question": "« Il place un post-it jaune sur chaque page importante et annote la marge. » Quel but ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Céder sa place est un geste d'attention envers autrui.",
+              "id": "q7",
+              "options": [
+                "Faire preuve de courtoisie et d'altruisme",
+                "Prendre la fuite",
+                "Provoquer une dispute",
+                "Oublier sa station"
+              ],
+              "question": "« Elle s'efface volontairement pour laisser la place assise à une dame âgée. » Quelle intention ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Prétexter une douleur avant un contrôle non préparé vise l'évitement.",
+              "id": "q8",
+              "options": [
+                "Échapper à l'évaluation",
+                "Battre un record sportif",
+                "Obtenir un exercice supplémentaire",
+                "Aider son professeur"
+              ],
+              "question": "« Il simule un mal de ventre juste avant le contrôle de mathématiques non révisé. » Que cherche-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Épargner patiemment traduit un objectif réfléchi.",
+              "id": "q9",
+              "options": [
+                "Réaliser un projet ou un achat important",
+                "Jeter ses pièces",
+                "Éviter les magasins pour toujours",
+                "Oublier la valeur de l'argent"
+              ],
+              "question": "« Elle économise toute son argent de poche depuis six mois sans toucher à sa tirelire. » Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Consulter le dictionnaire vise l'exactitude écrite.",
+              "id": "q10",
+              "options": [
+                "Soigner sa présentation et éviter les fautes",
+                "Ralentir le courrier",
+                "Changer la langue du texte",
+                "Ignorer son destinataire"
+              ],
+              "question": "« Il vérifie l'orthographe de chaque mot difficile dans le dictionnaire avant d'envoyer sa lettre. » Quel objectif ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Intentions des personnages"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Chronologie implicite] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "« Une fois... » situe l'essuyage avant l'extinction.",
+              "id": "q2",
+              "options": [
+                "Il a essuyé la vaisselle",
+                "Il a éteint la lumière",
+                "Il est déjà couché",
+                "Il commence à cuisiner"
+              ],
+              "question": "« Une fois la vaisselle essuyée, il éteignit enfin la lumière de la cuisine. » Quel événement a lieu en premier ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "« Avant de » place la vérification en premier.",
+              "id": "q3",
+              "options": [
+                "Vérifier l'étiquette puis ouvrir",
+                "Ouvrir puis jeter l'étiquette",
+                "Ouvrir puis lire l'adresse",
+                "Renvoyer avant de lire"
+              ],
+              "question": "« Avant d'ouvrir le colis, vérifie que l'adresse sur l'étiquette correspond bien à la nôtre. » Ordre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Être trempée présuppose avoir été exposée à la pluie.",
+              "id": "q4",
+              "options": [
+                "Julie a marché sous la pluie",
+                "Julie a déjà bu trois thés",
+                "Julie vient de repasser son manteau",
+                "Il n'a pas plu"
+              ],
+              "question": "« Trempée jusqu'aux os, Julie suspendit son manteau puis prépara un thé brûlant. » Qu'est-il arrivé avant cette scène ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des cendres refroidies montrent un feu éteint depuis un moment.",
+              "id": "q5",
+              "options": [
+                "Bien avant leur retour",
+                "Après leur retour",
+                "Seulement demain matin",
+                "Pendant qu'ils ouvraient la porte"
+              ],
+              "question": "« Les cendres refroidissaient déjà dans la cheminée quand les marcheurs sont revenus. » Quand le feu a-t-il brûlé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "« Après avoir remporté... prépare maintenant » marque la succession.",
+              "id": "q6",
+              "options": [
+                "Finale régionale d'abord, puis tournoi national",
+                "Tournoi national d'abord",
+                "Les deux en même temps",
+                "Aucun tournoi n'a eu lieu"
+              ],
+              "question": "« Après avoir remporté la finale régionale, l'équipe prépare maintenant le tournoi national. » Ordre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Poser les clés sur la poussière accumulée signale le retour après absence.",
+              "id": "q7",
+              "options": [
+                "Il vient de rentrer dans un logement resté inoccupé",
+                "Il vient de nettoyer toute la maison",
+                "Il part pour un mois",
+                "Il cherche ses clés au grenier"
+              ],
+              "question": "« Il posa les clés sur le meuble d'entrée encore couvert de poussière des semaines passées. » Que s'est-il passé juste avant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "« Avant mardi » interdit l'accès jusque-là.",
+              "id": "q8",
+              "options": [
+                "À partir de mardi seulement",
+                "Tout de suite après le lissage",
+                "Deux heures avant le coulage",
+                "Uniquement sous la pluie"
+              ],
+              "question": "« Le béton frais venait d'être lissé ; nul ne devait traverser la terrasse avant mardi. » Quand peut-on marcher dessus ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les rideaux qui descendent marquent la fermeture imminente.",
+              "id": "q9",
+              "options": [
+                "Elle arrive juste au moment de la fermeture",
+                "La bibliothèque vient d'ouvrir",
+                "Elle peut y travailler trois heures",
+                "C'est midi"
+              ],
+              "question": "« Lorsqu'elle arriva à la bibliothèque, les rideaux métalliques descendaient déjà. » Conséquence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "« Nocturne » + « encore » le matin situent l'orage la nuit passée.",
+              "id": "q10",
+              "options": [
+                "Pendant la nuit précédente",
+                "L'après-midi suivant",
+                "À midi ce jour-là",
+                "Jamais"
+              ],
+              "question": "« Ce matin, les ruelles sentaient encore le bois mouillé de l'orage nocturne. » Quand l'orage a-t-il éclaté ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Chronologie implicite"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Sous-entendus et ironie] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "C'est une antiphrase ironique soulignant la maladresse.",
+              "id": "q2",
+              "options": [
+                "Le geste est très maladroit",
+                "Il félicite sincèrement cette prouesse",
+                "Le vase était incassable",
+                "Il réclame d'autres vases cassés"
+              ],
+              "question": "« Bravo ! Casser un vase juste avant l'arrivée des invités, quelle adresse ! » Que pense le locuteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'adjectif « génial » est utilisé par ironie.",
+              "id": "q3",
+              "options": [
+                "C'est regrettable et gênant",
+                "C'est une excellente idée",
+                "Le soleil va tout sécher en 1 seconde",
+                "Il déteste les parapluies"
+              ],
+              "question": "« Tu as encore oublié ton parapluie un jour de déluge : vraiment génial ! » Quel sens réel ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'hyperbole traduit l'ennui lors de la lecture.",
+              "id": "q4",
+              "options": [
+                "Le livre lui a paru ennuyeux",
+                "Il souhaite acheter dix tomes de plus",
+                "Il a lu le texte en deux minutes",
+                "Le livre mesure dix mètres"
+              ],
+              "question": "« Ce roman de cinquante pages m'a semblé plus long qu'une encyclopédie. » Que suggère le lecteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Répéter la promesse tout en jouant montre l'ajournement.",
+              "id": "q5",
+              "options": [
+                "Il procrastine et risque de ne pas réviser",
+                "Il adore étudier la nuit",
+                "Ses contrôles sont déjà passés",
+                "Sa console aide à lire Platon"
+              ],
+              "question": "« Promis, je réviserai demain... » dit-il pour la quatrième soirée d'affilée en allumant sa console. Qu'inférer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'ironie dénonce le retard manifeste.",
+              "id": "q6",
+              "options": [
+                "Elle reproche le retard",
+                "Elle remercie d'être arrivé en avance",
+                "L'horloge est arrêtée",
+                "Le rendez-vous était pour demain"
+              ],
+              "question": "« Quelle ponctualité ! » s'exclama-t-elle en montrant l'horloge affichant trente minutes de retard. Sens ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'expression décrit un silence absolu.",
+              "id": "q7",
+              "options": [
+                "Un silence total règne",
+                "Il y a un essaim bruyant",
+                "Tout le monde chuchote",
+                "La fenêtre est cassée"
+              ],
+              "question": "« On entendait voler une mouche dans la salle tant chacun retenait son souffle. » Que signifie l'image ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "« Léger » contraste avec « quatre valises pleines ».",
+              "id": "q8",
+              "options": [
+                "Il emporte beaucoup trop de bagages",
+                "Il voyage les mains vides",
+                "Une valise est cassée",
+                "Il reste dans son salon"
+              ],
+              "question": "« Pour un voyage léger, il emporte quatre valises pleines. » Quelle contradiction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La rectification finale révèle le dégoût.",
+              "id": "q9",
+              "options": [
+                "Il trouve le goût désagréable",
+                "Il veut en reprendre comme friandise",
+                "Le sirop est sucré",
+                "Il n'a rien bu"
+              ],
+              "question": "« Ce médicament n'a aucun goût... enfin si, celui du carton mouillé. » Opinion réelle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'opposition entre prétention et réalité souligne la vantardise.",
+              "id": "q10",
+              "options": [
+                "Il exagère ses connaissances",
+                "Il est guide officiel depuis 20 ans",
+                "Paris n'a qu'une seule rue",
+                "Il ne sort jamais"
+              ],
+              "question": "« Il prétend connaître tout Paris mais se perd dès qu'il sort de sa rue. » Qu'en déduire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Sous-entendus et ironie"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Indices logiques] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Seule la porte bleue correspond explicitement à une clé.",
+              "id": "q2",
+              "options": [
+                "La porte bleue avec la clé dorée",
+                "Le cadenas noir avec la clé dorée",
+                "Toutes les serrures immédiatement",
+                "Aucune porte du tout"
+              ],
+              "question": "« Sur trois clés posées, la dorée ouvre la porte bleue, aucune ne rentre dans le cadenas noir. » Que peut-on ouvrir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Par contraposée, ne pas avoir de dossard vert exclut l'inscription avant vendredi.",
+              "id": "q3",
+              "options": [
+                "Amine ne s'est pas inscrit avant vendredi",
+                "Amine était le premier inscrit lundi",
+                "Les dossards verts n'existent pas",
+                "Amine refuse de courir"
+              ],
+              "question": "« Tous les participants inscrits avant vendredi ont reçu un dossard vert ; Amine porte un dossard rouge. » Qu'inférer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'absence du voyant vert empêche de conclure à la pleine charge.",
+              "id": "q4",
+              "options": [
+                "L'appareil n'affiche pas la charge complète (peut être éteint ou en charge)",
+                "L'appareil est forcément chargé à 100 %",
+                "La LED verte est allumée",
+                "Il est cassé définitivement"
+              ],
+              "question": "« Si le voyant vert s'allume, l'appareil est chargé ; le voyant reste éteint. » Certitude ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Écarter soupe et poisson laisse uniquement salade + omelette.",
+              "id": "q5",
+              "options": [
+                "Salade puis omelette",
+                "Soupe puis poisson",
+                "Soupe puis omelette",
+                "Salade puis poisson"
+              ],
+              "question": "« Au menu : salade ou soupe en entrée ; poisson ou omelette ensuite. Marc déteste le poisson et les potages. » Son choix ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Mila = 14 ans, Zoé < Lina -> Zoé = 12, Lina = 13.",
+              "id": "q6",
+              "options": ["12 ans", "13 ans", "14 ans", "15 ans"],
+              "question": "« Trois amies ont 12, 13 et 14 ans. Zoé est plus jeune que Lina ; Mila est la plus âgée. » Âge de Zoé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "B entre A (bas) et C (haut) donne A < B < C.",
+              "id": "q7",
+              "options": [
+                "A, puis B, puis C",
+                "C, puis B, puis A",
+                "B, puis A, puis C",
+                "A, puis C, puis B"
+              ],
+              "question": "« La salle B est au-dessus de la salle A mais sous le labo C. » Ordre de bas en haut ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La condition nécessaire « uniquement quand vent du sud » implique vent du sud.",
+              "id": "q8",
+              "options": [
+                "Le vent souffle du sud",
+                "Le vent vient du nord",
+                "Il fait soleil sec",
+                "Il ne pleut pas"
+              ],
+              "question": "« Il pleut uniquement quand le vent souffle du sud aujourd'hui ; l'averse commence. » Déduction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Par élimination binaire, la bille est jaune.",
+              "id": "q9",
+              "options": ["Jaune", "Rouge", "Verte", "Noire"],
+              "question": "« Dans ce sac, seules des billes bleues ou jaunes s'y trouvent. Tom tire une bille qui n'est pas bleue. » Couleur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Paul > Rémi > Yanis place Paul en tête.",
+              "id": "q10",
+              "options": ["Paul", "Rémi", "Yanis", "Égalité parfaite"],
+              "question": "« Paul court plus vite que Rémi ; Yanis est moins rapide que Rémi. » Qui termine premier ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Indices logiques"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'inférence croise indices textuels et logique contextuelle.",
+              "id": "q1",
+              "options": [
+                "S'appuyer sur des indices précis du texte",
+                "Relier ces indices au contexte et au sens logique",
+                "Inventer un élément contredit par le paragraphe",
+                "Lire uniquement le dernier mot de la page"
+              ],
+              "question": "[Bilan d'inférence] Quelles propositions traduisent une bonne démarche d'inférence ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'inférence comble les non-dits à l'aide d'indices vérifiables.",
+              "id": "q2",
+              "options": [
+                "Relier des indices du texte à ses connaissances pour comprendre l'implicite",
+                "Inventer une suite sans lire",
+                "Copier chaque ligne mot à mot",
+                "Chercher uniquement les majuscules"
+              ],
+              "question": "Inférer en lecture, c'est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Toute hypothèse doit s'appuyer sur des preuves textuelles.",
+              "id": "q3",
+              "options": [
+                "Citer un ou plusieurs indices précis du texte",
+                "Dire « je le devine au hasard »",
+                "Changer le nom du personnage",
+                "Compter les virgules"
+              ],
+              "question": "Pour justifier une inférence en devoir, il faut toujours…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Valises + passeport convergent vers un voyage.",
+              "id": "q4",
+              "options": [
+                "Un départ en voyage (probable hors frontières) est imminent",
+                "Un déménagement de meubles lourds",
+                "Une visite médicale de routine",
+                "Une séance de cinéma"
+              ],
+              "question": "« Les valises attendent près du paillasson ; le passeport dépasse du sac à dos. » Conclusion solide ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Terre sèche fissurée et tige molle indiquent le manque d'eau.",
+              "id": "q5",
+              "options": [
+                "Elle manque d'eau et a besoin d'arrosage",
+                "Elle a reçu trop de pluie",
+                "Elle est en plastique",
+                "Il gèle à -10 °C"
+              ],
+              "question": "« La plante penche flétrie dans sa terre fissurée après quinze jours de soleil. » Que faut-il déduire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le « montrer sans nommer » révèle les émotions.",
+              "id": "q6",
+              "options": [
+                "Les gestes, postures et réactions physiques du personnage",
+                "Uniquement le numéro de page",
+                "Le nom de l'éditeur",
+                "La couleur de la couverture"
+              ],
+              "question": "Un indice implicite de sentiment passe souvent par…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Confronter l'hypothèse au contexte lève l'ambiguïté.",
+              "id": "q7",
+              "options": [
+                "Chercher d'autres indices dans la suite du paragraphe",
+                "Fermer le livre",
+                "Choisir celle qui contredit le texte",
+                "Ignorer la question"
+              ],
+              "question": "Si deux interprétations sont possibles, quelle démarche adopter ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Larme + photo d'enfance renvoient à une émotion affective forte.",
+              "id": "q8",
+              "options": [
+                "La nostalgie ou une vive émotion après un appel marquant",
+                "Un fou rire incontrôlable",
+                "L'envie de dormir immédiatement",
+                "Une indifférence froide"
+              ],
+              "question": "« À peine le téléphone posé, elle essuya une larme et serra la photo d'enfance. » Émotion probable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Chaleur, soleil et parasols évoquent un été en plein air.",
+              "id": "q9",
+              "options": [
+                "Une belle journée estivale en terrasse ou place publique",
+                "Une nuit polaire",
+                "Un matin pluvieux d'automne",
+                "Un tunnel autoroutier"
+              ],
+              "question": "« Aucun nuage, 31 °C à l'ombre, les parasols fleurissent sur la place. » Moment et lieu probable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'implicite rend la lecture vivante et participative.",
+              "id": "q10",
+              "options": [
+                "Pour impliquer activement le lecteur et créer du suspense ou de la finesse",
+                "Par erreur d'impression uniquement",
+                "Pour rendre la langue illisible",
+                "Parce que le dictionnaire l'interdit"
+              ],
+              "question": "Pourquoi un auteur laisse-t-il parfois des éléments implicites ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inférer : Bilan d'inférence"
+        }
+      ],
+      "title": "Inférer"
     }
-  ]
+  ],
+  "year": "4e"
 }

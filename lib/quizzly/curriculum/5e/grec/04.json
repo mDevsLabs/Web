@@ -1,2398 +1,2439 @@
 {
+  "flashcards": [
+    {
+      "answer": "ἡ (hē) / γυνή (gunē)",
+      "hint": "ἡ (hē) est l'article féminin et γυνή (gunē) est un nom féminin.",
+      "id": "5e-grec-04-fc-1",
+      "question": "Quels mots sont au féminin ?"
+    },
+    {
+      "answer": "ὁ (ho) / τό (to)",
+      "hint": "ὁ (ho) et τό (to) sont des articles au nominatif singulier.",
+      "id": "5e-grec-04-fc-2",
+      "question": "Quels sont des articles nominatif singulier ?"
+    },
+    {
+      "answer": "ὁ (ho) / νόμος (nomos)",
+      "hint": "ὁ (ho) est l'article masculin et νόμος (nomos) est un nom masculin.",
+      "id": "5e-grec-04-fc-3",
+      "question": "Quels mots sont masculins ?"
+    },
+    {
+      "answer": "παιδίον (paidion) / ἔργον (ergon)",
+      "hint": "παιδίον (paidion) et ἔργον (ergon) sont des noms neutres.",
+      "id": "5e-grec-04-fc-4",
+      "question": "Quels sont des noms neutres ?"
+    }
+  ],
   "id": "5e-grec-04",
-  "year": "5e",
-  "subject": "grec",
-  "title": "La grammaire du grec ancien",
   "order": 4,
+  "subject": "grec",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Accords et articles » et « Phrases simples »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Accords et articles",
+      "Unité 2 — Phrases simples",
+      "ἡ (hē) est l'article féminin et γυνή (gunē) est un nom féminin.",
+      "ὁ (ho) et τό (to) sont des articles au nominatif singulier.",
+      "ὁ (ho) est l'article masculin et νόμος (nomos) est un nom masculin."
+    ],
+    "summary": "Synthèse de Grec (5e) sur « La grammaire du grec ancien » : Accords et articles et Phrases simples.",
+    "title": "La grammaire du grec ancien"
+  },
+  "title": "La grammaire du grec ancien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Accords et articles",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont au féminin ?",
+              "correctAnswers": [0, 1],
               "explanation": "ἡ (hē) est l'article féminin et γυνή (gunē) est un nom féminin.",
+              "id": "q1",
               "options": [
                 "ἡ (hē)",
                 "γυνή (gunē)",
                 "ὁ (ho)",
                 "ἄνθρωπος (anthrōpos)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont au féminin ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Article masculin nominatif singulier ?",
+              "correctAnswers": [0],
               "explanation": "ὁ (ho) est l'article masculin au nominatif singulier.",
+              "id": "q2",
               "options": ["ὁ (ho)", "ἡ (hē)", "τό (to)", "τόν (ton)"],
-              "correctAnswers": [0]
+              "question": "Article masculin nominatif singulier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quel article avec τὸ παιδίον (to paidion) ?",
+              "correctAnswers": [0],
               "explanation": "παιδίον (paidion) est neutre : τό (to) au nominatif.",
+              "id": "q3",
               "options": ["τό (to)", "ὁ (ho)", "ἡ (hē)", "τήν (tēn)"],
-              "correctAnswers": [0]
+              "question": "Quel article avec τὸ παιδίον (to paidion) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Nominatif singulier de « homme » ?",
+              "correctAnswers": [0],
               "explanation": "Sujet : ἄνθρωπος (anthrōpos).",
+              "id": "q4",
               "options": [
                 "ἄνθρωπος (anthrōpos)",
                 "ἄνθρωπον (anthrōpon)",
                 "τοῦ (tou)",
                 "εἰμί (eimi)"
               ],
-              "correctAnswers": [0]
+              "question": "Nominatif singulier de « homme » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Accusatif singulier de ἄνθρωπος (anthrōpos) ?",
+              "correctAnswers": [0],
               "explanation": "Accusatif en -ον (on) : ἄνθρωπον (anthrōpon).",
+              "id": "q5",
               "options": [
                 "ἄνθρωπον (anthrōpon)",
                 "ἄνθρωπος (anthrōpos)",
                 "ὁ (ho)",
                 "ἡ (hē)"
               ],
-              "correctAnswers": [0]
+              "question": "Accusatif singulier de ἄνθρωπος (anthrōpos) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Lequel est un article ?",
+              "correctAnswers": [0],
               "explanation": "τό (to) est l'article neutre nominatif singulier.",
+              "id": "q6",
               "options": [
                 "τό (to)",
                 "λόγος (logos)",
                 "θάλασσα (thalassa)",
                 "νόμος (nomos)"
               ],
-              "correctAnswers": [0]
+              "question": "Lequel est un article ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ὁ λόγος (ho logos) : λόγος (logos) est…",
+              "correctAnswers": [0],
               "explanation": "ὁ (ho) marque le masculin.",
+              "id": "q7",
               "options": ["masculin", "féminin", "neutre", "verbe"],
-              "correctAnswers": [0]
+              "question": "ὁ λόγος (ho logos) : λόγος (logos) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ἡ θάλασσα (hē thalassa) : θάλασσα (thalassa) est…",
+              "correctAnswers": [0],
               "explanation": "ἡ (hē) indique le féminin.",
+              "id": "q8",
               "options": ["féminin", "masculin", "neutre", "accusatif"],
-              "correctAnswers": [0]
+              "question": "ἡ θάλασσα (hē thalassa) : θάλασσα (thalassa) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le nominatif sert surtout de…",
+              "correctAnswers": [0],
               "explanation": "Cas du sujet en phrase simple.",
+              "id": "q9",
               "options": [
                 "sujet",
                 "objet direct",
                 "complément d'agent",
                 "interjection"
               ],
-              "correctAnswers": [0]
+              "question": "Le nominatif sert surtout de…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sujet masculin correct ?",
+              "correctAnswers": [0],
               "explanation": "ὁ (ho) + nominatif : ὁ ἄνθρωπος (ho anthrōpos).",
+              "id": "q10",
               "options": [
                 "ὁ ἄνθρωπος (ho anthrōpos)",
                 "τὸν ἄνθρωπον (ton anthrōpon)",
                 "ἡ ἄνθρωπος (hē anthrōpos)",
                 "τό ἄνθρωπος (to anthrōpos)"
               ],
-              "correctAnswers": [0]
+              "question": "Sujet masculin correct ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels sont des articles nominatif singulier ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁ (ho) et τό (to) sont des articles au nominatif singulier.",
+              "id": "q1",
               "options": [
                 "ὁ (ho)",
                 "τό (to)",
                 "ἄνθρωπος (anthrōpos)",
                 "τοῦ (tou)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels sont des articles nominatif singulier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Article pour ἡ νύξ (hē nux) ?",
+              "correctAnswers": [0],
               "explanation": "νύξ (nux) est féminin : ἡ (hē).",
+              "id": "q2",
               "options": ["ἡ (hē)", "ὁ (ho)", "τό (to)", "τόν (ton)"],
-              "correctAnswers": [0]
+              "question": "Article pour ἡ νύξ (hē nux) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le genre se voit surtout avec…",
+              "correctAnswers": [0],
               "explanation": "L'article qui accompagne le nom indique le genre.",
+              "id": "q3",
               "options": [
                 "l'article du nom",
                 "le nombre de lettres",
                 "l'alphabet",
                 "la ponctuation"
               ],
-              "correctAnswers": [0]
+              "question": "Le genre se voit surtout avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Objet direct « l'homme » : forme du nom ?",
+              "correctAnswers": [0],
               "explanation": "Accusatif ἄνθρωπον (anthrōpon).",
+              "id": "q4",
               "options": [
                 "ἄνθρωπον (anthrōpon)",
                 "ἄνθρωπος (anthrōpos)",
                 "ὁ (ho)",
                 "ἐστί (esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Objet direct « l'homme » : forme du nom ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Bon accord nominatif ?",
+              "correctAnswers": [0],
               "explanation": "οἶκος (oikos) masculin : ὁ οἶκος (ho oikos).",
+              "id": "q5",
               "options": [
                 "ὁ οἶκος (ho oikos)",
                 "ἡ οἶκος (hē oikos)",
                 "τό οἶκος (to oikos)",
                 "ὁ οἶκον (ho oikon)"
               ],
-              "correctAnswers": [0]
+              "question": "Bon accord nominatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "τὸ ἔργον (to ergon) : genre de ἔργον (ergon) ?",
+              "correctAnswers": [0],
               "explanation": "τό (to) = neutre.",
+              "id": "q6",
               "options": ["neutre", "masculin", "féminin", "pluriel"],
-              "correctAnswers": [0]
+              "question": "τὸ ἔργον (to ergon) : genre de ἔργον (ergon) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lequel n'est pas un article ?",
+              "correctAnswers": [0],
               "explanation": "ψυχή (psuchē) est un nom.",
+              "id": "q7",
               "options": ["ψυχή (psuchē)", "ὁ (ho)", "ἡ (hē)", "τό (to)"],
-              "correctAnswers": [0]
+              "question": "Lequel n'est pas un article ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Rôle principal de l'accusatif en 5e ?",
+              "correctAnswers": [0],
               "explanation": "Complément d'objet direct.",
+              "id": "q8",
               "options": ["objet direct", "sujet", "vocative", "génitif"],
-              "correctAnswers": [0]
+              "question": "Rôle principal de l'accusatif en 5e ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ὁ θεός (ho theos) et ἡ θεά (hē thea) : …",
+              "correctAnswers": [0],
               "explanation": "Masculin et féminin distincts.",
+              "id": "q9",
               "options": [
                 "masculin et féminin",
                 "deux neutres",
                 "deux articles seuls",
                 "accusatifs"
               ],
-              "correctAnswers": [0]
+              "question": "ὁ θεός (ho theos) et ἡ θεά (hē thea) : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "τὸ δῶρον (to dōron) : cas de τό (to) ici ?",
+              "correctAnswers": [0],
               "explanation": "Nominatif singulier neutre.",
+              "id": "q10",
               "options": [
                 "nominatif singulier",
                 "génitif",
                 "datif",
                 "accusatif pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "τὸ δῶρον (to dōron) : cas de τό (to) ici ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont masculins ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁ (ho) est l'article masculin et νόμος (nomos) est un nom masculin.",
+              "id": "q1",
               "options": [
                 "ὁ (ho)",
                 "νόμος (nomos)",
                 "ἡ (hē)",
                 "τὸ παιδίον (to paidion)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont masculins ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Article féminin nominatif ?",
+              "correctAnswers": [0],
               "explanation": "ἡ (hē) est l'article féminin singulier.",
+              "id": "q2",
               "options": ["ἡ (hē)", "ὁ (ho)", "τό (to)", "τόν (ton)"],
-              "correctAnswers": [0]
+              "question": "Article féminin nominatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἡ ὁδός (hē hodos) : ὁδός (hodos) est…",
+              "correctAnswers": [0],
               "explanation": "ἡ (hē) marque le féminin.",
+              "id": "q3",
               "options": ["féminin", "masculin", "neutre", "verbe"],
-              "correctAnswers": [0]
+              "question": "ἡ ὁδός (hē hodos) : ὁδός (hodos) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Forme sujet pour « homme » ?",
+              "correctAnswers": [0],
               "explanation": "Nominatif ἄνθρωπος (anthrōpos).",
+              "id": "q4",
               "options": [
                 "ἄνθρωπος (anthrōpos)",
                 "ἄνθρωπον (anthrōpon)",
                 "τό (to)",
                 "εἰμί (eimi)"
               ],
-              "correctAnswers": [0]
+              "question": "Forme sujet pour « homme » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "τὸν ἄνθρωπον (ton anthrōpon) : cas du nom ?",
+              "correctAnswers": [0],
               "explanation": "Terminaison -ον (on) ici en accusatif avec article τόν (ton).",
+              "id": "q5",
               "options": ["accusatif", "nominatif", "génitif", "vocative"],
-              "correctAnswers": [0]
+              "question": "τὸν ἄνθρωπον (ton anthrōpon) : cas du nom ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Accord correct pour « la mer » ?",
+              "correctAnswers": [0],
               "explanation": "θάλασσα (thalassa) féminin : ἡ θάλασσα (hē thalassa).",
+              "id": "q6",
               "options": [
                 "ἡ θάλασσα (hē thalassa)",
                 "ὁ θάλασσα (ho thalassa)",
                 "τό θάλασσα (to thalassa)",
                 "ἡ θάλασσαν (hē thalassan)"
               ],
-              "correctAnswers": [0]
+              "question": "Accord correct pour « la mer » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Les trois articles nominatif singulier sont…",
+              "correctAnswers": [0],
               "explanation": "ὁ (ho), ἡ (hē), τό (to) couvrent les trois genres.",
+              "id": "q7",
               "options": [
                 "ὁ, ἡ, τό (ho, hē, to)",
                 "τόν, τήν, τό (ton, tēn, to)",
                 "τοῦ, τῆς, τοῦ (tou, tēs, tou)",
                 "εἰμί, ἐστί, εἰσί (eimi, esti, eisi)"
               ],
-              "correctAnswers": [0]
+              "question": "Les trois articles nominatif singulier sont…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un nom neutre typique en -ον (on) ?",
+              "correctAnswers": [0],
               "explanation": "δῶρον (dōron) « cadeau » est neutre.",
+              "id": "q8",
               "options": [
                 "δῶρον (dōron)",
                 "ἄνθρωπος (anthrōpos)",
                 "γυνή (gunē)",
                 "ὁδός (hodos)"
               ],
-              "correctAnswers": [0]
+              "question": "Un nom neutre typique en -ον (on) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mauvais accord : lequel ?",
+              "correctAnswers": [0],
               "explanation": "βίβλος (biblos) est féminin, pas ὁ (ho).",
+              "id": "q9",
               "options": [
                 "ὁ βίβλος (ho biblos)",
                 "ἡ βίβλος (hē biblos)",
                 "ἡ γυνή (hē gunē)",
                 "τὸ παιδίον (to paidion)"
               ],
-              "correctAnswers": [0]
+              "question": "Mauvais accord : lequel ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L'article grec correspond souvent au français…",
+              "correctAnswers": [0],
               "explanation": "ὁ/ἡ/τό (ho/hē/to) se rendent par « le / la » selon le contexte.",
+              "id": "q10",
               "options": [
                 "le ou la (défini)",
                 "un ou une seulement",
                 "de / du seulement",
                 "sans équivalent"
               ],
-              "correctAnswers": [0]
+              "question": "L'article grec correspond souvent au français…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels sont des noms neutres ?",
+              "correctAnswers": [0, 1],
               "explanation": "παιδίον (paidion) et ἔργον (ergon) sont des noms neutres.",
+              "id": "q1",
               "options": [
                 "παιδίον (paidion)",
                 "ἔργον (ergon)",
                 "λόγος (logos)",
                 "γυνή (gunē)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels sont des noms neutres ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Quel article avec ὁ ἀνήρ (ho anēr) ?",
+              "correctAnswers": [0],
               "explanation": "ἀνήρ (anēr) masculin : ὁ (ho).",
+              "id": "q2",
               "options": ["ὁ (ho)", "ἡ (hē)", "τό (to)", "ἡ (hē) toujours"],
-              "correctAnswers": [0]
+              "question": "Quel article avec ὁ ἀνήρ (ho anēr) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Différence ἄνθρωπος / ἄνθρωπον ?",
+              "correctAnswers": [0],
               "explanation": "Nominatif sujet, accusatif objet direct.",
+              "id": "q3",
               "options": [
                 "sujet / objet direct",
                 "pluriel / singulier",
                 "féminin / masculin",
                 "présent / passé"
               ],
-              "correctAnswers": [0]
+              "question": "Différence ἄνθρωπος / ἄνθρωπον ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "τὸ ζῷον (to zōion) : genre ?",
+              "correctAnswers": [0],
               "explanation": "τό (to) annonce un neutre.",
+              "id": "q4",
               "options": ["neutre", "masculin", "féminin", "article seul"],
-              "correctAnswers": [0]
+              "question": "τὸ ζῷον (to zōion) : genre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Lequel est à l'accusatif ?",
+              "correctAnswers": [0],
               "explanation": "ἄνθρωπον (anthrōpon) termine en -ον (on) accusatif.",
+              "id": "q5",
               "options": [
                 "ἄνθρωπον (anthrōpon)",
                 "ἄνθρωπος (anthrōpos)",
                 "ὁ (ho)",
                 "ἡ (hē)"
               ],
-              "correctAnswers": [0]
+              "question": "Lequel est à l'accusatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Bon groupe nominatif ?",
+              "correctAnswers": [0],
               "explanation": "χώρα (khōra) féminin : ἡ χώρα (hē khōra).",
+              "id": "q6",
               "options": [
                 "ἡ χώρα (hē khōra)",
                 "ὁ χώρα (ho khōra)",
                 "τό χώρα (to khōra)",
                 "ἡ χώραν (hē khōran)"
               ],
-              "correctAnswers": [0]
+              "question": "Bon groupe nominatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ὁ (ho) ne peut pas introduire…",
+              "correctAnswers": [0],
               "explanation": "τὸ παιδίον (to paidion) exige τό (to), pas ὁ (ho).",
+              "id": "q7",
               "options": [
                 "τὸ παιδίον (to paidion)",
                 "ὁ λόγος (ho logos)",
                 "ὁ νόμος (ho nomos)",
                 "ὁ ἀνήρ (ho anēr)"
               ],
-              "correctAnswers": [0]
+              "question": "ὁ (ho) ne peut pas introduire…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "En 5e, combien de cas du nom on retient surtout ?",
+              "correctAnswers": [0],
               "explanation": "Nominatif et accusatif pour commencer.",
+              "id": "q8",
               "options": [
                 "deux (nominatif et accusatif)",
                 "sept d'emblée",
                 "un seul",
                 "aucun"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, combien de cas du nom on retient surtout ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Transcription de ἡ (hē) ?",
+              "correctAnswers": [0],
               "explanation": "La transcription usuelle est hē.",
+              "id": "q9",
               "options": ["hē", "ho", "to", "ton"],
-              "correctAnswers": [0]
+              "question": "Transcription de ἡ (hē) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Accord article + nom : règle ?",
+              "correctAnswers": [0],
               "explanation": "Même genre et même cas (ici nominatif).",
+              "id": "q10",
               "options": [
                 "même genre et cas",
                 "genre opposé",
                 "sans article jamais",
                 "accusatif pour le sujet"
               ],
-              "correctAnswers": [0]
+              "question": "Accord article + nom : règle ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des articles ?",
+              "correctAnswers": [0, 1],
               "explanation": "ἡ (hē) et τό (to) sont des articles ; ἄνθρωπος (anthrōpos) est un nom.",
+              "id": "q1",
               "options": [
                 "ἡ (hē)",
                 "τό (to)",
                 "ἄνθρωπος (anthrōpos)",
                 "δῶρον (dōron)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont des articles ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Féminin : ἡ … (hē …) avec",
+              "correctAnswers": [0],
               "explanation": "βίβλος (biblos) livre : ἡ βίβλος (hē biblos).",
+              "id": "q2",
               "options": [
                 "βίβλος (biblos)",
                 "λόγος (logos)",
                 "ἔργον (ergon)",
                 "ἄνθρωπος (anthrōpos)"
               ],
-              "correctAnswers": [0]
+              "question": "Féminin : ἡ … (hē …) avec",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Masculin nominatif : ὁ … (ho …) ?",
+              "correctAnswers": [0],
               "explanation": "ἄγγελος (angelos) masculin : ὁ ἄγγελος (ho angelos).",
+              "id": "q3",
               "options": [
                 "ἄγγελος (angelos)",
                 "γυνή (gunē)",
                 "παιδίον (paidion)",
                 "θάλασσα (thalassa)"
               ],
-              "correctAnswers": [0]
+              "question": "Masculin nominatif : ὁ … (ho …) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Accusatif de θάλασσα (thalassa) en 5e ?",
+              "correctAnswers": [0],
               "explanation": "On retient θάλασσαν (thalassan) avec -αν (an) au féminin.",
+              "id": "q4",
               "options": [
                 "θάλασσαν (thalassan)",
                 "θάλασσα (thalassa)",
                 "θαλάσσης (thalassēs)",
                 "ὁ (ho)"
               ],
-              "correctAnswers": [0]
+              "question": "Accusatif de θάλασσα (thalassa) en 5e ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "τό (to) accompagne surtout…",
+              "correctAnswers": [0],
               "explanation": "Les noms neutres au nominatif singulier.",
+              "id": "q5",
               "options": [
                 "noms neutres",
                 "tous les masculins",
                 "tous les féminins",
                 "verbes seuls"
               ],
-              "correctAnswers": [0]
+              "question": "τό (to) accompagne surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le sujet d'une phrase simple est au…",
+              "correctAnswers": [0],
               "explanation": "Cas du sujet : nominatif.",
+              "id": "q6",
               "options": [
                 "nominatif",
                 "accusatif seul",
                 "génitif seul",
                 "infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "Le sujet d'une phrase simple est au…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle forme n'est pas nominatif singulier article ?",
+              "correctAnswers": [0],
               "explanation": "τόν (ton) est masculin accusatif singulier.",
+              "id": "q7",
               "options": ["τόν (ton)", "ὁ (ho)", "ἡ (hē)", "τό (to)"],
-              "correctAnswers": [0]
+              "question": "Quelle forme n'est pas nominatif singulier article ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ὁ πατήρ (ho patēr) : πατήρ (patēr) est…",
+              "correctAnswers": [0],
               "explanation": "ὁ (ho) = masculin.",
+              "id": "q8",
               "options": ["masculin", "féminin", "neutre", "pluriel"],
-              "correctAnswers": [0]
+              "question": "ὁ πατήρ (ho patēr) : πατήρ (patēr) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ἡ μήτηρ (hē mētēr) : μήτηρ (mētēr) est…",
+              "correctAnswers": [0],
               "explanation": "ἡ (hē) = féminin.",
+              "id": "q9",
               "options": ["féminin", "masculin", "neutre", "accusatif"],
-              "correctAnswers": [0]
+              "question": "ἡ μήτηρ (hē mētēr) : μήτηρ (mētēr) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour l'objet « l'homme », le nom est en…",
+              "correctAnswers": [0],
               "explanation": "Accusatif ἄνθρωπον (anthrōpon).",
+              "id": "q10",
               "options": ["accusatif", "nominatif", "vocative", "génitif"],
-              "correctAnswers": [0]
+              "question": "Pour l'objet « l'homme », le nom est en…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels groupes sont corrects au nominatif ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁ νόμος (ho nomos) et ἡ ὁδός (hē hodos) ont article et nom accordés.",
+              "id": "q1",
               "options": [
                 "ὁ νόμος (ho nomos)",
                 "ἡ ὁδός (hē hodos)",
                 "ὁ γυνή (ho gunē)",
                 "τό ἄνθρωπος (to anthrōpos)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels groupes sont corrects au nominatif ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Lettre grecque alpha transcrite ?",
+              "correctAnswers": [0],
               "explanation": "α (a) se transcrit a.",
+              "id": "q2",
               "options": ["a", "b", "g", "d"],
-              "correctAnswers": [0]
+              "question": "Lettre grecque alpha transcrite ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Lettre ω (ō) : transcription ?",
+              "correctAnswers": [0],
               "explanation": "ω (ō) se lit ō.",
+              "id": "q3",
               "options": ["ō", "o court seul", "a", "ē"],
-              "correctAnswers": [0]
+              "question": "Lettre ω (ō) : transcription ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "τὴν θάλασσαν (tēn thalassan) : cas du nom ?",
+              "correctAnswers": [0],
               "explanation": "θάλασσαν (thalassan) est accusatif féminin.",
+              "id": "q4",
               "options": ["accusatif", "nominatif", "génitif", "datif"],
-              "correctAnswers": [0]
+              "question": "τὴν θάλασσαν (tēn thalassan) : cas du nom ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Neutre pluriel nominatif article (aperçu) ?",
+              "correctAnswers": [0],
               "explanation": "τά (ta) est l'article neutre pluriel nominatif.",
+              "id": "q5",
               "options": ["τά (ta)", "οἱ (hoi)", "αἱ (hai)", "ὁ (ho)"],
-              "correctAnswers": [0]
+              "question": "Neutre pluriel nominatif article (aperçu) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "ὁ ἥλιος (ho hēlios) : ἥλιος (hēlios) est…",
+              "correctAnswers": [0],
               "explanation": "ὁ (ho) indique masculin.",
+              "id": "q6",
               "options": ["masculin", "féminin", "neutre", "verbe"],
-              "correctAnswers": [0]
+              "question": "ὁ ἥλιος (ho hēlios) : ἥλιος (hēlios) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ἡ σελήνη (hē selēnē) : σελήνη (selēnē) est…",
+              "correctAnswers": [0],
               "explanation": "ἡ (hē) indique féminin.",
+              "id": "q7",
               "options": ["féminin", "masculin", "neutre", "accusatif"],
-              "correctAnswers": [0]
+              "question": "ἡ σελήνη (hē selēnē) : σελήνη (selēnē) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Accord : τὸ … (to …) avec",
+              "correctAnswers": [0],
               "explanation": "τὸ ὄνομα (to onoma) neutre.",
+              "id": "q8",
               "options": [
                 "ὄνομα (onoma)",
                 "ἄνθρωπος (anthrōpos)",
                 "γυνή (gunē)",
                 "νόμος (nomos)"
               ],
-              "correctAnswers": [0]
+              "question": "Accord : τὸ … (to …) avec",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Sans article, le genre est…",
+              "correctAnswers": [0],
               "explanation": "Plus difficile : l'article aide en lecture.",
+              "id": "q9",
               "options": [
                 "plus difficile à voir",
                 "impossible toujours",
                 "toujours neutre",
                 "toujours masculin"
               ],
-              "correctAnswers": [0]
+              "question": "Sans article, le genre est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "τόν (ton) devant ἄνθρωπον (anthrōpon) marque…",
+              "correctAnswers": [0],
               "explanation": "Article masculin accusatif singulier + nom accusatif.",
+              "id": "q10",
               "options": [
                 "masculin accusatif",
                 "féminin nominatif",
                 "neutre nominatif",
                 "verbe"
               ],
-              "correctAnswers": [0]
+              "question": "τόν (ton) devant ἄνθρωπον (anthrōpon) marque…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles transcriptions sont correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁ (ho) se lit ho et τό (to) se lit to.",
+              "id": "q1",
               "options": [
                 "ho pour ὁ (ho)",
                 "to pour τό (to)",
                 "ha pour ἡ (hē)",
                 "tee pour τό (to)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles transcriptions sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ἡ ἀρετή (hē aretē) : genre ?",
+              "correctAnswers": [0],
               "explanation": "ἡ (hē) = féminin.",
+              "id": "q2",
               "options": ["féminin", "masculin", "neutre", "pluriel"],
-              "correctAnswers": [0]
+              "question": "ἡ ἀρετή (hē aretē) : genre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ὁ στρατηγός (ho stratēgos) : genre ?",
+              "correctAnswers": [0],
               "explanation": "ὁ (ho) = masculin.",
+              "id": "q3",
               "options": ["masculin", "féminin", "neutre", "accusatif"],
-              "correctAnswers": [0]
+              "question": "ὁ στρατηγός (ho stratēgos) : genre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Même racine, cas sujet homme ?",
+              "correctAnswers": [0],
               "explanation": "Nominatif ἄνθρωπος (anthrōpos).",
+              "id": "q4",
               "options": [
                 "ἄνθρωπος (anthrōpos)",
                 "ἄνθρωπον (anthrōpon)",
                 "ἀνθρώπων (anthrōpōn)",
                 "ἀνθρώποις (anthrōpois)"
               ],
-              "correctAnswers": [0]
+              "question": "Même racine, cas sujet homme ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "τὸ τέκνον (to teknon) : τέκνον (teknon) est…",
+              "correctAnswers": [0],
               "explanation": "Neutre en -ον (on).",
+              "id": "q5",
               "options": ["neutre", "masculin", "féminin", "verbe"],
-              "correctAnswers": [0]
+              "question": "τὸ τέκνον (to teknon) : τέκνον (teknon) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur d'accord ?",
+              "correctAnswers": [0],
               "explanation": "ἡ (hē) ne va pas avec λόγος (logos) masculin.",
+              "id": "q6",
               "options": [
                 "ἡ λόγος (hē logos)",
                 "ὁ λόγος (ho logos)",
                 "τὸ ἔργον (to ergon)",
                 "ἡ βίβλος (hē biblos)"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur d'accord ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "L'accusatif répond à quelle question en français ?",
+              "correctAnswers": [0],
               "explanation": "« Qui ? » sujet ; « qui/que ? » objet → accusatif.",
+              "id": "q7",
               "options": [
                 "que voit-on ? (objet)",
                 "qui est sujet ?",
                 "de qui ?",
                 "où ?"
               ],
-              "correctAnswers": [0]
+              "question": "L'accusatif répond à quelle question en français ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "τὰ δῶρα (ta dōra) : τά (ta) est…",
+              "correctAnswers": [0],
               "explanation": "Article neutre pluriel nominatif/accusatif.",
+              "id": "q8",
               "options": [
                 "article neutre pluriel",
                 "masculin singulier",
                 "féminin singulier",
                 "verbe"
               ],
-              "correctAnswers": [0]
+              "question": "τὰ δῶρα (ta dōra) : τά (ta) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ὁ (ho) et ἡ (hē) diffèrent par…",
+              "correctAnswers": [0],
               "explanation": "Genre masculin vs féminin.",
+              "id": "q9",
               "options": [
                 "le genre",
                 "le nombre seulement",
                 "le temps verbal",
                 "la ponctuation"
               ],
-              "correctAnswers": [0]
+              "question": "ὁ (ho) et ἡ (hē) diffèrent par…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase : sujet « l'enfant » neutre ?",
+              "correctAnswers": [0],
               "explanation": "τὸ παιδίον (to paidion) nominatif.",
+              "id": "q10",
               "options": [
                 "τὸ παιδίον (to paidion)",
                 "τὸν παιδίον (ton paidion)",
                 "ὁ παιδίον (ho paidion)",
                 "ἡ παιδίον (hē paidion)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : sujet « l'enfant » neutre ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels noms sont féminins ?",
+              "correctAnswers": [0, 1],
               "explanation": "χώρα (khōra) et ψυχή (psuchē) sont féminins.",
+              "id": "q1",
               "options": [
                 "χώρα (khōra)",
                 "ψυχή (psuchē)",
                 "οἶκος (oikos)",
                 "παιδίον (paidion)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels noms sont féminins ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Article neutre singulier ?",
+              "correctAnswers": [0],
               "explanation": "τό (to).",
+              "id": "q2",
               "options": ["τό (to)", "ὁ (ho)", "ἡ (hē)", "τόν (ton)"],
-              "correctAnswers": [0]
+              "question": "Article neutre singulier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ὁ φίλος (ho philos) : φίλος (philos) signifie",
+              "correctAnswers": [0],
               "explanation": "« ami » ; masculin.",
+              "id": "q3",
               "options": ["ami", "mer", "loi", "cadeau"],
-              "correctAnswers": [0]
+              "question": "ὁ φίλος (ho philos) : φίλος (philos) signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Accusatif masc. « ami » : φίλον (philon) ou φίλον ?",
+              "correctAnswers": [0],
               "explanation": "φίλον (philon) accusatif de φίλος (philos) en thème en -ος.",
+              "id": "q4",
               "options": [
                 "φίλον (philon)",
                 "φίλος (philos)",
                 "φίλοι (philoi)",
                 "φίλῳ (philōi)"
               ],
-              "correctAnswers": [0]
+              "question": "Accusatif masc. « ami » : φίλον (philon) ou φίλον ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "τὸ ἄστυ (to astu) : genre ?",
+              "correctAnswers": [0],
               "explanation": "τό (to) = neutre (ville).",
+              "id": "q5",
               "options": ["neutre", "masculin", "féminin", "verbe"],
-              "correctAnswers": [0]
+              "question": "τὸ ἄστυ (to astu) : genre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Bon nominatif féminin ?",
+              "correctAnswers": [0],
               "explanation": "ἡ τέχνη (hē technē) art/craft féminin.",
+              "id": "q6",
               "options": [
                 "ἡ τέχνη (hē technē)",
                 "ὁ τέχνη (ho technē)",
                 "τό τέχνη (to technē)",
                 "ἡ τέχνην (hē technēn) au nom."
               ],
-              "correctAnswers": [0]
+              "question": "Bon nominatif féminin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le grec écrit de…",
+              "correctAnswers": [0],
               "explanation": "De gauche à droite comme le français.",
+              "id": "q7",
               "options": [
                 "gauche à droite",
                 "droite à gauche",
                 "haut en bas seulement",
                 "sans ordre"
               ],
-              "correctAnswers": [0]
+              "question": "Le grec écrit de…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Spiritus asper sur ὁ (ho) : effet ?",
+              "correctAnswers": [0],
               "explanation": "Indique le souffle h sur la transcription ho.",
+              "id": "q8",
               "options": [
                 "h aspiré dans ho",
                 "silence total",
                 "voyelle longue seule",
                 "accent grave seul"
               ],
-              "correctAnswers": [0]
+              "question": "Spiritus asper sur ὁ (ho) : effet ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mauvais genre article ?",
+              "correctAnswers": [0],
               "explanation": "γυνή (gunē) exige ἡ (hē).",
+              "id": "q9",
               "options": [
                 "ὁ γυνή (ho gunē)",
                 "ἡ γυνή (hē gunē)",
                 "τὸ παιδίον (to paidion)",
                 "ὁ νόμος (ho nomos)"
               ],
-              "correctAnswers": [0]
+              "question": "Mauvais genre article ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Nominatif et accusatif neutre singulier souvent…",
+              "correctAnswers": [0],
               "explanation": "Même forme au neutre singulier pour nom et article τό (to).",
+              "id": "q10",
               "options": [
                 "identiques en forme",
                 "toujours différents",
                 "absents",
                 "verbes"
               ],
-              "correctAnswers": [0]
+              "question": "Nominatif et accusatif neutre singulier souvent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels sont masculins nominatif ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁ σοφός (ho sophos) sage et ὁ ποιητής (ho poiētēs) poète.",
+              "id": "q1",
               "options": [
                 "ὁ σοφός (ho sophos)",
                 "ὁ ποιητής (ho poiētēs)",
                 "ἡ ποιητής (hē poiētēs)",
                 "τὸ σοφός (to sophos)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels sont masculins nominatif ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Accusatif ἄνθρωπον (anthrōpon) avec article ?",
+              "correctAnswers": [0],
               "explanation": "τὸν ἄνθρωπον (ton anthrōpon).",
+              "id": "q2",
               "options": [
                 "τὸν ἄνθρωπον (ton anthrōpon)",
                 "ὁ ἄνθρωπος (ho anthrōpos)",
                 "τὸ ἄνθρωπον (to anthrōpon)",
                 "ἡ ἄνθρωπον (hē anthrōpon)"
               ],
-              "correctAnswers": [0]
+              "question": "Accusatif ἄνθρωπον (anthrōpon) avec article ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἡ νίκη (hē nikē) : νίκη (nikē) signifie",
+              "correctAnswers": [0],
               "explanation": "Victoire ; féminin.",
+              "id": "q3",
               "options": ["victoire", "défaite", "guerre", "loi"],
-              "correctAnswers": [0]
+              "question": "ἡ νίκη (hē nikē) : νίκη (nikē) signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "τὸ ὕδωρ (to hudōr) : genre ?",
+              "correctAnswers": [0],
               "explanation": "Eau ; neutre (forme atypique).",
+              "id": "q4",
               "options": ["neutre", "masculin", "féminin", "verbe"],
-              "correctAnswers": [0]
+              "question": "τὸ ὕδωρ (to hudōr) : genre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "L'article défini grec…",
+              "correctAnswers": [0],
               "explanation": "Il précise un nom déjà identifié.",
+              "id": "q5",
               "options": [
                 "détermine un nom précis",
                 "remplace toujours un verbe",
                 "marque le passé",
                 "indique le pluriel seul"
               ],
-              "correctAnswers": [0]
+              "question": "L'article défini grec…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Forme sujet : ἡ … (hē …) ?",
+              "correctAnswers": [0],
               "explanation": "ἡ ἀλήθεια (hē alētheia) vérité.",
+              "id": "q6",
               "options": [
                 "ἀλήθεια (alētheia)",
                 "ἀλήθειαν (alētheian)",
                 "ἀληθής (alēthēs)",
                 "ἀληθῶς (alēthōs)"
               ],
-              "correctAnswers": [0]
+              "question": "Forme sujet : ἡ … (hē …) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "τό (to) vs τόν (ton) : différence ?",
+              "correctAnswers": [0],
               "explanation": "τό nominatif neutre ; τόν accusatif masculin.",
+              "id": "q7",
               "options": [
                 "cas différent (nom. neutre / acc. masc.)",
                 "même forme toujours",
                 "féminin vs masculin",
                 "présent vs passé"
               ],
-              "correctAnswers": [0]
+              "question": "τό (to) vs τόν (ton) : différence ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Accord : ὁ … (ho …) avec",
+              "correctAnswers": [0],
               "explanation": "δοῦλος (doulos) esclave masculin.",
+              "id": "q8",
               "options": [
                 "δοῦλος (doulos)",
                 "δούλη (doulē)",
                 "δῶρον (dōron)",
                 "θάλασσα (thalassa)"
               ],
-              "correctAnswers": [0]
+              "question": "Accord : ὁ … (ho …) avec",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le nominatif répond à…",
+              "correctAnswers": [0],
               "explanation": "Question « qui est-ce qui… ? » pour le sujet.",
+              "id": "q9",
               "options": [
                 "qui fait l'action (sujet)",
                 "que voit-on",
                 "de qui",
                 "avec qui"
               ],
-              "correctAnswers": [0]
+              "question": "Le nominatif répond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "τὸ μέτρον (to metron) : genre ?",
+              "correctAnswers": [0],
               "explanation": "Mesure ; neutre.",
+              "id": "q10",
               "options": [
                 "neutre",
                 "masculin",
                 "féminin",
                 "pluriel obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "τὸ μέτρον (to metron) : genre ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels articles sont au singulier ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁ (ho) et ἡ (hē) sont singuliers ; οἱ (hoi) est pluriel.",
+              "id": "q1",
               "options": ["ὁ (ho)", "ἡ (hē)", "οἱ (hoi)", "ταῖς (tais)"],
-              "correctAnswers": [0, 1]
+              "question": "Quels articles sont au singulier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : trois genres grecs ?",
+              "correctAnswers": [0],
               "explanation": "Masculin, féminin, neutre.",
+              "id": "q2",
               "options": [
                 "masculin, féminin, neutre",
                 "singulier, duel, pluriel seulement",
                 "actif, passif seulement",
                 "présent, passé seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : trois genres grecs ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : nominatif de ἄνθρωπος (anthrōpos) ?",
+              "correctAnswers": [0],
               "explanation": "ἄνθρωπος (anthrōpos).",
+              "id": "q3",
               "options": [
                 "ἄνθρωπος (anthrōpos)",
                 "ἄνθρωπον (anthrōpon)",
                 "ἄνθρωποι (anthrōpoi)",
                 "ἀνθρώπῳ (anthrōpōi)"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : nominatif de ἄνθρωπος (anthrōpos) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Révision : accusatif de ἄνθρωπος (anthrōpos) ?",
+              "correctAnswers": [0],
               "explanation": "ἄνθρωπον (anthrōpon).",
+              "id": "q4",
               "options": [
                 "ἄνθρωπον (anthrōpon)",
                 "ἄνθρωπος (anthrōpos)",
                 "ὁ (ho)",
                 "τό (to)"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : accusatif de ἄνθρωπος (anthrōpos) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Révision : article avec οἶκος (oikos) ?",
+              "correctAnswers": [0],
               "explanation": "ὁ οἶκος (ho oikos).",
+              "id": "q5",
               "options": ["ὁ (ho)", "ἡ (hē)", "τό (to)", "τήν (tēn)"],
-              "correctAnswers": [0]
+              "question": "Révision : article avec οἶκος (oikos) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Révision : article avec χώρα (khōra) ?",
+              "correctAnswers": [0],
               "explanation": "ἡ χώρα (hē khōra).",
+              "id": "q6",
               "options": ["ἡ (hē)", "ὁ (ho)", "τό (to)", "τόν (ton)"],
-              "correctAnswers": [0]
+              "question": "Révision : article avec χώρα (khōra) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Révision : article avec δῶρον (dōron) ?",
+              "correctAnswers": [0],
               "explanation": "τὸ δῶρον (to dōron).",
+              "id": "q7",
               "options": ["τό (to)", "ὁ (ho)", "ἡ (hē)", "οἱ (hoi)"],
-              "correctAnswers": [0]
+              "question": "Révision : article avec δῶρον (dōron) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Révision : mauvais accord ?",
+              "correctAnswers": [0],
               "explanation": "τό (to) + masculin ἄνθρωπος (anthrōpos) est incorrect.",
+              "id": "q8",
               "options": [
                 "τὸ ἄνθρωπος (to anthrōpos)",
                 "ὁ ἄνθρωπος (ho anthrōpos)",
                 "ἡ γυνή (hē gunē)",
                 "τὸ παιδίον (to paidion)"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : mauvais accord ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Révision : rôle de l'accusatif ?",
+              "correctAnswers": [0],
               "explanation": "Complément d'objet direct.",
+              "id": "q9",
               "options": ["objet direct", "sujet", "appellation", "lieu"],
-              "correctAnswers": [0]
+              "question": "Révision : rôle de l'accusatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Révision : rôle du nominatif ?",
+              "correctAnswers": [0],
               "explanation": "Sujet de la phrase.",
+              "id": "q10",
               "options": ["sujet", "objet direct", "génitif", "interjection"],
-              "correctAnswers": [0]
+              "question": "Révision : rôle du nominatif ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Accords et articles"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Phrases simples",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des formes de « être » ?",
+              "correctAnswers": [0, 1],
               "explanation": "εἰμί (eimi) et ἐστί (esti) appartiennent au verbe εἰμί (eimi).",
+              "id": "q1",
               "options": [
                 "εἰμί (eimi)",
                 "ἐστί (esti)",
                 "ἄνθρωπος (anthrōpos)",
                 "ὁ (ho)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont des formes de « être » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "εἰμί (eimi) signifie…",
+              "correctAnswers": [0],
               "explanation": "Première personne du singulier : je suis.",
+              "id": "q2",
               "options": ["je suis", "tu es", "il est", "nous sommes"],
-              "correctAnswers": [0]
+              "question": "εἰμί (eimi) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἐστί (esti) signifie…",
+              "correctAnswers": [0],
               "explanation": "Troisième personne singulier : il/elle est.",
+              "id": "q3",
               "options": ["il ou elle est", "je suis", "vous êtes", "ils sont"],
-              "correctAnswers": [0]
+              "question": "ἐστί (esti) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ὁ ἄνθρωπος ἐστί (ho anthrōpos esti) : traduction ?",
+              "correctAnswers": [0],
               "explanation": "Sujet + verbe : « c'est un homme » / « l'homme est ».",
+              "id": "q4",
               "options": [
                 "l'homme est",
                 "l'homme voit",
                 "l'homme est vu (objet)",
                 "l'homme n'est pas"
               ],
-              "correctAnswers": [0]
+              "question": "ὁ ἄνθρωπος ἐστί (ho anthrōpos esti) : traduction ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dans une phrase copule, le sujet est au…",
+              "correctAnswers": [0],
               "explanation": "Sujet au nominatif avec ἐστί (esti).",
+              "id": "q5",
               "options": [
                 "nominatif",
                 "accusatif seul",
                 "génitif",
                 "infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "Dans une phrase copule, le sujet est au…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "εἰμὶ ἄνθρωπος (eimi anthrōpos) sans article : sens ?",
+              "correctAnswers": [0],
               "explanation": "« Je suis homme » (prédicat sans article en grec simple).",
+              "id": "q6",
               "options": [
                 "je suis un homme",
                 "je vois l'homme",
                 "l'homme est",
                 "tu es"
               ],
-              "correctAnswers": [0]
+              "question": "εἰμὶ ἄνθρωπος (eimi anthrōpos) sans article : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le verbe εἰμί (eimi) est…",
+              "correctAnswers": [0],
               "explanation": "Verbe copule « être ».",
+              "id": "q7",
               "options": [
                 "copule (être)",
                 "verbe d'action « courir »",
                 "article",
                 "nom"
               ],
-              "correctAnswers": [0]
+              "question": "Le verbe εἰμί (eimi) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ἡ γυνή ἐστι (hē gunē esti) : sujet ?",
+              "correctAnswers": [0],
               "explanation": "ἡ γυνή (hē gunē) nominatif.",
+              "id": "q8",
               "options": [
                 "ἡ γυνή (hē gunē)",
                 "γυνήν (gunēn) seule",
                 "τὴν γυνήν (tēn gunēn)",
                 "ἐστί (esti)"
               ],
-              "correctAnswers": [0]
+              "question": "ἡ γυνή ἐστι (hē gunē esti) : sujet ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "εἰσί (eisi) signifie…",
+              "correctAnswers": [0],
               "explanation": "Troisième personne pluriel : ils/elles sont.",
+              "id": "q9",
               "options": ["ils sont", "je suis", "il est", "tu es"],
-              "correctAnswers": [0]
+              "question": "εἰσί (eisi) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "τὸ παιδίον ἐστί (to paidion esti) : genre du sujet ?",
+              "correctAnswers": [0],
               "explanation": "τὸ παιδίον (to paidion) neutre.",
+              "id": "q10",
               "options": ["neutre", "masculin", "féminin", "verbe"],
-              "correctAnswers": [0]
+              "question": "τὸ παιδίον ἐστί (to paidion esti) : genre du sujet ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases ont ἐστί (esti) ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁ θεός ἐστι (ho theos esti) et ἡ τέχνη ἐστί (hē technē esti) contiennent ἐστί (esti).",
+              "id": "q1",
               "options": [
                 "ὁ θεός ἐστι (ho theos esti)",
                 "ἡ τέχνη ἐστί (hē technē esti)",
                 "ὁ ἄνθρωπος (ho anthrōpos) seul",
                 "τό (to) seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases ont ἐστί (esti) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ordre le plus simple sujet + être ?",
+              "correctAnswers": [0],
               "explanation": "Sujet nominatif puis ἐστί (esti) est fréquent en 5e.",
+              "id": "q2",
               "options": [
                 "sujet puis ἐστί (esti)",
                 "ἐστί puis sujet toujours obligé",
                 "accusatif puis ἐστί",
                 "sans sujet toujours"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre le plus simple sujet + être ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ὁ λόγος ἐστὶ καλός (ho logos esti kalos) : καλός (kalos) est…",
+              "correctAnswers": [0],
               "explanation": "Adjectif masculin prédicat avec copule.",
+              "id": "q3",
               "options": [
                 "adjectif (beau)",
                 "verbe",
                 "article",
                 "accusatif objet"
               ],
-              "correctAnswers": [0]
+              "question": "ὁ λόγος ἐστὶ καλός (ho logos esti kalos) : καλός (kalos) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Négation simple avec « ne… pas » en grec débutant ?",
+              "correctAnswers": [0],
               "explanation": "οὐ (ou) ou οὐκ (ouk) devant le verbe (aperçu 5e).",
+              "id": "q4",
               "options": [
                 "οὐ (ou) / οὐκ (ouk) devant le verbe",
                 "μή (mē) seulement au passé",
                 "sans particule",
                 "ἡ (hē)"
               ],
-              "correctAnswers": [0]
+              "question": "Négation simple avec « ne… pas » en grec débutant ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "εἰμὶ φίλος (eimi philos) : personne ?",
+              "correctAnswers": [0],
               "explanation": "εἰμί (eimi) = je suis.",
+              "id": "q5",
               "options": [
                 "1re personne singulier",
                 "3e personne singulier",
                 "2e personne pluriel",
                 "infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "εἰμὶ φίλος (eimi philos) : personne ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "ἐστὶν ἄνθρωπος (estin anthrōpos) : sujet ?",
+              "correctAnswers": [0],
               "explanation": "ἄνθρωπος (anthrōpos) nominatif.",
+              "id": "q6",
               "options": [
                 "ἄνθρωπος (anthrōpos)",
                 "ἄνθρωπον (anthrōpon)",
                 "τὸν ἄνθρωπον (ton anthrōpon)",
                 "εἰμί (eimi)"
               ],
-              "correctAnswers": [0]
+              "question": "ἐστὶν ἄνθρωπος (estin anthrōpos) : sujet ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase identité : « la femme est » ?",
+              "correctAnswers": [0],
               "explanation": "ἡ γυνή ἐστι (hē gunē esti).",
+              "id": "q7",
               "options": [
                 "ἡ γυνή ἐστι (hē gunē esti)",
                 "τὴν γυνήν ἐστι (tēn gunēn esti)",
                 "γυνή ἐστί (gunē esti) possible aussi",
                 "ὁ γυνή ἐστι (ho gunē esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase identité : « la femme est » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "εἰσὶν ἄνθρωποι (eisin anthrōpoi) : nombre ?",
+              "correctAnswers": [0],
               "explanation": "Pluriel : ils sont des hommes.",
+              "id": "q8",
               "options": [
                 "pluriel",
                 "singulier",
                 "dual seulement",
                 "infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "εἰσὶν ἄνθρωποι (eisin anthrōpoi) : nombre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le prédicat nominatif avec ἐστί (esti) est au…",
+              "correctAnswers": [0],
               "explanation": "Deux nominatifs autour de la copule.",
+              "id": "q9",
               "options": ["nominatif", "accusatif obligé", "génitif", "datif"],
-              "correctAnswers": [0]
+              "question": "Le prédicat nominatif avec ἐστί (esti) est au…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "τὸ δῶρον ἐστί (to dōron esti) : sens ?",
+              "correctAnswers": [0],
               "explanation": "« C'est un cadeau » / le cadeau est.",
+              "id": "q10",
               "options": [
                 "c'est un cadeau / le cadeau est",
                 "je donne",
                 "cadeau accusatif",
                 "pas de verbe"
               ],
-              "correctAnswers": [0]
+              "question": "τὸ δῶρον ἐστί (to dōron esti) : sens ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont 1re personne ?",
+              "correctAnswers": [0, 1],
               "explanation": "εἰμί (eimi) et εἰμὶ (eimi avec accent) = je suis.",
+              "id": "q1",
               "options": [
                 "εἰμί (eimi)",
                 "εἰμὶ (eimi)",
                 "ἐστί (esti)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formes sont 1re personne ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction : ἐγώ εἰμι (egō eimi) ?",
+              "correctAnswers": [0],
               "explanation": "ἐγώ (egō) je + εἰμί (eimi) suis.",
+              "id": "q2",
               "options": ["je suis", "tu es", "il est", "nous sommes"],
-              "correctAnswers": [0]
+              "question": "Traduction : ἐγώ εἰμι (egō eimi) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ὁ πατήρ ἐστι (ho patēr esti) : πατήρ (patēr) est…",
+              "correctAnswers": [0],
               "explanation": "Père ; sujet masculin.",
+              "id": "q3",
               "options": ["père (sujet)", "mère", "enfant", "mer"],
-              "correctAnswers": [0]
+              "question": "ὁ πατήρ ἐστι (ho patēr esti) : πατήρ (patēr) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase : « la loi est bonne » (noyau) ?",
+              "correctAnswers": [0],
               "explanation": "ὁ νόμος ἐστὶν ἀγαθός (ho nomos estin agathos).",
+              "id": "q4",
               "options": [
                 "ὁ νόμος ἐστὶν ἀγαθός (ho nomos estin agathos)",
                 "τὸν νόμον ἐστί (ton nomon esti)",
                 "ἡ νόμος ἐστί (hē nomos esti)",
                 "νόμος ἐστί (nomos esti) seul faux genre"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « la loi est bonne » (noyau) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Sans copule explicite, en 5e on apprend surtout…",
+              "correctAnswers": [0],
               "explanation": "Phrases avec εἰμί (eimi) explicite.",
+              "id": "q5",
               "options": [
                 "phrases avec εἰμί (eimi)",
                 "passé complexe",
                 "subjonctif",
                 "optatif"
               ],
-              "correctAnswers": [0]
+              "question": "Sans copule explicite, en 5e on apprend surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "ἐστὶν ἡ ὁδός (estin hē hodos) : sens ?",
+              "correctAnswers": [0],
               "explanation": "« C'est la route » / la route est.",
+              "id": "q6",
               "options": [
                 "la route est",
                 "je suis route",
                 "route accusatif",
                 "route sans verbe"
               ],
-              "correctAnswers": [0]
+              "question": "ἐστὶν ἡ ὁδός (estin hē hodos) : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "εἶ (ei) correspond à…",
+              "correctAnswers": [0],
               "explanation": "Deuxième personne singulier : tu es.",
+              "id": "q7",
               "options": ["tu es", "je suis", "ils sont", "il est"],
-              "correctAnswers": [0]
+              "question": "εἶ (ei) correspond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Sujet neutre + ἐστί (esti) : exemple ?",
+              "correctAnswers": [0],
               "explanation": "τὸ ἔργον ἐστί (to ergon esti).",
+              "id": "q8",
               "options": [
                 "τὸ ἔργον ἐστί (to ergon esti)",
                 "τὸν ἔργον ἐστί (ton ergon esti)",
                 "ὁ ἔργον ἐστί (ho ergon esti)",
                 "ἡ ἔργον ἐστί (hē ergon esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Sujet neutre + ἐστί (esti) : exemple ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dans « X est Y », X et Y sont en…",
+              "correctAnswers": [0],
               "explanation": "Copule : nominatif + nominatif.",
+              "id": "q9",
               "options": [
                 "nominatif",
                 "accusatif tous deux",
                 "génitif",
                 "datif"
               ],
-              "correctAnswers": [0]
+              "question": "Dans « X est Y », X et Y sont en…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "εἰσὶν οἱ ἄνθρωποι (eisin hoi anthrōpoi) : sens ?",
+              "correctAnswers": [0],
               "explanation": "Les hommes sont / ce sont des hommes.",
+              "id": "q10",
               "options": [
                 "les hommes sont",
                 "je suis homme",
                 "l'homme est",
                 "tu es"
               ],
-              "correctAnswers": [0]
+              "question": "εἰσὶν οἱ ἄνθρωποι (eisin hoi anthrōpoi) : sens ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des pronoms sujet ?",
+              "correctAnswers": [0, 1],
               "explanation": "ἐγώ (egō) je et σύ (su) tu.",
+              "id": "q1",
               "options": ["ἐγώ (egō)", "σύ (su)", "ὁ (ho)", "ἐστί (esti)"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont des pronoms sujet ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "σὺ εἶ (su ei) signifie…",
+              "correctAnswers": [0],
               "explanation": "Tu es.",
+              "id": "q2",
               "options": ["tu es", "je suis", "il est", "nous sommes"],
-              "correctAnswers": [0]
+              "question": "σὺ εἶ (su ei) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἡ σοφία ἐστί (hē sophia esti) : σοφία (sophia) ?",
+              "correctAnswers": [0],
               "explanation": "Sagesse ; féminin.",
+              "id": "q3",
               "options": ["sagesse", "guerre", "loi", "mer"],
-              "correctAnswers": [0]
+              "question": "ἡ σοφία ἐστί (hē sophia esti) : σοφία (sophia) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase simple présent : sujet + …",
+              "correctAnswers": [0],
               "explanation": "Sujet + ἐστί (esti) ou εἰμί (eimi).",
+              "id": "q4",
               "options": [
                 "forme de εἰμί (eimi)",
                 "accusatif seul",
                 "article seul",
                 "génitif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase simple présent : sujet + …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "ὁ ἥλιος ἐστί (ho hēlios esti) : sens ?",
+              "correctAnswers": [0],
               "explanation": "Le soleil est / c'est le soleil.",
+              "id": "q5",
               "options": [
                 "le soleil est",
                 "je suis soleil",
                 "soleil objet",
                 "soleil passé"
               ],
-              "correctAnswers": [0]
+              "question": "ὁ ἥλιος ἐστί (ho hēlios esti) : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "εἰμὶ μαθητής (eimi mathētēs) : μαθητής (mathētēs) ?",
+              "correctAnswers": [0],
               "explanation": "Élève/disciple ; prédicat.",
+              "id": "q6",
               "options": ["élève (prédicat)", "verbe", "article", "accusatif"],
-              "correctAnswers": [0]
+              "question": "εἰμὶ μαθητής (eimi mathētēs) : μαθητής (mathētēs) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ἐστὶν ἀγαθόν (estin agathon) : ἀγαθόν (agathon) genre ?",
+              "correctAnswers": [0],
               "explanation": "Neutre prédicat « c'est bien ».",
+              "id": "q7",
               "options": ["neutre", "masculin", "féminin", "pluriel"],
-              "correctAnswers": [0]
+              "question": "ἐστὶν ἀγαθόν (estin agathon) : ἀγαθόν (agathon) genre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pluriel : « ils sont » en grec ?",
+              "correctAnswers": [0],
               "explanation": "εἰσί (eisi) ou εἰσὶν (eisin).",
+              "id": "q8",
               "options": [
                 "εἰσί (eisi)",
                 "εἰμί (eimi)",
                 "ἐστί (esti)",
                 "εἶ (ei)"
               ],
-              "correctAnswers": [0]
+              "question": "Pluriel : « ils sont » en grec ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le sujet peut être…",
+              "correctAnswers": [0],
               "explanation": "Nom avec article ou pronom.",
+              "id": "q9",
               "options": [
                 "nom ou pronom",
                 "accusatif seulement",
                 "verbe seulement",
                 "interjection"
               ],
-              "correctAnswers": [0]
+              "question": "Le sujet peut être…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "τὰ τέκνα ἐστί (ta tekna esti) : nombre sujet ?",
+              "correctAnswers": [0],
               "explanation": "τέκνα (tekna) pluriel neutre.",
+              "id": "q10",
               "options": [
                 "pluriel",
                 "singulier",
                 "infinitif",
                 "accusatif sujet"
               ],
-              "correctAnswers": [0]
+              "question": "τὰ τέκνα ἐστί (ta tekna esti) : nombre sujet ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions conviennent à ἐστί (esti) ?",
+              "correctAnswers": [0, 1],
               "explanation": "« il est » et « elle est » (3e singulier).",
+              "id": "q1",
               "options": ["il est", "elle est", "je suis", "nous sommes"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles traductions conviennent à ἐστί (esti) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ἡ μήτηρ ἐστί (hē mētēr esti) : sens ?",
+              "correctAnswers": [0],
               "explanation": "La mère est.",
+              "id": "q2",
               "options": [
                 "la mère est",
                 "je suis mère",
                 "mère objet",
                 "mère passé"
               ],
-              "correctAnswers": [0]
+              "question": "ἡ μήτηρ ἐστί (hē mētēr esti) : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "εἰμὶ ἐν τῇ οἰκίᾳ (eimi en tēi oikiai) : en 5e on retient surtout…",
+              "correctAnswers": [0],
               "explanation": "Présence de εἰμί (eimi) = je suis.",
+              "id": "q3",
               "options": [
                 "εἰμί (eimi) = je suis",
                 "toute la syntaxe de ἐν (en)",
                 "génitif seul",
                 "accusatif sujet"
               ],
-              "correctAnswers": [0]
+              "question": "εἰμὶ ἐν τῇ οἰκίᾳ (eimi en tēi oikiai) : en 5e on retient surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Copule + adjectif : accord avec…",
+              "correctAnswers": [0],
               "explanation": "Adjectif prédicat s'accorde avec le sujet en genre/nombre/cas.",
+              "id": "q4",
               "options": [
                 "le sujet",
                 "l'objet accusatif",
                 "le verbe seul",
                 "l'article neutre seul"
               ],
-              "correctAnswers": [0]
+              "question": "Copule + adjectif : accord avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "ὁ νόμος ἐστὶ δίκαιος (ho nomos esti dikaios) : δίκαιος (dikaios) ?",
+              "correctAnswers": [0],
               "explanation": "Juste ; masculin avec νόμος (nomos).",
+              "id": "q5",
               "options": [
                 "juste (masc.)",
                 "juste (fém.) neutre",
                 "verbe",
                 "accusatif"
               ],
-              "correctAnswers": [0]
+              "question": "ὁ νόμος ἐστὶ δίκαιος (ho nomos esti dikaios) : δίκαιος (dikaios) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase minimale « il est homme » ?",
+              "correctAnswers": [0],
               "explanation": "ἄνθρωπός ἐστιν (anthrōpos estin) ou ὁ ἄνθρωπος ἐστί (ho anthrōpos esti).",
+              "id": "q6",
               "options": [
                 "ὁ ἄνθρωπος ἐστί (ho anthrōpos esti)",
                 "τὸν ἄνθρωπον ἐστί (ton anthrōpon esti)",
                 "ἄνθρωπον ἐστί (anthrōpon esti)",
                 "εἰμί ἐστί (eimi esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase minimale « il est homme » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "εἰσὶν ἀγαθαί (eisin agathai) : ἀγαθαί (agathai) accord ?",
+              "correctAnswers": [0],
               "explanation": "Féminin pluriel avec sujet féminin pluriel implicite.",
+              "id": "q7",
               "options": [
                 "féminin pluriel",
                 "masculin singulier",
                 "neutre singulier",
                 "accusatif"
               ],
-              "correctAnswers": [0]
+              "question": "εἰσὶν ἀγαθαί (eisin agathai) : ἀγαθαί (agathai) accord ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le verbe « être » en grec ancien : lemme ?",
+              "correctAnswers": [0],
               "explanation": "εἰμί (eimi).",
+              "id": "q8",
               "options": [
                 "εἰμί (eimi)",
                 "λέγω (legō)",
                 "ποιέω (poieō)",
                 "ἔχω (echō)"
               ],
-              "correctAnswers": [0]
+              "question": "Le verbe « être » en grec ancien : lemme ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ἐγὼ εἰμὶ ἄνθρωπος (egō eimi anthrōpos) : ordre ?",
+              "correctAnswers": [0],
               "explanation": "Pronom + verbe + prédicat nominatif.",
+              "id": "q9",
               "options": [
                 "pronom + verbe + prédicat",
                 "verbe seul",
                 "accusatif + verbe",
                 "article seul"
               ],
-              "correctAnswers": [0]
+              "question": "ἐγὼ εἰμὶ ἄνθρωπος (egō eimi anthrōpos) : ordre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "τὸ φῶς ἐστί (to phōs esti) : φῶς (phōs) ?",
+              "correctAnswers": [0],
               "explanation": "Lumière ; neutre.",
+              "id": "q10",
               "options": ["lumière (neutre)", "homme", "loi", "route"],
-              "correctAnswers": [0]
+              "question": "τὸ φῶς ἐστί (to phōs esti) : φῶς (phōs) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont correctes en présent ?",
+              "correctAnswers": [0, 1],
               "explanation": "ἡ ἀλήθεια ἐστί (hē alētheia esti) et τὸ παιδίον ἐστί (to paidion esti).",
+              "id": "q1",
               "options": [
                 "ἡ ἀλήθεια ἐστί (hē alētheia esti)",
                 "τὸ παιδίον ἐστί (to paidion esti)",
                 "τὸν παιδίον ἐστί (ton paidion esti)",
                 "ὁ γυνή ἐστί (ho gunē esti)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases sont correctes en présent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ἐσμεν (esmen) signifie…",
+              "correctAnswers": [0],
               "explanation": "Nous sommes.",
+              "id": "q2",
               "options": ["nous sommes", "vous êtes", "ils sont", "je suis"],
-              "correctAnswers": [0]
+              "question": "ἐσμεν (esmen) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἐστέ (este) signifie…",
+              "correctAnswers": [0],
               "explanation": "Vous êtes.",
+              "id": "q3",
               "options": ["vous êtes", "nous sommes", "tu es", "il est"],
-              "correctAnswers": [0]
+              "question": "ἐστέ (este) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Identité : « c'est la vérité » ?",
+              "correctAnswers": [0],
               "explanation": "ἡ ἀλήθεια ἐστί (hē alētheia esti).",
+              "id": "q4",
               "options": [
                 "ἡ ἀλήθεια ἐστί (hē alētheia esti)",
                 "τὴν ἀλήθειαν ἐστί (tēn alētheian esti)",
                 "ὁ ἀλήθεια ἐστί (ho alētheia esti)",
                 "ἀλήθειαν ἐστί (alētheian esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Identité : « c'est la vérité » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Prédicat adjectif féminin avec ἡ τέχνη (hē technē) ?",
+              "correctAnswers": [0],
               "explanation": "ἡ τέχνη ἐστὶ καλή (hē technē esti kalē).",
+              "id": "q5",
               "options": [
                 "καλή (kalē)",
                 "καλός (kalos)",
                 "καλόν (kalon)",
                 "καλοί (kaloi)"
               ],
-              "correctAnswers": [0]
+              "question": "Prédicat adjectif féminin avec ἡ τέχνη (hē technē) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "εἰμί (eimi) vs ἐστί (esti) : différence ?",
+              "correctAnswers": [0],
               "explanation": "Personne : je suis vs il/elle est.",
+              "id": "q6",
               "options": [
                 "1re vs 3e personne singulier",
                 "passé vs présent",
                 "pluriel vs singulier",
                 "accusatif vs nominatif"
               ],
-              "correctAnswers": [0]
+              "question": "εἰμί (eimi) vs ἐστί (esti) : différence ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase : « les enfants sont » ?",
+              "correctAnswers": [0],
               "explanation": "τὰ παιδία εἰσί (ta paidia eisi) (forme plurielle).",
+              "id": "q7",
               "options": [
                 "τὰ παιδία εἰσί (ta paidia eisi)",
                 "τὸ παιδίον εἰσί (to paidion eisi)",
                 "ὁ παιδία εἰσί (ho paidia eisi)",
                 "παιδίον εἰμί (paidion eimi)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « les enfants sont » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le sujet de ἐστί (esti) est toujours en…",
+              "correctAnswers": [0],
               "explanation": "Nominatif.",
+              "id": "q8",
               "options": [
                 "nominatif",
                 "accusatif",
                 "génitif obligé",
                 "datif obligé"
               ],
-              "correctAnswers": [0]
+              "question": "Le sujet de ἐστί (esti) est toujours en…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ὑμεῖς ἐστε (humeis este) : sens ?",
+              "correctAnswers": [0],
               "explanation": "Vous êtes.",
+              "id": "q9",
               "options": ["vous êtes", "nous sommes", "ils sont", "tu es"],
-              "correctAnswers": [0]
+              "question": "ὑμεῖς ἐστε (humeis este) : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "ἡ εἰρήνη ἐστί (hē eirēnē esti) : εἰρήνη (eirēnē) ?",
+              "correctAnswers": [0],
               "explanation": "Paix ; féminin.",
+              "id": "q10",
               "options": ["paix", "guerre", "loi", "colère"],
-              "correctAnswers": [0]
+              "question": "ἡ εἰρήνη ἐστί (hē eirēnē esti) : εἰρήνη (eirēnē) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes sont 3e personne pluriel ?",
+              "correctAnswers": [0, 1],
               "explanation": "εἰσί (eisi) et εἰσὶν (eisin) = ils sont.",
+              "id": "q1",
               "options": [
                 "εἰσί (eisi)",
                 "εἰσὶν (eisin)",
                 "εἰμί (eimi)",
                 "εἶ (ei)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes sont 3e personne pluriel ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction : ἡ ψυχὴ ἐστί (hē psuchē esti) ?",
+              "correctAnswers": [0],
               "explanation": "L'âme est / c'est l'âme.",
+              "id": "q2",
               "options": [
                 "l'âme est",
                 "je suis âme",
                 "âme objet",
                 "âme passée"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : ἡ ψυχὴ ἐστί (hē psuchē esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Prédicat neutre avec τὸ δῶρον (to dōron) ?",
+              "correctAnswers": [0],
               "explanation": "τὸ δῶρον ἐστὶ καλόν (to dōron esti kalon).",
+              "id": "q3",
               "options": [
                 "καλόν (kalon)",
                 "καλή (kalē)",
                 "καλός (kalos)",
                 "καλοί (kaloi)"
               ],
-              "correctAnswers": [0]
+              "question": "Prédicat neutre avec τὸ δῶρον (to dōron) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ἐγώ (egō) dans une phrase sert de…",
+              "correctAnswers": [0],
               "explanation": "Pronom sujet « je ».",
+              "id": "q4",
               "options": ["sujet", "objet direct", "article", "préposition"],
-              "correctAnswers": [0]
+              "question": "ἐγώ (egō) dans une phrase sert de…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "ὁ δοῦλος ἐστί (ho doulos esti) : δοῦλος (doulos) ?",
+              "correctAnswers": [0],
               "explanation": "Esclave ; masculin sujet.",
+              "id": "q5",
               "options": ["esclave", "roi", "loi", "mer"],
-              "correctAnswers": [0]
+              "question": "ὁ δοῦλος ἐστί (ho doulos esti) : δοῦλος (doulos) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Forme courte de ἐστί (esti) ?",
+              "correctAnswers": [0],
               "explanation": "ἐστιν (estin) avec mouvement de voyelle (aperçu).",
+              "id": "q6",
               "options": [
                 "ἐστιν (estin)",
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0]
+              "question": "Forme courte de ἐστί (esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase : « tu es ami » ?",
+              "correctAnswers": [0],
               "explanation": "σὺ φίλος εἶ (su philos ei) ou σὺ εἶ φίλος (su ei philos).",
+              "id": "q7",
               "options": [
                 "σὺ εἶ φίλος (su ei philos)",
                 "σὺ φίλον εἶ (su philon ei)",
                 "ἐγὼ εἶ φίλος (egō ei philos)",
                 "ὁ φίλος εἶ (ho philos ei)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « tu es ami » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Copule : le français « est » correspond à…",
+              "correctAnswers": [0],
               "explanation": "ἐστί (esti) ou εἰμί (eimi) selon la personne.",
+              "id": "q8",
               "options": [
                 "formes de εἰμί (eimi)",
                 "λέγω (legō) seulement",
                 "ὁ (ho)",
                 "accusatif"
               ],
-              "correctAnswers": [0]
+              "question": "Copule : le français « est » correspond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ἡ νίκη ἐστί (hē nikē esti) : type de phrase ?",
+              "correctAnswers": [0],
               "explanation": "Phrase nominale avec copule.",
+              "id": "q9",
               "options": [
                 "phrase copule (A est B)",
                 "impératif",
                 "question sans verbe",
                 "objet direct seul"
               ],
-              "correctAnswers": [0]
+              "question": "ἡ νίκη ἐστί (hē nikē esti) : type de phrase ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "εἰμὲν (eimen) : personne ?",
+              "correctAnswers": [0],
               "explanation": "Variante/nous sommes (aperçu 1re pluriel).",
+              "id": "q10",
               "options": ["nous sommes", "je suis", "ils sont", "tu es"],
-              "correctAnswers": [0]
+              "question": "εἰμὲν (eimen) : personne ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels groupes sujet + verbe sont valides ?",
+              "correctAnswers": [0, 1],
               "explanation": "ὁ θεὸς ἐστί (ho theos esti) et ἡ γῆ ἐστί (hē gē esti).",
+              "id": "q1",
               "options": [
                 "ὁ θεὸς ἐστί (ho theos esti)",
                 "ἡ γῆ ἐστί (hē gē esti)",
                 "τὸν θεὸν ἐστί (ton theon esti)",
                 "ὁ γῆ ἐστί (ho gē esti)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels groupes sujet + verbe sont valides ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ἡ γῆ ἐστί (hē gē esti) : γῆ (gē) ?",
+              "correctAnswers": [0],
               "explanation": "Terre ; féminin.",
+              "id": "q2",
               "options": ["terre", "ciel", "mer", "loi"],
-              "correctAnswers": [0]
+              "question": "ἡ γῆ ἐστί (hē gē esti) : γῆ (gē) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "εἰμὶ ἀγαθός (eimi agathos) : ἀγαθός (agathos) accord ?",
+              "correctAnswers": [0],
               "explanation": "Masculin avec sujet « je » masculin implicite.",
+              "id": "q3",
               "options": [
                 "masculin singulier",
                 "féminin",
                 "neutre pluriel",
                 "accusatif"
               ],
-              "correctAnswers": [0]
+              "question": "εἰμὶ ἀγαθός (eimi agathos) : ἀγαθός (agathos) accord ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase négative simple : οὐκ ἐστί (ouk esti) ?",
+              "correctAnswers": [0],
               "explanation": "« ce n'est pas / il n'est pas ».",
+              "id": "q4",
               "options": ["n'est pas", "est aussi", "toujours oui", "passé"],
-              "correctAnswers": [0]
+              "question": "Phrase négative simple : οὐκ ἐστί (ouk esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Sujet pluriel masculin + ils sont ?",
+              "correctAnswers": [0],
               "explanation": "οἱ ἄνθρωποι εἰσί (hoi anthrōpoi eisi).",
+              "id": "q5",
               "options": [
                 "οἱ ἄνθρωποι εἰσί (hoi anthrōpoi eisi)",
                 "ὁ ἄνθρωποι εἰσί (ho anthrōpoi eisi)",
                 "οἱ ἄνθρωπος εἰσί (hoi anthrōpos eisi)",
                 "ἡ ἄνθρωποι εἰσί (hē anthrōpoi eisi)"
               ],
-              "correctAnswers": [0]
+              "question": "Sujet pluriel masculin + ils sont ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "τὸ ὄνομά ἐστι (to onoma esti) : sens ?",
+              "correctAnswers": [0],
               "explanation": "Le nom est / c'est le nom.",
+              "id": "q6",
               "options": [
                 "le nom est",
                 "je nomme",
                 "nom accusatif sujet",
                 "verbe λέγω (legō)"
               ],
-              "correctAnswers": [0]
+              "question": "τὸ ὄνομά ἐστι (to onoma esti) : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ἐστὶ σοφή (esti sophē) : σοφή (sophē) ?",
+              "correctAnswers": [0],
               "explanation": "Sage ; féminin prédicat.",
+              "id": "q7",
               "options": ["sage (fém.)", "sage (masc.)", "verbe", "accusatif"],
-              "correctAnswers": [0]
+              "question": "ἐστὶ σοφή (esti sophē) : σοφή (sophē) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pronom + copule : ἡμεῖς ἐσμεν (hēmeis esmen) ?",
+              "correctAnswers": [0],
               "explanation": "Nous sommes.",
+              "id": "q8",
               "options": ["nous sommes", "vous êtes", "ils sont", "je suis"],
-              "correctAnswers": [0]
+              "question": "Pronom + copule : ἡμεῖς ἐσμεν (hēmeis esmen) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La phrase grecque simple commence souvent par…",
+              "correctAnswers": [0],
               "explanation": "Le sujet (nom ou pronom).",
+              "id": "q9",
               "options": [
                 "le sujet",
                 "l'objet accusatif",
                 "la préposition seule",
                 "l'adverbe seule"
               ],
-              "correctAnswers": [0]
+              "question": "La phrase grecque simple commence souvent par…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "ὁ κόσμος ἐστί (ho kosmos esti) : κόσμος (kosmos) ?",
+              "correctAnswers": [0],
               "explanation": "Monde/ordre ; masculin.",
+              "id": "q10",
               "options": ["monde / ordre", "guerre", "femme", "enfant neutre"],
-              "correctAnswers": [0]
+              "question": "ὁ κόσμος ἐστί (ho kosmos esti) : κόσμος (kosmos) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont le présent de « être » ?",
+              "correctAnswers": [0, 1],
               "explanation": "εἰμί (eimi) « je suis » et εἰσί (eisi) « ils sont » sont des formes de εἰμί (eimi).",
+              "id": "q1",
               "options": [
                 "εἰμί (eimi)",
                 "εἰσί (eisi)",
                 "λέγω (legō)",
                 "λόγος (logos)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formes sont le présent de « être » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ἐστί (esti) correspond à quelle personne ?",
+              "correctAnswers": [0],
               "explanation": "ἐστί (esti) est la 3e personne du singulier.",
+              "id": "q2",
               "options": [
                 "3e singulier (il/elle est)",
                 "1re singulier",
                 "2e pluriel",
                 "infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "ἐστί (esti) correspond à quelle personne ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ἡ ἀρετὴ ἐστί (hē aretē esti) : sens ?",
+              "correctAnswers": [0],
               "explanation": "La vertu est.",
+              "id": "q3",
               "options": [
                 "la vertu est",
                 "je suis vertu",
                 "vertu objet",
                 "vertu passée"
               ],
-              "correctAnswers": [0]
+              "question": "ἡ ἀρετὴ ἐστί (hē aretē esti) : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Prédicat avec sujet féminin ἡ βίβλος (hē biblos) ?",
+              "correctAnswers": [0],
               "explanation": "ἡ βίβλος ἐστὶ καλή (hē biblos esti kalē).",
+              "id": "q4",
               "options": [
                 "καλή (kalē)",
                 "καλός (kalos)",
                 "καλόν (kalon)",
                 "καλοῦ (kalou)"
               ],
-              "correctAnswers": [0]
+              "question": "Prédicat avec sujet féminin ἡ βίβλος (hē biblos) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "εἰμὶ (eimi) avec elision devient parfois…",
+              "correctAnswers": [0],
               "explanation": "Enchaînement avec voyelle suivante (aperçu).",
+              "id": "q5",
               "options": [
                 "εἰμ' devant voyelle (aperçu)",
                 "toujours ἐστί",
                 "accusatif",
                 "génitif"
               ],
-              "correctAnswers": [0]
+              "question": "εἰμὶ (eimi) avec elision devient parfois…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase : « la mer est grande » (noyau) ?",
+              "correctAnswers": [0],
               "explanation": "ἡ θάλασσα ἐστὶ μεγάλη (hē thalassa esti megalē).",
+              "id": "q6",
               "options": [
                 "ἡ θάλασσα ἐστὶ μεγάλη (hē thalassa esti megalē)",
                 "τὴν θάλασσαν ἐστί (tēn thalassan esti)",
                 "ὁ θάλασσα ἐστί (ho thalassa esti)",
                 "θάλασσαν ἐστί (thalassan esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « la mer est grande » (noyau) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "σὺ (su) + εἶ (ei) : sens ?",
+              "correctAnswers": [0],
               "explanation": "Tu es.",
+              "id": "q7",
               "options": ["tu es", "je suis", "il est", "nous sommes"],
-              "correctAnswers": [0]
+              "question": "σὺ (su) + εἶ (ei) : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "τὸ ζῷον ἐστί (to zōion esti) : sujet cas ?",
+              "correctAnswers": [0],
               "explanation": "Nominatif τὸ ζῷον (to zōion).",
+              "id": "q8",
               "options": [
                 "nominatif",
                 "accusatif sujet faux",
                 "génitif",
                 "datif"
               ],
-              "correctAnswers": [0]
+              "question": "τὸ ζῷον ἐστί (to zōion esti) : sujet cas ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Les phrases simples en 5e utilisent surtout le…",
+              "correctAnswers": [0],
               "explanation": "Présent indicatif de εἰμί (eimi).",
+              "id": "q9",
               "options": [
                 "présent de εἰμί (eimi)",
                 "optatif",
                 "aoriste seul",
                 "infinitif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Les phrases simples en 5e utilisent surtout le…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "ἐγὼ εἰμι σοφός (egō eimi sophos) : σοφός (sophos) ?",
+              "correctAnswers": [0],
               "explanation": "Sage ; masculin prédicat.",
+              "id": "q10",
               "options": ["sage (masc.)", "sage (fém.)", "verbe", "accusatif"],
-              "correctAnswers": [0]
+              "question": "ἐγὼ εἰμι σοφός (egō eimi sophos) : σοφός (sophos) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses sont des personnes du verbe être ?",
+              "correctAnswers": [0, 1],
               "explanation": "εἶ (ei) tu es et ἐσμέν (esmen) nous sommes.",
+              "id": "q1",
               "options": [
                 "εἶ (ei)",
                 "ἐσμέν (esmen)",
                 "ἄνθρωπος (anthrōpos)",
                 "δῶρον (dōron)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses sont des personnes du verbe être ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : εἰμί (eimi) ?",
+              "correctAnswers": [0],
               "explanation": "Je suis.",
+              "id": "q2",
               "options": ["je suis", "il est", "tu es", "ils sont"],
-              "correctAnswers": [0]
+              "question": "Révision : εἰμί (eimi) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : ἐστί (esti) ?",
+              "correctAnswers": [0],
               "explanation": "Il/elle est.",
+              "id": "q3",
               "options": [
                 "il ou elle est",
                 "je suis",
                 "nous sommes",
                 "vous êtes"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : ἐστί (esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Révision : εἰσί (eisi) ?",
+              "correctAnswers": [0],
               "explanation": "Ils/elles sont.",
+              "id": "q4",
               "options": ["ils sont", "je suis", "tu es", "il est"],
-              "correctAnswers": [0]
+              "question": "Révision : εἰσί (eisi) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Révision : phrase « l'homme est » ?",
+              "correctAnswers": [0],
               "explanation": "ὁ ἄνθρωπος ἐστί (ho anthrōpos esti).",
+              "id": "q5",
               "options": [
                 "ὁ ἄνθρωπος ἐστί (ho anthrōpos esti)",
                 "τὸν ἄνθρωπον ἐστί (ton anthrōpon esti)",
                 "ὁ ἄνθρωπον ἐστί (ho anthrōpon esti)",
                 "ἡ ἄνθρωπος ἐστί (hē anthrōpos esti)"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : phrase « l'homme est » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Révision : sujet au nominatif avec copule ?",
+              "correctAnswers": [0],
               "explanation": "Le sujet reste au nominatif.",
+              "id": "q6",
               "options": [
                 "oui, toujours en 5e",
                 "non, accusatif",
                 "génitif",
                 "datif"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : sujet au nominatif avec copule ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Révision : « je suis homme » ?",
+              "correctAnswers": [0],
               "explanation": "ἐγὼ εἰμὶ ἄνθρωπος (egō eimi anthrōpos).",
+              "id": "q7",
               "options": [
                 "ἐγὼ εἰμὶ ἄνθρωπος (egō eimi anthrōpos)",
                 "ἐγὼ ἄνθρωπον εἰμί (egō anthrōpon eimi)",
                 "σὺ εἰμὶ ἄνθρωπος (su eimi anthrōpos)",
                 "ὁ ἄνθρωπος εἰμί (ho anthrōpos eimi)"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : « je suis homme » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Révision : prédicat adjectif s'accorde avec…",
+              "correctAnswers": [0],
               "explanation": "Genre, nombre et cas du sujet (nominatif).",
+              "id": "q8",
               "options": [
                 "le sujet",
                 "l'objet",
                 "le verbe seul",
                 "l'article seul"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : prédicat adjectif s'accorde avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Révision : τὸ παιδίον ἐστί (to paidion esti) ?",
+              "correctAnswers": [0],
               "explanation": "L'enfant est / c'est l'enfant.",
+              "id": "q9",
               "options": [
                 "l'enfant est",
                 "les enfants sont",
                 "je suis enfant",
                 "enfant accusatif"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : τὸ παιδίον ἐστί (to paidion esti) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Révision : le chapitre « phrases simples » repose sur…",
+              "correctAnswers": [0],
               "explanation": "εἰμί (eimi) et accords sujet/prédicat au nominatif.",
+              "id": "q10",
               "options": [
                 "εἰμί (eimi) et nominatif",
                 "accusatif seul",
                 "génitif seul",
                 "pas de verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : le chapitre « phrases simples » repose sur…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Phrases simples"
     }
-  ]
+  ],
+  "year": "5e"
 }

@@ -6,10 +6,16 @@ import {
   streamText,
   toUIMessageStream,
 } from "ai";
+import { after } from "next/server";
 import { generateTitleFromConversation } from "@/app/(chat)/actions";
-import { readReasoningTokens, resolveBillableTotal } from "@/lib/agent/usage";
+import {
+  readReasoningTokens,
+  resolveAbortedStreamUsage,
+  resolveBillableTotal,
+} from "@/lib/agent/usage";
 import type { ReasoningDetailsSink } from "@/lib/ai/reasoning-details";
 import { createReasoningChunkWriter } from "@/lib/ai/reasoning-stream";
+import { getRegenerateVariantInstruction } from "@/lib/ai/regenerate-variant";
 import {
   normalizeReasoningLevel,
   type ReasoningLevel,
@@ -19,6 +25,7 @@ import {
   classifyModelProviderError,
   MAI_SERVER_DIFFICULTIES_MESSAGE,
 } from "@/lib/ai/server-error-message";
+import { estimateTokensFromText } from "@/lib/ai/usage-accounting";
 import type { ChatRequestContext } from "@/lib/chat/context";
 import {
   CHAT_FALLBACK_FINAL_RESPONSE,
@@ -27,6 +34,8 @@ import {
   shouldWriteChatFallback,
 } from "@/lib/chat/loop";
 import type { MemoryContext } from "@/lib/chat/memory";
+import { estimateInputTokensFromPayload } from "@/lib/chat/quota-estimate";
+import { registerChatStreamAbort } from "@/lib/chat/stop-signal";
 import {
   getStreamContext,
   isModelStreamActivity,
@@ -49,6 +58,7 @@ import { toolKindFor } from "@/lib/prompts/capabilities";
 import { buildChatSystemPrompt } from "@/lib/prompts/chat";
 import type { ChatMessage } from "@/lib/types";
 import { generateUUID, getTextFromMessage } from "@/lib/utils";
+import { VOICE_MODE_SYSTEM_INSTRUCTION } from "@/lib/voice/text-chunker";
 
 export type ChatStreamParams = {
   ctx: ChatRequestContext;
@@ -78,6 +88,18 @@ export type ChatStreamParams = {
   reasoningEffort?: ReasoningLevel | null;
   /** Collecteur branché sur le flux du provider (voir `lib/ai/providers.ts`). */
   reasoningSink?: ReasoningDetailsSink;
+  /** Consigne d'oralité naturelle (appel vocal temps réel). */
+  voiceMode?: boolean;
+  /** Signal HTTP de la requête entrante (coupe le flux dès déconnexion client). */
+  requestSignal?: AbortSignal;
+  /** Réservation atomique du quota hebdomadaire (C-19). */
+  quotaReservation?: {
+    markCommitted: () => void;
+    markUnreconciled?: () => void;
+    release: () => Promise<void>;
+    reservedTokens: number;
+    weekStart?: string;
+  };
 };
 
 /**
@@ -119,11 +141,64 @@ export function createChatStream(params: ChatStreamParams) {
     reasoningEffort,
     reasoningSupported,
     reasoningSink,
+    requestSignal,
+    quotaReservation,
+    voiceMode,
   } = params;
+
+  let stopCleanup: (() => Promise<void>) | null = null;
+  let detachRequestAbort: (() => void) | null = null;
+  let accountingDone = false;
+
+  const scheduleGuaranteedWork = (work: () => Promise<void>): Promise<void> => {
+    const promise = work();
+    try {
+      after(() => promise);
+    } catch {
+      // Hors cycle de requête Next.js (tests unitaires) : exécution directe.
+    }
+    return promise;
+  };
 
   return createUIMessageStream({
     execute: async ({ writer: dataStream }) => {
       let hasModelActivity = false;
+      const internalController = new AbortController();
+      if (requestSignal) {
+        if (requestSignal.aborted) {
+          internalController.abort();
+        } else {
+          const onRequestAbort = () => internalController.abort();
+          requestSignal.addEventListener("abort", onRequestAbort, {
+            once: true,
+          });
+          detachRequestAbort = () => {
+            requestSignal.removeEventListener("abort", onRequestAbort);
+          };
+        }
+      }
+      const streamStartedAt = Date.now();
+      const stopRegistration = await registerChatStreamAbort({
+        chatId: ctx.id,
+        controller: internalController,
+        startedAt: streamStartedAt,
+        userId: ctx.userId,
+      });
+      stopCleanup = stopRegistration.cleanup;
+
+      // Notifie immédiatement la barre latérale dès la création de la
+      // conversation en base (avant le premier token LLM).
+      if (ctx.initialChatTitle && !ctx.isGhostMode) {
+        dataStream.write({
+          data: {
+            id: ctx.id,
+            mode: ctx.mode ?? "chat",
+            title: ctx.initialChatTitle,
+          },
+          transient: true,
+          type: "data-chat-created",
+        });
+      }
 
       const markModelActive = () => {
         if (hasModelActivity) {
@@ -168,8 +243,12 @@ export function createChatStream(params: ChatStreamParams) {
         reasoningSink.onDelta = (text) => reasoningWriter?.push(text);
       }
 
-      const usageEventKey = `chat:${ctx.id}:${ctx.message?.id ?? ctx.uiMessages.at(-1)?.id ?? `len-${ctx.uiMessages.length}`}:${ctx.chatModel}`;
-      const instructions = buildChatSystemPrompt({
+      // Clé unique par tentative : une régénération avec le même modèle ne
+      // doit pas entrer en collision avec l'événement précédent dans UsageEvent
+      // (sinon seul le montant réservé restait débité).
+      const usageAttemptId = generateUUID();
+      const usageEventKey = `chat:${ctx.id}:${ctx.message?.id ?? ctx.uiMessages.at(-1)?.id ?? `len-${ctx.uiMessages.length}`}:${ctx.chatModel}:${usageAttemptId}`;
+      const baseInstructions = buildChatSystemPrompt({
         addendum: effectiveAddendum || null,
         artifactsAvailable: hasArtifactChatTool(
           visibleTools.map((tool) => tool.id)
@@ -200,8 +279,39 @@ export function createChatStream(params: ChatStreamParams) {
         },
         requestHints: ctx.requestHints ?? null,
       });
+      const variantInstruction = getRegenerateVariantInstruction(
+        ctx.regenerateVariant
+      );
+      const instructions = [
+        baseInstructions,
+        voiceMode ? VOICE_MODE_SYSTEM_INSTRUCTION : null,
+        variantInstruction,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+
+      let currentStepText = "";
+      let currentStepReasoning = "";
+      const completedStepUsage = {
+        inputTokens: 0,
+        outputTokens: 0,
+        reasoningTokens: 0,
+        totalTokens: 0,
+      };
+      const chatModeForUsage =
+        ctx.chat?.mode ??
+        (ctx.selectedChatMode as
+          | "chat"
+          | "agent"
+          | "plan"
+          | "may"
+          | undefined) ??
+        "chat";
+      const chatProjectIdForUsage =
+        ctx.chat?.projectId ?? ctx.effectiveProjectId ?? null;
 
       const result = streamText({
+        abortSignal: internalController.signal,
         // `chatModelToolParams` type les outils en `unknown` : le SDK attend
         // un ToolSet. Le plateau est déjà filtré, le cast ne l'élargit pas.
         ...(modelTools as {
@@ -240,16 +350,87 @@ export function createChatStream(params: ChatStreamParams) {
                   resolveReasoningProviderOptions(reasoningEffort),
               }
             : {}),
-        onAbort() {
+        onAbort: async (event) => {
           reasoningWriter?.finish();
+          if (accountingDone) {
+            return;
+          }
+          accountingDone = true;
+          const abortedUsage = resolveAbortedStreamUsage({
+            estimatedInputTokens: estimateInputTokensFromPayload({
+              messages: ctx.modelMessages,
+            }),
+            fallbackStepUsage: completedStepUsage,
+            partialReasoningTokens:
+              currentStepReasoning.trim().length > 0
+                ? estimateTokensFromText(currentStepReasoning)
+                : 0,
+            partialTextTokens:
+              currentStepText.trim().length > 0
+                ? estimateTokensFromText(currentStepText)
+                : 0,
+            steps: event?.steps,
+          });
+          await scheduleGuaranteedWork(() =>
+            handleTokenAccounting({
+              chatId: ctx.id,
+              chatMode: chatModeForUsage,
+              chatModel: ctx.chatModel,
+              chatProjectId: chatProjectIdForUsage,
+              dataStream,
+              email: ctx.userEmail,
+              generatedText: currentStepText,
+              inputMessages: ctx.modelMessages,
+              isGhostMode: ctx.isGhostMode,
+              quotaReservation,
+              usage: abortedUsage,
+              usageEventKey,
+              userId: ctx.userId,
+            })
+          );
         },
         onChunk({ chunk }) {
+          if (chunk.type === "text-delta" && typeof chunk.text === "string") {
+            currentStepText += chunk.text;
+          } else if (
+            chunk.type === "reasoning-delta" &&
+            typeof chunk.text === "string"
+          ) {
+            currentStepReasoning += chunk.text;
+          }
           if (isModelStreamActivity(chunk)) {
             markModelActive();
           }
         },
+        onStepEnd(step) {
+          const stepUsage = step?.usage as Record<string, unknown> | undefined;
+          if (stepUsage) {
+            const stepIn = Number(
+              stepUsage.inputTokens ?? stepUsage.promptTokens ?? 0
+            );
+            const stepOut = Number(
+              stepUsage.outputTokens ?? stepUsage.completionTokens ?? 0
+            );
+            const stepReasoning = readReasoningTokens(stepUsage);
+            const stepTotal = resolveBillableTotal({
+              inputTokens: stepIn,
+              outputTokens: stepOut,
+              reasoningTokens: stepReasoning,
+              totalTokens: Number(stepUsage.totalTokens ?? 0),
+            });
+            completedStepUsage.inputTokens += stepIn;
+            completedStepUsage.outputTokens += stepOut;
+            completedStepUsage.reasoningTokens += stepReasoning;
+            completedStepUsage.totalTokens += stepTotal;
+          }
+          currentStepText = "";
+          currentStepReasoning = "";
+        },
         onError({ error }) {
           reasoningWriter?.finish();
+          if (!accountingDone) {
+            void quotaReservation?.release();
+          }
           console.error(
             `[chat-stream] streamText error chatId=${ctx.id} model=${ctx.chatModel}:`,
             error
@@ -257,28 +438,30 @@ export function createChatStream(params: ChatStreamParams) {
         },
         onFinish: async ({ text, usage }) => {
           reasoningWriter?.finish();
-          await handleTokenAccounting({
-            chatId: ctx.id,
-            // Attribution figée ici (migration 0035) : la conversation peut être
-            // supprimée plus tard, son mode et son projet doivent rester
-            // lisibles dans l'historique de consommation. `ctx.chat` est la
-            // ligne persistée ; à défaut, le mode demandé par la requête est
-            // la meilleure information disponible, et le projet effectif peut
-            // venir d'une conversation pas encore écrite.
-            chatMode:
-              ctx.chat?.mode ??
-              (ctx.selectedChatMode as "chat" | "agent" | undefined) ??
-              "chat",
-            chatModel: ctx.chatModel,
-            chatProjectId:
-              ctx.chat?.projectId ?? ctx.effectiveProjectId ?? null,
-            dataStream,
-            email: ctx.userEmail,
-            isGhostMode: ctx.isGhostMode,
-            usage: usage as any,
-            usageEventKey,
-            userId: ctx.userId,
-          });
+          if (!accountingDone) {
+            accountingDone = true;
+            await handleTokenAccounting({
+              chatId: ctx.id,
+              // Attribution figée ici (migration 0035) : la conversation peut être
+              // supprimée plus tard, son mode et son projet doivent rester
+              // lisibles dans l'historique de consommation. `ctx.chat` est la
+              // ligne persistée ; à défaut, le mode demandé par la requête est
+              // la meilleure information disponible, et le projet effectif peut
+              // venir d'une conversation pas encore écrite.
+              chatMode: chatModeForUsage,
+              chatModel: ctx.chatModel,
+              chatProjectId: chatProjectIdForUsage,
+              dataStream,
+              email: ctx.userEmail,
+              generatedText: text ?? "",
+              inputMessages: ctx.modelMessages,
+              isGhostMode: ctx.isGhostMode,
+              quotaReservation,
+              usage: usage as any,
+              usageEventKey,
+              userId: ctx.userId,
+            });
+          }
 
           // Renommage auto, ICI et pas dans `onEnd`.
           //
@@ -370,11 +553,28 @@ export function createChatStream(params: ChatStreamParams) {
     },
     generateId: generateUUID,
     onEnd: async ({ messages: finishedMessages, outcome }) => {
-      await persistStreamEnd(ctx, finishedMessages as ChatMessage[], {
-        outcomeStatus: outcome.status,
+      detachRequestAbort?.();
+      detachRequestAbort = null;
+      await scheduleGuaranteedWork(async () => {
+        try {
+          await quotaReservation?.release();
+          await persistStreamEnd(ctx, finishedMessages as ChatMessage[], {
+            outcomeStatus: outcome.status,
+          });
+        } finally {
+          await stopCleanup?.().catch(() => undefined);
+        }
       });
     },
     onError: (error) => {
+      detachRequestAbort?.();
+      detachRequestAbort = null;
+      void stopCleanup?.().catch(() => undefined);
+      if (!accountingDone) {
+        void scheduleGuaranteedWork(async () => {
+          await quotaReservation?.release();
+        });
+      }
       console.error("Erreur Stream AI:", error);
       return formatChatStreamError(error);
     },
@@ -386,11 +586,20 @@ async function handleTokenAccounting(params: {
   dataStream: any;
   usage: any;
   chatId: string;
-  chatMode: "chat" | "agent";
+  chatMode: "chat" | "agent" | "plan" | "may";
   chatProjectId: string | null;
   chatModel: string;
   email: string;
+  generatedText?: string;
+  inputMessages?: unknown;
   isGhostMode: boolean;
+  quotaReservation?: {
+    markCommitted: () => void;
+    markUnreconciled?: () => void;
+    release: () => Promise<void>;
+    reservedTokens: number;
+    weekStart?: string;
+  };
   usageEventKey: string;
   userId: string;
 }): Promise<void> {
@@ -402,27 +611,50 @@ async function handleTokenAccounting(params: {
     chatProjectId,
     chatModel,
     email,
+    generatedText = "",
+    inputMessages,
     isGhostMode,
+    quotaReservation,
     usageEventKey,
     userId,
   } = params;
   // Décompte précis des tokens (entrée + sortie additionnés)
-  const inputTokens = usage?.inputTokens ?? usage?.promptTokens ?? 0;
-  const outputTokens = usage?.outputTokens ?? usage?.completionTokens ?? 0;
+  let inputTokens = usage?.inputTokens ?? usage?.promptTokens ?? 0;
+  let outputTokens = usage?.outputTokens ?? usage?.completionTokens ?? 0;
   // La réflexion est un sous-ensemble des tokens de sortie, mais l'AI SDK la sort
   // de `outputTokens` : elle doit donc être recomposée explicitement, sans
   // double comptage. Règle partagée avec le chemin Agent.
   const reasoningTokens = readReasoningTokens(usage);
-  const totalTokens = resolveBillableTotal({
+  let totalTokens = resolveBillableTotal({
     inputTokens,
     outputTokens,
     reasoningTokens,
     totalTokens: usage?.totalTokens ?? 0,
   });
 
+  // BUG-15 : si le fournisseur rapporte 0 alors qu'une réponse a bien été
+  // générée, estimer entrée + sortie au lieu d'offrir une génération gratuite.
+  if (totalTokens <= 0 && generatedText.trim().length > 0) {
+    inputTokens = Math.max(
+      1,
+      estimateInputTokensFromPayload({ messages: inputMessages })
+    );
+    outputTokens = estimateTokensFromText(generatedText);
+    totalTokens = inputTokens + outputTokens;
+    console.warn(
+      "[chat-stream] usage_fallback_estimate : usage fournisseur nul malgré une réponse non vide",
+      {
+        chatId,
+        estimatedInput: inputTokens,
+        estimatedOutput: outputTokens,
+        model: chatModel,
+      }
+    );
+  }
+
   if (totalTokens > 0) {
     // 1. Enregistrement direct et persistant en BDD (normal et fantôme)
-    await recordTokenUsage({
+    const debitResult = await recordTokenUsage({
       chatId,
       chatMode,
       chatProjectId,
@@ -432,10 +664,25 @@ async function handleTokenAccounting(params: {
       model: chatModel,
       outputTokens,
       reasoningTokens,
+      reservedTokens: quotaReservation?.reservedTokens,
       totalTokens,
       userEmail: email,
       userId,
+      weekStart: quotaReservation?.weekStart,
     });
+    if (debitResult && debitResult.ok === false) {
+      // Ne jamais marquer `committed` sur un échec de débit : la réservation
+      // reste retenue pour empêcher une génération gratuite (BUG-05).
+      quotaReservation?.markUnreconciled?.();
+      console.error("[chat-stream] Débit quota échoué, réservation maintenue", {
+        chatId,
+        queued: debitResult.queued,
+        reason: debitResult.reason,
+        usageEventKey,
+      });
+    } else {
+      quotaReservation?.markCommitted();
+    }
 
     // 3. Diffusion en direct au client via le flux
     try {
@@ -454,6 +701,8 @@ async function handleTokenAccounting(params: {
       // Repli volontaire : flux déjà fermé côté client — tracé pour diagnostic.
       console.warn("Écriture data-usage impossible (flux fermé ?):", streamErr);
     }
+  } else {
+    await quotaReservation?.release();
   }
 }
 
@@ -468,33 +717,15 @@ export async function persistStreamEnd(
     // Mode fantôme : ne pas enregistrer la discussion ou les messages en BDD
     return;
   }
-  // Notification IA : à chaque fin de génération (si activé)
-  try {
-    const snippet = (() => {
-      const last = [...finishedMessages]
-        .reverse()
-        .find((m) => m.role === "assistant");
-      if (!last) {
-        return "mAI a répondu à votre message.";
-      }
-      const txt = getTextFromMessage(last as any) || "";
-      return txt.slice(0, 180) || "mAI a répondu à votre message.";
-    })();
-    // fire-and-forget, gating inside createNotification respects prefs
-    createNotification({
-      body: snippet,
-      link: `/chat/${ctx.id}`,
-      title: "Nouvelle réponse de mAI",
-      type: "ai_response",
-      userId: ctx.userId,
-    }).catch((notifErr) =>
-      console.warn("Notification de réponse non enregistrée:", notifErr)
-    );
-    // Browser push via service? handled client side via polling + Notification API
-  } catch (notifErr) {
-    console.warn("Notification de réponse non enregistrée:", notifErr);
+
+  // A2 : lors d'une régénération interrompue par Stop, l'ancienne réponse
+  // reste conservée (issue #46). Ne pas persister le brouillon partiel évite
+  // d'empiler deux réponses assistant consécutives en base et dans le contexte.
+  if (ctx.truncateAfterMessageId && stream.outcomeStatus === "aborted") {
+    return;
   }
 
+  let persistedAssistantMessage: ChatMessage | null = null;
   if (ctx.isToolApprovalFlow) {
     await Promise.all(
       finishedMessages.map(async (finishedMsg) => {
@@ -523,6 +754,11 @@ export async function persistStreamEnd(
         });
       })
     );
+    persistedAssistantMessage =
+      [...finishedMessages]
+        .reverse()
+        .find((m) => m.role === "assistant" && hasSubstantiveMessageParts(m)) ??
+      null;
   } else if (finishedMessages.length > 0) {
     // Ne jamais persister une bulle assistant totalement vide créée avant une
     // erreur amont (Photo 3 : icône étoiles seule). Les réponses partielles qui
@@ -543,12 +779,38 @@ export async function persistStreamEnd(
           role: currentMessage.role,
         })),
       });
+      persistedAssistantMessage =
+        [...persistableMessages]
+          .reverse()
+          .find((m) => m.role === "assistant") ?? null;
     }
 
     // Le renommage auto n'est PLUS ici : il est fait dans `streamText.onFinish`
     // (au-dessus), tant que le flux est ouvert, pour pouvoir émettre la part
     // `data-chat-title`. Le faire ici fonctionnait en base, mais la sidebar
     // n'apprenait le nouveau titre qu'à la revalidation suivante.
+  }
+
+  // BUG-17 : notifier uniquement après persistance réussie d'une réponse
+  // substantielle et uniquement si le flux s'est terminé (`completed`), avec
+  // `dedupeKey` par message pour éviter tout doublon sur rejeu.
+  if (stream.outcomeStatus === "completed" && persistedAssistantMessage) {
+    try {
+      const txt = getTextFromMessage(persistedAssistantMessage as any) || "";
+      const snippet = txt.slice(0, 180) || "mAI a répondu à votre message.";
+      createNotification({
+        body: snippet,
+        dedupeKey: `chat-reply:${ctx.id}:${persistedAssistantMessage.id}`,
+        link: `/chat/${ctx.id}`,
+        title: "Nouvelle réponse de mAI",
+        type: "ai_response",
+        userId: ctx.userId,
+      }).catch((notifErr) =>
+        console.warn("Notification de réponse non enregistrée:", notifErr)
+      );
+    } catch (notifErr) {
+      console.warn("Notification de réponse non enregistrée:", notifErr);
+    }
   }
 
   // Remplacement différé d'une régénération (mode truncate, issue #46) : la

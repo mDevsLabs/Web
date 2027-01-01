@@ -81,12 +81,12 @@ describe("ChatbotError — dérive de schéma", () => {
       cause: drizzleLikeQueryError("23505", "duplicate key value"),
     });
     expect(error.message).not.toBe(SCHEMA_DRIFT_MESSAGE);
-    expect(error.message).toContain("base de données");
+    expect(error.message).toContain("momentanément indisponible");
   });
 
   it("laisse intact un ChatbotError sans cause objet", () => {
     const error = new ChatbotError("bad_request:database");
-    expect(error.message).toContain("base de données");
+    expect(error.message).toContain("momentanément indisponible");
   });
 
   it("la réponse HTTP reste database_error 500 avec le message explicite", () => {

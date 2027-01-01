@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
 import { buildSecurityHeaders } from "./lib/security/headers";
@@ -6,8 +5,101 @@ import { buildImageRemotePatterns } from "./lib/security/image-hosts";
 
 const basePath = process.env.IS_DEMO === "1" ? "/demo" : "";
 const isProd = process.env.NODE_ENV === "production";
-// Identifiant commun au bundle client et au serveur, même sans numéro de release.
-const webBuildId = process.env.VERCEL_DEPLOYMENT_ID || randomUUID();
+const isCloudflareTarget =
+  process.env.BUILD_TARGET?.trim().toLowerCase() === "cloudflare" ||
+  process.env.WORKERS_CI === "1" ||
+  process.env.CF_PAGES === "1";
+const isNetlifyTarget =
+  process.env.NETLIFY === "true" ||
+  process.env.NETLIFY === "1" ||
+  process.env.BUILD_TARGET?.trim().toLowerCase() === "netlify" ||
+  process.env.NEXT_PUBLIC_DEPLOY_TARGET?.trim().toLowerCase() === "netlify";
+const deployTarget = isCloudflareTarget
+  ? "cloudflare"
+  : isNetlifyTarget
+    ? "netlify"
+    : "vercel";
+// Identifiant déterministe commun au bundle client et au serveur hors Vercel.
+const webBuildId =
+  process.env.VERCEL_DEPLOYMENT_ID ||
+  process.env.VERCEL_GIT_COMMIT_SHA ||
+  process.env.WORKERS_CI_COMMIT_SHA ||
+  process.env.CF_PAGES_COMMIT_SHA ||
+  process.env.DEPLOY_ID ||
+  process.env.COMMIT_REF ||
+  process.env.GITHUB_SHA ||
+  "local-build";
+
+/**
+ * Origines autorisées pour les Next.js Server Actions sur Cloudflare Workers
+ * et Netlify.
+ *
+ * OpenNext (Cloudflare) et le Next.js Runtime Netlify relaient
+ * `x-forwarded-host` depuis leur CDN Edge : déclarer les domaines de production
+ * et les sous-domaines preview (`*.workers.dev`, `*.pages.dev`, `*.netlify.app`)
+ * empêche Next.js de rejeter les Server Actions (`POST /login`, `/register`,
+ * support, etc.) en `Invalid Server Actions request` (HTTP 500 côté client).
+ * Sur Vercel, ce bloc n'est pas injecté afin de conserver le comportement natif.
+ */
+const proxyServerActionAllowedOrigins = (() => {
+  const hosts = new Set<string>(["m-ai.fr", "*.m-ai.fr"]);
+  if (isCloudflareTarget) {
+    hosts.add("*.workers.dev");
+    hosts.add("**.workers.dev");
+    hosts.add("*.pages.dev");
+    hosts.add("**.pages.dev");
+  }
+  if (isNetlifyTarget) {
+    hosts.add("*.netlify.app");
+    hosts.add("**.netlify.app");
+  }
+  const addOriginHost = (raw?: string) => {
+    if (!raw) return;
+    for (const part of raw.split(",")) {
+      const trimmed = part.trim();
+      if (!trimmed) continue;
+      // Autoriser aussi les motifs joker d'hôtes (`*.netlify.app`,
+      // `https://*.netlify.app`) sans les faire rejeter par `new URL(...)`.
+      const withoutScheme = trimmed
+        .replace(/^https?:\/\//i, "")
+        .replace(/\/.*$/, "")
+        .toLowerCase();
+      if (
+        withoutScheme &&
+        /^(?:\*{1,2}\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?$/.test(
+          withoutScheme
+        )
+      ) {
+        hosts.add(withoutScheme);
+        continue;
+      }
+      try {
+        const parsed = new URL(
+          trimmed.includes("://") ? trimmed : `https://${trimmed}`
+        );
+        if (parsed.host) {
+          hosts.add(parsed.host.toLowerCase());
+        }
+      } catch {
+        // Entrée illisible ignorée (fail-safe).
+      }
+    }
+  };
+  addOriginHost(process.env.APP_URL);
+  addOriginHost(process.env.NEXTAUTH_URL);
+  addOriginHost(process.env.NEXT_PUBLIC_APP_URL);
+  addOriginHost(process.env.MAI_OAUTH_REDIRECT_BASE_URL);
+  addOriginHost(process.env.MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS);
+  if (isCloudflareTarget) {
+    addOriginHost(process.env.CF_PAGES_URL);
+  }
+  if (isNetlifyTarget) {
+    addOriginHost(process.env.URL);
+    addOriginHost(process.env.DEPLOY_PRIME_URL);
+    addOriginHost(process.env.DEPLOY_URL);
+  }
+  return [...hosts];
+})();
 
 /**
  * HÔTES MÉDIA VIBE EXPOSÉS AU CLIENT.
@@ -68,7 +160,10 @@ const vibeMediaHosts = (() => {
 const buildWorkers = (() => {
   const brut = process.env.MAI_BUILD_WORKERS?.trim();
   if (!brut) {
-    return;
+    // Sur Netlify, les conteneurs exposent de nombreux vCPU pour une RAM
+    // plafonnée sans swap : borner à 2 travailleurs par défaut évite un OOM
+    // lors de la collecte des pages et du pré-rendu statique.
+    return isNetlifyTarget ? 2 : undefined;
   }
   const nombre = Number.parseInt(brut, 10);
   // Une valeur illisible ne doit pas désordonner le build : on retombe
@@ -94,32 +189,246 @@ const nextConfig: NextConfig = {
     ? {
         assetPrefix: "/demo-assets",
         basePath,
-        redirects: async () => [
-          {
-            basePath: false,
-            destination: basePath,
-            permanent: false,
-            source: "/",
-          },
-        ],
       }
     : {}),
-  cacheComponents: true,
+  async redirects() {
+    const assetRedirects = [
+      // Q1 (NET-03 / NET-05) : redirections permanentes des anciennes URL PNG
+      // du Site vers leur équivalent WebP dédupliqué (liens externes / cache).
+      {
+        destination: "/site/icon-25.webp",
+        permanent: true,
+        source: "/site/icon-25.png",
+      },
+      {
+        destination: "/site/mai-3-oss/mAI-3-OSS.webp",
+        permanent: true,
+        source: "/site/icon-3.png",
+      },
+      {
+        destination: "/site/mai-3-oss/mAI-3-OSS.webp",
+        permanent: true,
+        source: "/site/mai-3-oss/mAI-3-OSS.png",
+      },
+      {
+        destination: "/site/mai-3-oss/mAI-3-OSS-Coder.webp",
+        permanent: true,
+        source: "/site/mai-3-oss/mAI-3-OSS-Coder.png",
+      },
+      {
+        destination: "/site/mai-3-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-oss/mAI-3-OSS-Omni.png",
+      },
+      {
+        destination: "/site/mai-3-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-omni/mAI-3-Omni.png",
+      },
+      {
+        destination: "/site/mai-3-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-omni/icon.png",
+      },
+      {
+        destination: "/site/mai-3-opal/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-opal/mAI-3-Opal.png",
+      },
+      {
+        destination: "/site/mai-3-opal/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-opal/icon.png",
+      },
+      {
+        destination: "/site/mai-3-apex/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-apex/mAI-3-Apex.png",
+      },
+      {
+        destination: "/site/mai-3-apex/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-apex/icon.png",
+      },
+      {
+        destination: "/site/mai-2.5-opal/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-opal/mAI-2.5-Opal.png",
+      },
+      {
+        destination: "/site/mai-2.5-opal/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-opal/icon.png",
+      },
+      {
+        destination: "/site/mai-2.5-apex/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-apex/mAI-2.5-Apex.png",
+      },
+      {
+        destination: "/site/mai-2.5-apex/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-apex/icon.png",
+      },
+      {
+        destination: "/site/mai-2.5-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-omni/mAI-2.5-Omni.png",
+      },
+      {
+        destination: "/site/mai-2.5-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-omni/icon.png",
+      },
+      {
+        destination: "/site/mai-2/mai-2-169.webp",
+        permanent: true,
+        source: "/site/mai-2/mai-2-169.png",
+      },
+      {
+        destination: "/site/mai-2/icon.webp",
+        permanent: true,
+        source: "/site/mai-2/icon.png",
+      },
+      {
+        destination: "/site/mai-2/mai-galaxy.webp",
+        permanent: true,
+        source: "/site/mai-2/mai-galaxy.png",
+      },
+      {
+        destination: "/site/mai-1.5-light/mAI-1.5-Light.webp",
+        permanent: true,
+        source: "/site/mai-1.5-light/mAI-1.5-Light.png",
+      },
+      {
+        destination: "/site/mai-1.5-apex/mAI-1.5-Apex.webp",
+        permanent: true,
+        source: "/site/mai-1.5-apex/mAI-1.5-Apex.png",
+      },
+      {
+        destination: "/site/mai-1.5-opal/mAI-1.5-Opal.webp",
+        permanent: true,
+        source: "/site/mai-1.5-opal/mAI-1.5-Opal.png",
+      },
+      {
+        destination: "/site/mai-1.2-light/mai-1.2-light.webp",
+        permanent: true,
+        source: "/site/mai-1.2-light/mai-1.2-light.png",
+      },
+      {
+        destination: "/site/mai-1.2-apex/mai-1.2-apex.webp",
+        permanent: true,
+        source: "/site/mai-1.2-apex/mai-1.2-apex.png",
+      },
+      {
+        destination: "/site/mai-1.2-opal/mai-1.2-opal.webp",
+        permanent: true,
+        source: "/site/mai-1.2-opal/mai-1.2-opal.png",
+      },
+      {
+        destination: "/site/mai-1/mai-1-carre.webp",
+        permanent: true,
+        source: "/site/mai-1/mai-1-carre.png",
+      },
+      {
+        destination: "/site/mai-1/mai-1.webp",
+        permanent: true,
+        source: "/site/mai-1/mai-1.png",
+      },
+      {
+        destination: "/site/mai-1/mai-1-benchmark-1.webp",
+        permanent: true,
+        source: "/site/mai-1/mai-1-benchmark-1.png",
+      },
+      {
+        destination: "/site/mai-1/mai-1-benchmark-2.webp",
+        permanent: true,
+        source: "/site/mai-1/mai-1-benchmark-2.png",
+      },
+      {
+        destination: "/site/mai-1-light/mai-1-light-carre.webp",
+        permanent: true,
+        source: "/site/mai-1-light/mai-1-light-carre.png",
+      },
+      {
+        destination: "/site/mai-1-light/mai-1-light.webp",
+        permanent: true,
+        source: "/site/mai-1-light/mai-1-light.png",
+      },
+      {
+        destination: "/site/mai-1-light/mai-1-light-benchmark-1.webp",
+        permanent: true,
+        source: "/site/mai-1-light/mai-1-light-benchmark-1.png",
+      },
+      {
+        destination: "/site/mai-1-light/mai-1-light-benchmark-2.webp",
+        permanent: true,
+        source: "/site/mai-1-light/mai-1-light-benchmark-2.png",
+      },
+      {
+        destination: "/site/snob.webp",
+        permanent: true,
+        source: "/site/snob.png",
+      },
+    ];
+    if (basePath) {
+      return [
+        {
+          basePath: false,
+          destination: basePath,
+          permanent: false,
+          source: "/",
+        },
+        ...assetRedirects,
+      ];
+    }
+    return assetRedirects;
+  },
+  // Sur Cloudflare Workers (`workerd`), `cacheComponents: true` déclenche
+  // l'ordonnanceur `createAtomicTimerGroup` / `fast-set-immediate` qui dépend
+  // des timers Node.js (`_idleStart` libuv) et provoque un blocage de requête
+  // (« Worker's code had hung », opennextjs-cloudflare#1318 / #1542).
+  // On le désactive uniquement sur cible Cloudflare tout en conservant
+  // `experimental.useCache: true` pour les directives `"use cache"`.
+  cacheComponents: !isCloudflareTarget,
   devIndicators: false,
+  // Désactiver les source maps de pré-rendu sur Netlify réduit le pic mémoire
+  // pendant `next build` sans toucher au diagnostic Vercel ou local.
+  enablePrerenderSourceMaps: !isNetlifyTarget,
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_DEPLOY_TARGET: deployTarget,
     NEXT_PUBLIC_MAI_WEB_BUILD_ID: webBuildId,
+    // Métadonnées publiques du déploiement Netlify inlinées au build : Netlify
+    // ne propage pas toujours `CONTEXT`, `BRANCH`, `DEPLOY_PRIME_URL` ni
+    // `DEPLOY_URL` dans `process.env` des Functions au runtime.
+    ...(isNetlifyTarget
+      ? {
+          NEXT_PUBLIC_NETLIFY_BRANCH: process.env.BRANCH?.trim() ?? "",
+          NEXT_PUBLIC_NETLIFY_CONTEXT:
+            process.env.CONTEXT?.trim().toLowerCase() ||
+            (process.env.MAI_DEPLOY_ENV?.trim().toLowerCase() === "preview"
+              ? "deploy-preview"
+              : ""),
+          NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL:
+            process.env.DEPLOY_PRIME_URL?.trim() ?? "",
+          NEXT_PUBLIC_NETLIFY_DEPLOY_URL: process.env.DEPLOY_URL?.trim() ?? "",
+        }
+      : {}),
     // Hôtes média acceptés par le rendu Vibe (voir `lib/vibe/media-url.ts`).
     NEXT_PUBLIC_VIBE_MEDIA_HOSTS: vibeMediaHosts,
   },
   experimental: {
-    cachedNavigations: true,
+    cachedNavigations: !isCloudflareTarget,
     // Plafond de mémoire : le nombre de processus de compilation est BORNE
     // par `MAI_BUILD_WORKERS` quand la variable est posée. Sans elle, Next.js
     // prend `cpus - 1` — sept compilations en parallèle sur un portable de
     // 6 Go, où le build se fait tuer avant d'arriver au bout.
     ...(buildWorkers ? { cpus: buildWorkers } : {}),
-    inlineCss: true,
+    // Sur Cloudflare Workers, le CSS est servi depuis le CDN d'assets statiques
+    // (`ASSETS`) plutôt qu'inliné dans les manifestes serveur (`load-manifest.js`),
+    // ce qui évite de gonfler le bundle Worker au-delà du plafond de 64 MiB.
+    inlineCss: !isCloudflareTarget,
     // Barils d'exports massivement importés : sans cette liste, chaque fichier
     // qui écrit `import { X } from "pkg"` tire la barre entière dans le graphe
     // de compilation. `@mdevs/icons` est importé par 315 fichiers, `sonner` par
@@ -149,10 +458,31 @@ const nextConfig: NextConfig = {
       "shiki",
       "sonner",
     ],
-    prefetchInlining: true,
-    // Aucun cache .next restauré en CI ; option locale pour les disques contraints.
+    prefetchInlining: !isCloudflareTarget,
+    ...(isCloudflareTarget || isNetlifyTarget
+      ? {
+          serverActions: {
+            allowedOrigins: proxyServerActionAllowedOrigins,
+          },
+        }
+      : {}),
+    // CSP par hachage (Subresource Integrity) compatible avec le pré-rendu
+    // statique (`cacheComponents: true`) sans `'unsafe-inline'` sur Vercel.
+    // Sur Cloudflare Workers et Netlify, `proxy.ts` applique déjà un nonce CSP
+    // par requête ; omettre le manifeste SRI allège le bundle Worker et évite
+    // tout conflit d'empreinte avec les réécritures CDN Netlify.
+    ...(isCloudflareTarget || isNetlifyTarget
+      ? {}
+      : {
+          sri: {
+            algorithm: "sha256" as const,
+          },
+        }),
+    // Aucun cache .next restauré en CI ; sur Netlify l'écriture concurrente du
+    // cache disque avec TypeScript 7 fait exploser le pic RAM du conteneur.
     turbopackFileSystemCacheForBuild:
       process.env.GITHUB_ACTIONS !== "true" &&
+      !isNetlifyTarget &&
       process.env.MAI_DISABLE_BUILD_CACHE !== "1",
     // Désactivé : provoque un panic Turbopack (inner_of_upper_lost_follower)
     // quand le cache sur disque se corrompt. À réactiver quand Next.js aura
@@ -163,6 +493,9 @@ const nextConfig: NextConfig = {
     // froids puis la premiere requete `/settings`. En cas de panic, reverter —
     // le cache corrompu survit au changement de code.
     turbopackFileSystemCacheForDev: false,
+    // Conserve `"use cache"`, `cacheLife()` et `cacheTag()` sur Cloudflare
+    // Workers alors que `cacheComponents` y est désactivé (voir ci-dessus).
+    ...(isCloudflareTarget ? { useCache: true } : {}),
   },
   async headers() {
     // La CSP n'est PLUS déclarée ici : elle est construite par requête dans
@@ -194,48 +527,6 @@ const nextConfig: NextConfig = {
         ],
         source: "/sw.js",
       },
-      // Artefacts du jeu Blackline. Les chunks À NOM HACHÉ peuvent être mis en
-      // cache indéfiniment. L'entrée `blackline.js` porte un nom FIXE : son
-      // contenu change à chaque build et référence des chunks hachés. La mettre
-      // en cache un an servait l'ancien plan de chargement après un déploiement
-      // et pouvait demander des chunks supprimés. Règle spécifique APRÈS la
-      // règle générique : elle écrase le Cache-Control pour cette entrée.
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-        source: "/blackline/assets/:path*",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "no-cache, must-revalidate",
-          },
-        ],
-        source: "/blackline/assets/blackline.js",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "no-cache, must-revalidate",
-          },
-        ],
-        source: "/blackline/manifest.json",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-        source: "/blackline/fonts/:path*",
-      },
       // Icônes de laboratoires des modèles. Leur nom ne change pas quand le
       // dessin change : un cache immuable serait trompeur. En revanche, ces
       // fichiers sont servis par notre propre CDN et ne changent que lors
@@ -250,6 +541,27 @@ const nextConfig: NextConfig = {
         ],
         source: "/models/:path*.svg",
       },
+      // Pistes audio et pochettes pré-extraites de mAI Music : servies
+      // directement par le CDN statique avec un cache long, sans mobiliser le
+      // CPU serverless.
+      {
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
+        source: "/music/:path*.mp3",
+      },
+      {
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
+        source: "/music/covers/:path*",
+      },
     ];
   },
   images: {
@@ -263,9 +575,10 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     // Aligné sur l'`img-src` de la CSP : les deux listes sont construites par
     // `lib/security/image-hosts.ts`, avec un `pathname` borné pour chaque hôte.
-    remotePatterns: buildImageRemotePatterns(
-      process.env.NEXT_PUBLIC_MAI_API_URL
-    ),
+    remotePatterns: buildImageRemotePatterns(),
+    // Sur Cloudflare Workers, le binaire natif `sharp` est indisponible et le
+    // budget CPU Free (10 ms) interdit l'optimisation d'image dans le Worker.
+    ...(isCloudflareTarget ? { unoptimized: true } : {}),
   },
   logging: {
     fetches: {
@@ -276,42 +589,89 @@ const nextConfig: NextConfig = {
   // Poids des fonctions Vercel. Le traceur suit les lectures dynamiques
   // (`path.join(process.cwd(), …)`) jusqu'à des dossiers entiers. Aucune route
   // ne lit `docs/` racine, les applications natives ni les tests à l'exécution.
-  // Les clés sont comparées en « contient » par Next (collect-build-traces.js) :
-  // `/*` vise toutes les routes, `/site` toutes celles du Site (pages et
-  // `/api/site/**`). Le curriculum reste tracé pour les routes Quizzly, seules
-  // à le lire (lib/quizzly/load.ts).
+  // Les contenus Site, le catalogue Music et le curriculum Quizzly sont déjà
+  // précompilés en manifestes au build ou lus depuis PostgreSQL : exclure
+  // `./lib/content/**`, `./lib/quizzly/curriculum/**` (72 Mo) et
+  // `./public/music/**` (141 Mo) réduit drastiquement les cold starts et évite
+  // l'éclatement des fonctions Vercel au-delà du plafond Hobby (12 fonctions).
   outputFileTracingExcludes: {
     "/*": [
+      "./.freebuff/**",
       "./.github/**",
       "./apps/code/**",
       "./apps/desktop/**",
       "./apps/mobile/**",
+      "./apps/vibe/**",
       "./docs/**",
+      "./lib/content/**",
+      "./lib/quizzly/curriculum/**",
+      "./public/music/**",
       "./tests/**",
       "./tools/mai-rename/**",
+      // Sur Cloudflare Workers, exclure également les modules natifs/disque
+      // (sharp, pdfkit, nodemailer, otel, redis) afin de rester largement sous
+      // le plafond d'upload Worker.
+      ...(isCloudflareTarget
+        ? [
+            "./node_modules/@ai-sdk/otel/**",
+            "./node_modules/@img/**",
+            "./node_modules/@redis/**",
+            "./node_modules/@vercel/otel/**",
+            "./node_modules/nodemailer/**",
+            "./node_modules/pdfkit/**",
+            "./node_modules/redis/**",
+            "./node_modules/resumable-stream/**",
+            "./node_modules/sharp/**",
+          ]
+        : []),
     ],
-    "/site": ["./lib/quizzly/curriculum/**"],
+    "/api/code/**": [
+      "./lib/content/**",
+      "./lib/quizzly/**",
+      "./public/**",
+      "./scripts/**",
+    ],
   },
-  // Les pages du Site lisent leur contenu sur le système de fichiers à
-  // l'exécution : les actualités (lib/site/news.ts), les fiches modèles
-  // (lib/site/models.ts) et les journaux de version (lib/site/changelog.ts).
-  // Sans ces entrées, un build tracé (standalone) les oublierait et les
-  // pages seraient vides. Les clés sont triées : Biome l'exige.
-  outputFileTracingIncludes: {
-    "/changelog": ["./CHANGELOG.md"],
-    "/site": ["./apps/site/docs/news/**"],
-    "/site/changelog": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
-    "/site/changelog/mai": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
-    "/site/changelog/msearch": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
-    // Fiches des modèles (lib/site/models.ts), lues à l'exécution.
-    "/site/models": ["./apps/site/docs/*/README.md"],
-    "/site/models/[id]": ["./apps/site/docs/*/README.md"],
-    "/site/news": ["./apps/site/docs/news/**"],
-    "/site/news/[slug]": ["./apps/site/docs/news/**"],
-  },
-  partialPrefetching: true,
+  // Les actualités, la documentation, les fiches modèles et les changelogs
+  // sont précompilés au build dans `lib/site/content-manifest.generated.mjs`
+  // (inclus directement dans le bundle JS) : inutile de tracer `lib/content/`
+  // ni `CHANGELOG.md` sur chaque route Vercel. Seul le démon navigateur de
+  // repli reste tracé pour les routes May Computer hors Cloudflare.
+  // Les clés sont triées : Biome l'exige.
+  outputFileTracingIncludes: isCloudflareTarget
+    ? {}
+    : {
+        "/api/agent": ["./scripts/may-computer/browser-daemon.mjs"],
+        "/api/computer/input": ["./scripts/may-computer/browser-daemon.mjs"],
+        "/api/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
+        "/api/may/computer/input": [
+          "./scripts/may-computer/browser-daemon.mjs",
+        ],
+        "/api/may/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
+      },
+  partialPrefetching: !isCloudflareTarget,
   poweredByHeader: false,
   reactCompiler: true,
+  // Sur cible Cloudflare Workers uniquement, remplacer les modules serveur
+  // natifs/disque désactivés (`pdfkit`, `pdf-parse`, `nodemailer`, `sharp`)
+  // par un stub léger afin de rester largement sous le plafond d'upload Worker.
+  // `turbopack.root` reste volontairement absent (voir commentaire ci-dessous).
+  ...(isCloudflareTarget
+    ? {
+        turbopack: {
+          resolveAlias: {
+            "@ai-sdk/otel": "./lib/runtime/cf-disabled-stub.ts",
+            "@vercel/otel": "./lib/runtime/cf-disabled-stub.ts",
+            nodemailer: "./lib/runtime/cf-disabled-stub.ts",
+            "pdf-parse": "./lib/runtime/cf-disabled-stub.ts",
+            pdfkit: "./lib/runtime/cf-disabled-stub.ts",
+            redis: "./lib/runtime/cf-disabled-stub.ts",
+            "resumable-stream": "./lib/runtime/cf-disabled-stub.ts",
+            sharp: "./lib/runtime/cf-disabled-stub.ts",
+          },
+        },
+      }
+    : {}),
   /**
    * Vibe nomme les profils `/@pseudo` : la barre latérale, les notifications,
    * la recherche et le partage construisent tous leurs liens ainsi, et la barre
@@ -352,7 +712,7 @@ const nextConfig: NextConfig = {
    *   « Next.js ignored pnpm-lock.yaml in C:\Users\<user> because it is outside
    *     the current Git repository. To use this directory, set turbopack.root »
    *
-   * Le définir (`root: process.cwd()`, le motif de apps/site/next.config.ts)
+   * Le définir (`root: process.cwd()`)
    * casse la résolution des polices : `app/layout.tsx` ne charge plus, et le
    * journal de dev remplit « Module not found: Can't resolve
    * '@vercel/turbopack-next/internal/font/google/font' » — l'import mapping
@@ -366,4 +726,9 @@ const nextConfig: NextConfig = {
    */
 };
 
-export default withBotId(nextConfig);
+// BotID est propre au réseau Edge Vercel : le désactiver sur Cloudflare et
+// Netlify évite des rewrites vers `api.vercel.com/bot-protection` et des refus
+// sur les routes POST protégées tout en conservant le flux Vercel intact.
+export default isCloudflareTarget || isNetlifyTarget
+  ? nextConfig
+  : withBotId(nextConfig);

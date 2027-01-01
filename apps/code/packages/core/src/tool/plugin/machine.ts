@@ -71,12 +71,15 @@ export const Plugin = {
               "Source and destination must be on different machines (or one on this server); use the shell tool to copy or move files within one machine.",
           })
         yield* access.authorizeExternal([source, target], context)
-        yield* permission.assert({
-          action: "read",
-          resources: [source.resource],
-          save: [FileAccess.always(source)],
-          ...Permission.invocation(context),
-        })
+        yield* permission.assert(
+          {
+            action: "read",
+            resources: [source.resource],
+            save: [FileAccess.always(source)],
+            ...Permission.invocation(context),
+          },
+          { aliases: FileAccess.aliases([source]) },
+        )
         yield* fileWrite.authorize(target, context)
         if (move) yield* fileWrite.authorize(source, context)
         const result = {
@@ -135,11 +138,15 @@ export const Plugin = {
         // Non-relayed remote sources pipeline up to 3x 1 MiB reads in order (capped at 3 MiB in flight) to keep
         // direct Iroh and WebSocket pipes busy; relayed or local sources paginate dynamically per chunk.
         const nonRelayedRemote = source.machine !== undefined && !policy.relayed()
-        const chunks = nonRelayedRemote
-          ? Environment.readAhead(undefined, readChunk, 3 * 1024 * 1024, policy.chunkBytes)
-          : Environment.paginate(undefined, policy.chunkBytes, readChunk)
+        const sourceStream = target.environment.files.writeStream ? source.environment.files.stream : undefined
+        const chunks = sourceStream
+          ? sourceStream(source.absolute)
+          : nonRelayedRemote
+            ? Environment.readAhead(undefined, readChunk, 3 * 1024 * 1024, policy.chunkBytes)
+            : Environment.paginate(undefined, policy.chunkBytes, readChunk)
         if (target.environment.files.writeStream) {
-          yield* target.environment.files.writeStream(target.absolute, chunks)
+          const write = policy.gateWrite(target.environment.files.writeStream(target.absolute, chunks))
+          yield* sourceStream ? policy.gateRead(write) : write
           if (move) yield* source.environment.files.remove(source.absolute)
           return
         }

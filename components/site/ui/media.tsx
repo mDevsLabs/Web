@@ -6,6 +6,7 @@
  */
 
 import { isVideoUrl, type MediaKind, youTubeIdFromUrl } from "@/lib/site/media";
+import { NewsImage } from "./news-image";
 import { NewsVideo } from "./news-video";
 import { NewsYouTube } from "./news-youtube";
 
@@ -54,14 +55,12 @@ export function NewsMedia({
     );
   }
 
-  const layout = fill ? "absolute inset-0 h-full w-full" : "";
-
   return (
-    <img
+    <NewsImage
       alt={alt}
-      className={`${layout} ${className}`}
-      decoding="async"
-      loading={priority ? "eager" : "lazy"}
+      className={className}
+      fill={fill}
+      priority={priority}
       src={src}
     />
   );

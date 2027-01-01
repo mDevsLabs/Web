@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  CrosshairIcon,
   FileTextIcon,
   LayersIcon,
   SearchIcon,
@@ -9,7 +8,6 @@ import {
 } from "@mdevs/icons";
 import { useEffect, useMemo, useState } from "react";
 import useSWR from "swr";
-import { BlacklineSettingsSection } from "@/components/blackline/blackline-settings-section";
 import { PagesSettingsSection } from "@/components/settings/applications/pages-section";
 import { SearchSettingsSection } from "@/components/settings/applications/search-section";
 import { VibeSettingsSection } from "@/components/settings/applications/vibe-section";
@@ -64,7 +62,7 @@ export function ApplicationsTab() {
           Applications intégrées
         </div>
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-          Paramètres de Vibe, Recherche, Blackline et Pages
+          Paramètres de Vibe, Recherche et Pages
         </h2>
         <p className="text-xs sm:text-sm text-muted-foreground">
           Centralisez la configuration de vos applications satellites mAI. Les
@@ -87,13 +85,6 @@ export function ApplicationsTab() {
           >
             <SearchIcon className="size-3.5 text-primary" />
             Recherche
-          </a>
-          <a
-            className="chip flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-            href="#blackline"
-          >
-            <CrosshairIcon className="size-3.5 text-primary" />
-            Blackline
           </a>
           <a
             className="chip flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
@@ -122,33 +113,6 @@ export function ApplicationsTab() {
         searchResultsMax={searchResultsMax}
         userPrefData={userPrefData}
       />
-
-      {/* SECTION BLACKLINE */}
-      <section
-        className="flex flex-col gap-6 scroll-mt-24 border-t border-border/50 pt-4"
-        id="blackline"
-      >
-        <div className="flex items-center justify-between border-b border-border/50 pb-3">
-          <div className="flex items-center gap-2.5">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <CrosshairIcon className="size-4" />
-            </span>
-            <div>
-              <h3 className="text-base font-bold text-foreground sm:text-lg">
-                Blackline
-              </h3>
-              <p className="text-xs text-muted-foreground">
-                FPS tactique 3D en solo contre des bots
-              </p>
-            </div>
-          </div>
-          <span className="chip text-[11px] font-semibold uppercase">
-            PEGI 16
-          </span>
-        </div>
-
-        <BlacklineSettingsSection />
-      </section>
 
       {/* SECTION PAGES */}
       <PagesSettingsSection />

@@ -1,2143 +1,2204 @@
 {
+  "flashcards": [
+    {
+      "answer": "Marco parle de la veille. / Demain il y a EPS.",
+      "hint": "Marco cite les cours d'hier et Sara annonce la gym demain.",
+      "id": "5e-italien-10-fc-1",
+      "question": "Dialogue : « Marco : Ieri ho avuto matematica e italiano. — Sara : Anch'io! Domani abbiamo educazione fisica. » Quelles affirmations sont vraies ?"
+    },
+    {
+      "answer": "Luca trouve l'histoire intéressante. / Le prof pense que la géo est utile.",
+      "hint": "Luca va bien et trouve l'histoire intéressante ; le prof valorise aussi la géo.",
+      "id": "5e-italien-10-fc-2",
+      "question": "Dialogue : « Prof : Come va oggi? — Luca : Bene, grazie. La lezione di storia è interessante. — Prof : Secondo me anche la geografia è utile. » Quelles réponses sont correctes ?"
+    },
+    {
+      "answer": "Giulia n'a pas fait les devoirs de sciences hier. / La mère propose de finir demain après l'école.",
+      "hint": "Giulia avoue hier ; la mère fixe demain après les cours.",
+      "id": "5e-italien-10-fc-3",
+      "question": "Dialogue : « Giulia : Ieri non ho fatto i compiti di scienze. — Mamma : Domani li finisci dopo scuola. — Giulia : Va bene, prometto. » Quelles affirmations sont vraies ?"
+    },
+    {
+      "answer": "Tommaso trouve l'italien facile. / Anna préfère le français.",
+      "hint": "Tommaso compare deux langues ; Anna préfère le français et rappelle un test demain.",
+      "id": "5e-italien-10-fc-4",
+      "question": "Dialogue : « Tommaso : Per me l'italiano è facile ma il francese è difficile. — Anna : Io preferisco il francese. Domani abbiamo un test. » Quelles infos sont correctes ?"
+    }
+  ],
   "id": "5e-italien-10",
-  "year": "5e",
-  "subject": "italien",
-  "title": "Vers l'examen en l'italien",
   "order": 10,
+  "subject": "italien",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Compréhension » et « Expression »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Compréhension",
+      "Unité 2 — Expression",
+      "Marco cite les cours d'hier et Sara annonce la gym demain.",
+      "Luca va bien et trouve l'histoire intéressante ; le prof valorise aussi la géo.",
+      "Giulia avoue hier ; la mère fixe demain après les cours."
+    ],
+    "summary": "Synthèse de Italien (5e) sur « Vers l'examen en l'italien » : Compréhension et Expression.",
+    "title": "Vers l'examen en l'italien"
+  },
+  "title": "Vers l'examen en l'italien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Compréhension",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Marco : Ieri ho avuto matematica e italiano. — Sara : Anch'io! Domani abbiamo educazione fisica. » Quelles affirmations sont vraies ?",
+              "correctAnswers": [0, 2],
               "explanation": "Marco cite les cours d'hier et Sara annonce la gym demain.",
+              "id": "q1",
               "options": [
                 "Marco parle de la veille.",
                 "Sara dit qu'elle n'a pas eu italien.",
                 "Demain il y a EPS.",
                 "Marco a eu seulement sport."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Dialogue : « Marco : Ieri ho avuto matematica e italiano. — Sara : Anch'io! Domani abbiamo educazione fisica. » Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ieri ho avuto matematica » : quel jour parle Marco ?",
+              "correctAnswers": [1],
               "explanation": "« Ieri » signifie hier.",
+              "id": "q2",
               "options": ["Aujourd'hui", "Hier", "Demain", "Lundi prochain"],
-              "correctAnswers": [1]
+              "question": "« Ieri ho avuto matematica » : quel jour parle Marco ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Anch'io! » veut dire :",
+              "correctAnswers": [1],
               "explanation": "« Anch'io » = moi aussi.",
+              "id": "q3",
               "options": [
                 "Moi non plus",
                 "Moi aussi",
                 "Moi d'abord",
                 "Chez moi"
               ],
-              "correctAnswers": [1]
+              "question": "« Anch'io! » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« educazione fisica » correspond à :",
+              "correctAnswers": [1],
               "explanation": "C'est le cours de sport à l'école.",
+              "id": "q4",
               "options": ["Arts plastiques", "EPS", "Musique", "Latin"],
-              "correctAnswers": [1]
+              "question": "« educazione fisica » correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« abbiamo » est la forme de « avere » pour :",
+              "correctAnswers": [2],
               "explanation": "Terminaison -iamo = nous.",
+              "id": "q5",
               "options": ["io", "tu", "noi", "loro"],
-              "correctAnswers": [2]
+              "question": "« abbiamo » est la forme de « avere » pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ho avuto » est au :",
+              "correctAnswers": [1],
               "explanation": "Passato prossimo de « avere ».",
+              "id": "q6",
               "options": ["présent", "passé composé", "futur", "impératif"],
-              "correctAnswers": [1]
+              "question": "« ho avuto » est au :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Domani » indique :",
+              "correctAnswers": [1],
               "explanation": "« Domani » = demain.",
+              "id": "q7",
               "options": ["hier", "demain", "maintenant", "souvent"],
-              "correctAnswers": [1]
+              "question": "« Domani » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot lie Marco et Sara dans le dialogue ?",
+              "correctAnswers": [1],
               "explanation": "Sara partage la même idée avec « anch'io ».",
+              "id": "q8",
               "options": ["Però", "Anch'io", "Mai", "Niente"],
-              "correctAnswers": [1]
+              "question": "Quel mot lie Marco et Sara dans le dialogue ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« matematica » signifie :",
+              "correctAnswers": [1],
               "explanation": "Vocabulaire scolaire courant.",
+              "id": "q9",
               "options": ["histoire", "maths", "géo", "français"],
-              "correctAnswers": [1]
+              "question": "« matematica » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le dialogue se situe surtout :",
+              "correctAnswers": [1],
               "explanation": "Ils évoquent hier et demain à l'école.",
+              "id": "q10",
               "options": [
                 "à la maison le soir",
                 "au contexte scolaire",
                 "en vacances",
                 "au supermarché"
               ],
-              "correctAnswers": [1]
+              "question": "Le dialogue se situe surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Prof : Come va oggi? — Luca : Bene, grazie. La lezione di storia è interessante. — Prof : Secondo me anche la geografia è utile. » Quelles réponses sont correctes ?",
+              "correctAnswers": [1, 3],
               "explanation": "Luca va bien et trouve l'histoire intéressante ; le prof valorise aussi la géo.",
+              "id": "q1",
               "options": [
                 "Luca dit que ça va mal.",
                 "Luca trouve l'histoire intéressante.",
                 "Le prof trouve la géo inutile.",
                 "Le prof pense que la géo est utile."
               ],
-              "correctAnswers": [1, 3]
+              "question": "Dialogue : « Prof : Come va oggi? — Luca : Bene, grazie. La lezione di storia è interessante. — Prof : Secondo me anche la geografia è utile. » Quelles réponses sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Come va oggi? » demande :",
+              "correctAnswers": [1],
               "explanation": "Formule de politesse = comment ça va aujourd'hui.",
+              "id": "q2",
               "options": [
                 "Quelle heure est-il ?",
                 "Comment ça va ?",
                 "Où habites-tu ?",
                 "Quel âge as-tu ?"
               ],
-              "correctAnswers": [1]
+              "question": "« Come va oggi? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Bene, grazie » exprime :",
+              "correctAnswers": [2],
               "explanation": "Réponse positive polie.",
+              "id": "q3",
               "options": [
                 "un refus",
                 "un avis négatif",
                 "que ça va bien",
                 "une question"
               ],
-              "correctAnswers": [2]
+              "question": "« Bene, grazie » exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« interessante » veut dire :",
+              "correctAnswers": [1],
               "explanation": "Adjectif d'opinion positif.",
+              "id": "q4",
               "options": ["ennuyeux", "intéressant", "difficile", "facile"],
-              "correctAnswers": [1]
+              "question": "« interessante » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Secondo me » introduit :",
+              "correctAnswers": [1],
               "explanation": "Expression d'avis = selon moi.",
+              "id": "q5",
               "options": ["une heure", "un avis", "une date", "un ordre"],
-              "correctAnswers": [1]
+              "question": "« Secondo me » introduit :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« utile » est le contraire de :",
+              "correctAnswers": [0],
               "explanation": "Utile = qui sert ; inutile = qui ne sert pas.",
+              "id": "q6",
               "options": ["inutile", "bello", "facile", "lungo"],
-              "correctAnswers": [0]
+              "question": "« utile » est le contraire de :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« lezione di storia » : quel cours ?",
+              "correctAnswers": [0],
               "explanation": "Storia = histoire.",
+              "id": "q7",
               "options": ["histoire", "sport", "anglais", "techno"],
-              "correctAnswers": [0]
+              "question": "« lezione di storia » : quel cours ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« geografia » signifie :",
+              "correctAnswers": [0],
               "explanation": "Matière scolaire géographie.",
+              "id": "q8",
               "options": [
                 "géographie",
                 "grammaire",
                 "gymnastique",
                 "géométrie seule"
               ],
-              "correctAnswers": [0]
+              "question": "« geografia » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« oggi » veut dire :",
+              "correctAnswers": [1],
               "explanation": "Repère temporel du dialogue.",
+              "id": "q9",
               "options": ["hier", "aujourd'hui", "demain", "jamais"],
-              "correctAnswers": [1]
+              "question": "« oggi » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Qui donne un avis sur la géographie ?",
+              "correctAnswers": [1],
               "explanation": "Le professeur dit « secondo me ».",
+              "id": "q10",
               "options": [
                 "Luca seulement",
                 "le professeur",
                 "personne",
                 "Sara"
               ],
-              "correctAnswers": [1]
+              "question": "Qui donne un avis sur la géographie ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Giulia : Ieri non ho fatto i compiti di scienze. — Mamma : Domani li finisci dopo scuola. — Giulia : Va bene, prometto. » Quelles affirmations sont vraies ?",
+              "correctAnswers": [1, 2],
               "explanation": "Giulia avoue hier ; la mère fixe demain après les cours.",
+              "id": "q1",
               "options": [
                 "Giulia a tout fini hier.",
                 "Giulia n'a pas fait les devoirs de sciences hier.",
                 "La mère propose de finir demain après l'école.",
                 "Giulia refuse."
               ],
-              "correctAnswers": [1, 2]
+              "question": "Dialogue : « Giulia : Ieri non ho fatto i compiti di scienze. — Mamma : Domani li finisci dopo scuola. — Giulia : Va bene, prometto. » Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« compiti » signifie :",
+              "correctAnswers": [0],
               "explanation": "Devoirs scolaires.",
+              "id": "q2",
               "options": ["devoirs", "cahiers", "crayons", "notes"],
-              "correctAnswers": [0]
+              "question": "« compiti » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« non ho fatto » exprime :",
+              "correctAnswers": [1],
               "explanation": "Négation au passé avec « fare ».",
+              "id": "q3",
               "options": [
                 "j'ai fait",
                 "je n'ai pas fait",
                 "je ferai",
                 "je fais"
               ],
-              "correctAnswers": [1]
+              "question": "« non ho fatto » exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« scienze » correspond à :",
+              "correctAnswers": [0],
               "explanation": "Matière sciences.",
+              "id": "q4",
               "options": ["sciences", "musique", "arts", "EPS"],
-              "correctAnswers": [0]
+              "question": "« scienze » correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Domani li finisci » : « li » remplace :",
+              "correctAnswers": [0],
               "explanation": "Pronom « li » = les (devoirs).",
+              "id": "q5",
               "options": ["les devoirs", "la mère", "l'école", "demain"],
-              "correctAnswers": [0]
+              "question": "« Domani li finisci » : « li » remplace :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« dopo scuola » veut dire :",
+              "correctAnswers": [2],
               "explanation": "Après la fin des cours.",
+              "id": "q6",
               "options": [
                 "avant l'école",
                 "pendant la classe",
                 "après l'école",
                 "le week-end"
               ],
-              "correctAnswers": [2]
+              "question": "« dopo scuola » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« prometto » signifie :",
+              "correctAnswers": [0],
               "explanation": "Je promets.",
+              "id": "q7",
               "options": ["je promets", "j'oublie", "je refuse", "je dors"],
-              "correctAnswers": [0]
+              "question": "« prometto » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Va bene » accepte :",
+              "correctAnswers": [1],
               "explanation": "Accord avec le plan proposé.",
+              "id": "q8",
               "options": ["un refus", "un accord", "une colère", "un silence"],
-              "correctAnswers": [1]
+              "question": "« Va bene » accepte :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ieri » situe l'action de Giulia :",
+              "correctAnswers": [1],
               "explanation": "Hier au passé.",
+              "id": "q9",
               "options": ["demain", "hier", "maintenant", "toujours"],
-              "correctAnswers": [1]
+              "question": "« Ieri » situe l'action de Giulia :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Qui parle à Giulia ?",
+              "correctAnswers": [1],
               "explanation": "« Mamma » dans le texte.",
+              "id": "q10",
               "options": ["le prof", "la mère", "un ami", "le directeur"],
-              "correctAnswers": [1]
+              "question": "Qui parle à Giulia ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Tommaso : Per me l'italiano è facile ma il francese è difficile. — Anna : Io preferisco il francese. Domani abbiamo un test. » Quelles infos sont correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Tommaso compare deux langues ; Anna préfère le français et rappelle un test demain.",
+              "id": "q1",
               "options": [
                 "Tommaso trouve l'italien facile.",
                 "Tommaso adore le français.",
                 "Anna préfère le français.",
                 "Demain il y a un contrôle."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Dialogue : « Tommaso : Per me l'italiano è facile ma il francese è difficile. — Anna : Io preferisco il francese. Domani abbiamo un test. » Quelles infos sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Per me » exprime :",
+              "correctAnswers": [1],
               "explanation": "Pour moi = avis personnel.",
+              "id": "q2",
               "options": ["une heure", "un avis", "une adresse", "un prix"],
-              "correctAnswers": [1]
+              "question": "« Per me » exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« facile » opposé de :",
+              "correctAnswers": [0],
               "explanation": "Facile vs difficile.",
+              "id": "q3",
               "options": ["difficile", "bello", "utile", "lungo"],
-              "correctAnswers": [0]
+              "question": "« facile » opposé de :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« preferisco » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Je préfère.",
+              "id": "q4",
               "options": ["je préfère", "je déteste", "j'oublie", "j'attends"],
-              "correctAnswers": [0]
+              "question": "« preferisco » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ma » dans le dialogue signifie :",
+              "correctAnswers": [0],
               "explanation": "Conjonction mais.",
+              "id": "q5",
               "options": ["mais", "et", "ou", "car"],
-              "correctAnswers": [0]
+              "question": "« ma » dans le dialogue signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« test » ici c'est :",
+              "correctAnswers": [0],
               "explanation": "Contrôle ou évaluation.",
+              "id": "q6",
               "options": ["un contrôle", "une sortie", "un repas", "une fête"],
-              "correctAnswers": [0]
+              "question": "« test » ici c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle langue Anna préfère-t-elle ?",
+              "correctAnswers": [1],
               "explanation": "Elle dit « preferisco il francese ».",
+              "id": "q7",
               "options": ["italien", "français", "anglais", "allemand"],
-              "correctAnswers": [1]
+              "question": "Quelle langue Anna préfère-t-elle ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« difficile » décrit ici :",
+              "correctAnswers": [0],
               "explanation": "Tommaso parle du français.",
+              "id": "q8",
               "options": [
                 "le français pour Tommaso",
                 "l'EPS",
                 "la cantine",
                 "le bus"
               ],
-              "correctAnswers": [0]
+              "question": "« difficile » décrit ici :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Domani abbiamo un test » : quand ?",
+              "correctAnswers": [1],
               "explanation": "Demain.",
+              "id": "q9",
               "options": ["hier", "demain", "la semaine dernière", "jamais"],
-              "correctAnswers": [1]
+              "question": "« Domani abbiamo un test » : quand ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le dialogue parle surtout de :",
+              "correctAnswers": [1],
               "explanation": "Langues et évaluation scolaire.",
+              "id": "q10",
               "options": ["cuisine", "langues et école", "météo", "vacances"],
-              "correctAnswers": [1]
+              "question": "Le dialogue parle surtout de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Prof : Ieri siamo andati al museo. — Ele : Che bello! Domani raccontiamo la visita in classe. — Prof : Portate un quaderno. » Quelles phrases sont vraies ?",
+              "correctAnswers": [1, 2],
               "explanation": "Sortie hier au musée ; demain exposé ; quaderno demandé.",
+              "id": "q1",
               "options": [
                 "Ils iront au musée demain.",
                 "Hier ils sont allés au museo.",
                 "Demain ils racontent la visite.",
                 "Il faut apporter un cahier."
               ],
-              "correctAnswers": [1, 2]
+              "question": "Dialogue : « Prof : Ieri siamo andati al museo. — Ele : Che bello! Domani raccontiamo la visita in classe. — Prof : Portate un quaderno. » Quelles phrases sont vraies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« siamo andati » utilise l'auxiliaire :",
+              "correctAnswers": [1],
               "explanation": "Andare → essere au passé.",
+              "id": "q2",
               "options": ["avere", "essere", "fare", "dire"],
-              "correctAnswers": [1]
+              "question": "« siamo andati » utilise l'auxiliaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« museo » signifie :",
+              "correctAnswers": [0],
               "explanation": "Lieu culturel.",
+              "id": "q3",
               "options": ["musée", "stade", "cinéma", "bibliothèque"],
-              "correctAnswers": [0]
+              "question": "« museo » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Che bello! » montre :",
+              "correctAnswers": [1],
               "explanation": "Enthousiasme positif.",
+              "id": "q4",
               "options": ["ennui", "enthousiasme", "colère", "peur"],
-              "correctAnswers": [1]
+              "question": "« Che bello! » montre :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« raccontiamo » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Nous racontons / nous allons raconter.",
+              "id": "q5",
               "options": [
                 "nous racontons",
                 "nous mangeons",
                 "nous dormons",
                 "nous courons"
               ],
-              "correctAnswers": [0]
+              "question": "« raccontiamo » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« in classe » signifie :",
+              "correctAnswers": [0],
               "explanation": "En classe, à l'école.",
+              "id": "q6",
               "options": ["en classe", "à la maison", "dans la rue", "au parc"],
-              "correctAnswers": [0]
+              "question": "« in classe » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Portate » est à l'impératif :",
+              "correctAnswers": [0],
               "explanation": "Ordre au pluriel (vous).",
+              "id": "q7",
               "options": ["vous (impératif)", "je", "lui", "noi"],
-              "correctAnswers": [0]
+              "question": "« Portate » est à l'impératif :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« quaderno » c'est :",
+              "correctAnswers": [0],
               "explanation": "Cahier scolaire.",
+              "id": "q8",
               "options": ["un cahier", "un stylo", "une gomme", "une règle"],
-              "correctAnswers": [0]
+              "question": "« quaderno » c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« visita » dans le texte :",
+              "correctAnswers": [0],
               "explanation": "La visite du musée.",
+              "id": "q9",
               "options": ["la visite", "le devoir", "le test", "le sport"],
-              "correctAnswers": [0]
+              "question": "« visita » dans le texte :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ieri » indique que la sortie :",
+              "correctAnswers": [0],
               "explanation": "Déjà faite hier.",
+              "id": "q10",
               "options": [
                 "est passée",
                 "est demain",
                 "n'existe pas",
                 "est dans un mois"
               ],
-              "correctAnswers": [0]
+              "question": "« Ieri » indique que la sortie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Chiara : La mensa è buona oggi. — Paolo : Per me è un po' cara. — Chiara : Ieri ho mangiato pasta e insalata. » Quelles affirmations conviennent ?",
+              "correctAnswers": [0, 3],
               "explanation": "Chiara apprécie ; Paolo trouve un peu cher ; hier pasta et salade.",
+              "id": "q1",
               "options": [
                 "Chiara dit que la cantine est bonne aujourd'hui.",
                 "Paolo trouve la cantine un peu chère.",
                 "Chiara n'a rien mangé hier.",
                 "Hier Chiara a mangé pâtes et salade."
               ],
-              "correctAnswers": [0, 3]
+              "question": "Dialogue : « Chiara : La mensa è buona oggi. — Paolo : Per me è un po' cara. — Chiara : Ieri ho mangiato pasta e insalata. » Quelles affirmations conviennent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« mensa » à l'école :",
+              "correctAnswers": [0],
               "explanation": "Cantine scolaire.",
+              "id": "q2",
               "options": ["cantine", "cour", "bibliothèque", "infirmerie"],
-              "correctAnswers": [0]
+              "question": "« mensa » à l'école :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« un po' » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Un peu.",
+              "id": "q3",
               "options": ["un peu", "beaucoup", "jamais", "toujours"],
-              "correctAnswers": [0]
+              "question": "« un po' » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« cara » signifie :",
+              "correctAnswers": [0],
               "explanation": "Chère (prix).",
+              "id": "q4",
               "options": ["chère", "gratuite", "froide", "vide"],
-              "correctAnswers": [0]
+              "question": "« cara » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ho mangiato » est au :",
+              "correctAnswers": [0],
               "explanation": "Passato prossimo de mangiare.",
+              "id": "q5",
               "options": ["passé", "futur", "présent", "conditionnel"],
-              "correctAnswers": [0]
+              "question": "« ho mangiato » est au :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« pasta » signifie :",
+              "correctAnswers": [0],
               "explanation": "Pâtes.",
+              "id": "q6",
               "options": ["pâtes", "pain", "viande", "poisson"],
-              "correctAnswers": [0]
+              "question": "« pasta » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« insalata » c'est :",
+              "correctAnswers": [0],
               "explanation": "Salade.",
+              "id": "q7",
               "options": ["salade", "soupe", "dessert", "boisson"],
-              "correctAnswers": [0]
+              "question": "« insalata » c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« oggi » dans la première phrase :",
+              "correctAnswers": [0],
               "explanation": "Aujourd'hui.",
+              "id": "q8",
               "options": ["aujourd'hui", "hier", "demain", "souvent"],
-              "correctAnswers": [0]
+              "question": "« oggi » dans la première phrase :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Per me » de Paolo introduit :",
+              "correctAnswers": [0],
               "explanation": "Son opinion sur le prix.",
+              "id": "q9",
               "options": ["un avis", "une heure", "un lieu", "un nombre"],
-              "correctAnswers": [0]
+              "question": "« Per me » de Paolo introduit :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le sujet principal :",
+              "correctAnswers": [0],
               "explanation": "Repas à la cantine.",
+              "id": "q10",
               "options": [
                 "la cantine et le repas",
                 "le bus",
                 "les vacances",
                 "la musique"
               ],
-              "correctAnswers": [0]
+              "question": "Le sujet principal :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Matteo : Domani non c'è scuola, è festa. — Lisa : Bene! Ieri ho studiato matematica tutta la sera. — Matteo : Io ho giocato a calcio. » Quelles infos sont exactes ?",
+              "correctAnswers": [1, 2],
               "explanation": "Pas d'école demain ; Lisa a révisé hier soir ; Matteo a joué au foot.",
+              "id": "q1",
               "options": [
                 "Demain il y a cours normaux.",
                 "Demain pas d'école (fête).",
                 "Lisa a étudié les maths hier soir.",
                 "Matteo a étudié toute la soirée."
               ],
-              "correctAnswers": [1, 2]
+              "question": "Dialogue : « Matteo : Domani non c'è scuola, è festa. — Lisa : Bene! Ieri ho studiato matematica tutta la sera. — Matteo : Io ho giocato a calcio. » Quelles infos sont exactes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« non c'è scuola » signifie :",
+              "correctAnswers": [0],
               "explanation": "Il n'y a pas école.",
+              "id": "q2",
               "options": ["pas d'école", "double cours", "examen", "retard"],
-              "correctAnswers": [0]
+              "question": "« non c'è scuola » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« festa » ici :",
+              "correctAnswers": [0],
               "explanation": "Jour férié ou fête sans cours.",
+              "id": "q3",
               "options": [
                 "jour sans cours / fête",
                 "punition",
                 "devoir",
                 "contrôle"
               ],
-              "correctAnswers": [0]
+              "question": "« festa » ici :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ho studiato » : action de Lisa :",
+              "correctAnswers": [0],
               "explanation": "Étudier au passé.",
+              "id": "q4",
               "options": ["étudier (passé)", "jouer", "dormir", "manger"],
-              "correctAnswers": [0]
+              "question": "« ho studiato » : action de Lisa :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« tutta la sera » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Toute la soirée.",
+              "id": "q5",
               "options": [
                 "toute la soirée",
                 "cinq minutes",
                 "le matin",
                 "demain"
               ],
-              "correctAnswers": [0]
+              "question": "« tutta la sera » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ho giocato a calcio » :",
+              "correctAnswers": [0],
               "explanation": "Jouer au football.",
+              "id": "q6",
               "options": [
                 "jouer au foot",
                 "faire de la natation",
                 "lire",
                 "chanter"
               ],
-              "correctAnswers": [0]
+              "question": "« ho giocato a calcio » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Domani » concerne :",
+              "correctAnswers": [0],
               "explanation": "Le jour sans école.",
+              "id": "q7",
               "options": ["demain", "hier", "hier soir", "maintenant"],
-              "correctAnswers": [0]
+              "question": "« Domani » concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Bene! » de Lisa montre :",
+              "correctAnswers": [0],
               "explanation": "Contente qu'il n'y ait pas école.",
+              "id": "q8",
               "options": ["joie", "tristesse", "peur", "colère"],
-              "correctAnswers": [0]
+              "question": "« Bene! » de Lisa montre :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ieri » situe l'action de Lisa :",
+              "correctAnswers": [0],
               "explanation": "Hier.",
+              "id": "q9",
               "options": ["hier", "demain", "aujourd'hui", "jamais"],
-              "correctAnswers": [0]
+              "question": "« Ieri » situe l'action de Lisa :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Qui a fait du sport hier ?",
+              "correctAnswers": [0],
               "explanation": "Matteo dit « ho giocato a calcio ».",
+              "id": "q10",
               "options": ["Matteo", "Lisa", "le prof", "personne"],
-              "correctAnswers": [0]
+              "question": "Qui a fait du sport hier ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Insegnante : Per favore, silenzio! — Marco : Scusi, ieri ero malato. — Insegnante : Va bene, siediti. Domani porta il certificato. » Quelles réponses sont correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Demande de silence ; Marco excusé car malade hier ; certificat demain.",
+              "id": "q1",
               "options": [
                 "Le prof demande le silence.",
                 "Marco dit qu'il était malade hier.",
                 "Marco refuse de s'asseoir.",
                 "Demain Marco doit apporter un certificat."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Dialogue : « Insegnante : Per favore, silenzio! — Marco : Scusi, ieri ero malato. — Insegnante : Va bene, siediti. Domani porta il certificato. » Quelles réponses sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Per favore » veut dire :",
+              "correctAnswers": [0],
               "explanation": "S'il vous plaît.",
+              "id": "q2",
               "options": ["s'il vous plaît", "merci", "au revoir", "pardon"],
-              "correctAnswers": [0]
+              "question": "« Per favore » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« silenzio » signifie :",
+              "correctAnswers": [0],
               "explanation": "Silence.",
+              "id": "q3",
               "options": ["silence", "bruit", "course", "jeu"],
-              "correctAnswers": [0]
+              "question": "« silenzio » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Scusi » est :",
+              "correctAnswers": [0],
               "explanation": "Excusez-moi (forme polie).",
+              "id": "q4",
               "options": ["excusez-moi", "bonjour", "au revoir", "oui"],
-              "correctAnswers": [0]
+              "question": "« Scusi » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ero malato » : temps et sens ?",
+              "correctAnswers": [0],
               "explanation": "Imparfait = j'étais malade.",
+              "id": "q5",
               "options": [
                 "j'étais malade",
                 "je suis guéri demain",
                 "je mange",
                 "je cours"
               ],
-              "correctAnswers": [0]
+              "question": "« ero malato » : temps et sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« siediti » ordonne :",
+              "correctAnswers": [0],
               "explanation": "Impératif assieds-toi.",
+              "id": "q6",
               "options": ["assieds-toi", "lève-toi", "pars", "crie"],
-              "correctAnswers": [0]
+              "question": "« siediti » ordonne :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« certificato » ici :",
+              "correctAnswers": [0],
               "explanation": "Certificat médical scolaire.",
+              "id": "q7",
               "options": ["certificat médical", "devoir", "cahier", "ticket"],
-              "correctAnswers": [0]
+              "question": "« certificato » ici :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« porta » (demain) veut dire :",
+              "correctAnswers": [0],
               "explanation": "Apporter.",
+              "id": "q8",
               "options": ["apporter", "jeter", "oublier", "vendre"],
-              "correctAnswers": [0]
+              "question": "« porta » (demain) veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ieri » explique :",
+              "correctAnswers": [0],
               "explanation": "Absence ou état d'hier.",
+              "id": "q9",
               "options": ["hier", "demain", "maintenant", "souvent"],
-              "correctAnswers": [0]
+              "question": "« Ieri » explique :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Qui parle en premier ?",
+              "correctAnswers": [0],
               "explanation": "L'enseignant (« Insegnante »).",
+              "id": "q10",
               "options": ["l'enseignant", "Marco", "la mère", "Anna"],
-              "correctAnswers": [0]
+              "question": "Qui parle en premier ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Sofia : Secondo me il libro di inglese è noioso. — Leo : Io lo trovo utile per domani. — Sofia : Ieri ho letto dieci pagine. » Quelles affirmations sont vraies ?",
+              "correctAnswers": [0, 2],
               "explanation": "Sofia trouve le livre ennuyeux ; Leo utile pour demain ; Sofia a lu hier.",
+              "id": "q1",
               "options": [
                 "Sofia trouve le manuel d'anglais ennuyeux.",
                 "Leo trouve le livre inutile.",
                 "Leo pense que c'est utile pour demain.",
                 "Sofia n'a rien lu hier."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Dialogue : « Sofia : Secondo me il libro di inglese è noioso. — Leo : Io lo trovo utile per domani. — Sofia : Ieri ho letto dieci pagine. » Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« noioso » signifie :",
+              "correctAnswers": [0],
               "explanation": "Ennuyeux.",
+              "id": "q2",
               "options": ["ennuyeux", "passionnant", "court", "neuf"],
-              "correctAnswers": [0]
+              "question": "« noioso » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« lo trovo » : « lo » remplace :",
+              "correctAnswers": [0],
               "explanation": "Le livre (masculin singulier).",
+              "id": "q3",
               "options": ["le livre", "Sofia", "demain", "l'école"],
-              "correctAnswers": [0]
+              "question": "« lo trovo » : « lo » remplace :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« inglese » c'est :",
+              "correctAnswers": [0],
               "explanation": "Langue anglaise.",
+              "id": "q4",
               "options": ["anglais", "italien", "espagnol", "allemand"],
-              "correctAnswers": [0]
+              "question": "« inglese » c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ho letto » veut dire :",
+              "correctAnswers": [0],
               "explanation": "J'ai lu (passé).",
+              "id": "q5",
               "options": ["j'ai lu", "je lis", "je lirai", "j'écris"],
-              "correctAnswers": [0]
+              "question": "« ho letto » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« dieci pagine » : combien ?",
+              "correctAnswers": [0],
               "explanation": "Dix pages.",
+              "id": "q6",
               "options": ["dix", "deux", "cent", "zéro"],
-              "correctAnswers": [0]
+              "question": "« dieci pagine » : combien ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Secondo me » de Sofia :",
+              "correctAnswers": [0],
               "explanation": "Selon moi = avis.",
+              "id": "q7",
               "options": ["un avis", "une date", "un lieu", "un nombre"],
-              "correctAnswers": [0]
+              "question": "« Secondo me » de Sofia :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« utile per domani » : Leo pense que le livre sert :",
+              "correctAnswers": [0],
               "explanation": "Pour la préparation de demain.",
+              "id": "q8",
               "options": ["pour demain", "pour hier", "jamais", "à la cantine"],
-              "correctAnswers": [0]
+              "question": "« utile per domani » : Leo pense que le livre sert :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ieri » avec « ho letto » :",
+              "correctAnswers": [0],
               "explanation": "Lecture faite hier.",
+              "id": "q9",
               "options": [
                 "action passée hier",
                 "action future",
                 "maintenant",
                 "interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« Ieri » avec « ho letto » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le « libro » est de quelle matière ?",
+              "correctAnswers": [0],
               "explanation": "Libro di inglese.",
+              "id": "q10",
               "options": ["anglais", "EPS", "cuisine", "histoire seule"],
-              "correctAnswers": [0]
+              "question": "Le « libro » est de quelle matière ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « Amico : Hai fatto i compiti di musica? — Tu : Ieri sì, erano facili. Domani porto la chitarra a scuola. — Amico : Che bello! » Quelles infos sont correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Devoirs faits hier, faciles ; guitare apportée demain.",
+              "id": "q1",
               "options": [
                 "Les devoirs de musique sont faits (hier).",
                 "Les devoirs étaient difficiles.",
                 "Demain tu apportes la guitare.",
                 "Tu refuses d'aller à l'école."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Dialogue : « Amico : Hai fatto i compiti di musica? — Tu : Ieri sì, erano facili. Domani porto la chitarra a scuola. — Amico : Che bello! » Quelles infos sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Hai fatto i compiti » demande :",
+              "correctAnswers": [0],
               "explanation": "As-tu fait les devoirs ?",
+              "id": "q2",
               "options": [
                 "as-tu fait les devoirs",
                 "quelle heure",
                 "où es-tu",
                 "comment t'appelles-tu"
               ],
-              "correctAnswers": [0]
+              "question": "« Hai fatto i compiti » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« musica » signifie :",
+              "correctAnswers": [0],
               "explanation": "Musique (cours).",
+              "id": "q3",
               "options": ["musique", "maths", "sport", "latin"],
-              "correctAnswers": [0]
+              "question": "« musica » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« erano facili » : les devoirs étaient :",
+              "correctAnswers": [0],
               "explanation": "Faciles à l'imparfait.",
+              "id": "q4",
               "options": ["faciles", "impossibles", "longs", "interdits"],
-              "correctAnswers": [0]
+              "question": "« erano facili » : les devoirs étaient :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« chitarra » c'est :",
+              "correctAnswers": [0],
               "explanation": "Guitare.",
+              "id": "q5",
               "options": ["guitare", "piano", "trompette", "batterie"],
-              "correctAnswers": [0]
+              "question": "« chitarra » c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« porto » demain :",
+              "correctAnswers": [0],
               "explanation": "J'apporte.",
+              "id": "q6",
               "options": ["j'apporte", "j'oublie", "je vends", "je casse"],
-              "correctAnswers": [0]
+              "question": "« porto » demain :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« a scuola » veut dire :",
+              "correctAnswers": [0],
               "explanation": "À l'école.",
+              "id": "q7",
               "options": ["à l'école", "à la plage", "chez moi", "au cinéma"],
-              "correctAnswers": [0]
+              "question": "« a scuola » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ieri sì » répond :",
+              "correctAnswers": [0],
               "explanation": "Confirmation pour hier.",
+              "id": "q8",
               "options": ["oui pour hier", "non", "peut-être demain", "jamais"],
-              "correctAnswers": [0]
+              "question": "« Ieri sì » répond :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Che bello! » de l'ami montre :",
+              "correctAnswers": [0],
               "explanation": "Réaction positive.",
+              "id": "q9",
               "options": ["enthousiasme", "colère", "ennui", "peur"],
-              "correctAnswers": [0]
+              "question": "« Che bello! » de l'ami montre :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Thème du dialogue :",
+              "correctAnswers": [0],
               "explanation": "Musique et devoirs scolaires.",
+              "id": "q10",
               "options": ["musique et école", "météo", "vacances", "shopping"],
-              "correctAnswers": [0]
+              "question": "Thème du dialogue :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Compréhension"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Expression",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour dire « Hier j'ai eu cours de maths » et « Demain nous avons sport », quelles phrases conviennent ?",
+              "correctAnswers": [0, 2],
               "explanation": "Passé avec « ho avuto » et futur proche avec « domani abbiamo ».",
+              "id": "q1",
               "options": [
                 "Ieri ho avuto matematica.",
                 "Ieri ho avuto domani.",
                 "Domani abbiamo educazione fisica.",
                 "Domani ho avuto ieri."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Pour dire « Hier j'ai eu cours de maths » et « Demain nous avons sport », quelles phrases conviennent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dire « Selon moi, c'est intéressant » ?",
+              "correctAnswers": [0],
               "explanation": "« Secondo me » + adjectif sans subjonctif compliqué.",
+              "id": "q2",
               "options": [
                 "Secondo me è interessante.",
                 "Secondo me sono ieri.",
                 "Domani secondo ieri.",
                 "Per favore interessante."
               ],
-              "correctAnswers": [0]
+              "question": "Comment dire « Selon moi, c'est intéressant » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse polie à « Come va? » :",
+              "correctAnswers": [0],
               "explanation": "« Bene, grazie » est la formule standard.",
+              "id": "q3",
               "options": [
                 "Bene, grazie.",
                 "Male ieri domani.",
                 "Silenzio scuola.",
                 "Quaderno festa."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse polie à « Come va? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour dire « Moi aussi ! » :",
+              "correctAnswers": [0],
               "explanation": "« Anch'io » partage l'avis ou l'expérience.",
+              "id": "q4",
               "options": ["Anch'io!", "Mai!", "Niente!", "Però solo."],
-              "correctAnswers": [0]
+              "question": "Pour dire « Moi aussi ! » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Nier « J'ai fait les devoirs » :",
+              "correctAnswers": [0],
               "explanation": "« Non ho fatto i compiti ».",
+              "id": "q5",
               "options": [
                 "Non ho fatto i compiti.",
                 "Ho fatto non compiti.",
                 "Fatto ho ieri non.",
                 "Compiti non domani ho."
               ],
-              "correctAnswers": [0]
+              "question": "Nier « J'ai fait les devoirs » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Demander « As-tu fait les devoirs ? » :",
+              "correctAnswers": [0],
               "explanation": "« Hai fatto i compiti? »",
+              "id": "q6",
               "options": [
                 "Hai fatto i compiti?",
                 "Ho fatto i compiti?",
                 "Fatto compiti io?",
                 "Compiti hai domani?"
               ],
-              "correctAnswers": [0]
+              "question": "Demander « As-tu fait les devoirs ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Pour moi, le français est difficile » :",
+              "correctAnswers": [0],
               "explanation": "« Per me il francese è difficile ».",
+              "id": "q7",
               "options": [
                 "Per me il francese è difficile.",
                 "Per me ieri è scuola.",
                 "Domani per me grazie.",
                 "Francese per favore."
               ],
-              "correctAnswers": [0]
+              "question": "« Pour moi, le français est difficile » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Excusez-moi (forme polie) :",
+              "correctAnswers": [0],
               "explanation": "« Scusi » en classe.",
+              "id": "q8",
               "options": ["Scusi.", "Silenzio.", "Siediti.", "Portate."],
-              "correctAnswers": [0]
+              "question": "Excusez-moi (forme polie) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Demain :",
+              "correctAnswers": [0],
               "explanation": "« Domani » en début de phrase.",
+              "id": "q9",
               "options": ["Domani", "Ieri", "Oggi", "Mai"],
-              "correctAnswers": [0]
+              "question": "Demain :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Hier au passé composé avec « mangiare » :",
+              "correctAnswers": [0],
               "explanation": "« Ieri ho mangiato ».",
+              "id": "q10",
               "options": [
                 "Ieri ho mangiato.",
                 "Ieri mangio domani.",
                 "Ho mangiato domani ieri.",
                 "Mangiato oggi festa."
               ],
-              "correctAnswers": [0]
+              "question": "Hier au passé composé avec « mangiare » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment un avis positif et une préférence ?",
+              "correctAnswers": [0, 2],
               "explanation": "« È bello » et « preferisco » sont des formules 5e.",
+              "id": "q1",
               "options": [
                 "Trovo bello il progetto.",
                 "Il progetto è ieri.",
                 "Preferisco l'italiano.",
                 "Preferisco domani ieri."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases expriment un avis positif et une préférence ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Je préfère l'histoire :",
+              "correctAnswers": [0],
               "explanation": "« Preferisco la storia ».",
+              "id": "q2",
               "options": [
                 "Preferisco la storia.",
                 "Preferisco ieri storia.",
                 "Storia preferisco domani.",
                 "La preferisco ieri."
               ],
-              "correctAnswers": [0]
+              "question": "Je préfère l'histoire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "C'est ennuyeux :",
+              "correctAnswers": [0],
               "explanation": "« È noioso ».",
+              "id": "q3",
               "options": [
                 "È noioso.",
                 "È domani.",
                 "Noioso ieri ho.",
                 "Sono noioso scusi."
               ],
-              "correctAnswers": [0]
+              "question": "C'est ennuyeux :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Accord : « D'accord, promis » :",
+              "correctAnswers": [0],
               "explanation": "« Va bene, prometto ».",
+              "id": "q4",
               "options": [
                 "Va bene, prometto.",
                 "Malato certificato.",
                 "Silenzio per favore.",
                 "Anch'io domani."
               ],
-              "correctAnswers": [0]
+              "question": "Accord : « D'accord, promis » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Après l'école :",
+              "correctAnswers": [0],
               "explanation": "« Dopo scuola ».",
+              "id": "q5",
               "options": [
                 "Dopo scuola",
                 "Prima ieri",
                 "Durante domani",
                 "Mai scuola"
               ],
-              "correctAnswers": [0]
+              "question": "Après l'école :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Apporter un cahier (impératif vous) :",
+              "correctAnswers": [0],
               "explanation": "« Portate un quaderno ».",
+              "id": "q6",
               "options": [
                 "Portate un quaderno.",
                 "Porto quaderno ieri.",
                 "Quaderno va bene.",
                 "Siediti quaderno."
               ],
-              "correctAnswers": [0]
+              "question": "Apporter un cahier (impératif vous) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Il n'y a pas école demain :",
+              "correctAnswers": [0],
               "explanation": "« Domani non c'è scuola ».",
+              "id": "q7",
               "options": [
                 "Domani non c'è scuola.",
                 "Ieri c'è scuola domani.",
                 "Non scuola ieri ho.",
                 "C'è festa ieri domani."
               ],
-              "correctAnswers": [0]
+              "question": "Il n'y a pas école demain :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "J'ai étudié toute la soirée :",
+              "correctAnswers": [0],
               "explanation": "« Ho studiato tutta la sera ».",
+              "id": "q8",
               "options": [
                 "Ho studiato tutta la sera.",
                 "Studio domani sera.",
                 "Ieri gioco sera.",
                 "Sera tutta non."
               ],
-              "correctAnswers": [0]
+              "question": "J'ai étudié toute la soirée :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "S'il vous plaît, silence :",
+              "correctAnswers": [0],
               "explanation": "« Per favore, silenzio! »",
+              "id": "q9",
               "options": [
                 "Per favore, silenzio!",
                 "Grazie, festa!",
                 "Scusi, calcio!",
                 "Bene, quaderno!"
               ],
-              "correctAnswers": [0]
+              "question": "S'il vous plaît, silence :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "J'étais malade (hier) :",
+              "correctAnswers": [0],
               "explanation": "« Ieri ero malato » à l'imparfait.",
+              "id": "q10",
               "options": [
                 "Ieri ero malato.",
                 "Ieri sono malato domani.",
                 "Ero domani malato.",
                 "Malato ho ieri."
               ],
-              "correctAnswers": [0]
+              "question": "J'étais malade (hier) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour parler d'hier et demain à l'école, choisis deux phrases correctes :",
+              "correctAnswers": [0, 2],
               "explanation": "Repères « ieri » / « domani » avec verbes cohérents.",
+              "id": "q1",
               "options": [
                 "Ieri abbiamo avuto un test.",
                 "Ieri domani abbiamo test.",
                 "Domani raccontiamo la visita.",
                 "Raccontiamo ieri domani visita."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Pour parler d'hier et demain à l'école, choisis deux phrases correctes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Nous sommes allés au musée (passé) :",
+              "correctAnswers": [0],
               "explanation": "« Siamo andati al museo ».",
+              "id": "q2",
               "options": [
                 "Siamo andati al museo.",
                 "Andiamo ieri museo.",
                 "Siamo museo domani.",
                 "Andati non museo."
               ],
-              "correctAnswers": [0]
+              "question": "Nous sommes allés au musée (passé) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle beauté ! (enthousiasme) :",
+              "correctAnswers": [0],
               "explanation": "« Che bello! »",
+              "id": "q3",
               "options": [
                 "Che bello!",
                 "Che noioso ieri!",
                 "Che silenzio!",
                 "Che compiti!"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle beauté ! (enthousiasme) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La cantine est bonne aujourd'hui :",
+              "correctAnswers": [0],
               "explanation": "« La mensa è buona oggi ».",
+              "id": "q4",
               "options": [
                 "La mensa è buona oggi.",
                 "Mensa ieri domani.",
                 "Buona mensa ieri ho.",
                 "Oggi mensa malato."
               ],
-              "correctAnswers": [0]
+              "question": "La cantine est bonne aujourd'hui :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un peu cher :",
+              "correctAnswers": [0],
               "explanation": "« È un po' cara ».",
+              "id": "q5",
               "options": [
                 "È un po' cara.",
                 "È un po' scuola.",
                 "Cara ieri domani.",
                 "Po' non cara."
               ],
-              "correctAnswers": [0]
+              "question": "Un peu cher :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "J'ai lu dix pages :",
+              "correctAnswers": [0],
               "explanation": "« Ho letto dieci pagine ».",
+              "id": "q6",
               "options": [
                 "Ho letto dieci pagine.",
                 "Leggo pagine ieri domani.",
                 "Dieci ho scuola.",
                 "Pagina non letto."
               ],
-              "correctAnswers": [0]
+              "question": "J'ai lu dix pages :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Je trouve utile (le livre) :",
+              "correctAnswers": [0],
               "explanation": "« Lo trovo utile ».",
+              "id": "q7",
               "options": [
                 "Lo trovo utile.",
                 "Trovo ieri utile domani.",
                 "Utile lo ieri.",
                 "Lo utile non."
               ],
-              "correctAnswers": [0]
+              "question": "Je trouve utile (le livre) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Assieds-toi :",
+              "correctAnswers": [0],
               "explanation": "« Siediti » impératif.",
+              "id": "q8",
               "options": ["Siediti.", "Portate.", "Scusi.", "Prometto."],
-              "correctAnswers": [0]
+              "question": "Assieds-toi :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Demain, apporte le certificat :",
+              "correctAnswers": [0],
               "explanation": "« Domani porta il certificato ».",
+              "id": "q9",
               "options": [
                 "Domani porta il certificato.",
                 "Ieri porta certificato.",
                 "Porta domani ieri.",
                 "Certificato silenzio."
               ],
-              "correctAnswers": [0]
+              "question": "Demain, apporte le certificat :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "J'ai joué au football :",
+              "correctAnswers": [0],
               "explanation": "« Ho giocato a calcio ».",
+              "id": "q10",
               "options": [
                 "Ho giocato a calcio.",
                 "Gioco calcio ieri domani.",
                 "Calcio ho scuola.",
                 "Giocato non calcio."
               ],
-              "correctAnswers": [0]
+              "question": "J'ai joué au football :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux façons correctes de répondre positivement et partager :",
+              "correctAnswers": [0, 2],
               "explanation": "« Bene, grazie » et « Anch'io ».",
+              "id": "q1",
               "options": [
                 "Bene, grazie.",
                 "Male, grazie ieri.",
                 "Anch'io!",
                 "Anch'io domani test."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux façons correctes de répondre positivement et partager :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Facile (adjectif) :",
+              "correctAnswers": [0],
               "explanation": "« facile » décrit un cours ou devoir.",
+              "id": "q2",
               "options": [
                 "facile",
                 "facili ieri",
                 "facile domani non",
                 "facile scusi"
               ],
-              "correctAnswers": [0]
+              "question": "Facile (adjectif) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase : l'italien est facile mais le français est difficile :",
+              "correctAnswers": [0],
               "explanation": "Structure « è … ma … è … ».",
+              "id": "q3",
               "options": [
                 "L'italiano è facile ma il francese è difficile.",
                 "Italiano francese ieri domani.",
                 "Facile difficile non.",
                 "Ma ieri è scuola."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : l'italien est facile mais le français est difficile :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Demain nous avons un test :",
+              "correctAnswers": [0],
               "explanation": "« Domani abbiamo un test ».",
+              "id": "q4",
               "options": [
                 "Domani abbiamo un test.",
                 "Ieri abbiamo domani.",
                 "Test abbiamo ieri.",
                 "Un test non domani."
               ],
-              "correctAnswers": [0]
+              "question": "Demain nous avons un test :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Utile (adjectif) :",
+              "correctAnswers": [0],
               "explanation": "« utile » = qui sert.",
+              "id": "q5",
               "options": [
                 "utile",
                 "utile ieri ho",
                 "non utile domani scuola",
                 "utile silenzio"
               ],
-              "correctAnswers": [0]
+              "question": "Utile (adjectif) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Finis les devoirs demain :",
+              "correctAnswers": [0],
               "explanation": "« Domani finisci i compiti ».",
+              "id": "q6",
               "options": [
                 "Domani finisci i compiti.",
                 "Finisci ieri compiti.",
                 "Compiti domani ieri.",
                 "Non finisci domani."
               ],
-              "correctAnswers": [0]
+              "question": "Finis les devoirs demain :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Intéressant :",
+              "correctAnswers": [0],
               "explanation": "« interessante » accord adjectif.",
+              "id": "q7",
               "options": [
                 "interessante",
                 "interessante domani ieri",
                 "noioso interessante",
                 "interessante scusi"
               ],
-              "correctAnswers": [0]
+              "question": "Intéressant :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "En classe nous racontons :",
+              "correctAnswers": [0],
               "explanation": "« In classe raccontiamo ».",
+              "id": "q8",
               "options": [
                 "In classe raccontiamo.",
                 "Raccontiamo ieri classe.",
                 "Classe non raccontiamo.",
                 "Domani classe ieri."
               ],
-              "correctAnswers": [0]
+              "question": "En classe nous racontons :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pâtes et salade (hier j'ai mangé…) :",
+              "correctAnswers": [0],
               "explanation": "« Ho mangiato pasta e insalata ».",
+              "id": "q9",
               "options": [
                 "Ho mangiato pasta e insalata.",
                 "Mangio pasta ieri domani.",
                 "Pasta insalata scuola.",
                 "Ho insalata non."
               ],
-              "correctAnswers": [0]
+              "question": "Pâtes et salade (hier j'ai mangé…) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour moi (avis) :",
+              "correctAnswers": [0],
               "explanation": "« Per me » en tête de phrase.",
+              "id": "q10",
               "options": [
                 "Per me",
                 "Per favore me",
                 "Per me ieri",
                 "Me per domani"
               ],
-              "correctAnswers": [0]
+              "question": "Pour moi (avis) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis deux phrases avec « domani » correctement employé :",
+              "correctAnswers": [0, 2],
               "explanation": "« Domani » + présent/futur proche, pas avec passé composé incohérent.",
+              "id": "q1",
               "options": [
                 "Domani porto la chitarra.",
                 "Domani ho avuto ieri.",
                 "Domani non c'è scuola.",
                 "Ieri domani festa."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Choisis deux phrases avec « domani » correctement employé :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Hier oui (réponse courte) :",
+              "correctAnswers": [0],
               "explanation": "« Ieri sì ».",
+              "id": "q2",
               "options": [
                 "Ieri sì",
                 "Ieri no domani",
                 "Sì domani ieri",
                 "Sì scuola"
               ],
-              "correctAnswers": [0]
+              "question": "Hier oui (réponse courte) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ils étaient faciles (devoirs) :",
+              "correctAnswers": [0],
               "explanation": "« Erano facili » imparfait pluriel.",
+              "id": "q3",
               "options": [
                 "Erano facili.",
                 "Erano domani.",
                 "Facili erano ieri domani.",
                 "Erano non."
               ],
-              "correctAnswers": [0]
+              "question": "Ils étaient faciles (devoirs) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Demande de politesse : s'il vous plaît :",
+              "correctAnswers": [0],
               "explanation": "« Per favore ».",
+              "id": "q4",
               "options": ["Per favore", "Per me", "Però", "Mai"],
-              "correctAnswers": [0]
+              "question": "Demande de politesse : s'il vous plaît :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Merci (après un service) :",
+              "correctAnswers": [0],
               "explanation": "« Grazie ».",
+              "id": "q5",
               "options": ["Grazie", "Scusi", "Silenzio", "Siediti"],
-              "correctAnswers": [0]
+              "question": "Merci (après un service) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Aujourd'hui :",
+              "correctAnswers": [0],
               "explanation": "« Oggi ».",
+              "id": "q6",
               "options": ["Oggi", "Ieri", "Domani", "Sera"],
-              "correctAnswers": [0]
+              "question": "Aujourd'hui :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Hier :",
+              "correctAnswers": [0],
               "explanation": "« Ieri ».",
+              "id": "q7",
               "options": ["Ieri", "Domani", "Oggi", "Festa"],
-              "correctAnswers": [0]
+              "question": "Hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Devoir scolaire (nom) :",
+              "correctAnswers": [0],
               "explanation": "« compiti ».",
+              "id": "q8",
               "options": [
                 "compiti",
                 "compiti domani ieri",
                 "silenzio",
                 "certificato"
               ],
-              "correctAnswers": [0]
+              "question": "Devoir scolaire (nom) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Cahier :",
+              "correctAnswers": [0],
               "explanation": "« quaderno ».",
+              "id": "q9",
               "options": ["quaderno", "mensa", "museo", "calcio"],
-              "correctAnswers": [0]
+              "question": "Cahier :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase complète : Hier j'ai eu italien :",
+              "correctAnswers": [0],
               "explanation": "« Ieri ho avuto italiano ».",
+              "id": "q10",
               "options": [
                 "Ieri ho avuto italiano.",
                 "Ho avuto ieri domani.",
                 "Italiano ieri non.",
                 "Avuto ho scuola."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complète : Hier j'ai eu italien :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases pour exprimer « selon moi » et « c'est utile » :",
+              "correctAnswers": [0, 2],
               "explanation": "« Secondo me » + « è utile » ou « lo trovo utile ».",
+              "id": "q1",
               "options": [
                 "Secondo me è utile.",
                 "Secondo me ieri domani.",
                 "Per me è utile.",
                 "Utile secondo ieri."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases pour exprimer « selon moi » et « c'est utile » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Je promets :",
+              "correctAnswers": [0],
               "explanation": "« Prometto ».",
+              "id": "q2",
               "options": ["Prometto", "Porto", "Siediti", "Scusi"],
-              "correctAnswers": [0]
+              "question": "Je promets :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "D'accord :",
+              "correctAnswers": [0],
               "explanation": "« Va bene ».",
+              "id": "q3",
               "options": ["Va bene", "È noioso", "Non c'è", "Malato"],
-              "correctAnswers": [0]
+              "question": "D'accord :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Mais (conjonction) :",
+              "correctAnswers": [0],
               "explanation": "« ma ».",
+              "id": "q4",
               "options": ["ma", "e", "o", "per"],
-              "correctAnswers": [0]
+              "question": "Mais (conjonction) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Et (conjonction) :",
+              "correctAnswers": [0],
               "explanation": "« e » lie deux éléments.",
+              "id": "q5",
               "options": ["e", "ma", "però", "non"],
-              "correctAnswers": [0]
+              "question": "Et (conjonction) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Nous avons (présent) :",
+              "correctAnswers": [0],
               "explanation": "« abbiamo ».",
+              "id": "q6",
               "options": ["abbiamo", "ho", "hai", "hanno"],
-              "correctAnswers": [0]
+              "question": "Nous avons (présent) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "J'ai (présent avere) :",
+              "correctAnswers": [0],
               "explanation": "« ho ».",
+              "id": "q7",
               "options": ["ho", "hai", "ha", "abbiamo"],
-              "correctAnswers": [0]
+              "question": "J'ai (présent avere) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Tu as (présent) :",
+              "correctAnswers": [0],
               "explanation": "« hai ».",
+              "id": "q8",
               "options": ["hai", "ho", "hanno", "siamo"],
-              "correctAnswers": [0]
+              "question": "Tu as (présent) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Nous sommes (présent essere) :",
+              "correctAnswers": [0],
               "explanation": "« siamo ».",
+              "id": "q9",
               "options": ["siamo", "sono", "sei", "siete"],
-              "correctAnswers": [0]
+              "question": "Nous sommes (présent essere) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase : Demain j'apporte la guitare à l'école :",
+              "correctAnswers": [0],
               "explanation": "« Domani porto la chitarra a scuola ».",
+              "id": "q10",
               "options": [
                 "Domani porto la chitarra a scuola.",
                 "Porto ieri chitarra.",
                 "Chitarra domani ieri.",
                 "A scuola non porto."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : Demain j'apporte la guitare à l'école :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux réponses scolaires correctes avec passé :",
+              "correctAnswers": [0, 2],
               "explanation": "« Ho studiato » et « siamo andati » au passé.",
+              "id": "q1",
               "options": [
                 "Ieri ho studiato matematica.",
                 "Ieri studio domani.",
                 "Ieri siamo andati al museo.",
                 "Andiamo ieri museo domani."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux réponses scolaires correctes avec passé :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Visite (nom) :",
+              "correctAnswers": [0],
               "explanation": "« visita ».",
+              "id": "q2",
               "options": ["visita", "visita ieri domani", "silenzio", "mensa"],
-              "correctAnswers": [0]
+              "question": "Visite (nom) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Fête / jour sans cours :",
+              "correctAnswers": [0],
               "explanation": "« festa ».",
+              "id": "q3",
               "options": ["festa", "test", "lezione", "quaderno"],
-              "correctAnswers": [0]
+              "question": "Fête / jour sans cours :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Contrôle :",
+              "correctAnswers": [0],
               "explanation": "« test ».",
+              "id": "q4",
               "options": ["test", "mensa", "chitarra", "insalata"],
-              "correctAnswers": [0]
+              "question": "Contrôle :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Leçon :",
+              "correctAnswers": [0],
               "explanation": "« lezione ».",
+              "id": "q5",
               "options": [
                 "lezione",
                 "lezione ieri non",
                 "calcio",
                 "certificato"
               ],
-              "correctAnswers": [0]
+              "question": "Leçon :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Professeur (mot) :",
+              "correctAnswers": [0],
               "explanation": "« insegnante » ou « prof ».",
+              "id": "q6",
               "options": [
                 "insegnante",
                 "insegnante domani ieri",
                 "mensa",
                 "pasta"
               ],
-              "correctAnswers": [0]
+              "question": "Professeur (mot) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "École :",
+              "correctAnswers": [0],
               "explanation": "« scuola ».",
+              "id": "q7",
               "options": ["scuola", "scuola non c'è", "museo", "calcio"],
-              "correctAnswers": [0]
+              "question": "École :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Cantine :",
+              "correctAnswers": [0],
               "explanation": "« mensa ».",
+              "id": "q8",
               "options": ["mensa", "mensa cara", "quaderno", "storia"],
-              "correctAnswers": [0]
+              "question": "Cantine :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Sport (foot) :",
+              "correctAnswers": [0],
               "explanation": "« calcio ».",
+              "id": "q9",
               "options": [
                 "calcio",
                 "calcio ieri domani",
                 "geografia",
                 "inglese"
               ],
-              "correctAnswers": [0]
+              "question": "Sport (foot) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase : Pour moi c'est un peu cher :",
+              "correctAnswers": [0],
               "explanation": "« Per me è un po' cara ».",
+              "id": "q10",
               "options": [
                 "Per me è un po' cara.",
                 "Per me ieri cara.",
                 "Cara un po' domani.",
                 "Po' per me scuola."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : Pour moi c'est un peu cher :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis deux formules de classe appropriées :",
+              "correctAnswers": [0, 2],
               "explanation": "Demander silence et s'excuser.",
+              "id": "q1",
               "options": [
                 "Per favore, silenzio!",
                 "Silenzio ieri domani!",
                 "Scusi, ieri ero malato.",
                 "Scusi domani ieri."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Choisis deux formules de classe appropriées :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Certificat médical :",
+              "correctAnswers": [0],
               "explanation": "« certificato ».",
+              "id": "q2",
               "options": ["certificato", "compiti", "quaderno", "test"],
-              "correctAnswers": [0]
+              "question": "Certificat médical :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Malade (adjectif) :",
+              "correctAnswers": [0],
               "explanation": "« malato ».",
+              "id": "q3",
               "options": ["malato", "malato domani", "facile", "utile"],
-              "correctAnswers": [0]
+              "question": "Malade (adjectif) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Silence !",
+              "correctAnswers": [0],
               "explanation": "« Silenzio! »",
+              "id": "q4",
               "options": ["Silenzio!", "Grazie!", "Bene!", "Anch'io!"],
-              "correctAnswers": [0]
+              "question": "Silence !",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Comment ça va ?",
+              "correctAnswers": [0],
               "explanation": "« Come va? »",
+              "id": "q5",
               "options": ["Come va?", "Come ieri?", "Domani va?", "Va scuola?"],
-              "correctAnswers": [0]
+              "question": "Comment ça va ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Bien ! (interjection) :",
+              "correctAnswers": [0],
               "explanation": "« Bene! »",
+              "id": "q6",
               "options": ["Bene!", "Male!", "Noioso!", "Cara!"],
-              "correctAnswers": [0]
+              "question": "Bien ! (interjection) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Page (livre) :",
+              "correctAnswers": [0],
               "explanation": "« pagina » pluriel « pagine ».",
+              "id": "q7",
               "options": ["pagina", "mensa", "festa", "calcio"],
-              "correctAnswers": [0]
+              "question": "Page (livre) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Livre :",
+              "correctAnswers": [0],
               "explanation": "« libro ».",
+              "id": "q8",
               "options": ["libro", "libro ieri domani", "museo", "insalata"],
-              "correctAnswers": [0]
+              "question": "Livre :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Anglais (matière) :",
+              "correctAnswers": [0],
               "explanation": "« inglese ».",
+              "id": "q9",
               "options": ["inglese", "italiano", "storia", "scienze"],
-              "correctAnswers": [0]
+              "question": "Anglais (matière) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sciences :",
+              "correctAnswers": [0],
               "explanation": "« scienze ».",
+              "id": "q10",
               "options": ["scienze", "scienze ieri ho", "musica", "geografia"],
-              "correctAnswers": [0]
+              "question": "Sciences :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases avec opinion négative et positive :",
+              "correctAnswers": [0, 2],
               "explanation": "« È noioso » vs « è interessante » / « utile ».",
+              "id": "q1",
               "options": [
                 "Secondo me è noioso.",
                 "Noioso ieri domani scuola.",
                 "Trovo utile il libro.",
                 "Utile noioso non."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases avec opinion négative et positive :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Histoire (matière) :",
+              "correctAnswers": [0],
               "explanation": "« storia ».",
+              "id": "q2",
               "options": ["storia", "storia domani", "calcio", "mensa"],
-              "correctAnswers": [0]
+              "question": "Histoire (matière) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Géographie :",
+              "correctAnswers": [0],
               "explanation": "« geografia ».",
+              "id": "q3",
               "options": ["geografia", "geografia ieri", "test", "festa"],
-              "correctAnswers": [0]
+              "question": "Géographie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Mathématiques :",
+              "correctAnswers": [0],
               "explanation": "« matematica ».",
+              "id": "q4",
               "options": [
                 "matematica",
                 "matematica domani ieri",
                 "chitarra",
                 "certificato"
               ],
-              "correctAnswers": [0]
+              "question": "Mathématiques :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Musique :",
+              "correctAnswers": [0],
               "explanation": "« musica ».",
+              "id": "q5",
               "options": ["musica", "musica compiti", "museo", "pasta"],
-              "correctAnswers": [0]
+              "question": "Musique :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Guitare :",
+              "correctAnswers": [0],
               "explanation": "« chitarra ».",
+              "id": "q6",
               "options": ["chitarra", "quaderno", "silenzio", "scusi"],
-              "correctAnswers": [0]
+              "question": "Guitare :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Musée :",
+              "correctAnswers": [0],
               "explanation": "« museo ».",
+              "id": "q7",
               "options": ["museo", "scuola", "mensa", "test"],
-              "correctAnswers": [0]
+              "question": "Musée :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Projet (scolaire) :",
+              "correctAnswers": [0],
               "explanation": "« progetto ».",
+              "id": "q8",
               "options": ["progetto", "progetto ieri", "insalata", "calcio"],
-              "correctAnswers": [0]
+              "question": "Projet (scolaire) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Je trouve (avis) :",
+              "correctAnswers": [0],
               "explanation": "« Trovo » + adjectif.",
+              "id": "q9",
               "options": ["Trovo", "Porto", "Mangio", "Siediti"],
-              "correctAnswers": [0]
+              "question": "Je trouve (avis) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase : Nous préférons le français :",
+              "correctAnswers": [0],
               "explanation": "« Preferiamo il francese ».",
+              "id": "q10",
               "options": [
                 "Preferiamo il francese.",
                 "Preferisco ieri francese.",
                 "Francese domani preferiamo.",
                 "Preferiamo non."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : Nous préférons le français :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases récapitulatives niveau examen (hier + avis) :",
+              "correctAnswers": [0, 2],
               "explanation": "Passé « ieri » et avis « secondo me / per me ».",
+              "id": "q1",
               "options": [
                 "Ieri ho letto il libro di inglese.",
                 "Ieri leggo domani libro.",
                 "Per me la lezione è interessante.",
                 "Per me ieri domani."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases récapitulatives niveau examen (hier + avis) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Français (langue) :",
+              "correctAnswers": [0],
               "explanation": "« francese ».",
+              "id": "q2",
               "options": ["francese", "italiano", "inglese", "storia"],
-              "correctAnswers": [0]
+              "question": "Français (langue) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Italien (langue) :",
+              "correctAnswers": [0],
               "explanation": "« italiano ».",
+              "id": "q3",
               "options": ["italiano", "francese", "scienze", "mensa"],
-              "correctAnswers": [0]
+              "question": "Italien (langue) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Préférer (je) :",
+              "correctAnswers": [0],
               "explanation": "« preferisco ».",
+              "id": "q4",
               "options": [
                 "preferisco",
                 "preferiamo",
                 "preferisci",
                 "prefersco"
               ],
-              "correctAnswers": [0]
+              "question": "Préférer (je) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Préférer (nous) :",
+              "correctAnswers": [0],
               "explanation": "« preferiamo ».",
+              "id": "q5",
               "options": ["preferiamo", "preferisco", "preferite", "prefero"],
-              "correctAnswers": [0]
+              "question": "Préférer (nous) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Raconter (nous) :",
+              "correctAnswers": [0],
               "explanation": "« raccontiamo ».",
+              "id": "q6",
               "options": ["raccontiamo", "racconto", "racconti", "raccontano"],
-              "correctAnswers": [0]
+              "question": "Raconter (nous) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Finir (tu, impératif) :",
+              "correctAnswers": [0],
               "explanation": "« finisci ».",
+              "id": "q7",
               "options": ["finisci", "finisco", "finiscono", "finisci ieri"],
-              "correctAnswers": [0]
+              "question": "Finir (tu, impératif) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Apporter (tu, demain) :",
+              "correctAnswers": [0],
               "explanation": "« porti » ou « porta » selon registre ; 5e : « porto » je.",
+              "id": "q8",
               "options": ["porto", "portate", "porti", "portiamo"],
-              "correctAnswers": [0]
+              "question": "Apporter (tu, demain) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Toute la soirée :",
+              "correctAnswers": [0],
               "explanation": "« tutta la sera ».",
+              "id": "q9",
               "options": [
                 "tutta la sera",
                 "tutta la scuola",
                 "tutta la mensa",
                 "tutta domani"
               ],
-              "correctAnswers": [0]
+              "question": "Toute la soirée :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase finale : Demain en classe nous racontons la visite :",
+              "correctAnswers": [0],
               "explanation": "« Domani in classe raccontiamo la visita ».",
+              "id": "q10",
               "options": [
                 "Domani in classe raccontiamo la visita.",
                 "Raccontiamo ieri visita domani.",
                 "Visita non raccontiamo.",
                 "In classe ieri domani."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase finale : Demain en classe nous racontons la visite :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Expression"
     }
-  ]
+  ],
+  "year": "5e"
 }

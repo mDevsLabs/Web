@@ -41,11 +41,7 @@ describe("Politique de maintenance — exemptions strictes", () => {
     expect(
       estExempteDeMaintenance("/_next/image?url=%2Flogo.png&w=128&q=75")
     ).toBe(true);
-    // Les polices de l'application vivent sous un répertoire d'assets déclaré ;
-    // il n'existe pas de `/fonts` racine servi par Next.
-    expect(estExempteDeMaintenance("/blackline/fonts/blackline.woff")).toBe(
-      true
-    );
+    expect(estExempteDeMaintenance("/models/openai.svg")).toBe(true);
   });
 
   it("bloque strictement toutes les pages de l'application", () => {
@@ -78,7 +74,7 @@ describe("Politique de maintenance — exemptions strictes", () => {
 
   it("définit le message d'erreur 503 exact demandé par l'utilisateur", () => {
     expect(MESSAGE_MAINTENANCE_API).toBe(
-      "Une maintenance de nos serveurs est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite."
+      "Une maintenance est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite."
     );
   });
 });
@@ -277,6 +273,24 @@ describe("Contournement de maintenance (Bypass) — Un code = Une maintenance", 
     expect(
       isMaintenanceBypassValid(token, maintId, accessCode.toLowerCase())
     ).toBe(true);
+  });
+
+  it("valide un jeton via l'ID canonique local (`bypassId`) lors d'une fusion Instatus + DB tout en refusant une autre maintenance", () => {
+    const instatusId = "instatus:upd-100";
+    const localDbId = "db-maint-uuid-1";
+    const unrelatedId = "db-maint-uuid-2";
+    const accessCode = "bNkwqPlifOM6B-ff6HpqMg";
+
+    const tokenLocal = createMaintenanceBypassToken(localDbId, accessCode);
+    expect(
+      isMaintenanceBypassValid(tokenLocal, instatusId, accessCode, localDbId)
+    ).toBe(true);
+    expect(isMaintenanceBypassValid(tokenLocal, localDbId, accessCode)).toBe(
+      true
+    );
+    expect(
+      isMaintenanceBypassValid(tokenLocal, instatusId, accessCode, unrelatedId)
+    ).toBe(false);
   });
 
   it("invalide le jeton si la maintenance change (règle un code = une maintenance)", () => {

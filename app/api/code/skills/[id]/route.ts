@@ -1,10 +1,14 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import { enforceChatRateLimit } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { buildCodeSkillsSnapshot } from "@/lib/code/skills";
 import { deleteSkill, setSkillEnabled } from "@/lib/db/queries";
@@ -27,7 +31,14 @@ export async function PATCH(
 
   try {
     await enforceChatRateLimit(request, auth.userId);
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = patchSkillSchema.parse(json);
 
     const updated = await setSkillEnabled({
@@ -39,8 +50,13 @@ export async function PATCH(
       return errorResponse("not_found", { message: "Skill introuvable." });
     }
 
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(
@@ -80,8 +96,13 @@ export async function DELETE(
       return errorResponse("not_found", { message: "Skill introuvable." });
     }
 
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(snapshot, {

@@ -4,13 +4,10 @@ import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import { resolveSpeechModelForRequest } from "@/lib/ai/catalog/media-models";
 import { logError } from "@/lib/api/error-response";
 import {
-  buildAudioDataUrl,
-  isPcmMimeType,
-  normalizePlayableAudioBinary,
-  parsePcmAudioParams,
-  resolveAudioMimeType,
-  wrapPcm16AsWav,
-} from "@/lib/audio/format";
+  OPENROUTER_SPEECH_ERROR_MESSAGE,
+  OPENROUTER_SPEECH_FALLBACK_MODELS,
+  synthesizeSpeechWithFallback,
+} from "@/lib/audio/openrouter-speech-fallback";
 import { getMaiUser } from "@/lib/auth/session";
 import { getUserPreferences } from "@/lib/db/queries";
 import {
@@ -53,8 +50,7 @@ export type AudioGenerationResult = {
 
 const SPEECH_SPEED_MIN = 0.25;
 const SPEECH_SPEED_MAX = 4;
-const SPEECH_UPSTREAM_TIMEOUT_MS = 60_000;
-const SPEECH_GENERIC_ERROR = "Erreur de génération audio.";
+const SPEECH_GENERIC_ERROR = OPENROUTER_SPEECH_ERROR_MESSAGE;
 
 export async function generateAudioViaMai(params: {
   onAudio?: (audioUrl: string) => void;
@@ -155,104 +151,47 @@ export async function generateAudioViaMai(params: {
       requestedSpeed: safeSpeed,
       requestedVoice,
       tier: user?.tier,
-    });
-    if (!resolved.ok) {
-      await releaseReservation();
-      return { error: resolved.message };
-    }
+    }).catch(() => null);
 
-    const targetModel = resolved.model.id;
-    const targetVoice = resolved.voice;
-    const responseFormat = resolved.responseFormat;
+    const targetModel = resolved?.ok
+      ? resolved.model.id
+      : OPENROUTER_SPEECH_FALLBACK_MODELS[0];
+    const targetVoice = resolved?.ok ? resolved.voice : requestedVoice || "";
+    const responseFormat = resolved?.ok ? resolved.responseFormat : "mp3";
+    const basePayload = resolved?.ok
+      ? (resolved.payload as Record<string, unknown>)
+      : undefined;
 
-    let res: Response;
+    let synthesis: Awaited<ReturnType<typeof synthesizeSpeechWithFallback>>;
     try {
-      res = await fetch("https://openrouter.ai/api/v1/audio/speech", {
-        body: JSON.stringify({
-          input: text,
-          ...resolved.payload,
-        }),
-        headers: {
-          Authorization: `Bearer ${openRouterApiKey}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": "https://mai.mdevs.fr",
-          "X-Title": "mAI Speech",
+      synthesis = await synthesizeSpeechWithFallback({
+        apiKey: openRouterApiKey,
+        basePayload,
+        input: text,
+        onAttemptError: (failedModel, detail) => {
+          logError("Erreur amont synthèse vocale (fallback suivant)", {
+            detail,
+            model: failedModel,
+          });
         },
-        method: "POST",
-        signal: AbortSignal.timeout(SPEECH_UPSTREAM_TIMEOUT_MS),
+        requestedModel: targetModel,
+        responseFormat,
+        speed: safeSpeed,
+        timeoutMs: 25_000,
+        voice: targetVoice,
       });
     } catch (fetchError) {
       await releaseReservation();
       throw fetchError;
     }
 
-    // Le détail de l'erreur amont reste dans les journaux : il n'est jamais
-    // relayé tel quel au modèle ni à l'utilisateur.
-    if (!res.ok) {
+    if (!synthesis.ok) {
       await releaseReservation();
-      logError("Erreur amont synthèse vocale", {
-        model: targetModel,
-        status: res.status,
-      });
-      return { error: SPEECH_GENERIC_ERROR };
+      return { error: OPENROUTER_SPEECH_ERROR_MESSAGE };
     }
 
-    const contentType = res.headers.get("content-type") || "";
-    let audioUrl = "";
-
-    try {
-      if (contentType.includes("application/json")) {
-        const data = (await res.json().catch(() => ({}))) as {
-          audio_url?: string;
-          audioContent?: string;
-          content_type?: string;
-          format?: string;
-          mime_type?: string;
-        };
-        const mimeType = resolveAudioMimeType({
-          jsonFormat: data?.format,
-          jsonMimeType: data?.mime_type ?? data?.content_type,
-          requestedFormat: responseFormat,
-        });
-        if (data?.audio_url) {
-          audioUrl = data.audio_url;
-        } else if (data?.audioContent) {
-          if (isPcmMimeType(mimeType)) {
-            const wavBytes = wrapPcm16AsWav(
-              Buffer.from(data.audioContent, "base64"),
-              parsePcmAudioParams(data.mime_type ?? contentType)
-            );
-            audioUrl = buildAudioDataUrl(
-              Buffer.from(wavBytes).toString("base64"),
-              "audio/wav"
-            );
-          } else {
-            audioUrl = buildAudioDataUrl(data.audioContent, mimeType);
-          }
-        }
-      } else {
-        const arrayBuf = await res.arrayBuffer();
-        if (arrayBuf.byteLength > 0) {
-          const normalized = normalizePlayableAudioBinary({
-            bytes: new Uint8Array(arrayBuf),
-            requestedFormat: responseFormat,
-            upstreamContentType: contentType,
-          });
-          audioUrl = buildAudioDataUrl(
-            Buffer.from(normalized.bytes).toString("base64"),
-            normalized.mimeType
-          );
-        }
-      }
-    } catch (readError) {
-      await releaseReservation();
-      throw readError;
-    }
-
-    if (!audioUrl) {
-      await releaseReservation();
-      return { error: "Aucun flux audio retourné." };
-    }
+    const audioUrl = synthesis.audioUrl;
+    const finalModel = synthesis.model;
 
     // Le quota est déjà acté avant l'appel externe : l'historique ne peut plus
     // annuler la comptabilisation en cas d'erreur d'écriture.
@@ -262,7 +201,7 @@ export async function generateAudioViaMai(params: {
           audioUrl,
           characterCount: text.length,
           inputText: text,
-          model: targetModel,
+          model: finalModel,
           tokensCount: tokensUsed,
           userId: params.userId,
           voice: targetVoice,
@@ -277,7 +216,7 @@ export async function generateAudioViaMai(params: {
     return {
       audio_url: audioUrl,
       character_count: text.length,
-      model: targetModel,
+      model: finalModel,
       text,
       tokens_used: tokensUsed,
       voice: targetVoice,

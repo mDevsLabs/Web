@@ -43,7 +43,8 @@ export type AgentOneShotOptions = {
 };
 
 export function buildAgentOneShotInstructions(
-  options: AgentOneShotOptions | null
+  options: AgentOneShotOptions | null,
+  settings?: { planOnly?: boolean }
 ): string | null {
   if (!options) {
     return null;
@@ -52,7 +53,9 @@ export function buildAgentOneShotInstructions(
   return [
     ...(options.tasks
       ? [
-          "L'utilisateur a activé l'option Tâches : appelle IMMÉDIATEMENT l'outil tasks pour structurer un plan réel (2 à 8 tâches concrètes et ordonnées), puis EXÉCUTE ce plan tâche par tâche sans attendre de validation. Le plan est affiché à l'utilisateur : l'annoncer sans le dérouler ne répond pas à sa demande. Après le résultat de l'outil, poursuis dans la même étape logique, et termine toujours par une réponse textuelle utile — une fois le plan exécuté, ou en expliquant la limite réelle qui a interrompu son déroulement.",
+          settings?.planOnly
+            ? "MODE PLAN (LECTURE SEULE) : appelle IMMÉDIATEMENT l'outil tasks pour structurer un plan réel (2 à 8 tâches concrètes et ordonnées) correspondant aux étapes d'exploration et au plan d'action final. N'effectue AUCUNE modification ni écriture : utilise uniquement les outils en lecture seule pour analyser le contexte, puis rédige le plan Markdown final prêt à être exécuté dans Agent."
+            : "L'utilisateur a activé l'option Tâches : appelle IMMÉDIATEMENT l'outil tasks pour structurer un plan réel (2 à 8 tâches concrètes et ordonnées), puis EXÉCUTE ce plan tâche par tâche sans attendre de validation. Le plan est affiché à l'utilisateur : l'annoncer sans le dérouler ne répond pas à sa demande. Après le résultat de l'outil, poursuis dans la même étape logique, et termine toujours par une réponse textuelle utile — une fois le plan exécuté, ou en expliquant la limite réelle qui a interrompu son déroulement.",
         ]
       : []),
     ...(options.image

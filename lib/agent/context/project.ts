@@ -2,17 +2,18 @@ import "server-only";
 
 import { getModelCapabilities } from "@/lib/ai/models";
 import { buildProjectFilesPromptBlock } from "@/lib/chat/project-files";
+import { buildProjectPagesPromptBlock } from "@/lib/chat/project-pages-context";
 import {
   getChatsByUserId,
-  getProjectById,
   getProjectFilesForInjection,
   getProjectMemories,
+  getProjectPagesForInjection,
 } from "@/lib/db/queries";
 import { getProjectAccess } from "@/lib/projects/access";
 
-// Contexte projet : Agent reçoit des informations ciblées, jamais le projet
-// entier. Trois blocs seulement — instructions, mémoire liée au projet, et
-// titres des dernières conversations du projet comme ressources consultables.
+// Contexte projet : Agent reçoit des informations ciblées et bornées —
+// instructions, pages du projet (sous budget), mémoire liée au projet,
+// fichiers et titres des dernières conversations du projet.
 const MAX_MEMORIES = 12;
 const MAX_RECENT_CHATS = 5;
 
@@ -38,9 +39,9 @@ export async function loadAgentProjectContext(params: {
     };
   }
 
-  const [project, memories, chatsResult] = await Promise.all([
-    getProjectById({
-      id: params.projectId,
+  const [access, memories, chatsResult] = await Promise.all([
+    getProjectAccess({
+      projectId: params.projectId,
       userEmail: params.userEmail,
       userId: params.userId,
     }).catch(() => null),
@@ -61,6 +62,7 @@ export async function loadAgentProjectContext(params: {
     }).catch(() => ({ chats: [] })),
   ]);
 
+  const project = access?.project ?? null;
   const instructions = project
     ? [
         project.name ? `Projet « ${project.name} ».` : null,
@@ -79,26 +81,27 @@ export async function loadAgentProjectContext(params: {
     .map((chat) => chat.title)
     .filter((title): title is string => Boolean(title));
 
-  // Fichiers du projet partagé ou personnel : manifest + textes extraits sous
-  // budget, filtrés par les capacités du modèle Agent (aucune image envoyée à
-  // un modèle texte seul). Accès revalidé par la garde centralisée.
+  // Fichiers et Pages du projet partagé ou personnel, chargés en parallèle
+  // sous budget dès que l'accès au projet est confirmé.
   let filesBlock: string | null = null;
-  try {
-    const access = await getProjectAccess({
-      projectId: params.projectId,
-      userEmail: params.userEmail,
-      userId: params.userId,
-    });
-    if (access) {
-      const files = await getProjectFilesForInjection({
-        projectId: params.projectId,
-      });
+  let pagesBlock: string | null = null;
+  if (access) {
+    try {
+      const [files, pages] = await Promise.all([
+        getProjectFilesForInjection({ projectId: params.projectId }),
+        getProjectPagesForInjection({ projectId: params.projectId }).catch(
+          () => []
+        ),
+      ]);
       filesBlock = buildProjectFilesPromptBlock({
         caps: getModelCapabilities(params.modelId ?? ""),
         files,
       });
+      pagesBlock = buildProjectPagesPromptBlock({ pages });
+    } catch {
+      // Non bloquant : l'Agent poursuit avec les autres blocs disponibles.
     }
-  } catch {}
+  }
 
   const resourcesBlock =
     recentChatTitles.length > 0
@@ -109,7 +112,7 @@ export async function loadAgentProjectContext(params: {
         ].join("\n")
       : null;
 
-  const combinedResources = [filesBlock, resourcesBlock]
+  const combinedResources = [pagesBlock, filesBlock, resourcesBlock]
     .filter(Boolean)
     .join("\n\n");
 

@@ -35,6 +35,10 @@ import { spawn } from "node:child_process";
 import { readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
+import {
+  isCloudflareBuildTarget,
+  maskInstantExports,
+} from "./cloudflare-instant-mask.mjs";
 
 /**
  * Signature du défaut amont. On ne rejoue QUE sur celle-ci : rejouer sur une
@@ -109,12 +113,33 @@ function versionCorrigee(version) {
   return correctif >= 3;
 }
 
+/**
+ * Construit l'environnement du sous-processus `next build`.
+ *
+ * Sur Netlify, le conteneur mémoire est borné sans swap alors que TypeScript 7
+ * (`tsc` binaire Go natif) ignore `NODE_OPTIONS` et lance un vérificateur par
+ * vCPU hôte en parallèle de Turbopack. Poser des plafonds Go par défaut
+ * (surchargeables via les variables d'environnement Netlify) empêche un OOM
+ * silencieux pendant l'étape « Running TypeScript ».
+ */
+function preparerEnvBuild(envBase = process.env) {
+  if (envBase.NETLIFY !== "true") {
+    return envBase;
+  }
+  return {
+    ...envBase,
+    GOGC: envBase.GOGC || "50",
+    GOMAXPROCS: envBase.GOMAXPROCS || "1",
+    GOMEMLIMIT: envBase.GOMEMLIMIT || "1536MiB",
+  };
+}
+
 /** Exécute `next build`, relaie sa sortie, et rend son code et son journal. */
 function executerBuild(args) {
   const binNext = require.resolve("next/dist/bin/next");
   const enfant = spawn(process.execPath, [binNext, "build", ...args], {
     cwd: racine,
-    env: process.env,
+    env: preparerEnvBuild(process.env),
     stdio: ["inherit", "pipe", "pipe"],
   });
 
@@ -140,20 +165,37 @@ function executerBuild(args) {
   });
 
   // Ctrl-C doit atteindre le build, pas seulement le relais.
-  const relayer = (signal) => {
+  const relayerSigint = () => {
     if (!enfant.killed) {
-      enfant.kill(signal);
+      enfant.kill("SIGINT");
     }
   };
-  process.on("SIGINT", () => relayer("SIGINT"));
-  process.on("SIGTERM", () => relayer("SIGTERM"));
+  const relayerSigterm = () => {
+    if (!enfant.killed) {
+      enfant.kill("SIGTERM");
+    }
+  };
+  process.on("SIGINT", relayerSigint);
+  process.on("SIGTERM", relayerSigterm);
+
+  const nettoyerEcouteurs = () => {
+    process.off("SIGINT", relayerSigint);
+    process.off("SIGTERM", relayerSigterm);
+  };
 
   return new Promise((resolveBuild) => {
     enfant.on("error", (erreur) => {
+      nettoyerEcouteurs();
       console.error(`[build-next] Lancement impossible : ${erreur.message}`);
       resolveBuild({ code: 1, journal: "" });
     });
     enfant.on("exit", (code, signal) => {
+      nettoyerEcouteurs();
+      if (signal) {
+        console.error(
+          `[build-next] Processus \`next build\` interrompu par le signal ${signal} (probable dépassement mémoire OOM).`
+        );
+      }
       resolveBuild({
         code: signal ? 1 : (code ?? 1),
         journal: Buffer.concat(morceaux).toString("utf8"),
@@ -175,34 +217,45 @@ if (repriseActive) {
   );
 }
 
+const instantMask = isCloudflareBuildTarget(process.env)
+  ? maskInstantExports(racine, { label: "build-next" })
+  : null;
+if (instantMask) {
+  process.on("exit", instantMask.restore);
+}
+
 let codeFinal = 1;
-for (let tentative = 1; tentative <= tentatives; tentative += 1) {
-  if (tentative > 1) {
-    console.warn(
-      `[build-next] Nouvelle tentative ${tentative}/${tentatives} : la feuille de style Google Fonts précédente avait la mauvaise forme.`
-    );
-    // Le cache Turbopack rejouerait la MÊME réponse défectueuse : on le jette
-    // pour forcer un nouveau téléchargement. Le reste de `.next` est écrasé
-    // par le build lui-même.
-    rmSync(join(racine, ".next", "cache"), { force: true, recursive: true });
-    await attendre(DELAI_ENTRE_TENTATIVES_MS);
-  }
-
-  const { code, journal } = await executerBuild(args);
-  codeFinal = code;
-
-  if (code === 0 || !SIGNATURE_POLICE_GOOGLE.test(journal)) {
-    break;
-  }
-
-  if (tentative === tentatives) {
-    if (repriseActive) {
-      console.error(
-        `[build-next] Le défaut Google Fonts persiste après ${tentatives} tentatives. Ce n'est plus le hasard du CDN : installez Next >= 16.4.3 (« pnpm add next@^16.4.3 ») pour recevoir le correctif amont.`
+try {
+  for (let tentative = 1; tentative <= tentatives; tentative += 1) {
+    if (tentative > 1) {
+      console.warn(
+        `[build-next] Nouvelle tentative ${tentative}/${tentatives} : la feuille de style Google Fonts précédente avait la mauvaise forme.`
       );
+      // Le cache Turbopack rejouerait la MÊME réponse défectueuse : on le jette
+      // pour forcer un nouveau téléchargement. Le reste de `.next` est écrasé
+      // par le build lui-même.
+      rmSync(join(racine, ".next", "cache"), { force: true, recursive: true });
+      await attendre(DELAI_ENTRE_TENTATIVES_MS);
     }
-    break;
+
+    const { code, journal } = await executerBuild(args);
+    codeFinal = code;
+
+    if (code === 0 || !SIGNATURE_POLICE_GOOGLE.test(journal)) {
+      break;
+    }
+
+    if (tentative === tentatives) {
+      if (repriseActive) {
+        console.error(
+          `[build-next] Le défaut Google Fonts persiste après ${tentatives} tentatives. Ce n'est plus le hasard du CDN : installez Next >= 16.4.3 (« pnpm add next@^16.4.3 ») pour recevoir le correctif amont.`
+        );
+      }
+      break;
+    }
   }
+} finally {
+  instantMask?.restore();
 }
 
 process.exitCode = codeFinal;

@@ -19,7 +19,7 @@
  */
 import "server-only";
 import { resolveVibeIdentity } from "../identity";
-import { signToken } from "./backend/config";
+import { registerLocalVibeTicket } from "./backend/config";
 
 const TOKEN_TTL_SECONDS = 60;
 
@@ -31,8 +31,8 @@ export type LocalVibeIdentity = {
 };
 
 /**
- * Signe un jeton Vibe pour l'utilisateur de la session courante.
- * `null` si la session est absente ou ne correspond à aucune ligne `users`.
+ * Émet un ticket intra-processus Vibe pour l'utilisateur de la session courante.
+ * `null` si la session est absente, bloquée ou ne correspond à aucune ligne `users`.
  */
 export async function mintLocalVibeToken(): Promise<LocalVibeIdentity | null> {
   const identity = await resolveVibeIdentity().catch(() => null);
@@ -43,14 +43,13 @@ export async function mintLocalVibeToken(): Promise<LocalVibeIdentity | null> {
   if (!Number.isFinite(userId) || userId <= 0) {
     return null;
   }
-  const token = await signToken({
-    exp: Math.floor(Date.now() / 1000) + TOKEN_TTL_SECONDS,
-    sub: String(userId),
-    tier: identity.tier,
-    username: identity.username,
-  }).catch(() => null);
-  if (!token) {
-    return null;
-  }
+  const token = registerLocalVibeTicket(
+    {
+      sub: String(userId),
+      tier: identity.tier,
+      username: identity.username,
+    },
+    TOKEN_TTL_SECONDS
+  );
   return { tier: identity.tier, token, userId };
 }

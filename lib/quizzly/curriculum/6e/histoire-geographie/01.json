@@ -1,2758 +1,2779 @@
 {
+  "flashcards": [
+    {
+      "answer": "La bipédie / La fabrication d'outils",
+      "hint": "La bipédie et l'usage d'outils en pierre sont des traits majeurs des hominidés, même si la bipédie est la plus ancienne.",
+      "id": "6e-histoire-geographie-01-fc-1",
+      "question": "Quelles caractéristiques distinguent les premiers hommes des autres primates ?"
+    },
+    {
+      "answer": "Chasse et cueillette / Déplacements pour suivre les ressources",
+      "hint": "Au Paléolithique on chasse et cueille ; l'agriculture et le métal apparaissent plus tard.",
+      "id": "6e-histoire-geographie-01-fc-2",
+      "question": "Quels deux éléments décrivent bien le mode de vie paléolithique ?"
+    },
+    {
+      "answer": "Domestication de plantes et d'animaux / Apparition de l'agriculture",
+      "hint": "Le Néolithique voit agriculture et élevage ; l'écriture et les cathédrales sont bien plus tard.",
+      "id": "6e-histoire-geographie-01-fc-3",
+      "question": "Quels changements marquent le Néolithique en Europe ?"
+    },
+    {
+      "answer": "Fosses et restes de maisons / Poteries et outils polis",
+      "hint": "Archéologues retrouvent plans de maisons, céramiques et haches polies.",
+      "id": "6e-histoire-geographie-01-fc-4",
+      "question": "Deux traces visibles d'un village néolithique :"
+    }
+  ],
   "id": "6e-histoire-geographie-01",
-  "year": "6e",
-  "subject": "histoire-geographie",
-  "title": "La longue histoire de l'humanité",
   "order": 1,
+  "subject": "histoire-geographie",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Confondre les notions de « La préhistoire » et « Les premiers États »."
+    ],
+    "keyPoints": [
+      "Unité 1 — La préhistoire",
+      "Unité 2 — Les premiers États",
+      "La bipédie et l'usage d'outils en pierre sont des traits majeurs des hominidés, même si la bipédie est la plus ancienne.",
+      "Au Paléolithique on chasse et cueille ; l'agriculture et le métal apparaissent plus tard.",
+      "Le Néolithique voit agriculture et élevage ; l'écriture et les cathédrales sont bien plus tard."
+    ],
+    "summary": "Synthèse de Histoire-Géographie (6e) sur « La longue histoire de l'humanité » : La préhistoire et Les premiers États.",
+    "title": "La longue histoire de l'humanité"
+  },
+  "title": "La longue histoire de l'humanité",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "La préhistoire",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Hommes et femmes de la préhistoire",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quelles caractéristiques distinguent les premiers hommes des autres primates ?",
+              "correctAnswers": [0, 1],
+              "explanation": "La bipédie et l'usage d'outils en pierre sont des traits majeurs des hominidés, même si la bipédie est la plus ancienne.",
+              "id": "q1",
               "options": [
                 "La bipédie",
                 "La fabrication d'outils",
                 "Vivre uniquement dans l'eau",
                 "Voler sur de longues distances"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La bipédie et l'usage d'outils en pierre sont des traits majeurs des hominidés, même si la bipédie est la plus ancienne."
+              "question": "Quelles caractéristiques distinguent les premiers hommes des autres primates ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Où se situe la vallée du Rift, région importante pour les découvertes de fossiles ?",
+              "correctAnswers": [0],
+              "explanation": "De nombreux fossiles d'hominidés ont été trouvés en Éthiopie, au Kenya et en Tanzanie.",
+              "id": "q2",
               "options": [
                 "En Afrique de l'Est",
                 "En Antarctique",
                 "En Scandinavie",
                 "En Australie"
               ],
-              "correctAnswers": [0],
-              "explanation": "De nombreux fossiles d'hominidés ont été trouvés en Éthiopie, au Kenya et en Tanzanie."
+              "question": "Où se situe la vallée du Rift, région importante pour les découvertes de fossiles ?",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Quel nom donne-t-on à la période la plus ancienne de la préhistoire ?",
+              "correctAnswers": [0],
+              "explanation": "Le Paléolithique (« vieille pierre ») couvre la plus longue part de la préhistoire.",
+              "id": "q3",
               "options": [
                 "Paléolithique",
                 "Moyen Âge",
                 "Antiquité",
                 "Époque contemporaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Paléolithique (« vieille pierre ») couvre la plus longue part de la préhistoire."
+              "question": "Quel nom donne-t-on à la période la plus ancienne de la préhistoire ?",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "À quoi servaient surtout les premiers outils en pierre taillée ?",
+              "correctAnswers": [0],
+              "explanation": "Les éclats de silex servaient à dépecer, travailler le bois et préparer la nourriture.",
+              "id": "q4",
               "options": [
                 "Couper, gratter et chasser",
                 "Construire des gratte-ciel",
                 "Fabriquer de l'électricité",
                 "Écrire des livres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les éclats de silex servaient à dépecer, travailler le bois et préparer la nourriture."
+              "question": "À quoi servaient surtout les premiers outils en pierre taillée ?",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Comment vivaient la plupart des groupes au Paléolithique ?",
+              "correctAnswers": [0],
+              "explanation": "Ils se déplaçaient pour suivre le gibier et les ressources végétales.",
+              "id": "q5",
               "options": [
                 "Chasseurs-cueilleurs nomades",
                 "Agriculteurs sédentaires en ville",
                 "Marchands en bateau permanent",
                 "Ouvriers d'usine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ils se déplaçaient pour suivre le gibier et les ressources végétales."
+              "question": "Comment vivaient la plupart des groupes au Paléolithique ?",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Qu'est-ce qu'une grotte ornée comme Lascaux ?",
+              "correctAnswers": [0],
+              "explanation": "Les peintures de Lascaux montrent des animaux peints il y a environ 17 000 ans.",
+              "id": "q6",
               "options": [
                 "Un lieu avec des peintures rupestres",
                 "Un marché moderne",
                 "Un temple grec",
                 "Une base militaire romaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les peintures de Lascaux montrent des animaux peints il y a environ 17 000 ans."
+              "question": "Qu'est-ce qu'une grotte ornée comme Lascaux ?",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Quel matériau était le plus utilisé pour les outils durant longtemps ?",
+              "correctAnswers": [0],
+              "explanation": "La pierre taillée reste le matériau principal jusqu'au Néolithique.",
+              "id": "q7",
               "options": ["Pierre", "Plastique", "Verre", "Acier industriel"],
-              "correctAnswers": [0],
-              "explanation": "La pierre taillée reste le matériau principal jusqu'au Néolithique."
+              "question": "Quel matériau était le plus utilisé pour les outils durant longtemps ?",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Pourquoi le feu était-il important pour les préhistoriques ?",
+              "correctAnswers": [0],
+              "explanation": "Maîtriser le feu améliore la sécurité, l'alimentation et le travail des matériaux.",
+              "id": "q8",
               "options": [
                 "Chauffer, éclairer et cuire",
                 "Naviguer sur l'océan",
                 "Imprimer des journaux",
                 "Téléphoner"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maîtriser le feu améliore la sécurité, l'alimentation et le travail des matériaux."
+              "question": "Pourquoi le feu était-il important pour les préhistoriques ?",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Que signifie « préhistoire » ?",
+              "correctAnswers": [0],
+              "explanation": "La préhistoire s'arrête quand apparaît l'écriture, vers le IVe millénaire av. J.-C. au Proche-Orient.",
+              "id": "q9",
               "options": [
                 "Le temps avant l'écriture",
                 "Le temps après Internet",
                 "Uniquement l'époque romaine",
                 "La Seconde Guerre mondiale"
               ],
-              "correctAnswers": [0],
-              "explanation": "La préhistoire s'arrête quand apparaît l'écriture, vers le IVe millénaire av. J.-C. au Proche-Orient."
+              "question": "Que signifie « préhistoire » ?",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Qui étudie les objets et fossiles du passé lointain ?",
+              "correctAnswers": [0],
+              "explanation": "Archéologues et paléontologues analysent sites, outils et ossements.",
+              "id": "q10",
               "options": [
                 "Archéologues et paléontologues",
                 "Météorologues",
                 "Banquiers",
                 "Pilotes de ligne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Archéologues et paléontologues analysent sites, outils et ossements."
+              "question": "Qui étudie les objets et fossiles du passé lointain ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hommes et femmes de la préhistoire"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Le Paléolithique",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quels deux éléments décrivent bien le mode de vie paléolithique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Au Paléolithique on chasse et cueille ; l'agriculture et le métal apparaissent plus tard.",
+              "id": "q1",
               "options": [
                 "Chasse et cueillette",
                 "Déplacements pour suivre les ressources",
                 "Usage exclusif du métal",
                 "Agriculture intensive"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Au Paléolithique on chasse et cueille ; l'agriculture et le métal apparaissent plus tard."
+              "question": "Quels deux éléments décrivent bien le mode de vie paléolithique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Quel outil est typique du Paléolithique inférieur ?",
+              "correctAnswers": [0],
+              "explanation": "Le biface est un galet taillé sur ses deux faces, associé notamment à Homo erectus.",
+              "id": "q2",
               "options": [
                 "Biface",
                 "Tracteur",
                 "Monnaie de bronze",
                 "Stylo plume"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le biface est un galet taillé sur ses deux faces, associé notamment à Homo erectus."
+              "question": "Quel outil est typique du Paléolithique inférieur ?",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Où des chasseurs-cueilleurs ont-ils laissé des traces au Paléolithique en France ?",
+              "correctAnswers": [0],
+              "explanation": "Des campements et abris existent dans de nombreuses régions françaises.",
+              "id": "q3",
               "options": [
                 "Partout sur le territoire",
                 "Uniquement en mer",
                 "Seulement à Paris intra-muros",
                 "Nulle part en Europe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Des campements et abris existent dans de nombreuses régions françaises."
+              "question": "Où des chasseurs-cueilleurs ont-ils laissé des traces au Paléolithique en France ?",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Les peintures rupestres représentent surtout :",
+              "correctAnswers": [0],
+              "explanation": "Bisons, chevaux et cerfs dominent dans les grottes ornées.",
+              "id": "q4",
               "options": [
                 "Des animaux",
                 "Des avions",
                 "Des voitures",
                 "Des cartes routières modernes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bisons, chevaux et cerfs dominent dans les grottes ornées."
+              "question": "Les peintures rupestres représentent surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Le Paléolithique supérieur voit surtout :",
+              "correctAnswers": [0],
+              "explanation": "Harpons, aiguilles en os et art pariétal se développent.",
+              "id": "q5",
               "options": [
                 "Des outils plus variés et de l'art",
                 "L'invention de l'imprimerie",
                 "La fin de l'humanité",
                 "La construction du mur de Berlin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Harpons, aiguilles en os et art pariétal se développent."
+              "question": "Le Paléolithique supérieur voit surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Un abri sous roche servait à :",
+              "correctAnswers": [0],
+              "explanation": "Les abris naturels complétaient parfois des huttes légères.",
+              "id": "q6",
               "options": [
                 "Se protéger du froid et du vent",
                 "Garer des TGV",
                 "Stocker du pétrole",
                 "Diffuser la télévision"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les abris naturels complétaient parfois des huttes légères."
+              "question": "Un abri sous roche servait à :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "La fin du Paléolithique en Europe correspond environ à :",
+              "correctAnswers": [0],
+              "explanation": "Le réchaugment climatique accompagne la transition vers le Mésolithique.",
+              "id": "q7",
               "options": [
                 "La fin de la dernière grande glaciation",
                 "La Révolution française",
                 "La chute de Rome seulement",
                 "L'an 2000"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réchaugment climatique accompagne la transition vers le Mésolithique."
+              "question": "La fin du Paléolithique en Europe correspond environ à :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Les Néandertaliens et Homo sapiens :",
+              "correctAnswers": [0],
+              "explanation": "Homo sapiens arrive en Europe alors que des Néandertaliens y vivent encore.",
+              "id": "q8",
               "options": [
                 "Ont coexisté un temps en Europe",
                 "N'ont jamais existé",
                 "Vivaient uniquement en Amérique",
                 "Étaient des dinosaures"
               ],
-              "correctAnswers": [0],
-              "explanation": "Homo sapiens arrive en Europe alors que des Néandertaliens y vivent encore."
+              "question": "Les Néandertaliens et Homo sapiens :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Un nomade est une personne qui :",
+              "correctAnswers": [0],
+              "explanation": "La mobilité permet de suivre les ressources.",
+              "id": "q9",
               "options": [
                 "Change souvent de lieu de vie",
                 "Reste toujours au même endroit",
                 "Ne mange jamais",
                 "Vit uniquement sous l'eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "La mobilité permet de suivre les ressources."
+              "question": "Un nomade est une personne qui :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "La « division du travail » chez les chasseurs-cueilleurs peut inclure :",
+              "correctAnswers": [0],
+              "explanation": "Chacun participait à la survie du groupe avec des rôles parfois spécialisés.",
+              "id": "q10",
               "options": [
                 "Des tâches différentes selon l'âge et le sexe",
                 "Des robots industriels",
                 "Des fonctionnaires romains",
                 "Des pilotes d'hélicoptère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chacun participait à la survie du groupe avec des rôles parfois spécialisés."
+              "question": "La « division du travail » chez les chasseurs-cueilleurs peut inclure :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le Paléolithique"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "La révolution néolithique",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quels changements marquent le Néolithique en Europe ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Le Néolithique voit agriculture et élevage ; l'écriture et les cathédrales sont bien plus tard.",
+              "id": "q1",
               "options": [
                 "Domestication de plantes et d'animaux",
                 "Invention de l'écriture cunéiforme",
                 "Apparition de l'agriculture",
                 "Construction exclusive de cathédrales gothiques"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Le Néolithique voit agriculture et élevage ; l'écriture et les cathédrales sont bien plus tard."
+              "question": "Quels changements marquent le Néolithique en Europe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Que signifie « Néolithique » ?",
+              "correctAnswers": [0],
+              "explanation": "Les outils sont polis plutôt qu'uniquement taillés.",
+              "id": "q2",
               "options": [
                 "« Nouvelle pierre »",
                 "« Vieille pierre »",
                 "« Âge du fer »",
                 "« Temps des rois français »"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les outils sont polis plutôt qu'uniquement taillés."
+              "question": "Que signifie « Néolithique » ?",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Domestiquer une plante, c'est :",
+              "correctAnswers": [0],
+              "explanation": "On choisit des variétés plus productives (blé, orge…).",
+              "id": "q3",
               "options": [
                 "La faire pousser et la sélectionner",
                 "La laisser sauvage sans intervention",
                 "L'emporter sur la Lune",
                 "La transformer en métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "On choisit des variétés plus productives (blé, orge…)."
+              "question": "Domestiquer une plante, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Un village néolithique typique comprend :",
+              "correctAnswers": [0],
+              "explanation": "La sédentarisation favorise des habitats plus stables.",
+              "id": "q4",
               "options": [
                 "Maisons durables et espaces communs",
                 "Gratte-ciel en béton",
                 "Stades olympiques",
                 "Aéroports internationaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "La sédentarisation favorise des habitats plus stables."
+              "question": "Un village néolithique typique comprend :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Quel animal a souvent été domestiqué tôt ?",
+              "correctAnswers": [0],
+              "explanation": "Moutons, chèvres et bovins fournissent viande, lait et laine.",
+              "id": "q5",
               "options": [
                 "Le mouton",
                 "Le requin",
                 "Le tigre sauvage",
                 "L'autruche en Antarctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moutons, chèvres et bovins fournissent viande, lait et laine."
+              "question": "Quel animal a souvent été domestiqué tôt ?",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "La céramique au Néolithique sert surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Poteries et jarres stockent céréales et liquides.",
+              "id": "q6",
               "options": [
                 "Conserver et cuire des aliments",
                 "Envoyer des SMS",
                 "Fabriquer des moteurs",
                 "Imprimer des billets"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poteries et jarres stockent céréales et liquides."
+              "question": "La céramique au Néolithique sert surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "La sédentarisation signifie :",
+              "correctAnswers": [0],
+              "explanation": "On reste près des champs et des troupeaux.",
+              "id": "q7",
               "options": [
                 "Vivre durablement au même lieu",
                 "Changer de continent chaque jour",
                 "Ne jamais construire de maison",
                 "Vivre sans nourriture"
               ],
-              "correctAnswers": [0],
-              "explanation": "On reste près des champs et des troupeaux."
+              "question": "La sédentarisation signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Où la révolution néolithique apparaît-elle très tôt ?",
+              "correctAnswers": [0],
+              "explanation": "Le Croissant fertile voit dès le Xe millénaire av. J.-C. culture et élevage.",
+              "id": "q8",
               "options": [
                 "Proche-Orient",
                 "Pôle Nord uniquement",
                 "Océan Pacifique vide",
                 "Mars"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Croissant fertile voit dès le Xe millénaire av. J.-C. culture et élevage."
+              "question": "Où la révolution néolithique apparaît-elle très tôt ?",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Un outil poli est :",
+              "correctAnswers": [0],
+              "explanation": "Haches et haches-pierres polies coupent le bois plus efficacement.",
+              "id": "q9",
               "options": [
                 "Une pierre lissée par frottement",
                 "Un laser moderne",
                 "Une épée en plastique",
                 "Un satellite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Haches et haches-pierres polies coupent le bois plus efficacement."
+              "question": "Un outil poli est :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Plus de nourriture stockée permet surtout :",
+              "correctAnswers": [0],
+              "explanation": "Les surplus alimentaires soutiennent la croissance démographique.",
+              "id": "q10",
               "options": [
                 "Des groupes plus nombreux",
                 "La disparition de toute population",
                 "L'arrêt total du travail",
                 "L'absence de villages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les surplus alimentaires soutiennent la croissance démographique."
+              "question": "Plus de nourriture stockée permet surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La révolution néolithique"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Villages et paysages néolithiques",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux traces visibles d'un village néolithique :",
+              "correctAnswers": [0, 2],
+              "explanation": "Archéologues retrouvent plans de maisons, céramiques et haches polies.",
+              "id": "q1",
               "options": [
                 "Fosses et restes de maisons",
                 "Rails de métro",
                 "Poteries et outils polis",
                 "Autoroutes à péage"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Archéologues retrouvent plans de maisons, céramiques et haches polies."
+              "question": "Deux traces visibles d'un village néolithique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Pourquoi creuse-t-on parfois des fosses autour d'un village ?",
+              "correctAnswers": [0],
+              "explanation": "Fosses défensives ou silos selon les sites.",
+              "id": "q2",
               "options": [
                 "Pour défense ou stockage",
                 "Pour faire du ski",
                 "Pour pêcher des nuages",
                 "Pour cacher des avions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fosses défensives ou silos selon les sites."
+              "question": "Pourquoi creuse-t-on parfois des fosses autour d'un village ?",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "La déforestation au Néolithique peut venir de :",
+              "correctAnswers": [0],
+              "explanation": "Ouvrir des terres cultivables modifie le paysage.",
+              "id": "q3",
               "options": [
                 "Défrichage pour les champs",
                 "Interdiction de couper un arbre",
                 "Usage uniquement de plastique",
                 "Absence totale d'habitants"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ouvrir des terres cultivables modifie le paysage."
+              "question": "La déforestation au Néolithique peut venir de :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Un tell en archéologie est :",
+              "correctAnswers": [0],
+              "explanation": "Strates d'habitat superposées forment parfois une butte.",
+              "id": "q4",
               "options": [
                 "Une colline artificielle de déchets",
                 "Un glacier",
                 "Un volcan actif",
                 "Un satellite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Strates d'habitat superposées forment parfois une butte."
+              "question": "Un tell en archéologie est :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Les premières maisons néolithiques utilisent souvent :",
+              "correctAnswers": [0],
+              "explanation": "Matériaux locaux : bois, terre crue, paille.",
+              "id": "q5",
               "options": [
                 "Bois, torchis et chaume",
                 "Acier et verre curtain wall",
                 "Béton armé",
                 "Plastique recyclé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Matériaux locaux : bois, terre crue, paille."
+              "question": "Les premières maisons néolithiques utilisent souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Un champ cultivé au Néolithique produit surtout :",
+              "correctAnswers": [0],
+              "explanation": "Blé, orge, pois et lentilles nourrissent le village.",
+              "id": "q6",
               "options": [
                 "Céréales et légumineuses",
                 "Pétrole",
                 "Charbon industriel",
                 "Films numériques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Blé, orge, pois et lentilles nourrissent le village."
+              "question": "Un champ cultivé au Néolithique produit surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "La vie en village favorise :",
+              "correctAnswers": [0],
+              "explanation": "Proximité et spécialisation accélèrent les échanges.",
+              "id": "q7",
               "options": [
                 "Échanges entre voisins",
                 "Isolement total permanent",
                 "Fin de toute technologie",
                 "Retour obligatoire à la grotte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Proximité et spécialisation accélèrent les échanges."
+              "question": "La vie en village favorise :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "En France, des sites néolithiques sont par exemple :",
+              "correctAnswers": [0],
+              "explanation": "Mégalithes de Carnac et art paléolithique illustrent la longue histoire du territoire.",
+              "id": "q8",
               "options": [
                 "Carnac et la grotte Chauvet (art plus ancien)",
                 "Tour Eiffel en 3000 av. J.-C.",
                 "Statue de la Liberté",
                 "Périmètre de défense de 1940"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mégalithes de Carnac et art paléolithique illustrent la longue histoire du territoire."
+              "question": "En France, des sites néolithiques sont par exemple :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Une clôture pour les animaux sert à :",
+              "correctAnswers": [0],
+              "explanation": "L'élevage nécessite enclos et pâturages.",
+              "id": "q9",
               "options": [
                 "Les protéger et les garder",
                 "Les envoyer dans l'espace",
                 "Les transformer en pierre",
                 "Les remplacer par des robots"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'élevage nécessite enclos et pâturages."
+              "question": "Une clôture pour les animaux sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Comparer plusieurs villages néolithiques montre :",
+              "correctAnswers": [0],
+              "explanation": "Formes de maisons et céramiques diffèrent selon les régions.",
+              "id": "q10",
               "options": [
                 "Des modes de vie proches mais variés",
                 "Des identiques gratte-ciel partout",
                 "Aucune différence culturelle",
                 "Uniquement des villes romaines"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formes de maisons et céramiques diffèrent selon les régions."
+              "question": "Comparer plusieurs villages néolithiques montre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Villages et paysages néolithiques"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Métaux et fin de la préhistoire",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quels métaux marquent les grandes étapes après le Néolithique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "On parle d'âge du cuivre, du bronze puis du fer ; le plastique est récent.",
+              "id": "q1",
               "options": [
                 "Cuivre puis bronze",
                 "Fer plus tard",
                 "Plastique et silicone",
                 "Uranium enrichi pour réacteurs modernes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "On parle d'âge du cuivre, du bronze puis du fer ; le plastique est récent."
+              "question": "Quels métaux marquent les grandes étapes après le Néolithique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Le bronze est un alliage de :",
+              "correctAnswers": [0],
+              "explanation": "Le mélange cuivre-étain durcit l'outil.",
+              "id": "q2",
               "options": [
                 "Cuivre et étain",
                 "Fer et or",
                 "Bois et pierre",
                 "Sel et eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le mélange cuivre-étain durcit l'outil."
+              "question": "Le bronze est un alliage de :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Travailler le métal demande :",
+              "correctAnswers": [0],
+              "explanation": "Fonderie et forge transforment le minerai.",
+              "id": "q3",
               "options": [
                 "Feu très chaud et forge",
                 "Uniquement de la glace",
                 "Aucune chaleur",
                 "Des ordinateurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fonderie et forge transforment le minerai."
+              "question": "Travailler le métal demande :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Un poignard en bronze est surtout :",
+              "correctAnswers": [0],
+              "explanation": "Les armes et outils métalliques changent chasse et agriculture.",
+              "id": "q4",
               "options": [
                 "Plus solide qu'une hache polie",
                 "Moins utile qu'une feuille",
                 "Identique à un téléphone",
                 "Fabriqué en papier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les armes et outils métalliques changent chasse et agriculture."
+              "question": "Un poignard en bronze est surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "La fin de la préhistoire en France est liée à :",
+              "correctAnswers": [0],
+              "explanation": "En Europe occidentale, l'écriture latine marque l'entrée dans l'histoire avec Rome.",
+              "id": "q5",
               "options": [
                 "L'arrivée de l'écriture avec les Gaulois romains plus tard",
                 "L'invention du vélo",
                 "La guerre de Cent Ans",
                 "Internet"
               ],
-              "correctAnswers": [0],
-              "explanation": "En Europe occidentale, l'écriture latine marque l'entrée dans l'histoire avec Rome."
+              "question": "La fin de la préhistoire en France est liée à :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Les premiers objets de cuivre apparaissent :",
+              "correctAnswers": [0],
+              "explanation": "Le cuivre précède le bronze au Proche-Orient et en Europe.",
+              "id": "q6",
               "options": [
                 "Vers le IVe millénaire av. J.-C.",
                 "En l'an 2000 après J.-C.",
                 "Avant les dinosaures",
                 "Au Moyen Âge central"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le cuivre précède le bronze au Proche-Orient et en Europe."
+              "question": "Les premiers objets de cuivre apparaissent :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Le fer se diffuse largement :",
+              "correctAnswers": [0],
+              "explanation": "L'âge du fer succède à l'âge du bronze.",
+              "id": "q7",
               "options": [
                 "Au Ier millénaire av. J.-C.",
                 "Au Paléolithique inférieur",
                 "En 1789",
                 "Jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'âge du fer succède à l'âge du bronze."
+              "question": "Le fer se diffuse largement :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Un minerai est :",
+              "correctAnswers": [0],
+              "explanation": "On extrait le métal par fusion.",
+              "id": "q8",
               "options": [
                 "Une roche contenant du métal",
                 "Un fruit tropical",
                 "Un type de poisson",
                 "Une monnaie papier"
               ],
-              "correctAnswers": [0],
-              "explanation": "On extrait le métal par fusion."
+              "question": "Un minerai est :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Les métaux permettent :",
+              "correctAnswers": [0],
+              "explanation": "Charrues, haches et épées se multiplient.",
+              "id": "q9",
               "options": [
                 "Outils coupants plus efficaces",
                 "Suppression de toute agriculture",
                 "Fin des villages",
                 "Interdiction de chasser"
               ],
-              "correctAnswers": [0],
-              "explanation": "Charrues, haches et épées se multiplient."
+              "question": "Les métaux permettent :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "La préhistoire laisse place à l'histoire quand :",
+              "correctAnswers": [0],
+              "explanation": "L'écriture fixe lois, comptes et récits.",
+              "id": "q10",
               "options": [
                 "Des textes écrits conservent le passé",
                 "Plus aucun humain ne vit",
                 "Les dinosaures reviennent",
                 "On oublie toute mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écriture fixe lois, comptes et récits."
+              "question": "La préhistoire laisse place à l'histoire quand :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Métaux et fin de la préhistoire"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Mégalithes et monuments",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quels lieux français illustrent le mégalithisme ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Carnac compte des alignements ; menhirs et dolmens parsèment l'Europe.",
+              "id": "q1",
               "options": [
                 "Alignements de Carnac",
                 "Menhirs et dolmens",
                 "Tour Montparnasse",
                 "Statue de la Liberté à New York"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Carnac compte des alignements ; menhirs et dolmens parsèment l'Europe."
+              "question": "Quels lieux français illustrent le mégalithisme ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Un menhir est :",
+              "correctAnswers": [0],
+              "explanation": "Monolithe vertical planté dans le sol.",
+              "id": "q2",
               "options": [
                 "Une pierre dressée",
                 "Un temple grec",
                 "Un palais romain",
                 "Un avion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Monolithe vertical planté dans le sol."
+              "question": "Un menhir est :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Un dolmen sert souvent de :",
+              "correctAnswers": [0],
+              "explanation": "Table de pierre sur supports, parfois tumulus.",
+              "id": "q3",
               "options": [
                 "Chambre funéraire couverte",
                 "Marché couvert moderne",
                 "Gare ferroviaire",
                 "Stade de foot"
               ],
-              "correctAnswers": [0],
-              "explanation": "Table de pierre sur supports, parfois tumulus."
+              "question": "Un dolmen sert souvent de :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Transporter de lourdes pierres demande :",
+              "correctAnswers": [0],
+              "explanation": "Beaucoup de bras, leviers et traîneaux.",
+              "id": "q4",
               "options": [
                 "Organisation collective",
                 "Un seul enfant",
                 "Aucune coordination",
                 "Des moteurs diesel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Beaucoup de bras, leviers et traîneaux."
+              "question": "Transporter de lourdes pierres demande :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Stonehenge se trouve :",
+              "correctAnswers": [0],
+              "explanation": "Cercle de pierres célèbre du Néolithique-Bronze.",
+              "id": "q5",
               "options": [
                 "Dans le sud de l'Angleterre",
                 "Au pôle Nord",
                 "En Amazonie",
                 "Sur la Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cercle de pierres célèbre du Néolithique-Bronze."
+              "question": "Stonehenge se trouve :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Les mégalithes sont liés souvent à :",
+              "correctAnswers": [0],
+              "explanation": "Sépultures et cérémonies expliquent nombre de monuments.",
+              "id": "q6",
               "options": [
                 "Rituels et mémoire des morts",
                 "Centres commerciaux",
                 "Usines textiles",
                 "Satellites GPS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sépultures et cérémonies expliquent nombre de monuments."
+              "question": "Les mégalithes sont liés souvent à :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Un tumulus est :",
+              "correctAnswers": [0],
+              "explanation": "Terre et pierres couvrent parfois un dolmen.",
+              "id": "q7",
               "options": [
                 "Une butte recouvrant une tombe",
                 "Un glacier",
                 "Un fleuve",
                 "Un volcan"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terre et pierres couvrent parfois un dolmen."
+              "question": "Un tumulus est :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Les archéologues datent les mégalithes grâce à :",
+              "correctAnswers": [0],
+              "explanation": "Couches du sol et datation scientifique.",
+              "id": "q8",
               "options": [
                 "Stratigraphie et carbone 14",
                 "Goût du fromage",
                 "Couleur des voitures",
                 "Sondages téléphoniques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couches du sol et datation scientifique."
+              "question": "Les archéologues datent les mégalithes grâce à :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "En classe de 6e, étudier Carnac permet de :",
+              "correctAnswers": [0],
+              "explanation": "Monuments imposants supposent autorité et coopération.",
+              "id": "q9",
               "options": [
                 "Comprendre l'organisation sociale possible",
                 "Apprendre le code informatique",
                 "Étudier la Révolution industrielle",
                 "Ignorer la géographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Monuments imposants supposent autorité et coopération."
+              "question": "En classe de 6e, étudier Carnac permet de :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Mégalithe signifie littéralement :",
+              "correctAnswers": [0],
+              "explanation": "Du grec megas (grand) et lithos (pierre).",
+              "id": "q10",
               "options": [
                 "Grande pierre",
                 "Petite fleur",
                 "Longue rivière",
                 "Haute montagne enneigée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Du grec megas (grand) et lithos (pierre)."
+              "question": "Mégalithe signifie littéralement :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mégalithes et monuments"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Climat et environnement",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux conséquences des glaciations sur les hommes :",
+              "correctAnswers": [0, 2],
+              "explanation": "Froid pousse à se déplacer et à se protéger ; l'écriture vient bien plus tard.",
+              "id": "q1",
               "options": [
                 "Refroidissement et migration",
                 "Disparition de toute vie",
                 "Adaptation vestimentaire",
                 "Invention de l'écriture immédiate"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Froid pousse à se déplacer et à se protéger ; l'écriture vient bien plus tard."
+              "question": "Deux conséquences des glaciations sur les hommes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Au Paléolithique, le niveau de la mer était plus bas car :",
+              "correctAnswers": [0],
+              "explanation": "Ponts terrestres reliaient parfois des continents.",
+              "id": "q2",
               "options": [
                 "L'eau était piégée dans les glaciers",
                 "Il n'y avait pas d'océans",
                 "La Terre était plate",
                 "Les bateaux n'existaient pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ponts terrestres reliaient parfois des continents."
+              "question": "Au Paléolithique, le niveau de la mer était plus bas car :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "La grotte Chauvet contient des peintures d'animaux car :",
+              "correctAnswers": [0],
+              "explanation": "Lions, rhinocéros et chevaux peuplaient alors l'Europe.",
+              "id": "q3",
               "options": [
                 "Les artistes observaient la faune locale",
                 "Les photographes y travaillaient",
                 "C'était un cinéma",
                 "On y stockait du pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lions, rhinocéros et chevaux peuplaient alors l'Europe."
+              "question": "La grotte Chauvet contient des peintures d'animaux car :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Changer de végétation avec le réchauffement favorise :",
+              "correctAnswers": [0],
+              "explanation": "Forêts tempérées remplacent parfois toundras.",
+              "id": "q4",
               "options": [
                 "Nouvelles ressources alimentaires",
                 "Fin de toute culture",
                 "Disparition des rivières",
                 "Arrêt du vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forêts tempérées remplacent parfois toundras."
+              "question": "Changer de végétation avec le réchauffement favorise :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Un archéologue étudie le pollen pour :",
+              "correctAnswers": [0],
+              "explanation": "Palynologie indique types de plantes passées.",
+              "id": "q5",
               "options": [
                 "Reconstituer l'environnement ancien",
                 "Prévoir le football",
                 "Fabriquer du bronze",
                 "Compter les étoiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Palynologie indique types de plantes passées."
+              "question": "Un archéologue étudie le pollen pour :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "La domestication modifie :",
+              "correctAnswers": [0],
+              "explanation": "Champs, troupeaux et déforestation transforment la nature.",
+              "id": "q6",
               "options": [
                 "Paysages et écosystèmes",
                 "La forme de la Terre en cube",
                 "La distance Terre-Soleil",
                 "Le nombre de lunes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Champs, troupeaux et déforestation transforment la nature."
+              "question": "La domestication modifie :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Chasseurs-cueilleurs connaissent bien :",
+              "correctAnswers": [0],
+              "explanation": "Ils adaptent déplacements au calendrier naturel.",
+              "id": "q7",
               "options": [
                 "Saisonnalité des fruits et migrations",
                 "Toutes les lois romaines",
                 "Le fonctionnement des réseaux 5G",
                 "Les traités européens actuels"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ils adaptent déplacements au calendrier naturel."
+              "question": "Chasseurs-cueilleurs connaissent bien :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Une rivière près d'un village néolithique apporte :",
+              "correctAnswers": [0],
+              "explanation": "Eau douce et ressources aquatiques sont essentielles.",
+              "id": "q8",
               "options": [
                 "Eau, poissons et voie de déplacement",
                 "Uniquement des dangers sans bénéfice",
                 "Interdiction de cultiver",
                 "Absence de bois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau douce et ressources aquatiques sont essentielles."
+              "question": "Une rivière près d'un village néolithique apporte :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Le Mésolithique correspond surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Période intermédiaire avec microlithes et nouvelles stratégies.",
+              "id": "q9",
               "options": [
                 "Transition après la grande glaciation",
                 "Rome impériale",
                 "Révolution française",
                 "Guerre froide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Période intermédiaire avec microlithes et nouvelles stratégies."
+              "question": "Le Mésolithique correspond surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Protéger un site préhistorique, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Lascaux et Chauvet sont fragiles et protégés.",
+              "id": "q10",
               "options": [
                 "Préserver patrimoine pour les générations futures",
                 "Détruire les peintures",
                 "Interdire toute recherche",
                 "Vendre les fossiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lascaux et Chauvet sont fragiles et protégés."
+              "question": "Protéger un site préhistorique, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Climat et environnement"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Art et croyances",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux formes d'art préhistorique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Grottes ornées et objets gravés montrent une créativité ancienne.",
+              "id": "q1",
               "options": [
                 "Peintures pariétales",
                 "Gravures sur os ou roche",
                 "Romans policier",
                 "Films en couleur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Grottes ornées et objets gravés montrent une créativité ancienne."
+              "question": "Deux formes d'art préhistorique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Les mains négatives dans les grottes sont :",
+              "correctAnswers": [0],
+              "explanation": "Pigment soufflé autour de la main posée sur paroi.",
+              "id": "q2",
               "options": [
                 "Des empreintes de main soufflées",
                 "Des cartes routières",
                 "Des monnaies",
                 "Des armes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pigment soufflé autour de la main posée sur paroi."
+              "question": "Les mains négatives dans les grottes sont :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "La Venus de Willendorf est :",
+              "correctAnswers": [0],
+              "explanation": "Petite figurine paléolithique symbolique.",
+              "id": "q3",
               "options": [
                 "Une statuette feminine en ivoire ou pierre",
                 "Un temple égyptien",
                 "Un char romain",
                 "Un menhir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petite figurine paléolithique symbolique."
+              "question": "La Venus de Willendorf est :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "On enterre parfois les morts avec des offrandes pour :",
+              "correctAnswers": [0],
+              "explanation": "Sépultures montrent soin et croyances possibles.",
+              "id": "q4",
               "options": [
                 "Honorer le défunt",
                 "Oublier totalement la mort",
                 "Empêcher toute mémoire",
                 "Vendre des objets"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sépultures montrent soin et croyances possibles."
+              "question": "On enterre parfois les morts avec des offrandes pour :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "La musique préhistorique pouvait utiliser :",
+              "correctAnswers": [0],
+              "explanation": "Des flûtes paléolithiques ont été retrouvées.",
+              "id": "q5",
               "options": [
                 "Flûtes en os",
                 "Haut-parleurs électriques",
                 "Pianos modernes",
                 "Téléphones"
               ],
-              "correctAnswers": [0],
-              "explanation": "Des flûtes paléolithiques ont été retrouvées."
+              "question": "La musique préhistorique pouvait utiliser :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "L'art rupestre n'était probablement pas :",
+              "correctAnswers": [0],
+              "explanation": "Contexte difficile à reconstruire mais l'art semble symbolique.",
+              "id": "q6",
               "options": [
                 "Un simple graffiti moderne sans sens",
                 "Une activité collective ou rituelle",
                 "Lié au monde animal",
                 "Réalisé avec des pigments"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contexte difficile à reconstruire mais l'art semble symbolique."
+              "question": "L'art rupestre n'était probablement pas :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Chamanes ou chefs rituel :",
+              "correctAnswers": [0],
+              "explanation": "Sources limitées : prudence historique.",
+              "id": "q7",
               "options": [
                 "Hypothèses sur certains rôles sociaux",
                 "Certitudes prouvées partout",
                 "Inventions du XXe siècle",
                 "Personnages grecs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sources limitées : prudence historique."
+              "question": "Chamanes ou chefs rituel :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Comparer Lascaux et Chauvet montre :",
+              "correctAnswers": [0],
+              "explanation": "Chauvet est plus ancienne ; styles varient.",
+              "id": "q8",
               "options": [
                 "Des styles et âges différents",
                 "Des peintures identiques datées de 2020",
                 "Absence totale d'animaux",
                 "Uniquement des textes latins"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chauvet est plus ancienne ; styles varient."
+              "question": "Comparer Lascaux et Chauvet montre :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Des parures en coquillages indiquent :",
+              "correctAnswers": [0],
+              "explanation": "Coquillages méditerranéens trouvés loin du littoral.",
+              "id": "q9",
               "options": [
                 "Échanges sur de longues distances",
                 "Vie sans contact",
                 "Usage uniquement en métal",
                 "Interdiction de décorer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coquillages méditerranéens trouvés loin du littoral."
+              "question": "Des parures en coquillages indiquent :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Étudier l'art préhistorique en 6e aide à :",
+              "correctAnswers": [0],
+              "explanation": "Images complètent outils et ossements.",
+              "id": "q10",
               "options": [
                 "Imaginer la vie des hommes avec prudence",
                 "Connaître par cœur tous les textes romains",
                 "Remplacer l'histoire par la fiction",
                 "Ignorer les sources"
               ],
-              "correctAnswers": [0],
-              "explanation": "Images complètent outils et ossements."
+              "question": "Étudier l'art préhistorique en 6e aide à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Art et croyances"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Société et quotidien",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux besoins essentiels des groupes préhistoriques :",
+              "correctAnswers": [0, 1],
+              "explanation": "Nourriture et sécurité (abri, feu, défense) restent prioritaires.",
+              "id": "q1",
               "options": [
                 "Se nourrir",
                 "Se protéger (abri, feu)",
                 "Acheter des smartphones",
                 "Conduire des voitures"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nourriture et sécurité (abri, feu, défense) restent prioritaires."
+              "question": "Deux besoins essentiels des groupes préhistoriques :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Partager le gibier renforce :",
+              "correctAnswers": [0],
+              "explanation": "Solidarité alimentaire maintient la cohésion.",
+              "id": "q2",
               "options": [
                 "Liens du groupe",
                 "Isolement total",
                 "Guerre permanente",
                 "Oubli de la langue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Solidarité alimentaire maintient la cohésion."
+              "question": "Partager le gibier renforce :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Une tribu ou bande préhistorique compte :",
+              "correctAnswers": [0],
+              "explanation": "Petits groupes nomades ou villages agricoles limités.",
+              "id": "q3",
               "options": [
                 "Quelques dizaines de personnes en moyenne",
                 "Des millions d'habitants",
                 "Uniquement des robots",
                 "Personne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petits groupes nomades ou villages agricoles limités."
+              "question": "Une tribu ou bande préhistorique compte :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Apprendre à fabriquer un outil se fait :",
+              "correctAnswers": [0],
+              "explanation": "Savoir-faire se transmet oralement et par imitation.",
+              "id": "q4",
               "options": [
                 "Par transmission entre générations",
                 "Par téléchargement internet",
                 "Sans aucun apprentissage",
                 "Uniquement à l'école moderne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Savoir-faire se transmet oralement et par imitation."
+              "question": "Apprendre à fabriquer un outil se fait :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Au Néolithique, stocker des céréales permet :",
+              "correctAnswers": [0],
+              "explanation": "Réserves compensent aléas climatiques.",
+              "id": "q5",
               "options": [
                 "Survivre aux mauvaises récoltes",
                 "Ne plus jamais manger",
                 "Supprimer les saisons",
                 "Vivre sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réserves compensent aléas climatiques."
+              "question": "Au Néolithique, stocker des céréales permet :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Un archéologue reconstitue un repas grâce à :",
+              "correctAnswers": [0],
+              "explanation": "Analyses botaniques et zooarchéologiques.",
+              "id": "q6",
               "options": [
                 "Restes de graines et os d'animaux",
                 "Menus de restaurant actuels",
                 "Publicités télévisées",
                 "Romans fantastiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyses botaniques et zooarchéologiques."
+              "question": "Un archéologue reconstitue un repas grâce à :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "La langue à l'époque préhistorique :",
+              "correctAnswers": [0],
+              "explanation": "Parole ancienne, sans écriture conservée.",
+              "id": "q7",
               "options": [
                 "Existait mais ne laisse pas de texte",
                 "Était le latin",
                 "Était uniquement écrite",
                 "N'existait pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole ancienne, sans écriture conservée."
+              "question": "La langue à l'époque préhistorique :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Un village fortifié au Néolithique suggère :",
+              "correctAnswers": [0],
+              "explanation": "Palissades et fosses peuvent protéger.",
+              "id": "q8",
               "options": [
                 "Conflits possibles pour les ressources",
                 "Paix absolue garantie",
                 "Absence d'habitants",
                 "Présence de dinosaures"
               ],
-              "correctAnswers": [0],
-              "explanation": "Palissades et fosses peuvent protéger."
+              "question": "Un village fortifié au Néolithique suggère :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Les enfants participaient :",
+              "correctAnswers": [0],
+              "explanation": "Cueillette, gardien de troupeau, apprentissage.",
+              "id": "q9",
               "options": [
                 "Aux tâches adaptées à leur âge",
                 "Uniquement au gouvernement",
                 "À la rédaction de lois écrites",
                 "Au commerce mondial"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cueillette, gardien de troupeau, apprentissage."
+              "question": "Les enfants participaient :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Comparer nomades et sédentaires montre :",
+              "correctAnswers": [0],
+              "explanation": "Mobilité ou agriculture selon lieux et époques.",
+              "id": "q10",
               "options": [
                 "Deux adaptations différentes à l'environnement",
                 "Deux identiques modes urbains",
                 "Absence de contact",
                 "Uniquement des empires"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mobilité ou agriculture selon lieux et époques."
+              "question": "Comparer nomades et sédentaires montre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Société et quotidien"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Bilan : la préhistoire",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Quels repères chronologiques résument la préhistoire ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Paléo, Néo et métaux structurent la longue durée ; Moyen Âge est historique.",
+              "id": "q1",
               "options": [
                 "Paléolithique, Néolithique, âges des métaux",
                 "Révolution agricole au Néolithique",
                 "Moyen Âge et Renaissance",
                 "Guerre froide"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Paléo, Néo et métaux structurent la longue durée ; Moyen Âge est historique."
+              "question": "Quels repères chronologiques résument la préhistoire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "La préhistoire couvre :",
+              "correctAnswers": [0],
+              "explanation": "L'écriture est récente à l'échelle de l'humanité.",
+              "id": "q2",
               "options": [
                 "Plus de 99 % du temps humain",
                 "Seulement dix ans",
                 "Uniquement le XXe siècle",
                 "Rien avant 1789"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écriture est récente à l'échelle de l'humanité."
+              "question": "La préhistoire couvre :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Source matérielle la plus fréquente :",
+              "correctAnswers": [0],
+              "explanation": "Pierre, os, céramique survivent longtemps.",
+              "id": "q3",
               "options": [
                 "Outils en pierre",
                 "Manuscrits latins",
                 "Journaux télévisés",
                 "Emails"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pierre, os, céramique survivent longtemps."
+              "question": "Source matérielle la plus fréquente :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Homo sapiens apparaît :",
+              "correctAnswers": [0],
+              "explanation": "Origine africaine puis migrations.",
+              "id": "q4",
               "options": [
                 "En Afrique avant de peupler d'autres continents",
                 "Uniquement en France",
                 "Après l'écriture",
                 "En 1900"
               ],
-              "correctAnswers": [0],
-              "explanation": "Origine africaine puis migrations."
+              "question": "Homo sapiens apparaît :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "La révolution néolithique change surtout :",
+              "correctAnswers": [0],
+              "explanation": "Agriculture et villages transforment le quotidien.",
+              "id": "q5",
               "options": [
                 "Alimentation et habitat",
                 "Couleur des océans",
                 "Nombre de planètes",
                 "Langue latine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agriculture et villages transforment le quotidien."
+              "question": "La révolution néolithique change surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Pourquoi dit-on « pré » histoire ?",
+              "correctAnswers": [0],
+              "explanation": "Historiens s'appuient sur archéologie avant les textes.",
+              "id": "q6",
               "options": [
                 "Parce qu'il n'y a pas encore d'écriture",
                 "Parce qu'il n'y a pas d'humains",
                 "Parce qu'il n'y a pas de temps",
                 "Parce qu'il n'y a pas d'art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Historiens s'appuient sur archéologie avant les textes."
+              "question": "Pourquoi dit-on « pré » histoire ?",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Un musée d'archéologie présente :",
+              "correctAnswers": [0],
+              "explanation": "Outils, poteries et maquettes de sites.",
+              "id": "q7",
               "options": [
                 "Objets préhistoriques reconstitués",
                 "Uniquement des tableaux modernes",
                 "Des fusées",
                 "Des ordinateurs neufs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outils, poteries et maquettes de sites."
+              "question": "Un musée d'archéologie présente :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "La préhistoire en France intéresse la géographie car :",
+              "correctAnswers": [0],
+              "explanation": "On situe grottes, mégalithes et villages.",
+              "id": "q8",
               "options": [
                 "Sites et paysages sont localisables",
                 "Il n'y a aucun territoire",
                 "Seul le désert compte",
                 "Les cartes n'existent pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "On situe grottes, mégalithes et villages."
+              "question": "La préhistoire en France intéresse la géographie car :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Une hypothèse scientifique en préhistoire doit être :",
+              "correctAnswers": [0],
+              "explanation": "Nouvelles fouilles modifient parfois les interprétations.",
+              "id": "q9",
               "options": [
                 "Argumentée et révisable",
                 "Inventée sans preuve",
                 "Définitive sans débat",
                 "Ignorée en classe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nouvelles fouilles modifient parfois les interprétations."
+              "question": "Une hypothèse scientifique en préhistoire doit être :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Passer à « Les premiers États » signifie étudier :",
+              "correctAnswers": [0],
+              "explanation": "États naissent avec sédentarisation, surplus et écriture.",
+              "id": "q10",
               "options": [
                 "Des sociétés avec villes et pouvoir organisé",
                 "Uniquement des chasseurs nomades",
                 "Le Moyen Âge uniquement",
                 "La Seconde Guerre mondiale"
               ],
-              "correctAnswers": [0],
-              "explanation": "États naissent avec sédentarisation, surplus et écriture."
+              "question": "Passer à « Les premiers États » signifie étudier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bilan : la préhistoire"
         }
-      ]
+      ],
+      "title": "La préhistoire"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Les premiers États",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Qu'est-ce qu'un État ?",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux éléments qui caractérisent un État naissant :",
+              "correctAnswers": [0, 1],
+              "explanation": "Un État associe espace, autorité et population sédentaire.",
+              "id": "q1",
               "options": [
                 "Territoire contrôlé",
                 "Pouvoir politique organisé",
                 "Absence de toute règle",
                 "Vie nomade sans villages"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Un État associe espace, autorité et population sédentaire."
+              "question": "Deux éléments qui caractérisent un État naissant :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Un État diffère d'une simple bande car :",
+              "correctAnswers": [0],
+              "explanation": "Administration, impôts et lois structurent le pouvoir.",
+              "id": "q2",
               "options": [
                 "Il institue des institutions durables",
                 "Il n'a aucun chef",
                 "Il refuse toute ville",
                 "Il n'a pas de territoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Administration, impôts et lois structurent le pouvoir."
+              "question": "Un État diffère d'une simple bande car :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Des surplus agricoles permettent :",
+              "correctAnswers": [0],
+              "explanation": "Artisans, soldats et scribes vivent des excédents.",
+              "id": "q3",
               "options": [
                 "Nourrir des spécialistes non paysans",
                 "Supprimer toute hiérarchie",
                 "Vivre sans stock",
                 "Interdire les échanges"
               ],
-              "correctAnswers": [0],
-              "explanation": "Artisans, soldats et scribes vivent des excédents."
+              "question": "Des surplus agricoles permettent :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Une ville proto-étatique possède :",
+              "correctAnswers": [0],
+              "explanation": "Temples, palais et remparts signalent la centralisation.",
+              "id": "q4",
               "options": [
                 "Monuments publics et places",
                 "Uniquement des tentes",
                 "Aucune population",
                 "Seulement des forêts"
               ],
-              "correctAnswers": [0],
-              "explanation": "Temples, palais et remparts signalent la centralisation."
+              "question": "Une ville proto-étatique possède :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "L'impôt en grains sert à :",
+              "correctAnswers": [0],
+              "explanation": "Le prélèvement alimente le pouvoir central.",
+              "id": "q5",
               "options": [
                 "Financer armée et travaux",
                 "Jeter la nourriture",
                 "Empêcher toute culture",
                 "Supprimer le roi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le prélèvement alimente le pouvoir central."
+              "question": "L'impôt en grains sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Les premiers États apparaissent surtout :",
+              "correctAnswers": [0],
+              "explanation": "Mésopotamie et vallée du Nil vers le IVe millénaire av. J.-C.",
+              "id": "q6",
               "options": [
                 "Au Proche-Orient et en Égypte",
                 "En Antarctique",
                 "Dans l'espace",
                 "Au XXe siècle seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mésopotamie et vallée du Nil vers le IVe millénaire av. J.-C."
+              "question": "Les premiers États apparaissent surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Un scribe est :",
+              "correctAnswers": [0],
+              "explanation": "Il tient comptes, lois et correspondances.",
+              "id": "q7",
               "options": [
                 "Quelqu'un qui sait écrire pour l'administration",
                 "Un chasseur paléolithique",
                 "Un astronaute",
                 "Un robot"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il tient comptes, lois et correspondances."
+              "question": "Un scribe est :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "La spécialisation des métiers implique :",
+              "correctAnswers": [0],
+              "explanation": "Potiers, forgerons et marchands complètent paysans.",
+              "id": "q8",
               "options": [
                 "Échanges entre producteurs",
                 "Fin de toute coopération",
                 "Retour obligatoire à la grotte",
                 "Disparition des villes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Potiers, forgerons et marchands complètent paysans."
+              "question": "La spécialisation des métiers implique :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Un territoire étatique est :",
+              "correctAnswers": [0],
+              "explanation": "Limites et contrôle définissent l'entité politique.",
+              "id": "q9",
               "options": [
                 "Un espace où s'appliquent les mêmes règles",
                 "Une zone sans frontière",
                 "Un simple rêve",
                 "Un océan sans île"
               ],
-              "correctAnswers": [0],
-              "explanation": "Limites et contrôle définissent l'entité politique."
+              "question": "Un territoire étatique est :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Étudier les premiers États en 6e relie :",
+              "correctAnswers": [0],
+              "explanation": "On situe fleuves, villes et pouvoirs sur carte.",
+              "id": "q10",
               "options": [
                 "Histoire et géographie des civilisations",
                 "Uniquement le sport",
                 "La physique quantique",
                 "Les réseaux sociaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "On situe fleuves, villes et pouvoirs sur carte."
+              "question": "Étudier les premiers États en 6e relie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Qu'est-ce qu'un État ?"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Mésopotamie",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux traits de la Mésopotamie antique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Entre deux fleuves, agriculture irriguée nourrit grandes cités.",
+              "id": "q1",
               "options": [
                 "Entre Tigre et Euphrate",
                 "Irrigation des champs",
                 "Désert de glace permanent",
                 "Absence de toute ville"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Entre deux fleuves, agriculture irriguée nourrit grandes cités."
+              "question": "Deux traits de la Mésopotamie antique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Une cité-État sumérienne est :",
+              "correctAnswers": [0],
+              "explanation": "Ur, Uruk ou Lagash gouvernent leur territoire.",
+              "id": "q2",
               "options": [
                 "Une ville avec son propre pouvoir",
                 "Un continent entier",
                 "Un village sans chef",
                 "Une planète"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ur, Uruk ou Lagash gouvernent leur territoire."
+              "question": "Une cité-État sumérienne est :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Le ziggurat est :",
+              "correctAnswers": [0],
+              "explanation": "Édifice religieux dominant la cité.",
+              "id": "q3",
               "options": [
                 "Une tour-temple à étages",
                 "Un stade moderne",
                 "Un bateau de croisière",
                 "Un avion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Édifice religieux dominant la cité."
+              "question": "Le ziggurat est :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "L'écriture cunéiforme utilise :",
+              "correctAnswers": [0],
+              "explanation": "Tablettes d'argile avec roseau gravé.",
+              "id": "q4",
               "options": [
                 "Des signes en forme de clous sur argile",
                 "Uniquement l'alphabet latin",
                 "Des emoji",
                 "Rien du tout"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tablettes d'argile avec roseau gravé."
+              "question": "L'écriture cunéiforme utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Irriguer, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Canaux et digues compensent l'aridité estivale.",
+              "id": "q5",
               "options": [
                 "Apporter l'eau aux cultures",
                 "Empêcher toute pluie",
                 "Couper les fleuves",
                 "Vider les nappes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Canaux et digues compensent l'aridité estivale."
+              "question": "Irriguer, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Un roi mésopotamien pouvait :",
+              "correctAnswers": [0],
+              "explanation": "Monarchie sacrée ou guerrière selon périodes.",
+              "id": "q6",
               "options": [
                 "Commander armée et justice",
                 "Vivre sans aucun pouvoir",
                 "Interdire toute agriculture",
                 "Supprimer les temples"
               ],
-              "correctAnswers": [0],
-              "explanation": "Monarchie sacrée ou guerrière selon périodes."
+              "question": "Un roi mésopotamien pouvait :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Le commerce mésopotamien échange :",
+              "correctAnswers": [0],
+              "explanation": "Routes fluviales et caravanes relient régions.",
+              "id": "q7",
               "options": [
                 "Céréales, textiles et métaux",
                 "Uniquement de la neige",
                 "Des satellites",
                 "Des dollars modernes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Routes fluviales et caravanes relient régions."
+              "question": "Le commerce mésopotamien échange :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Babylone devient célèbre notamment pour :",
+              "correctAnswers": [0],
+              "explanation": "Hammurabi puis dynasties ultérieures marquent l'histoire.",
+              "id": "q8",
               "options": [
                 "Son empire et ses savants",
                 "Sa position au pôle Nord",
                 "L'absence d'habitants",
                 "Les gratte-ciel en acier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hammurabi puis dynasties ultérieures marquent l'histoire."
+              "question": "Babylone devient célèbre notamment pour :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "La roue apparaît en Mésopotamie pour :",
+              "correctAnswers": [0],
+              "explanation": "Chariots et charrettes facilitent déplacements.",
+              "id": "q9",
               "options": [
                 "Transporter charges",
                 "Voler dans le ciel",
                 "Écrire des textes",
                 "Remplacer l'eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chariots et charrettes facilitent déplacements."
+              "question": "La roue apparaît en Mésopotamie pour :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Situer Mésopotamie sur une carte, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Région du Croissant fertile, au Moyen-Orient.",
+              "id": "q10",
               "options": [
                 "Localiser l'Irak actuel et voisins",
                 "Placer la France",
                 "Ignorer le Proche-Orient",
                 "Confondre avec l'Amérique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Région du Croissant fertile, au Moyen-Orient."
+              "question": "Situer Mésopotamie sur une carte, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mésopotamie"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "L'Égypte ancienne",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux piliers de la civilisation égyptienne :",
+              "correctAnswers": [0, 1],
+              "explanation": "Le Nil irrigue champs ; le pharaon unifie le royaume.",
+              "id": "q1",
               "options": [
                 "Fleuve Nil fertile",
                 "Pharaon chef politique et religieux",
                 "Océan Atlantique gelé",
                 "Absence de toute agriculture"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le Nil irrigue champs ; le pharaon unifie le royaume."
+              "question": "Deux piliers de la civilisation égyptienne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Les crues du Nil apportent :",
+              "correctAnswers": [0],
+              "explanation": "Limon renouvelle sols des rives.",
+              "id": "q2",
               "options": [
                 "Eau et limon fertile",
                 "Uniquement des glaces",
                 "Du pétrole",
                 "Des métaux automatiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Limon renouvelle sols des rives."
+              "question": "Les crues du Nil apportent :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Les pyramides servent surtout de :",
+              "correctAnswers": [0],
+              "explanation": "Giza abrite pyramides de Khéops, Khéphren et Mykérinos.",
+              "id": "q3",
               "options": [
                 "Tombeaux pour pharaons",
                 "Centres commerciaux modernes",
                 "Gares",
                 "Stades"
               ],
-              "correctAnswers": [0],
-              "explanation": "Giza abrite pyramides de Khéops, Khéphren et Mykérinos."
+              "question": "Les pyramides servent surtout de :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Les hiéroglyphes sont :",
+              "correctAnswers": [0],
+              "explanation": "Signes sculptés ou peints sur pierre et papyrus.",
+              "id": "q4",
               "options": [
                 "Écriture avec signes figuratifs",
                 "Uniquement des chiffres latins",
                 "Des peintures rupestres",
                 "Des runes vikings"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signes sculptés ou peints sur pierre et papyrus."
+              "question": "Les hiéroglyphes sont :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Le papyrus est :",
+              "correctAnswers": [0],
+              "explanation": "Feuilles liées forment rouleaux.",
+              "id": "q5",
               "options": [
                 "Plante transformée en support d'écriture",
                 "Pierre de taille",
                 "Métal",
                 "Plastique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Feuilles liées forment rouleaux."
+              "question": "Le papyrus est :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "La Haute et Basse-Égypte :",
+              "correctAnswers": [0],
+              "explanation": "Narmer vers 3000 av. J.-C. symbolise l'unification.",
+              "id": "q6",
               "options": [
                 "Ont été unifiées sous un même pharaon",
                 "N'ont jamais existé",
                 "Sont en Amérique",
                 "Sont des planètes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Narmer vers 3000 av. J.-C. symbolise l'unification."
+              "question": "La Haute et Basse-Égypte :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Prêtres et temples égyptiens :",
+              "correctAnswers": [0],
+              "explanation": "Culte des dieux légitime le pouvoir royal.",
+              "id": "q7",
               "options": [
                 "Gèrent cultes et richesses",
                 "N'existent pas",
                 "Interdisent toute croyance",
                 "Vivent en Antarctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Culte des dieux légitime le pouvoir royal."
+              "question": "Prêtres et temples égyptiens :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Les fellahs sont :",
+              "correctAnswers": [0],
+              "explanation": "Agriculteurs travaillent champs irrigués.",
+              "id": "q8",
               "options": [
                 "Paysans du Nil",
                 "Soldats romains",
                 "Marchands chinois",
                 "Pirates"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agriculteurs travaillent champs irrigués."
+              "question": "Les fellahs sont :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Situer l'Égypte, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Pays du delta et vallée du Nil.",
+              "id": "q9",
               "options": [
                 "Nord-est de l'Afrique",
                 "Europe centrale",
                 "Amérique du Sud",
                 "Océanie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pays du delta et vallée du Nil."
+              "question": "Situer l'Égypte, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "La momification montre :",
+              "correctAnswers": [0],
+              "explanation": "Corps préservés pour l'éternité selon croyances.",
+              "id": "q10",
               "options": [
                 "Croyances sur vie après mort",
                 "Goût pour plastique",
                 "Absence de religion",
                 "Science moderne du XXe siècle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Corps préservés pour l'éternité selon croyances."
+              "question": "La momification montre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'Égypte ancienne"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Écriture et savoirs",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux conséquences de l'invention de l'écriture :",
+              "correctAnswers": [0, 1],
+              "explanation": "Archives fixent décisions ; scribes transmettent techniques.",
+              "id": "q1",
               "options": [
                 "Conserver lois et comptes",
                 "Transmettre savoirs à distance",
                 "Supprimer toute mémoire orale",
                 "Interdire villages"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Archives fixent décisions ; scribes transmettent techniques."
+              "question": "Deux conséquences de l'invention de l'écriture :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Avant l'écriture, la mémoire repose surtout sur :",
+              "correctAnswers": [0],
+              "explanation": "Récits, chants et enseignement direct.",
+              "id": "q2",
               "options": [
                 "Oralité et traditions",
                 "Disques durs",
                 "SMS",
                 "Journaux imprimés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Récits, chants et enseignement direct."
+              "question": "Avant l'écriture, la mémoire repose surtout sur :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Une tablette d'argile sert à :",
+              "correctAnswers": [0],
+              "explanation": "Comptabilité et contrats y sont gravés.",
+              "id": "q3",
               "options": [
                 "Noter transactions en Mésopotamie",
                 "Surfer sur internet",
                 "Filmer des films",
                 "Conduire des trains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comptabilité et contrats y sont gravés."
+              "question": "Une tablette d'argile sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Le calendrier devient utile pour :",
+              "correctAnswers": [0],
+              "explanation": "Agriculture et cultes suivent cycles.",
+              "id": "q4",
               "options": [
                 "Fixer semailles et fêtes religieuses",
                 "Créer des voitures",
                 "Envoyer des fusées",
                 "Jouer au football"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agriculture et cultes suivent cycles."
+              "question": "Le calendrier devient utile pour :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Les mathématiques anciennes servent à :",
+              "correctAnswers": [0],
+              "explanation": "Géométrie pour cadastre et pyramides.",
+              "id": "q5",
               "options": [
                 "Mesurer champs et construire",
                 "Effacer l'écriture",
                 "Supprimer commerce",
                 "Interdire temples"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géométrie pour cadastre et pyramides."
+              "question": "Les mathématiques anciennes servent à :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Décrypter les hiéroglyphes fut aidé par :",
+              "correctAnswers": [0],
+              "explanation": "Champollion compare grec et hiéroglyphes.",
+              "id": "q6",
               "options": [
                 "Pierre de Rosette",
                 "Tour Eiffel",
                 "Code QR",
                 "Téléphone"
               ],
-              "correctAnswers": [0],
-              "explanation": "Champollion compare grec et hiéroglyphes."
+              "question": "Décrypter les hiéroglyphes fut aidé par :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Un archive royal contient :",
+              "correctAnswers": [0],
+              "explanation": "Documents administrent le royaume.",
+              "id": "q7",
               "options": [
                 "Traités, impôts et correspondances",
                 "Uniquement des jeux",
                 "Rien écrit",
                 "Des mèmes internet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Documents administrent le royaume."
+              "question": "Un archive royal contient :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "L'école de scribes forme :",
+              "correctAnswers": [0],
+              "explanation": "Apprentissage long des signes et langues.",
+              "id": "q8",
               "options": [
                 "Copistes et administrateurs",
                 "Chasseurs paléolithiques",
                 "Pilotes d'avion",
                 "Robots"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprentissage long des signes et langues."
+              "question": "L'école de scribes forme :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Écrire en cunéiforme demande :",
+              "correctAnswers": [0],
+              "explanation": "Système complexe sur plusieurs millénaires.",
+              "id": "q9",
               "options": [
                 "Maîtriser centaines de signes",
                 "Un clavier AZERTY",
                 "Aucun apprentissage",
                 "Uniquement des chiffres arabes modernes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Système complexe sur plusieurs millénaires."
+              "question": "Écrire en cunéiforme demande :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "L'écriture marque le début de :",
+              "correctAnswers": [0],
+              "explanation": "Textes datés éclairent événements politiques.",
+              "id": "q10",
               "options": [
                 "L'histoire au sens des historiens",
                 "La préhistoire",
                 "L'ère glaciaire",
                 "Internet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Textes datés éclairent événements politiques."
+              "question": "L'écriture marque le début de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Écriture et savoirs"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Villes et architecture",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux éléments d'une grande cité ancienne :",
+              "correctAnswers": [0, 1],
+              "explanation": "Enceintes protègent ; édifice monumental symbolise pouvoir.",
+              "id": "q1",
               "options": [
                 "Murailles de défense",
                 "Temple ou palais central",
                 "Forêt sans habitants",
                 "Camp nomade"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Enceintes protègent ; édifice monumental symbolise pouvoir."
+              "question": "Deux éléments d'une grande cité ancienne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Une rue dans une cité sumérienne mène souvent :",
+              "correctAnswers": [0],
+              "explanation": "Plan orienté autour sanctuaire et palais.",
+              "id": "q2",
               "options": [
                 "Du portail vers le temple",
                 "Vers la Lune",
                 "Sans aucune organisation",
                 "Uniquement hors ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plan orienté autour sanctuaire et palais."
+              "question": "Une rue dans une cité sumérienne mène souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Construire en briques crues implique :",
+              "correctAnswers": [0],
+              "explanation": "Matériau courant faute de pierre abondante.",
+              "id": "q3",
               "options": [
                 "Sécher argile au soleil",
                 "Utiliser béton armé",
                 "Geler pierre",
                 "Imprimer plastique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Matériau courant faute de pierre abondante."
+              "question": "Construire en briques crues implique :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Les portes de ville servent à :",
+              "correctAnswers": [0],
+              "explanation": "Guet et perception d'impôts.",
+              "id": "q4",
               "options": [
                 "Contrôler entrées",
                 "Laisser passer sans surveillance",
                 "Supprimer commerce",
                 "Empêcher toute agriculture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Guet et perception d'impôts."
+              "question": "Les portes de ville servent à :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Thèbes en Égypte est célèbre pour :",
+              "correctAnswers": [0],
+              "explanation": "Capitale religieuse du Nouvel Empire.",
+              "id": "q5",
               "options": [
                 "Temples de Karnak et Louxor",
                 "Pyramides de Giza uniquement",
                 "Tour Eiffel",
                 "Mur de Berlin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Capitale religieuse du Nouvel Empire."
+              "question": "Thèbes en Égypte est célèbre pour :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Un artisan en ville produit :",
+              "correctAnswers": [0],
+              "explanation": "Ateliers regroupés par quartiers.",
+              "id": "q6",
               "options": [
                 "Poteries, outils ou textiles",
                 "Uniquement des lois",
                 "Des satellites",
                 "Rien de tangible"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ateliers regroupés par quartiers."
+              "question": "Un artisan en ville produit :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "La densité urbaine augmente car :",
+              "correctAnswers": [0],
+              "explanation": "Emplois, pouvoir et commerces attirent.",
+              "id": "q7",
               "options": [
                 "Population sédentaire se concentre",
                 "Tout le monde devient nomade",
                 "Les champs disparaissent",
                 "Les fleuves s'assèchent totalement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Emplois, pouvoir et commerces attirent."
+              "question": "La densité urbaine augmente car :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Canaliser un fleuve en ville permet :",
+              "correctAnswers": [0],
+              "explanation": "Hydraulique urbaine vitale en Mésopotamie.",
+              "id": "q8",
               "options": [
                 "Approvisionner et évacuer eaux",
                 "Supprimer navigation",
                 "Créer des montagnes",
                 "Interdire pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hydraulique urbaine vitale en Mésopotamie."
+              "question": "Canaliser un fleuve en ville permet :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Comparer Ur et Memphis montre :",
+              "correctAnswers": [0],
+              "explanation": "Chacune s'organise autour d'un cours d'eau.",
+              "id": "q9",
               "options": [
                 "Deux styles urbains proches des fleuves",
                 "Deux villes identiques en Europe",
                 "Absence de temples",
                 "Uniquement des camps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chacune s'organise autour d'un cours d'eau."
+              "question": "Comparer Ur et Memphis montre :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Architecture monumentale affiche :",
+              "correctAnswers": [0],
+              "explanation": "Travaux massifs mobilisent ouvriers.",
+              "id": "q10",
               "options": [
                 "Puissance du dirigeant",
                 "Pauvreté totale",
                 "Absence de main-d'œuvre",
                 "Fin de l'art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Travaux massifs mobilisent ouvriers."
+              "question": "Architecture monumentale affiche :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Villes et architecture"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Pouvoir et loi",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux moyens du pouvoir royal ancien :",
+              "correctAnswers": [0, 1],
+              "explanation": "Force militaire et prélèvements financent l'État.",
+              "id": "q1",
               "options": [
                 "Armée permanente",
                 "Collecte d'impôts",
                 "Démocratie au suffrage universel",
                 "Internet"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Force militaire et prélèvements financent l'État."
+              "question": "Deux moyens du pouvoir royal ancien :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Hammurabi est connu pour :",
+              "correctAnswers": [0],
+              "explanation": "Stèle de lois à Babylone vers 1750 av. J.-C.",
+              "id": "q2",
               "options": [
                 "Code de lois gravé",
                 "Pyramides de Giza",
                 "Conquête de la Gaule",
                 "Révolution française"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stèle de lois à Babylone vers 1750 av. J.-C."
+              "question": "Hammurabi est connu pour :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Loi écrite permet :",
+              "correctAnswers": [0],
+              "explanation": "Peines proportionnées selon texte.",
+              "id": "q3",
               "options": [
                 "Sanctions prévisibles",
                 "Chaos total",
                 "Suppression justice",
                 "Interdiction commerce"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peines proportionnées selon texte."
+              "question": "Loi écrite permet :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Le pharaon en Égypte :",
+              "correctAnswers": [0],
+              "explanation": "Figure sacrée garant de Maât.",
+              "id": "q4",
               "options": [
                 "Incarnait ordre du monde",
                 "Était élu tous les ans",
                 "N'existait pas",
                 "Vivait en Europe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure sacrée garant de Maât."
+              "question": "Le pharaon en Égypte :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Un gouverneur de province :",
+              "correctAnswers": [0],
+              "explanation": "Administration déconcentrée contrôle territoire.",
+              "id": "q5",
               "options": [
                 "Applique ordres du centre",
                 "Ignore le roi",
                 "Supprime impôts",
                 "Détruit villes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Administration déconcentrée contrôle territoire."
+              "question": "Un gouverneur de province :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "La justice ancienne vise aussi à :",
+              "correctAnswers": [0],
+              "explanation": "Vol ou violence sont punis.",
+              "id": "q6",
               "options": [
                 "Protéger biens et personnes",
                 "Créer impunité",
                 "Interdire agriculture",
                 "Supprimer écriture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vol ou violence sont punis."
+              "question": "La justice ancienne vise aussi à :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Propagande royale utilise :",
+              "correctAnswers": [0],
+              "explanation": "Victoires militaires sont célébrées publiquement.",
+              "id": "q7",
               "options": [
                 "Stèles et reliefs",
                 "SMS",
                 "Télévision",
                 "Réseaux sociaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Victoires militaires sont célébrées publiquement."
+              "question": "Propagande royale utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Esclaves ou serviteurs :",
+              "correctAnswers": [0],
+              "explanation": "Dépendance sociale marque ces sociétés.",
+              "id": "q8",
               "options": [
                 "Travaillent pour elites",
                 "N'existent jamais",
                 "Gouvernent empire",
                 "Sont tous rois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dépendance sociale marque ces sociétés."
+              "question": "Esclaves ou serviteurs :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Révolte paysanne possible quand :",
+              "correctAnswers": [0],
+              "explanation": "Sources mentionnent tensions sociales.",
+              "id": "q9",
               "options": [
                 "Impôts ou corvées excessifs",
                 "Règne parfait sans conflit",
                 "Absence de paysans",
                 "Plus de temples"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sources mentionnent tensions sociales."
+              "question": "Révolte paysanne possible quand :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Le pouvoir en 6e s'étudie aussi en :",
+              "correctAnswers": [0],
+              "explanation": "Cartes situent sièges du pouvoir.",
+              "id": "q10",
               "options": [
                 "Géographie des capitales",
                 "Physique nucléaire",
                 "Grammaire anglaise seule",
                 "Sport uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cartes situent sièges du pouvoir."
+              "question": "Le pouvoir en 6e s'étudie aussi en :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pouvoir et loi"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Commerce et échanges",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux biens échangés au Proche-Orient ancien :",
+              "correctAnswers": [0, 1],
+              "explanation": "Surplus agricoles et artisanat circulent.",
+              "id": "q1",
               "options": [
                 "Céréales",
                 "Textiles et métaux",
                 "Smartphones",
                 "Pétrole raffiné moderne"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Surplus agricoles et artisanat circulent."
+              "question": "Deux biens échangés au Proche-Orient ancien :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Une caravane transporte :",
+              "correctAnswers": [0],
+              "explanation": "Chameaux et ânes franchissent déserts.",
+              "id": "q2",
               "options": [
                 "Marchandises sur dos d'animaux",
                 "Uniquement des lois",
                 "Des nuages",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chameaux et ânes franchissent déserts."
+              "question": "Une caravane transporte :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Le fleuve sert de :",
+              "correctAnswers": [0],
+              "explanation": "Barques descendent céréales et briques.",
+              "id": "q3",
               "options": [
                 "Voie de transport fluvial",
                 "Muraille",
                 "Prison",
                 "Satellite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Barques descendent céréales et briques."
+              "question": "Le fleuve sert de :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "L'étain pour le bronze vient parfois :",
+              "correctAnswers": [0],
+              "explanation": "Alliances commerciales sécurisent approvisionnement.",
+              "id": "q4",
               "options": [
                 "De régions lointaines",
                 "Uniquement du jardin",
                 "De la Lune",
                 "De nulle part"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alliances commerciales sécurisent approvisionnement."
+              "question": "L'étain pour le bronze vient parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Un marché en cité permet :",
+              "correctAnswers": [0],
+              "explanation": "Prix se négocient au comptoir.",
+              "id": "q5",
               "options": [
                 "Rencontrer producteurs et artisans",
                 "Supprimer monnaie",
                 "Interdire échange",
                 "Vider greniers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prix se négocient au comptoir."
+              "question": "Un marché en cité permet :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Le papyrus égyptien est exporté car :",
+              "correctAnswers": [0],
+              "explanation": "Rouleaux voyagent vers Méditerranée.",
+              "id": "q6",
               "options": [
                 "Support léger prisé",
                 "Inutile partout",
                 "Trop lourd",
                 "Interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rouleaux voyagent vers Méditerranée."
+              "question": "Le papyrus égyptien est exporté car :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Troc signifie :",
+              "correctAnswers": [0],
+              "explanation": "Avant monnaie frappée, échange direct domine.",
+              "id": "q7",
               "options": [
                 "Échanger bien contre bien",
                 "Payer par carte bancaire",
                 "Donner sans recevoir",
                 "Voler marchandises"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avant monnaie frappée, échange direct domine."
+              "question": "Troc signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Routes commerciales créent :",
+              "correctAnswers": [0],
+              "explanation": "Idées et techniques voyagent avec biens.",
+              "id": "q8",
               "options": [
                 "Contacts culturels",
                 "Isolement total",
                 "Fin des villes",
                 "Guerre permanente seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Idées et techniques voyagent avec biens."
+              "question": "Routes commerciales créent :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Un port au delta du Nil :",
+              "correctAnswers": [0],
+              "explanation": "Échanges maritimes vers Levant.",
+              "id": "q9",
               "options": [
                 "Relie Égypte à Méditerranée",
                 "Se trouve en montagne",
                 "N'existe pas",
                 "Est en Amérique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échanges maritimes vers Levant."
+              "question": "Un port au delta du Nil :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Cartographier échanges en 6e demande :",
+              "correctAnswers": [0],
+              "explanation": "Schémas montrent flux de biens.",
+              "id": "q10",
               "options": [
                 "Flèches entre régions productrices",
                 "Ignorer géographie",
                 "Supprimer légende",
                 "Effacer fleuves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Schémas montrent flux de biens."
+              "question": "Cartographier échanges en 6e demande :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Commerce et échanges"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Religion et société",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux rôles du culte dans un État ancien :",
+              "correctAnswers": [0, 1],
+              "explanation": "Dieux protègent roi ; rituels rythment vie urbaine.",
+              "id": "q1",
               "options": [
                 "Légitimer le pouvoir royal",
                 "Organiser fêtes et calendrier",
                 "Supprimer agriculture",
                 "Interdire écriture"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dieux protègent roi ; rituels rythment vie urbaine."
+              "question": "Deux rôles du culte dans un État ancien :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "En Égypte, Rê est :",
+              "correctAnswers": [0],
+              "explanation": "Panthéon riche associe pharaon aux divinités.",
+              "id": "q2",
               "options": [
                 "Dieu du soleil",
                 "Roi de Rome",
                 "Fleuve",
                 "Outil en pierre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Panthéon riche associe pharaon aux divinités."
+              "question": "En Égypte, Rê est :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "En Mésopotamie, Enlil est lié :",
+              "correctAnswers": [0],
+              "explanation": "Grandes divinités patronnent cités.",
+              "id": "q3",
               "options": [
                 "Au ciel et autorité",
                 "Au hockey",
                 "À l'ordinateur",
                 "À la Lune uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grandes divinités patronnent cités."
+              "question": "En Mésopotamie, Enlil est lié :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Offrandes au temple consistent en :",
+              "correctAnswers": [0],
+              "explanation": "Richesse cultuelle soutient prêtres.",
+              "id": "q4",
               "options": [
                 "Nourriture, objets ou travail",
                 "SMS",
                 "Publicités",
                 "Votes électroniques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Richesse cultuelle soutient prêtres."
+              "question": "Offrandes au temple consistent en :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Prêtresses et prêtres :",
+              "correctAnswers": [0],
+              "explanation": "Clergé possède terres et esclaves parfois.",
+              "id": "q5",
               "options": [
                 "Entretiennent culte et trésors",
                 "N'existent pas",
                 "Gouvernent toujours seuls",
                 "Vivent sans temples"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clergé possède terres et esclaves parfois."
+              "question": "Prêtresses et prêtres :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Société hiérarchisée signifie :",
+              "correctAnswers": [0],
+              "explanation": "Statuts différenciés structurent ville.",
+              "id": "q6",
               "options": [
                 "Ordres inégaux (roi, prêtres, paysans)",
                 "Égalité totale",
                 "Absence de classes",
                 "Uniquement nomades"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statuts différenciés structurent ville."
+              "question": "Société hiérarchisée signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Enterrer avec offrandes en Égypte montre :",
+              "correctAnswers": [0],
+              "explanation": "Objets accompagnent défunt.",
+              "id": "q7",
               "options": [
                 "Croyance à vie après mort",
                 "Refus religion",
                 "Science atomique",
                 "Goût plastique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objets accompagnent défunt."
+              "question": "Enterrer avec offrandes en Égypte montre :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Fête religieuse annuelle :",
+              "correctAnswers": [0],
+              "explanation": "Processions renforcent identité civique.",
+              "id": "q8",
               "options": [
                 "Rassemble population",
                 "Supprime récoltes",
                 "Interdit eau",
                 "Efface lois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Processions renforcent identité civique."
+              "question": "Fête religieuse annuelle :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Femmes dans cités anciennes :",
+              "correctAnswers": [0],
+              "explanation": "Sources montrent activités diverses selon statut.",
+              "id": "q9",
               "options": [
                 "Ont rôles variés (marché, temple, famille)",
                 "Sont absentes",
                 "Gouvernent toujours seules",
                 "Ne travaillent jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sources montrent activités diverses selon statut."
+              "question": "Femmes dans cités anciennes :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Comparer religion égyptienne et sumérienne :",
+              "correctAnswers": [0],
+              "explanation": "Chaque civilisation interprète monde à sa manière.",
+              "id": "q10",
               "options": [
                 "Montre panthéons distincts",
                 "Prouve un seul dieu identique partout",
                 "Nie toute croyance",
                 "Confond avec préhistoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque civilisation interprète monde à sa manière."
+              "question": "Comparer religion égyptienne et sumérienne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Religion et société"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Guerre et défense",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux moyens de défense d'une cité :",
+              "correctAnswers": [0, 1],
+              "explanation": "Fortifications et troupes protègent contre raids.",
+              "id": "q1",
               "options": [
                 "Murailles",
                 "Armée de soldats",
                 "Suppression des portes",
                 "Abandon total"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Fortifications et troupes protègent contre raids."
+              "question": "Deux moyens de défense d'une cité :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Un char de guerre antique utilise :",
+              "correctAnswers": [0],
+              "explanation": "Archers ou lanciers montent plateforme.",
+              "id": "q2",
               "options": [
                 "Chevaux et roues",
                 "Moteur diesel",
                 "Ailes",
                 "Fusées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Archers ou lanciers montent plateforme."
+              "question": "Un char de guerre antique utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Siège d'une ville signifie :",
+              "correctAnswers": [0],
+              "explanation": "Blocage force reddition.",
+              "id": "q3",
               "options": [
                 "L'encercler pour affamer",
                 "La libérer sans combat",
                 "La planter en forêt",
                 "La déplacer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Blocage force reddition."
+              "question": "Siège d'une ville signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Victoire royale est célébrée par :",
+              "correctAnswers": [0],
+              "explanation": "Propagande affirme force du roi.",
+              "id": "q4",
               "options": [
                 "Reliefs et stèles",
                 "Silence total",
                 "Destruction mémoire",
                 "SMS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Propagande affirme force du roi."
+              "question": "Victoire royale est célébrée par :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Conflit entre cités sumériennes pour :",
+              "correctAnswers": [0],
+              "explanation": "Ressources irriguées sont disputées.",
+              "id": "q5",
               "options": [
                 "Contrôler eau et terres",
                 "Partager pacifiquement tout",
                 "Supprimer agriculture",
                 "Aller sur Mars"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ressources irriguées sont disputées."
+              "question": "Conflit entre cités sumériennes pour :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Pharaon guerrier comme Thoutmosis III :",
+              "correctAnswers": [0],
+              "explanation": "Campagnes en Asie et Nubie.",
+              "id": "q6",
               "options": [
                 "Étend territoire égyptien",
                 "Abandonne armée",
                 "Interdit Nil",
                 "Détruit pyramides"
               ],
-              "correctAnswers": [0],
-              "explanation": "Campagnes en Asie et Nubie."
+              "question": "Pharaon guerrier comme Thoutmosis III :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Armée permanente demande :",
+              "correctAnswers": [0],
+              "explanation": "État paie soldats professionnels.",
+              "id": "q7",
               "options": [
                 "Solde et entraînement",
                 "Aucune nourriture",
                 "Uniquement enfants",
                 "Fin impôts"
               ],
-              "correctAnswers": [0],
-              "explanation": "État paie soldats professionnels."
+              "question": "Armée permanente demande :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Bouclier et lance sont :",
+              "correctAnswers": [0],
+              "explanation": "Équipement standard infanterie.",
+              "id": "q8",
               "options": [
                 "Armes défensives et offensives",
                 "Instruments musique",
                 "Outils agricoles seuls",
                 "Monnaies"
               ],
-              "correctAnswers": [0],
-              "explanation": "Équipement standard infanterie."
+              "question": "Bouclier et lance sont :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Carte des conflits en 6e montre :",
+              "correctAnswers": [0],
+              "explanation": "Flèches indiquent expansions.",
+              "id": "q9",
               "options": [
                 "Zones conquises et voies",
                 "Uniquement océans vides",
                 "France seule",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flèches indiquent expansions."
+              "question": "Carte des conflits en 6e montre :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Paix temporaire peut suivre :",
+              "correctAnswers": [0],
+              "explanation": "Accords fixent frontières parfois.",
+              "id": "q10",
               "options": [
                 "Traités entre rois",
                 "Fin de l'humanité",
                 "Disparition écriture",
                 "Suppression villes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accords fixent frontières parfois."
+              "question": "Paix temporaire peut suivre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Guerre et défense"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Bilan : premiers États",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Deux héritages des premières civilisations :",
+              "correctAnswers": [0, 1],
+              "explanation": "Fondations culturelles perdurent ; technologie récente diffère.",
+              "id": "q1",
               "options": [
                 "Écriture et droit",
                 "Villes et grands travaux",
                 "Smartphones",
                 "Démocratie moderne identique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Fondations culturelles perdurent ; technologie récente diffère."
+              "question": "Deux héritages des premières civilisations :",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Mésopotamie et Égypte partagent :",
+              "correctAnswers": [0],
+              "explanation": "Tigre-Euphrate et Nil structurent espace.",
+              "id": "q2",
               "options": [
                 "Dépendance aux grands fleuves",
                 "Climat identique polaire",
                 "Absence d'État",
                 "Vie nomade exclusive"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tigre-Euphrate et Nil structurent espace."
+              "question": "Mésopotamie et Égypte partagent :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Fin de la préhistoire coïncide avec :",
+              "correctAnswers": [0],
+              "explanation": "Comptabilité et lois datées ouvrent l'histoire.",
+              "id": "q3",
               "options": [
                 "Apparition écriture administratives",
                 "Chute Rome",
                 "Révolution industrielle",
                 "Internet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comptabilité et lois datées ouvrent l'histoire."
+              "question": "Fin de la préhistoire coïncide avec :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Un timeline en classe place :",
+              "correctAnswers": [0],
+              "explanation": "Chronologie : préhistoire, Antiquité, etc.",
+              "id": "q4",
               "options": [
                 "États anciens avant Rome",
                 "États après XXe siècle seulement",
                 "Préhistoire après Middle Ages",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chronologie : préhistoire, Antiquité, etc."
+              "question": "Un timeline en classe place :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Sources pour étudier État sumérien :",
+              "correctAnswers": [0],
+              "explanation": "Archéologie et textes cunéiformes.",
+              "id": "q5",
               "options": [
                 "Tablettes et fouilles",
                 "Uniquement légendes modernes",
                 "Rien",
                 "Films seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Archéologie et textes cunéiformes."
+              "question": "Sources pour étudier État sumérien :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Géographie utile pour comprendre Égypte :",
+              "correctAnswers": [0],
+              "explanation": "Relief et cours d'eau expliquent peuplement.",
+              "id": "q6",
               "options": [
                 "Situer delta et cataractes",
                 "Ignorer le Nil",
                 "Placer en Amérique",
                 "Effacer cartes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relief et cours d'eau expliquent peuplement."
+              "question": "Géographie utile pour comprendre Égypte :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Civilisation désigne :",
+              "correctAnswers": [0],
+              "explanation": "Culture matérielle et immatérielle combinées.",
+              "id": "q7",
               "options": [
                 "Ensemble savoirs, arts et institutions",
                 "Uniquement armée",
                 "Seulement sport",
                 "Rien social"
               ],
-              "correctAnswers": [0],
-              "explanation": "Culture matérielle et immatérielle combinées."
+              "question": "Civilisation désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Comparer État et village néolithique :",
+              "correctAnswers": [0],
+              "explanation": "Administration et spécialisation accrues.",
+              "id": "q8",
               "options": [
                 "État plus centralisé et hiérarchisé",
                 "Identiques sans écriture",
                 "Village toujours plus grand",
                 "État sans agriculture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Administration et spécialisation accrues."
+              "question": "Comparer État et village néolithique :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Question de synthèse en 6e :",
+              "correctAnswers": [0],
+              "explanation": "L'écriture fixe lois, impôts et mémoire officielle.",
+              "id": "q9",
               "options": [
                 "Pourquoi l'écriture change le pouvoir ?",
                 "Comment fabriquer smartphone ?",
                 "Qui gagne Ligue 1 ?",
                 "Quelle météo demain ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écriture fixe lois, impôts et mémoire officielle."
+              "question": "Question de synthèse en 6e :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Après ce chapitre, on poursuit souvent avec :",
+              "correctAnswers": [0],
+              "explanation": "Les premiers États préparent étude Méditerranée antique.",
+              "id": "q10",
               "options": [
                 "Antiquité grecque ou romaine",
                 "Préhistoire du Big Bang",
                 "Histoire contemporaine seule",
                 "Aucun lien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les premiers États préparent étude Méditerranée antique."
+              "question": "Après ce chapitre, on poursuit souvent avec :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bilan : premiers États"
         }
-      ]
+      ],
+      "title": "Les premiers États"
     }
-  ]
+  ],
+  "year": "6e"
 }

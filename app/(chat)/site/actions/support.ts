@@ -6,14 +6,17 @@
 
 import { neon } from "@neondatabase/serverless";
 import { getSupportAdminEmail, isAdminUser } from "@/lib/auth/admin-policy";
+import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { getMaiUserStrict } from "@/lib/auth/session";
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { dbReady, getHttpSql, getRawClient } from "@/lib/db/queries/connection";
+import { isCloudflareRuntime, isNetlifyRuntime } from "@/lib/runtime/platform";
 import {
   type SupportTicketEmailPayload as SiteSupportTicketEmailPayload,
   sendSupportTicketCreatedEmail,
   sendSupportTicketUpdateEmail,
 } from "@/lib/site/email";
 import { getSessionIdentityStrict } from "@/lib/site/session-auth";
+import { deleteStorageObject } from "@/lib/storage/private-files";
 import { buildSupportAttachmentDownloadUrl } from "@/lib/storage/private-urls";
 import {
   createSupportService,
@@ -35,6 +38,13 @@ const AUTH_REQUIRED = {
 };
 
 async function getSql(): Promise<SupportSql> {
+  if (isCloudflareRuntime()) {
+    try {
+      return getHttpSql() as unknown as SupportSql;
+    } catch {
+      // Repli vers la connexion standard si la configuration HTTP échoue.
+    }
+  }
   await dbReady();
   const raw = getRawClient();
   if (raw) {
@@ -54,6 +64,12 @@ function getAppUrl(): string {
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
+  const netlifyUrl =
+    process.env.DEPLOY_PRIME_URL?.trim() ||
+    (isNetlifyRuntime() ? process.env.URL?.trim() : undefined);
+  if (netlifyUrl) {
+    return netlifyUrl.replace(/\/$/, "");
+  }
   return "https://m-ai.fr";
 }
 
@@ -68,7 +84,10 @@ async function resolveSupportUserFast(): Promise<SupportActor | null> {
     return {
       email,
       id: String(maiUser.id),
-      isAdmin: isAdminUser({ email, userId: String(maiUser.id) }),
+      isAdmin: await isResolvedAdminUser({
+        email,
+        userId: String(maiUser.id),
+      }),
       name: String(maiUser.username || email || "Utilisateur"),
       tier: String(maiUser.tier || "Free"),
     };
@@ -110,6 +129,14 @@ async function getService(): Promise<SupportService | null> {
     adminEmail: getSupportAdminEmail(),
     appUrl: getAppUrl(),
     buildAttachmentUrl: buildSupportAttachmentDownloadUrl,
+    deleteStorageObject: async ({ fileKey, fileUrl }) => {
+      if (fileKey.startsWith("reserving:")) return true;
+      const res = await deleteStorageObject({
+        r2Key: fileKey,
+        url: fileUrl ?? null,
+      });
+      return res.ok;
+    },
     sendCreatedEmail: (params) =>
       sendSupportTicketCreatedEmail({
         appUrl: params.appUrl,

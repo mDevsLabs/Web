@@ -23,11 +23,11 @@ const stats: SessionStatsInfo = {
 describe("stats poster", () => {
   test("includes all token categories and replaces subagents with tokens", () => {
     expect(statsMetrics(stats)).toEqual([
-      { label: "tokens", value: 15 },
-      { label: "best streak", value: 2 },
-      { label: "active days", value: 2 },
+      { label: "jetons", value: 15 },
+      { label: "meilleure série", value: 2 },
+      { label: "jours actifs", value: 2 },
       { label: "sessions", value: 12 },
     ])
-    expect([0, 685, 5284, 9_200_000_000].map(statsNumber)).toEqual(["0", "685", "5.3K", "9.2B"])
+    expect([0, 685, 5284, 9_200_000_000].map(statsNumber)).toEqual(["0", "685", "5,3\u00a0k", "9,2\u00a0Md"])
   })
 })

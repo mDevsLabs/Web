@@ -17,7 +17,7 @@ import {
   Scope,
 } from "effect"
 import { Instructions } from "../instructions/index.js"
-import { CodeModeExecution } from "./execution.js"
+import { CodeModeExecution, later } from "./execution.js"
 
 /** Key stored in a child session's metadata when started by Code Mode's `agent()` or `agent.start()`. */
 export const METADATA_KEY = "codemodeAgent"
@@ -75,6 +75,11 @@ export function releaseWorker(sessionID: string) {
 
 export function isOpenWorker(sessionID: string) {
   return openWorkers.has(sessionID)
+}
+
+/** Snapshots the worker sessions this process holds open handles for. */
+export function openWorkerIDs(): ReadonlySet<string> {
+  return new Set(openWorkers)
 }
 
 /** True when this worker session has been durably marked closed. */
@@ -137,7 +142,10 @@ export interface AgentInput {
   readonly retries?: number
 }
 
-/** What a durable agent() call keeps across a suspend: the child session its wait reconnects to. */
+/**
+ * What a durable agent() call keeps across a suspend: the child session its wait reconnects to.
+ * Saved in Code Mode snapshots: any change must bump `RUN_STATE_FORMAT` (codemode/tool.ts).
+ */
 export type AgentData = {
   readonly childSessionID: string
 }
@@ -187,6 +195,7 @@ export interface LlmInput {
 export class CallError extends Schema.TaggedError<CallError>()("CodeModeAgents.CallError", {
   message: Schema.String,
   limit: Schema.Boolean,
+  retryable: Schema.optional(Schema.Boolean),
 }) {}
 
 type Execution = CodeModeExecution.Service["Service"]
@@ -234,22 +243,43 @@ export const node = makeLocationNode({ service: Service, layer, deps: [] })
 export const unavailable = Service.of({ register: () => Effect.void, current: Effect.succeed(undefined) })
 
 // prettier-ignore
-const guide = `## agent(), agent.start() and llm() in Code Mode
+const guide = `## agent(), agent.start() et llm() en Code Mode
 
-Scripts you run with \`execute\` also have these globals:
-- \`await agent(prompt, { schema?, agent?, model?, label?, retries? })\` starts a subagent (default \`"general"\`, use \`"explore"\` for read-only work) in its own child session, waits for it, returns its final text or a value checked against \`schema\` (a JSON Schema object), and stops anything it left running.
-- \`await agent.start({ agent?, model?, label? })\` starts a reusable worker handle (\`id\`, \`await ask(message, { schema?, retries? })\`, \`await jobs()\`, \`await stop()\`, \`await close()\`). Handles close automatically when \`execute\` returns — put multi-turn \`w.ask()\` calls in the same \`execute\` script; closed workers stay readable in history, not promptable.
-- \`await llm(prompt, { schema?, system?, model?, label?, retries? })\` makes one fast model call with no tools and no history (defaults to the model's low variant). Use it whenever the script already has the text to classify, extract, summarize or verify.
+Dans \`execute\`, ces fonctions globales acceptent un objet d'options optionnel. Les clés inconnues sont des erreurs.
+- \`await agent(prompt, { schema?, agent?, model?, label?, retries? })\` exécute un enfant avec des outils et sans historique parent, attend sa fin et renvoie son texte final ou une valeur vérifiée contre \`schema\` (un objet JSON Schema). L'enfant est une exécution complète de sous-agent ; \`agent()\` arrête tout ce qu'il a laissé en cours à la fin de l'appel.
+- \`const w = await agent.start({ agent?, model?, label? })\` démarre un travailleur réutilisable qui garde son historique pour ce script. \`await w.ask(message, { schema?, retries? })\` exécute un tour et renvoie sa réponse, ou une valeur vérifiée contre \`schema\`. \`w.id\` est l'identifiant de sa transcription. \`await w.jobs()\` liste ses tâches d'arrière-plan en cours sous la forme \`{ id, kind: "shell" | "codemode", title, command?, status: "running", startedAt }\`. \`await w.stop()\` interrompt le travail actif et en attente mais laisse la poignée ouverte ; \`await w.close()\` la libère.
+- \`await llm(prompt, { schema?, system?, model?, label?, retries? })\` fait un appel de modèle sans état, sans outils ni historique. Sans \`schema\`, il renvoie du texte ; avec \`schema\`, il renvoie la valeur vérifiée, donc ne l'analysez pas. Utilisez-le pour classifier, extraire, résumer ou juger un texte que le script possède déjà.
 
-For speed, put scouting, per-item pipelining (\`Promise.all(items.map(async (item) => { const a = await ...; const b = a.flagged ? await ... : null; return ... }))\`), and writing final files in ONE \`execute\` call instead of bouncing intermediate results back to the main session between turns. Read small shared files once in the script and include them in prompts instead of having every worker re-read them. \`model\` is \`"providerID/modelID"\` or \`"providerID/modelID#variant"\` (for example a \`#low\` variant for mechanical stages); omit it to inherit. Look ids and variants up with \`tools.mai.models\`. After any usage/rate limit, no more calls start.
+\`agent\` est le rôle du sous-agent (\`"general"\` par défaut, \`"explore"\` pour un travail en lecture seule). \`model\` est \`"providerID/modelID"\` ou \`"providerID/modelID#variant"\` ; omettez-le pour hériter, et trouvez les identifiants et variantes avec \`tools.mai.models\`. \`label\` titre la ligne de progression de l'appel et toute session enfant, pas le prompt. \`system\` est une instruction séparée de \`prompt\`. \`retries\` autorise 0 à 3 tentatives supplémentaires en cas d'échec. Utilisez-le au lieu d'une boucle de nouvelle tentative manuelle. Après toute limite d'utilisation ou de débit, aucun autre appel ne démarre. Lisez une petite ressource partagée une fois et incluez-la dans les prompts des travailleurs au lieu de la faire lire à chacun.
 
-Each \`agent()\` or \`agent.start()\` worker is a full subagent run. Start agents only when the user asks for parallel agents, multi-agent work or a workflow; otherwise describe what a script would do and ask. Load the \`codemode-agents\` skill only if you need advanced multi-stage patterns.`
+Réutilisez un même travailleur quand les tours suivants ont besoin du contexte précédent :
+\`\`\`js
+const w = await agent.start({ agent: "explore", label: "docs" })
+try {
+  const names = await w.ask("Trouve les fonctionnalités documentées", {
+    schema: { type: "array", items: { type: "string" } },
+  })
+  if (!names.length) return []
+  return await w.ask(\`Explique \${names[0]}\`, { retries: 2 })
+} finally {
+  await w.close()
+}
+\`\`\`
+
+Un travailleur appartient au script qui l'a lancé. Il se ferme à la fin de ce script, y compris en cas d'échec ou d'interruption ; un script passé en arrière-plan garde ses travailleurs jusqu'à sa fin. Les travailleurs fermés restent lisibles dans l'historique mais ne peuvent plus recevoir de prompt : ne gardez donc pas de poignée pour un script ultérieur.
+
+Les appels indépendants s'exécutent ensemble quand ils sont lancés avant d'être attendus. Quand certains peuvent échouer, gardez l'identité de chaque élément et ignorez son travail dépendant en cas de rejet :
+\`\`\`js
+const settled = await Promise.allSettled(items.map((item) => agent(\`Relis \${item.id}\`, { label: item.id })))
+return settled.map((r, i) => r.status === "fulfilled" ? { item: items[i], reply: r.value } : { failed: items[i].id })
+\`\`\`
+Si une étape requise ultérieure échoue, renvoyez la valeur d'échec demandée ou propagez l'échec plutôt qu'une réponse antérieure. Attendez chaque appel dont le résultat ou le nettoyage compte. Le skill \`codemode-agents\` contient des modèles avancés de diffusion, vérification et réutilisation.`
 
 // prettier-ignore
-const llmOnlyGuide = `## llm() in Code Mode
+const llmOnlyGuide = `## llm() en Code Mode
 
-Scripts you run with \`execute\` also have this global:
-- \`await llm(prompt, { schema?, system?, model?, label?, retries? })\` makes one fast model call with no tools and no history (defaults to the model's low variant; pass \`model: "providerID/modelID#variant"\` to pick another, see \`tools.mai.models\`). Use it whenever the script already has the text to classify, extract, summarize or verify. After any usage/rate limit, no more calls start.`
+Les scripts que vous exécutez avec \`execute\` ont aussi cette fonction globale :
+- \`await llm(prompt, { schema?, system?, model?, label?, retries? })\` fait un appel de modèle sans outils ni historique. Sans \`schema\`, il renvoie du texte ; avec \`schema\`, il renvoie la valeur vérifiée contre ce JSON Schema, donc ne l'analysez pas. \`system\` est une instruction séparée de \`prompt\`. Sans \`#variant\`, \`llm()\` préfère la variante \`low\` du modèle, puis \`minimal\`, puis \`none\`, quand elles existent ; passez \`model: "providerID/modelID#variant"\` pour en choisir une autre, en utilisant \`tools.mai.models\` pour les identifiants et variantes. \`label\` titre l'appel en cours. \`retries\` autorise 0 à 3 tentatives supplémentaires en cas d'échec. Utilisez-le pour un texte que le script possède déjà. Après toute limite d'utilisation ou de débit, aucun autre appel ne démarre.`
 
 const instructionsKey = Instructions.Key.make("core/codemode-agents")
 const instructionsCodec = Schema.toCodecJson(Schema.String)
@@ -264,9 +294,9 @@ export const instructions = (enabled: boolean, canSpawnAgents = true): Instructi
       initial: (text) => text,
       changed: (previous, current) =>
         current === llmOnlyGuide && previous.startsWith("## agent()")
-          ? `agent() and agent.start() are no longer available in Code Mode scripts; llm() still is.\n\n${current}`
+          ? `agent() et agent.start() ne sont plus disponibles dans les scripts du Code Mode ; llm() l'est toujours.\n\n${current}`
           : current,
-      removed: () => "agent(), agent.start() and llm() are no longer available in Code Mode scripts.",
+      removed: () => "agent(), agent.start() et llm() ne sont plus disponibles dans les scripts du Code Mode.",
     },
   })
 
@@ -407,12 +437,12 @@ export function compile(json: JsonSchema.JsonSchema, wrapped: boolean): Result.R
     ),
   )
   if (Result.isFailure(codec))
-    return Result.fail(`schema is not a JSON Schema this runtime can validate against: ${String(codec.failure)}`)
+    return Result.fail(`le schéma n'est pas un JSON Schema que ce moteur peut valider : ${String(codec.failure)}`)
   return Result.succeed({ json, wrapped, codec: codec.success })
 }
 
 export function output(schema: unknown): Result.Result<Output, string> {
-  if (!isRecord(schema)) return Result.fail("schema must be a JSON Schema object.")
+  if (!isRecord(schema)) return Result.fail("le schéma doit être un objet JSON Schema.")
   // A script's JSON Schema is a boundary value: the codec below is what checks that it is usable.
   const json = schema as JsonSchema.JsonSchema
   if (json.type === "object") return compile(json, false)
@@ -440,7 +470,7 @@ export function check(output: Output, value: unknown): Result.Result<unknown, st
     return Result.succeed(output.wrapped && isRecord(decoded.success) ? decoded.success.value : decoded.success)
   const issues = formatter(decoded.failure.issue).issues
   const lines = issues.slice(0, 8).map((issue) => `- ${path(output, issue.path) || "root"}: ${issue.message}`)
-  if (issues.length > 8) lines.push(`- ...and ${issues.length - 8} more`)
+  if (issues.length > 8) lines.push(`- ...et ${issues.length - 8} de plus`)
   return Result.fail(lines.join("\n"))
 }
 
@@ -475,11 +505,11 @@ const requireImplementation = Effect.gen(function* () {
   const service = yield* Service
   const implementation = yield* service.current
   if (implementation) return implementation
-  return yield* Effect.fail(new Error("agent() and llm() are not available in this session."))
+  return yield* Effect.fail(new Error("agent() et llm() ne sont pas disponibles dans cette session."))
 })
 
 const notStarted = (kind: "agent" | "llm", stopped: string) =>
-  `${kind}() was not started: an earlier call hit a limit (${stopped}).`
+  `${kind}() n'a pas démarré : un appel précédent a atteint une limite (${stopped}).`
 
 /** The error a call fails with once an earlier call hit a usage or rate limit. */
 const stoppedError = (run: RunState) =>
@@ -507,20 +537,18 @@ const gateCall = <A>(run: RunState, kind: "agent" | "llm", retries: number, call
     const attempt = Effect.suspend(() =>
       run.stopped === undefined
         ? call
-        : Effect.fail(new CallError({ message: `an earlier call hit a limit (${run.stopped})`, limit: true })),
+        : Effect.fail(
+            new CallError({ message: `un appel précédent a atteint une limite (${run.stopped})`, limit: true }),
+          ),
     )
-    return yield* attempt.pipe(Effect.retry({ times: retries, while: (error) => !error.limit }), recordLimit(run))
+    return yield* attempt.pipe(
+      Effect.retry({ times: retries, while: (error) => !error.limit && error.retryable !== false }),
+      recordLimit(run),
+    )
   })
 
 const runCall = (run: RunState, kind: "agent" | "llm", retries: number, call: Effect.Effect<unknown, CallError>) =>
   gateCall(run, kind, retries, call).pipe(toError)
-
-// A handle's own asynchronous method: returning an Effect inside Effect.succeed hands the script a Promise rather
-// than blocking the VM synchronously (matching CodeModeBun's BunFile methods).
-const later =
-  <Args extends ReadonlyArray<unknown>, A, E, R>(run: (...args: Args) => Effect.Effect<A, E, R>) =>
-  (...args: Args) =>
-    Effect.succeed(run(...args))
 
 const makeHandle = (run: RunState, worker: Worker) => ({
   id: worker.id,
@@ -581,7 +609,7 @@ const parseOptionsResult = <
   if (Result.isSuccess(decoded)) return Result.succeed(decoded.success as S["Type"])
   const keys = Object.keys(options.fields).join(", ")
   return Result.fail(
-    new TypeError(`${name}() options are invalid (valid options: ${keys}): ${decoded.failure.message}`),
+    new TypeError(`${name}() : options invalides (options valides : ${keys}) : ${decoded.failure.message}`),
   )
 }
 
@@ -592,7 +620,7 @@ const parseInputResult = <S extends typeof AgentOptions | typeof LlmOptions | ty
   value: unknown,
 ): Result.Result<{ readonly prompt: string; readonly options: S["Type"] | undefined }, TypeError> => {
   if (typeof prompt !== "string" || prompt.trim() === "")
-    return Result.fail(new TypeError(`${name}(prompt, options?) needs a non-empty prompt string.`))
+    return Result.fail(new TypeError(`${name}(prompt, options?) a besoin d'une chaîne de prompt non vide.`))
   return Result.map(parseOptionsResult(options, name, value), (parsed) => ({ prompt, options: parsed }))
 }
 

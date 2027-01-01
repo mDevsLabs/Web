@@ -1,2523 +1,2584 @@
 {
+  "flashcards": [
+    {
+      "answer": "은 (eun) vient après une consonne / 는 (neun) vient après une voyelle",
+      "hint": "은 (eun) suit une consonne finale et 는 (neun) une voyelle finale.",
+      "id": "5e-coreen-10-fc-1",
+      "question": "Quelles réponses décrivent correctement 은 (eun) et 는 (neun) en 5e ?"
+    },
+    {
+      "answer": "선생님 (seonsaengnim)이에요 (ieyo) / 의사 (uisa)예요 (yeyo)",
+      "hint": "이에요 (ieyo) après consonne, 예요 (yeyo) après voyelle.",
+      "id": "5e-coreen-10-fc-2",
+      "question": "Quelles phrases utilisent correctement 이에요 (ieyo) ou 예요 (yeyo) ?"
+    },
+    {
+      "answer": "어제 (eoje) / 내일 (naeil)",
+      "hint": "어제 (eoje) = hier et 내일 (naeil) = demain.",
+      "id": "5e-coreen-10-fc-3",
+      "question": "Quels mots coréens désignent un moment ?"
+    },
+    {
+      "answer": "안녕하세요 (annyeonghaseyo) / 저는 (jeoneun) … 이에요 (ieyo)",
+      "hint": "안녕하세요 (annyeonghaseyo) et 저는 … 이에요/예요 sont des bases de 5e.",
+      "id": "5e-coreen-10-fc-4",
+      "question": "Quelles salutations ou présentations de 5e sont polies et courtes ?"
+    }
+  ],
   "id": "5e-coreen-10",
-  "year": "5e",
-  "subject": "coreen",
-  "title": "Vers l'examen en coréen",
   "order": 10,
+  "subject": "coreen",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Compréhension » et « Expression »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Compréhension",
+      "Unité 2 — Expression",
+      "은 (eun) suit une consonne finale et 는 (neun) une voyelle finale.",
+      "이에요 (ieyo) après consonne, 예요 (yeyo) après voyelle.",
+      "어제 (eoje) = hier et 내일 (naeil) = demain."
+    ],
+    "summary": "Synthèse de Coréen (5e) sur « Vers l'examen en coréen » : Compréhension et Expression.",
+    "title": "Vers l'examen en coréen"
+  },
+  "title": "Vers l'examen en coréen",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Compréhension",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses décrivent correctement 은 (eun) et 는 (neun) en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "은 (eun) suit une consonne finale et 는 (neun) une voyelle finale.",
+              "id": "q1",
               "options": [
                 "은 (eun) vient après une consonne",
                 "는 (neun) vient après une voyelle",
                 "은 (eun) signifie toujours « hier »",
                 "는 (neun) remplace 이에요 (ieyo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses décrivent correctement 은 (eun) et 는 (neun) en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Après « 책 (chaek, livre) », quel marqueur de thème ?",
+              "correctAnswers": [0],
               "explanation": "책 finit par consonne : on écrit 책은 (chaeg-eun).",
+              "id": "q2",
               "options": [
                 "은 (eun)",
                 "는 (neun)",
                 "예요 (yeyo)",
                 "내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "Après « 책 (chaek, livre) », quel marqueur de thème ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Après « 나 (na, moi) », quelle forme thématique ?",
+              "correctAnswers": [0],
               "explanation": "나 + 는 → 나는 (naneun), car la voyelle ne compte pas comme batchim.",
+              "id": "q3",
               "options": [
                 "나는 (naneun)",
                 "나은 (na-eun)",
                 "나이 (na-i)",
                 "나가 (na-ga)"
               ],
-              "correctAnswers": [0]
+              "question": "Après « 나 (na, moi) », quelle forme thématique ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Dans « 학교는 (hakgyo-neun) … », que met-on en thème ?",
+              "correctAnswers": [0],
               "explanation": "학교는 (hakgyo-neun) présente l'école comme sujet de la phrase.",
+              "id": "q4",
               "options": ["L'école", "Hier", "Demain", "Le verbe être seul"],
-              "correctAnswers": [0]
+              "question": "Dans « 학교는 (hakgyo-neun) … », que met-on en thème ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« 커피 (keopi) » au thème : forme correcte ?",
+              "correctAnswers": [0],
               "explanation": "Fin en voyelle : 커피는 (keopi-neun).",
+              "id": "q5",
               "options": [
                 "커피는 (keopi-neun)",
                 "커피은 (keopi-eun)",
                 "커피어제 (keopi-eoje)",
                 "커피내일 (keopi-naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "« 커피 (keopi) » au thème : forme correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Que signifie 어제 (eoje) ?",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje) = hier, mot de temps fréquent en 5e.",
+              "id": "q6",
               "options": ["Hier", "Demain", "Aujourd'hui", "Bonjour"],
-              "correctAnswers": [0]
+              "question": "Que signifie 어제 (eoje) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Que signifie 내일 (naeil) ?",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) = demain.",
+              "id": "q7",
               "options": ["Demain", "Hier", "Merci", "Élève"],
-              "correctAnswers": [0]
+              "question": "Que signifie 내일 (naeil) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Lecture : « 저는 (jeoneun) 학생 (haksaeng)이에요 (ieyo) » — profession ?",
+              "correctAnswers": [0],
               "explanation": "학생 (haksaeng) = élève ; 이에요 (ieyo) = c'est (après consonne).",
+              "id": "q8",
               "options": ["Élève", "Professeur", "Médecin", "Cuisine"],
-              "correctAnswers": [0]
+              "question": "Lecture : « 저는 (jeoneun) 학생 (haksaeng)이에요 (ieyo) » — profession ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pourquoi « 사과 (sagwa, pomme) » prend-il 는 (neun) ?",
+              "correctAnswers": [0],
               "explanation": "사과 finit par voyelle : 사과는 (sagwa-neun).",
+              "id": "q9",
               "options": [
                 "Fin de mot en voyelle",
                 "Fin de mot en consonne",
                 "C'est un verbe",
                 "C'est une question"
               ],
-              "correctAnswers": [0]
+              "question": "Pourquoi « 사과 (sagwa, pomme) » prend-il 는 (neun) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Dans une phrase courte, 은/는 (eun/neun) sert surtout à…",
+              "correctAnswers": [0],
               "explanation": "En 5e on présente 은/는 comme marqueur de thème.",
+              "id": "q10",
               "options": [
                 "Indiquer de quoi on parle",
                 "Dire « bonjour »",
                 "Former le passé",
                 "Compter jusqu'à dix"
               ],
-              "correctAnswers": [0]
+              "question": "Dans une phrase courte, 은/는 (eun/neun) sert surtout à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement 이에요 (ieyo) ou 예요 (yeyo) ?",
+              "correctAnswers": [0, 1],
               "explanation": "이에요 (ieyo) après consonne, 예요 (yeyo) après voyelle.",
+              "id": "q1",
               "options": [
                 "선생님 (seonsaengnim)이에요 (ieyo)",
                 "의사 (uisa)예요 (yeyo)",
                 "책 (chaek)예요 (yeyo)",
                 "가방 (gabang)이에요 (ieyo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases utilisent correctement 이에요 (ieyo) ou 예요 (yeyo) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« 의사 (uisa, médecin) » + être poli :",
+              "correctAnswers": [0],
               "explanation": "의사 finit par voyelle : 의사예요 (uisa-yeyo).",
+              "id": "q2",
               "options": [
                 "의사예요 (uisa-yeyo)",
                 "의사이에요 (uisa-ieyo)",
                 "의사는 (uisa-neun)",
                 "의사어제 (uisa-eoje)"
               ],
-              "correctAnswers": [0]
+              "question": "« 의사 (uisa, médecin) » + être poli :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« 선생님 (seonsaengnim) » + être poli :",
+              "correctAnswers": [0],
               "explanation": "Fin consonne ㅁ : 선생님이에요 (seonsaengnim-ieyo).",
+              "id": "q3",
               "options": [
                 "선생님이에요 (seonsaengnim-ieyo)",
                 "선생님예요 (seonsaengnim-yeyo)",
                 "선생님내일 (seonsaengnim-naeil)",
                 "선생님가 (seonsaengnim-ga)"
               ],
-              "correctAnswers": [0]
+              "question": "« 선생님 (seonsaengnim) » + être poli :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "이에요 (ieyo) et 예요 (yeyo) traduisent surtout…",
+              "correctAnswers": [0],
               "explanation": "Ce sont les formes polies de « être / c'est » en présent.",
+              "id": "q4",
               "options": [
                 "« C'est / je suis » (poli)",
                 "« Hier »",
                 "« Demain »",
                 "« Au revoir »"
               ],
-              "correctAnswers": [0]
+              "question": "이에요 (ieyo) et 예요 (yeyo) traduisent surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase : « 저 (jeo)는 (neun) 가수 (gasu)… » — métier manquant ?",
+              "correctAnswers": [0],
               "explanation": "가수 (chanteur) + voyelle → 가수예요 (gasu-yeyo).",
+              "id": "q5",
               "options": [
                 "예요 (yeyo)",
                 "이에요 (ieyo)",
                 "어제 (eoje)",
                 "은 (eun)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « 저 (jeo)는 (neun) 가수 (gasu)… » — métier manquant ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« 한국 (hanguk) » dans « 한국이에요 (hanguk-ieyo) » : pourquoi 이에요 ?",
+              "correctAnswers": [0],
               "explanation": "국 finit par consonne en batchim.",
+              "id": "q6",
               "options": [
                 "Nom finissant par consonne",
                 "Nom finissant par voyelle",
                 "Mot de temps",
                 "Salutation"
               ],
-              "correctAnswers": [0]
+              "question": "« 한국 (hanguk) » dans « 한국이에요 (hanguk-ieyo) » : pourquoi 이에요 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lecture : « 이것 (igeot)은 (eun) 책 (chaek)… » — complément ?",
+              "correctAnswers": [0],
               "explanation": "책 (chaek) + consonne → 책이에요 (chaeg-ieyo).",
+              "id": "q7",
               "options": [
                 "이에요 (ieyo)",
                 "예요 (yeyo)",
                 "내일 (naeil)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Lecture : « 이것 (igeot)은 (eun) 책 (chaek)… » — complément ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle option n'est PAS une forme de « être » polie ?",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje) est un adverbe de temps, pas un copule.",
+              "id": "q8",
               "options": [
                 "어제 (eoje)",
                 "이에요 (ieyo)",
                 "예요 (yeyo)",
                 "입니다 (imnida)"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle option n'est PAS une forme de « être » polie ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« 우리 (uri)는 (neun) 친구 (chinggu)… » — fin correcte ?",
+              "correctAnswers": [0],
               "explanation": "친구 finit par voyelle : 친구예요 (chinggu-yeyo).",
+              "id": "q9",
               "options": [
                 "예요 (yeyo)",
                 "이에요 (ieyo)",
                 "은 (eun)",
                 "가 (ga)"
               ],
-              "correctAnswers": [0]
+              "question": "« 우리 (uri)는 (neun) 친구 (chinggu)… » — fin correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En 5e, on choisit 예요 (yeyo) quand le mot précédent…",
+              "correctAnswers": [0],
               "explanation": "Règle : voyelle finale → 예요 (yeyo).",
+              "id": "q10",
               "options": [
                 "Se termine par une voyelle",
                 "Se termine par une consonne",
                 "Est 어제 (eoje)",
                 "Est 내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, on choisit 예요 (yeyo) quand le mot précédent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots coréens désignent un moment ?",
+              "correctAnswers": [0, 1],
               "explanation": "어제 (eoje) = hier et 내일 (naeil) = demain.",
+              "id": "q1",
               "options": [
                 "어제 (eoje)",
                 "내일 (naeil)",
                 "은 (eun)",
                 "이에요 (ieyo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots coréens désignent un moment ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« 어제 (eoje) 학교 (hakgyo)에 (e) … » — sens de 어제 ?",
+              "correctAnswers": [0],
               "explanation": "어제 situe l'action hier.",
+              "id": "q2",
               "options": ["Hier", "Demain", "Maintenant", "Jamais"],
-              "correctAnswers": [0]
+              "question": "« 어제 (eoje) 학교 (hakgyo)에 (e) … » — sens de 어제 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« 내일 (naeil) 만나요 (mannayo) » — quand ?",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) = demain.",
+              "id": "q3",
               "options": ["Demain", "Hier", "L'an passé", "Tout de suite"],
-              "correctAnswers": [0]
+              "question": "« 내일 (naeil) 만나요 (mannayo) » — quand ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Antonyme scolaire de 내일 (naeil) ?",
+              "correctAnswers": [0],
               "explanation": "Hier s'oppose à demain : 어제 (eoje).",
+              "id": "q4",
               "options": [
                 "어제 (eoje)",
                 "오늘 (oneul)",
                 "안녕 (annyeong)",
                 "학생 (haksaeng)"
               ],
-              "correctAnswers": [0]
+              "question": "Antonyme scolaire de 내일 (naeil) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase courte : « 어제 (eoje) … » parle du…",
+              "correctAnswers": [0],
               "explanation": "On situe l'action dans le passé proche « hier ».",
+              "id": "q5",
               "options": [
                 "Passé (hier)",
                 "Futur (demain)",
                 "Présent seulement",
                 "Lieu"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase courte : « 어제 (eoje) … » parle du…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Dans « 내일 (naeil)은 (eun) … », rôle de 은 (eun) ?",
+              "correctAnswers": [0],
               "explanation": "내일 finit par consonne l : 내일은 met « demain » en thème.",
+              "id": "q6",
               "options": [
                 "Thème « demain »",
                 "Verbe être",
                 "Particule d'objet",
                 "Négation"
               ],
-              "correctAnswers": [0]
+              "question": "Dans « 내일 (naeil)은 (eun) … », rôle de 은 (eun) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle phrase parle du futur proche ?",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) indique demain.",
+              "id": "q7",
               "options": [
                 "내일 (naeil) 공부 (gongbu)해요 (haeyo)",
                 "어제 (eoje) 공부 (gongbu)해요 (haeyo)",
                 "저 (jeo)는 (neun) 학생 (haksaeng)이에요 (ieyo)",
                 "책 (chaek)은 (eun) 재미 (jaemi)있어요 (isseoyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase parle du futur proche ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Transcription de 어제 (eoje) ?",
+              "correctAnswers": [0],
               "explanation": "On apprend la prononciation « eoje » pour 어제.",
+              "id": "q8",
               "options": ["eoje", "naeil", "ieyo", "haksaeng"],
-              "correctAnswers": [0]
+              "question": "Transcription de 어제 (eoje) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Transcription de 내일 (naeil) ?",
+              "correctAnswers": [0],
               "explanation": "내일 se lit « naeil ».",
+              "id": "q9",
               "options": ["naeil", "eoje", "yeyo", "seonsaengnim"],
-              "correctAnswers": [0]
+              "question": "Transcription de 내일 (naeil) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« 오늘 (oneul) » n'est pas dans la consigne, mais par rapport à 어제/내일 :",
+              "correctAnswers": [0],
               "explanation": "오늘 = aujourd'hui, entre hier et demain.",
+              "id": "q10",
               "options": [
                 "Aujourd'hui (entre les deux)",
                 "Hier",
                 "Demain",
                 "École"
               ],
-              "correctAnswers": [0]
+              "question": "« 오늘 (oneul) » n'est pas dans la consigne, mais par rapport à 어제/내일 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles salutations ou présentations de 5e sont polies et courtes ?",
+              "correctAnswers": [0, 1],
               "explanation": "안녕하세요 (annyeonghaseyo) et 저는 … 이에요/예요 sont des bases de 5e.",
+              "id": "q1",
               "options": [
                 "안녕하세요 (annyeonghaseyo)",
                 "저는 (jeoneun) … 이에요 (ieyo)",
                 "어제 (eoje) …",
                 "은 (eun)만 (man)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles salutations ou présentations de 5e sont polies et courtes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie 안녕하세요 (annyeonghaseyo) ?",
+              "correctAnswers": [0],
               "explanation": "Formule de salutation polie « bonjour ».",
+              "id": "q2",
               "options": ["Bonjour (poli)", "Au revoir seul", "Merci", "École"],
-              "correctAnswers": [0]
+              "question": "Que signifie 안녕하세요 (annyeonghaseyo) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse polie à « 안녕하세요 (annyeonghaseyo) » ?",
+              "correctAnswers": [0],
               "explanation": "On renvoie la même salutation en classe.",
+              "id": "q3",
               "options": [
                 "안녕하세요 (annyeonghaseyo)",
                 "내일 (naeil)",
                 "책은 (chaeg-eun)",
                 "예요 (yeyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse polie à « 안녕하세요 (annyeonghaseyo) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« 저 (jeo) » dans une présentation signifie…",
+              "correctAnswers": [0],
               "explanation": "저 = je, registre poli.",
+              "id": "q4",
               "options": ["Je (poli)", "Tu", "Ils", "Hier"],
-              "correctAnswers": [0]
+              "question": "« 저 (jeo) » dans une présentation signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Présentation : « 저는 (jeoneun) 마리 (mari)… » — prénom français, fin ?",
+              "correctAnswers": [0],
               "explanation": "On peut dire le prénom + 이에요/예요 selon la finale du mot emprunté ; ici « 마리예요 » en cours simplifié.",
+              "id": "q5",
               "options": [
                 "예요 (yeyo) ou 이에요 (ieyo) selon la finale",
                 "은 (eun) seul",
                 "어제 (eoje)",
                 "내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "Présentation : « 저는 (jeoneun) 마리 (mari)… » — prénom français, fin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas une salutation ?",
+              "correctAnswers": [0],
               "explanation": "학교 (hakgyo) = école, pas une salutation.",
+              "id": "q6",
               "options": [
                 "학교 (hakgyo)",
                 "안녕 (annyeong)",
                 "안녕하세요 (annyeonghaseyo)",
                 "감사합니다 (gamsahamnida)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas une salutation ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "감사합니다 (gamsahamnida) exprime…",
+              "correctAnswers": [0],
               "explanation": "Remerciement poli.",
+              "id": "q7",
               "options": [
                 "Merci",
                 "Bonjour",
                 "Pardon, c'est demain",
                 "Je suis élève"
               ],
-              "correctAnswers": [0]
+              "question": "감사합니다 (gamsahamnida) exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase modèle : « 만나서 (mannaseo) 반갑습니다 (bangapseumnida) » — quand ?",
+              "correctAnswers": [0],
               "explanation": "En se rencontrant : « enchanté ».",
+              "id": "q8",
               "options": [
                 "En faisant connaissance",
                 "En disant au revoir hier",
                 "En comptant",
                 "En niant"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle : « 만나서 (mannaseo) 반갑습니다 (bangapseumnida) » — quand ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dans « 저는 (jeoneun) 프랑스 (peurangseu) 사람 (saram)… », sens de 사람 (saram) ?",
+              "correctAnswers": [0],
               "explanation": "사람 = personne ; « personne française ».",
+              "id": "q9",
               "options": ["Personne", "Livre", "Demain", "Particule thème"],
-              "correctAnswers": [0]
+              "question": "Dans « 저는 (jeoneun) 프랑스 (peurangseu) 사람 (saram)… », sens de 사람 (saram) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour se présenter en une phrase courte, on combine surtout…",
+              "correctAnswers": [0],
               "explanation": "저는 + identité + 이에요/예요.",
+              "id": "q10",
               "options": [
                 "저는 (jeoneun) … 이에요/예요 (ieyo/yeyo)",
                 "어제 (eoje) … 은 (eun)",
                 "내일 (naeil) … 가 (ga)",
                 "은 (eun) … 내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "Pour se présenter en une phrase courte, on combine surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels noms de lieux scolaires sont correctement lus en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "학교 (hakgyo) = école ; 집 (jip) = maison.",
+              "id": "q1",
               "options": [
                 "학교 (hakgyo)",
                 "집 (jip)",
                 "는 (neun)",
                 "예요 (yeyo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels noms de lieux scolaires sont correctement lus en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« 학교 (hakgyo) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Lieu d'études.",
+              "id": "q2",
               "options": ["École", "Hôpital", "Magasin", "Plage"],
-              "correctAnswers": [0]
+              "question": "« 학교 (hakgyo) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« 집 (jip) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Maison / chez soi.",
+              "id": "q3",
               "options": ["Maison", "Voiture", "Professeur", "Hier"],
-              "correctAnswers": [0]
+              "question": "« 집 (jip) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase : « 저는 (jeoneun) 학교 (hakgyo)에 (e) … » — particule 에 (e) indique…",
+              "correctAnswers": [0],
               "explanation": "에 marque souvent la direction / le lieu en 5e simplifié.",
+              "id": "q4",
               "options": ["Lieu vers/où", "Thème", "Être poli", "Demain"],
-              "correctAnswers": [0]
+              "question": "Phrase : « 저는 (jeoneun) 학교 (hakgyo)에 (e) … » — particule 에 (e) indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Où va-t-on pour apprendre le coréen en exemple de phrase ?",
+              "correctAnswers": [0],
               "explanation": "학교에 (hakgyo-e) = à l'école.",
+              "id": "q5",
               "options": [
                 "학교 (hakgyo)",
                 "어제 (eoje)",
                 "은 (eun)",
                 "예요 (yeyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Où va-t-on pour apprendre le coréen en exemple de phrase ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« 카페 (kape) » au thème :",
+              "correctAnswers": [0],
               "explanation": "Fin voyelle : 카페는 (kape-neun).",
+              "id": "q6",
               "options": [
                 "카페는 (kape-neun)",
                 "카페은 (kape-eun)",
                 "카페이에요 (kape-ieyo) seul sans sens",
                 "어제 (eoje)"
               ],
-              "correctAnswers": [0]
+              "question": "« 카페 (kape) » au thème :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lecture : « 집 (jip)은 (eun) … » — thème ?",
+              "correctAnswers": [0],
               "explanation": "집 + 은 → la maison est le thème.",
+              "id": "q7",
               "options": ["La maison", "Demain", "Merci", "Verbe"],
-              "correctAnswers": [0]
+              "question": "Lecture : « 집 (jip)은 (eun) … » — thème ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel lieu n'est pas « école » ?",
+              "correctAnswers": [0],
               "explanation": "병원 (byeongwon) = hôpital.",
+              "id": "q8",
               "options": [
                 "병원 (byeongwon)",
                 "학교 (hakgyo)",
                 "교실 (gyosil, salle)",
                 "학교에 (hakgyo-e)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel lieu n'est pas « école » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Transcription de 학교 (hakgyo) ?",
+              "correctAnswers": [0],
               "explanation": "Prononciation « hakgyo ».",
+              "id": "q9",
               "options": ["hakgyo", "naeil", "uisa", "annyeonghaseyo"],
-              "correctAnswers": [0]
+              "question": "Transcription de 학교 (hakgyo) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Demain à l'école : mot « demain » + école ?",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) + 학교 (hakgyo).",
+              "id": "q10",
               "options": [
                 "내일 (naeil) 학교 (hakgyo)",
                 "어제 (eoje) 학교 (hakgyo)",
                 "은 (eun) 학교 (hakgyo)",
                 "예요 (yeyo) 학교 (hakgyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Demain à l'école : mot « demain » + école ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels chiffres ou mots de classe apparaissent en phrases courtes de 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "하나 (hana, un) et 학생 (haksaeng) sont fréquents.",
+              "id": "q1",
               "options": [
                 "하나 (hana)",
                 "학생 (haksaeng)",
                 "은 (eun) seul",
                 "내일 (naeil) comme verbe"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels chiffres ou mots de classe apparaissent en phrases courtes de 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« 하나 (hana) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Nombre 1 en coréen natif.",
+              "id": "q2",
               "options": ["Un", "Deux", "Dix", "Demain"],
-              "correctAnswers": [0]
+              "question": "« 하나 (hana) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« 둘 (dul) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Deux.",
+              "id": "q3",
               "options": ["Deux", "Trois", "Hier", "École"],
-              "correctAnswers": [0]
+              "question": "« 둘 (dul) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Combien d'élèves si le prof dit « 학생 (haksaeng) 셋 (set) » ?",
+              "correctAnswers": [0],
               "explanation": "셋 = trois.",
+              "id": "q4",
               "options": ["Tro", "Un", "Cinq", "Huit"],
-              "correctAnswers": [0]
+              "question": "Combien d'élèves si le prof dit « 학생 (haksaeng) 셋 (set) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Lecture : « 책 (chaek) 한 (han) 권 (gwon) » — quantité ?",
+              "correctAnswers": [0],
               "explanation": "한 권 = un exemplaire (livre).",
+              "id": "q5",
               "options": ["Un livre", "Deux livres", "Hier", "Demain"],
-              "correctAnswers": [0]
+              "question": "Lecture : « 책 (chaek) 한 (han) 권 (gwon) » — quantité ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas un nombre ?",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje) = hier.",
+              "id": "q6",
               "options": ["어제 (eoje)", "하나 (hana)", "둘 (dul)", "셋 (set)"],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas un nombre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« 넷 (net) » vaut…",
+              "correctAnswers": [0],
               "explanation": "Quatre en coréen natif.",
+              "id": "q7",
               "options": ["Quatre", "Neuf", "Onze", "Merci"],
-              "correctAnswers": [0]
+              "question": "« 넷 (net) » vaut…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase : « 연필 (yeonpil, crayon) 두 (du) … » — nombre ?",
+              "correctAnswers": [0],
               "explanation": "두 = deux devant certains noms.",
+              "id": "q8",
               "options": ["Deux crayons", "Un crayon", "Hier", "École demain"],
-              "correctAnswers": [0]
+              "question": "Phrase : « 연필 (yeonpil, crayon) 두 (du) … » — nombre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour compter des élèves, on peut dire « 학생 (haksaeng) … » avec…",
+              "correctAnswers": [0],
               "explanation": "On combine nom + numéral en phrase simple.",
+              "id": "q9",
               "options": [
                 "하나/둘/셋 (hana/dul/set)",
                 "은/는 seulement",
                 "이에요 seulement",
                 "어제 seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Pour compter des élèves, on peut dire « 학생 (haksaeng) … » avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription de « 셋 (set) » ?",
+              "correctAnswers": [0],
               "explanation": "Se prononce « set » (trois).",
+              "id": "q10",
               "options": ["set", "hana", "naeil", "hakgyo"],
-              "correctAnswers": [0]
+              "question": "Transcription de « 셋 (set) » ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots décrivent la famille proche en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "아버지 (abeoji) = père ; 어머니 (eomeoni) = mère.",
+              "id": "q1",
               "options": [
                 "아버지 (abeoji)",
                 "어머니 (eomeoni)",
                 "내일 (naeil)",
                 "은 (eun)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots décrivent la famille proche en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« 아버지 (abeoji) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Père.",
+              "id": "q2",
               "options": ["Père", "Mère", "Frère", "Professeur"],
-              "correctAnswers": [0]
+              "question": "« 아버지 (abeoji) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« 어머니 (eomeoni) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Mère.",
+              "id": "q3",
               "options": ["Mère", "Père", "Sœur", "École"],
-              "correctAnswers": [0]
+              "question": "« 어머니 (eomeoni) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« 형 (hyeong) » désigne souvent…",
+              "correctAnswers": [0],
               "explanation": "Grand frère (locuteur masculin) en vocabulaire de base.",
+              "id": "q4",
               "options": [
                 "Grand frère (homme qui parle)",
                 "Grand-mère",
                 "Hier",
                 "Livre"
               ],
-              "correctAnswers": [0]
+              "question": "« 형 (hyeong) » désigne souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Présenter sa mère : « 이쪽 (ijjok)은 (eun) 어머니 (eomeoni)… »",
+              "correctAnswers": [0],
               "explanation": "어머니 + voyelle → 어머니예요 (eomeoni-yeyo).",
+              "id": "q5",
               "options": [
                 "예요 (yeyo)",
                 "이에요 (ieyo) après consonne forcée",
                 "어제 (eoje)",
                 "내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "Présenter sa mère : « 이쪽 (ijjok)은 (eun) 어머니 (eomeoni)… »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas un membre de famille ?",
+              "correctAnswers": [0],
               "explanation": "선생님 (seonsaengnim) = professeur.",
+              "id": "q6",
               "options": [
                 "선생님 (seonsaengnim)",
                 "아버지 (abeoji)",
                 "어머니 (eomeoni)",
                 "오빠 (oppa)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas un membre de famille ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« 가족 (gajok) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Famille.",
+              "id": "q7",
               "options": ["Famille", "Maison seule", "Demain", "Bonjour"],
-              "correctAnswers": [0]
+              "question": "« 가족 (gajok) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Lecture : « 우리 (uri) 가족 (gajok)은 (eun) … » — thème ?",
+              "correctAnswers": [0],
               "explanation": "Notre famille est le sujet dont on parle.",
+              "id": "q8",
               "options": ["Notre famille", "Hier seulement", "Deux", "Merci"],
-              "correctAnswers": [0]
+              "question": "Lecture : « 우리 (uri) 가족 (gajok)은 (eun) … » — thème ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« 할머니 (halmeoni) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Grand-mère.",
+              "id": "q9",
               "options": ["Grand-mère", "Grand-père", "Oncle", "Élève"],
-              "correctAnswers": [0]
+              "question": "« 할머니 (halmeoni) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase courte polie sur le père :",
+              "correctAnswers": [0],
               "explanation": "아버지 + consonne → 아버지이에요 (abeoji-ieyo) ; en 5e on retient 이에요 après consonne.",
+              "id": "q10",
               "options": [
                 "아버지 (abeoji)… 이에요 (ieyo)",
                 "아버지 (abeoji)… 예요 (yeyo) systématique",
                 "아버지 (abeoji)… 어제 (eoje)",
                 "아버지 (abeoji)… 내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase courte polie sur le père :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels aliments simples reviennent en compréhension 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "밥 (bap) = riz/repas ; 물 (mul) = eau.",
+              "id": "q1",
               "options": ["밥 (bap)", "물 (mul)", "은 (eun)", "는 (neun)"],
-              "correctAnswers": [0, 1]
+              "question": "Quels aliments simples reviennent en compréhension 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« 밥 (bap) » signifie souvent…",
+              "correctAnswers": [0],
               "explanation": "Riz / repas.",
+              "id": "q2",
               "options": ["Riz ou repas", "Eau", "École", "Demain"],
-              "correctAnswers": [0]
+              "question": "« 밥 (bap) » signifie souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« 물 (mul) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Eau.",
+              "id": "q3",
               "options": ["Eau", "Pain", "Viande", "Professeur"],
-              "correctAnswers": [0]
+              "question": "« 물 (mul) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« 커피 (keopi) » est…",
+              "correctAnswers": [0],
               "explanation": "Emprunt « coffee ».",
+              "id": "q4",
               "options": ["Café", "Lait seul", "Hier", "Particule"],
-              "correctAnswers": [0]
+              "question": "« 커피 (keopi) » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase : « 물 (mul)은 (eun) … » — pourquoi 은 ?",
+              "correctAnswers": [0],
               "explanation": "물 finit par consonne l.",
+              "id": "q5",
               "options": ["Fin consonne", "Fin voyelle", "Verbe", "Salut"],
-              "correctAnswers": [0]
+              "question": "Phrase : « 물 (mul)은 (eun) … » — pourquoi 은 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« 사과 (sagwa) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Pomme.",
+              "id": "q6",
               "options": ["Pomme", "Poisson", "Bus", "Merci"],
-              "correctAnswers": [0]
+              "question": "« 사과 (sagwa) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lecture : « 어제 (eoje) 밥 (bap)을 (eul) … » — quand mange-t-on ?",
+              "correctAnswers": [0],
               "explanation": "어제 = hier.",
+              "id": "q7",
               "options": ["Hier", "Demain", "Jamais", "À l'école seulement"],
-              "correctAnswers": [0]
+              "question": "Lecture : « 어제 (eoje) 밥 (bap)을 (eul) … » — quand mange-t-on ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas un aliment/boisson ?",
+              "correctAnswers": [0],
               "explanation": "학교 (hakgyo) = école.",
+              "id": "q8",
               "options": [
                 "학교 (hakgyo)",
                 "물 (mul)",
                 "밥 (bap)",
                 "우유 (uyu, lait)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas un aliment/boisson ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« 우유 (uyu) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Lait.",
+              "id": "q9",
               "options": ["Lait", "Eau", "Café", "Pain"],
-              "correctAnswers": [0]
+              "question": "« 우유 (uyu) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Demain je bois de l'eau :",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) + 물 (mul).",
+              "id": "q10",
               "options": [
                 "내일 (naeil) 물 (mul)",
                 "어제 (eoje) 물 (mul)만",
                 "은 (eun) 물 (mul)",
                 "예요 (yeyo) 물 (mul)"
               ],
-              "correctAnswers": [0]
+              "question": "Demain je bois de l'eau :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adjectifs/descriptions simples de 5e sont reconnus à l'oral ?",
+              "correctAnswers": [0, 1],
               "explanation": "좋아요 (johayo) = c'est bien ; 재미있어요 (jaemiisseoyo) = amusant.",
+              "id": "q1",
               "options": [
                 "좋아요 (johayo)",
                 "재미있어요 (jaemiisseoyo)",
                 "은 (eun)",
                 "내일 (naeil) verbe"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels adjectifs/descriptions simples de 5e sont reconnus à l'oral ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« 좋아요 (johayo) » exprime…",
+              "correctAnswers": [0],
               "explanation": "Appréciation positive.",
+              "id": "q2",
               "options": [
                 "C'est bien / j'aime",
                 "C'est hier",
                 "C'est demain",
                 "Au revoir"
               ],
-              "correctAnswers": [0]
+              "question": "« 좋아요 (johayo) » exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« 재미있어요 (jaemiisseoyo) » signifie…",
+              "correctAnswers": [0],
               "explanation": "C'est intéressant / amusant.",
+              "id": "q3",
               "options": ["Amusant / intéressant", "Triste", "Fermé", "École"],
-              "correctAnswers": [0]
+              "question": "« 재미있어요 (jaemiisseoyo) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase : « 책 (chaek)은 (eun) 재미 (jaemi)… »",
+              "correctAnswers": [0],
               "explanation": "재미있어요 décrit le livre.",
+              "id": "q4",
               "options": [
                 "있어요 (isseoyo)",
                 "예요 (yeyo) seul",
                 "어제 (eoje)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « 책 (chaek)은 (eun) 재미 (jaemi)… »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« 크다 (keuda) » en forme polie courte 5e :",
+              "correctAnswers": [0],
               "explanation": "On retient « grand » via 큽니다/커요 simplifié ; ici grande taille = 크다 notion.",
+              "id": "q5",
               "options": ["Grand (notion)", "Petit seul", "Hier", "Thème"],
-              "correctAnswers": [0]
+              "question": "« 크다 (keuda) » en forme polie courte 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Opposé scolaire de « 좋아요 (johayo) » dans une liste ?",
+              "correctAnswers": [0],
               "explanation": "싫어요 (sireoyo) = n'aime pas.",
+              "id": "q6",
               "options": [
                 "싫어요 (sireayo)",
                 "안녕하세요 (annyeonghaseyo)",
                 "학교 (hakgyo)",
                 "내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "Opposé scolaire de « 좋아요 (johayo) » dans une liste ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lecture : « 한국어 (hangugeo)는 (neun) … » — langue coréenne est…",
+              "correctAnswers": [0],
               "explanation": "On peut dire « intéressante » : 재미있어요.",
+              "id": "q7",
               "options": [
                 "재미있어요 (jaemiisseoyo) possible",
                 "어제 (eoje) seul",
                 "은 (eun) seul",
                 "물 (mul)"
               ],
-              "correctAnswers": [0]
+              "question": "Lecture : « 한국어 (hangugeo)는 (neun) … » — langue coréenne est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot n'exprime pas un sentiment simple ?",
+              "correctAnswers": [0],
               "explanation": "연필 (yeonpil) = crayon.",
+              "id": "q8",
               "options": [
                 "연필 (yeonpil)",
                 "좋아요 (johayo)",
                 "싫어요 (sireayo)",
                 "재미있어요 (jaemiisseoyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot n'exprime pas un sentiment simple ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« 예쁘다 (yeppeuda) » décrit…",
+              "correctAnswers": [0],
               "explanation": "Beau / joli.",
+              "id": "q9",
               "options": ["Joli / beau", "Grand", "Hier", "École"],
-              "correctAnswers": [0]
+              "question": "« 예쁘다 (yeppeuda) » décrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Compréhension : « 오늘 (oneul) 날씨 (nalssi) … » parle du…",
+              "correctAnswers": [0],
               "explanation": "날씨 = météo ; phrase sur aujourd'hui.",
+              "id": "q10",
               "options": [
                 "Temps qu'il fait",
                 "Demain obligé",
                 "Particule 은",
                 "Verbe être seul"
               ],
-              "correctAnswers": [0]
+              "question": "Compréhension : « 오늘 (oneul) 날씨 (nalssi) … » parle du…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour réviser l'examen 5e, quels couples thème + être sont cohérents ?",
+              "correctAnswers": [0, 1],
               "explanation": "저는 … 학생이에요 et 이것은 … 책이에요 suivent les règles vues.",
+              "id": "q1",
               "options": [
                 "저는 (jeoneun) 학생 (haksaeng)이에요 (ieyo)",
                 "이것 (igeot)은 (eun) 책 (chaek)이에요 (ieyo)",
                 "저 (jeo)… 어제 (eoje) comme copule",
                 "은 (eun)… 내일 (naeil) comme copule"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour réviser l'examen 5e, quels couples thème + être sont cohérents ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Mini-texte : « 어제 (eoje) 학교 (hakgyo)… » puis « 내일 (naeil) … » — contraste ?",
+              "correctAnswers": [0],
               "explanation": "Hier vs demain encadrent le récit.",
+              "id": "q2",
               "options": [
                 "Passé proche vs futur proche",
                 "Deux salutations",
                 "Deux nombres",
                 "Deux familles"
               ],
-              "correctAnswers": [0]
+              "question": "Mini-texte : « 어제 (eoje) 학교 (hakgyo)… » puis « 내일 (naeil) … » — contraste ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dans un examen, « choisir 은 ou 는 » teste surtout…",
+              "correctAnswers": [0],
               "explanation": "Consonne vs voyelle finale du nom.",
+              "id": "q3",
               "options": [
                 "La dernière lettre du nom",
                 "La couleur",
                 "L'heure exacte",
                 "Le prénom français"
               ],
-              "correctAnswers": [0]
+              "question": "Dans un examen, « choisir 은 ou 는 » teste surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase à trous : « ___ 는 (neun) 의사 (uisa)예요 (yeyo) » — sujet poli ?",
+              "correctAnswers": [0],
               "explanation": "저는 (jeoneun) ou 이름 + 는.",
+              "id": "q4",
               "options": [
                 "저 (jeo) + 는 (neun)",
                 "어제 (eoje)",
                 "내일 (naeil)",
                 "은 (eun) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase à trous : « ___ 는 (neun) 의사 (uisa)예요 (yeyo) » — sujet poli ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle lecture confirme « je suis élève » ?",
+              "correctAnswers": [0],
               "explanation": "학생 (haksaeng) + 이에요 (ieyo).",
+              "id": "q5",
               "options": [
                 "저는 (jeoneun) 학생 (haksaeng)이에요 (ieyo)",
                 "저 (jeo)… 내일 (naeil) 학생 (haksaeng)",
                 "학교 (hakgyo)… 어제 (eoje)만",
                 "은 (eun)… 예요 (yeyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle lecture confirme « je suis élève » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Repérer une erreur de niveau 5e :",
+              "correctAnswers": [0],
               "explanation": "책 finit par consonne : 책은, pas 책는.",
+              "id": "q6",
               "options": [
                 "책는 (chaeg-neun) au lieu de 책은 (chaeg-eun)",
                 "저는 (jeoneun) …",
                 "의사 (uisa)예요 (yeyo)",
                 "내일 (naeil) 만나요 (mannayo)"
               ],
-              "correctAnswers": [0]
+              "question": "Repérer une erreur de niveau 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Compréhension : « 안녕하세요 (annyeonghaseyo) » puis présentation — ordre logique ?",
+              "correctAnswers": [0],
               "explanation": "Saluer puis se présenter avec 저는 … 이에요/예요.",
+              "id": "q7",
               "options": [
                 "Salutation puis 저는 …",
                 "내일 (naeil) puis 은 (eun)",
                 "Nombre puis 어제 (eoje)",
                 "Famille puis 물 (mul) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Compréhension : « 안녕하세요 (annyeonghaseyo) » puis présentation — ordre logique ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mot temps + activité école hier :",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje) + 학교 (hakgyo).",
+              "id": "q8",
               "options": [
                 "어제 (eoje) 학교 (hakgyo)",
                 "내일 (naeil) 학교 (hakgyo)",
                 "은 (eun) 학교 (hakgyo)",
                 "예요 (yeyo) 학교 (hakgyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Mot temps + activité école hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dans « 커피 (keopi)는 (neun) … », que vérifie l'examen ?",
+              "correctAnswers": [0],
               "explanation": "Voyelle finale → 는 (neun).",
+              "id": "q9",
               "options": [
                 "Marqueur de thème après voyelle",
                 "Copule 이에요 (ieyo) seule",
                 "Hier (eoje)",
                 "Merci"
               ],
-              "correctAnswers": [0]
+              "question": "Dans « 커피 (keopi)는 (neun) … », que vérifie l'examen ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bilan compréhension 5e : une phrase courte contient souvent…",
+              "correctAnswers": [0],
               "explanation": "Thème (은/는), nom, copule (이에요/예요) ou temps (어제/내일).",
+              "id": "q10",
               "options": [
                 "Thème + nom + copule ou temps",
                 "Seulement un chiffre",
                 "Seulement un adjectif anglais",
                 "Aucun mot coréen"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan compréhension 5e : une phrase courte contient souvent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Compréhension"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Expression",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour dire « je suis élève », quelles fins sont possibles en 5e ?",
+              "correctAnswers": [0, 2],
               "explanation": "학생 (haksaeng) finit par consonne : 이에요 (ieyo).",
+              "id": "q1",
               "options": [
                 "학생 (haksaeng)이에요 (ieyo)",
                 "학생 (haksaeng)예요 (yeyo) est incorrect ici",
                 "저는 (jeoneun) … 이에요 (ieyo) avec 학생 (haksaeng)",
                 "저 (jeo)… 어제 (eoje) seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Pour dire « je suis élève », quelles fins sont possibles en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : « 저는 (jeoneun) ___ (haksaeng)이에요 (ieyo) »",
+              "correctAnswers": [0],
               "explanation": "학생 = élève.",
+              "id": "q2",
               "options": [
                 "학생 (haksaeng)",
                 "내일 (naeil)",
                 "은 (eun)",
                 "커피 (keopi)"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : « 저는 (jeoneun) ___ (haksaeng)이에요 (ieyo) »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Choisis la bonne copule : « 의사 (uisa)___ »",
+              "correctAnswers": [0],
               "explanation": "Voyelle finale → 예요 (yeyo).",
+              "id": "q3",
               "options": [
                 "예요 (yeyo)",
                 "이에요 (ieyo)",
                 "은 (eun)",
                 "어제 (eoje)"
               ],
-              "correctAnswers": [0]
+              "question": "Choisis la bonne copule : « 의사 (uisa)___ »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Écris « c'est un livre » : « 이것 (igeot)은 (eun) 책 (chaek)___ »",
+              "correctAnswers": [0],
               "explanation": "책 + consonne → 이에요 (ieyo).",
+              "id": "q4",
               "options": [
                 "이에요 (ieyo)",
                 "예요 (yeyo)",
                 "내일 (naeil)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Écris « c'est un livre » : « 이것 (igeot)은 (eun) 책 (chaek)___ »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Thème sur « café » : « ___ (keopi)는 (neun) … »",
+              "correctAnswers": [0],
               "explanation": "커피 + 는 (neun).",
+              "id": "q5",
               "options": [
                 "커피 (keopi)",
                 "어제 (eoje)",
                 "은 (eun) seul",
                 "이에요 (ieyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Thème sur « café » : « ___ (keopi)는 (neun) … »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase « hier à l'école » commence par…",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje) en tête.",
+              "id": "q6",
               "options": [
                 "어제 (eoje)",
                 "내일 (naeil)",
                 "예요 (yeyo)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase « hier à l'école » commence par…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase « demain » : mot coréen ?",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil).",
+              "id": "q7",
               "options": [
                 "내일 (naeil)",
                 "어제 (eoje)",
                 "안녕 (annyeong)",
                 "밥 (bap)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase « demain » : mot coréen ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Présentation polie : première personne + thème ?",
+              "correctAnswers": [0],
               "explanation": "저는 (jeoneun).",
+              "id": "q8",
               "options": [
                 "저는 (jeoneun)",
                 "저 (jeo)은 (eun)",
                 "내일 (naeil)는 (neun)",
                 "은 (eun) 저 (jeo)"
               ],
-              "correctAnswers": [0]
+              "question": "Présentation polie : première personne + thème ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Après consonne, marqueur de thème sur « livre » :",
+              "correctAnswers": [0],
               "explanation": "책은 (chaeg-eun).",
+              "id": "q9",
               "options": [
                 "은 (eun)",
                 "는 (neun)",
                 "예요 (yeyo)",
                 "이에요 (ieyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Après consonne, marqueur de thème sur « livre » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase modèle examen : « 저는 (jeoneun) … ___ (ieyo/yeyo) » selon le nom",
+              "correctAnswers": [0],
               "explanation": "On adapte 이에요/예요 à la finale du nom.",
+              "id": "q10",
               "options": [
                 "이에요 (ieyo) ou 예요 (yeyo)",
                 "어제 (eoje) ou 내일 (naeil) seuls",
                 "은/는 seuls",
                 "감사합니다 (gamsahamnida) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle examen : « 저는 (jeoneun) … ___ (ieyo/yeyo) » selon le nom",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment une identité ou un métier ?",
+              "correctAnswers": [0, 1],
               "explanation": "가수예요 et 선생님이에요 présentent un métier avec copule.",
+              "id": "q1",
               "options": [
                 "저는 (jeoneun) 가수 (gasu)예요 (yeyo)",
                 "저는 (jeoneun) 선생님 (seonsaengnim)이에요 (ieyo)",
                 "어제 (eoje)… 은 (eun)",
                 "내일 (naeil)… 는 (neun) seuls"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases expriment une identité ou un métier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Je suis professeur » :",
+              "correctAnswers": [0],
               "explanation": "선생님 + 이에요 (ieyo).",
+              "id": "q2",
               "options": [
                 "저는 (jeoneun) 선생님 (seonsaengnim)이에요 (ieyo)",
                 "저 (jeo)… 의사 (uisa)예요 (yeyo)",
                 "어제 (eoje) 선생님 (seonsaengnim)",
                 "은 (eun) 선생님 (seonsaengnim)"
               ],
-              "correctAnswers": [0]
+              "question": "« Je suis professeur » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Je suis médecin » :",
+              "correctAnswers": [0],
               "explanation": "의사예요 (uisa-yeyo).",
+              "id": "q3",
               "options": [
                 "저는 (jeoneun) 의사 (uisa)예요 (yeyo)",
                 "저는 (jeoneun) 의사 (uisa)이에요 (ieyo)",
                 "저 (jeo)… 내일 (naeil)",
                 "학교 (hakgyo)… 어제 (eoje)"
               ],
-              "correctAnswers": [0]
+              "question": "« Je suis médecin » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Nationalité : « français » emprunt courant + 사람 (saram) :",
+              "correctAnswers": [0],
               "explanation": "프랑스 (peurangseu) 사람 (saram) + copule.",
+              "id": "q4",
               "options": [
                 "프랑스 (peurangseu) 사람 (saram)… 이에요/예요",
                 "프랑스 (peurangseu)… 어제 (eoje) seul",
                 "은 (eun)… 내일 (naeil)",
                 "물 (mul)… 책 (chaek)"
               ],
-              "correctAnswers": [0]
+              "question": "Nationalité : « français » emprunt courant + 사람 (saram) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Choisis : « 이 사람 (saram)은 (eun) 학생 (haksaeng)… »",
+              "correctAnswers": [0],
               "explanation": "학생이에요 (haksaeng-ieyo).",
+              "id": "q5",
               "options": [
                 "이에요 (ieyo)",
                 "예요 (yeyo)",
                 "내일 (naeil)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Choisis : « 이 사람 (saram)은 (eun) 학생 (haksaeng)… »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Nier l'identité en 5e (repère) : meilleur refus visuel ?",
+              "correctAnswers": [0],
               "explanation": "On évite une copule incohérente ; « 책는 » est faux, pas une phrase d'identité.",
+              "id": "q6",
               "options": [
                 "Remplacer par un nom + copule correcte",
                 "Mettre 어제 (eoje) comme verbe",
                 "Mettre 은 (eun) seul en fin",
                 "Omettre tout nom"
               ],
-              "correctAnswers": [0]
+              "question": "Nier l'identité en 5e (repère) : meilleur refus visuel ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Chanteur » en coréen + copule :",
+              "correctAnswers": [0],
               "explanation": "가수예요 (gasu-yeyo).",
+              "id": "q7",
               "options": [
                 "가수 (gasu)예요 (yeyo)",
                 "가수 (gasu)이에요 (ieyo)",
                 "가수 (gasu)은 (eun)",
                 "가수 (gasu)어제 (eoje)"
               ],
-              "correctAnswers": [0]
+              "question": "« Chanteur » en coréen + copule :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète poliment : « 안녕하세요 (annyeonghaseyo), 저는 (jeoneun) … »",
+              "correctAnswers": [0],
               "explanation": "Enchaîner prénom/nom + copule.",
+              "id": "q8",
               "options": [
                 "… 마리 (mari)예요 (yeyo) (exemple prénom)",
                 "… 어제 (eoje)예요 (yeyo)",
                 "… 은 (eun)예요 (yeyo)",
                 "… 내일 (naeil)이에요 (ieyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Complète poliment : « 안녕하세요 (annyeonghaseyo), 저는 (jeoneun) … »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Question « Qui es-tu ? » réponse type 5e :",
+              "correctAnswers": [0],
               "explanation": "저는 … 이에요/예요.",
+              "id": "q9",
               "options": [
                 "저는 (jeoneun) … 이에요/예요 (ieyo/yeyo)",
                 "저 (jeo)… 은 (eun)",
                 "내일 (naeil)…",
                 "학교 (hakgyo)… 는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Question « Qui es-tu ? » réponse type 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Copule après « 한국 (hanguk) 사람 (saram) » (consonne) :",
+              "correctAnswers": [0],
               "explanation": "사람 finit par consonne m → 이에요 (ieyo).",
+              "id": "q10",
               "options": [
                 "이에요 (ieyo)",
                 "예요 (yeyo)",
                 "어제 (eoje)",
                 "내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "Copule après « 한국 (hanguk) 사람 (saram) » (consonne) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour situer une action, quels adverbes choisis-tu ?",
+              "correctAnswers": [0, 1],
               "explanation": "어제 (hier) et 내일 (demain) situent le temps.",
+              "id": "q1",
               "options": [
                 "어제 (eoje)",
                 "내일 (naeil)",
                 "은 (eun) comme heure",
                 "예요 (yeyo) comme heure"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour situer une action, quels adverbes choisis-tu ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Écris « demain je vais à l'école » (début) :",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) + lieu/action simplifiée.",
+              "id": "q2",
               "options": [
                 "내일 (naeil) 학교 (hakgyo)…",
                 "어제 (eoje) 학교 (hakgyo)…",
                 "은 (eun) 학교 (hakgyo)…",
                 "예요 (yeyo) 학교 (hakgyo)…"
               ],
-              "correctAnswers": [0]
+              "question": "Écris « demain je vais à l'école » (début) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Hier j'ai étudié » commence par…",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje).",
+              "id": "q3",
               "options": [
                 "어제 (eoje)",
                 "내일 (naeil)",
                 "저는 (jeoneun)",
                 "안녕 (annyeong)"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier j'ai étudié » commence par…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Place 어제 (eoje) dans : « ___ 공부 (gongbu)해요 (haeyo) »",
+              "correctAnswers": [0],
               "explanation": "어제 en tête de phrase.",
+              "id": "q4",
               "options": [
                 "어제 (eoje)",
                 "내일 (naeil)",
                 "은 (eun)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Place 어제 (eoje) dans : « ___ 공부 (gongbu)해요 (haeyo) »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Contraste : « 어제 (eoje) …, 내일 (naeil) … » montre…",
+              "correctAnswers": [0],
               "explanation": "Opposition hier / demain.",
+              "id": "q5",
               "options": [
                 "Deux moments différents",
                 "Deux salutations",
                 "Deux noms",
                 "Deux particules identiques"
               ],
-              "correctAnswers": [0]
+              "question": "Contraste : « 어제 (eoje) …, 내일 (naeil) … » montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« 내일 (naeil) 만나요 (mannayo) » — expression de…",
+              "correctAnswers": [0],
               "explanation": "Rendez-vous demain.",
+              "id": "q6",
               "options": [
                 "Rencontrer demain",
                 "Manger hier",
                 "Dormir aujourd'hui",
                 "Écrire 은"
               ],
-              "correctAnswers": [0]
+              "question": "« 내일 (naeil) 만나요 (mannayo) » — expression de…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Erreur à éviter en expression :",
+              "correctAnswers": [0],
               "explanation": "내일 n'est pas une copule.",
+              "id": "q7",
               "options": [
                 "« 저 (jeo)는 (neun) 내일 (naeil)예요 (yeyo) » comme identité",
                 "« 내일 (naeil) 학교 (hakgyo)에 (e) … »",
                 "« 어제 (eoje) … »",
                 "« 저는 (jeoneun) 학생 (haksaeng)… »"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur à éviter en expression :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : « 어제 (eoje) ___ (hakgyo)에 (e) 갔어요 (gasseoyo) » (notion)",
+              "correctAnswers": [0],
               "explanation": "학교 = école.",
+              "id": "q8",
               "options": [
                 "학교 (hakgyo)",
                 "은 (eun)",
                 "예요 (yeyo)",
                 "의사 (uisa)"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : « 어제 (eoje) ___ (hakgyo)에 (e) 갔어요 (gasseoyo) » (notion)",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase courte future : mot temps en premier ?",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) en tête.",
+              "id": "q9",
               "options": [
                 "Oui : 내일 (naeil) …",
                 "Non : … 내일 (naeil) 은 (eun) obligatoire",
                 "Non : 어제 (eoje) seulement",
                 "Non : copule d'abord"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase courte future : mot temps en premier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Révision : paire de mots temps 5e ?",
+              "correctAnswers": [0],
               "explanation": "어제 / 내일.",
+              "id": "q10",
               "options": [
                 "어제 (eoje) et 내일 (naeil)",
                 "은 (eun) et 는 (neun) seuls",
                 "이에요 (ieyo) et 책 (chaek)",
                 "안녕 (annyeong) et 밥 (bap)"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : paire de mots temps 5e ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formules de politesse peux-tu produire ?",
+              "correctAnswers": [0, 1],
               "explanation": "안녕하세요 et 감사합니다 sont des productions de base.",
+              "id": "q1",
               "options": [
                 "안녕하세요 (annyeonghaseyo)",
                 "감사합니다 (gamsahamnida)",
                 "은 (eun)…",
                 "내일 (naeil)… comme salut"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formules de politesse peux-tu produire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Remercier :",
+              "correctAnswers": [0],
               "explanation": "감사합니다 (gamsahamnida).",
+              "id": "q2",
               "options": [
                 "감사합니다 (gamsahamnida)",
                 "어제 (eoje)",
                 "책은 (chaeg-eun)",
                 "예요 (yeyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Remercier :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Saluer le prof en entrant :",
+              "correctAnswers": [0],
               "explanation": "안녕하세요 (annyeonghaseyo).",
+              "id": "q3",
               "options": [
                 "안녕하세요 (annyeonghaseyo)",
                 "내일 (naeil)",
                 "은 (eun)",
                 "학생 (haksaeng)이에요 (ieyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Saluer le prof en entrant :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Répondre « merci » par…",
+              "correctAnswers": [0],
               "explanation": "Cheonmaneyo / gamsahamnida selon niveau ; ici « 천만에요 (cheonmaneyo) » possible.",
+              "id": "q4",
               "options": [
                 "천만에요 (cheonmaneyo)",
                 "어제 (eoje)",
                 "는 (neun)",
                 "물 (mul)"
               ],
-              "correctAnswers": [0]
+              "question": "Répondre « merci » par…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avant de se présenter, on dit souvent…",
+              "correctAnswers": [0],
               "explanation": "Salutation d'abord.",
+              "id": "q5",
               "options": [
                 "안녕하세요 (annyeonghaseyo)",
                 "내일 (naeil)만",
                 "은 (eun)만",
                 "숫자 (nombre) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Avant de se présenter, on dit souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Excuse-moi poli (repère 5e) :",
+              "correctAnswers": [0],
               "explanation": "실례합니다 (sillyehamnida).",
+              "id": "q6",
               "options": [
                 "실례합니다 (sillyehamnida)",
                 "밥 (bap)",
                 "내일 (naeil)",
                 "책 (chaek)는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Excuse-moi poli (repère 5e) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Au revoir poli court :",
+              "correctAnswers": [0],
               "explanation": "안녕히 (annyeonghi) 가세요 (gaseyo).",
+              "id": "q7",
               "options": [
                 "안녕히 (annyeonghi) 가세요 (gaseyo)",
                 "어제 (eoje)…",
                 "은 (eun)…",
                 "의사 (uisa)…"
               ],
-              "correctAnswers": [0]
+              "question": "Au revoir poli court :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ne confonds pas salutation et copule : mauvais choix ?",
+              "correctAnswers": [0],
               "explanation": "예요 (yeyo) n'est pas « bonjour ».",
+              "id": "q8",
               "options": [
                 "예요 (yeyo) seul comme bonjour",
                 "안녕하세요 (annyeonghaseyo)",
                 "감사합니다 (gamsahamnida)",
                 "안녕히 (annyeonghi) 가세요 (gaseyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Ne confonds pas salutation et copule : mauvais choix ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Rencontrer quelqu'un :",
+              "correctAnswers": [0],
               "explanation": "만나서 (mannaseo) 반갑습니다 (bangapseumnida).",
+              "id": "q9",
               "options": [
                 "만나서 (mannaseo) 반갑습니다 (bangapseumnida)",
                 "어제 (eoje) 반갑습니다 (bangapseumnida)",
                 "은 (eun) 반갑습니다 (bangapseumnida)",
                 "내일 (naeil)… 이에요 (ieyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Rencontrer quelqu'un :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En expression orale 5e, enchaîner salut + présentation :",
+              "correctAnswers": [0],
               "explanation": "안녕하세요, 저는 … 이에요/예요.",
+              "id": "q10",
               "options": [
                 "Salut puis 저는 (jeoneun) …",
                 "Copule puis 어제 (eoje)",
                 "내일 (naeil) puis 은 (eun)",
                 "Nombre puis 물 (mul)"
               ],
-              "correctAnswers": [0]
+              "question": "En expression orale 5e, enchaîner salut + présentation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent un lieu avec 은/는 (eun/neun) ?",
+              "correctAnswers": [0, 1],
               "explanation": "학교는 and 집은 mettent le lieu en thème.",
+              "id": "q1",
               "options": [
                 "학교는 (hakgyo-neun) …",
                 "집은 (jip-eun) …",
                 "어제 (eoje)는 (neun) … identité",
                 "예요 (yeyo)는 (neun) …"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases décrivent un lieu avec 은/는 (eun/neun) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« L'école est grande » (notion) : thème école ?",
+              "correctAnswers": [0],
               "explanation": "학교는 (hakgyo-neun).",
+              "id": "q2",
               "options": [
                 "학교는 (hakgyo-neun)",
                 "학교 (hakgyo)예요 (yeyo) seul",
                 "어제 (eoje) 학교 (hakgyo)",
                 "내일 (naeil)은 (eun)"
               ],
-              "correctAnswers": [0]
+              "question": "« L'école est grande » (notion) : thème école ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« À la maison » expression simple :",
+              "correctAnswers": [0],
               "explanation": "집 (jip) + 에 (e) en 5e.",
+              "id": "q3",
               "options": [
                 "집 (jip)에 (e)",
                 "집 (jip)… 예요 (yeyo) comme lieu seul",
                 "은 (eun) 집 (jip)",
                 "내일 (naeil) 집 (jip)은 (eun)"
               ],
-              "correctAnswers": [0]
+              "question": "« À la maison » expression simple :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Choisis : « 카페 (kape)___ 좋아요 (johayo) » (thème)",
+              "correctAnswers": [0],
               "explanation": "카페는 (kape-neun).",
+              "id": "q4",
               "options": [
                 "는 (neun)",
                 "은 (eun)",
                 "이에요 (ieyo)",
                 "어제 (eoje)"
               ],
-              "correctAnswers": [0]
+              "question": "Choisis : « 카페 (kape)___ 좋아요 (johayo) » (thème)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Demain au café :",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) + 카페 (kape).",
+              "id": "q5",
               "options": [
                 "내일 (naeil) 카페 (kape)…",
                 "어제 (eoje) 카페 (kape)…",
                 "은 (eun) 카페 (kape)…",
                 "예요 (yeyo) 카페 (kape)…"
               ],
-              "correctAnswers": [0]
+              "question": "Demain au café :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ici c'est l'école » : « 여기 (yeogi)는 (neun) 학교 (hakgyo)… »",
+              "correctAnswers": [0],
               "explanation": "학교 + consonne → 이에요 (ieyo).",
+              "id": "q6",
               "options": [
                 "이에요 (ieyo)",
                 "예요 (yeyo)",
                 "어제 (eoje)",
                 "내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "« Ici c'est l'école » : « 여기 (yeogi)는 (neun) 학교 (hakgyo)… »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Erreur de thème sur « 물 (mul) » ?",
+              "correctAnswers": [0],
               "explanation": "물은 (mur-eun), pas 물는.",
+              "id": "q7",
               "options": [
                 "물는 (mur-neun)",
                 "물은 (mur-eun)…",
                 "물 (mul)…",
                 "어제 (eoje) 물 (mul)"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur de thème sur « 물 (mul) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase : « 저는 (jeoneun) 학교 (hakgyo)에 (e) … » exprime…",
+              "correctAnswers": [0],
               "explanation": "Aller / être à l'école.",
+              "id": "q8",
               "options": [
                 "Lien avec l'école",
                 "Identité médecin",
                 "Hier seulement",
                 "Salutation"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « 저는 (jeoneun) 학교 (hakgyo)에 (e) … » exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Lieu + temps : « 어제 (eoje) 집 (jip)… »",
+              "correctAnswers": [0],
               "explanation": "Hier à la maison.",
+              "id": "q9",
               "options": [
                 "Hier à la maison",
                 "Demain à l'école",
                 "Copule seule",
                 "Merci"
               ],
-              "correctAnswers": [0]
+              "question": "Lieu + temps : « 어제 (eoje) 집 (jip)… »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Production : parler du thème « demain »",
+              "correctAnswers": [0],
               "explanation": "내일은 (naeil-eun) …",
+              "id": "q10",
               "options": [
                 "내일은 (naeil-eun) …",
                 "내일는 (naeil-neun)",
                 "어제은 (eoje-eun)",
                 "예요는 (yeyo-neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Production : parler du thème « demain »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent des nombres en contexte ?",
+              "correctAnswers": [0, 1],
               "explanation": "하나 (un) et 두 (deux) quantifient.",
+              "id": "q1",
               "options": [
                 "사과 (sagwa) 하나 (hana)",
                 "연필 (yeonpil) 두 (du) 자루 (jaru, notion)",
                 "은 (eun) 셋 (set)",
                 "내일 (naeil) 넷 (net)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases utilisent des nombres en contexte ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Un pomme » :",
+              "correctAnswers": [0],
               "explanation": "사과 (sagwa) 하나 (hana).",
+              "id": "q2",
               "options": [
                 "사과 (sagwa) 하나 (hana)",
                 "사과 (sagwa) 둘 (dul)",
                 "어제 (eoje) 하나 (hana)",
                 "은 (eun) 하나 (hana)"
               ],
-              "correctAnswers": [0]
+              "question": "« Un pomme » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Deux crayons » (notion) :",
+              "correctAnswers": [0],
               "explanation": "연필 (yeonpil) 두 (du) …",
+              "id": "q3",
               "options": [
                 "연필 (yeonpil) 두 (du) …",
                 "연필 (yeonpil) 하나 (hana) seul",
                 "내일 (naeil) 두 (du)",
                 "예요 (yeyo) 두 (du)"
               ],
-              "correctAnswers": [0]
+              "question": "« Deux crayons » (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Compter trois élèves :",
+              "correctAnswers": [0],
               "explanation": "학생 (haksaeng) 셋 (set).",
+              "id": "q4",
               "options": [
                 "학생 (haksaeng) 셋 (set)",
                 "학생 (haksaeng) 하나 (hana) obligatoire",
                 "어제 (eoje) 셋 (set)",
                 "은 (eun) 셋 (set)"
               ],
-              "correctAnswers": [0]
+              "question": "Compter trois élèves :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Réponse « combien ? » avec 4 :",
+              "correctAnswers": [0],
               "explanation": "넷 (net).",
+              "id": "q5",
               "options": [
                 "넷 (net)",
                 "하나 (hana)",
                 "내일 (naeil)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse « combien ? » avec 4 :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ne mélange pas nombre et copule identité :",
+              "correctAnswers": [0],
               "explanation": "« 저는 (jeoneun) 하나 (hana)예요 (yeyo) » n'est pas une identité.",
+              "id": "q6",
               "options": [
                 "Éviter « 저 (jeo)… nombre… 예요 (yeyo) » comme métier",
                 "Utiliser nombre + nom",
                 "Utiliser 어제 (eoje) + nombre",
                 "Utiliser 은 (eun) + nombre"
               ],
-              "correctAnswers": [0]
+              "question": "Ne mélange pas nombre et copule identité :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Cinq » en natif (repère) :",
+              "correctAnswers": [0],
               "explanation": "다섯 (daseot).",
+              "id": "q7",
               "options": [
                 "다섯 (daseot)",
                 "둘 (dul)",
                 "내일 (naeil)",
                 "학교 (hakgyo)"
               ],
-              "correctAnswers": [0]
+              "question": "« Cinq » en natif (repère) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase : « 책 (chaek) 한 (han) 권 (gwon) » produit…",
+              "correctAnswers": [0],
               "explanation": "Un livre.",
+              "id": "q8",
               "options": [
                 "Une quantité : un livre",
                 "Deux livres",
                 "Demain",
                 "Salut"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « 책 (chaek) 한 (han) 권 (gwon) » produit…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Demain trois pommes (notion mots) :",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) + 사과 (sagwa) + 셋 (set).",
+              "id": "q9",
               "options": [
                 "내일 (naeil) 사과 (sagwa) 셋 (set)…",
                 "어제 (eoje)…",
                 "은 (eun)…",
                 "예요 (yeyo)…"
               ],
-              "correctAnswers": [0]
+              "question": "Demain trois pommes (notion mots) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Expression : demander un chiffre en coréen 5e, tu dis…",
+              "correctAnswers": [0],
               "explanation": "몇 (myeot) … ? (notion « combien »).",
+              "id": "q10",
               "options": [
                 "몇 (myeot) … ?",
                 "은 (eun) … ?",
                 "내일 (naeil) … ?",
                 "이에요 (ieyo) … ?"
               ],
-              "correctAnswers": [0]
+              "question": "Expression : demander un chiffre en coréen 5e, tu dis…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases présentent la famille ?",
+              "correctAnswers": [0, 1],
               "explanation": "이쪽은 (eomeoni)… et 우리 가족 sont des modèles 5e.",
+              "id": "q1",
               "options": [
                 "이쪽 (ijjok)은 (eun) 어머니 (eomeoni)…",
                 "우리 (uri) 가족 (gajok)은 (eun) …",
                 "어제 (eoje) 아버지 (abeoji)는 (neun) copule",
                 "내일 (naeil) 형 (hyeong)이에요 (ieyo) seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases présentent la famille ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Voici ma mère » (notion) :",
+              "correctAnswers": [0],
               "explanation": "이쪽은 (eomeoni)… 예요 (yeyo).",
+              "id": "q2",
               "options": [
                 "이쪽 (ijjok)은 (eun) 어머니 (eomeoni)…",
                 "어제 (eoje) 어머니 (eomeoni)",
                 "은 (eun) 어머니 (eomeoni) seul",
                 "내일 (naeil) 형 (hyeong)"
               ],
-              "correctAnswers": [0]
+              "question": "« Voici ma mère » (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Mon père est … » :",
+              "correctAnswers": [0],
               "explanation": "아버지 (abeoji) + copule après consonne.",
+              "id": "q3",
               "options": [
                 "아버지 (abeoji)… 이에요 (ieyo)",
                 "아버지 (abeoji)… 예요 (yeyo) systématique",
                 "아버지 (abeoji)… 어제 (eoje)",
                 "아버지 (abeoji)… 내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "« Mon père est … » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Parler de « notre famille » :",
+              "correctAnswers": [0],
               "explanation": "우리 (uri) 가족 (gajok).",
+              "id": "q4",
               "options": [
                 "우리 (uri) 가족 (gajok)",
                 "저 (jeo)… 은 (eun) seul",
                 "내일 (naeil) 가족 (gajok)는 (neun)",
                 "예요 (yeyo) 가족 (gajok)"
               ],
-              "correctAnswers": [0]
+              "question": "Parler de « notre famille » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Grand frère (homme) :",
+              "correctAnswers": [0],
               "explanation": "형 (hyeong) ou oppa selon contexte ; ici 형.",
+              "id": "q5",
               "options": [
                 "형 (hyeong)",
                 "할머니 (halmeoni)",
                 "학교 (hakgyo)",
                 "물 (mul)"
               ],
-              "correctAnswers": [0]
+              "question": "Grand frère (homme) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Thème sur « grand-mère » :",
+              "correctAnswers": [0],
               "explanation": "할머니 (halmeoni) + 는 (neun).",
+              "id": "q6",
               "options": [
                 "할머니 (halmeoni)는 (neun)",
                 "할머니 (halmeoni)은 (eun)",
                 "할머니 (halmeoni)… 어제 (eoje) seul",
                 "내일 (naeil)…"
               ],
-              "correctAnswers": [0]
+              "question": "Thème sur « grand-mère » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase : « 어제 (eoje) 가족 (gajok)과 (gwa) … »",
+              "correctAnswers": [0],
               "explanation": "Hier avec la famille.",
+              "id": "q7",
               "options": [
                 "Temps hier + famille",
                 "Demain + école seule",
                 "Copule seule",
                 "Salut seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « 어제 (eoje) 가족 (gajok)과 (gwa) … »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Production incorrecte :",
+              "correctAnswers": [0],
               "explanation": "어머니 + 이에요 après voyelle → 예요.",
+              "id": "q8",
               "options": [
                 "어머니 (eomeoni)이에요 (ieyo)",
                 "어머니 (eomeoni)예요 (yeyo)",
                 "우리 (uri) 어머니 (eomeoni)",
                 "가족 (gajok)"
               ],
-              "correctAnswers": [0]
+              "question": "Production incorrecte :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Demain avec la famille (début) :",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) + 가족 (gajok).",
+              "id": "q9",
               "options": [
                 "내일 (naeil) 가족 (gajok)…",
                 "어제 (eoje)…",
                 "은 (eun)…",
                 "예요 (yeyo)…"
               ],
-              "correctAnswers": [0]
+              "question": "Demain avec la famille (début) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Exprimer « c'est mon frère cadet » (notion simplifiée) :",
+              "correctAnswers": [0],
               "explanation": "남동생 (namdongsaeng) + copule adaptée.",
+              "id": "q10",
               "options": [
                 "남동생 (namdongsaeng)… 이에요/예요 (ieyo/yeyo)",
                 "남동생 (namdongsaeng)… 어제 (eoje)",
                 "은 (eun) seul",
                 "내일 (naeil) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Exprimer « c'est mon frère cadet » (notion simplifiée) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent de nourriture/boisson ?",
+              "correctAnswers": [0, 1],
               "explanation": "물 (eau) et 밥 (repas) sont des bases expressives.",
+              "id": "q1",
               "options": [
                 "물 (mul) 주세요 (juseyo, notion)",
                 "밥 (bap) 먹어요 (meogeoyo, notion)",
                 "은 (eun) 먹어요 (meogeoyo)",
                 "내일 (naeil)이에요 (ieyo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases parlent de nourriture/boisson ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« De l'eau, s'il vous plaît » (notion) :",
+              "correctAnswers": [0],
               "explanation": "물 (mul) 주세요 (juseyo).",
+              "id": "q2",
               "options": [
                 "물 (mul) 주세요 (juseyo)",
                 "물 (mul)… 예요 (yeyo) identité",
                 "어제 (eoje) 물 (mul)은 (eun)",
                 "내일 (naeil)… 은 (eun)"
               ],
-              "correctAnswers": [0]
+              "question": "« De l'eau, s'il vous plaît » (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Je mange du riz » (notion) :",
+              "correctAnswers": [0],
               "explanation": "밥 (bap) 먹어요 (meogeoyo).",
+              "id": "q3",
               "options": [
                 "밥 (bap) 먹어요 (meogeoyo)",
                 "밥 (bap)… 이에요 (ieyo) seul",
                 "은 (eun) 밥 (bap)",
                 "내일 (naeil) 밥 (bap)는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "« Je mange du riz » (notion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« J'aime le café » :",
+              "correctAnswers": [0],
               "explanation": "커피 (keopi) 좋아요 (johayo).",
+              "id": "q4",
               "options": [
                 "커피 (keopi) 좋아요 (johayo)",
                 "커피 (keopi)… 어제 (eoje)",
                 "은 (eun) 커피 (keopi)",
                 "내일 (naeil)… 예요 (yeyo)"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime le café » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Thème : « pomme » + appréciation :",
+              "correctAnswers": [0],
               "explanation": "사과 (sagwa)는 (neun) … 좋아요 (johayo).",
+              "id": "q5",
               "options": [
                 "사과 (sagwa)는 (neun) …",
                 "사과 (sagwa)은 (eun)…",
                 "사과 (sagwa)… 내일 (naeil) seul",
                 "예요 (yeyo) 사과 (sagwa)"
               ],
-              "correctAnswers": [0]
+              "question": "Thème : « pomme » + appréciation :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Hier j'ai bu de l'eau :",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje) + 물 (mul).",
+              "id": "q6",
               "options": [
                 "어제 (eoje) 물 (mul)…",
                 "내일 (naeil) 물 (mul)…",
                 "은 (eun) 물 (mul)…",
                 "는 (neun) 물 (mul)…"
               ],
-              "correctAnswers": [0]
+              "question": "Hier j'ai bu de l'eau :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Lait » + copule (mot emprunt) :",
+              "correctAnswers": [0],
               "explanation": "우유 (uyu) + voyelle → 예요 (yeyo) si « c'est du lait ».",
+              "id": "q7",
               "options": [
                 "우유 (uyu)예요 (yeyo)",
                 "우유 (uyu)이에요 (ieyo) forcé",
                 "우유 (uyu)… 어제 (eoje) verbe",
                 "은 (eun) 우유 (uyu)"
               ],
-              "correctAnswers": [0]
+              "question": "« Lait » + copule (mot emprunt) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Erreur : confondre boisson et temps :",
+              "correctAnswers": [0],
               "explanation": "« 내일 (naeil)예요 (yeyo) » n'est pas « demain je bois ».",
+              "id": "q8",
               "options": [
                 "Utiliser 내일 (naeil) + verbe/nom, pas copule seule",
                 "Mettre 물 (mul) comme salut",
                 "Mettre 은 (eun) comme boisson",
                 "Omettre le nom"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur : confondre boisson et temps :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Demain je mange à la maison (mots clés) :",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) + 집 (jip) + 밥 (bap) notion.",
+              "id": "q9",
               "options": [
                 "내일 (naeil) 집 (jip)…",
                 "어제 (eoje)…",
                 "은 (eun)…",
                 "예요 (yeyo)…"
               ],
-              "correctAnswers": [0]
+              "question": "Demain je mange à la maison (mots clés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Commander poliment (repère) :",
+              "correctAnswers": [0],
               "explanation": "… 주세요 (juseyo).",
+              "id": "q10",
               "options": [
                 "… 주세요 (juseyo)",
                 "… 어제 (eoje)",
                 "… 은 (eun) seul",
                 "… 내일 (naeil) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Commander poliment (repère) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses expriment un avis simple ?",
+              "correctAnswers": [0, 1],
               "explanation": "좋아요 et 재미있어요 sont des avis de 5e.",
+              "id": "q1",
               "options": [
                 "좋아요 (johayo)",
                 "재미있어요 (jaemiisseoyo)",
                 "은 (eun)…",
                 "내일 (naeil)… comme avis"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses expriment un avis simple ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« C'est amusant » :",
+              "correctAnswers": [0],
               "explanation": "재미있어요 (jaemiisseoyo).",
+              "id": "q2",
               "options": [
                 "재미있어요 (jaemiisseoyo)",
                 "어제 (eoje)",
                 "은 (eun)",
                 "내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "« C'est amusant » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« J'aime » (verbe appréciation) :",
+              "correctAnswers": [0],
               "explanation": "좋아요 (johayo).",
+              "id": "q3",
               "options": [
                 "좋아요 (johayo)",
                 "싫어요 (sireayo) seul sans contexte",
                 "예요 (yeyo)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime » (verbe appréciation) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Je n'aime pas » :",
+              "correctAnswers": [0],
               "explanation": "싫어요 (sireayo).",
+              "id": "q4",
               "options": [
                 "싫어요 (sireayo)",
                 "좋아요 (johayo)",
                 "안녕 (annyeong)",
                 "학교 (hakgyo)"
               ],
-              "correctAnswers": [0]
+              "question": "« Je n'aime pas » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avis sur le coréen : « 한국어 (hangugeo)… »",
+              "correctAnswers": [0],
               "explanation": "한국어는 (hangugeo-neun) 재미있어요 (jaemiisseoyo).",
+              "id": "q5",
               "options": [
                 "재미있어요 (jaemiisseoyo)",
                 "어제 (eoje) seul",
                 "은 (eun) seul",
                 "내일 (naeil) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Avis sur le coréen : « 한국어 (hangugeo)… »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Livre intéressant :",
+              "correctAnswers": [0],
               "explanation": "책 (chaek)은 (eun) 재미있어요 (jaemiisseoyo).",
+              "id": "q6",
               "options": [
                 "책 (chaek)은 (eun) 재미있어요 (jaemiisseoyo)",
                 "책 (chaek)… 내일 (naeil)예요 (yeyo)",
                 "은 (eun) seul",
                 "물 (mul)…"
               ],
-              "correctAnswers": [0]
+              "question": "Livre intéressant :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Hier c'était bien (notion adverbe + avis) :",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje)… 좋았어요 (johasseoyo, notion).",
+              "id": "q7",
               "options": [
                 "어제 (eoje)… (positif)",
                 "내일 (naeil)… (positif passé)",
                 "은 (eun)…",
                 "예요 (yeyo)…"
               ],
-              "correctAnswers": [0]
+              "question": "Hier c'était bien (notion adverbe + avis) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ne dis pas « demain » pour un avis présent :",
+              "correctAnswers": [0],
               "explanation": "« 내일 (naeil) 좋아요 (johayo) » change le sens (futur).",
+              "id": "q8",
               "options": [
                 "Préciser le temps voulu",
                 "Toujours mettre 은 (eun)",
                 "Remplacer par copule",
                 "Supprimer le nom"
               ],
-              "correctAnswers": [0]
+              "question": "Ne dis pas « demain » pour un avis présent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Beau / joli » (notion) en coréen :",
+              "correctAnswers": [0],
               "explanation": "예뻐요 (yeppeoyo).",
+              "id": "q9",
               "options": [
                 "예뻐요 (yeppeoyo)",
                 "크다 (keuda) seul",
                 "어제 (eoje)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "« Beau / joli » (notion) en coréen :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Exprimer « le cours est intéressant » :",
+              "correctAnswers": [0],
               "explanation": "수업 (suup)… 재미있어요 (jaemiisseoyo).",
+              "id": "q10",
               "options": [
                 "수업 (suup)… 재미있어요 (jaemiisseoyo)",
                 "수업 (suup)… 어제 (eoje) copule",
                 "은 (eun)… 내일 (naeil)",
                 "예요 (yeyo) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Exprimer « le cours est intéressant » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour l'épreuve d'expression 5e, quels éléments doivent apparaître dans une mini-production ?",
+              "correctAnswers": [0, 1],
               "explanation": "Thème 은/는, copule 이에요/예요, ou repère temps 어제/내일.",
+              "id": "q1",
               "options": [
                 "Un marqueur de thème 은/는 (eun/neun)",
                 "Une copule 이에요/예요 (ieyo/yeyo) ou un repère 어제/내일 (eoje/naeil)",
                 "Seulement un chiffre sans nom",
                 "Seulement un mot anglais"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour l'épreuve d'expression 5e, quels éléments doivent apparaître dans une mini-production ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Production type : présentation complète minimale ?",
+              "correctAnswers": [0],
               "explanation": "안녕하세요, 저는 … 이에요/예요.",
+              "id": "q2",
               "options": [
                 "Salut + 저는 (jeoneun) … + copule",
                 "은 (eun) + 내일 (naeil) seuls",
                 "어제 (eoje) + nombre seul",
                 "Copule sans nom"
               ],
-              "correctAnswers": [0]
+              "question": "Production type : présentation complète minimale ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Corrige : « 책 (chaek)는 (neun) … »",
+              "correctAnswers": [0],
               "explanation": "책은 (chaeg-eun).",
+              "id": "q3",
               "options": [
                 "책은 (chaeg-eun)",
                 "책는 (chaeg-neun)",
                 "책예요 (chaeg-yeyo) thème",
                 "책어제 (chaeg-eoje)"
               ],
-              "correctAnswers": [0]
+              "question": "Corrige : « 책 (chaek)는 (neun) … »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase examen : identité + métier + politesse",
+              "correctAnswers": [0],
               "explanation": "Enchaîner salut, 저는, métier, copule correcte.",
+              "id": "q4",
               "options": [
                 "안녕하세요 (annyeonghaseyo). 저는 (jeoneun) 학생 (haksaeng)이에요 (ieyo).",
                 "저 (jeo)… 내일 (naeil)…",
                 "은 (eun)… 어제 (eoje)…",
                 "물 (mul)… 예요 (yeyo) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase examen : identité + métier + politesse",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Écrire « demain à l'école » en mots clés :",
+              "correctAnswers": [0],
               "explanation": "내일 (naeil) 학교 (hakgyo)…",
+              "id": "q5",
               "options": [
                 "내일 (naeil) 학교 (hakgyo)…",
                 "어제 (eoje) 학교 (hakgyo)…",
                 "학교 (hakgyo)… 은 (eun) seul",
                 "예요 (yeyo) 학교 (hakgyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Écrire « demain à l'école » en mots clés :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Écrire « hier j'ai bu de l'eau » (mots clés) :",
+              "correctAnswers": [0],
               "explanation": "어제 (eoje) 물 (mul)…",
+              "id": "q6",
               "options": [
                 "어제 (eoje) 물 (mul)…",
                 "내일 (naeil) 물 (mul)…",
                 "은 (eun) 물 (mul)…",
                 "는 (neun) 물 (mul)…"
               ],
-              "correctAnswers": [0]
+              "question": "Écrire « hier j'ai bu de l'eau » (mots clés) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Choix copule : « 가방 (gabang)___ » (sac)",
+              "correctAnswers": [0],
               "explanation": "Consonne finale ng → 이에요 (ieyo).",
+              "id": "q7",
               "options": [
                 "이에요 (ieyo)",
                 "예요 (yeyo)",
                 "어제 (eoje)",
                 "내일 (naeil)"
               ],
-              "correctAnswers": [0]
+              "question": "Choix copule : « 가방 (gabang)___ » (sac)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Choix copule : « 우유 (uyu)___ »",
+              "correctAnswers": [0],
               "explanation": "Voyelle → 예요 (yeyo).",
+              "id": "q8",
               "options": [
                 "예요 (yeyo)",
                 "이에요 (ieyo)",
                 "은 (eun)",
                 "는 (neun)"
               ],
-              "correctAnswers": [0]
+              "question": "Choix copule : « 우유 (uyu)___ »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mini-dialogue : saluer puis remercier ?",
+              "correctAnswers": [0],
               "explanation": "안녕하세요 puis 감사합니다.",
+              "id": "q9",
               "options": [
                 "안녕하세요 (annyeonghaseyo) … 감사합니다 (gamsahamnida)",
                 "내일 (naeil) … 은 (eun)",
                 "어제 (eoje) … 는 (neun)",
                 "예요 (yeyo) … 이에요 (ieyo) seuls"
               ],
-              "correctAnswers": [0]
+              "question": "Mini-dialogue : saluer puis remercier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bilan expression 5e : avant de rendre, tu vérifies surtout…",
+              "correctAnswers": [0],
               "explanation": "Consonne/voyelle pour 은/는 et 이에요/예요.",
+              "id": "q10",
               "options": [
                 "Les finales de mots (consonne/voyelle)",
                 "La couleur du crayon",
                 "Le nombre de lignes en français",
                 "L'absence de tout mot coréen"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan expression 5e : avant de rendre, tu vérifies surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Expression"
     }
-  ]
+  ],
+  "year": "5e"
 }

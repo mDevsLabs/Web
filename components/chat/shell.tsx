@@ -1,13 +1,15 @@
 "use client";
 
+import { AlertCircleIcon, XIcon } from "@mdevs/icons";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AgentShell } from "@/components/agent/agent-shell";
 import { AgentUpgradeDialog } from "@/components/agent/agent-upgrade-dialog";
+import { PlanShell } from "@/components/plan/plan-shell";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -23,8 +25,10 @@ import {
   useArtifact,
   useArtifactSelector,
 } from "@/hooks/use-artifact";
+import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { useSharedDraft } from "@/hooks/use-shared-draft";
 import { useTier } from "@/hooks/use-tier";
+import type { AgentMode } from "@/lib/agent/channel";
 import { resolveChatExperience } from "@/lib/agent/mode-gate";
 import { isInFlightChat } from "@/lib/chat/in-flight";
 import type { ChatMessage } from "@/lib/types";
@@ -43,6 +47,7 @@ export function ChatShell() {
   const router = useRouter();
   const isChatRoute = pathname === "/" || pathname?.startsWith("/chat");
   const { mode, setMode } = useAgentMode();
+  const { isDesktop } = useIsDesktopApp();
   const { flags, tier: flagsTier } = useAgentFlags();
   // Tier indépendant de /api/agent/flags : useSettings est déjà chargé par le
   // compositeur (quota). Un échec de l'un des deux canaux ne doit plus forcer
@@ -78,6 +83,8 @@ export function ChatShell() {
     refreshChat,
     showCreditCardAlert,
     setShowCreditCardAlert,
+    chatError,
+    clearChatError,
   } = useActiveChat();
 
   const [editingMessage, setEditingMessage] = useState<ChatMessage | null>(
@@ -154,14 +161,6 @@ export function ChatShell() {
     setInput("");
   }, [editingMessage, input, regenerate, setInput, setMessages]);
 
-  const handleActivateGateway = useCallback(() => {
-    window.open(
-      "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card",
-      "_blank"
-    );
-    window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`;
-  }, []);
-
   if (!isChatRoute) {
     return null;
   }
@@ -187,16 +186,21 @@ export function ChatShell() {
 
   const experience = resolveChatExperience({
     agentEnabled: flags["agent.enabled"],
+    isDesktop,
     mode,
     tier: knownTier,
   });
 
-  const handleModeChange = (next: "chat" | "agent") => {
-    // Garde d'interface : un clic « Agent » depuis Chat peut être bloqué si le
-    // flag est coupé ou si le tier CONNU est free. Sinon, le choix est honoré
-    // immédiatement — plus de réassignation silencieuse (bug Plus → Chat).
+  const handleModeChange = (next: AgentMode) => {
+    if (next === "may") {
+      router.push("/may");
+      return;
+    }
+    // Garde d'interface : Agent et Plan sont bloqués si le flag est coupé ou
+    // si le tier CONNU est free (Web comme Desktop : Free = Chat uniquement).
     const probe = resolveChatExperience({
       agentEnabled: flags["agent.enabled"],
+      isDesktop,
       mode: next,
       tier: knownTier,
     });
@@ -204,15 +208,11 @@ export function ChatShell() {
       handleBlockedAgentSelect();
       return;
     }
-    // Le `router.push("/")` ci-dessous change de `chatId`, ce qui déclencherait
-    // les deux effets de purge du brouillon. On le déclare à l'avance pour que
-    // ce changement précis soit traité comme une bascule et non comme un
-    // changement de conversation.
-    if (next === "agent" && pathname !== "/") {
+    if ((next === "agent" || next === "plan") && pathname !== "/") {
       requestPreserveDraft();
     }
     setMode(next);
-    if (next === "agent" && pathname !== "/") {
+    if ((next === "agent" || next === "plan") && pathname !== "/") {
       router.push("/");
     }
   };
@@ -225,10 +225,50 @@ export function ChatShell() {
     setAgentUpgradeOpen(true);
   };
 
-  if (experience.status === "agent") {
+  if (experience.status === "plan") {
     return (
       <>
-        <AgentShell />
+        <PlanShell
+          onBlockedAgentSelect={handleBlockedAgentSelect}
+          onModeChange={handleModeChange}
+        />
+        <AgentUpgradeDialog
+          onOpenChange={setAgentUpgradeOpen}
+          open={agentUpgradeOpen}
+        />
+      </>
+    );
+  }
+
+  if (experience.status === "agent") {
+    const fromCode =
+      typeof window !== "undefined" &&
+      !isDesktop &&
+      new URLSearchParams(window.location.search).get("source") === "code";
+    return (
+      <>
+        {fromCode ? (
+          <div className="mx-auto mt-3 w-full max-w-3xl px-3">
+            <div className="surface-muted flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>
+                <strong className="text-foreground">
+                  mAI Code est intégré à Agent et Plan :
+                </strong>{" "}
+                sur le Web, Agent s&apos;exécute dans le Cloud (APIs et MCP,
+                sans VM). Téléchargez{" "}
+                <strong className="text-foreground">mAI Desktop</strong> pour
+                l&apos;exécution locale (fichiers, terminal PTY, Git, LSP).
+              </span>
+              <a
+                className="font-medium text-primary underline underline-offset-2"
+                href="/site/downloads"
+              >
+                Télécharger mAI Desktop
+              </a>
+            </div>
+          </div>
+        ) : null}
+        <AgentShell onBlockedAgentSelect={handleBlockedAgentSelect} />
         <AgentUpgradeDialog
           onOpenChange={setAgentUpgradeOpen}
           open={agentUpgradeOpen}
@@ -270,7 +310,8 @@ export function ChatShell() {
                 messages.length === 0 && !isLoading ? (
                   <HomeModeSwitcher
                     mode={
-                      experience.status === "blocked"
+                      experience.status === "blocked" ||
+                      experience.status === "may"
                         ? "chat"
                         : experience.status
                     }
@@ -286,6 +327,47 @@ export function ChatShell() {
               status={status}
               votes={votes}
             />
+
+            {chatError ? (
+              <div
+                className={cn(
+                  "mx-auto mb-2 flex w-full max-w-3xl items-start gap-2.5 px-3 md:px-4"
+                )}
+                role="alert"
+              >
+                <div
+                  className={cn(
+                    "flex w-full items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm shadow-xs",
+                    chatError.isQuotaOrLimit
+                      ? "border-warning/40 bg-warning/10 text-warning"
+                      : "border-destructive/40 bg-destructive/10 text-destructive"
+                  )}
+                >
+                  <AlertCircleIcon className="mt-0.5 size-4 shrink-0" />
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <p className="font-medium leading-snug text-foreground">
+                      {chatError.message}
+                    </p>
+                    {chatError.isQuotaOrLimit ? (
+                      <Link
+                        className="inline-flex text-xs font-medium underline underline-offset-4 hover:opacity-80"
+                        href="/settings#usage"
+                      >
+                        Voir ma consommation et mon forfait
+                      </Link>
+                    ) : null}
+                  </div>
+                  <button
+                    aria-label="Fermer l'alerte"
+                    className="shrink-0 rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    onClick={clearChatError}
+                    type="button"
+                  >
+                    <XIcon className="size-4" />
+                  </button>
+                </div>
+              </div>
+            ) : null}
 
             {/* Barre de message collante en bas : mêmes largeur (max-w-3xl),
                 paddings et bordure supérieure que la barre d'Agent, pour que
@@ -350,20 +432,16 @@ export function ChatShell() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Activer la passerelle IA</AlertDialogTitle>
+            <AlertDialogTitle>
+              Service momentanément indisponible
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Cette application exige que{" "}
-              {process.env.NODE_ENV === "production"
-                ? "le propriétaire"
-                : "vous"}
-              activiez la passerelle IA Vercel.
+              Cette fonctionnalité n&apos;est pas disponible pour le moment.
+              Réessayez dans un instant.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction onClick={handleActivateGateway}>
-              Activer
-            </AlertDialogAction>
+            <AlertDialogCancel>Fermer</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

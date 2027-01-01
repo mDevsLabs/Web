@@ -1,29 +1,28 @@
 /**
  * Routes de l'API Site officielles (montées sous /api/site/...).
- * Centralise les chemins pour éviter les divergences entre composants clients et handlers BFF.
+ * Centralise les chemins pour éviter les divergences entre composants clients
+ * et handlers BFF.
  */
 
 export const SITE_API_ROUTES = {
-  // Consommation réelle du compte (IA + audio), agrégée sur Neon par l'hôte.
-  accountUsage: "/api/site/v1/usage",
+  // Forfait et consommation réelle du compte (agrégés sur Neon par l'hôte).
   accountPlan: "/api/site/v1/plan",
-  device: (id: string) => `/api/site/v1/devices/${encodeURIComponent(id)}`,
+  accountUsage: "/api/site/v1/usage",
 
-  // Appareils connectés
-  devices: "/api/site/v1/devices",
-  devicesOthers: "/api/site/v1/devices/others",
+  // Commentaires d'articles d'actualité (lecture publique, mutations authentifiées).
+  articleComment: (slug: string, commentId: string) =>
+    `/api/site/news/${encodeURIComponent(slug)}/comments/${encodeURIComponent(commentId)}`,
+  articleComments: (slug: string) =>
+    `/api/site/news/${encodeURIComponent(slug)}/comments`,
+  articleCommentVote: (slug: string, commentId: string) =>
+    `/api/site/news/${encodeURIComponent(slug)}/comments/${encodeURIComponent(commentId)}/vote`,
+
+  // Déconnexion de la session Site (cookie httpOnly).
+  authLogout: "/api/site/v1/auth/logout",
 
   // GitHub BFF
-  githubActivity: (repo?: string) =>
-    repo
-      ? `/api/site/github/activity?repo=${encodeURIComponent(repo)}`
-      : "/api/site/github/activity",
-  githubReleases: (repo: string, showPreRelease = false) =>
-    `/api/site/github/releases?repo=${encodeURIComponent(repo)}${
-      showPreRelease ? "&pre=true" : ""
-    }`,
-  githubStats: (repo: string) =>
-    `/api/site/github/stats?repo=${encodeURIComponent(repo)}`,
+  githubReleasesCatalog: (repo: string) =>
+    `/api/site/github/releases?repo=${encodeURIComponent(repo)}&mode=catalog`,
 
   // Statut des services
   status: "/api/site/v1/status",

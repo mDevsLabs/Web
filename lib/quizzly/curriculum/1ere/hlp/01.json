@@ -1,2748 +1,2770 @@
 {
+  "flashcards": [
+    {
+      "answer": "Ethos / Logos",
+      "hint": "Ethos et logos font partie des trois moyens de persuasion ; pathos est le troisième. Mythos n'appartient pas à ce schéma.",
+      "id": "1ere-hlp-01-fc-1",
+      "question": "Parmi ces termes, lesquels désignent deux piliers du triptyque aristotélicien ?"
+    },
+    {
+      "answer": "Discours politique / Plaidoyer",
+      "hint": "Politique et judiciaire mobilisent l'éloquence persuasive ; le sonnet relève surtout de la poésie.",
+      "id": "1ere-hlp-01-fc-2",
+      "question": "Quels registres relèvent classiquement de l'art oratoire ?"
+    },
+    {
+      "answer": "Récitation publique / Jeux de rimes et rythme entendus",
+      "hint": "La poésie se dit et se entend ; l'impression ne remplace pas l'oralité.",
+      "id": "1ere-hlp-01-fc-3",
+      "question": "Quels faits montrent la dimension orale de la poésie ?"
+    },
+    {
+      "answer": "Répliques des personnages / Monologue adressé au public",
+      "hint": "Dialogue et aparté sont faits de voix et de sens ; décor et lumière ne remplacent pas le texte dit.",
+      "id": "1ere-hlp-01-fc-4",
+      "question": "Au théâtre, quels éléments relèvent de la parole ?"
+    }
+  ],
   "id": "1ere-hlp-01",
-  "year": "1ere",
-  "subject": "hlp",
-  "title": "Les pouvoirs de la parole",
   "order": 1,
+  "subject": "hlp",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre logos (argumentation rationnelle), ethos (crédibilité de l'orateur) et pathos (émotion suscitée).",
+      "Séparer art de convaincre et analyse littéraire dans une question d'interprétation."
+    ],
+    "formulaOrRule": "Rhétorique d'Aristote : Logos (Raison) + Ethos (Orateur) + Pathos (Auditoire)",
+    "keyPoints": [
+      "Les pouvoirs de la parole relient rhétorique antique, littérature engagée et philosophie du langage.",
+      "La représentation du monde interroge la découverte d'autrui, l'homme et l'animal et le progrès scientifique.",
+      "La recherche de soi explore l'éducation, la sensibilité et les métamorphoses du sujet."
+    ],
+    "mnemonic": "Ethos = confiance, Pathos = émotion, Logos = logique.",
+    "summary": "Humanités, littérature et philosophie : pouvoirs de la parole, représentation du monde et quête de sens.",
+    "title": "Pouvoirs de la parole & Humanités (HLP)"
+  },
+  "title": "Les pouvoirs de la parole",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "L'art de la parole",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "La rhétorique antique",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "question": "Parmi ces termes, lesquels désignent deux piliers du triptyque aristotélicien ?",
-              "options": ["Ethos", "Pathos", "Logos", "Mythos"],
               "correctAnswers": [0, 2],
-              "explanation": "Ethos et logos font partie des trois moyens de persuasion ; pathos est le troisième. Mythos n'appartient pas à ce schéma."
+              "explanation": "Ethos et logos font partie des trois moyens de persuasion ; pathos est le troisième. Mythos n'appartient pas à ce schéma.",
+              "id": "q1",
+              "options": ["Ethos", "Pathos", "Logos", "Mythos"],
+              "question": "Parmi ces termes, lesquels désignent deux piliers du triptyque aristotélicien ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "question": "L'inventio, en rhétorique, c'est :",
+              "correctAnswers": [0],
+              "explanation": "L'inventio invente au sens de « trouver » les arguments pertinents.",
+              "id": "q2",
               "options": [
                 "Trouver les arguments",
                 "Mémoriser le texte",
                 "Prononcer à voix haute",
                 "Orner le style"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'inventio invente au sens de « trouver » les arguments pertinents."
+              "question": "L'inventio, en rhétorique, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "question": "La dispositio organise :",
+              "correctAnswers": [0],
+              "explanation": "Elle ordonne les parties (exorde, narration, preuves, conclusion).",
+              "id": "q3",
               "options": [
                 "Le plan du discours",
                 "La voix du locuteur",
                 "Les sources historiques",
                 "Les rimes du poème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle ordonne les parties (exorde, narration, preuves, conclusion)."
+              "question": "La dispositio organise :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "question": "Cicéron lie éloquence et :",
+              "correctAnswers": [0],
+              "explanation": "L'orateur romain sert la cité par la parole publique.",
+              "id": "q4",
               "options": ["Vie civique", "Astronomie", "Peinture", "Commerce"],
-              "correctAnswers": [0],
-              "explanation": "L'orateur romain sert la cité par la parole publique."
+              "question": "Cicéron lie éloquence et :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "question": "Quintilien vise l'orateur :",
+              "correctAnswers": [0],
+              "explanation": "« Vir bonus dicendi peritus » : moralité et art du dire.",
+              "id": "q5",
               "options": [
                 "Bon et habile à parler",
                 "Silencieux",
                 "Uniquement poète",
                 "Grammairien seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Vir bonus dicendi peritus » : moralité et art du dire."
+              "question": "Quintilien vise l'orateur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "question": "L'exorde sert surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Il capte l'attention et crée la bienveillance.",
+              "id": "q6",
               "options": [
                 "Préparer l'auditoire",
                 "Prouver la culpabilité",
                 "Lire la loi",
                 "Terminer le discours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il capte l'attention et crée la bienveillance."
+              "question": "L'exorde sert surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "question": "La péroraison :",
+              "correctAnswers": [0],
+              "explanation": "Dernière partie, elle fixe l'émotion et la mémoire du message.",
+              "id": "q7",
               "options": [
                 "Conclut avec force",
                 "Ouvre le débat",
                 "Définit les mots",
                 "Remplace les preuves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dernière partie, elle fixe l'émotion et la mémoire du message."
+              "question": "La péroraison :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "question": "Genre judiciaire :",
+              "correctAnswers": [0],
+              "explanation": "Il traite du juste et de l'injuste dans un litige.",
+              "id": "q8",
               "options": [
                 "Procès et causes",
                 "Louanges funèbres",
                 "Votes à l'assemblée",
                 "Fables"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il traite du juste et de l'injuste dans un litige."
+              "question": "Genre judiciaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "question": "Genre délibératif :",
+              "correctAnswers": [0],
+              "explanation": "Il conseille ou dissuade sur une action collective.",
+              "id": "q9",
               "options": [
                 "Décider de l'avenir utile",
                 "Juger un crime passé",
                 "Décrire un héros",
                 "Enseigner la grammaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il conseille ou dissuade sur une action collective."
+              "question": "Genre délibératif :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "question": "Genre épidictique :",
+              "correctAnswers": [0],
+              "explanation": "Panégyriques, discours funèbres : valeur et exemple.",
+              "id": "q10",
               "options": [
                 "Louer ou blâmer",
                 "Accuser un prévenu",
                 "Rédiger un décret",
                 "Analyser une équation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Panégyriques, discours funèbres : valeur et exemple."
+              "question": "Genre épidictique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La rhétorique antique"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Éloquence et citoyenneté",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "question": "Quels registres relèvent classiquement de l'art oratoire ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Politique et judiciaire mobilisent l'éloquence persuasive ; le sonnet relève surtout de la poésie.",
+              "id": "q1",
               "options": [
                 "Discours politique",
                 "Plaidoyer",
                 "Sonnet d'amour",
                 "Ode lyrique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Politique et judiciaire mobilisent l'éloquence persuasive ; le sonnet relève surtout de la poésie."
+              "question": "Quels registres relèvent classiquement de l'art oratoire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "question": "L'éloquence suppose une :",
+              "correctAnswers": [0],
+              "explanation": "Parler, c'est agir sur des destinataires situés.",
+              "id": "q2",
               "options": [
                 "Relation à un auditoire",
                 "Lecture solitaire",
                 "Absence de sens",
                 "Fixité du texte seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parler, c'est agir sur des destinataires situés."
+              "question": "L'éloquence suppose une :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "question": "Un discours d'investiture est :",
+              "correctAnswers": [0],
+              "explanation": "Il célèbre et engage des choix collectifs.",
+              "id": "q3",
               "options": [
                 "Épidictique ou délibératif",
                 "Strictement judiciaire",
                 "Uniquement scientifique",
                 "Un roman"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il célèbre et engage des choix collectifs."
+              "question": "Un discours d'investiture est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "question": "La réfutation consiste à :",
+              "correctAnswers": [0],
+              "explanation": "Partie argumentative qui démonte la thèse opposée.",
+              "id": "q4",
               "options": [
                 "Contester l'argument adverse",
                 "Copier l'adversaire",
                 "Ignorer le débat",
                 "Changer de langue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Partie argumentative qui démonte la thèse opposée."
+              "question": "La réfutation consiste à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "question": "L'aptum lie :",
+              "correctAnswers": [0],
+              "explanation": "La rhétorique exige l'adéquation au moment et au public.",
+              "id": "q5",
               "options": [
                 "Discours, orateur et circonstance",
                 "Couleurs et musique",
                 "Carte et territoire",
                 "Chiffres et statistiques seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "La rhétorique exige l'adéquation au moment et au public."
+              "question": "L'aptum lie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "question": "Une allocution radio-télévisée mobilise :",
+              "correctAnswers": [0],
+              "explanation": "L'art de la parole inclut la performance médiatique.",
+              "id": "q6",
               "options": [
                 "Voix, rythme et image du corps",
                 "Seulement l'écrit",
                 "Uniquement des tableaux",
                 "Aucun medium"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'art de la parole inclut la performance médiatique."
+              "question": "Une allocution radio-télévisée mobilise :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "question": "Le débat parlementaire illustre :",
+              "correctAnswers": [0],
+              "explanation": "Les députés persuadent sur des décisions futures.",
+              "id": "q7",
               "options": [
                 "Parole délibérative",
                 "Poème épique",
                 "Recette culinaire",
                 "Théorème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les députés persuadent sur des décisions futures."
+              "question": "Le débat parlementaire illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "question": "L'ironie rhétorique :",
+              "correctAnswers": [0],
+              "explanation": "Figure qui joue sur l'écart entre sens et intention.",
+              "id": "q8",
               "options": [
                 "Dit le contraire pour faire penser",
                 "Répète mot pour mot",
                 "Supprime toute émotion",
                 "Interdit toute critique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure qui joue sur l'écart entre sens et intention."
+              "question": "L'ironie rhétorique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "question": "La mémoire artificielle (méthode des lieux) sert à :",
+              "correctAnswers": [0],
+              "explanation": "Technique mnémotechnique héritée de l'Antiquité.",
+              "id": "q9",
               "options": [
                 "Retenir le discours",
                 "Peindre un tableau",
                 "Mesurer le temps",
                 "Compter les votes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Technique mnémotechnique héritée de l'Antiquité."
+              "question": "La mémoire artificielle (méthode des lieux) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "question": "Isocrate insiste sur :",
+              "correctAnswers": [0],
+              "explanation": "Il fonde une école d'éloquence durable à Athènes.",
+              "id": "q10",
               "options": [
                 "Formation longue de l'orateur",
                 "Interdit de parler en public",
                 "Suppression de la rhétorique",
                 "Poésie sans public"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il fonde une école d'éloquence durable à Athènes."
+              "question": "Isocrate insiste sur :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Éloquence et citoyenneté"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Poésie et oralité",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "question": "Quels faits montrent la dimension orale de la poésie ?",
+              "correctAnswers": [0, 1],
+              "explanation": "La poésie se dit et se entend ; l'impression ne remplace pas l'oralité.",
+              "id": "q1",
               "options": [
                 "Récitation publique",
                 "Jeux de rimes et rythme entendus",
                 "Impression offset seule",
                 "Silence absolu du texte"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La poésie se dit et se entend ; l'impression ne remplace pas l'oralité."
+              "question": "Quels faits montrent la dimension orale de la poésie ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "question": "L'épée de Homère était d'abord :",
+              "correctAnswers": [0],
+              "explanation": "Tradition orale epic avant fixation écrite.",
+              "id": "q2",
               "options": [
                 "Chantée par un aède",
                 "Un roman imprimé",
                 "Un film",
                 "Un tweet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tradition orale epic avant fixation écrite."
+              "question": "L'épée de Homère était d'abord :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "question": "Le slam :",
+              "correctAnswers": [0],
+              "explanation": "Art de la parole contemporain devant public.",
+              "id": "q3",
               "options": [
                 "Poésie performée sur scène",
                 "Texte sans voix",
                 "Statistique",
                 "Code informatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art de la parole contemporain devant public."
+              "question": "Le slam :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "question": "L'alexandrin compte :",
+              "correctAnswers": [0],
+              "explanation": "Vers classique du théâtre et de la poésie française.",
+              "id": "q4",
               "options": [
                 "Douze syllabes",
                 "Cinq syllabes",
                 "Vingt syllabes",
                 "Aucune mesure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vers classique du théâtre et de la poésie française."
+              "question": "L'alexandrin compte :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "question": "L'enjambement :",
+              "correctAnswers": [0],
+              "explanation": "Effet de coupure ou de continuité entre vers.",
+              "id": "q5",
               "options": [
                 "Dépasse la fin du vers",
                 "Supprime la rime",
                 "Interdit la voix",
                 "Fixe la prose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet de coupure ou de continuité entre vers."
+              "question": "L'enjambement :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "question": "La prose poétique (Baudelaire) :",
+              "correctAnswers": [0],
+              "explanation": "Parole écrite qui conserve une musicalité.",
+              "id": "q6",
               "options": [
                 "Mélange rythme et libre expression",
                 "Est un compte rendu comptable",
                 "Est un formulaire",
                 "Est un code pénal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole écrite qui conserve une musicalité."
+              "question": "La prose poétique (Baudelaire) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "question": "Le causerie de poet :",
+              "correctAnswers": [0],
+              "explanation": "Genre où la voix semble proche de l'auditeur.",
+              "id": "q7",
               "options": [
                 "Adresse familière au lecteur",
                 "Discours juridique",
                 "Loi fiscale",
                 "Manuel de grammaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre où la voix semble proche de l'auditeur."
+              "question": "Le causerie de poet :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "question": "La déclamation scolaire du XIXe siècle :",
+              "correctAnswers": [0],
+              "explanation": "Pédagogie de l'art oratoire par la poésie.",
+              "id": "q8",
               "options": [
                 "Entraînait à dire les textes",
                 "Supprimait la voix",
                 "Interdisait le théâtre",
                 "Remplaçait la citoyenneté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pédagogie de l'art oratoire par la poésie."
+              "question": "La déclamation scolaire du XIXe siècle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "question": "L'assonance repose sur :",
+              "correctAnswers": [0],
+              "explanation": "Musicalité de la parole poétique.",
+              "id": "q9",
               "options": [
                 "Répétition de voyelles",
                 "Identité de consonnes finales",
                 "Absence de son",
                 "Paragraphe long"
               ],
-              "correctAnswers": [0],
-              "explanation": "Musicalité de la parole poétique."
+              "question": "L'assonance repose sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "question": "Hugo défend la langue comme :",
+              "correctAnswers": [0],
+              "explanation": "Le poète investit la parole d'un pouvoir social.",
+              "id": "q10",
               "options": [
                 "Outil de liberté et d'émotion",
                 "Code secret",
                 "Langue morte",
                 "Simple étiquette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le poète investit la parole d'un pouvoir social."
+              "question": "Hugo défend la langue comme :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Poésie et oralité"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Théâtre et parole scénique",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "question": "Au théâtre, quels éléments relèvent de la parole ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Dialogue et aparté sont faits de voix et de sens ; décor et lumière ne remplacent pas le texte dit.",
+              "id": "q1",
               "options": [
                 "Répliques des personnages",
                 "Monologue adressé au public",
                 "Décors peints seuls",
                 "Éclairage sans texte"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dialogue et aparté sont faits de voix et de sens ; décor et lumière ne remplacent pas le texte dit."
+              "question": "Au théâtre, quels éléments relèvent de la parole ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "question": "Le monologue :",
+              "correctAnswers": [0],
+              "explanation": "Forme où la parole révèle intérieur ou situation.",
+              "id": "q2",
               "options": [
                 "Un personnage parle seul",
                 "Deux chœurs chantent",
                 "Aucune voix",
                 "Uniquement danse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme où la parole révèle intérieur ou situation."
+              "question": "Le monologue :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "question": "L'aparté :",
+              "correctAnswers": [0],
+              "explanation": "Convention théâtrale de double destinataire.",
+              "id": "q3",
               "options": [
                 "Parole entendue du public, pas des autres",
                 "Chuchotis entre acteurs seuls",
                 "Silence de scène",
                 "Projection vidéo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention théâtrale de double destinataire."
+              "question": "L'aparté :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "question": "Corneille explore :",
+              "correctAnswers": [0],
+              "explanation": "Le verbe théâtral affronte passion et politique.",
+              "id": "q4",
               "options": [
                 "Parole héroïque et conflit de devoirs",
                 "Manuel comptable",
                 "Traité agricole",
                 "Carte routière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le verbe théâtral affronte passion et politique."
+              "question": "Corneille explore :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "question": "Molière satirise par :",
+              "correctAnswers": [0],
+              "explanation": "Comédie de mœurs par la parole caricaturale.",
+              "id": "q5",
               "options": [
                 "Dialogues vifs et types sociaux",
                 "Absence de langage",
                 "Texte latin seul",
                 "Équations"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comédie de mœurs par la parole caricaturale."
+              "question": "Molière satirise par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "question": "Racine concentre la tension dans :",
+              "correctAnswers": [0],
+              "explanation": "Tragédie classique : économie de la réplique.",
+              "id": "q6",
               "options": [
                 "Vers serrés et échanges courts",
                 "Descriptions illimitées",
                 "Cartes géographiques",
                 "Listes de courses"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tragédie classique : économie de la réplique."
+              "question": "Racine concentre la tension dans :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "question": "Le chœur grec commente :",
+              "correctAnswers": [0],
+              "explanation": "Voix collective qui interprète le drame.",
+              "id": "q7",
               "options": [
                 "L'action par la parole collective",
                 "Les recettes",
                 "Les statistiques",
                 "Le silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voix collective qui interprète le drame."
+              "question": "Le chœur grec commente :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "question": "Artaud revendique un théâtre :",
+              "correctAnswers": [0],
+              "explanation": "Parole incarnée, pas seulement textuelle.",
+              "id": "q8",
               "options": [
                 "Physique et cri du corps-parole",
                 "Sans aucun son",
                 "Uniquement lu",
                 "Purement filmé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole incarnée, pas seulement textuelle."
+              "question": "Artaud revendique un théâtre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "question": "La tirade :",
+              "correctAnswers": [0],
+              "explanation": "Explosion argumentative ou émotionnelle sur scène.",
+              "id": "q9",
               "options": [
                 "Longue prise de parole d'un personnage",
                 "Mot unique",
                 "Pause vide",
                 "Changement de décor"
               ],
-              "correctAnswers": [0],
-              "explanation": "Explosion argumentative ou émotionnelle sur scène."
+              "question": "La tirade :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "question": "Le metteur en scène travaille :",
+              "correctAnswers": [0],
+              "explanation": "Mise en voix et en corps du texte dramatique.",
+              "id": "q10",
               "options": [
                 "Le rythme et le sens des répliques",
                 "Les impôts",
                 "Le code civil seul",
                 "La météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mise en voix et en corps du texte dramatique."
+              "question": "Le metteur en scène travaille :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Théâtre et parole scénique"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Récit et voix narrative",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "question": "Quelles formes impliquent une voix qui raconte ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Je narrateur et fusion voix auteur/personnage supposent une parole narrative.",
+              "id": "q1",
               "options": [
                 "Récit à la première personne",
                 "Discours indirect libre",
                 "Table de multiplication",
                 "Plan cadastral"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Je narrateur et fusion voix auteur/personnage supposent une parole narrative."
+              "question": "Quelles formes impliquent une voix qui raconte ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "question": "Le narrateur homodiégétique :",
+              "correctAnswers": [0],
+              "explanation": "Il participe à ce qu'il raconte (je).",
+              "id": "q2",
               "options": [
                 "Est personnage de l'histoire",
                 "Est absent du récit",
                 "Est uniquement caméra",
                 "Est juge"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il participe à ce qu'il raconte (je)."
+              "question": "Le narrateur homodiégétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "question": "Le narrateur omniscient :",
+              "correctAnswers": [0],
+              "explanation": "Voix qui domine informations et point de vue.",
+              "id": "q3",
               "options": [
                 "Connaît pensées et passé",
                 "Ne sait rien",
                 "Parle en vers seulement",
                 "Est muet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voix qui domine informations et point de vue."
+              "question": "Le narrateur omniscient :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "question": "La focalisation interne :",
+              "correctAnswers": [0],
+              "explanation": "Parole filtrée par une conscience.",
+              "id": "q4",
               "options": [
                 "Limite au regard d'un personnage",
                 "Voit tout l'univers",
                 "Supprime le langage",
                 "Est documentaire seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole filtrée par une conscience."
+              "question": "La focalisation interne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "question": "Les Confessions de Rousseau :",
+              "correctAnswers": [0],
+              "explanation": "Parole de soi comme genre littéraire.",
+              "id": "q5",
               "options": [
                 "Autobiographie à la première personne",
                 "Code pénal",
                 "Atlas",
                 "Théorème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole de soi comme genre littéraire."
+              "question": "Les Confessions de Rousseau :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "question": "Le conte oral traditionnel :",
+              "correctAnswers": [0],
+              "explanation": "Art de raconter devant auditeurs.",
+              "id": "q6",
               "options": [
                 "Se transmet par la voix conteuse",
                 "Naît du web seul",
                 "Ignore le public",
                 "Est toujours anonyme et fixe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art de raconter devant auditeurs."
+              "question": "Le conte oral traditionnel :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "question": "Incise « dit-il » marque :",
+              "correctAnswers": [0],
+              "explanation": "Trace du dialogue dans le récit.",
+              "id": "q7",
               "options": [
                 "Présence d'un verbe de parole",
                 "Absence de dialogue",
                 "Fin du récit",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trace du dialogue dans le récit."
+              "question": "Incise « dit-il » marque :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "question": "Le récit testimonial :",
+              "correctAnswers": [0],
+              "explanation": "Parole engagée (guerre, exile, etc.).",
+              "id": "q8",
               "options": [
                 "Fait entendre une voix vécue",
                 "Est pure fiction sans enjeu",
                 "Est recette",
                 "Est mode d'emploi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole engagée (guerre, exile, etc.)."
+              "question": "Le récit testimonial :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "question": "Polyphonie (Bakhtine) :",
+              "correctAnswers": [0],
+              "explanation": "Roman dialogique : paroles qui se répondent.",
+              "id": "q9",
               "options": [
                 "Plusieurs voix sociales dans le texte",
                 "Un seul point de vue",
                 "Silence",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Roman dialogique : paroles qui se répondent."
+              "question": "Polyphonie (Bakhtine) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "question": "Flash-back narratif :",
+              "correctAnswers": [0],
+              "explanation": "Le narrateur verbalise un retour arrière.",
+              "id": "q10",
               "options": [
                 "Parole qui remonte le temps",
                 "Supprime le passé",
                 "Interdit le verbe",
                 "Est footnote"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le narrateur verbalise un retour arrière."
+              "question": "Flash-back narratif :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Récit et voix narrative"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Figures et style",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "question": "Quels procédés sont des figures de style ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Métaphore et anaphore ornent et orientent la parole ; les autres ne sont pas rhétoriques.",
+              "id": "q1",
               "options": [
                 "Métaphore",
                 "Anaphore",
                 "Addition de deux entiers",
                 "Mesure d'un terrain"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Métaphore et anaphore ornent et orientent la parole ; les autres ne sont pas rhétoriques."
+              "question": "Quels procédés sont des figures de style ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "question": "La métaphore :",
+              "correctAnswers": [0],
+              "explanation": "Un mot remplace un autre par analogie.",
+              "id": "q2",
               "options": [
                 "Transfert de sens",
                 "Répétition de termes",
                 "Question sans réponse",
                 "Liste de chiffres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un mot remplace un autre par analogie."
+              "question": "La métaphore :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "question": "L'anaphore :",
+              "correctAnswers": [0],
+              "explanation": "« Nous voulons…, nous voulons… » renforce le rythme.",
+              "id": "q3",
               "options": [
                 "Répétition en début d'énoncés",
                 "Opposition de termes",
                 "Exagération",
                 "Question unique"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Nous voulons…, nous voulons… » renforce le rythme."
+              "question": "L'anaphore :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "question": "L'antithèse :",
+              "correctAnswers": [0],
+              "explanation": "Contraste saillant dans la phrase.",
+              "id": "q4",
               "options": [
                 "Opposition de deux idées",
                 "Identité parfaite",
                 "Silence",
                 "Note de bas de page"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraste saillant dans la phrase."
+              "question": "L'antithèse :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "question": "L'hyperbole :",
+              "correctAnswers": [0],
+              "explanation": "Amplifie pour frapper l'auditeur.",
+              "id": "q5",
               "options": [
                 "Exagération expressive",
                 "Litote",
                 "Définition neutre",
                 "Tableau Excel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Amplifie pour frapper l'auditeur."
+              "question": "L'hyperbole :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "question": "La litote :",
+              "correctAnswers": [0],
+              "explanation": "« Ce n'est pas mauvais » = plutôt bon.",
+              "id": "q6",
               "options": [
                 "Dit moins pour suggérer plus",
                 "Exagère toujours",
                 "Supprime le sens",
                 "Est un schéma"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Ce n'est pas mauvais » = plutôt bon."
+              "question": "La litote :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "question": "La gradation :",
+              "correctAnswers": [0],
+              "explanation": "Enchaînement qui monte en puissance.",
+              "id": "q7",
               "options": [
                 "Progression croissante d'intensité",
                 "Chute du sens",
                 "Absence de verbe",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enchaînement qui monte en puissance."
+              "question": "La gradation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "question": "Le style direct :",
+              "correctAnswers": [0],
+              "explanation": "Guillemets ou tirets : voix des personnages.",
+              "id": "q8",
               "options": [
                 "Reproduit les paroles telles qu'elles seraient dites",
                 "Efface le dialogue",
                 "Est toujours ironique",
                 "Est interdit au théâtre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Guillemets ou tirets : voix des personnages."
+              "question": "Le style direct :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "question": "Le style indirect :",
+              "correctAnswers": [0],
+              "explanation": "Le narrateur reformule la parole d'autrui.",
+              "id": "q9",
               "options": [
                 "Intègre le propos au récit",
                 "Copie mot à mot",
                 "Supprime le sens",
                 "Est une loi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le narrateur reformule la parole d'autrui."
+              "question": "Le style indirect :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "question": "Chateaubriand illustre un style :",
+              "correctAnswers": [0],
+              "explanation": "Mémoires d'Outre-tombe : voix du souvenir.",
+              "id": "q10",
               "options": [
                 "Littéraire et mémoriel",
                 "Comptable",
                 "Juridique sec",
                 "Silencieux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoires d'Outre-tombe : voix du souvenir."
+              "question": "Chateaubriand illustre un style :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Figures et style"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Corps, voix, geste",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "question": "Quels aspects participent à l'art de dire en public ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Voix et corps portent le sens avec les mots ; le décor n'est pas la parole.",
+              "id": "q1",
               "options": [
                 "Intonation",
                 "Gestuelle",
                 "Couleur des murs seule",
                 "Numéro de série d'un appareil"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Voix et corps portent le sens avec les mots ; le décor n'est pas la parole."
+              "question": "Quels aspects participent à l'art de dire en public ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "question": "La diction :",
+              "correctAnswers": [0],
+              "explanation": "Clarté phonique pour être compris.",
+              "id": "q2",
               "options": [
                 "Art d'articuler clairement",
                 "Interdit de parler",
                 "Écriture seule",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clarté phonique pour être compris."
+              "question": "La diction :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "question": "Une pause oratoire :",
+              "correctAnswers": [0],
+              "explanation": "Silence calculé pour l'emphase.",
+              "id": "q3",
               "options": [
                 "Structure le discours",
                 "Efface le message",
                 "Remplace le texte",
                 "Est une erreur toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Silence calculé pour l'emphase."
+              "question": "Une pause oratoire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "question": "Le registre de voix grave peut suggérer :",
+              "correctAnswers": [0],
+              "explanation": "Qualité vocale influence la réception.",
+              "id": "q4",
               "options": [
                 "Autorité ou solennité",
                 "Enfantillage systématique",
                 "Absence d'émotion toujours",
                 "Mute"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qualité vocale influence la réception."
+              "question": "Le registre de voix grave peut suggérer :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "question": "Le regard vers l'auditoire :",
+              "correctAnswers": [0],
+              "explanation": "Parole incarnée dans la rencontre.",
+              "id": "q5",
               "options": [
                 "Crée du lien",
                 "Interdit l'écoute",
                 "Remplace les arguments",
                 "Est interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole incarnée dans la rencontre."
+              "question": "Le regard vers l'auditoire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "question": "Respiration contrôlée aide à :",
+              "correctAnswers": [0],
+              "explanation": "Technique vocale de l'orateur et du comédien.",
+              "id": "q6",
               "options": [
                 "Tenir les phrases longues",
                 "Supprimer le sens",
                 "Parler sans air",
                 "Écrire seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Technique vocale de l'orateur et du comédien."
+              "question": "Respiration contrôlée aide à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "question": "Le téléprompteur :",
+              "correctAnswers": [0],
+              "explanation": "Outil médiatique ; l'art reste dans le dire.",
+              "id": "q7",
               "options": [
                 "Soutient le texte sans remplacer la performance",
                 "Supprime la voix",
                 "Est le public",
                 "Est la loi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil médiatique ; l'art reste dans le dire."
+              "question": "Le téléprompteur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "question": "Chant parlé (melodrama) :",
+              "correctAnswers": [0],
+              "explanation": "Frontière art de la parole / voix chantée.",
+              "id": "q8",
               "options": [
                 "Entre parole et musique",
                 "Est silence",
                 "Est comptabilité",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Frontière art de la parole / voix chantée."
+              "question": "Chant parlé (melodrama) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "question": "En comédie musicale, la réplique :",
+              "correctAnswers": [0],
+              "explanation": "Dialogue parlé et performance vocale.",
+              "id": "q9",
               "options": [
                 "Alterne avec numéros chantés",
                 "Disparaît",
                 "Est toujours lue",
                 "Est interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dialogue parlé et performance vocale."
+              "question": "En comédie musicale, la réplique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "question": "L'art oratoire moderne inclut :",
+              "correctAnswers": [0],
+              "explanation": "Caméra et micro prolongent la scène antique.",
+              "id": "q10",
               "options": [
                 "Prise de parole filmée",
                 "Uniquement l'Antiquité",
                 "Aucun geste",
                 "Texte sans auditeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Caméra et micro prolongent la scène antique."
+              "question": "L'art oratoire moderne inclut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Corps, voix, geste"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Argumentation",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "question": "Quels éléments forment une argumentation ?",
+              "correctAnswers": [0, 1],
+              "explanation": "On défend une thèse avec raisons et illustrations.",
+              "id": "q1",
               "options": [
                 "Thèse",
                 "Arguments et exemples",
                 "Numéro de téléphone aléatoire",
                 "Couleur du papier"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "On défend une thèse avec raisons et illustrations."
+              "question": "Quels éléments forment une argumentation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "question": "Un sophisme :",
+              "correctAnswers": [0],
+              "explanation": "Parole persuasive mais logiquement trompeuse.",
+              "id": "q2",
               "options": [
                 "Raisonnement fallacieux qui paraît valide",
                 "Preuve scientifique",
                 "Citation exacte",
                 "Tableau historique neutre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole persuasive mais logiquement trompeuse."
+              "question": "Un sophisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "question": "L'argument d'autorité cite :",
+              "correctAnswers": [0],
+              "explanation": "Appui sur expert ou texte sacré (à évaluer).",
+              "id": "q3",
               "options": [
                 "Une source reconnue",
                 "Aucune référence",
                 "Un hasard",
                 "Un dessin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Appui sur expert ou texte sacré (à évaluer)."
+              "question": "L'argument d'autorité cite :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "question": "L'argument ad hominem :",
+              "correctAnswers": [0],
+              "explanation": "Faute argumentative fréquente en débat.",
+              "id": "q4",
               "options": [
                 "Attaque la personne plutôt que la thèse",
                 "Démontre logiquement",
                 "Est toujours valable",
                 "Est une figure poétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Faute argumentative fréquente en débat."
+              "question": "L'argument ad hominem :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "question": "Le débat scolaire entraîne à :",
+              "correctAnswers": [0],
+              "explanation": "Pédagogie de la parole argumentative.",
+              "id": "q5",
               "options": [
                 "Construire et réfuter",
                 "Rester muet",
                 "Copier sans comprendre",
                 "Ignorer l'autre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pédagogie de la parole argumentative."
+              "question": "Le débat scolaire entraîne à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "question": "Une concession :",
+              "correctAnswers": [0],
+              "explanation": "Stratégie de crédibilité (ethos).",
+              "id": "q6",
               "options": [
                 "Reconnaît un point adverse avant de répondre",
                 "Abandonne toute thèse",
                 "Supprime le débat",
                 "Est interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stratégie de crédibilité (ethos)."
+              "question": "Une concession :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "question": "Le questionnement socratique :",
+              "correctAnswers": [0],
+              "explanation": "Dialogue philosophique par l'interrogation.",
+              "id": "q7",
               "options": [
                 "Fait avancer par questions",
                 "Impose une réponse unique",
                 "Interdit la parole",
                 "Est un poème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dialogue philosophique par l'interrogation."
+              "question": "Le questionnement socratique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "question": "Une pétition écrite mobilise :",
+              "correctAnswers": [0],
+              "explanation": "Texte signé = forme de parole publique.",
+              "id": "q8",
               "options": [
                 "Parole collective écrite adressée au pouvoir",
                 "Silence",
                 "Théorème",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte signé = forme de parole publique."
+              "question": "Une pétition écrite mobilise :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "question": "Le manifeste :",
+              "correctAnswers": [0],
+              "explanation": "Genre engagé (littérature, politique).",
+              "id": "q9",
               "options": [
                 "Proclame des engagements par la parole",
                 "Est code pénal",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre engagé (littérature, politique)."
+              "question": "Le manifeste :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "question": "Évaluer une source, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Autorité et art se croisent dans le discernement.",
+              "id": "q10",
               "options": [
                 "Exercice critique face à la parole",
                 "Refuser toute parole",
                 "Copier sans lire",
                 "Ignorer le contexte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité et art se croisent dans le discernement."
+              "question": "Évaluer une source, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Argumentation"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Parole performative",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "question": "Quels exemples illustrent une parole qui agit en la prononçant ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Actes de langage : dire, c'est faire (Austin).",
+              "id": "q1",
               "options": [
                 "« Je vous déclare mariés »",
                 "« Je promets » en serment",
                 "Description météo neutre",
                 "Liste de courses"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Actes de langage : dire, c'est faire (Austin)."
+              "question": "Quels exemples illustrent une parole qui agit en la prononçant ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "question": "Austin nomme « performatif » un énoncé qui :",
+              "correctAnswers": [0],
+              "explanation": "Théorie des speech acts en philosophie du langage.",
+              "id": "q2",
               "options": [
                 "Accomplit une action",
                 "Décrit un fait passé",
                 "Est toujours faux",
                 "Est muet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Théorie des speech acts en philosophie du langage."
+              "question": "Austin nomme « performatif » un énoncé qui :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "question": "Un serment d'office :",
+              "correctAnswers": [0],
+              "explanation": "Parole institutionnelle contraignante.",
+              "id": "q3",
               "options": [
                 "Engage celui qui parle",
                 "Est une blague",
                 "Est un poème seul",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole institutionnelle contraignante."
+              "question": "Un serment d'office :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "question": "L'excuse publique vise à :",
+              "correctAnswers": [0],
+              "explanation": "Parole réparatrice ou symbolique.",
+              "id": "q4",
               "options": [
                 "Reconnaître une faute par la parole",
                 "Effacer l'histoire",
                 "Remplacer la loi",
                 "Interdire le dialogue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole réparatrice ou symbolique."
+              "question": "L'excuse publique vise à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "question": "Insulte et injure :",
+              "correctAnswers": [0],
+              "explanation": "Pouvoir social et légal de certains mots.",
+              "id": "q5",
               "options": [
                 "Paroles qui blessent et peuvent avoir effets juridiques",
                 "Ne concernent pas le langage",
                 "Sont toujours performatives",
                 "Sont des théorèmes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pouvoir social et légal de certains mots."
+              "question": "Insulte et injure :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "question": "Baptême ou nomination officielle :",
+              "correctAnswers": [0],
+              "explanation": "Rituels où la parole fonde une réalité.",
+              "id": "q6",
               "options": [
                 "Crée un statut par l'énonciation",
                 "Est pure description",
                 "Est silence",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rituels où la parole fonde une réalité."
+              "question": "Baptême ou nomination officielle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "question": "Le vœu :",
+              "correctAnswers": [0],
+              "explanation": "Promesse performative ou morale.",
+              "id": "q7",
               "options": [
                 "Parole engagement du locuteur",
                 "Fait météo",
                 "Est recette",
                 "Est théorème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Promesse performative ou morale."
+              "question": "Le vœu :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "question": "Ordre militaire « Feu ! » :",
+              "correctAnswers": [0],
+              "explanation": "Contexte institutionnel du performatif.",
+              "id": "q8",
               "options": [
                 "Déclenche l'action par l'énoncé",
                 "Décrit un souvenir",
                 "Est poème",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contexte institutionnel du performatif."
+              "question": "Ordre militaire « Feu ! » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "question": "Félicitations au nom d'une institution :",
+              "correctAnswers": [0],
+              "explanation": "Discours de remise de prix, etc.",
+              "id": "q9",
               "options": [
                 "Parole rituelle de reconnaissance",
                 "Silence",
                 "Carte",
                 "Code"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discours de remise de prix, etc."
+              "question": "Félicitations au nom d'une institution :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "question": "En HLP, le performatif montre :",
+              "correctAnswers": [0],
+              "explanation": "Lien entre langage, action et pouvoir.",
+              "id": "q10",
               "options": [
                 "Que la parole n'est pas seulement descriptive",
                 "Que parler est inutile",
                 "Que seul l'écrit compte",
                 "Que la voix n'existe pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien entre langage, action et pouvoir."
+              "question": "En HLP, le performatif montre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parole performative"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse — art de la parole",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "question": "L'« art de la parole » regroupe notamment :",
+              "correctAnswers": [0, 1],
+              "explanation": "HLP croise genres oraux et techniques de persuasion.",
+              "id": "q1",
               "options": [
                 "Rhétorique et poésie dite",
                 "Théâtre et argumentation",
                 "Calcul matriciel seul",
                 "Topographie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "HLP croise genres oraux et techniques de persuasion."
+              "question": "L'« art de la parole » regroupe notamment :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "question": "Parler « avec art » suppose :",
+              "correctAnswers": [0],
+              "explanation": "Art = savoir-faire + finalité communicative.",
+              "id": "q2",
               "options": [
                 "Maîtrise technique et sens du public",
                 "Hasard total",
                 "Absence de forme",
                 "Rejet de tout texte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art = savoir-faire + finalité communicative."
+              "question": "Parler « avec art » suppose :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "question": "La parole littéraire peut :",
+              "correctAnswers": [0],
+              "explanation": "Fiction et poésie agissent sur le monde intérieur.",
+              "id": "q3",
               "options": [
                 "Transformer le réel par l'imaginaire",
                 "Être dépourvue de voix",
                 "Ignorer la langue",
                 "Être hors sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fiction et poésie agissent sur le monde intérieur."
+              "question": "La parole littéraire peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "question": "Entre écrit et oral, aujourd'hui :",
+              "correctAnswers": [0],
+              "explanation": "Continuum des formes de parole.",
+              "id": "q4",
               "options": [
                 "Les frontières se croisent (podcast, vidéo)",
                 "L'oral a disparu",
                 "L'écrit n'existe plus",
                 "Aucun medium"
               ],
-              "correctAnswers": [0],
-              "explanation": "Continuum des formes de parole."
+              "question": "Entre écrit et oral, aujourd'hui :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "question": "Écouter un discours, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Réception active du pouvoir de la parole.",
+              "id": "q5",
               "options": [
                 "Interpréter voix, mots et contexte",
                 "Subir sans sens",
                 "Lire une carte",
                 "Calculer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réception active du pouvoir de la parole."
+              "question": "Écouter un discours, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "question": "La formation à l'oral en classe vise :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu du programme de première HLP.",
+              "id": "q6",
               "options": [
                 "Citoyenneté et expression",
                 "Suppression du débat",
                 "Silence permanent",
                 "Uniquement l'examen écrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu du programme de première HLP."
+              "question": "La formation à l'oral en classe vise :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "question": "Un bon orateur combine :",
+              "correctAnswers": [0],
+              "explanation": "Synthèse logos, ethos, pathos.",
+              "id": "q7",
               "options": [
                 "Clarté, structure et conviction",
                 "Confusion et bruit",
                 "Absence de thèse",
                 "Mots vides seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Synthèse logos, ethos, pathos."
+              "question": "Un bon orateur combine :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "question": "La critique d'un discours examine :",
+              "correctAnswers": [0],
+              "explanation": "Analyse littéraire et rhétorique.",
+              "id": "q8",
               "options": [
                 "Forme, fond et situation",
                 "Seulement l'orthographe",
                 "Uniquement la longueur",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse littéraire et rhétorique."
+              "question": "La critique d'un discours examine :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "question": "L'art de la parole en démocratie :",
+              "correctAnswers": [0],
+              "explanation": "Parole publique = pilier politique.",
+              "id": "q9",
               "options": [
                 "Permet délibération et contradiction",
                 "Interdit le débat",
                 "Remplace les droits",
                 "Supprime l'écoute"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole publique = pilier politique."
+              "question": "L'art de la parole en démocratie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "question": "Objectif de l'unité u1 :",
+              "correctAnswers": [0],
+              "explanation": "Prépare à l'unité sur l'autorité de la parole.",
+              "id": "q10",
               "options": [
                 "Comprendre comment la parole se fait art",
                 "Nier l'oral",
                 "Étudier seulement les chiffres",
                 "Oublier le corps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prépare à l'unité sur l'autorité de la parole."
+              "question": "Objectif de l'unité u1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse — art de la parole"
         }
-      ]
+      ],
+      "title": "L'art de la parole"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Autorité de la parole",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Parole et pouvoir politique",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "Quels discours revendiquent une autorité politique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Institution et campagne s'adressent au peuple souverain ; les notices ne sont pas parole politique.",
+              "id": "q1",
               "options": [
                 "Discours du chef de l'État",
                 "Programme électoral",
                 "Notice de montage meuble",
                 "Recette de cuisine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Institution et campagne s'adressent au peuple souverain ; les notices ne sont pas parole politique."
+              "question": "Quels discours revendiquent une autorité politique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "La parole souveraine, chez Rousseau, suppose :",
+              "correctAnswers": [0],
+              "explanation": "Légitimité liée à l'expression collective.",
+              "id": "q2",
               "options": [
                 "Volonté générale exprimée",
                 "Silence du peuple",
                 "Dictée étrangère",
                 "Absence de loi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Légitimité liée à l'expression collective."
+              "question": "La parole souveraine, chez Rousseau, suppose :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Un décret promulgué :",
+              "correctAnswers": [0],
+              "explanation": "Texte normatif issu du pouvoir exécutif.",
+              "id": "q3",
               "options": [
                 "Fait autorité juridique par la parole officielle",
                 "Est un poème",
                 "Est tweet privé",
                 "Est blague"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte normatif issu du pouvoir exécutif."
+              "question": "Un décret promulgué :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "La propagande :",
+              "correctAnswers": [0],
+              "explanation": "Usage partisan ou idéologique du langage.",
+              "id": "q4",
               "options": [
                 "Oriente les opinions par la parole répétée",
                 "Est neutre toujours",
                 "Est science",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usage partisan ou idéologique du langage."
+              "question": "La propagande :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Discours de la victoire électorale :",
+              "correctAnswers": [0],
+              "explanation": "Parole qui scelle un résultat démocratique.",
+              "id": "q5",
               "options": [
                 "Consacre une légitimité contestable mais reconnue",
                 "Efface les votes",
                 "Est secret",
                 "Est muet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole qui scelle un résultat démocratique."
+              "question": "Discours de la victoire électorale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Parole du tribun :",
+              "correctAnswers": [0],
+              "explanation": "Figure historique de l'éloquence populaire.",
+              "id": "q6",
               "options": [
                 "S'adresse directement au peuple",
                 "Ignore le public",
                 "Est comptabilité",
                 "Est théorème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure historique de l'éloquence populaire."
+              "question": "Parole du tribun :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "Censure limite :",
+              "correctAnswers": [0],
+              "explanation": "Pouvoir politique sur ce qui peut être dit.",
+              "id": "q7",
               "options": [
                 "La parole publique",
                 "La gravité",
                 "La lumière",
                 "Le silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pouvoir politique sur ce qui peut être dit."
+              "question": "Censure limite :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Liberté d'expression protège :",
+              "correctAnswers": [0],
+              "explanation": "Équilibre démocratique avec diffamation, etc.",
+              "id": "q8",
               "options": [
                 "Droit de parler dans des limites légales",
                 "Toute injure sans recours",
                 "Silence obligatoire",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Équilibre démocratique avec diffamation, etc."
+              "question": "Liberté d'expression protège :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "Un discours à l'ONU :",
+              "correctAnswers": [0],
+              "explanation": "Scène internationale de l'autorité symbolique.",
+              "id": "q9",
               "options": [
                 "Parole diplomatique à portée mondiale",
                 "Roman",
                 "Recette",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Scène internationale de l'autorité symbolique."
+              "question": "Un discours à l'ONU :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Autorité politique de la parole repose aussi sur :",
+              "correctAnswers": [0],
+              "explanation": "Charisme + fonction + contexte.",
+              "id": "q10",
               "options": [
                 "Institution et crédibilité perçue",
                 "Hasard",
                 "Couleur des murs",
                 "Numéro de série"
               ],
-              "correctAnswers": [0],
-              "explanation": "Charisme + fonction + contexte."
+              "question": "Autorité politique de la parole repose aussi sur :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parole et pouvoir politique"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Parole religieuse et sacrée",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Quels textes revendiquent une autorité sacrée ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Écritures fondatrices ; les documents profanes n'ont pas ce statut.",
+              "id": "q1",
               "options": [
                 "Évangiles pour les chrétiens",
                 "Coran pour les musulmans",
                 "Mode d'emploi téléphone",
                 "Ticket de caisse"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Écritures fondatrices ; les documents profanes n'ont pas ce statut."
+              "question": "Quels textes revendiquent une autorité sacrée ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "Le sermon :",
+              "correctAnswers": [0],
+              "explanation": "Prêche = autorité intermédiaire du clerc.",
+              "id": "q2",
               "options": [
                 "Parole interprétant la tradition",
                 "Est comptabilité",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prêche = autorité intermédiaire du clerc."
+              "question": "Le sermon :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Parole prophétique :",
+              "correctAnswers": [0],
+              "explanation": "Modèle biblique de l'énonciation inspirée.",
+              "id": "q3",
               "options": [
                 "Annonce une vérité reçue ou révélée",
                 "Décrit une recette",
                 "Est théorème",
                 "Est blague"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle biblique de l'énonciation inspirée."
+              "question": "Parole prophétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "Excommunication :",
+              "correctAnswers": [0],
+              "explanation": "Acte performatif religieux.",
+              "id": "q4",
               "options": [
                 "Parole institutionnelle d'exclusion",
                 "Compliment",
                 "Poème lyrique",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acte performatif religieux."
+              "question": "Excommunication :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "L'homélie commente :",
+              "correctAnswers": [0],
+              "explanation": "Autorité interprétative dans le culte.",
+              "id": "q5",
               "options": [
                 "Lecture sacrée pour la communauté",
                 "Statistiques",
                 "Carte",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité interprétative dans le culte."
+              "question": "L'homélie commente :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Serment sur la Bible :",
+              "correctAnswers": [0],
+              "explanation": "Parole juridique appuyée sur autorité religieuse.",
+              "id": "q6",
               "options": [
                 "Renforce crédibilité par symbole sacré",
                 "Est vide de sens",
                 "Est interdit partout",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole juridique appuyée sur autorité religieuse."
+              "question": "Serment sur la Bible :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Blasphème, juridiquement selon époques :",
+              "correctAnswers": [0],
+              "explanation": "Montre le poids social du sacré.",
+              "id": "q7",
               "options": [
                 "Atteinte à la parole sacrée protégée",
                 "Encouragement officiel",
                 "Recette",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montre le poids social du sacré."
+              "question": "Blasphème, juridiquement selon époques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "La laïcité en France encadre :",
+              "correctAnswers": [0],
+              "explanation": "Règles sur signes, écoles, discours.",
+              "id": "q8",
               "options": [
                 "Place de la religion dans l'espace public",
                 "Couleur du ciel",
                 "Recettes",
                 "Sports"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règles sur signes, écoles, discours."
+              "question": "La laïcité en France encadre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "Mystique poétique (ex. Rumi) :",
+              "correctAnswers": [0],
+              "explanation": "Littérature et autorité spirituelle.",
+              "id": "q9",
               "options": [
                 "Parole d'union au divin",
                 "Mode d'emploi",
                 "Carte",
                 "Silence total"
               ],
-              "correctAnswers": [0],
-              "explanation": "Littérature et autorité spirituelle."
+              "question": "Mystique poétique (ex. Rumi) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "Autorité sacrée diffère du discours scientifique car :",
+              "correctAnswers": [0],
+              "explanation": "Sources de légitimité distinctes en HLP.",
+              "id": "q10",
               "options": [
                 "Elle s'appuie sur révélation ou tradition",
                 "Elle est toujours expérimentale",
                 "Elle refuse tout texte",
                 "Elle est muette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sources de légitimité distinctes en HLP."
+              "question": "Autorité sacrée diffère du discours scientifique car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parole religieuse et sacrée"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Parole juridique",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Quels énoncés portent autorité juridique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Jurisprudence et norme législative s'imposent ; le reste non.",
+              "id": "q1",
               "options": [
                 "Arrêt de la Cour de cassation",
                 "Loi promulguée",
                 "Commentaire sportif",
                 "Blague privée"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Jurisprudence et norme législative s'imposent ; le reste non."
+              "question": "Quels énoncés portent autorité juridique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "La loi s'impose par :",
+              "correctAnswers": [0],
+              "explanation": "Parole écrite institutionnalisée.",
+              "id": "q2",
               "options": [
                 "Force normative du texte",
                 "Goût personnel",
                 "Hasard",
                 "Poésie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole écrite institutionnalisée."
+              "question": "La loi s'impose par :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Réquisitoire du procureur :",
+              "correctAnswers": [0],
+              "explanation": "Voix de l'institution judiciaire.",
+              "id": "q3",
               "options": [
                 "Parole d'accusation officielle",
                 "Roman",
                 "Recette",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voix de l'institution judiciaire."
+              "question": "Réquisitoire du procureur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "Plaidoirie de la défense :",
+              "correctAnswers": [0],
+              "explanation": "Autorité persuasive dans le procès.",
+              "id": "q4",
               "options": [
                 "Contredit l'accusation par arguments",
                 "Est silence",
                 "Est carte",
                 "Est météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité persuasive dans le procès."
+              "question": "Plaidoirie de la défense :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Principe « nullum crimen sine lege » :",
+              "correctAnswers": [0],
+              "explanation": "Autorité de la parole législative claire.",
+              "id": "q5",
               "options": [
                 "Pas de crime sans texte de loi",
                 "Tout est crime",
                 "Loi est poème",
                 "Silence règne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité de la parole législative claire."
+              "question": "Principe « nullum crimen sine lege » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Constitution :",
+              "correctAnswers": [0],
+              "explanation": "Fondement du droit positif.",
+              "id": "q6",
               "options": ["Norme supérieure", "Tweet", "Recette", "Carte"],
-              "correctAnswers": [0],
-              "explanation": "Fondement du droit positif."
+              "question": "Constitution :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Serment du témoin :",
+              "correctAnswers": [0],
+              "explanation": "Performatif juridique.",
+              "id": "q7",
               "options": [
                 "Engage la parole sous peine de faux",
                 "Est option décorative",
                 "Est blague",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Performatif juridique."
+              "question": "Serment du témoin :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "Motivation d'un jugement :",
+              "correctAnswers": [0],
+              "explanation": "Transparence de l'autorité judiciaire.",
+              "id": "q8",
               "options": [
                 "Justifie par écrit la décision",
                 "Est muette",
                 "Est poème seul",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transparence de l'autorité judiciaire."
+              "question": "Motivation d'un jugement :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Contrat signé :",
+              "correctAnswers": [0],
+              "explanation": "Autorité privée consentie.",
+              "id": "q9",
               "options": [
                 "Parole-écrit engageant les parties",
                 "Est sans effet",
                 "Est carte",
                 "Est météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité privée consentie."
+              "question": "Contrat signé :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Interprétation des juges :",
+              "correctAnswers": [0],
+              "explanation": "Herméneutique juridique.",
+              "id": "q10",
               "options": [
                 "Donne sens aux textes ambigus",
                 "Efface la loi",
                 "Est toujours arbitraire sans règle",
                 "Est interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Herméneutique juridique."
+              "question": "Interprétation des juges :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parole juridique"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Médias et autorité",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "Quels médias confèrent une visibilité qui peut faire autorité ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Diffusion large et enquête légitiment une parole publique.",
+              "id": "q1",
               "options": [
                 "Journal télévisé",
                 "Presse d'investigation",
                 "Carnet de notes privé",
                 "Brouillon non publié"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Diffusion large et enquête légitiment une parole publique."
+              "question": "Quels médias confèrent une visibilité qui peut faire autorité ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "Une « une » de journal :",
+              "correctAnswers": [0],
+              "explanation": "Parole visuelle et titrage.",
+              "id": "q2",
               "options": [
                 "Oriente l'attention collective",
                 "Est secrète",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole visuelle et titrage."
+              "question": "Une « une » de journal :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Le « 20 heures » historique :",
+              "correctAnswers": [0],
+              "explanation": "Institution médiatique de référence.",
+              "id": "q3",
               "options": [
                 "Rituel d'information nationale",
                 "Roman",
                 "Recette",
                 "Théorème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Institution médiatique de référence."
+              "question": "Le « 20 heures » historique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Une fake news :",
+              "correctAnswers": [0],
+              "explanation": "Crise de crédibilité médiatique.",
+              "id": "q4",
               "options": [
                 "Parole fausse mimant l'autorité",
                 "Vérité garantie",
                 "Silence",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Crise de crédibilité médiatique."
+              "question": "Une fake news :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Fact-checking vise à :",
+              "correctAnswers": [0],
+              "explanation": "Contre-pouvoir sur l'autorité médiatique.",
+              "id": "q5",
               "options": [
                 "Tester la véracité des discours publics",
                 "Supprimer tout débat",
                 "Interdire la parole",
                 "Publier sans source"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contre-pouvoir sur l'autorité médiatique."
+              "question": "Fact-checking vise à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Une tribune de presse :",
+              "correctAnswers": [0],
+              "explanation": "Autorité argumentative, pas juridique.",
+              "id": "q6",
               "options": [
                 "Parole d'opinion signée",
                 "Jugement binding",
                 "Loi",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité argumentative, pas juridique."
+              "question": "Une tribune de presse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Une source anonyme :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu déontologique du journalisme.",
+              "id": "q7",
               "options": [
                 "Fragilise la crédibilité du récit",
                 "Garantit toujours vérité",
                 "Est loi",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu déontologique du journalisme."
+              "question": "Une source anonyme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "Une interview du président :",
+              "correctAnswers": [0],
+              "explanation": "Format où s'affrontent pouvoirs de parole.",
+              "id": "q8",
               "options": [
                 "Croise autorité politique et média",
                 "Est poème",
                 "Est recette",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Format où s'affrontent pouvoirs de parole."
+              "question": "Une interview du président :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Réseaux sociaires :",
+              "correctAnswers": [0],
+              "explanation": "Nouvelle écologie de la crédibilité.",
+              "id": "q9",
               "options": [
                 "Démocratisent et brouillent les voix d'autorité",
                 "Suppriment toute parole",
                 "Sont loi",
                 "Sont muets"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nouvelle écologie de la crédibilité."
+              "question": "Réseaux sociaires :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Pluralisme médiatique :",
+              "correctAnswers": [0],
+              "explanation": "Principe démocratique.",
+              "id": "q10",
               "options": [
                 "Évite monopole de la parole officielle",
                 "Interdit toute voix",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe démocratique."
+              "question": "Pluralisme médiatique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Médias et autorité"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Parole scientifique",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Quels critères fondent l'autorité scientifique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Méthode et validation collective ; rumeur n'a pas autorité scientifique.",
+              "id": "q1",
               "options": [
                 "Reproductibilité",
                 "Revue par les pairs",
                 "Opinion sans preuve",
                 "Rumeur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Méthode et validation collective ; rumeur n'a pas autorité scientifique."
+              "question": "Quels critères fondent l'autorité scientifique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Un article peer-reviewed :",
+              "correctAnswers": [0],
+              "explanation": "Autorité provisoire et contestable.",
+              "id": "q2",
               "options": [
                 "A été évalué par des experts",
                 "Est toujours vrai sans discussion",
                 "Est poème",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité provisoire et contestable."
+              "question": "Un article peer-reviewed :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "Parole d'un Nobel en science :",
+              "correctAnswers": [0],
+              "explanation": "Autorité symbolique, pas dogme.",
+              "id": "q3",
               "options": [
                 "Pèse par expertise reconnue",
                 "Est infallible",
                 "Est loi politique",
                 "Est blague"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité symbolique, pas dogme."
+              "question": "Parole d'un Nobel en science :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Consensus IPCC sur le climat :",
+              "correctAnswers": [0],
+              "explanation": "Parole institutionnelle de la recherche.",
+              "id": "q4",
               "options": [
                 "Synthèse scientifique collective",
                 "Tweet isolé",
                 "Recette",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole institutionnelle de la recherche."
+              "question": "Consensus IPCC sur le climat :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "Pseudoscience :",
+              "correctAnswers": [0],
+              "explanation": "Discours qui usurpe la crédibilité.",
+              "id": "q5",
               "options": [
                 "Mimique autorité sans méthode",
                 "Est science validée",
                 "Est silence",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discours qui usurpe la crédibilité."
+              "question": "Pseudoscience :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "Conférence de presse médicale :",
+              "correctAnswers": [0],
+              "explanation": "Médiation de l'autorité experte.",
+              "id": "q6",
               "options": [
                 "Traduit recherche pour le public",
                 "Remplace les essais",
                 "Est poème",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Médiation de l'autorité experte."
+              "question": "Conférence de presse médicale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Citation d'une étude :",
+              "correctAnswers": [0],
+              "explanation": "Éthique de la parole argumentée.",
+              "id": "q7",
               "options": [
                 "Doit permettre de retrouver la source",
                 "Peut être inventée",
                 "Est interdite",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éthique de la parole argumentée."
+              "question": "Citation d'une étude :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "Popper insiste sur :",
+              "correctAnswers": [0],
+              "explanation": "Autorité scientifique contestable.",
+              "id": "q8",
               "options": [
                 "Falsifiabilité des théories",
                 "Intouchabilité des idées",
                 "Silence",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité scientifique contestable."
+              "question": "Popper insiste sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Discours anti-vaccinal sans preuve :",
+              "correctAnswers": [0],
+              "explanation": "Conflit de paroles dans l'espace public.",
+              "id": "q9",
               "options": [
                 "Affaiblit l'autorité médicale légitime",
                 "Renforce toujours la science",
                 "Est loi",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conflit de paroles dans l'espace public."
+              "question": "Discours anti-vaccinal sans preuve :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "En HLP, croiser science et littérature :",
+              "correctAnswers": [0],
+              "explanation": "Autorité épistémique vs rhétorique.",
+              "id": "q10",
               "options": [
                 "Interroge qui a droit de dire le vrai",
                 "Nie toute vérité",
                 "Supprime la parole",
                 "Est interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité épistémique vs rhétorique."
+              "question": "En HLP, croiser science et littérature :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parole scientifique"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Manipulation et résistance",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "Quels procédés affaiblissent le débat honnête ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Chambre d'écho et caricature de l'adversaire manipulent ; l'écoute critique résiste.",
+              "id": "q1",
               "options": [
                 "Écho chamber",
                 "Straw man",
                 "Citation exacte",
                 "Lecture attentive"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Chambre d'écho et caricature de l'adversaire manipulent ; l'écoute critique résiste."
+              "question": "Quels procédés affaiblissent le débat honnête ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "Le straw man consiste à :",
+              "correctAnswers": [0],
+              "explanation": "Parole qui frappe un faux adversaire.",
+              "id": "q2",
               "options": [
                 "Déformer la thèse adverse",
                 "Renforcer l'adversaire",
                 "Citer exactement",
                 "Se taire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole qui frappe un faux adversaire."
+              "question": "Le straw man consiste à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "Une énième répétition d'un slogan :",
+              "correctAnswers": [0],
+              "explanation": "Technique de persuasion de masse.",
+              "id": "q3",
               "options": [
                 "Cherche ancrage mémoriel",
                 "Prouve logiquement",
                 "Est silence",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Technique de persuasion de masse."
+              "question": "Une énième répétition d'un slogan :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "Le whistleblower :",
+              "correctAnswers": [0],
+              "explanation": "Autorité morale contre institution.",
+              "id": "q4",
               "options": [
                 "Parole qui dénonce malgré le risque",
                 "Renforce toujours le pouvoir",
                 "Est muet",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité morale contre institution."
+              "question": "Le whistleblower :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Langue de bois :",
+              "correctAnswers": [0],
+              "explanation": "Affaiblissement de la parole transparente.",
+              "id": "q5",
               "options": [
                 "Masque la réalité par des mots vagues",
                 "Clarifie toujours",
                 "Est poésie pure",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Affaiblissement de la parole transparente."
+              "question": "Langue de bois :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Éducation aux médias vise à :",
+              "correctAnswers": [0],
+              "explanation": "Contre-pouvoir citoyen.",
+              "id": "q6",
               "options": [
                 "Armer face aux discours trompeurs",
                 "Supprimer internet",
                 "Interdire débat",
                 "Croire tout"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contre-pouvoir citoyen."
+              "question": "Éducation aux médias vise à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "Orwell et la novlangue :",
+              "correctAnswers": [0],
+              "explanation": "Contrôle du langage = contrôle de la pensée.",
+              "id": "q7",
               "options": [
                 "Montre politique du vocabulaire",
                 "Est recette",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrôle du langage = contrôle de la pensée."
+              "question": "Orwell et la novlangue :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Doxa désigne :",
+              "correctAnswers": [0],
+              "explanation": "Autorité sociale implicite.",
+              "id": "q8",
               "options": [
                 "Opinion reçue non examinée",
                 "Vérité scientifique",
                 "Loi écrite",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité sociale implicite."
+              "question": "Doxa désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "Contre-discours :",
+              "correctAnswers": [0],
+              "explanation": "Stratégie de résistance symbolique.",
+              "id": "q9",
               "options": [
                 "Répond à une parole dominante",
                 "Est silence",
                 "Est carte",
                 "Est recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stratégie de résistance symbolique."
+              "question": "Contre-discours :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "Esprit critique en HLP :",
+              "correctAnswers": [0],
+              "explanation": "Compétence face au pouvoir des mots.",
+              "id": "q10",
               "options": [
                 "Distingue persuasion et démonstration",
                 "Croit tout discours",
                 "Refuse la parole",
                 "Est interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétence face au pouvoir des mots."
+              "question": "Esprit critique en HLP :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Manipulation et résistance"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Voix marginalisées",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "Quels combats visent à élargir qui peut parler ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Émancipation et mémoire ; interdit et silence sont l'inverse.",
+              "id": "q1",
               "options": [
                 "Droit des femmes à s'exprimer en public",
                 "Témoignages postcoloniaux",
                 "Interdiction de toute parole",
                 "Silence imposé"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Émancipation et mémoire ; interdit et silence sont l'inverse."
+              "question": "Quels combats visent à élargir qui peut parler ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Olympe de Gouges :",
+              "correctAnswers": [0],
+              "explanation": "Déclaration des droits de la femme (1791).",
+              "id": "q2",
               "options": [
                 "Revendique parole politique des femmes",
                 "Est muette",
                 "Est carte",
                 "Est recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Déclaration des droits de la femme (1791)."
+              "question": "Olympe de Gouges :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "Parole du témoin survivant :",
+              "correctAnswers": [0],
+              "explanation": "Shoah, genocides : dire pour transmettre.",
+              "id": "q3",
               "options": [
                 "Donne autorité au vécu",
                 "Est fiction obligée",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Shoah, genocides : dire pour transmettre."
+              "question": "Parole du témoin survivant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Censure coloniale des langues :",
+              "correctAnswers": [0],
+              "explanation": "Politique linguistique = pouvoir.",
+              "id": "q4",
               "options": [
                 "A limité autorité des paroles locales",
                 "A tout libéré",
                 "Est poème",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique linguistique = pouvoir."
+              "question": "Censure coloniale des langues :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Manifeste féministe :",
+              "correctAnswers": [0],
+              "explanation": "Genre engagé contestant l'ordre établi.",
+              "id": "q5",
               "options": [
                 "Affirme une voix collective",
                 "Est code pénal",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre engagé contestant l'ordre établi."
+              "question": "Manifeste féministe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Parole ouvrière au XIXe :",
+              "correctAnswers": [0],
+              "explanation": "Discours syndical et social.",
+              "id": "q6",
               "options": [
                 "Revendique dignité et droits",
                 "Est interdite partout",
                 "Est carte",
                 "Est météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discours syndical et social."
+              "question": "Parole ouvrière au XIXe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "Appropriation culturelle de voix :",
+              "correctAnswers": [0],
+              "explanation": "Débat éthique contemporain.",
+              "id": "q7",
               "options": [
                 "Pose question de légitimité à parler",
                 "Est toujours louable",
                 "Est silence",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat éthique contemporain."
+              "question": "Appropriation culturelle de voix :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Langue des signes :",
+              "correctAnswers": [0],
+              "explanation": "Autorité communicative des sourds.",
+              "id": "q8",
               "options": [
                 "Parole visuelle reconnue",
                 "N'est pas langage",
                 "Est carte",
                 "Est recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité communicative des sourds."
+              "question": "Langue des signes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "Parole des enfants en justice :",
+              "correctAnswers": [0],
+              "explanation": "Évolution du droit à être écouté.",
+              "id": "q9",
               "options": [
                 "Peut être entendue selon procédures",
                 "Est toujours ignorée",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évolution du droit à être écouté."
+              "question": "Parole des enfants en justice :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "Démocratiser l'autorité de la parole :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu civique du chapitre.",
+              "id": "q10",
               "options": [
                 "Élargir accès au micro et à l'écrit",
                 "Réserver la voix à un seul",
                 "Supprimer débat",
                 "Interdire écrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu civique du chapitre."
+              "question": "Démocratiser l'autorité de la parole :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Voix marginalisées"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Crédibilité et confiance",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Quels facteurs renforcent la crédibilité d'un locuteur ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Ethos repose sur cohérence et expertise ; contradictions et plagiat l'affaiblissent.",
+              "id": "q1",
               "options": [
                 "Cohérence entre paroles et actes",
                 "Compétence reconnue",
                 "Contradiction flagrante",
                 "Plagiat"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ethos repose sur cohérence et expertise ; contradictions et plagiat l'affaiblissent."
+              "question": "Quels facteurs renforcent la crédibilité d'un locuteur ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Charisme :",
+              "correctAnswers": [0],
+              "explanation": "Dimension non rationnelle de l'autorité.",
+              "id": "q2",
               "options": [
                 "Attrait personnel renforçant l'écoute",
                 "Preuve logique",
                 "Loi écrite",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension non rationnelle de l'autorité."
+              "question": "Charisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "Confiance brisée par mensonge :",
+              "correctAnswers": [0],
+              "explanation": "Capital credibility perdu.",
+              "id": "q3",
               "options": [
                 "Affaiblit parole future du locuteur",
                 "Renforce toujours autorité",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Capital credibility perdu."
+              "question": "Confiance brisée par mensonge :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Transparence des sources :",
+              "correctAnswers": [0],
+              "explanation": "Condition du débat éclairé.",
+              "id": "q4",
               "options": [
                 "Permet de vérifier le discours",
                 "Est inutile",
                 "Est interdite",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Condition du débat éclairé."
+              "question": "Transparence des sources :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Expertise académique :",
+              "correctAnswers": [0],
+              "explanation": "Légitimité relative et spécialisée.",
+              "id": "q5",
               "options": [
                 "Confère autorité disciplinaire",
                 "Garantit vérité absolue",
                 "Est blague",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Légitimité relative et spécialisée."
+              "question": "Expertise académique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Populisme peut :",
+              "correctAnswers": [0],
+              "explanation": "Autre modèle d'autorité de la parole.",
+              "id": "q6",
               "options": [
                 "Court-circuiter expertise en nom du peuple",
                 "Renforcer toujours science",
                 "Est silence",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autre modèle d'autorité de la parole."
+              "question": "Populisme peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Témoignage under oath :",
+              "correctAnswers": [0],
+              "explanation": "Sanction si faux.",
+              "id": "q7",
               "options": [
                 "Engage crédibilité juridique",
                 "Est poème",
                 "Est carte",
                 "Est blague"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sanction si faux."
+              "question": "Témoignage under oath :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Réputation en ligne (avis) :",
+              "correctAnswers": [0],
+              "explanation": "Nouvelles formes d'ethos.",
+              "id": "q8",
               "options": [
                 "Influence confiance commerciale",
                 "Est loi",
                 "Est silence",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nouvelles formes d'ethos."
+              "question": "Réputation en ligne (avis) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "Écoute active :",
+              "correctAnswers": [0],
+              "explanation": "Autorité dialogique, pas seulement verticale.",
+              "id": "q9",
               "options": [
                 "Condition de reconnaissance mutuelle",
                 "Refus de comprendre",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité dialogique, pas seulement verticale."
+              "question": "Écoute active :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Sans confiance, la parole publique :",
+              "correctAnswers": [0],
+              "explanation": "Lien social par les mots.",
+              "id": "q10",
               "options": [
                 "Perd efficacité démocratique",
                 "Devient automatiquement vraie",
                 "Disparaît toujours",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien social par les mots."
+              "question": "Sans confiance, la parole publique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Crédibilité et confiance"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Parole numérique",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "Quels phénomènes numériques transforment l'autorité ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Vitesse et tri automatisé modifient qui est entendu.",
+              "id": "q1",
               "options": [
                 "Viralité d'un tweet",
                 "Algorithmes de recommandation",
                 "Parchemin isolé non lu",
                 "Pierre sans inscription"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Vitesse et tri automatisé modifient qui est entendu."
+              "question": "Quels phénomènes numériques transforment l'autorité ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "Un compte vérifié :",
+              "correctAnswers": [0],
+              "explanation": "Badge de visibilité, pas garantie épistémique.",
+              "id": "q2",
               "options": [
                 "Signal de notoriété sur plateforme",
                 "Preuve de vérité absolue",
                 "Est loi",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Badge de visibilité, pas garantie épistémique."
+              "question": "Un compte vérifié :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Deepfake audio :",
+              "correctAnswers": [0],
+              "explanation": "Crise de l'authenticité vocale.",
+              "id": "q3",
               "options": [
                 "Peut usurper la voix d'autorité",
                 "Renforce toujours confiance",
                 "Est interdit d'étudier",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Crise de l'authenticité vocale."
+              "question": "Deepfake audio :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "Modération de contenu :",
+              "correctAnswers": [0],
+              "explanation": "Pouvoir des plateformes privées.",
+              "id": "q4",
               "options": [
                 "Arbitre parole licite ou non",
                 "Est toujours absente",
                 "Est poème",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pouvoir des plateformes privées."
+              "question": "Modération de contenu :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "Podcast éducatif :",
+              "correctAnswers": [0],
+              "explanation": "Nouvelle chaîne d'autorité culturelle.",
+              "id": "q5",
               "options": [
                 "Diffuse parole d'expert à large échelle",
                 "Est silence",
                 "Est carte",
                 "Est recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nouvelle chaîne d'autorité culturelle."
+              "question": "Podcast éducatif :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Commentaire en ligne anonyme :",
+              "correctAnswers": [0],
+              "explanation": "Débat sur traceabilité et ethos.",
+              "id": "q6",
               "options": [
                 "Peut influencer sans responsabilité claire",
                 "Est toujours expert",
                 "Est loi",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat sur traceabilité et ethos."
+              "question": "Commentaire en ligne anonyme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "IA générative de texte :",
+              "correctAnswers": [0],
+              "explanation": "Question de légitimité de l'énonciateur.",
+              "id": "q7",
               "options": [
                 "Produit parole sans sujet responsable clair",
                 "Remplace tout débat",
                 "Est muette",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question de légitimité de l'énonciateur."
+              "question": "IA générative de texte :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Hashtag mobilisateur :",
+              "correctAnswers": [0],
+              "explanation": "Forme brève de revendication.",
+              "id": "q8",
               "options": [
                 "Condense une parole collective",
                 "Est jugement",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme brève de revendication."
+              "question": "Hashtag mobilisateur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Droit à l'oubli en ligne :",
+              "correctAnswers": [0],
+              "explanation": "Concilier mémoire numérique et vie privée.",
+              "id": "q9",
               "options": [
                 "Limite persistance de certaines paroles",
                 "Efface toute loi",
                 "Est recette",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concilier mémoire numérique et vie privée."
+              "question": "Droit à l'oubli en ligne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "En HLP, le numérique invite à :",
+              "correctAnswers": [0],
+              "explanation": "Prolongement du thème « pouvoirs de la parole ».",
+              "id": "q10",
               "options": [
                 "Repenser qui fait autorité et pourquoi",
                 "Ignorer la rhétorique",
                 "Supprimer l'oral",
                 "Nier la manipulation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prolongement du thème « pouvoirs de la parole »."
+              "question": "En HLP, le numérique invite à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parole numérique"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse — autorité de la parole",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "L'autorité de la parole peut provenir de :",
+              "correctAnswers": [0, 1],
+              "explanation": "Fonction sociale et compétence ; le hasard ne fonde pas l'autorité.",
+              "id": "q1",
               "options": [
                 "Institution",
                 "Expertise et expérience",
                 "Hasard pur",
                 "Absence de sens"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Fonction sociale et compétence ; le hasard ne fonde pas l'autorité."
+              "question": "L'autorité de la parole peut provenir de :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "Autorité ≠ persuasion car :",
+              "correctAnswers": [0],
+              "explanation": "Contrainte et conviction diffèrent.",
+              "id": "q2",
               "options": [
                 "On peut obéir sans être convaincu",
                 "Ce sont toujours synonymes",
                 "La persuasion est interdite",
                 "La loi n'existe pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrainte et conviction diffèrent."
+              "question": "Autorité ≠ persuasion car :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "Parole poétique peut :",
+              "correctAnswers": [0],
+              "explanation": "Ex. « Liberté guidant le peuple » : imaginaire politique.",
+              "id": "q3",
               "options": [
                 "Créer autorité symbolique sans loi",
                 "Remplacer tous tribunaux",
                 "Est muette",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. « Liberté guidant le peuple » : imaginaire politique."
+              "question": "Parole poétique peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Contester une autorité :",
+              "correctAnswers": [0],
+              "explanation": "Débat, satire, contre-discours.",
+              "id": "q4",
               "options": [
                 "Fait partie de la vie démocratique",
                 "Est toujours crime",
                 "Est interdit en HLP",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat, satire, contre-discours."
+              "question": "Contester une autorité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "L'unité u2 avec u1 montre :",
+              "correctAnswers": [0],
+              "explanation": "Fil du chapitre « Les pouvoirs de la parole ».",
+              "id": "q5",
               "options": [
                 "Art et pouvoir sont liés dans la parole",
                 "Parole est sans enjeu",
                 "Seul l'écrit compte",
                 "Le corps est absent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fil du chapitre « Les pouvoirs de la parole »."
+              "question": "L'unité u2 avec u1 montre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Une encyclique papale :",
+              "correctAnswers": [0],
+              "explanation": "Autorité spirituelle et morale.",
+              "id": "q6",
               "options": [
                 "Parole religieuse à portée normative",
                 "Tweet privé",
                 "Recette",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autorité spirituelle et morale."
+              "question": "Une encyclique papale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Discours de vérité (Foucault) :",
+              "correctAnswers": [0],
+              "explanation": "Perspective philosophique sur qui parle.",
+              "id": "q7",
               "options": [
                 "Lie savoir, pouvoir et énonciation",
                 "Est recette",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perspective philosophique sur qui parle."
+              "question": "Discours de vérité (Foucault) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Éthique du journaliste :",
+              "correctAnswers": [0],
+              "explanation": "Déontologie de la parole publique.",
+              "id": "q8",
               "options": [
                 "Vérité, prudence, indépendance",
                 "Mentir librement",
                 "Est carte",
                 "Est silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Déontologie de la parole publique."
+              "question": "Éthique du journaliste :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Reconnaître manipulation :",
+              "correctAnswers": [0],
+              "explanation": "Objectif terminal de première HLP.",
+              "id": "q9",
               "options": [
                 "Protège l'autonomie du citoyen",
                 "Est inutile",
                 "Est interdit",
                 "Est carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif terminal de première HLP."
+              "question": "Reconnaître manipulation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Les pouvoirs de la parole désignent :",
+              "correctAnswers": [0],
+              "explanation": "Synthèse du fichier curriculum 01.",
+              "id": "q10",
               "options": [
                 "Capacité de dire, persuader et faire agir",
                 "Uniquement grammaire",
                 "Silence",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Synthèse du fichier curriculum 01."
+              "question": "Les pouvoirs de la parole désignent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse — autorité de la parole"
         }
-      ]
+      ],
+      "title": "Autorité de la parole"
     }
-  ]
+  ],
+  "year": "1ere"
 }

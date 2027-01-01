@@ -1,5 +1,5 @@
 /**
- * Traduction en français des erreurs HTTP retournées par les endpoints mAI Code.
+ * Traduction en français des erreurs HTTP retournées par les endpoints mAICLI.
  */
 export interface MaiApiErrorInfo {
   readonly status: number

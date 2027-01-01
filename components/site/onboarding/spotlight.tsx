@@ -82,7 +82,7 @@ export function Spotlight({ selector }: { selector?: string }) {
       {/* highlight ring */}
       <motion.div
         animate={{ opacity: 1, scale: 1 }}
-        className="fixed z-[100] pointer-events-none rounded-2xl border-2 border-purple-500 shadow-[0_0_0_6px_rgba(168,85,247,0.18),0_8px_30px_rgba(0,0,0,0.2)]"
+        className="fixed z-[100] pointer-events-none rounded-2xl border-2 border-zinc-700 shadow-[0_0_0_6px_rgba(168,85,247,0.18),0_8px_30px_rgba(0,0,0,0.2)]"
         initial={{ opacity: 0, scale: 0.98 }}
         style={{ height: h, left: x, top: y, width: w }}
         transition={{ damping: 30, stiffness: 400, type: "spring" }}
@@ -90,7 +90,7 @@ export function Spotlight({ selector }: { selector?: string }) {
       {/* pulsating outer glow */}
       <motion.div
         animate={{ opacity: [0.18, 0.32, 0.18], scale: [1, 1.02, 1] }}
-        className="fixed z-[99] pointer-events-none rounded-2xl bg-purple-500/20 blur-[1px]"
+        className="fixed z-[99] pointer-events-none rounded-2xl bg-zinc-700/20 blur-[1px]"
         style={{ height: h + 4, left: x - 2, top: y - 2, width: w + 4 }}
         transition={{
           duration: 1.6,

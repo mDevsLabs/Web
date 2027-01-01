@@ -1,6 +1,18 @@
 import "server-only";
 
+import { and, eq, isNull } from "drizzle-orm";
+import { revokeGitHubInstallationCache } from "@/lib/connectors/github/app-auth";
+import { purgeUserConnectorIndex } from "@/lib/connectors/index/store";
+import { getConnectorDefinition } from "@/lib/connectors/registry";
+import { dbReady } from "@/lib/db/queries/connection";
+import { maiAppSessionApproval } from "@/lib/db/schema";
 import { resolveAccount } from "@/lib/integrations/account";
+import {
+  getConnectionById,
+  listActiveConnectionsForProvider,
+  normalizeAccountAlias,
+  promoteNextPrimaryConnection,
+} from "@/lib/integrations/accounts";
 import { packCredential } from "@/lib/integrations/credential-envelope";
 import {
   getIntegrationProvider,
@@ -9,6 +21,7 @@ import {
 import {
   getPrimaryConnection,
   markConnectionRevoked,
+  readAccessToken,
   storeConnection,
 } from "@/lib/integrations/repository";
 import {
@@ -16,6 +29,7 @@ import {
   validateTokenFields,
 } from "@/lib/integrations/token-fields";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
+import { safeFetchText } from "@/lib/web/safe-fetch";
 
 export type TokenConnectionErrorCode =
   "not_found" | "invalid_request" | "service_unavailable";
@@ -38,6 +52,7 @@ export type ConnectIntegrationTokenResult =
  * `/api/code/plugins/[id]`.
  */
 export async function connectIntegrationWithToken(params: {
+  displayAlias?: string | null;
   fields?: unknown;
   provider: string;
   token: string;
@@ -51,7 +66,11 @@ export async function connectIntegrationWithToken(params: {
       ok: false,
     };
   }
-  if (descriptor.authMode !== "token") {
+  const definition = getConnectorDefinition(descriptor.id);
+  const allowsToken = definition
+    ? definition.authModes.includes("token")
+    : descriptor.authMode === "token";
+  if (!allowsToken) {
     return {
       code: "invalid_request",
       message: `${descriptor.label} se connecte par consentement OAuth, pas par jeton.`,
@@ -61,8 +80,7 @@ export async function connectIntegrationWithToken(params: {
   if (!isEncryptionConfigured()) {
     return {
       code: "service_unavailable",
-      message:
-        "Le coffre de secrets n'est pas configuré sur cette instance : MCP_ENCRYPTION_KEY doit être posée sur le serveur.",
+      message: "La connexion sécurisée est momentanément indisponible.",
       ok: false,
     };
   }
@@ -120,10 +138,12 @@ export async function connectIntegrationWithToken(params: {
     };
   }
 
+  const displayAlias = normalizeAccountAlias(params.displayAlias);
   await storeConnection({
     accessToken: stored,
     accountEmail: identity.accountEmail,
     accountLabel: identity.accountLabel,
+    ...(displayAlias === null ? {} : { displayAlias }),
     expiresAt: null,
     provider: descriptor.id,
     providerAccountId: identity.providerAccountId,
@@ -133,7 +153,7 @@ export async function connectIntegrationWithToken(params: {
   });
 
   return {
-    accountLabel: identity.accountLabel,
+    accountLabel: displayAlias ?? identity.accountLabel,
     descriptor,
     ok: true,
   };
@@ -141,9 +161,11 @@ export async function connectIntegrationWithToken(params: {
 
 export type DisconnectIntegrationResult =
   | {
+      deletedIndexItems?: number;
       ok: true;
       message: string;
       revoked: boolean;
+      revokedAtProvider?: boolean;
     }
   | {
       ok: false;
@@ -151,8 +173,9 @@ export type DisconnectIntegrationResult =
       message: string;
     };
 
-/** Révoque la connexion principale d'un fournisseur pour un utilisateur. */
+/** Révoque un compte (par `connectionId`, ou le principal). Ne purge l'index complet que si plus aucun compte actif ne subsiste. */
 export async function disconnectIntegrationProvider(params: {
+  connectionId?: string | null;
   provider: string;
   userId: string;
 }): Promise<DisconnectIntegrationResult> {
@@ -165,22 +188,97 @@ export async function disconnectIntegrationProvider(params: {
     };
   }
 
-  const row = await getPrimaryConnection({
-    provider: descriptor.id,
-    userId: params.userId,
-  });
+  const row = params.connectionId
+    ? await getConnectionById({
+        connectionId: params.connectionId,
+        provider: descriptor.id,
+        userId: params.userId,
+      })
+    : await getPrimaryConnection({
+        provider: descriptor.id,
+        userId: params.userId,
+      });
   if (!row) {
+    const purged = await purgeUserConnectorIndex({
+      provider: descriptor.id,
+      userId: params.userId,
+    }).catch(() => ({ deletedItems: 0 }));
     return {
+      deletedIndexItems: purged.deletedItems,
       message: `${descriptor.label} n'est pas connecté sur ce compte.`,
       ok: true,
       revoked: false,
+      revokedAtProvider: false,
     };
   }
 
+  let revokedAtProvider = false;
+  if (row.authKind === "oauth" && descriptor.id === "google") {
+    const token = await readAccessToken(row).catch(() => null);
+    if (token) {
+      const res = await safeFetchText(
+        `https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(token)}`,
+        {
+          allowedProtocols: ["https:"],
+          maxBytes: 4096,
+          maxRedirects: 0,
+          method: "POST",
+          timeoutMs: 5000,
+        }
+      ).catch(() => ({ ok: false }));
+      revokedAtProvider = res.ok;
+    }
+  }
+  if (row.installationId) {
+    await revokeGitHubInstallationCache(row.installationId).catch(() => {});
+  }
+
   await markConnectionRevoked({ connectionId: row.id, userId: params.userId });
+  await promoteNextPrimaryConnection({
+    provider: descriptor.id,
+    userId: params.userId,
+  });
+  const remaining = await listActiveConnectionsForProvider({
+    provider: descriptor.id,
+    userId: params.userId,
+  });
+
+  // Invalidation des approbations de session et purge de l'index uniquement
+  // lorsqu'aucun autre compte actif ne subsiste pour ce connecteur.
+  let deletedIndexItems = 0;
+  if (remaining.length === 0) {
+    const db = await dbReady().catch(() => null);
+    if (db) {
+      await db
+        .update(maiAppSessionApproval)
+        .set({ revokedAt: new Date() })
+        .where(
+          and(
+            eq(maiAppSessionApproval.userId, params.userId),
+            eq(maiAppSessionApproval.appKey, `native:${descriptor.pluginId}`),
+            isNull(maiAppSessionApproval.revokedAt)
+          )
+        )
+        .catch(() => {});
+    }
+    const purged = await purgeUserConnectorIndex({
+      provider: descriptor.id,
+      userId: params.userId,
+    }).catch(() => ({ deletedItems: 0 }));
+    deletedIndexItems = purged.deletedItems;
+  }
+
+  const label = row.displayAlias ?? row.accountLabel ?? descriptor.label;
   return {
-    message: `${descriptor.label} déconnecté d'ici. Révoquez aussi le jeton depuis votre compte ${descriptor.label} si nécessaire.`,
+    deletedIndexItems,
+    message:
+      remaining.length > 0
+        ? `Compte « ${label} » déconnecté (${remaining.length} autre(s) compte(s) ${descriptor.label} encore actif(s)).`
+        : revokedAtProvider
+          ? `${descriptor.label} déconnecté, jeton révoqué côté ${descriptor.label} et index supprimé.`
+          : `${descriptor.label} déconnecté et index supprimé. Révoquez aussi l'accès depuis votre compte ${descriptor.label} si nécessaire.`,
     ok: true,
     revoked: true,
+    revokedAtProvider,
   };
 }

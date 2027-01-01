@@ -1,13 +1,14 @@
-// Source unique des onglets de la page Applications (route /tools). Module
-// neutre (ni "server-only" ni "use client") : importable aussi bien par le
-// composant serveur que par le sélecteur client.
+// Source unique des onglets de la page Tools (route /tools). Module neutre
+// (ni "server-only" ni "use client") : importable aussi bien par le composant
+// serveur que par le sélecteur client.
 
-export const TOOLS_TABS = ["plugins", "skills"] as const;
+export const TOOLS_TABS = ["plugins", "community", "skills"] as const;
 
 export type ToolsTab = (typeof TOOLS_TABS)[number];
 
 export const TOOLS_TAB_LABELS: Record<ToolsTab, string> = {
-  plugins: "Plugins",
+  community: "Communauté",
+  plugins: "Plugins & MCP",
   skills: "Skills",
 };
 
@@ -18,8 +19,7 @@ export function isToolsTab(
 }
 
 export function normalizeToolsTab(value: string | null | undefined): ToolsTab {
-  // Les anciennes adresses `?tab=mcp` ouvrent Plugins : les serveurs MCP y vivent.
-  if (value === "mcp") {
+  if (value === "apps" || value === "mcp") {
     return "plugins";
   }
   return isToolsTab(value) ? value : "plugins";

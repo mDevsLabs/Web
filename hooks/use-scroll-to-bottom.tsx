@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useScrollToBottom() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  // BUG-60d : callback ref + état pour rattacher les observers même si le
+  // conteneur est monté conditionnellement après le premier rendu.
+  const containerElRef = useRef<HTMLDivElement | null>(null);
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const containerRef = useCallback((node: HTMLDivElement | null) => {
+    containerElRef.current = node;
+    setContainer(node);
+  }, []);
   const endRef = useRef<HTMLDivElement>(null);
   const [isAtBottom, setIsAtBottom] = useState(true);
   const isAtBottomRef = useRef(true);
@@ -12,25 +19,26 @@ export function useScrollToBottom() {
   }, [isAtBottom]);
 
   const checkIfAtBottom = useCallback(() => {
-    if (!containerRef.current) {
+    const el = containerElRef.current;
+    if (!el) {
       return true;
     }
-    const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
+    const { scrollTop, scrollHeight, clientHeight } = el;
     return scrollTop + clientHeight >= scrollHeight - 100;
   }, []);
 
   const scrollToBottom = useCallback((behavior: ScrollBehavior = "smooth") => {
-    if (!containerRef.current) {
+    const el = containerElRef.current;
+    if (!el) {
       return;
     }
-    containerRef.current.scrollTo({
+    el.scrollTo({
       behavior,
-      top: containerRef.current.scrollHeight,
+      top: el.scrollHeight,
     });
   }, []);
 
   useEffect(() => {
-    const container = containerRef.current;
     if (!container) {
       return;
     }
@@ -55,10 +63,9 @@ export function useScrollToBottom() {
       container.removeEventListener("scroll", handleScroll);
       clearTimeout(scrollTimeout);
     };
-  }, [checkIfAtBottom]);
+  }, [checkIfAtBottom, container]);
 
   useEffect(() => {
-    const container = containerRef.current;
     if (!container) {
       return;
     }
@@ -76,25 +83,33 @@ export function useScrollToBottom() {
       }
     };
 
-    const mutationObserver = new MutationObserver(scrollIfNeeded);
+    const resizeObserver = new ResizeObserver(scrollIfNeeded);
+    resizeObserver.observe(container);
+    for (const child of container.children) {
+      resizeObserver.observe(child);
+    }
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) {
+          if (node instanceof Element) {
+            resizeObserver.observe(node);
+          }
+        }
+      }
+      scrollIfNeeded();
+    });
     mutationObserver.observe(container, {
       characterData: true,
       childList: true,
       subtree: true,
     });
 
-    const resizeObserver = new ResizeObserver(scrollIfNeeded);
-    resizeObserver.observe(container);
-
-    for (const child of container.children) {
-      resizeObserver.observe(child);
-    }
-
     return () => {
       mutationObserver.disconnect();
       resizeObserver.disconnect();
     };
-  }, []);
+  }, [container]);
 
   function onViewportEnter() {
     setIsAtBottom(true);

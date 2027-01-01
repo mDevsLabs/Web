@@ -1,0 +1,2784 @@
+{
+  "flashcards": [
+    {
+      "answer": "Pouvoir recevoir une information nouvelle et confirmer ou refuser la suite à mesure que l’étude ou son protocole évoluent.",
+      "hint": "Le consentement n’est pas une signature unique : il accompagne l’étude dans la durée.",
+      "id": "4e-emc-09-fc-1",
+      "question": "Que signifie un consentement continu dans une recherche, en une phrase ?"
+    },
+    {
+      "answer": "La participation future s’arrête sans pression ; le devenir des données déjà recueillies suit les règles expliquées au départ et le cadre applicable.",
+      "hint": "Arrêt de la suite, et pour le passé déjà recueilli, renvoi prudent aux règles annoncées.",
+      "id": "4e-emc-09-fc-2",
+      "question": "Que change un retrait pour la suite d’une recherche et pour les données déjà recueillies ?"
+    },
+    {
+      "answer": "Parce qu’elles sont durables, révélatrices de prédispositions et peuvent aussi concerner des proches biologiques.",
+      "hint": "Leur stabilité et leur portée familiale expliquent une protection plus stricte que pour d’autres données.",
+      "id": "4e-emc-09-fc-3",
+      "question": "Pourquoi les données génétiques exigent-elles une protection particulière ?"
+    },
+    {
+      "answer": "Protocole commun, observations datées et situées, vérifications des doublons et des erreurs, incertitudes et limites de couverture signalées.",
+      "hint": "La qualité ne vient pas du nombre seul : méthode commune, contrôle et transparence des limites comptent.",
+      "id": "4e-emc-09-fc-4",
+      "question": "Qu’est-ce qui rend des données citoyennes scientifiquement utilisables, simplement ?"
+    }
+  ],
+  "id": "4e-emc-09",
+  "order": 9,
+  "subject": "emc",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Croire qu’un consentement signé une fois vaut pour toute la suite, qu’une prédisposition génétique peut justifier un refus injuste, ou qu’un risque commun frappe tout le monde également."
+    ],
+    "keyPoints": [
+      "Les lois de bioéthique fixent des limites communes protégeant la dignité et prévoient des révisions régulières en principe, préparées par un débat démocratique et appliquées stablement entre les révisions.",
+      "En recherche clinique, le consentement se renouvelle quand l’étude change ; se retirer arrête la participation future, le sort des données déjà recueillies suivant les règles annoncées au départ et le cadre applicable.",
+      "Les dons reposent sur la gratuité sans prix du don lui-même et sur l’anonymat entre les parties, un intermédiaire assurant la sécurité ; les données génétiques exigent une protection renforcée et interdisent les discriminations.",
+      "En santé, l’intelligence artificielle peut aider à analyser et alerter, sous vérification du soignant, qui examine la personne, décide et demeure responsable de la décision prise avec elle.",
+      "La responsabilité collective couvre l’équilibre climatique et les générations futures, l’adaptation débattue des territoires, la santé publique préventive, des données citoyennes vérifiées et une répartition juste des risques et des efforts."
+    ],
+    "summary": "Synthèse de Enseignement moral et civique (4e) sur « Débats éthiques et sociétaux » : Sciences et bioéthique et Responsabilité collective.",
+    "title": "Débats éthiques et sociétaux"
+  },
+  "title": "Débats éthiques et sociétaux",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "La gratuité exclut un prix pour le don et évite toute pression financière sur le choix de donner.",
+              "id": "q1",
+              "options": [
+                "Aucun prix n’est fixé pour le don lui-même, quel que soit son usage médical",
+                "Le montant varie selon la rareté de l’élément donné et la demande reçue",
+                "Le geste reste volontaire, sans obligation née d’un paiement ou d’une dette",
+                "Le donneur peut choisir le destinataire qui paiera le mieux son geste"
+              ],
+              "question": "Quelles garanties donnent un sens à la gratuité du don ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un paiement peut peser sur une personne fragile et fausser la liberté de son accord initial.",
+              "id": "q2",
+              "options": [
+                "Une pression financière sur un choix libre",
+                "Une juste récompense qui rend le consentement personnel plus volontaire et plus sûr",
+                "Un moyen simple de trouver rapidement un donneur disponible et motivé",
+                "Une preuve que l’organisation médicale manque tout simplement de moyens"
+              ],
+              "question": "Une somme importante est offerte à une personne en difficulté pour qu’elle donne. Que révèle cette offre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Rembourser des frais n’est pas payer le don : la gratuité porte sur le geste, pas sur l’organisation.",
+              "id": "q3",
+              "options": [
+                "Il forme le prix du don, calculé selon sa valeur médicale",
+                "Il rembourse des frais justifiés liés au geste",
+                "Il récompense la quantité de l’élément donné ce jour-là",
+                "Il autorise à vendre ensuite ce qui a été donné gratuitement"
+              ],
+              "question": "Des frais de déplacement peuvent être remboursés à un donneur. Comment comprendre ce remboursement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’attribution suit des critères médicaux et équitables, jamais la capacité de payer.",
+              "id": "q4",
+              "options": [
+                "Sur la capacité financière de chaque famille à payer davantage pour obtenir rapidement le don souhaité",
+                "Sur la notoriété publique du donneur et de sa famille",
+                "Sur des critères médicaux et d’équité définis à l’avance pour les personnes concernées",
+                "Sur la rapidité avec laquelle un proche propose une somme"
+              ],
+              "question": "Pour un don destiné à soigner, sur quoi les choix d’attribution doivent-ils principalement reposer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Donner est un geste de solidarité libre, sans dette personnelle imposée au receveur.",
+              "id": "q5",
+              "options": [
+                "Le receveur devra remercier publiquement le donneur et sa famille chaque année",
+                "Le donneur restera responsable de la santé du receveur toute sa vie",
+                "Le refus de donner doit être compensé par un paiement au receveur",
+                "Le don gratuit ne crée pas une dette personnelle durable"
+              ],
+              "question": "Un candidat hésite à donner et craint de devoir ensuite une reconnaissance éternelle. Que faut-il clarifier ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La difficulté financière peut transformer une somme offerte en pression difficile à refuser.",
+              "id": "q6",
+              "options": [
+                "Il attirerait surtout des personnes en difficulté",
+                "Il empêcherait toute vérification médicale avant le don",
+                "Il obligerait les équipes à expliquer le geste aux donneurs",
+                "Il rendrait les soins systématiquement plus coûteux pour tous"
+              ],
+              "question": "Pourquoi un recrutement uniquement payé poserait-il un problème particulier de liberté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le prix est interdit pour le don lui-même ; l’organisation sécurisée du soin a ses propres moyens.",
+              "id": "q7",
+              "options": [
+                "Oui, les équipes doivent travailler sans aucun moyen matériel disponible",
+                "Non, le don est gratuit, pas l’organisation des soins",
+                "Non, chaque étape du don peut être vendue au plus offrant ensuite",
+                "Oui, aucun frais de transport, de contrôle ou de conservation ne peut exister"
+              ],
+              "question": "La gratuité signifie-t-elle que tout le travail autour du don doit être sans frais pour la collectivité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le temps de réflexion protège un accord durable, à l’abri d’une pression du moment.",
+              "id": "q8",
+              "options": [
+                "Pour choisir le donneur qui demandera la plus petite compensation",
+                "Pour décider du prix selon la rareté de l’élément concerné",
+                "Pour vérifier que l’accord reste libre, compris et durable sans précipitation",
+                "Pour permettre à la famille du receveur de convaincre le donneur d’accepter malgré ses doutes"
+              ],
+              "question": "Avant un don de son vivant, pourquoi ménager un temps de réflexion sans pression ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un présent coûteux peut reconstituer un paiement déguisé et une dette entre les parties.",
+              "id": "q9",
+              "options": [
+                "Le simple plaisir d’offrir un présent après un soin réussi",
+                "La nécessité de remercier oralement les équipes soignantes",
+                "La politesse élémentaire attendue entre deux personnes qui se connaissent bien",
+                "La gratuité, en transformant le don en échange"
+              ],
+              "question": "Un receveur reconnaissant veut offrir un cadeau coûteux à son donneur. Quel principe ce cadeau met-il en tension ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Non vendu, volontaire et organisé selon des règles équitables : telle est la gratuité du don.",
+              "id": "q10",
+              "options": [
+                "Un geste volontaire et non vendu, attribué équitablement",
+                "Un geste dont le prix dépend de la rareté médicale",
+                "Un geste vendu au meilleur prix à la personne la plus pressée",
+                "Un geste réservé aux personnes qui peuvent payer davantage"
+              ],
+              "question": "Quelle phrase résume le mieux la gratuité approfondie du don ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "La gratuité du don, sans prix ni pression"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "L’anonymat sépare les identités tout en permettant un lien organisé et sécurisé.",
+              "id": "q1",
+              "options": [
+                "Le donneur et le receveur se rencontrent pour fixer ensemble leurs conditions",
+                "L’identité du donneur et celle du receveur ne sont pas communiquées entre elles",
+                "L’identité du donneur est publiée pour permettre un remerciement public",
+                "Un intermédiaire peut assurer le lien et la sécurité sans révéler les identités"
+              ],
+              "question": "Quelles protections l’anonymat du don assure-t-il en principe ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Sans identité révélée, le donneur évite sollicitations, pressions et sentiment de dette.",
+              "id": "q2",
+              "options": [
+                "Il garantit une récompense proportionnée à la valeur de l’élément donné",
+                "Il évite pressions et demandes répétées",
+                "Il permet de choisir personnellement le receveur le plus reconnaissant",
+                "Il dispense des contrôles médicaux réalisés avant et après le don"
+              ],
+              "question": "Pourquoi l’anonymat protège-t-il particulièrement le donneur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le receveur n’est pas enfermé dans une reconnaissance personnelle imposée envers un inconnu.",
+              "id": "q3",
+              "options": [
+                "Il supprime le besoin d’expliquer le soin aux personnes concernées",
+                "Il permet de refuser ensuite tous les contrôles de sécurité prévus",
+                "Il évite une dette de reconnaissance envers un inconnu",
+                "Il autorise à critiquer publiquement le donneur sans aucune limite"
+              ],
+              "question": "Pourquoi l’anonymat protège-t-il aussi le receveur et sa famille ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’intermédiaire fait circuler le nécessaire médical en protégeant les identités.",
+              "id": "q4",
+              "options": [
+                "Conserver les identités pour les diffuser auprès du public intéressé",
+                "Organiser une rencontre privée pour que le receveur remercie directement le donneur",
+                "Négocier un prix entre le donneur et la famille du receveur",
+                "Transmettre les informations médicales utiles, sans dévoiler l’identité des parties"
+              ],
+              "question": "Quel rôle joue un organisme intermédiaire entre donneur et receveur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des codes et un intermédiaire permettent la sécurité sans lever l’anonymat réciproque.",
+              "id": "q5",
+              "options": [
+                "Par une traçabilité codée utile à la santé, sans identité réciproque",
+                "Par la publication complète des deux identités dans un registre public",
+                "Par la suppression de tout contrôle afin de ne garder aucune trace",
+                "Par une rencontre obligatoire avant chaque don effectué"
+              ],
+              "question": "Comment concilier sécurité du don et anonymat entre les parties ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La gratitude ne supprime pas l’anonymat : un canal prévu protège les deux parties.",
+              "id": "q6",
+              "options": [
+                "Organiser une rencontre surprise chez le donneur pour le remercier personnellement",
+                "Passer par l’organisation prévue, sans contact direct entre les parties",
+                "Publier le nom du donneur afin que chacun puisse le remercier",
+                "Demander au donneur de choisir lui-même la date de la rencontre"
+              ],
+              "question": "La famille d’un receveur souhaite remercier personnellement un donneur vivant. Quelle voie respecte l’anonymat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Chercher à identifier le donneur méconnaît la protection réciproque voulue par l’anonymat.",
+              "id": "q7",
+              "options": [
+                "Un simple manque de politesse envers les équipes médicales",
+                "Une preuve que le don gratuit a été correctement effectué",
+                "Une atteinte à l’anonymat et à la vie privée du donneur",
+                "Un moyen légitime de vérifier la qualité du don reçu"
+              ],
+              "question": "Un receveur lance une recherche publique pour retrouver son donneur sur les réseaux sociaux. Quel problème se pose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Anonymat et transparence des garanties sont compatibles : l’identité seule est protégée.",
+              "id": "q8",
+              "options": [
+                "Oui, tout contrôle doit rester secret pour préserver strictement l’anonymat",
+                "Oui, le receveur doit accepter le don sans aucune information préalable",
+                "Non, il doit recevoir le nom complet et l’adresse du donneur",
+                "Non, il peut connaître les contrôles et garanties sans connaître l’identité"
+              ],
+              "question": "L’anonymat signifie-t-il que le receveur ne peut rien savoir des garanties du don ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Toute levée éventuelle reste exceptionnelle et encadrée, jamais livrée à la curiosité.",
+              "id": "q9",
+              "options": [
+                "Seules les exceptions prévues par le cadre légal peuvent encadrer une telle communication",
+                "La curiosité de la famille suffit à lever l’anonymat dans tous les cas",
+                "Le donneur peut vendre son identité à la personne qui la recherche",
+                "Aucune règle ne peut jamais protéger une identité, même dans un cas prévu par la loi"
+              ],
+              "question": "Une information d’identité pourrait-elle toujours être refusée, même pour une raison grave de santé prévue par le cadre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’anonymat protège les identités pendant que l’intermédiaire garantit la sécurité.",
+              "id": "q10",
+              "options": [
+                "Tout cacher, y compris les garanties de sécurité du soin",
+                "Séparer les identités, un intermédiaire assurant la sécurité",
+                "Laisser les deux parties négocier entre elles en toute liberté",
+                "Tout révéler publiquement pour créer un lien durable"
+              ],
+              "question": "Quelle phrase résume le mieux l’anonymat du don ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Anonymat du don : protéger les deux parties"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "La loi protège par des règles communes, tout en prévoyant leur réexamen débattu.",
+              "id": "q1",
+              "options": [
+                "À fixer des limites communes protégeant la dignité des personnes",
+                "À figer définitivement les règles dès leur première adoption",
+                "À laisser chaque équipe modifier seule les limites applicables",
+                "À permettre une révision préparée par un débat démocratique"
+              ],
+              "question": "À quoi sert de prévoir l’évolution des lois de bioéthique ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La révision régulière permet d’adapter le cadre sans improviser au cas par cas.",
+              "id": "q2",
+              "options": [
+                "Pour dispenser les équipes d’appliquer la loi en vigueur",
+                "Pour remplacer durablement le débat par les décisions techniques",
+                "Pour réexaminer les règles quand sciences et société évoluent",
+                "Pour changer les règles chaque fois qu’une opinion se fait entendre"
+              ],
+              "question": "Pourquoi prévoir en principe des révisions régulières des lois de bioéthique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Entre les révisions, la stabilité de la loi garantit des règles communes pour tous.",
+              "id": "q3",
+              "options": [
+                "Les équipes attendent une nouvelle technique pour décider de l’appliquer",
+                "Les citoyens appliquent seulement les articles qu’ils approuvent personnellement",
+                "Chaque service peut suspendre la loi dès qu’il la juge inadaptée à sa situation",
+                "La loi en vigueur s’applique uniformément jusqu’à sa révision régulière débattue"
+              ],
+              "question": "Que se passe-t-il entre deux révisions d’une loi de bioéthique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une nouveauté technique ne modifie pas la loi sans examen ni décision collective.",
+              "id": "q4",
+              "options": [
+                "La loi ne change pas d’elle-même dès qu’une technique neuve paraît",
+                "Le débat public devient inutile pour les questions de société",
+                "Les experts cessent immédiatement de poser des questions de sécurité",
+                "Les personnes concernées perdent le droit de refuser une nouveauté"
+              ],
+              "question": "Une technique médicale nouvelle apparaît. Que ne se produit-il pas automatiquement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les experts éclairent la révision ; ils ne se substituent pas à la décision collective.",
+              "id": "q5",
+              "options": [
+                "Interdire toute discussion citoyenne sur les choix à venir",
+                "Éclairer les faits et les effets possibles",
+                "Imposer la révision aux élus dès qu’un avis est publié",
+                "Remplacer l’écoute des personnes directement concernées par les règles"
+              ],
+              "question": "Quel rôle les avis d’experts peuvent-ils jouer avant une révision de la loi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Expériences vécues et données techniques se complètent pour préparer une révision solide.",
+              "id": "q6",
+              "options": [
+                "Leur avis permet de renoncer à toute discussion sur les principes en jeu",
+                "Leurs témoignages remplacent automatiquement toutes les données scientifiques disponibles",
+                "Leurs vécus concrets complètent les données techniques et révèlent des effets parfois invisibles dans les seuls chiffres",
+                "Leur présence garantit que la loi révisée plaira immédiatement à tout le monde"
+              ],
+              "question": "Pourquoi entendre aussi l’expérience des personnes et des professionnels concernés lors d’une révision ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le réexamen invite à juger à nouveau ; il n’impose pas un changement automatique.",
+              "id": "q7",
+              "options": [
+                "Non, un réexamen régulier interdit de jamais modifier la loi ensuite",
+                "Oui, une révision régulière impose de modifier chaque article sans exception",
+                "Oui, conserver une loi devient impossible dès qu’un réexamen est prévu",
+                "Non, réexaminer peut aussi conduire à confirmer les règles existantes"
+              ],
+              "question": "Prévoir un réexamen régulier oblige-t-il à changer la loi à chaque échéance ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Clarifier faits, incertitudes et valeurs aide à débattre du vrai désaccord.",
+              "id": "q8",
+              "options": [
+                "Les faits établis, les incertitudes restantes et les valeurs aussi en tension",
+                "Les personnes sympathiques, les personnes compétentes et les personnes connues",
+                "Les idées nouvelles, les idées anciennes et les idées les plus partagées",
+                "Les intérêts immédiats, les souvenirs personnels et les rumeurs circulantes"
+              ],
+              "question": "Dans un débat de révision, que faut-il d’abord distinguer pour discuter clairement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Des motifs publics rendent la décision discutable, compréhensible et contrôlable.",
+              "id": "q9",
+              "options": [
+                "Pour empêcher toute critique ultérieure de la décision prise",
+                "Pour que les citoyens suivent et comprennent les raisons du choix",
+                "Pour remplacer les textes de loi par de simples communiqués d’opinion",
+                "Pour que seuls les spécialistes comprennent les raisons du choix"
+              ],
+              "question": "Pourquoi publier les motifs d’une révision ou d’un maintien de la loi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Évolutif ne signifie pas instable : la révision suit une procédure régulière et publique.",
+              "id": "q10",
+              "options": [
+                "Des règles changées chaque jour selon l’humeur des équipes présentes",
+                "Des règles figées pour toujours, même quand les connaissances évoluent",
+                "Des règles communes et stables entre les révisions, réexaminées selon une procédure démocratique régulière et publique",
+                "Des règles différentes selon les opinions personnelles de chaque service"
+              ],
+              "question": "Quelle phrase résume un cadre légal évolutif sans être arbitraire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Des lois de bioéthique qui évoluent"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Une révision solide croise faits, expériences et délibération avant la décision.",
+              "id": "q1",
+              "options": [
+                "Modifier la loi dès la première réaction entendue dans l’actualité",
+                "Recueillir des faits vérifiés et des avis divers sur les effets possibles",
+                "Délibérer sur les priorités, puis décider selon la procédure prévue",
+                "Laisser les seuls intérêts techniques fixer les nouvelles limites"
+              ],
+              "question": "Quelles étapes préparent une révision de loi bien débattue ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’ordre protège le débat : comprendre avant de décider, puis vérifier après.",
+              "id": "q2",
+              "options": [
+                "Décider d’abord, puis chercher ensuite des arguments pour justifier le choix",
+                "Consulter seulement les personnes déjà favorables à la réforme envisagée",
+                "Attendre qu’une pratique nouvelle se répande pour en discuter enfin",
+                "Poser la question, examiner les preuves, écouter, décider, puis évaluer"
+              ],
+              "question": "Quelle démarche ordonnée convient avant de réviser une loi sensible ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un sondage éclaire des opinions ; il ne tranche ni les faits ni les principes.",
+              "id": "q3",
+              "options": [
+                "Il donne une indication sur des opinions",
+                "Il oblige à modifier la loi sans examiner ses effets possibles",
+                "Il montre que les avis minoritaires n’ont plus à être entendus",
+                "Il prouve que le changement est scientifiquement fondé et nécessaire"
+              ],
+              "question": "Un sondage rapide montre une majorité favorable à un changement. Que permet-il de conclure prudemment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La contradiction organisée éprouve les arguments avant qu’ils servent à décider.",
+              "id": "q4",
+              "options": [
+                "Éviter d’entendre les personnes concernées par les changements envisagés",
+                "Confronter des méthodes et des regards sur les mêmes questions aussi",
+                "Remplacer le vote et la délibération par l’avis des seuls spécialistes",
+                "Obtenir un avis unique qui mettra fin à toute discussion publique"
+              ],
+              "question": "Pourquoi organiser une expertise contradictoire avant une révision ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le suivi transforme l’expérience de la loi en matière pour le réexamen suivant.",
+              "id": "q5",
+              "options": [
+                "À modifier la loi chaque semaine selon les impressions recueillies",
+                "À dispenser les décideurs d’expliquer les raisons de leur choix",
+                "À préparer le prochain réexamen à partir d’effets réels observés",
+                "À prouver d’avance que la décision ne pourra jamais être critiquée"
+              ],
+              "question": "Après une révision, à quoi sert de suivre ses effets dans la durée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Écouter un seul camp appauvrit l’examen et fragilise la décision prise ensuite.",
+              "id": "q6",
+              "options": [
+                "Les opposants perdent seulement le droit de poser des questions complémentaires",
+                "Les faits recueillis deviennent inutiles pour comparer les options possibles",
+                "La réforme devient automatiquement juste parce que ses partisans ont été écoutés",
+                "Le débat risque de méconnaître des effets et des objections pour la décision"
+              ],
+              "question": "Une consultation entend surtout des avis déjà favorables à la réforme. Quel risque apparaît ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Réviser ne signifie pas changer à tout prix : conserver après examen est un choix débattu.",
+              "id": "q7",
+              "options": [
+                "Elle peut être légitime après un examen réel du débat",
+                "Elle dispense les décideurs d’expliquer pourquoi ils ont choisi de conserver",
+                "Elle prouve toujours que le débat organisé n’a servi à rien du tout",
+                "Elle devient illégitime dès qu’une réforme avait été publiquement envisagée"
+              ],
+              "question": "Une décision de révision maintient finalement la loi existante. Comment juger cette issue ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une voix minoritaire entendue peut améliorer l’examen, sans bloquer la décision.",
+              "id": "q8",
+              "options": [
+                "Elle remplace les preuves recueillies par la seule force de conviction",
+                "Elle peut révéler un risque, un effet oublié ou une raison insoupçonnée",
+                "Elle doit obligatoirement obtenir gain de cause dans chaque débat organisé",
+                "Elle permet de reporter indéfiniment toute décision collective à prendre"
+              ],
+              "question": "Pourquoi entendre une position minoritaire avant la décision, même si elle ne l’emporte pas ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un cas éclairant ne remplace pas l’étude des effets généraux d’une règle commune.",
+              "id": "q9",
+              "options": [
+                "Conclure que ce cas résume à lui seul toutes les situations possibles ensuite",
+                "Modifier immédiatement la règle générale pour répondre à ce seul cas présenté",
+                "Tenir compte de ce cas sans lui substituer l’examen de tous les effets visés",
+                "Écarter ce cas parce que les émotions n’ont jamais leur place dans un débat"
+              ],
+              "question": "Un cas individuel très émouvant domine le débat sur une révision générale. Quelle vigilance s’impose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une révision légitime articule preuves, écoute, décision publique et suivi des effets.",
+              "id": "q10",
+              "options": [
+                "Attendre que les pratiques imposent d’elles-mêmes les nouvelles règles",
+                "Décider vite, justifier ensuite et ne jamais revenir sur le choix",
+                "Consulter ses seuls partisans et présenter le résultat comme unanime",
+                "Questionner, écouter, vérifier, décider, puis réexaminer les effets"
+              ],
+              "question": "Quelle phrase résume une révision démocratique bien préparée ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Débattre avant de réviser la loi"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le consentement continu accompagne l’étude au lieu de valoir une fois pour toutes.",
+              "id": "q1",
+              "options": [
+                "Informer les participants des nouveautés importantes survenant en cours d’étude",
+                "Valider définitivement toutes les étapes futures dès la première signature",
+                "Redemander un accord lorsque le protocole change de façon significative",
+                "Éviter de signaler un changement qui pourrait faire hésiter un participant"
+              ],
+              "question": "Qu’est-ce qu’un consentement qui se poursuit pendant une recherche ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’accord de départ ne couvre pas automatiquement des étapes nouvelles ou modifiées.",
+              "id": "q2",
+              "options": [
+                "Il ne vaut pas accord pour les modifications à venir sans information",
+                "Il autorise les chercheurs à changer l’étude sans prévenir les participants",
+                "Il engage définitivement la personne même si ses risques augmentent",
+                "Il dispense de vérifier que la compréhension demeure complète dans le temps"
+              ],
+              "question": "Une recherche dure plusieurs mois et présente de nouvelles étapes. Comment comprendre l’accord initial ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une nouveauté importante doit permettre un choix frais, pas être cachée aux participants.",
+              "id": "q3",
+              "options": [
+                "Attendre la fin de l’étude pour réunir toutes les informations recueillies",
+                "La communiquer aux participants et leur laisser le choix de continuer",
+                "Ne la transmettre qu’aux participants qui demandent déjà à se retirer",
+                "Modifier le protocole puis informer seulement si quelqu’un s’en aperçoit"
+              ],
+              "question": "En cours d’étude, une information nouvelle modifie l’équilibre entre risques et contraintes. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un changement significatif pour les personnes exige une information et un accord renouvelés.",
+              "id": "q4",
+              "options": [
+                "Appliquer d’abord le changement, puis demander un avis lorsque les visites auront lieu",
+                "Considérer la première signature comme valable pour toutes ces visites supplémentaires",
+                "Expliquer aussi le changement avant son application et recueillir un accord renouvelé",
+                "Choisir les participants les moins susceptibles de poser des questions à ce sujet"
+              ],
+              "question": "Le protocole prévoit davantage de visites et des contraintes plus lourdes que prévu au départ. Quelle suite s’impose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des échanges répétés entretiennent une compréhension réelle plutôt qu’une simple signature.",
+              "id": "q5",
+              "options": [
+                "Lui faire signer à nouveau le même document sans aucun échange avec l’équipe",
+                "Présumer que sa première compréhension restera suffisante jusqu’à la fin complète",
+                "Demander à un autre participant de confirmer à sa place la bonne compréhension",
+                "Reformuler les points essentiels et inviter aussi les questions au fil des étapes"
+              ],
+              "question": "Comment vérifier dans la durée qu’un participant comprend encore ce à quoi il a accepté de participer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un consentement fragilisé par la confusion demande du temps et une nouvelle explication.",
+              "id": "q6",
+              "options": [
+                "Ralentir, reformuler calmement et, si besoin, reporter la décision ensuite",
+                "Lui demander de signer avant qu’il ne puisse poser davantage de questions",
+                "Considérer sa fatigue comme un accord implicite pour poursuivre l’étude",
+                "Profiter de ce moment de confusion pour obtenir rapidement son accord écrit"
+              ],
+              "question": "À mi-parcours, un participant paraît confus et fatigué pendant une nouvelle explication. Quelle attitude protège son choix ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le droit de refuser une étape nouvelle fait partie d’un accord qui reste libre dans le temps.",
+              "id": "q7",
+              "options": [
+                "Perdre automatiquement tous ses droits pendant la suite ordinaire de l’étude",
+                "Refuser une étape sans pression ni accusation",
+                "Autoriser l’équipe à poursuivre cette étape malgré le refus clairement exprimé",
+                "Devoir justifier longuement son refus devant tous les autres participants à l’étude"
+              ],
+              "question": "Dans un consentement continu, que signifie pouvoir dire non à une nouvelle étape ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un droit oublié protège mal : le rappeler entretient la liberté du choix pendant l’étude.",
+              "id": "q8",
+              "options": [
+                "Pour transférer aux participants la responsabilité de surveiller le protocole",
+                "Pour remplacer les explications nouvelles par un simple rappel administratif",
+                "Pour que la liberté de partir reste connue, réelle et non seulement bien écrite",
+                "Pour décourager discrètement les participants de poser des questions importunes"
+              ],
+              "question": "Pourquoi rappeler régulièrement la possibilité de se retirer pendant une longue étude ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le silence ne vaut pas accord : une étape nouvelle exige une réponse réelle de la personne.",
+              "id": "q9",
+              "options": [
+                "Poursuivre l’étape prévue en espérant qu’il approuvera plus tard son déroulement",
+                "Confier sa réponse supposée à un proche qui déciderait à sa place sans règle prévue",
+                "Considérer ce silence prolongé comme un consentement complet et définitif",
+                "Ne pas interpréter son silence comme un accord pour cette nouvelle étape proposée"
+              ],
+              "question": "Un participant ne répond plus aux messages concernant une nouvelle étape. Que faut-il en déduire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Informée à nouveau et libre de choisir la suite, la personne consent dans la durée.",
+              "id": "q10",
+              "options": [
+                "Une participante informée d’une nouveauté pose ses questions, puis accepte ou refuse la suite",
+                "Un volontaire confirme son accord uniquement parce que tous ses proches ont déjà accepté",
+                "Un participant signe une fois au départ et n’est plus jamais informé des changements survenus",
+                "Une équipe modifie les contraintes de l’étude en espérant que personne ne s’en apercevra"
+              ],
+              "question": "Quelle situation illustre le mieux un consentement continu ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Consentir pendant toute la recherche"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Le retrait stoppe la suite ; pour les données déjà recueillies, les règles annoncées et le cadre priment.",
+              "id": "q1",
+              "options": [
+                "Toutes les données sont toujours effacées instantanément, dans tous les cas sans exception",
+                "Le retrait arrête la participation future de la personne, sans pression pour la faire revenir",
+                "Toutes les données déjà recueillies peuvent toujours être utilisées sans aucune limite prévue",
+                "Le sort des données déjà recueillies suit les règles expliquées au départ et le cadre applicable"
+              ],
+              "question": "Quelles formulations prudentes décrivent les effets d’un retrait d’une recherche ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Connaître à l’avance le sort des données fait partie d’un choix vraiment éclairé.",
+              "id": "q2",
+              "options": [
+                "Pour remplacer le consentement initial par une simple mention administrative secondaire",
+                "Pour que la personne choisisse en connaissant les conséquences d’un retrait possible",
+                "Pour décourager les participants de jamais exercer leur droit de se retirer ensuite",
+                "Pour permettre à l’équipe de conserver toutes les données sans jamais les expliquer"
+              ],
+              "question": "Pourquoi expliquer dès le départ ce que deviendront les données en cas de retrait ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le retrait arrête toute nouvelle mesure sur la personne à partir de sa décision.",
+              "id": "q3",
+              "options": [
+                "Un proche peut décider à sa place de réaliser malgré tout les mesures prévues",
+                "La série prévue doit être réalisée parce qu’elle était inscrite au protocole initial",
+                "Aucune nouvelle mesure ne doit être réalisée sur elle après ce retrait exprimé",
+                "On peut encore mesurer discrètement ce qui était prévu pendant la série suivante"
+              ],
+              "question": "Une participante se retire juste avant une nouvelle série de mesures prévue au protocole. Que doit-il se passer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une fois anonymisées et agrégées, certaines données ne peuvent plus être isolées pour une personne.",
+              "id": "q4",
+              "options": [
+                "Il devient interdit de jamais tenir compte des résultats agrégés de l’étude en cours",
+                "Il faut toujours pouvoir effacer séparément chaque donnée anonyme déjà agrégée aux autres",
+                "Il suffit de changer le prénom associé aux données pour les rendre à nouveau personnelles",
+                "Il peut être impossible d’en retirer une contribution anonyme, selon les règles annoncées"
+              ],
+              "question": "Certaines données recueillies ont déjà été regroupées de façon anonymisée avec celles des autres. Quel effet réaliste du retrait ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des données encore identifiantes appellent l’application des règles annoncées en cas de retrait.",
+              "id": "q5",
+              "options": [
+                "Appliquer la procédure pour restreindre ou supprimer ces données selon le cadre applicable",
+                "Les analyser rapidement avant qu’elles ne disparaissent du dossier de l’étude en cours",
+                "Les transmettre à des tiers pour préserver leur utilité malgré le retrait exprimé",
+                "Les conserver sans aucune raison sous prétexte qu’elles ont déjà été recueillies autrefois"
+              ],
+              "question": "Des données identifiantes n’ont pas encore été analysées lorsqu’un participant se retire. Quelle conduite est prudente ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La conservation encadrée d’informations de sécurité ne prolonge pas la participation de la personne.",
+              "id": "q6",
+              "options": [
+                "Pour continuer à mesurer la personne alors même qu’elle a demandé à partir définitivement",
+                "Pour assurer le suivi et la traçabilité exigés par le cadre",
+                "Pour punir discrètement le participant qui a exercé son droit de se retirer de l’étude",
+                "Pour vendre ensuite les informations recueillies à des organisations extérieures intéressées"
+              ],
+              "question": "Pourquoi certaines informations de sécurité peuvent-elles devoir être conservées après un retrait ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Partir d’une recherche ne doit pas être sanctionné par une perte des soins ordinaires.",
+              "id": "q7",
+              "options": [
+                "Oui, quitter l’étude entraîne logiquement la perte de tous les soins ordinaires",
+                "Oui, la personne doit prouver qu’elle mérite encore d’être soignée ensuite",
+                "Non, le retrait concerne la recherche et ne supprime pas les soins habituels",
+                "Non, mais seuls les participants fidèles conservent un droit normal aux soins"
+              ],
+              "question": "Se retirer d’une recherche doit-il priver la personne de ses soins ordinaires ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un retour éventuel suppose examen du cadre et accord renouvelé, jamais une réinscription automatique.",
+              "id": "q8",
+              "options": [
+                "Le réinscrire automatiquement parce qu’il avait signé un accord au départ de l’étude",
+                "Refuser définitivement dans tous les cas, même si le cadre prévoit une possibilité encadrée",
+                "Lui imposer les étapes manquées pour rattraper le retard pris pendant son absence",
+                "Vérifier selon le protocole et recueillir un accord renouvelé avant de participer"
+              ],
+              "question": "Après un retrait, un ancien participant demande à réintégrer l’étude quelques semaines plus tard. Quelle précaution s’impose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une réponse honnête renvoie aux règles annoncées, sans promesse inventée ni usage sans limite.",
+              "id": "q9",
+              "options": [
+                "Lui rappeler les règles annoncées au départ et le cadre applicable",
+                "Lui affirmer que ses données pourront ensuite servir à toutes les fins imaginables par l’équipe",
+                "Lui conseiller de rester malgré ses doutes pour éviter d’avoir à expliquer ces règles",
+                "Lui promettre que tout disparaîtra instantanément, même si les règles annoncées disent autre chose"
+              ],
+              "question": "Un participant hésitant craint que ses données déjà recueillies soient utilisées n’importe comment après son départ. Que répondre honnêtement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le retrait protège l’avenir de la participation ; le passé des données suit les règles annoncées.",
+              "id": "q10",
+              "options": [
+                "Tout effacer toujours et partout, sans tenir compte d’aucune règle de sécurité prévue",
+                "Arrêter la suite sans pression, données selon les règles annoncées",
+                "Tout conserver et tout réutiliser sans limite après le départ de la personne concernée",
+                "Tout continuer comme prévu en ignorant la demande de départ formulée par la personne"
+              ],
+              "question": "Quelle phrase résume prudemment le droit de retrait et ses effets ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Se retirer : et les données déjà recueillies ?"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Durables et révélatrices, les données génétiques exigent un accès et des usages strictement encadrés.",
+              "id": "q1",
+              "options": [
+                "Un accès limité aux personnes autorisées pour une finalité légitime prévue",
+                "Une diffusion libre auprès de la famille, des collègues et des employeurs",
+                "Une utilisation pour toutes les finalités futures sans cadre ni information",
+                "Des règles strictes sur la conservation et les usages possibles de ces données"
+              ],
+              "question": "Quelles protections particulières méritent les données génétiques ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une donnée génétique dure et peut informer aussi sur des apparentés biologiques.",
+              "id": "q2",
+              "options": [
+                "Elles ne concernent jamais que la seule personne directement testée",
+                "Elles perdent toute importance dès qu’elles sont conservées sous un code",
+                "Elles révèlent des prédispositions et peuvent aussi concerner des proches",
+                "Elles changent chaque jour comme une adresse ou un numéro de téléphone personnel"
+              ],
+              "question": "Pourquoi des données génétiques sont-elles plus sensibles que beaucoup d’autres informations ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La minimisation réduit les risques liés à des données dont la diffusion serait durable.",
+              "id": "q3",
+              "options": [
+                "Pour éviter d’avoir à expliquer aux participants la finalité précise de l’étude",
+                "Pour conserver ensuite ces données sans durée ni justification particulière",
+                "Pour obtenir plus facilement toutes les informations possibles sur la personne concernée",
+                "Limiter l’exposition à des usages sans lien avec l’étude"
+              ],
+              "question": "Dans une étude génétique, pourquoi ne recueillir que les données réellement nécessaires à la question posée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La curiosité ne justifie jamais l’accès à une donnée génétique protégée et personnelle.",
+              "id": "q4",
+              "options": [
+                "Refuser, car seuls les accès autorisés et nécessaires à une finalité légitime comptent",
+                "Demander à la personne concernée de raconter elle-même ce résultat à tout son entourage",
+                "Accepter si la personne curieuse promet de garder ce résultat pour elle seule ensuite",
+                "Transmettre une partie du résultat seulement, pour satisfaire sa simple curiosité"
+              ],
+              "question": "Un collègue curieux demande à consulter le résultat génétique d’une connaissance soignée dans le service. Que faut-il répondre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le codage aide, mais une donnée génétique reste délicate et potentiellement réidentifiable malgré lui.",
+              "id": "q5",
+              "options": [
+                "Parce que la personne codée perd alors tous ses droits sur ses informations",
+                "Parce qu’elle reste délicate et potentiellement réidentifiable, codage ou non",
+                "Parce que le codage transforme automatiquement la donnée en information publique",
+                "Parce qu’aucune protection ne peut jamais s’appliquer aux données codées"
+              ],
+              "question": "Pourquoi coder une donnée génétique ne suffit-il pas toujours à la rendre sans risque ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Conserver sans raison illimitée exposerait durablement des informations très personnelles.",
+              "id": "q6",
+              "options": [
+                "Une diffusion permanente auprès des proches afin qu’ils conservent eux-mêmes ces informations",
+                "Une conservation sans limite pour tous les usages que l’avenir pourrait inventer ensuite",
+                "Une durée et des conditions justifiées par la finalité prévue",
+                "Une suppression immédiate de toute trace dès la première analyse réalisée par l’équipe"
+              ],
+              "question": "Que devrait prévoir une règle de conservation pour des données génétiques recueillies dans un cadre légitime ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un changement de finalité appelle information et contestation selon les règles prévues.",
+              "id": "q7",
+              "options": [
+                "Diffuser elle-même la donnée à un large public pour rétablir une sorte d’égalité",
+                "Accepter sans question, car une donnée génétique appartiendrait définitivement à ceux qui la détiennent",
+                "Supposer que toute finalité nouvelle devient automatiquement légitime après la collecte initiale",
+                "S’inquiéter d’un usage non annoncé et demander des explications selon le cadre prévu pour la contester"
+              ],
+              "question": "Une personne apprend qu’une donnée génétique la concernant a servi à une autre finalité que celle annoncée. Quelle réaction est juste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’héritage biologique fait de certaines données génétiques une information partagée à manier avec prudence.",
+              "id": "q8",
+              "options": [
+                "Parce que certaines caractéristiques transmises éclairent aussi la santé d’apparentés",
+                "Parce que toute la famille devient copropriétaire de l’information dès sa découverte",
+                "Parce que les proches peuvent exiger librement l’accès au dossier complet de la personne",
+                "Parce que la donnée génétique cesse d’être personnelle dès qu’un apparenté existe"
+              ],
+              "question": "Pourquoi une information génétique peut-elle concerner aussi des proches biologiques ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une prédisposition n’est pas un destin : elle ne doit pas devenir une étiquette de personne.",
+              "id": "q9",
+              "options": [
+                "Le conserver prudemment selon les règles prévues pour sa finalité légitime initiale",
+                "En faire une étiquette définitive qui résumerait toute la vie future d’une personne",
+                "Le communiquer seulement aux personnes autorisées pour cette finalité prévue",
+                "Le protéger contre les usages discriminatoires envisagés par des tiers"
+              ],
+              "question": "Que faut-il éviter de faire d’un simple résultat génétique prédictif ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Leur caractère durable et familial explique une protection renforcée, de la collecte à la conservation.",
+              "id": "q10",
+              "options": [
+                "Des informations ordinaires librement partageables avec tout l’entourage",
+                "Des informations sans importance dès qu’elles sont rangées sous un numéro",
+                "Des informations durables et personnelles, à accès limité, conservées pour une finalité justifiée et protégées contre les usages injustes",
+                "Des informations utilisables pour toutes les décisions imaginées ensuite"
+              ],
+              "question": "Quelle phrase résume la protection particulière des données génétiques ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Données génétiques : une protection renforcée"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Une prédisposition seulement prédite ne doit pas fonder un refus injuste d’emploi ou de service.",
+              "id": "q1",
+              "options": [
+                "Admettre qu’un employeur écarte un candidat à cause d’une prédisposition sans lien avec le poste",
+                "Refuser qu’une prédisposition sans lien avec les capacités actuelles ferme l’accès à un emploi",
+                "Refuser qu’un service soit refusé à cause d’un risque seulement prédit par une donnée génétique",
+                "Admettre qu’un service soit refusé à cause d’un simple risque prédit plutôt que d’un besoin réel"
+              ],
+              "question": "Que refuse le principe de non-discrimination en matière génétique ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Écarter sur une prédisposition future, sans lien avec les capacités actuelles, relève de la discrimination.",
+              "id": "q2",
+              "options": [
+                "Le droit de choisir librement tous ses salariés sans aucune limite légale",
+                "La simple préférence personnelle pour les candidats en bonne santé apparente",
+                "L’obligation de révéler ses données génétiques dès l’entretien d’embauche",
+                "Le refus de discriminer sur une prédisposition génétique"
+              ],
+              "question": "Un employeur écarte un candidat parce qu’une donnée prédit un risque de maladie dans l’avenir. Quel principe est en jeu ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La santé d’un proche ne doit pas devenir une étiquette défavorable pour une personne en bonne santé.",
+              "id": "q3",
+              "options": [
+                "On lui attribue le risque de son proche malade",
+                "On confond une prédisposition familiale avec une absence totale de capacités présentes",
+                "On suppose qu’un apparenté malade rend impossible tout travail ou tout service pour la personne",
+                "On refuse de tenir compte de toutes les informations médicales réellement utiles au soin"
+              ],
+              "question": "Une personne en bonne santé est traitée défavorablement parce qu’un proche est malade. Pourquoi est-ce injuste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une prédisposition sans rapport avec le service ne peut pas justifier un tel refus discriminatoire.",
+              "id": "q4",
+              "options": [
+                "Ce refus prouve que la prédisposition rend la personne incapable d’utiliser le service",
+                "Ce refus fonde une décision sur une caractéristique génétique au lieu d’un critère légitime du service",
+                "Ce refus devient équitable si la personne refuse de divulguer davantage de données",
+                "Ce refus est toujours justifié dès qu’une donnée génétique existe dans un dossier"
+              ],
+              "question": "Un service refuse une personne uniquement à cause d’une prédisposition génétique détectée sans rapport avec le service demandé. Que faut-il en penser ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une probabilité génétique ne vaut pas certitude : elle ne résume ni la personne ni son avenir.",
+              "id": "q5",
+              "options": [
+                "Parce qu’elle permet de connaître toutes les capacités actuelles de la personne concernée",
+                "Parce qu’elle autorise à prédire exactement la date et la forme de toute maladie future",
+                "Parce qu’elle indique une probabilité à manier prudemment, non un avenir déjà écrit pour la personne",
+                "Parce qu’elle donne une photographie complète et définitive de toute la vie d’une personne"
+              ],
+              "question": "Pourquoi une prédisposition génétique ne doit-elle pas être confondue avec un destin certain ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des données sans lien avec le poste n’ont pas à être recueillies et ne doivent pas servir à écarter.",
+              "id": "q6",
+              "options": [
+                "Parce qu’elles aideraient à choisir plus vite entre des candidats également compétents pour le poste",
+                "Parce qu’elles rendraient inutile toute vérification des compétences réelles exigées par le poste",
+                "Parce qu’elles permettraient de mieux connaître la personnalité complète du candidat intéressé",
+                "Parce qu’elles n’éclairent pas le poste et exposeraient la personne à une discrimination fondée sur une prédisposition"
+              ],
+              "question": "Lors d’un recrutement, pourquoi ne pas demander de données génétiques sans lien avec les capacités requises pour le poste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Écarter sans rapport avec l’objectif introduit une discrimination dans la sélection des participants.",
+              "id": "q7",
+              "options": [
+                "Une sélection injuste fondée sur une caractéristique sans lien avec l’objectif poursuivi",
+                "Une garantie que les résultats seront automatiquement plus faciles à interpréter ensuite",
+                "Une précaution normale qui protège tous les participants de toute recherche future",
+                "Une simple préférence de recrutement sans conséquence sur l’équité de l’étude"
+              ],
+              "question": "Des chercheurs excluent des volontaires en raison d’une caractéristique génétique sans rapport avec l’objectif de l’étude. Quel problème se pose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Réduire une personne à une prédisposition la stigmatise au lieu de la considérer dans sa situation réelle.",
+              "id": "q8",
+              "options": [
+                "Une preuve d’aptitude, qui montrerait toutes ses capacités actuelles au travail",
+                "Une stigmatisation, qui transforme une probabilité en étiquette de toute la personne",
+                "Une information complète, qui décrirait fidèlement l’ensemble de la vie d’une personne",
+                "Un diagnostic certain, qui prédirait exactement tout son avenir médical à venir"
+              ],
+              "question": "Comment nomme-t-on le fait de réduire une personne à une seule prédisposition génétique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Être protégé suppose aussi pouvoir contester un usage discriminatoire de ses données génétiques.",
+              "id": "q9",
+              "options": [
+                "Une acceptation silencieuse, puisque les prédispositions ne mériteraient aucune protection",
+                "Aucune contestation possible, car toute donnée génétique déciderait automatiquement ensuite",
+                "Un recours pour contester cette décision et faire vérifier l’usage de la donnée litigieuse",
+                "Une diffusion publique de la donnée pour obliger l’autre partie à reculer par honte"
+              ],
+              "question": "Une décision défavorable semble fondée sur une donnée génétique injustement utilisée. Quelle voie le principe de protection suppose-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’égalité protège les personnes contre les refus fondés sur une simple prédisposition génétique.",
+              "id": "q10",
+              "options": [
+                "Seule l’apparence de bonne santé doit décider de l’égalité réelle des personnes",
+                "Toute prédisposition génétique doit être révélée à un employeur avant tout recrutement",
+                "Toute personne porteuse d’une prédisposition doit être tenue à l’écart des autres",
+                "Aucune prédisposition génétique ne doit, à elle seule, fermer l’accès à l’emploi, aux services ou à une vie respectée"
+              ],
+              "question": "Quelle phrase résume le mieux la non-discrimination en matière génétique ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Génétique : aucune décision discriminatoire"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "En santé, l’IA aide à décider sans se substituer au jugement responsable du soignant.",
+              "id": "q1",
+              "options": [
+                "Proposer une aide à l’analyse ou une alerte que le soignant peut vérifier",
+                "Décider seule du soin en engageant sa propre responsabilité à la place du clinicien",
+                "Laisser le soignant examiner la personne et décider en dernier",
+                "Remplacer l’écoute de la personne par la seule lecture d’un score produit automatiquement"
+              ],
+              "question": "Quel rôle une intelligence artificielle peut-elle jouer en santé selon un principe prudent ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La proposition d’un outil ne remplace ni l’examen de la personne ni les vérifications du soignant.",
+              "id": "q2",
+              "options": [
+                "Vérifier la proposition à la lumière de l’examen réel avant toute décision",
+                "Suivre automatiquement le programme, car il irait plus vite que l’examen",
+                "Écarter le patient et ne garder que la proposition produite par le programme",
+                "Présenter cette proposition au patient comme une certitude déjà établie"
+              ],
+              "question": "Un programme propose un diagnostic possible alors que le soignant observe autre chose chez le patient. Quelle conduite est prudente ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Soigner suppose un professionnel qui répond de sa décision, pas un programme laissé seul décideur.",
+              "id": "q3",
+              "options": [
+                "Parce qu’un programme possède déjà une conscience capable d’assumer seul ses erreurs",
+                "Parce qu’un soignant identifiable doit examiner, juger et répondre de la décision prise pour la personne concernée",
+                "Parce que la rapidité d’un programme suffirait à garantir la justesse de chaque décision grave",
+                "Parce que les patients préfèrent toujours une réponse automatique à une décision expliquée"
+              ],
+              "question": "Pourquoi la responsabilité d’une décision grave de soin ne peut-elle pas être déléguée à un programme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des données incomplètes affaiblissent une proposition : elle doit être vérifiée, pas obéie aveuglément.",
+              "id": "q4",
+              "options": [
+                "Combler imaginairement les lacunes pour obtenir une réponse ferme et rapide ensuite",
+                "Supposer que les données manquantes ne peuvent jamais affecter la proposition produite",
+                "Signaler ces lacunes et ne pas transformer une proposition fragile en décision automatique",
+                "Présenter la proposition au patient sans mentionner les informations pourtant absentes du dossier"
+              ],
+              "question": "Un outil d’IA propose une conduite à partir de données incomplètes du dossier. Quelle vigilance s’impose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Son aide utile reste subordonnée à la vérification et à la décision du soignant.",
+              "id": "q5",
+              "options": [
+                "À toutes les décisions, même lorsque le contexte humain est essentiel au soin",
+                "Au remplacement complet de l’entretien avec la personne avant chaque décision",
+                "À la désignation automatique des patients qui méritent ou non d’être écoutés",
+                "À des tâches d’aide vérifiables, sous le contrôle du jugement soignant"
+              ],
+              "question": "À quels usages l’IA doit-elle rester subordonnée en santé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une erreur d’outil doit être signalée et corrigée pour protéger les personnes soignées.",
+              "id": "q6",
+              "options": [
+                "Signaler l’erreur, la corriger et ajuster l’usage au lieu de la masquer discrètement",
+                "Transférer la faute aux patients qui ont fourni leurs informations au service concerné",
+                "Interdire toute discussion sur les limites de cet outil dans le service qui l’utilise",
+                "Continuer à l’utiliser en espérant que personne ne remarquera les erreurs commises"
+              ],
+              "question": "Un outil administratif utilisé en santé se trompe régulièrement sur certaines situations. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un score peut aider, mais il ne remplace ni le contexte ni l’écoute de la personne.",
+              "id": "q7",
+              "options": [
+                "Parce que la personne soignée ne devrait jamais connaître les raisons d’une décision importante",
+                "Parce qu’il ignore le contexte, l’histoire et les préférences que le soignant doit entendre",
+                "Parce que l’entretien avec le patient retarderait toujours une décision pourtant urgente",
+                "Parce qu’un score ne peut jamais contenir aucune information utile pour aider le soignant"
+              ],
+              "question": "Pourquoi un score produit par un programme ne doit-il pas résumer à lui seul une personne à soigner ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un outil de santé doit être éprouvé dans ses limites avant de servir à aider des décisions.",
+              "id": "q8",
+              "options": [
+                "La possibilité de s’en passer de tout contrôle humain une fois l’outil installé",
+                "Le silence des patients à propos de son usage réel dans les décisions de soin",
+                "Sa fiabilité, ses limites et son adéquation aux situations pour lesquelles on prévoit de l’employer",
+                "Sa seule rapidité commerciale et la nouveauté de son nom sur le marché disponible"
+              ],
+              "question": "Avant d’utiliser un nouvel outil d’IA en santé, que faut-il vérifier en principe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le soignant arbitre l’alerte avec son examen : ni obéissance automatique, ni rejet aveugle.",
+              "id": "q9",
+              "options": [
+                "Il doit ignorer toutes les alertes d’outils pour montrer qu’il reste seul maître à bord",
+                "Il doit laisser l’outil décider entre ses alertes contradictoires sans intervenir lui-même",
+                "Il doit suivre chaque alerte automatiquement, même si son examen dit le contraire au patient",
+                "Il peut la discuter à la lumière de son examen, sans la suivre ni l’ignorer aveuglément"
+              ],
+              "question": "Un soignant peut-il toujours ignorer une alerte utile proposée par un outil d’IA ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Aider sans remplacer : vérifier la proposition et garder la décision aux mains du soignant.",
+              "id": "q10",
+              "options": [
+                "Une aide à l’analyse soumise à vérification, pendant qu’un soignant examine, décide et répond de la décision",
+                "Un remplaçant complet de la relation et du jugement nécessaires au soin",
+                "Un décideur automatique qui dispense le soignant d’examiner et d’expliquer",
+                "Un gadget rapide dont la réponse doit être suivie sans jamais être discutée"
+              ],
+              "question": "Quelle phrase résume le bon usage de l’IA en santé ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "IA et santé : aider sans remplacer"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Dignité, cadre légal commun et débat démocratique encadrent ces questions sans imposer une seule vision.",
+              "id": "q1",
+              "options": [
+                "La seule disponibilité d’une technique suffit à fixer ce qui doit être permis",
+                "La dignité des personnes concernées doit guider la réflexion et les limites fixées",
+                "Une vision morale unique doit être imposée à tous sans débat ni pluralité reconnue",
+                "La loi établit un cadre commun débattu démocratiquement plutôt que des décisions improvisées"
+              ],
+              "question": "Quels principes généraux encadrent les débats sur la procréation ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Distinguer faits et choix de société permet de débattre du véritable désaccord en cause.",
+              "id": "q2",
+              "options": [
+                "Séparer les avis exprimés publiquement des expériences des personnes directement concernées",
+                "Séparer aussi les faits biologiques établis des choix éthiques et juridiques à débattre",
+                "Séparer les personnes favorables des personnes opposées avant d’écouter leurs raisons",
+                "Séparer les techniques récentes des techniques anciennes sans examiner leurs principes"
+              ],
+              "question": "Dans un débat sur la procréation, quelle première distinction aide à clarifier la discussion ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La possibilité technique ne tranche pas la question des limites dignes et légitimes à fixer ensemble.",
+              "id": "q3",
+              "options": [
+                "Parce que les lois ne peuvent jamais encadrer les pratiques touchant à la vie humaine naissante",
+                "Parce que toute nouveauté technique doit être rejetée sans examen des principes en jeu",
+                "Parce que pouvoir techniquement faire quelque chose ne dit pas encore ce qui est digne et légitime de décider collectivement",
+                "Parce que les questions de procréation ne concernent jamais la société dans son ensemble"
+              ],
+              "question": "Pourquoi refuser qu’une technique nouvelle décide à elle seule des limites légitimes en procréation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La loi donne un cadre commun débattu, sans prétendre abolir la pluralité des convictions.",
+              "id": "q4",
+              "options": [
+                "Interdire durablement tout débat public sur les principes qui sont en discussion ici",
+                "Imposer une seule conception morale complète à toute la population sans discussion préalable",
+                "Abandonner toute règle commune aux choix isolés de chaque équipe ou de chaque personne",
+                "Fixer un cadre commun après débat, tout en respectant la dignité et la pluralité des personnes concernées"
+              ],
+              "question": "Face à des convictions profondes et diverses sur la procréation, quel rôle joue la loi dans une démocratie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La dignité rappelle que les personnes ne sont pas de simples moyens et exigent protection.",
+              "id": "q5",
+              "options": [
+                "Ne pas traiter les personnes concernées comme de simples moyens au service d’un but extérieur à elles",
+                "Réduire la dignité à la seule efficacité technique obtenue par la pratique envisagée",
+                "Écarter toute considération de consentement au nom du progrès technique recherché",
+                "Confier la décision aux seuls désirs immédiats sans cadre légal ni limites communes"
+              ],
+              "question": "Que signifie placer la dignité au centre d’une réflexion sur la procréation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’accord libre protège les personnes, tout en laissant à la loi son rôle de cadre commun.",
+              "id": "q6",
+              "options": [
+                "Parce que le consentement d’une seule personne suffirait à supprimer toute limite légale commune",
+                "Parce qu’aucun projet touchant intimement des personnes ne devrait leur être imposé sans leur accord libre",
+                "Parce que la loi n’a plus aucun rôle dès lors qu’un accord privé a été librement donné",
+                "Parce que les désaccords de société disparaissent dès qu’une personne a personnellement consenti"
+              ],
+              "question": "Pourquoi le consentement libre des personnes concernées reste-t-il un principe essentiel dans ces débats ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les attentes comptent au débat, mais elles ne remplacent ni le cadre légal ni l’égalité.",
+              "id": "q7",
+              "options": [
+                "Oui, toute demande exprimée avec force suffit à créer à elle seule une règle légitime",
+                "Oui, ce qui peut être payé devient automatiquement acceptable dans tous les cas",
+                "Non, des limites communes débattues protègent la dignité et l’égalité au-delà des demandes individuelles",
+                "Non, aucune attente des personnes concernées ne mérite jamais d’être entendue ensuite"
+              ],
+              "question": "Une demande solvable ou une forte attente individuelle peut-elle à elle seule définir les limites légitimes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Ne pas pouvoir s’exprimer exige une vigilance accrue, jamais une autorisation d’agir sans égard.",
+              "id": "q8",
+              "options": [
+                "Pour permettre aux autres de décider sans précautions supplémentaires dans cette situation délicate",
+                "Pour considérer que la personne silencieuse accepte implicitement toutes les décisions envisagées",
+                "Pour dispenser les responsables d’expliquer les raisons de leurs choix à son égard",
+                "Pour que l’impossibilité de s’exprimer ne devienne jamais une raison d’agir sans égard pour ses intérêts"
+              ],
+              "question": "Pourquoi prévoir des protections renforcées lorsqu’une personne concernée ne peut pas exprimer son choix ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les faits biologiques éclairent la réflexion ; les limites relèvent aussi d’un choix débattu.",
+              "id": "q9",
+              "options": [
+                "Ces connaissances éclairent le débat, sans trancher à elles seules les choix éthiques et juridiques à fixer",
+                "Ces connaissances rendent inutile tout débat démocratique sur les limites à fixer ensemble",
+                "Ces connaissances interdisent de jamais réexaminer le cadre légal existant ensuite",
+                "Ces connaissances imposent automatiquement une seule réponse éthique à toute la société"
+              ],
+              "question": "Des connaissances biologiques évoluent au sujet de la vie naissante. Que peut-on en déduire prudemment pour la loi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Sans imposer une seule vision, clarifier, débattre et encadrer protège la dignité des personnes.",
+              "id": "q10",
+              "options": [
+                "Imposer une vision unique en interdisant toute discussion publique contraire ensuite",
+                "Clarifier les faits, débattre des principes, fixer un cadre légal protecteur et respecter la pluralité des convictions",
+                "Abandonner toute règle commune aux préférences isolées des équipes ou des personnes",
+                "Laisser la technique décider seule et présenter ce choix comme une évidence morale"
+              ],
+              "question": "Quelle phrase résume une démarche encadrée sur la procréation ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Procréation : dignité et cadre légal"
+        }
+      ],
+      "title": "Sciences et bioéthique"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Un phénomène naturel de rétention de chaleur, amplifié par certaines activités humaines.",
+              "id": "q1",
+              "options": [
+                "L’effet de serre signifie que la Terre ne reçoit plus aucune chaleur du Soleil",
+                "Certains gaz de l’atmosphère retiennent une partie de la chaleur émise par la surface terrestre",
+                "L’effet de serre est un trou qui laisserait toute la chaleur s’échapper dans l’espace",
+                "Les activités humaines peuvent amplifier ce phénomène en ajoutant des gaz à l’atmosphère"
+              ],
+              "question": "Quelles affirmations simples décrivent l’effet de serre ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’effet de serre naturel maintient une chaleur sans laquelle la planète serait beaucoup plus froide.",
+              "id": "q2",
+              "options": [
+                "La Terre ne recevrait plus jamais la lumière du Soleil chaque jour",
+                "La Terre deviendrait uniformément chaude en tous lieux et en toutes saisons",
+                "La Terre serait beaucoup plus froide",
+                "La Terre conserverait exactement le même équilibre thermique actuel"
+              ],
+              "question": "Sans l’effet de serre naturel, quel serait l’équilibre thermique de la planète ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’effet naturel est utile à l’équilibre ; c’est son amplification qui pose problème.",
+              "id": "q3",
+              "options": [
+                "Parce que toute chaleur retenue dans l’atmosphère serait en soi un phénomène anormal",
+                "Parce que les activités humaines supprimeraient directement la chaleur émise par la surface",
+                "Parce que l’effet naturel devrait disparaître totalement pour rétablir un équilibre durable",
+                "Parce que l’effet naturel équilibre, mais son amplification humaine le dérègle"
+              ],
+              "question": "Pourquoi dit-on que le problème actuel tient à l’amplification plutôt qu’à l’existence même de l’effet de serre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un état passager relève de la météo ; une tendance durable relève du climat.",
+              "id": "q4",
+              "options": [
+                "La météo décrit des états passagers, le climat des tendances durables observées sur de longues périodes",
+                "La météo expliquerait les gaz atmosphériques, tandis que le climat les ignorerait totalement",
+                "La météo concerne seulement la pluie, tandis que le climat concernerait seulement la chaleur",
+                "La météo serait définitive, alors que le climat changerait chaque jour sans aucune mesure"
+              ],
+              "question": "Quelle différence distingue la météo du climat dans cette question ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La couverture est une image : elle aide à comprendre une rétention partielle de chaleur.",
+              "id": "q5",
+              "options": [
+                "Elle transforme l’atmosphère en une couche solide et impénétrable à la lumière",
+                "Elle retient une partie de la chaleur au lieu de la laisser repartir aussitôt",
+                "Elle recouvre physiquement la Terre comme un tissu visible depuis le sol",
+                "Elle empêche totalement le Soleil d’éclairer la planète pendant la journée"
+              ],
+              "question": "Comment expliquer simplement l’image d’une couverture apportée par les gaz à effet de serre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des relevés comparables dans le temps et l’espace permettent d’établir des tendances durables.",
+              "id": "q6",
+              "options": [
+                "Pour ignorer les variations locales qui rendraient toute tendance générale impossible à établir",
+                "Pour prouver que le temps d’un seul jour ici ou là résume à lui seul le climat entier",
+                "Pour établir des tendances fiables sur des relevés répétés",
+                "Pour remplacer les mesures par une simple moyenne des opinions recueillies dans le public"
+              ],
+              "question": "Pourquoi les scientifiques suivent-ils les gaz atmosphériques à de nombreux endroits et sur de longues durées ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Réchauffer l’équilibre général peut dérégler chaleur, eau et milieux de vie, sans les rendre uniformes.",
+              "id": "q7",
+              "options": [
+                "Une météo quotidienne soudainement identique dans tous les lieux du monde",
+                "Une disparition complète de toute saison froide partout sur la planète",
+                "Un refroidissement durable causé par le surplus de chaleur retenue dans l’atmosphère",
+                "Des dérèglements de la chaleur et du cycle de l’eau qui éprouvent les milieux de vie"
+              ],
+              "question": "Quelles conséquences générales une amplification durable de l’effet de serre peut-elle favoriser ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un détail encore incertain ne supprime pas un fait général établi par des mesures convergentes.",
+              "id": "q8",
+              "options": [
+                "Elle n’efface pas le fait général d’amplification établi par l’ensemble des mesures comparables",
+                "Elle prouve que le phénomène général d’amplification peut être traité comme une simple invention",
+                "Elle autorise à ignorer toute tendance durable observée dans les mesures recueillies",
+                "Elle impose de confondre un détail local encore discuté avec le fait général lui-même"
+              ],
+              "question": "Une incertitude subsiste sur certains effets locaux précis. Que faut-il en déduire prudemment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Agir sur les sources vise l’amplification humaine, non la suppression de l’effet naturel.",
+              "id": "q9",
+              "options": [
+                "Parce que cela supprimerait immédiatement tout l’effet de serre naturel de la planète",
+                "Parce qu’en limiter les sources limite l’amplification du dérèglement",
+                "Parce que cela rendrait toute adaptation des territoires aux risques devenue sans objet ensuite",
+                "Parce que cela empêcherait le Soleil de réchauffer normalement la surface terrestre chaque jour"
+              ],
+              "question": "Pourquoi réduire les émissions de gaz qui amplifient l’effet de serre reste-t-il une piste cohérente ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Naturel et utile à l’équilibre, l’effet de serre devient un dérèglement lorsqu’il est amplifié.",
+              "id": "q10",
+              "options": [
+                "Un trou dans l’atmosphère par lequel toute la chaleur de la Terre s’échapperait définitivement",
+                "Un plafond solide qui empêcherait le Soleil d’éclairer la planète en journée",
+                "Un équilibre naturel utile, dérèglé par son amplification humaine",
+                "Un simple mot pour désigner le temps qu’il fait pendant une seule journée donnée"
+              ],
+              "question": "Quelle phrase résume simplement l’effet de serre et son amplification ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Effet de serre : comprendre l’équilibre"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Ceux qui viendront après nous ne débattent pas aujourd’hui : nos choix doivent garder leur avenir ouvert.",
+              "id": "q1",
+              "options": [
+                "Tenir compte d’effets durables de nos choix sur les conditions de vie de ceux qui viendront après nous",
+                "Réserver toutes les décisions importantes aux seules personnes présentes pendant le débat",
+                "Reporter systématiquement sur l’avenir les coûts et les difficultés créés aujourd’hui",
+                "Préserver des options et des milieux de vie pour des personnes qui ne participent pas à la décision présente"
+              ],
+              "question": "Quelles situations montrent une responsabilité envers les générations futures ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un aménagement durable transmet ses effets, favorables ou coûteux, à des personnes qui n’ont pas choisi.",
+              "id": "q2",
+              "options": [
+                "Parce que les générations futures approuvent toujours d’avance les décisions présentes prises pour elles",
+                "Parce qu’un aménagement ne peut jamais être modifié par ceux qui hériteront ensuite du territoire",
+                "Parce que le confort immédiat dispense de réfléchir aux effets transmis aux personnes à venir",
+                "Parce qu’infrastructures et choix d’urbanisation durent souvent bien au-delà de ceux les ayant décidés"
+              ],
+              "question": "Pourquoi une décision d’aménagement prise aujourd’hui engage-t-elle les générations futures ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La réversibilité préserve la liberté future de corriger ce que le présent ne peut pas prévoir entièrement.",
+              "id": "q3",
+              "options": [
+                "Parce qu’une solution réversible laisse aux générations suivantes la possibilité de corriger un choix devenu inadapté",
+                "Parce qu’une solution définitive protègerait mieux l’avenir en interdisant toute correction ultérieure possible",
+                "Parce que réversible signifierait qu’aucune décision présente ne peut jamais avoir d’effet durable réel",
+                "Parce qu’une solution réversible coûte toujours moins cher qu’une solution définitive bien étudiée ensemble"
+              ],
+              "question": "Face à un avenir incertain, pourquoi préférer parfois une solution réversible à une solution définitive ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Éviter une dette environnementale, c’est ne pas transférer aux suivants le coût de nos dégradations présentes.",
+              "id": "q4",
+              "options": [
+                "Leur transmettre des milieux déjà dégradés en espérant qu’elles trouveront seules les moyens de les réparer",
+                "Ne pas transmettre aux suivants des dégradations coûteuses à réparer",
+                "Leur interdire de modifier quoi que ce soit dans l’organisation des territoires hérités ensuite",
+                "Leur laisser uniquement des dettes financières ordinaires sans aucun rapport avec l’environnement de vie"
+              ],
+              "question": "Que signifie ne pas léguer aux générations futures une dette environnementale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des principes, des règles et des évaluations de long terme donnent une voix aux absents à venir.",
+              "id": "q5",
+              "options": [
+                "Par la seule préférence des personnes les plus âgées présentes, supposée représenter tous les absents",
+                "Par l’abandon de toute évaluation dès lors que les personnes concernées ne sont pas encore nées",
+                "Par des lois et une évaluation des effets transmis au-delà du présent",
+                "Par un vote direct des générations futures organisé pendant la réunion présente des habitants"
+              ],
+              "question": "Comment les intérêts des générations futures peuvent-ils être pris en compte dans un débat présent ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le confort immédiat doit être pesé avec les options durablement fermées aux personnes à venir.",
+              "id": "q6",
+              "options": [
+                "Le confort immédiat doit-il dispenser d’examiner les effets transmis bien au-delà de la décision présente",
+                "Les générations futures hériteront-elles automatiquement des mêmes possibilités que les personnes présentes aujourd’hui",
+                "La ressource partagée pourra-t-elle toujours être remplacée sans coût par les générations suivantes",
+                "Ce confort présent justifie-t-il de fermer durablement des options aux générations qui suivront dans ce territoire ?"
+              ],
+              "question": "Un choix procure un confort immédiat mais épuise durablement une ressource partagée. Quelle question s’impose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Préserver des options respecte la liberté future au lieu de verrouiller l’avenir depuis le présent.",
+              "id": "q7",
+              "options": [
+                "Pour laisser aux suivants adapter leurs choix à des besoins nouveaux",
+                "Pour transformer chaque décision présente en engagement irréversible au nom des personnes à venir",
+                "Pour éviter de décider quoi que ce soit aujourd’hui et reporter indéfiniment toutes les difficultés en suspens",
+                "Pour supposer que les générations futures n’auront aucun besoin réel dans leur vie quotidienne à venir"
+              ],
+              "question": "Pourquoi préserver des options futures plutôt que tout verrouiller aujourd’hui ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un projet durable se juge aussi aux charges qu’il transmettra longtemps après sa réalisation initiale.",
+              "id": "q8",
+              "options": [
+                "Les souvenirs des décideurs, sans rapport avec les obligations concrètes laissées ensuite aux suivants",
+                "Les coûts futurs d’entretien, de réparation et d’adaptation pour la collectivité",
+                "Les seuls coûts immédiats de lancement, en ignorant tout ce qui viendra ensuite pour le projet présenté",
+                "Les économies espérées un jour, sans comparer les charges transmises aux collectivités à venir"
+              ],
+              "question": "Dans l’évaluation d’un projet durable, quels coûts différés faut-il aussi examiner ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Transmettre des connaissances arme les suivants pour entretenir et adapter un héritage commun.",
+              "id": "q9",
+              "options": [
+                "Parce qu’elle dispenserait les générations présentes de réparer leurs propres dégradations actuelles",
+                "Parce qu’elle permettrait aux adultes présents de décider définitivement à leur place dans l’avenir",
+                "Parce qu’elle leur donne les moyens de comprendre, d’entretenir et d’adapter ce qu’ils hériteront collectivement",
+                "Parce qu’elle rendrait inutile toute protection présente des milieux de vie partagés avec les suivants"
+              ],
+              "question": "Pourquoi transmettre des connaissances sur l’environnement aux plus jeunes relève-t-il de cette responsabilité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Agir au présent sans hypothéquer l’avenir : telle est la responsabilité envers les générations futures.",
+              "id": "q10",
+              "options": [
+                "Interdire aux générations futures de modifier quoi que ce soit dans les territoires hérités de nous",
+                "Disposer sans limite du présent en laissant aux suivants le soin de réparer nos dégradations",
+                "Décider pour l’avenir sans jamais examiner les effets durables de nos choix présents collectifs",
+                "Employer aujourd’hui nos libertés sans hypothéquer la planète ni les choix de ceux qui viendront"
+              ],
+              "question": "Quelle phrase résume la responsabilité intergénérationnelle en matière d’environnement ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Agir aujourd’hui, penser aux générations futures"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Connaître l’exposition et débattre des aménagements adaptent le territoire mieux que l’improvisation individuelle.",
+              "id": "q1",
+              "options": [
+                "Laisser chaque habitant construire seul sans aucune règle commune d’aménagement du territoire",
+                "Éclairer les choix d’implantation et de protection par une connaissance partagée des zones exposées",
+                "Débattre collectivement des aménagements à protéger, adapter ou éviter selon les risques connus",
+                "Ignorer durablement les zones exposées jusqu’à ce qu’un dommage grave survienne sur place"
+              ],
+              "question": "Quelles démarches adaptent un territoire exposé à des risques naturels ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Adapter, c’est organiser les implantations et les protections pour réduire durablement l’exposition.",
+              "id": "q2",
+              "options": [
+                "Organiser durablement les lieux de vie pour réduire l’exposition aux dangers connus",
+                "Attendre chaque catastrophe pour reconstruire exactement au même endroit ensuite",
+                "Supprimer tout risque de la nature par une seule construction de protection définitive",
+                "Confier aux seuls habitants la responsabilité de se protéger sans aucune aide collective"
+              ],
+              "question": "Adapter un territoire aux risques, qu’est-ce que cela signifie concrètement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un risque territorial se traite à l’échelle des réseaux et des implantations, pas seulement maison par maison.",
+              "id": "q3",
+              "options": [
+                "Parce que chaque habitant devrait théoriquement pouvoir construire seul toutes les protections nécessaires",
+                "Parce que digues, réseaux et urbanisme relèvent d’une organisation collective",
+                "Parce que les risques naturels respecteraient toujours les limites des propriétés privées bien gardées",
+                "Parce qu’informer les habitants rendrait automatiquement sûres toutes les implantations envisagées"
+              ],
+              "question": "Pourquoi la seule vigilance individuelle ne suffit-elle pas face aux risques d’un territoire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Combiner implantation prudente, espaces pour l’eau et adaptation des bâtiments réduit l’exposition réelle.",
+              "id": "q4",
+              "options": [
+                "Autoriser davantage de constructions exposées afin de rentabiliser au maximum les terrains concernés",
+                "Supprimer toute information sur l’exposition pour éviter d’inquiéter les futurs habitants du secteur",
+                "Limiter les constructions exposées, préserver l’expansion de l’eau, adapter les bâtiments",
+                "Protéger uniquement les biens les plus visibles en ignorant les réseaux et les accès de secours"
+              ],
+              "question": "Face à une zone régulièrement inondable, quelles adaptations peuvent se combiner dans un débat d’aménagement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Implanter durablement des élèves exige de comparer l’exposition connue aux sites réellement possibles.",
+              "id": "q5",
+              "options": [
+                "Si le terrain exposé peut être obtenu plus rapidement sans comparer sa sécurité à celle du site alternatif",
+                "Si les futurs élèves accepteront ensuite de porter seuls les conséquences d’une implantation dangereuse",
+                "Si le faible coût initial du terrain exposé suffit à compenser durablement le danger prévisible encouru",
+                "Si l’exposition connue justifie ou non cette implantation, plutôt qu’un site moins dangereux disponible pour les élèves"
+              ],
+              "question": "Une commune envisage une nouvelle école dans une zone fortement exposée alors qu’un terrain plus sûr existe. Que faut-il examiner ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Suivre et ajuster permet de faire évoluer l’adaptation avec les risques et les usages observés.",
+              "id": "q6",
+              "options": [
+                "Parce que l’évolution des risques et des usages peut rendre nécessaire un ajustement des protections mises en place",
+                "Parce que chaque étape doit être décidée sans mesurer jamais ses effets sur les habitants concernés",
+                "Parce que les risques naturels cesseraient de changer dès la première adaptation réalisée sur le territoire",
+                "Parce qu’une protection territoriale définitive dispenserait définitivement de tout suivi ultérieur organisé"
+              ],
+              "question": "Pourquoi une adaptation territoriale doit-elle souvent procéder par étapes suivies et révisables ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Protéger un territoire est un effort collectif dont la répartition doit être débattue équitablement.",
+              "id": "q7",
+              "options": [
+                "Personne, car l’adaptation d’un territoire ne devrait jamais coûter quoi que ce soit à la collectivité",
+                "La collectivité peut le partager selon des règles débattues",
+                "Les générations futures, puisque les protections durables leur profiteraient sans effort présent partagé",
+                "Chaque habitant exposé doit financer seul la protection de son logement, même sans moyens disponibles"
+              ],
+              "question": "Qui doit supporter l’effort financier d’une adaptation territoriale nécessaire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une information claire précède des choix responsables au lieu de révéler le danger après coup.",
+              "id": "q8",
+              "options": [
+                "Pour transférer aux seuls habitants toute la responsabilité des mauvais choix d’implantation passés",
+                "Pour remplacer les règles d’aménagement par une simple mention des risques dans les documents",
+                "Pour éclairer leurs choix et les aménagements débattus",
+                "Pour les décourager de toute participation aux décisions collectives concernant leur propre territoire"
+              ],
+              "question": "Pourquoi informer clairement les habitants et les futurs occupants d’une exposition aux risques ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un risque partagé exige une décision à l’échelle du territoire entier, pas seulement commune par commune.",
+              "id": "q9",
+              "options": [
+                "Les décisions isolées rendent inutile toute connaissance commune de l’exposition des différents lieux",
+                "Les habitants des autres communes subiraient seulement les effets agréables des protections décidées ailleurs",
+                "Chaque commune protège automatiquement l’ensemble du bassin ou du territoire traversé par le risque",
+                "Une protection locale peut déplacer le danger vers des voisins situés plus loin dans le même territoire"
+              ],
+              "question": "Un risque traverse plusieurs communes, mais chacune décide isolément ses protections. Quel problème apparaît ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Adapter un territoire, c’est organiser durablement et collectivement ses implantations face aux risques connus.",
+              "id": "q10",
+              "options": [
+                "Connaître les expositions, débattre des protections, puis suivre et ajuster",
+                "Escompter qu’une seule protection définitive supprimera durablement tous les dangers naturels du territoire",
+                "Construire partout de la même façon et réparer seulement après chaque dommage subi sur place",
+                "Laisser chaque habitant se protéger seul sans règles communes ni connaissance partagée des risques"
+              ],
+              "question": "Quelle phrase résume l’adaptation des territoires aux risques ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Adapter les territoires aux risques"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Protéger, adapter ou déplacer sont des options à comparer selon exposition, besoins et possibilités réelles.",
+              "id": "q1",
+              "options": [
+                "Protéger sur place, adapter les constructions ou limiter les usages selon l’exposition et les besoins",
+                "Reconstruire systématiquement au même endroit sans jamais examiner l’exposition connue des lieux",
+                "Déplacer certaines activités vers des lieux moins exposés quand cette possibilité est réellement envisageable",
+                "Abandonner toute décision collective en laissant chaque foyer supporter seul le danger encouru"
+              ],
+              "question": "Quelles options un territoire exposé peut-il débattre avant de décider ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une protection durable se compare à ses effets complets : entretien, coûts et conséquences pour les autres secteurs.",
+              "id": "q2",
+              "options": [
+                "La rapidité de chantier espérée sans regarder ni l’exposition ni les effets pour les voisins",
+                "La protection attendue, ses charges d’entretien et ses effets sur les autres secteurs exposés",
+                "Le seul coût initial de construction en ignorant l’entretien durable et les déplacements possibles du danger",
+                "L’avis des seuls riverains bénéficiant immédiatement de la protection envisagée par le projet"
+              ],
+              "question": "Une digue protège un secteur, mais son coût est durable. Que faut-il comparer avant de décider ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une carte éclaire l’exposition ; la décision doit aussi peser besoins, alternatives et effets humains du déplacement.",
+              "id": "q3",
+              "options": [
+                "Parce que déplacer des habitations serait toujours plus simple que toute autre adaptation possible envisagée ici",
+                "Parce qu’une carte des risques rendrait immédiatement inutiles toutes les connaissances sur les terrains concernés",
+                "Parce qu’il faut aussi examiner les besoins, les alternatives, les attachements au lieu et les effets sociaux du déplacement",
+                "Parce que les habitants exposés ne devraient jamais être écoutés quand leur lieu de vie est en question"
+              ],
+              "question": "Pourquoi ne peut-on pas décider de déplacer des habitations uniquement à partir d’une carte des risques ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Associer les habitants à l’examen des adaptations possibles et de leurs limites réelles protège la décision.",
+              "id": "q4",
+              "options": [
+                "Renoncer à tout aménagement en espérant que l’exposition cessera d’elle-même de poser problème ensuite",
+                "Leur promettre une protection totale et définitive afin d’obtenir leur accord immédiat au projet présenté",
+                "Décider leur déplacement sans discussion en invoquant seulement la difficulté technique rencontrée ici",
+                "Examiner avec les habitants des adaptations possibles et leurs limites"
+              ],
+              "question": "Un quartier est très attaché à son lieu, mais une protection complète y paraît difficile. Quelle démarche reste juste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Prioriser protège d’abord les personnes et les usages essentiels, selon des critères débattus et explicites.",
+              "id": "q5",
+              "options": [
+                "Selon des critères débattus, risques, usages essentiels et vulnérabilités",
+                "Selon la valeur immobilière des seuls quartiers les plus aisés du territoire concerné par le projet",
+                "Selon l’ordre d’arrivée des demandes individuelles, sans comparer les expositions ni les besoins essentiels",
+                "Selon la visibilité médiatique des lieux, plutôt que selon les dangers réellement encourus par les habitants"
+              ],
+              "question": "Face à des ressources limitées, comment prioriser des protections territoriales ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une adaptation juste ne se contente pas de déplacer le danger des uns vers les autres dans le territoire.",
+              "id": "q6",
+              "options": [
+                "Se féliciter du seul secteur protégé et laisser les voisins gérer seuls le danger déplacé ensuite",
+                "Examiner le territoire entier et corriger la décision si elle déplace le danger vers d’autres habitants",
+                "Construire une seconde protection sans comprendre pourquoi le danger a été déplacé vers le secteur voisin",
+                "Cesser toute mesure de l’exposition afin de ne plus découvrir de tels effets de déplacement indirects"
+              ],
+              "question": "Une protection nouvelle réduit un risque ici, mais reporte l’eau ou le danger vers un secteur voisin. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Ceux qui vivront avec le choix apportent des usages réels et subissent durablement ses conséquences.",
+              "id": "q7",
+              "options": [
+                "Parce que leur seule présence garantirait automatiquement la sécurité définitive du lieu choisi pour s’installer",
+                "Parce qu’ils devraient supporter seuls les conséquences d’un danger que les règles auraient ignoré avant eux",
+                "Parce qu’ils vivront avec les conséquences de ce choix et peuvent éclairer des usages mal connus des décideurs",
+                "Parce que consulter les futurs occupants dispenserait de toute étude sérieuse de l’exposition du site envisagé"
+              ],
+              "question": "Pourquoi associer les futurs occupants à une décision d’implantation dans un lieu exposé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Évaluer une adaptation compare prix durable, dommages évités, personnes protégées et répartition des charges.",
+              "id": "q8",
+              "options": [
+                "En rejetant le projet dès que son prix initial dépasse celui d’une simple réparation réalisée après coup",
+                "En comptant seulement les biens matériels protégés sans examiner la sécurité des personnes qui y vivent durablement",
+                "En oubliant les charges d’entretien future du projet pour obtenir une décision rapidement favorable au chantier",
+                "En comparant ses charges durables aux dommages évités, aux personnes protégées et à ceux qui supporteront les coûts"
+              ],
+              "question": "Un projet d’adaptation est coûteux, mais évite des dommages répétés. Comment l’évaluer sans se limiter au prix initial ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une protection insuffisante doit être réexaminée à partir des limites réellement observées sur place.",
+              "id": "q9",
+              "options": [
+                "Signaler, réexaminer les limites observées et ajuster l’adaptation plutôt que défendre le projet initial à tout prix",
+                "Attendre un dommage plus grave avant d’accepter d’examiner les limites déjà observées par les habitants",
+                "Interdire aux habitants de signaler les insuffisances pour préserver la réputation des décideurs du projet",
+                "Répondre que les travaux réalisés rendent toute nouvelle critique des habitants automatiquement illégitime"
+              ],
+              "question": "Après travaux, certains habitants constatent que la protection ne suffit pas lors d’événements plus forts. Quelle suite est responsable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Responsable est un choix comparé, écouté et suivi, qui ne fait pas payer le danger par d’autres seulement.",
+              "id": "q10",
+              "options": [
+                "Reconstruire indéfiniment au même endroit en refusant de discuter l’exposition pourtant connue du site",
+                "Comparer protection, adaptation et déplacement possibles, écouter les habitants et ne pas simplement déplacer le danger ailleurs",
+                "Laisser les plus exposés décider seuls de leur sort sans solidarité ni règles communes de territoire",
+                "Protéger un lieu à tout prix sans examiner ni ses limites ni ses effets sur les territoires voisins concernés"
+              ],
+              "question": "Quelle phrase résume un choix d’aménagement responsable sous le risque ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Choisir où protéger et où s’adapter"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "La santé publique agit sur les conditions communes, l’accès et l’information, pas seulement sur les volontés isolées.",
+              "id": "q1",
+              "options": [
+                "La seule volonté individuelle, même lorsque les conditions de vie exposent durablement au risque",
+                "Un accès organisé à l’eau potable, à l’assainissement et à des environnements de vie sains",
+                "Le silence sur les risques afin d’éviter toute responsabilité collective dans leur prévention",
+                "Une information claire et un accès réel aux services de prévention et de soin pour tous"
+              ],
+              "question": "Quelles conditions collectives protègent la santé de toute une population ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Quand le milieu de vie expose durablement un groupe, la réponse relève de la santé publique.",
+              "id": "q2",
+              "options": [
+                "Parce que la santé collective ignorerait toujours les environnements où vivent les populations",
+                "Parce qu’une exposition commune ne pourrait jamais être réduite par une action organisée ensemble",
+                "Parce qu’il expose collectivement des personnes par leurs conditions de vie répétées",
+                "Parce qu’il ne concernerait que la responsabilité morale de chaque habitant pris isolément"
+              ],
+              "question": "Une pollution durable d’un quartier nuit à la santé de ses habitants. Pourquoi s’agit-il d’un enjeu de santé publique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Rendre le geste possible dans le quotidien transforme une bonne intention en habitude réellement tenable.",
+              "id": "q3",
+              "options": [
+                "Parce que les personnes mal informées seraient seules responsables des risques créés par leur environnement",
+                "Parce que faciliter un geste empêcherait toute réflexion personnelle sur son utilité réelle pour la santé",
+                "Parce qu’un conseil répété suffirait toujours à surmonter des conditions de vie défavorables aux habitants",
+                "Parce que des accès et des lieux adaptés aident à agir durablement"
+              ],
+              "question": "Pourquoi rendre un comportement protecteur facile dans la vie quotidienne est-il souvent plus efficace qu’un simple conseil ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Prévenir, c’est agir en amont sur les expositions et les conditions favorables à la santé.",
+              "id": "q4",
+              "options": [
+                "Réduire les expositions et favoriser des conditions favorables avant même que les problèmes de santé ne surviennent",
+                "Attribuer aux malades la seule responsabilité des risques créés par leurs conditions collectives de vie",
+                "Attendre que les personnes soient malades pour organiser seulement les réponses aux urgences présentes",
+                "Réserver l’information utile aux seuls professionnels, sans jamais la rendre accessible au public concerné"
+              ],
+              "question": "Que vise une politique de prévention bien comprise ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une information comprise par tous soutient des choix libres et une prévention réellement accessible.",
+              "id": "q5",
+              "options": [
+                "Pour que seuls les professionnels puissent ensuite décider à la place des personnes concernées",
+                "Pour que chacun puisse comprendre les risques et les moyens de protection qui le concernent directement",
+                "Pour simplifier seulement l’affichage des services sans chercher à être comprise par les personnes visées",
+                "Pour éviter de répondre aux questions des personnes qui comprennent moins vite que les autres"
+              ],
+              "question": "Pourquoi une information sanitaire doit-elle être adaptée aux langues, aux âges et aux situations des personnes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un environnement qui rend le geste possible aide davantage qu’un blâme adressé aux personnes les plus exposées.",
+              "id": "q6",
+              "options": [
+                "Oui, mais seulement si les personnes qui ne suivent pas ces habitudes sont publiquement blâmées ensuite",
+                "Non, tout comportement de santé dépendrait seulement d’une volonté individuelle parfaitement isolée des conditions",
+                "Oui, des lieux, des rythmes et des services adaptés rendent le geste protecteur possible pour beaucoup plus de personnes",
+                "Non, un environnement favorable dispenserait les personnes de comprendre les raisons du geste protecteur recommandé"
+              ],
+              "question": "Des habitudes protectrices deviennent-elles plus faciles quand l’environnement collectif les soutient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Protéger la santé sans désigner les malades comme fautifs respecte les personnes tout en agissant sur les risques.",
+              "id": "q7",
+              "options": [
+                "Réserver le respect aux seules personnes qui suivent parfaitement toutes les recommandations transmises",
+                "Montrer les malades comme des exemples négatifs pour inciter les autres à changer leurs comportements quotidiens",
+                "Cacher toute information sur les maladies afin que personne ne puisse jamais être concerné par la prévention",
+                "Centrer les messages sur les risques et les moyens de protection, sans présenter les malades comme des fautifs"
+              ],
+              "question": "Comment éviter qu’une prévention collective stigmatise les personnes malades ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les indicateurs aident à suivre une évolution collective et à ajuster les mesures sans figer les décisions.",
+              "id": "q8",
+              "options": [
+                "Pour repérer des évolutions, évaluer les mesures prises et corriger celles qui restent inefficaces ou injustes",
+                "Pour classer définitivement les personnes selon leur valeur supposée pour la collectivité concernée",
+                "Pour remplacer toute écoute des habitants par la seule lecture de courbes produites chaque année",
+                "Pour prouver d’avance que les mesures déjà décidées ne pourront jamais être remises en question ensuite"
+              ],
+              "question": "Pourquoi suivre des indicateurs de santé dans le temps pour une population ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La distance peut transformer un droit commun en accès inégal, surtout pour les personnes les plus exposées.",
+              "id": "q9",
+              "options": [
+                "Une simple question de distance sans rapport avec l’égalité réelle d’accès à la prévention organisée",
+                "Un accès inégal qui laisse les personnes les plus exposées avec le moins de moyens réels de se protéger",
+                "Une preuve que les habitants concernés ne souhaitent jamais se protéger contre les risques présents",
+                "Un avantage organisationnel, puisque les services resteraient surtout accessibles aux personnes déjà favorisées"
+              ],
+              "question": "Un service de prévention est loin des quartiers où les besoins sont les plus importants. Quel problème collectif se pose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La santé publique protège collectivement en agissant sur les conditions, l’accès et les habitudes, sans blâme des malades.",
+              "id": "q10",
+              "options": [
+                "Rappeler seulement aux individus de mieux se comporter, même quand leurs conditions de vie les exposent durablement",
+                "Réserver la prévention aux personnes déjà capables de payer ou de se déplacer facilement vers les services",
+                "Agir sur les conditions de vie, l’accès à la prévention et les habitudes communes pour protéger toute la population sans stigmatiser les malades",
+                "Attendre les maladies pour les soigner sans jamais réduire les expositions communes qui les favorisent"
+              ],
+              "question": "Quelle phrase résume la santé publique comme responsabilité collective ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "La santé publique, affaire collective"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Des accès concrets et des habitudes communes installent durablement les comportements protecteurs.",
+              "id": "q1",
+              "options": [
+                "Des lieux et des services qui donnent réellement accès aux gestes utiles pour la santé au quotidien",
+                "Des affiches isolées sans aucun moyen concret d’agir dans la vie quotidienne des personnes concernées",
+                "Des reproches publics adressés aux malades pour les rendre responsables des risques collectifs subis",
+                "Des rythmes et des règles communes qui installent des habitudes protectrices durables pour les groupes"
+              ],
+              "question": "Quelles organisations collectives rendent des comportements protecteurs plus faciles ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un cadre quotidien adapté rend les gestes protecteurs réalisables par tous, pas seulement par les plus motivés.",
+              "id": "q2",
+              "options": [
+                "Parce que l’organisation collective dispenserait les élèves de comprendre les raisons de ces gestes utiles",
+                "Parce qu’un règlement suffirait à produire automatiquement des habitudes favorables sans aucun moyen concret",
+                "Parce que seuls les élèves déjà convaincus devraient bénéficier des aménagements collectifs mis en place",
+                "Parce que des pauses, des activités et des repas pensés ensemble rendent les gestes possibles chaque jour"
+              ],
+              "question": "À l’école, pourquoi organiser le temps et les lieux peut-il protéger la santé des élèves ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Offrir réellement des choix équilibrés rend le comportement protecteur possible au moment même de décider.",
+              "id": "q3",
+              "options": [
+                "Proposer aussi des aliments variés et accessibles, pour que le choix équilibré soit possible au moment du repas",
+                "Culpabiliser les élèves qui choisissent autre chose afin qu’ils modifient immédiatement leurs préférences alimentaires",
+                "Interdire toute discussion avec les familles sur les menus et les besoins des élèves concernés par ces repas",
+                "Afficher seulement des recommandations nutritionnelles sans modifier l’offre concrète proposée aux convives"
+              ],
+              "question": "Une cantine veut favoriser des repas équilibrés au quotidien. Quelle mesure est la plus structurante ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Partager durablement un air intérieur impose un entretien collectif, pas seulement une vigilance individuelle isolée.",
+              "id": "q4",
+              "options": [
+                "Parce que l’inconfort ressenti par certains suffirait à prouver que l’air du lieu est parfaitement sain",
+                "Parce que l’exposition répétée de nombreuses personnes exige entretien, aération et règles communes de protection",
+                "Parce qu’un lieu collectif ne devrait jamais faire l’objet d’un entretien organisé par ses responsables",
+                "Parce que chaque personne exposée pourrait seule purifier durablement l’air de tout le lieu fréquenté"
+              ],
+              "question": "Pourquoi l’air intérieur d’un lieu collectif fréquenté relève-t-il d’une responsabilité partagée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Intégrer le mouvement au quotidien le rend accessible à tous, au lieu de le réserver aux sportifs déjà entraînés.",
+              "id": "q5",
+              "options": [
+                "Remplacer toute autre forme de prévention par le seul exercice physique pratiqué occasionnellement le week-end",
+                "Dispenser les élèves de toute précaution ordinaire au nom de l’activité physique organisée dans l’établissement",
+                "Rendre le mouvement régulier accessible à tous dans la journée, sans le réserver aux seuls sportifs déjà entraînés",
+                "Classer publiquement les élèves selon leur performance pour stimuler une compétition quotidienne générale entre eux"
+              ],
+              "question": "Des activités physiques quotidiennes sont intégrées au rythme d’un établissement. Quel bénéfice collectif vise-t-on ainsi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une règle protectrice doit rester examinable : écouter les gênes réelles permet parfois une protection aussi efficace autrement.",
+              "id": "q6",
+              "options": [
+                "Supprimer immédiatement toute règle collective dès qu’une personne déclare être légèrement gênée par son application",
+                "Appliquer la règle seulement aux personnes les moins capables de contester sa mise en œuvre concrète",
+                "Maintenir la règle sans jamais écouter les usages gênés afin de montrer l’autorité des responsables désignés",
+                "Examiner ses effets réels, entendre les personnes gênées et ajuster la règle si une protection aussi efficace est possible autrement"
+              ],
+              "question": "Une règle collective protège la santé, mais elle gêne certains usages légitimes. Quelle démarche convient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Quand un geste devient normal dans un groupe, il devient plus facile à adopter et à répéter durablement.",
+              "id": "q7",
+              "options": [
+                "Parce qu’un geste devenu normal dans un groupe demande moins d’effort pour être adopté et répété chaque jour",
+                "Parce que les groupes sportifs seraient les seuls milieux capables de produire des habitudes réellement protectrices",
+                "Parce qu’une norme de groupe dispenserait chacun de comprendre les raisons du geste proposé aux membres",
+                "Parce qu’il suffirait de rendre un comportement honteux pour que les habitudes favorables s’installent durablement"
+              ],
+              "question": "Pourquoi les normes entre pairs peuvent-elles soutenir des habitudes favorables à la santé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Des conditions de travail adaptées limitent durablement les expositions au lieu d’exiger une résistance individuelle constante.",
+              "id": "q8",
+              "options": [
+                "La rapidité de production obtenue en supprimant les pauses et les protections jugées momentanément gênantes",
+                "Des rythmes, des espaces et des moyens de travail pensés pour limiter les expositions et les fatigues évitables au quotidien",
+                "La seule résistance personnelle des travailleurs aux conditions difficiles imposées durablement par l’organisation du travail",
+                "L’absence de toute règle commune, qui laisserait chaque salarié gérer seul les risques présents dans son poste"
+              ],
+              "question": "Un lieu de travail sain ne se résume pas aux soins individuels. Quelles conditions collectives y contribuent ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Agir sur les conditions rend le geste possible à grande échelle, au lieu de seulement le recommander à chacun.",
+              "id": "q9",
+              "options": [
+                "Elle remplace toute mesure concrète par une affiche destinée à modifier seulement les attitudes déclarées",
+                "Elle répète davantage de conseils aux mêmes personnes sans jamais changer leurs conditions concrètes de vie",
+                "Elle modifie les conditions concrètes qui rendent le geste protecteur possible pour un grand nombre de personnes",
+                "Elle attribue publiquement les comportements aux fautes personnelles des personnes les plus exposées aux risques"
+              ],
+              "question": "Comment distinguer une prévention environnementale d’un simple rappel individuel ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un milieu protecteur rend le bon geste possible au quotidien plutôt que de seulement le recommander ou le blâmer.",
+              "id": "q10",
+              "options": [
+                "Multiplier les affiches sans jamais donner aux personnes les moyens concrets d’agir dans leur vie quotidienne",
+                "Exiger de chacun une volonté parfaite malgré des conditions de vie qui rendent le geste protecteur difficile",
+                "Blâmer publiquement les malades pour installer durablement les habitudes favorables à toute la collectivité",
+                "Organiser les lieux, les accès et les habitudes communes"
+              ],
+              "question": "Quelle phrase résume des milieux de vie protecteurs ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Des milieux de vie qui protègent"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Un protocole commun et des observations documentées permettent de comparer et vérifier les contributions.",
+              "id": "q1",
+              "options": [
+                "Des observations spontanées sans méthode commune ni possibilité de comparer les contributions reçues",
+                "Un protocole commun, clair et applicable de la même façon par les participants et les scientifiques",
+                "Des observations documentées avec leur lieu, leur date et les limites éventuellement signalées",
+                "Un résultat choisi d’avance que les participants devraient confirmer par leurs relevés"
+              ],
+              "question": "Quelles conditions rendent une contribution citoyenne scientifiquement utile ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Multiplier les regards bien encadrés couvre le terrain plus largement qu’une seule petite équipe scientifique.",
+              "id": "q2",
+              "options": [
+                "Parce qu’elles couvrent des lieux et des moments qu’une petite équipe ne pourrait pas observer seule",
+                "Parce qu’un grand nombre d’observations dispenseraient de toute vérification de leur qualité ensuite",
+                "Parce que les participants sauraient automatiquement interpréter chaque observation sans aucune formation",
+                "Parce que la quantité produite rendrait inutile toute méthode commune entre les différents observateurs"
+              ],
+              "question": "Pourquoi des observations locales nombreuses peuvent-elles aider les scientifiques ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une fiche commune harmonise les relevés et rend les observations citoyennes comparables entre elles.",
+              "id": "q3",
+              "options": [
+                "Pour décourager les participants curieux de signaler les observations qui sortent de leurs habitudes ordinaires",
+                "Pour que chaque participant relève les mêmes informations utiles, de la même manière",
+                "Pour remplacer toute formation par la seule lecture rapide d’un document distribué au moment du relevé",
+                "Pour imposer aux participants la conclusion que les scientifiques attendent déjà de chaque observation"
+              ],
+              "question": "Pourquoi fournir une fiche simple et précise avant une observation participative ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des unités différentes compliquent la comparaison, sauf si la méthode est documentée et convertible.",
+              "id": "q4",
+              "options": [
+                "Leurs observations deviennent automatiquement fausses parce qu’ils n’ont pas exactement le même âge",
+                "Leurs relevés doivent être écartés sans qu’aucune vérification de conversion ne soit jamais tentée ensuite",
+                "Leurs résultats deviennent difficilement comparables sans conversion ni explication de la méthode employée",
+                "Leurs différences prouvent que les sciences participatives ne peuvent produire aucune donnée utilisable"
+              ],
+              "question": "Deux participants utilisent des unités différentes pour le même relevé environnemental. Quel est le problème ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Signaler une incertitude avec des éléments vérifiables vaut mieux qu’une identification présentée à tort comme certaine.",
+              "id": "q5",
+              "options": [
+                "Choisir au hasard le nom le plus probable pour ne pas retarder la transmission de son observation",
+                "Présenter son hésitation comme une certitude afin de ne pas paraître moins compétent que les autres",
+                "Supprimer l’observation alors même qu’un doute honnêtement signalé pourrait aider les scientifiques",
+                "Signaler son incertitude et fournir les éléments vérifiables"
+              ],
+              "question": "Un participant hésite sur l’identification de ce qu’il observe. Quelle conduite améliore la qualité de sa contribution ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une formation commune harmonise les relevés sans empêcher les participants de signaler leurs doutes utiles.",
+              "id": "q6",
+              "options": [
+                "Pour harmoniser les gestes de relevé et éviter des erreurs évitables qui rendraient les observations difficilement comparables",
+                "Pour leur apprendre la conclusion attendue afin qu’ils orientent ensuite leurs observations dans ce sens précis",
+                "Pour transformer les participants en simples exécutants incapables de signaler un problème rencontré sur le terrain",
+                "Pour sélectionner seulement les participants déjà spécialistes et écarter toutes les autres personnes intéressées"
+              ],
+              "question": "Pourquoi former brièvement les participants avant une collecte citoyenne de données ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Produire une donnée utile ne dispense ni du respect des lieux privés ni de la protection des personnes présentes.",
+              "id": "q7",
+              "options": [
+                "Photographier largement les habitants présents pour garantir une preuve complète de chaque observation réalisée",
+                "Respecter l’accord requis pour y accéder et éviter de déranger les personnes ou les milieux concernés par le relevé",
+                "Diffuser l’adresse précise du lieu sans réfléchir aux conséquences possibles pour ses occupants éventuels",
+                "Entrer librement dans tous les lieux accessibles afin de ne manquer aucune observation possible sur le terrain"
+              ],
+              "question": "Une observation se fait dans un jardin privé ou un lieu sensible. Quelle précaution éthique s’impose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une couverture diverse limite certains biais de lieu et d’usage quand elle est accompagnée d’un protocole commun.",
+              "id": "q8",
+              "options": [
+                "Pour remplacer les protocoles communs par la diversité spontanée des méthodes utilisées par chacun",
+                "Pour garantir automatiquement que toutes les observations recueillies seront scientifiquement irréprochables ensuite",
+                "Pour mieux couvrir le territoire et éviter que les résultats ne reflètent seulement quelques quartiers ou habitudes",
+                "Pour augmenter simplement le nombre de contributions sans jamais examiner leur répartition géographique réelle"
+              ],
+              "question": "Pourquoi chercher une diversité de participants et de lieux dans un projet participatif ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Rendre compte des vérifications et des usages entretient la confiance entre participants et scientifiques.",
+              "id": "q9",
+              "options": [
+                "Parce qu’il dispenserait les scientifiques de signaler les limites des données finalement retenues pour l’analyse",
+                "Parce qu’il transformerait les participants en coauteurs obligatoires de toutes les conclusions scientifiques publiées",
+                "Parce qu’il permettrait aux participants d’exiger que chaque observation fournie soit publiée sans aucun contrôle",
+                "Parce qu’il montre comment les contributions ont été vérifiées, utilisées ou écartées et entretient la confiance dans le projet"
+              ],
+              "question": "Les scientifiques restituent aux participants l’usage fait de leurs données. Pourquoi ce retour compte-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Participation et rigueur se rejoignent dans un protocole commun, des observations documentées et des vérifications partagées.",
+              "id": "q10",
+              "options": [
+                "Associer les citoyens à un protocole commun et vérifier les données",
+                "Transformer chaque opinion exprimée en donnée scientifique dès qu’elle est transmise par un participant",
+                "Recueillir un maximum d’observations spontanées sans méthode commune ni vérification de leur qualité respective",
+                "Demander aux participants de confirmer un résultat déjà décidé par les organisateurs du projet participatif"
+              ],
+              "question": "Quelle phrase résume une science participative rigoureuse ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Sciences participatives : participer avec rigueur"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Contrôle de cohérence et documentation de la méthode rendent des données citoyennes utilisables avec prudence.",
+              "id": "q1",
+              "options": [
+                "Vérifier la cohérence des relevés et repérer les doublons ou les valeurs manifestement aberrantes",
+                "Publier toutes les contributions brutes sans aucun contrôle parce qu’elles viennent de citoyens",
+                "Documenter la méthode, la date et le lieu afin que chaque observation puisse être comprise et comparée",
+                "Écarter toutes les données citoyennes parce que les participants ne sont pas des spécialistes"
+              ],
+              "question": "Quels contrôles améliorent la qualité de données produites par des citoyens ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Compter trois fois le même événement fausse les tendances construites à partir des contributions reçues.",
+              "id": "q2",
+              "options": [
+                "On prouve que trois observateurs ont vu le phénomène à trois endroits différents",
+                "On surestime artificiellement la fréquence du phénomène observé sur le terrain concerné",
+                "On obtient automatiquement une mesure plus fiable parce que le même événement figure trois fois",
+                "On dispense les organisateurs de vérifier si les trois envois décrivent vraiment le même événement"
+              ],
+              "question": "La même observation est envoyée trois fois par des participants différents. Quel risque apparaît si on les compte toutes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des éléments vérifiables et une relecture transforment une hésitation en données utilisables avec prudence.",
+              "id": "q3",
+              "options": [
+                "Supprimer toute observation utile dès qu’un participant exprime une honnête incertitude à son sujet",
+                "Accepter le premier nom proposé parce qu’un doute signalé ralentirait toujours le travail collectif entier",
+                "Demander des éléments vérifiables et une relecture, plutôt qu’une affirmation sans preuve suffisante",
+                "Présenter l’identification hésitante comme certaine afin que le jeu de données paraisse plus complet ensuite"
+              ],
+              "question": "Comment améliorer l’identification d’une espèce observée par un participant hésitant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Sans date ni lieu, une contribution perd une grande partie de sa valeur de comparaison et de vérification.",
+              "id": "q4",
+              "options": [
+                "L’absence de ces informations dispense les scientifiques de toute vérification ultérieure de ce relevé",
+                "L’observation devient automatiquement plus précieuse parce qu’elle ne dépend d’aucun contexte particulier",
+                "L’absence de date et de lieu garantit que l’observation ne pourra jamais contenir aucune erreur",
+                "L’observation devient difficile à situer, à comparer et à intégrer correctement dans l’ensemble des données recueillies"
+              ],
+              "question": "Un relevé ne mentionne ni la date ni le lieu précis de l’observation transmise aux organisateurs. Quelle limite en résulte ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des consignes neutres et une vérification indépendante des espérances limitent les relevés orientés à l’avance.",
+              "id": "q5",
+              "options": [
+                "Formuler les consignes de façon neutre et vérifier les observations sans connaître le résultat espéré par chacun",
+                "Publier toutes les observations positives en écartant celles qui contredisent le résultat espéré au départ",
+                "Demander aux participants de ne signaler que les observations conformes à leur conviction initiale personnelle",
+                "Remplacer le protocole commun par les impressions libres de chaque participant sur le phénomène étudié"
+              ],
+              "question": "Un participant est persuadé du résultat qu’il espère trouver et oriente involontairement ses relevés dans ce sens. Quelle parade protège la qualité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Examiner une valeur aberrante distingue une possible découverte d’une erreur de mesure ou de saisie.",
+              "id": "q6",
+              "options": [
+                "Parce qu’une valeur étonnante serait toujours automatiquement fausse sans qu’aucun examen ne soit nécessaire",
+                "Parce qu’elle peut signaler une erreur de mesure ou de saisie qui fausserait ensuite toute l’interprétation collective",
+                "Parce qu’effacer discrètement les valeurs gênantes rendrait toujours le jeu de données plus honnête ensuite",
+                "Parce que les données citoyennes devraient seulement contenir des résultats conformes aux habitudes connues"
+              ],
+              "question": "Pourquoi une valeur de relevé aberrante doit-elle être examinée plutôt que publiée telle quelle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une méthode incomprise limite l’usage possible d’une contribution au lieu de la traiter comme une mesure fiable.",
+              "id": "q7",
+              "options": [
+                "L’intégrer sans question parce que toute contribution transmise vaudrait automatiquement une mesure fiable",
+                "La publier en modifiant discrètement sa méthode pour la rendre artificiellement plus présentable au public",
+                "Demander des précisions ou limiter son usage, plutôt que l’intégrer comme si elle valait toutes les autres",
+                "Présenter cette contribution incompréhensible comme une preuve décisive des conclusions du projet étudié"
+              ],
+              "question": "Que faut-il faire d’une contribution dont on ne peut pas comprendre la méthode de relevé employée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une couverture inégalement répartie doit être signalée pour ne pas généraliser à tout le territoire.",
+              "id": "q8",
+              "options": [
+                "Une garantie automatique que les quartiers silencieux présenteraient exactement les mêmes observations",
+                "Une raison de présenter les contributions disponibles comme si elles représentaient parfaitement tout le territoire",
+                "Un simple détail de présentation sans aucune conséquence pour l’interprétation des données recueillies ici",
+                "Une couverture inégale du territoire qui peut biaiser les tendances générales tirées de ces seules contributions"
+              ],
+              "question": "Les contributions viennent surtout de quelques quartiers très actifs. Quelle limite faut-il signaler dans les résultats ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Croiser les sources exige de comparer méthodes, dates et écarts au lieu de tout mélanger aveuglément.",
+              "id": "q9",
+              "options": [
+                "En les comparant avec prudence, en examinant les écarts et en tenant compte des méthodes propres à la source",
+                "En rejetant automatiquement les données scientifiques dès qu’une contribution citoyenne semble les contredire",
+                "En moyennant aveuglément toutes les valeurs reçues sans examiner ni leurs dates ni leurs méthodes de relevé",
+                "En assimilant chaque contribution citoyenne à une mesure de laboratoire produite dans des conditions identiques"
+              ],
+              "question": "Comment croiser utilement des données citoyennes avec des données scientifiques existantes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Fiable ne veut pas dire parfait : documenter, vérifier et signaler les limites rend la donnée utilisable.",
+              "id": "q10",
+              "options": [
+                "Seules les observations qui confirment le résultat espéré par les organisateurs du projet au départ",
+                "Des observations documentées et vérifiées, limites signalées",
+                "Des impressions spontanées transformées automatiquement en mesures dès leur transmission aux organisateurs",
+                "Toutes les contributions reçues, publiées sans contrôle parce que la participation primerait sur la qualité"
+              ],
+              "question": "Quelle phrase résume la fiabilité de données citoyennes ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Des données citoyennes de qualité"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Exposition inégale et moyens inégaux de protection expliquent des impacts très différents pour un même danger.",
+              "id": "q1",
+              "options": [
+                "Le hasard seul expliquerait toujours entièrement quels quartiers ou quels habitants subissent les dommages",
+                "L’exposition dépend du lieu de vie et des environnements proches auxquels les personnes sont durablement soumises",
+                "Une catastrophe naturelle effacerait automatiquement toutes les différences sociales existantes entre les personnes",
+                "La vulnérabilité et les moyens de se protéger ou de se relever ne sont pas répartis également entre tous"
+              ],
+              "question": "Pourquoi les risques ne frappent-ils pas toutes les personnes de la même façon ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Constructions, équipements et moyens disponibles modifient fortement les conséquences d’un même événement.",
+              "id": "q2",
+              "options": [
+                "Les habitants des quartiers moins protégés subiraient seulement des effets imaginaires sans conséquences réelles",
+                "La différence d’impact prouve que l’événement naturel n’a en réalité touché qu’un seul des deux quartiers",
+                "Un danger peut produire des impacts très inégaux selon les lieux de vie et les moyens de protection disponibles",
+                "Un danger naturel frapperait toujours chaque quartier exactement de la même manière partout"
+              ],
+              "question": "Un même événement naturel touche deux quartiers différemment construits et équipés. Que montre cette différence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Adapter son logement suppose des moyens et des alternatives que tous les habitants ne possèdent pas également.",
+              "id": "q3",
+              "options": [
+                "Parce que les personnes modestes seraient naturellement incapables de comprendre les risques présents autour d’elles",
+                "Parce qu’un logement plus coûteux deviendrait automatiquement invulnérable à tous les dangers naturels possibles",
+                "Parce que les revenus permettraient de supprimer entièrement le danger naturel lui-même autour du logement concerné",
+                "Parce qu’isoler, réparer ou déménager demande des ressources financières et des choix de logement qui ne sont pas également accessibles"
+              ],
+              "question": "Pourquoi le logement et les revenus influencent-ils la capacité à s’adapter à un risque ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Concentrer les expositions près des habitations modestes crée une injustice durable de santé et d’environnement.",
+              "id": "q4",
+              "options": [
+                "Une inégalité durable où ceux qui ont le moins de moyens subissent le plus les expositions nocives",
+                "Une situation sans conséquence, puisque la santé dépendrait seulement des comportements individuels isolés",
+                "Une simple répartition du hasard sans aucun rapport avec les choix collectifs d’aménagement passés",
+                "Une preuve que les habitants modestes préféreraient toujours vivre dans les environnements les plus dangereux"
+              ],
+              "question": "Si les zones polluées ou exposées se concentrent surtout près des habitations les plus modestes, quel enjeu apparaît ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Quand exposition, santé fragile et manque de ressources se cumulent, les mêmes personnes subissent le plus.",
+              "id": "q5",
+              "options": [
+                "Parce que le cumul signifierait qu’aucune action collective ne pourrait jamais améliorer leur situation précaire",
+                "Parce qu’exposition durable, santé fragile et faibles ressources peuvent se renforcer mutuellement dans leurs effets",
+                "Parce que les risques ne concerneraient jamais les personnes déjà confrontées à des difficultés sociales quotidiennes",
+                "Parce qu’une seule difficulté sociale supprimerait automatiquement toutes les autres expositions présentes autour d’elle"
+              ],
+              "question": "Pourquoi peut-on parler d’un cumul des risques et des vulnérabilités pour certaines personnes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Protéger réellement suppose une information accessible et compréhensible, pas seulement une information officiellement publiée.",
+              "id": "q6",
+              "options": [
+                "Parce que l’information écrite dans une seule langue conviendrait parfaitement à toutes les populations exposées",
+                "Parce que publier une information suffirait automatiquement à protéger également toutes les personnes concernées ensuite",
+                "Parce que comprendre et appliquer une protection suppose une information reçue, comprise et utilisable dans sa situation concrète",
+                "Parce que les habitants peu informés devraient être tenus pour seuls responsables des conséquences subies ensuite"
+              ],
+              "question": "Une information sur un risque existe, mais elle est peu accessible à certains habitants. Pourquoi l’accès réel compte-t-il autant que l’information officielle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Se relever après un dommage dépend de ressources inégales, ce qui creuse encore l’effet du risque initial.",
+              "id": "q7",
+              "options": [
+                "Les aides collectives devraient être refusées parce que les conséquences réelles varient selon les familles touchées",
+                "Le dommage matériel seul déterminerait exactement les mêmes conséquences pour toutes les familles touchées ensuite",
+                "La famille qui peine davantage aurait nécessairement commis une faute personnelle avant l’événement subi",
+                "La résilience après un dommage dépend fortement des ressources, des réseaux et des alternatives dont dispose chaque famille"
+              ],
+              "question": "Deux familles subissent le même dommage matériel, mais l’une peut se reloger facilement et l’autre non. Que révèle cet écart ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une moyenne peut cacher des expositions concentrées : décider justement exige de voir les écarts entre lieux.",
+              "id": "q8",
+              "options": [
+                "Laisser la moyenne masquer les expositions concentrées que subissent certains habitants du territoire",
+                "Présenter seulement la moyenne afin d’éviter de compliquer inutilement la lecture des résultats publiés ensuite",
+                "Supposer que les quartiers exposés ressentiront seulement une version plus faible du risque moyen calculé ici",
+                "Refuser toute cartographie détaillée parce qu’une moyenne territoriale suffirait toujours à décider justement"
+              ],
+              "question": "Une moyenne territoriale présente un risque comme modéré alors que certains quartiers sont très exposés. Quel piège faut-il éviter ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Ceux qui vivent l’exposition au quotidien révèlent des zones et des effets que les seules cartes peuvent manquer.",
+              "id": "q9",
+              "options": [
+                "Parce que leur participation garantirait automatiquement que toutes les décisions prises ensuite soient parfaites et légitimes",
+                "Parce qu’elles vivent souvent au plus près des expositions et connaissent des effets que les cartes générales peuvent manquer",
+                "Parce qu’elles devraient recevoir seules la responsabilité de signaler les dangers créés par les aménagements passés",
+                "Parce qu’une carte officielle suffirait toujours à décrire fidèlement toutes les expositions réellement subies localement"
+              ],
+              "question": "Pourquoi les personnes les moins audibles doivent-elles être associées à l’identification des risques locaux ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’inégalité devant le risque naît de la combinaison entre exposition, vulnérabilité et moyens disponibles.",
+              "id": "q10",
+              "options": [
+                "Toutes les personnes subissent exactement les mêmes conséquences parce que le danger serait seul en cause ici",
+                "Seule la volonté individuelle déterminerait les conséquences subies, quelles que soient les conditions de vie présentes",
+                "Exposition, vulnérabilité et moyens de protection inégalement répartis",
+                "Les différences observées ne mériteraient jamais d’être examinées dans les décisions collectives d’aménagement"
+              ],
+              "question": "Quelle phrase résume l’inégalité face aux risques ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Des risques inégalement partagés"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Justice environnementale : éviter de concentrer les nuisances et associer ceux qui subissent les choix.",
+              "id": "q1",
+              "options": [
+                "Ne pas concentrer durablement les nuisances et les expositions sur les mêmes groupes de personnes",
+                "Implanter les nuisances là où les habitants contesteront le moins fort les décisions prises ailleurs",
+                "Laisser les groupes les mieux protégés décider seuls des expositions imposées aux quartiers voisins",
+                "Associer les personnes concernées aux décisions qui répartissent protections, charges et bénéfices sur un territoire"
+              ],
+              "question": "Quels principes simples expriment une justice environnementale ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une économie globale ne justifie pas de concentrer encore les nuisances sur un quartier déjà exposé.",
+              "id": "q2",
+              "options": [
+                "Le projet devient automatiquement juste dès lors que son coût total paraît inférieur aux autres options",
+                "Les habitants exposés subiraient seulement un inconvénient passager sans rapport avec leurs expositions antérieures",
+                "La concentration des nuisances prouve que les autres quartiers manifesteraient toujours la même opposition ensuite",
+                "L’économie globale masque aussi une charge injustement concentrée sur des habitants déjà exposés durablement"
+              ],
+              "question": "Un projet réduit un coût global en concentrant ses nuisances sur un seul quartier déjà très exposé. Quel problème de justice se pose ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Comparer charges et bénéfices par groupe empêche de faire payer le bénéfice de tous par quelques habitants seulement.",
+              "id": "q3",
+              "options": [
+                "Pour éviter qu’un bénéfice diffus pour beaucoup soit payé par des nuisances concentrées sur quelques habitants",
+                "Pour remplacer toute étude technique du projet par la seule répartition des opinions exprimées dans le débat",
+                "Pour dispenser les décideurs d’examiner les alternatives moins contraignantes pour les habitants directement concernés",
+                "Pour choisir uniquement le quartier qui opposera le moins de résistance aux décisions prises par les décideurs ailleurs"
+              ],
+              "question": "Pourquoi examiner la répartition des charges et des bénéfices avant d’implanter une infrastructure contraignante ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une charge durable appelle réduction concrète des nuisances et partage réel des bénéfices, pas seulement des remerciements.",
+              "id": "q4",
+              "options": [
+                "Leur offrir une simple information supplémentaire sur les nuisances qu’ils continueront de subir durablement ensuite",
+                "Réduire concrètement les nuisances subies et donner au groupe exposé une part réelle des bénéfices ou des protections prévues",
+                "Reporter la charge sur un autre groupe moins audible afin de calmer les protestations immédiatement exprimées ici",
+                "Remercier seulement les habitants concernés pour leur sacrifice consenti sans modifier aucune nuisance subie ensuite"
+              ],
+              "question": "Si un projet impose une charge durable à un groupe, quelle compensation ou réduction d’impact peut la justice exiger ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Consulter vraiment, c’est écouter assez tôt pour pouvoir encore modifier le projet soumis au débat des habitants.",
+              "id": "q5",
+              "options": [
+                "La première empêcherait toute décision collective, alors que la seconde permettrait de décider plus vite et sans débat",
+                "La première concernerait seulement les experts, alors que la seconde concernerait seulement les habitants exposés ici",
+                "La première écoute avant la décision et peut modifier le projet, la seconde enregistre des avis après un choix déjà verrouillé",
+                "La première imposerait automatiquement toutes les demandes exprimées, tandis que la seconde les ignorerait toutes sans exception"
+              ],
+              "question": "Quelle différence y a-t-il entre une consultation réelle et une consultation seulement formelle dans un projet d’aménagement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La justice fait contribuer l’origine des nuisances aux coûts plutôt que de laisser les victimes payer seules.",
+              "id": "q6",
+              "options": [
+                "Exempter systématiquement les activités à l’origine des nuisances de toute contribution aux protections nécessaires ensuite",
+                "Répartir les coûts uniquement selon la capacité des victimes à signaler publiquement les dommages qu’elles subissent",
+                "Faire payer aux voisins exposés les coûts créés par une activité dont ils ne tirent personnellement aucun bénéfice",
+                "Attribuer les coûts de prévention et de réparation à l’origine des nuisances, selon des règles débattues équitablement"
+              ],
+              "question": "Que peut-on entendre par faire contribuer ceux qui créent une nuisance plutôt que ceux qui la subissent ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Protéger d’abord la santé et le logement des plus vulnérables donne un ordre juste aux priorités d’adaptation.",
+              "id": "q7",
+              "options": [
+                "Parce qu’un risque qui menace la santé et le logement de personnes fragiles pèse plus lourd qu’un simple avantage de confort",
+                "Parce que les personnes vulnérables subiraient automatiquement moins gravement les effets d’une exposition prolongée",
+                "Parce que les usages essentiels devraient être protégés seulement lorsque leurs occupants peuvent payer davantage ensuite",
+                "Parce qu’un projet de prestige démontrerait toujours mieux l’utilité d’une adaptation territoriale qu’une protection ordinaire"
+              ],
+              "question": "Pourquoi prioriser la protection des usages essentiels et des personnes vulnérables dans l’adaptation d’un territoire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Mesurer qui bénéficie et qui subit permet de corriger une répartition devenue injuste en cours de projet.",
+              "id": "q8",
+              "options": [
+                "Reporter les corrections aux générations suivantes sans examiner les charges durablement subies par les habitants",
+                "Réexaminer la répartition réelle et corriger le projet plutôt que défendre la répartition initiale comme intangible ensuite",
+                "Conclure que la répartition constatée prouve automatiquement que le projet était juste dès son origine ici",
+                "Interdire toute mesure des effets par groupe afin de préserver une image d’égalité collective sans examen réel"
+              ],
+              "question": "Après un projet, on constate que ses bénéfices profitent surtout aux uns et ses nuisances aux autres. Quelle suite demande la justice environnementale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Partager les efforts selon les capacités et les besoins évite que la protection dépende seulement des moyens locaux.",
+              "id": "q9",
+              "options": [
+                "Oui, à condition que les territoires aidés perdent toute voix dans les décisions qui concernent leurs propres habitants",
+                "Non, chaque territoire devrait supporter seul ses risques sans jamais tenir compte des moyens inégalement disponibles ailleurs",
+                "Oui, des territoires aux moyens inégaux peuvent partager les efforts selon leurs capacités et les besoins réels de protection",
+                "Non, partager les efforts empêcherait de décider quelles protections sont réellement nécessaires dans chaque lieu exposé"
+              ],
+              "question": "La solidarité entre territoires peut-elle aider une adaptation plus juste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Juste est une répartition examinée et débattue qui ne concentre ni les nuisances ni les efforts sur les mêmes personnes.",
+              "id": "q10",
+              "options": [
+                "Consulter les habitants après la décision pour donner une apparence de débat sans modifier réellement le projet",
+                "Concentrer les nuisances là où la contestation sera la plus faible pour protéger confortablement les autres quartiers",
+                "Juger un projet seulement à son coût global sans examiner qui subira durablement ses charges et ses expositions",
+                "Répartir protections, charges et bénéfices sans concentrer durablement les nuisances sur les mêmes personnes, en associant les concernés aux décisions"
+              ],
+              "question": "Quelle phrase résume la justice environnementale en principes simples ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Justice environnementale : partager les efforts"
+        }
+      ],
+      "title": "Responsabilité collective"
+    }
+  ],
+  "year": "4e"
+}

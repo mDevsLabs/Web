@@ -1,15 +1,11 @@
 // Le bureau charge le site officiel à jour et réserve les accès locaux aux ponts IPC.
-import { app, BrowserWindow, Menu, shell, dialog, nativeImage, ipcMain, globalShortcut } from "electron";
+import { app, BrowserWindow, shell, dialog, nativeImage, ipcMain, globalShortcut } from "electron";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { openCliWindow, registerCliSessionTokenProvider } from "./cli-window";
-import {
-  codeVersionError,
-  launchCode,
-  readEmbeddedCodeVersion,
-  resolveCodeExecutable,
-} from "./code-launcher";
 import { openAboutWindow } from "./about-window";
+import { createDesktopMenu } from "./menu";
 import {
   type AppUrlValidationOptions,
   getTrustedOrigin,
@@ -21,9 +17,10 @@ import {
   readAndSanitizeStoredAppUrl,
   resolveDefaultAppUrl,
 } from "./app-url";
-import { pickSessionToken, sessionTokenError } from "./session-token";
+import { pickSessionToken } from "./session-token";
 import { parseDeepLink } from "./deep-link";
 import { notifierBureau } from "./notifications";
+import { applyLinuxGpuFallback } from "./gpu-fallback";
 import { createTray, destroyTray } from "./tray";
 import { checkForUpdates } from "./updater";
 
@@ -57,6 +54,24 @@ if (isPortable) {
 }
 // Neutraliser l'erreur cosmétique du client Crashpad s'il n'a pas de serveur
 app.commandLine.appendSwitch("disable-crashpad");
+// Bascule logicielle GPU sous Linux sans périphérique DRM (/dev/dri absent)
+const gpuFallback = applyLinuxGpuFallback(app);
+if (gpuFallback.disableHardwareAcceleration) {
+  console.warn(`[mAI] Accélération matérielle désactivée (${gpuFallback.reason}).`);
+}
+let gpuCrashCount = 0;
+app.on("child-process-gone", (_event, details) => {
+  if (details.type !== "GPU") return;
+  gpuCrashCount += 1;
+  console.error("[mAI] Processus GPU interrompu :", {
+    gpuCrashCount,
+    reason: details.reason,
+    exitCode: details.exitCode,
+  });
+  if (gpuCrashCount === 1 && details.reason !== "clean-exit" && !process.env.MAI_DISABLE_GPU) {
+    process.env.MAI_DISABLE_GPU = "1";
+  }
+});
 
 let APP_URL = DEFAULT_APP_URL;
 
@@ -81,7 +96,10 @@ let offlineActive = false;
 let lastNotifiedBuildId: string | null = null;
 let appUpdateDisponible: { version?: string } | null = null;
 let pendingDeepLinkPath: string | null = null;
+let pendingDeepLinkAt = 0;
 let pendingDeepLinkRaw: string | null = null;
+let isQuitting = false;
+const DEEP_LINK_PENDING_TTL_MS = 30_000;
 
 const WEB_VERSION_POLL_INTERVAL_MS = 60_000;
 const PENDING_UPDATE_RETRY_INTERVAL_MS = 10_000;
@@ -105,20 +123,42 @@ function persistAppUrl(url: string): void {
 async function askAppUrl(prefill: string): Promise<string | null> {
   // Electron n'a pas de dialogue de saisie natif : on ouvre une petite fenêtre
   // autonome et on récupère la valeur via executeJavaScript (Promise).
+  const localFontUrl = (file: string) => {
+    const candidate = path.join(__dirname, "terminal", file);
+    return fs.existsSync(candidate) ? pathToFileURL(candidate).href : "";
+  };
+  const interUrl = localFontUrl("inter-variable.woff2");
+  const monoLatinUrl = localFontUrl("jetbrains-mono-latin-wght-normal.woff2");
+  const monoLatinExtUrl = localFontUrl("jetbrains-mono-latin-ext-wght-normal.woff2");
+  const fontFacesCss = [
+    interUrl
+      ? `@font-face { font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap; src:url('${interUrl}') format('woff2'); }`
+      : "",
+    monoLatinExtUrl
+      ? `@font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url('${monoLatinExtUrl}') format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }`
+      : "",
+    monoLatinUrl
+      ? `@font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url('${monoLatinUrl}') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n  ");
+
   const html = `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
 <style>
+  ${fontFacesCss}
   :root { color-scheme: dark; }
-  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0d0d10; color:#e4e4e7; display:flex; align-items:center; justify-content:center; height:100vh; }
+  body { margin:0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background:#0d0d10; color:#e4e4e7; display:flex; align-items:center; justify-content:center; height:100vh; }
   .card { background:#17171a; border:1px solid #2a2a30; border-radius:14px; padding:18px; width:360px; max-width:92vw; }
   h1 { font-size:15px; margin:0 0 6px; font-weight:600; }
   p { margin:0 0 12px; font-size:12px; color:#a1a1aa; line-height:1.5; }
-  input { width:100%; box-sizing:border-box; padding:9px 11px; border-radius:9px; border:1px solid #2a2a30; background:#0c0c0e; color:#e4e4e7; font-size:13px; }
+  input { width:100%; box-sizing:border-box; padding:9px 11px; border-radius:9px; border:1px solid #2a2a30; background:#0c0c0e; color:#e4e4e7; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
   input:focus { outline:2px solid #7f92de; outline-offset:1px; }
   .actions { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
-  button { padding:7px 14px; border-radius:9px; border:1px solid #2a2a30; background:#0c0c0e; color:#e4e4e7; cursor:pointer; font-size:13px; }
+  button { padding:7px 14px; border-radius:9px; border:1px solid #2a2a30; background:#0c0c0e; color:#e4e4e7; cursor:pointer; font-family:inherit; font-size:13px; }
   button.primary { background:#7f92de; color:#0c0c0e; border-color:#7f92de; }
 </style>
 </head>
@@ -163,30 +203,42 @@ async function askAppUrl(prefill: string): Promise<string | null> {
     try { fs.unlinkSync(tempHtmlPath); } catch {}
   }
 
-  try {
-    const value = await window.webContents.executeJavaScript(
-      `new Promise((resolve) => {
-        const u=document.getElementById("u");
-        const ok=document.getElementById("ok");
-        const cancel=document.getElementById("cancel");
-        const done=(v)=>resolve(v);
-        if (ok) ok.onclick=()=>done(u.value);
-        if (cancel) cancel.onclick=()=>done(null);
-        if (u) {
-          u.addEventListener("keydown",(e)=>{
-            if (e.key==="Enter") done(u.value);
-            if (e.key==="Escape") done(null);
-          });
-          u.focus(); u.select();
-        }
-      })`,
-    );
-    try { if (!window.isDestroyed()) window.close(); } catch {}
-    return typeof value === "string" ? value : null;
-  } catch {
-    try { if (!window.isDestroyed()) window.close(); } catch {}
-    return null;
-  }
+  return new Promise<string | null>((resolve) => {
+    let settled = false;
+    const finish = (value: string | null) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(safetyTimer);
+      try {
+        if (!window.isDestroyed()) window.close();
+      } catch {}
+      resolve(value);
+    };
+    // BUG-36 : la fermeture par la croix ou un blocage du webContents ne doit
+    // jamais figer le démarrage sans fenêtre.
+    const safetyTimer = setTimeout(() => finish(null), 120_000);
+    window.on("closed", () => finish(null));
+    void window.webContents
+      .executeJavaScript(
+        `new Promise((resolve) => {
+          const u=document.getElementById("u");
+          const ok=document.getElementById("ok");
+          const cancel=document.getElementById("cancel");
+          const done=(v)=>resolve(v);
+          if (ok) ok.onclick=()=>done(u.value);
+          if (cancel) cancel.onclick=()=>done(null);
+          if (u) {
+            u.addEventListener("keydown",(e)=>{
+              if (e.key==="Enter") done(u.value);
+              if (e.key==="Escape") done(null);
+            });
+            u.focus(); u.select();
+          }
+        })`
+      )
+      .then((value) => finish(typeof value === "string" ? value : null))
+      .catch(() => finish(null));
+  });
 }
 
 async function resolveAppUrl(): Promise<string> {
@@ -196,7 +248,9 @@ async function resolveAppUrl(): Promise<string> {
   if (last) {
     return last;
   }
-  if (wasReset) {
+  // BUG-36 : au premier lancement normal (aucune préférence invalide),
+  // démarrer directement sur l'URL officielle sans dialogue bloquant.
+  if (!wasReset) {
     persistAppUrl(DEFAULT_APP_URL);
     return DEFAULT_APP_URL;
   }
@@ -460,11 +514,13 @@ async function verifierMiseAJourBureau(): Promise<void> {
 
 function navigateDeepLink(chemin: string): void {
   pendingDeepLinkPath = chemin;
+  pendingDeepLinkAt = Date.now();
   showMainWindow();
   const window = mainWindow;
   if (!window || window.webContents.isLoadingMainFrame()) return;
   const cible = pendingDeepLinkPath;
   pendingDeepLinkPath = null;
+  pendingDeepLinkAt = 0;
   if (!cible) return;
   offlineActive = false;
   void window
@@ -491,38 +547,23 @@ async function lireJetonSessionBureau(): Promise<string | null> {
   }
 }
 
-async function ouvrirCodeDepuisBureau(opts?: { workspacePath?: string }): Promise<void> {
-  showMainWindow();
-  const sessionToken = await lireJetonSessionBureau();
-  if (!sessionToken) {
-    notifierBureau({
-      body: "Connectez-vous à mAI dans la fenêtre principale avant d’ouvrir mAI Code.",
-      iconPath: getIconPath(),
-      onClick: showMainWindow,
-      title: "mAI Code",
-    });
-    return;
-  }
-  const resultat = await launchCode({ ...(opts ?? {}), sessionToken });
-  if (!resultat.success) {
-    notifierBureau({
-      body: resultat.error ?? "Impossible d’ouvrir mAI Code.",
-      iconPath: getIconPath(),
-      onClick: showMainWindow,
-      title: "mAI Code",
-    });
-  }
-}
-
 async function handleDeepLink(raw: string): Promise<void> {
   const lien = parseDeepLink(raw);
   if (!lien) return;
-  if (lien.kind === "code") {
-    await ouvrirCodeDepuisBureau();
-    return;
-  }
-  if (lien.kind === "cli") {
+  if (lien.kind === "code" || lien.kind === "cli") {
     showMainWindow();
+    // SEC-22 : confirmation native en français obligatoire avant tout lancement authentifié depuis un lien externe.
+    const confirmation = await dialog.showMessageBox({
+      type: "question",
+      buttons: ["Ouvrir mAI CLI", "Annuler"],
+      defaultId: 1,
+      cancelId: 1,
+      noLink: true,
+      title: "Confirmation requise",
+      message: "Un lien externe demande d’ouvrir mAI CLI avec votre session.",
+      detail: `Lien reçu : ${raw.slice(0, 200)}\nN’acceptez que si vous êtes à l’origine de cette action.`,
+    });
+    if (confirmation.response !== 0) return;
     const res = await openCliWindow();
     if (!res.success) {
       notifierBureau({
@@ -588,13 +629,18 @@ function createWindow(): void {
     }
     if (pendingDeepLinkPath && adresse.startsWith(APP_URL)) {
       const chemin = pendingDeepLinkPath;
+      const fresh = Date.now() - pendingDeepLinkAt <= DEEP_LINK_PENDING_TTL_MS;
       pendingDeepLinkPath = null;
-      void mainWindow
-        ?.loadURL(new URL(chemin, APP_URL).toString(), {
-          extraHeaders: "pragma: no-cache\n",
-        })
-        .catch(() => showOfflinePage());
-      return;
+      pendingDeepLinkAt = 0;
+      // BUG-64 : n'exécuter le deep-link en attente que s'il est encore récent.
+      if (fresh) {
+        void mainWindow
+          ?.loadURL(new URL(chemin, APP_URL).toString(), {
+            extraHeaders: "pragma: no-cache\n",
+          })
+          .catch(() => showOfflinePage());
+        return;
+      }
     }
     sendWebUpdate();
     void checkForWebUpdate();
@@ -656,6 +702,36 @@ function createWindow(): void {
     }
   });
 
+  // SEC-23 : aligne will-redirect sur will-navigate (aucune redirection vers origine tierce dans la fenêtre).
+  mainWindow.webContents.on("will-redirect", (event, url) => {
+    if (handleExternal(url)) {
+      event.preventDefault();
+    }
+  });
+
+  // SEC-23 : handler de permissions Electron en refus par défaut.
+  const trustedOrigin = new URL(APP_URL).origin;
+  const ALLOWED_PERMISSIONS = new Set(["clipboard-sanitized-write", "notifications", "media", "fullscreen"]);
+  mainWindow.webContents.session.setPermissionCheckHandler((_wc, permission, requestingOrigin) => {
+    try {
+      return new URL(requestingOrigin).origin === trustedOrigin && ALLOWED_PERMISSIONS.has(permission);
+    } catch {
+      return false;
+    }
+  });
+  mainWindow.webContents.session.setPermissionRequestHandler((_wc, permission, callback, details) => {
+    try {
+      const origin = new URL(details.requestingUrl).origin;
+      if (origin !== trustedOrigin || !ALLOWED_PERMISSIONS.has(permission)) {
+        callback(false);
+        return;
+      }
+      callback(true);
+    } catch {
+      callback(false);
+    }
+  });
+
   // Gestion des erreurs de chargement (offline)
   mainWindow.webContents.on("did-fail-load", (_event, errorCode, errorDescription, validatedURL, isMainFrame) => {
     if (isMainFrame && webReloadInProgress) {
@@ -683,114 +759,14 @@ function createWindow(): void {
 }
 
 function createMenu(): void {
-  const isMac = process.platform === "darwin";
-  const template: Electron.MenuItemConstructorOptions[] = [
-    ...(isMac
-      ? [
-          {
-            label: APP_TITLE,
-            submenu: [
-              {
-                label: "À propos de mAI",
-                click: () => {
-                  openAboutWindow();
-                },
-              },
-              { type: "separator" as const },
-              { role: "services" as const },
-              { type: "separator" as const },
-              { role: "hide" as const },
-              { role: "hideOthers" as const },
-              { role: "unhide" as const },
-              { type: "separator" as const },
-              { role: "quit" as const },
-            ],
-          },
-        ]
-      : []),
-    {
-      label: "Fichier",
-      submenu: [isMac ? { role: "close" as const } : { role: "quit" as const }],
+  createDesktopMenu({
+    appTitle: APP_TITLE,
+    appUrl: APP_URL,
+    onOpenAbout: openAboutWindow,
+    onOpenCli: () => {
+      void openCliWindow();
     },
-    {
-      label: "Édition",
-      submenu: [
-        { role: "undo" as const },
-        { role: "redo" as const },
-        { type: "separator" as const },
-        { role: "cut" as const },
-        { role: "copy" as const },
-        { role: "paste" as const },
-        { role: "selectAll" as const },
-      ],
-    },
-    {
-      label: "Affichage",
-      submenu: [
-        { role: "reload" as const },
-        { role: "forceReload" as const },
-        { role: "toggleDevTools" as const },
-        { type: "separator" as const },
-        { role: "resetZoom" as const },
-        { role: "zoomIn" as const },
-        { role: "zoomOut" as const },
-        { type: "separator" as const },
-        { role: "togglefullscreen" as const },
-      ],
-    },
-    {
-      label: "Applications",
-      submenu: [
-        {
-          label: "Ouvrir mAI Code",
-          click: () => {
-            void ouvrirCodeDepuisBureau();
-          },
-        },
-        {
-          label: "Ouvrir mAI CLI (Terminal)",
-          click: () => {
-            void openCliWindow();
-          },
-        },
-      ],
-    },
-    {
-      label: "Fenêtre",
-      submenu: [
-        { role: "minimize" as const },
-        { role: "zoom" as const },
-        ...(isMac
-          ? [
-              { type: "separator" as const },
-              { role: "front" as const },
-              { type: "separator" as const },
-              { role: "window" as const },
-            ]
-          : [{ role: "close" as const }]),
-      ],
-    },
-    {
-      role: "help",
-      submenu: [
-        {
-          label: `Ouvrir ${APP_URL}`,
-          click: async () => {
-            await shell.openExternal(APP_URL);
-          },
-        },
-        {
-          label: "À propos de mAI",
-          click: () => {
-            openAboutWindow();
-          },
-        },
-      ],
-    },
-  ];
-
-  const menu = Menu.buildFromTemplate(template);
-  Menu.setApplicationMenu(menu);
+  });
 }
 
 // Seconde instance : focus la fenêtre existante
@@ -844,9 +820,6 @@ app.whenReady().then(async () => {
   createTray({
     iconPath: getIconPath(),
     onCheckUpdates: openAboutWindow,
-    onLaunchMaiCode: () => {
-      void ouvrirCodeDepuisBureau();
-    },
     onOpenCli: () => {
       void openCliWindow();
     },
@@ -879,8 +852,17 @@ app.whenReady().then(async () => {
   });
 });
 
+app.on("before-quit", () => {
+  isQuitting = true;
+});
+
 app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") app.quit();
+  // BUG-62 (Q8 défaut A) : garder l'application joignable via le tray lorsque
+  // la fenêtre est fermée sur les trois OS ; seul un « Quitter » explicite
+  // (menu tray ou commande système) ferme le processus.
+  if (isQuitting) {
+    app.quit();
+  }
 });
 
 app.on("will-quit", () => {
@@ -984,48 +966,26 @@ ipcMain.handle("desktop:open-cli", async (event) => {
   return openCliWindow();
 });
 
-async function handleLaunchCodeIpc(
-  event: Electron.IpcMainInvokeEvent,
-  opts?: { workspacePath?: string }
-) {
+async function handleLaunchCodeIpc(event: Electron.IpcMainInvokeEvent) {
   if (!trustedSender(event)) {
-    return { success: false, error: "Ouverture de mAI Code refusée depuis cette fenêtre." };
+    return { success: false, error: "Ouverture refusée depuis cette fenêtre." };
   }
-  // Le cookie de session mAI est httpOnly : seul le Main peut le lire. Il est
-  // transmis à mAI Code via l environnement et un fichier 0600, jamais par CLI argv ou renderer.
-  const trustedOrigin = getTrustedOrigin(
-    event.senderFrame?.url,
-    getUrlValidationOptions()
-  );
-  if (!trustedOrigin) {
-    return { success: false, error: "Ouverture de mAI Code refusée depuis cette origine." };
-  }
-  let sessionToken: string | null = null;
-  try {
-    const originCookies = await event.sender.session.cookies.get({
-      url: trustedOrigin,
-    });
-    sessionToken = pickSessionToken(originCookies);
-  } catch (error) {
-    console.warn("[mAI] lecture du cookie de session impossible :", error);
-  }
-  if (!sessionToken) {
-    return { success: false, error: sessionTokenError() };
-  }
-  return launchCode({ ...(opts ?? {}), sessionToken });
+  // L'application de bureau mAI Code a été retirée : on redirige vers le terminal mAI CLI embarqué.
+  return openCliWindow();
 }
 
-function handleGetCodeStatusIpc(event: Electron.IpcMainInvokeEvent) {
-  if (!trustedSender(event)) return { installed: false };
-  const embedded = readEmbeddedCodeVersion();
-  const error = codeVersionError();
+function handleGetCodeStatusIpc(_event: Electron.IpcMainInvokeEvent) {
   return {
-    error: error ?? undefined,
-    installed: Boolean(resolveCodeExecutable()) && !error,
-    version: embedded?.version,
+    installed: false,
   };
 }
 
-ipcMain.handle("desktop:launch-mai-code", (event, opts) => handleLaunchCodeIpc(event, opts));
-ipcMain.handle("desktop:open-code", (event, opts) => handleLaunchCodeIpc(event, opts));
+// CLI-D1 / CLI-D15 : l'interface locale SolidJS du fork (`LocalRuntimeViewController`)
+// a été retirée. mAI Desktop charge mAI Web et conserve la fenêtre terminal CLI.
+ipcMain.handle("desktop:launch-mai-code", (event) => handleLaunchCodeIpc(event));
+ipcMain.handle("desktop:open-code", (event) => handleLaunchCodeIpc(event));
 ipcMain.handle("desktop:get-code-status", (event) => handleGetCodeStatusIpc(event));
+ipcMain.handle("desktop:list-local-sessions", async () => []);
+ipcMain.handle("desktop:open-local-session", () => ({ ok: false }));
+ipcMain.handle("desktop:set-local-view-bounds", () => undefined);
+ipcMain.handle("desktop:set-local-view-visible", () => undefined);

@@ -4,7 +4,7 @@ import { inArray } from "drizzle-orm";
 import { normalizeModelDisplayName } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import * as queries from "@/lib/db/queries";
-import { getUserCloudFiles } from "@/lib/db/queries/storage";
+import { searchUserCloudFiles } from "@/lib/db/queries/storage";
 import { pluginInstallation } from "@/lib/db/schema";
 import { PLUGIN_MANIFEST_LIST } from "@/lib/plugins/core/catalog";
 import type { SearchHit } from "@/lib/search/types";
@@ -13,10 +13,10 @@ import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { EMPTY, type SourceResolver } from "./helpers";
 import {
-  BLACKLINE_STATIC_ENTRIES,
   CLI_STATIC_ENTRIES,
   CODER_STATIC_ENTRIES,
   QUIZZLY_STATIC_ENTRIES,
+  SETTINGS_STATIC_ENTRIES,
   STATIC_AUDIO_MODELS,
   STATIC_IMAGE_MODELS,
   type UpstreamModel,
@@ -127,53 +127,28 @@ const pluginSource: SourceResolver = {
   },
 };
 
-// ── Fichiers Cloud (amont) ─────────────────────────────────────────────────
-
-type CloudFile = {
-  id: string;
-  mime_type: string;
-  original_name: string;
-  url: string;
-};
-
-/**
- * Fichiers Cloud : aucune ligne en base, le compte est chez l'amont.
- *
- * La liste est intégralement téléchargée puis filtrée ici : c'est le prix d'une
- * source non indexable, et la raison pour laquelle elle n'a pas de curseur —
- * son total est la longueur de la liste.
- */
-async function listCloudFiles(userId: string): Promise<CloudFile[]> {
-  try {
-    const files = await getUserCloudFiles(userId, 200);
-    return files as unknown as CloudFile[];
-  } catch {
-    return [];
-  }
-}
+// ── Fichiers Cloud (filtrage SQL indexé sur `cloud_files`) ─────────────────
 
 const cloudFileSource: SourceResolver = {
   key: "file",
   search: async (ctx, terms) => {
-    const files = await listCloudFiles(ctx.user.id || "");
-    const lower = terms.map((term) => term.raw.toLowerCase());
-    const hits = files
-      .filter((file) => {
-        const haystack =
-          `${file.original_name} ${file.mime_type}`.toLowerCase();
-        return lower.every((token) => haystack.includes(token));
-      })
-      .map((file) => ({
-        external: true,
-        // L'objet est privé : le résultat pointe vers le proxy authentifié.
-        href: buildPrivateFileDownloadUrl(String(file.id)),
-        id: file.id,
-        meta: file.mime_type,
-        source: "file" as const,
-        title: file.original_name,
-      }));
+    const { files, total } = await searchUserCloudFiles({
+      limit: ctx.limit,
+      offset: ctx.offset,
+      terms: terms.map((term) => term.raw),
+      userId: ctx.user.id || "",
+    });
+    const hits = files.map((file) => ({
+      external: true,
+      // L'objet est privé : le résultat pointe vers le proxy authentifié.
+      href: buildPrivateFileDownloadUrl(String(file.id)),
+      id: file.id,
+      meta: file.mime_type,
+      source: "file" as const,
+      title: file.original_name,
+    }));
 
-    return { capped: false, hits, total: hits.length };
+    return { capped: total > ctx.offset + hits.length, hits, total };
   },
 };
 
@@ -287,7 +262,7 @@ const vibeSource: SourceResolver = {
       // les publications publiques et publiées sont cherchables : la recherche
       // d'un compte ne doit jamais exposer le contenu privé d'un autre.
       const rows = await sql`
-        SELECT p.id, p.content, u.username AS author_username, p.created_at,
+        SELECT p.id, LEFT(COALESCE(p.content, ''), 240) AS content, u.username AS author_username, p.created_at,
                count(*) OVER () AS total_count
         FROM posts p
         LEFT JOIN users u ON u.id = p.author_id
@@ -305,8 +280,8 @@ const vibeSource: SourceResolver = {
         href: `/vibe/p/${r.id}`,
         id: String(r.id),
         meta: `@${r.author_username || "utilisateur"}`,
-        snippet: typeof r.content === "string" ? r.content.slice(0, 160) : "",
         source: "vibe" as const,
+        subtitle: typeof r.content === "string" ? r.content.slice(0, 160) : "",
         title: `Post de @${r.author_username || "utilisateur"}`,
       }));
 
@@ -341,8 +316,8 @@ const quizzlySource: SourceResolver = {
       href: entry.href,
       id: entry.id,
       meta: entry.meta,
-      snippet: entry.description,
       source: "quizzly" as const,
+      subtitle: entry.description,
       title: entry.title,
     }));
 
@@ -354,34 +329,31 @@ const quizzlySource: SourceResolver = {
   },
 };
 
-/**
- * Entrées statiques de Blackline (jeu 3D, arènes, options).
- */
-
-const blacklineSource: SourceResolver = {
-  key: "blackline",
+const settingsSource: SourceResolver = {
+  key: "settings",
   search: async (ctx, terms) => {
-    const lower = terms.map((t) => t.raw.toLowerCase());
-    const matches = BLACKLINE_STATIC_ENTRIES.filter((entry) => {
-      const haystack =
-        `${entry.title} ${entry.description} ${entry.meta}`.toLowerCase();
+    const fold = (value: string) =>
+      value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    const lower = terms.map((t) => fold(t.raw));
+    const matches = SETTINGS_STATIC_ENTRIES.filter((entry) => {
+      const haystack = fold(
+        `${entry.title} ${entry.description} ${entry.keywords} ${entry.meta}`
+      );
       return lower.every((token) => haystack.includes(token));
     });
 
     const page = matches.slice(ctx.offset, ctx.offset + ctx.limit);
-    const hits: SearchHit[] = page.map((entry) => ({
-      external: false,
-      href: entry.href,
-      id: entry.id,
-      meta: entry.meta,
-      snippet: entry.description,
-      source: "blackline" as const,
-      title: entry.title,
-    }));
-
     return {
       capped: matches.length > ctx.offset + ctx.limit,
-      hits,
+      hits: page.map((entry) => ({
+        external: false,
+        href: entry.href,
+        id: entry.id,
+        meta: entry.meta,
+        source: "settings" as const,
+        subtitle: entry.description,
+        title: entry.title,
+      })),
       total: matches.length,
     };
   },
@@ -392,6 +364,7 @@ const blacklineSource: SourceResolver = {
  * tableau, donc il n'y a rien à paginer et `capped` reste `false`.
  */
 export const UPSTREAM_SOURCES: SourceResolver[] = [
+  settingsSource,
   modelSource,
   pluginSource,
   cloudFileSource,
@@ -400,5 +373,4 @@ export const UPSTREAM_SOURCES: SourceResolver[] = [
   cliSource,
   vibeSource,
   quizzlySource,
-  blacklineSource,
 ];

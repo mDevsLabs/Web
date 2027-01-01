@@ -12,7 +12,7 @@ import {
   buildCometImageCatalog,
   isCallableCometImageModel,
 } from "@/lib/ai/catalog/media-models-pure";
-import type { StoredModel } from "@/openrouter-models";
+import type { StoredModel } from "@/lib/ai/openrouter-models";
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {

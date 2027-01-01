@@ -1,16 +1,15 @@
-import { existsSync } from "fs"
 import path from "path"
-import { render, useRenderer, useTerminalDimensions } from "@opentui/solid"
+import { render, useRenderer } from "@opentui/solid"
+import { useTerminalDimensions } from "./util/terminal-dimensions"
 import "./component/spinner-renderable"
 import { Effect, Latch } from "effect"
 import { Service, type Endpoint } from "@mdevs/mai-client/effect/service"
 import { MaiCode, type SessionInfo } from "@mdevs/mai-client"
 import { Global } from "@mdevs/mai-util/global"
 import { noTimeoutFetch } from "@mdevs/mai-util/no-timeout-fetch"
-import { ClipboardProvider, useClipboard } from "./context/clipboard"
-import { LogProvider, type LogSink } from "./context/log"
-import { ExitProvider, useExit } from "./context/exit"
-import { EpilogueProvider } from "./context/epilogue"
+import { useClipboard } from "./context/clipboard"
+import { type LogSink } from "./context/log"
+import { useExit } from "./context/exit"
 import { epilogue, type SessionEpilogue } from "./util/presentation"
 import { Selection } from "./util/selection"
 import {
@@ -22,175 +21,65 @@ import {
   type CliRendererConfig,
   type ThemeMode,
 } from "@opentui/core"
-import { RouteProvider, useRoute } from "./context/route"
-import {
-  Switch,
-  Match,
-  createEffect,
-  createMemo,
-  ErrorBoundary,
-  createSignal,
-  onMount,
-  onCleanup,
-  batch,
-  Show,
-  on,
-} from "solid-js"
-import {
-  TuiLifecycleProvider,
-  TuiAppProvider,
-  TuiPathsProvider,
-  TuiStartupProvider,
-  TuiTerminalEnvironmentProvider,
-  useTuiApp,
-  useTuiPaths,
-  useTuiStartup,
-  useTuiTerminalEnvironment,
-  type TuiApp,
-} from "./context/runtime"
-import { DialogProvider, useDialog } from "./ui/dialog"
-import { DialogIntegration } from "./component/dialog-integration"
-import { ErrorComponent } from "./component/error-component"
+import { useRoute } from "./context/route"
+import { Switch, Match, createEffect, createMemo, createSignal, onMount, onCleanup, batch, Show, on } from "solid-js"
+import { useTuiApp, useTuiStartup, useTuiTerminalEnvironment, type TuiApp } from "./context/runtime"
+import { useDialog } from "./ui/dialog"
 import { PluginRouteMissing } from "./component/plugin-route-missing"
-import { EditorContextProvider } from "./context/editor"
 import { useEvent } from "./context/event"
-import { ClientProvider, useClient } from "./context/client"
+import { useClient } from "./context/client"
 import { StartupLoading } from "./component/startup-loading"
 import { DevToolsBar } from "./component/devtools-bar"
 import { Reconnecting } from "./component/reconnecting"
 import { MigrationOverlay } from "./component/migration-overlay"
-import { DataProvider, useData } from "./context/data"
-import { SessionTabsProvider, useSessionTabs } from "./context/session-tabs"
-import { LocationProvider, useLocation } from "./context/location"
-import { LocalProvider, useLocal } from "./context/local"
-import { PermissionProvider } from "./context/permission"
-import { DialogModel, openAfterSignIn } from "./component/dialog-model"
+import { useData } from "./context/data"
+import { useSessionTabs } from "./context/session-tabs"
+import { useLocation } from "./context/location"
+import { useLocal } from "./context/local"
 import { useConnected } from "./component/use-connected"
-import { DialogMcp } from "./component/dialog-mcp"
-import { DialogUsage } from "./component/usage"
-import { DialogStatus } from "./component/dialog-status"
-import { DialogConfig } from "./component/dialog-config"
-import { DialogDebug } from "./component/dialog-debug"
-import { DialogDev } from "./component/dialog-dev"
-import { DialogHighlights } from "./component/dialog-highlights"
-import { claim } from "./util/highlights"
-import { DialogThemeList } from "./component/dialog-theme-list"
-import { DialogHelp } from "./ui/dialog-help"
-import { DialogAgent } from "./component/dialog-agent"
-import { DialogSessionList } from "./component/dialog-session-list"
-import { DialogOpen, DialogOpenKey, moveOpenSession } from "./component/dialog-open"
+import { moveOpenSession } from "./component/dialog-open"
 import { SessionTabs } from "./component/session-tabs"
 import { clampSessionTabsWidth, sessionTabsFitVertically, SESSION_SIDEBAR_WIDTH } from "./ui/layout"
 import { createPaneResize } from "./ui/pane-resize"
 import { PaneResizeHandle } from "./ui/pane-resize-handle"
 import { clickedLink } from "./ui/link"
-import { ThemeErrorToast } from "./component/theme-error-toast"
-import { createThemeSource, ThemeProvider, useTheme, useThemes } from "./context/theme"
+import { useTheme, useThemes } from "./context/theme"
 import { Home } from "./routes/home"
-import { PromptHistoryProvider } from "./prompt/history"
-import { FrecencyProvider } from "./prompt/frecency"
-import { PromptStashProvider } from "./prompt/stash"
-import { Toast, ToastProvider, useToast } from "./ui/toast"
+import { Toast, useToast } from "./ui/toast"
 import { isFallbackTitle } from "@mdevs/mai-util/session-title-fallback"
 import * as Model from "./util/model"
-import { ArgsProvider, useArgs, type Args } from "./context/args"
+import { useArgs, type Args } from "./context/args"
 import { openUrl } from "@mdevs/mai-util/open"
-import { PromptRefProvider, usePromptRef } from "./context/prompt"
-import { Config, ConfigProvider, useConfig } from "./config"
-import { newSessionLocation } from "./config/new-session-location"
-import { UpdateNotificationProvider, useUpdateNotification, type UpdateSource } from "./context/update-notification"
-import { PluginProvider, usePlugin, type PackageSource } from "./plugin/context"
+import { usePromptRef } from "./context/prompt"
+import { Config, useConfig } from "./config"
+import { useUpdateNotification, type UpdateSource } from "./context/update-notification"
+import { usePlugin, type PackageSource } from "./plugin/context"
 import { localPluginDirectories } from "./plugin/discovery"
 import { PluginRoute, Slot } from "./plugin/render"
-import { CommandPaletteDialog } from "./component/command-palette"
-import { COMMAND_PALETTE_COMMAND, Keymap, type KeymapCommand } from "./context/keymap"
+import { Keymap } from "./context/keymap"
 
-import { DialogVariant } from "./component/dialog-variant"
 import { destroyRenderer, setTerminalTitle } from "./util/renderer"
 import { cliErrorMessage, errorFormat } from "./util/error"
-import { AttentionProvider } from "./context/attention"
-import { StorageProvider, useStorage } from "./context/storage"
-import { SessionTerminalsProvider } from "./context/session-terminals"
-import { ClientMcp } from "./context/client-mcp"
-import { PanelProvider, usePanel } from "./context/panel"
-import { MediaHost, MediaProvider, useMedia } from "./context/media"
+import { useStorage } from "./context/storage"
+import { usePanel } from "./context/panel"
+import { MediaHost, useMedia } from "./context/media"
 import { SessionFrame } from "./component/session-frame"
 import { createTuiClipboard } from "./clipboard"
 
-// Stopped while the media viewer is open: it shows one session's media, over that session.
-const appGlobalBindingCommands = ["session.list", "session.new", "open.menu"] as const
-
-const sessionTabBindingCommands = [
-  "session.tab.next",
-  "session.tab.previous",
-  "session.tab.next_unread",
-  "session.tab.previous_unread",
-  "session.tab.close",
-  "session.tab.reopen",
-  "session.tab.select.1",
-  "session.tab.select.2",
-  "session.tab.select.3",
-  "session.tab.select.4",
-  "session.tab.select.5",
-  "session.tab.select.6",
-  "session.tab.select.7",
-  "session.tab.select.8",
-  "session.tab.select.9",
-  "session.tab.select.10",
-] as const
-
-const pinnedSessionBindingCommands = [
-  "session.quick_switch.1",
-  "session.quick_switch.2",
-  "session.quick_switch.3",
-  "session.quick_switch.4",
-  "session.quick_switch.5",
-  "session.quick_switch.6",
-  "session.quick_switch.7",
-  "session.quick_switch.8",
-  "session.quick_switch.9",
-] as const
-
-const appBindingCommands = [
-  "command.palette.show",
-  "model.list",
-  "model.cycle_recent",
-  "model.cycle_recent_reverse",
-  "model.cycle_favorite",
-  "model.cycle_favorite_reverse",
-  "agent.list",
-  "mcp.list",
-  "usage.show",
-  "agent.cycle",
-  "agent.cycle.reverse",
-  "variant.cycle",
-  "variant.list",
-  "provider.connect",
-  "mai.settings",
-  "mai.status",
-  "mai.update",
-  "service.restart",
-  "location.reload",
-  "mai.debug",
-  "theme.switch",
-  "theme.switch_mode",
-  "theme.mode.lock",
-  "help.show",
-  "docs.open",
-  "diff.open",
-  "app.debug",
-  "app.console",
-  "terminal.title.toggle",
-  "app.toggle.animations",
-  "app.toggle.file_context",
-  "app.toggle.diffwrap",
-  "app.toggle.paste_summary",
-] as const
+import { createAppCommands } from "./app-commands"
+import {
+  TuiAppProviders,
+  appBindingCommands,
+  appGlobalBindingCommands,
+  pinnedSessionBindingCommands,
+  sessionTabBindingCommands,
+} from "./app-providers"
 
 export type TuiInput = {
   app: TuiApp
   server: {
     endpoint: Endpoint
+    storageKey?: string
     local?: boolean
     service?: {
       reconnect: (signal: AbortSignal) => Promise<Endpoint>
@@ -250,6 +139,7 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
     session: undefined as SessionEpilogue | undefined,
     updatedVersion: undefined as string | undefined,
     reason: undefined as unknown,
+    restart: false,
   }
   const result = yield* Effect.scoped(
     Effect.gen(function* () {
@@ -334,161 +224,34 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
 
         await render(() => {
           return (
-            <LogProvider log={log}>
-              <ExitProvider
-                exit={(reason) => {
-                  if (renderer.isDestroyed) return
-                  exit.reason = reason
-                  destroyRenderer(renderer)
-                }}
-              >
-                <EpilogueProvider
-                  value={{
-                    session: (value) => (exit.session = value),
-                    updatedVersion: (version) => (exit.updatedVersion = version),
-                  }}
-                >
-                  <TuiAppProvider value={input.app}>
-                    <ErrorBoundary
-                      fallback={(error, reset) => (
-                        <ClipboardProvider value={clipboard}>
-                          <ErrorComponent error={error} reset={reset} mode={mode} />
-                        </ClipboardProvider>
-                      )}
-                    >
-                      <TuiPathsProvider
-                        value={{
-                          cwd: process.cwd(),
-                          home: global.home,
-                          state: global.state,
-                          worktree: global.data + "/worktree",
-                        }}
-                      >
-                        <StorageProvider>
-                          <TuiLifecycleProvider
-                            value={{
-                              add(finalizer) {
-                                finalizers.add(finalizer)
-                                return () => finalizers.delete(finalizer)
-                              },
-                            }}
-                          >
-                            <TuiTerminalEnvironmentProvider
-                              value={{
-                                platform: process.platform,
-                                variables: input.environment,
-                                localServer: input.server.local,
-                              }}
-                            >
-                              <TuiStartupProvider
-                                value={{
-                                  initialRoute: process.env.MAI_CODE_STORY
-                                    ? {
-                                        type: "plugin",
-                                        id: "mai.storybook",
-                                        name: "storybook",
-                                        // MAI_CODE_STORY=1 opens the index; any other value opens that story.
-                                        data:
-                                          process.env.MAI_CODE_STORY === "1"
-                                            ? undefined
-                                            : { story: process.env.MAI_CODE_STORY },
-                                      }
-                                    : process.env.MAI_CODE_ROUTE
-                                      ? JSON.parse(process.env.MAI_CODE_ROUTE)
-                                      : undefined,
-                                  skipInitialLoading: Boolean(process.env.MAI_CODE_FAST_BOOT),
-                                }}
-                              >
-                                <ClipboardProvider value={clipboard}>
-                                  <ArgsProvider {...input.args}>
-                                    <ConfigProvider
-                                      config={config}
-                                      service={input.config}
-                                      options={{ terminalSuspend: process.platform !== "win32" }}
-                                    >
-                                      <Keymap.Provider>
-                                        <ToastProvider>
-                                          <RouteProvider
-                                            initialRoute={
-                                              input.args.continue
-                                                ? {
-                                                    type: "session",
-                                                    sessionID: "dummy",
-                                                  }
-                                                : undefined
-                                            }
-                                          >
-                                            <ClientProvider
-                                              api={api}
-                                              url={input.server.endpoint.url}
-                                              headers={headers}
-                                              service={service}
-                                              reconnectDelay={input.reconnectDelay}
-                                            >
-                                              <PermissionProvider>
-                                                <DataProvider directory={directory}>
-                                                  <LocationProvider>
-                                                    <SessionTabsProvider>
-                                                      <SessionTerminalsProvider>
-                                                        <ThemeProvider
-                                                          mode={mode}
-                                                          source={createThemeSource(global.config)}
-                                                        >
-                                                          <ThemeErrorToast />
-                                                          <ClientMcp />
-                                                          <LocalProvider>
-                                                            <PromptStashProvider>
-                                                              <DialogProvider>
-                                                                <FrecencyProvider>
-                                                                  <PromptHistoryProvider>
-                                                                    <PromptRefProvider>
-                                                                      <EditorContextProvider>
-                                                                        <AttentionProvider>
-                                                                          <UpdateNotificationProvider
-                                                                            updater={input.updater}
-                                                                          >
-                                                                            <PanelProvider>
-                                                                              <MediaProvider directory={mediaDirectory}>
-                                                                                <PluginProvider
-                                                                                  packages={input.packages}
-                                                                                  directories={pluginDirectories}
-                                                                                >
-                                                                                  <App />
-                                                                                </PluginProvider>
-                                                                              </MediaProvider>
-                                                                            </PanelProvider>
-                                                                          </UpdateNotificationProvider>
-                                                                        </AttentionProvider>
-                                                                      </EditorContextProvider>
-                                                                    </PromptRefProvider>
-                                                                  </PromptHistoryProvider>
-                                                                </FrecencyProvider>
-                                                              </DialogProvider>
-                                                            </PromptStashProvider>
-                                                          </LocalProvider>
-                                                        </ThemeProvider>
-                                                      </SessionTerminalsProvider>
-                                                    </SessionTabsProvider>
-                                                  </LocationProvider>
-                                                </DataProvider>
-                                              </PermissionProvider>
-                                            </ClientProvider>
-                                          </RouteProvider>
-                                        </ToastProvider>
-                                      </Keymap.Provider>
-                                    </ConfigProvider>
-                                  </ArgsProvider>
-                                </ClipboardProvider>
-                              </TuiStartupProvider>
-                            </TuiTerminalEnvironmentProvider>
-                          </TuiLifecycleProvider>
-                        </StorageProvider>
-                      </TuiPathsProvider>
-                    </ErrorBoundary>
-                  </TuiAppProvider>
-                </EpilogueProvider>
-              </ExitProvider>
-            </LogProvider>
+            <TuiAppProviders
+              log={log}
+              renderer={renderer}
+              exit={exit}
+              app={input.app}
+              clipboard={clipboard}
+              mode={mode}
+              global={global}
+              storageKey={input.server.storageKey}
+              finalizers={finalizers}
+              environment={input.environment}
+              localServer={input.server.local}
+              args={input.args}
+              config={config}
+              configService={input.config}
+              api={api}
+              url={input.server.endpoint.url}
+              headers={headers}
+              service={service}
+              reconnectDelay={input.reconnectDelay}
+              directory={directory}
+              updater={input.updater}
+              mediaDirectory={mediaDirectory}
+              packages={input.packages}
+              pluginDirectories={pluginDirectories}
+            >
+              <App />
+            </TuiAppProviders>
           )
         }, renderer)
         if (handoff) {
@@ -497,15 +260,23 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
         }
       })
       yield* shutdown.await
-      return { session: exit.session, updatedVersion: exit.updatedVersion, reason: exit.reason }
+      return {
+        session: exit.session,
+        updatedVersion: exit.updatedVersion,
+        reason: exit.reason,
+        restart: exit.restart,
+      }
     }),
   )
   yield* Effect.sync(() => {
     if (result.reason !== undefined)
       process.stderr.write((cliErrorMessage(result.reason) ?? errorFormat(result.reason)) + "\n")
-    const text = epilogue({ session: result.session, updatedVersion: result.updatedVersion })
-    if (text) process.stdout.write(text + "\n")
+    if (!result.restart) {
+      const text = epilogue({ session: result.session, updatedVersion: result.updatedVersion })
+      if (text) process.stdout.write(text + "\n")
+    }
   })
+  return result
 })
 
 function App() {
@@ -618,8 +389,7 @@ function App() {
     }
   })
 
-  const copyOnSelectEnabled = () =>
-    (config.data.terminal?.copy ?? (process.platform === "win32" ? "manual" : "select")) === "select"
+  const copyOnSelectEnabled = () => ["select", "both"].includes(Config.copyMode(config.data))
 
   // Selection copy/dismiss must precede both app bindings and the terminal pane's raw key forwarding.
   const offSelectionKeys = keymap.intercept(
@@ -644,11 +414,36 @@ function App() {
 
     renderer.clearSelection()
   }
+  const args = useArgs()
+  // Explicit --session (existing or new) takes precedence over --continue.
+  const shouldContinue = Boolean(args.continue && !args.sessionID && !args.newSessionID)
+  const startupText = args.sessionID || shouldContinue ? args.takePrompt() : undefined
+  const startupPrompt = startupText ? { text: startupText, files: [], agents: [], pasted: [] } : undefined
+  // Only --fork with --session, or --continue without an explicit --session, waits on the server before mounting.
+  const [resolving, setResolving] = createSignal(Boolean(args.sessionID ? args.fork : shouldContinue))
+  const finishStartup = (sessionID?: string) => {
+    batch(() => {
+      route.navigate(
+        sessionID
+          ? { type: "session", sessionID, prompt: startupPrompt }
+          : startupPrompt
+            ? { type: "home", prompt: startupPrompt }
+            : { type: "home" },
+      )
+      setResolving(false)
+    })
+  }
+  const failStartup = (error: unknown) => {
+    if (disposed) return
+    toast.error(error)
+    finishStartup()
+  }
   const terminalTitleEnabled = () => config.data.terminal?.title ?? true
   const pasteSummaryEnabled = () => config.data.prompt?.paste !== "full"
   const tabsVertical = () =>
     config.data.tabs.layout === "vertical" && sessionTabsFitVertically(dimensions().width, tabsResize.size())
-  const tabsAvailable = () => sessionTabs.enabled() && sessionTabs.tabs().length > 0 && route.data.type !== "plugin"
+  const tabsAvailable = () =>
+    !resolving() && sessionTabs.enabled() && sessionTabs.tabs().length > 0 && route.data.type !== "plugin"
   const fullscreenPanel = () =>
     route.data.type === "session" &&
     panels.current()?.sessionID === route.data.sessionID &&
@@ -676,18 +471,18 @@ function App() {
     if (!terminalTitleEnabled()) return
 
     if (route.data.type === "home") {
-      setTerminalTitle(renderer, "mAI Code")
+      setTerminalTitle(renderer, "mAICLI")
       return
     }
 
     if (route.data.type === "session") {
       const title = session?.title
       if (!title || isFallbackTitle(title)) {
-        setTerminalTitle(renderer, "mAI Code")
+        setTerminalTitle(renderer, "mAICLI")
         return
       }
 
-      setTerminalTitle(renderer, `mAI Code | ${title.length > 40 ? title.slice(0, 37) + "…" : title}`)
+      setTerminalTitle(renderer, `mAICLI | ${title.length > 40 ? title.slice(0, 37) + "…" : title}`)
       return
     }
 
@@ -696,21 +491,18 @@ function App() {
     }
   })
 
-  const args = useArgs()
-  const startupText = args.sessionID || args.continue ? args.takePrompt() : undefined
-  const startupPrompt = startupText ? { text: startupText, files: [], agents: [], pasted: [] } : undefined
   onMount(() => {
     batch(() => {
-      if (args.agent) local.agent.set(args.agent)
       if (args.model) {
         const { providerID, modelID } = Model.parse(args.model)
-        if (!providerID || !modelID)
-          return toast.show({
+        if (!providerID || !modelID) {
+          toast.show({
             variant: "warning",
             message: `Format de modèle invalide : ${args.model}`,
             duration: 3000,
           })
-        local.model.set({ providerID, modelID }, { recent: true })
+        }
+        if (providerID && modelID) local.model.set({ providerID, modelID }, { recent: true })
       }
       if (args.sessionID && !args.fork) {
         route.navigate({
@@ -724,7 +516,7 @@ function App() {
 
   let continued = false
   createEffect(() => {
-    if (continued || !args.continue) return
+    if (continued || !shouldContinue) return
     continued = true
     const location = data.location.default()
     void client.api.session
@@ -736,18 +528,25 @@ function App() {
         directory: location.directory,
       })
       .then((response) => {
+        if (disposed) return
         const match = response.data[0]?.id
-        if (!match) return
+        if (!match) {
+          finishStartup()
+          return
+        }
         if (!args.fork) {
-          route.navigate({ type: "session", sessionID: match, prompt: startupPrompt })
+          finishStartup(match)
           return
         }
         void client.api.session
           .fork({ sessionID: match })
-          .then((result) => route.navigate({ type: "session", sessionID: result.id, prompt: startupPrompt }))
-          .catch(toast.error)
+          .then((result) => {
+            if (disposed) return
+            finishStartup(result.id)
+          })
+          .catch(failStartup)
       })
-      .catch(toast.error)
+      .catch(failStartup)
   })
 
   // Handle --session with --fork once.
@@ -757,594 +556,116 @@ function App() {
     forked = true
     void client.api.session
       .fork({ sessionID: args.sessionID })
-      .then((result) => route.navigate({ type: "session", sessionID: result.id, prompt: startupPrompt }))
-      .catch(toast.error)
-  })
-
-  // Opens the release highlights once after an update, but only into an idle home screen during startup.
-  const storage = useStorage()
-  const paths = useTuiPaths()
-  let highlighted = false
-  createEffect(() => {
-    if (highlighted || !plugins.ready() || client.connection.status() !== "connected") return
-    highlighted = true
-    const items = app.highlights ?? []
-    if (config.data.highlights === false) return
-    if (route.data.type !== "home" || dialog.stack.length > 0 || promptRef.current?.current.text) return
-    if (args.prompt || args.continue || args.sessionID || args.newSessionID) return
-    if (process.env.MAI_CODE_DRIVE || process.env.MAI_CODE_STORY || process.env.MAI_CODE_ROUTE) return
-    void claim(storage, {
-      version: app.version,
-      count: items.length,
-      history: existsSync(path.join(paths.state, "prompt-history.jsonl")),
-    })
-      .then((show) => {
-        if (show && dialog.stack.length === 0)
-          dialog.replace(() => <DialogHighlights version={app.version} items={items} />)
+      .then((result) => {
+        if (disposed) return
+        finishStartup(result.id)
       })
-      .catch(toast.error)
+      .catch(failStartup)
   })
 
   const connected = useConnected()
-  const appCommands = createMemo(() =>
-    [
-      {
-        name: COMMAND_PALETTE_COMMAND,
-        title: "Afficher la palette de commandes",
-        category: "Système",
-        palette: undefined,
-        run: () => {
-          dialog.replace(() => <CommandPaletteDialog />)
-        },
-      },
-      {
-        name: "session.list",
-        title: "Changer de session",
-        category: "Session",
-        suggested: data.session.list().length > 0,
-        slash: { name: "sessions", aliases: ["resume", "continue"] },
-        run: () => {
-          dialog.replace(() => <DialogSessionList />)
-        },
-      },
-      {
-        name: "session.new",
-        title: "Nouvelle session",
-        suggested: route.data.type === "session",
-        category: "Session",
-        slash: { name: "new" },
-        run: () => {
-          const model = local.model.current()
-          const agent = local.agent.current()
-          const current =
-            route.data.type === "session"
-              ? (data.session.get(route.data.sessionID)?.location ?? location.ref)
-              : undefined
-          route.navigate({
-            type: "home",
-            location: newSessionLocation(
-              config.data.session.new_location,
-              data.location.default().directory,
-              current,
-              location.error?.location,
-            ),
-          })
-          if (agent) local.agent.set(agent.id)
-          if (model) local.model.set(model)
-          dialog.clear()
-        },
-      },
-      {
-        name: "session.clear",
-        title: "Effacer la session",
-        category: "Session",
-        slash: { name: "clear" },
-        run: () => {
-          const model = local.model.current()
-          const agent = local.agent.current()
-          const current =
-            route.data.type === "session"
-              ? (data.session.get(route.data.sessionID)?.location ?? location.ref)
-              : undefined
-          sessionTabs.close()
-          route.navigate({
-            type: "home",
-            location: newSessionLocation(
-              config.data.session.new_location,
-              data.location.default().directory,
-              current,
-              location.error?.location,
-            ),
-          })
-          if (agent) local.agent.set(agent.id)
-          if (model) local.model.set(model)
-          dialog.clear()
-        },
-      },
-      {
-        name: "open.menu",
-        title: "Ouvrir une session ou un projet",
-        category: "Session",
-        slash: { name: "open", aliases: ["projects", "project"] },
-        run: () => {
-          if (dialog.key === DialogOpenKey) return
-          dialog.replace(() => <DialogOpen sessions={openSessions()} onLoad={setOpenSessions} />, undefined, {
-            key: DialogOpenKey,
-            size: "large",
-          })
-        },
-      },
-      ...Array.from({ length: 9 }, (_, i) => ({
-        name: `session.quick_switch.${i + 1}`,
-        title: `Aller à la session rapide ${i + 1}`,
-        category: "Session",
-        palette: undefined,
-        enabled: () => !sessionTabs.enabled(),
-        run: () => local.session.quickSwitch(i + 1),
-      })),
-      {
-        name: "session.tab.next",
-        title: "Onglet suivant",
-        category: "Session",
-        palette: undefined,
-        enabled: sessionTabs.enabled,
-        run: () => sessionTabs.cycle(1),
-      },
-      {
-        name: "session.tab.previous",
-        title: "Onglet précédent",
-        category: "Session",
-        palette: undefined,
-        enabled: sessionTabs.enabled,
-        run: () => sessionTabs.cycle(-1),
-      },
-      {
-        name: "session.tab.next_unread",
-        title: "Onglet non lu suivant",
-        category: "Session",
-        palette: undefined,
-        enabled: sessionTabs.enabled,
-        run: () => sessionTabs.cycleUnread(1),
-      },
-      {
-        name: "session.tab.previous_unread",
-        title: "Onglet non lu précédent",
-        category: "Session",
-        palette: undefined,
-        enabled: sessionTabs.enabled,
-        run: () => sessionTabs.cycleUnread(-1),
-      },
-      {
-        name: "session.tab.close",
-        title: "Fermer l’onglet",
-        category: "Session",
-        enabled: sessionTabs.enabled,
-        run: () => sessionTabs.close(),
-      },
-      {
-        name: "session.tab.reopen",
-        title: "Rouvrir l’onglet fermé",
-        category: "Session",
-        enabled: sessionTabs.enabled,
-        run: () => sessionTabs.reopen(),
-      },
-      ...Array.from({ length: 10 }, (_, i) => ({
-        name: `session.tab.select.${i + 1}`,
-        title: `Aller à l’onglet ${i + 1}`,
-        category: "Session",
-        palette: undefined,
-        enabled: sessionTabs.enabled,
-        run: () => sessionTabs.selectIndex(i),
-      })),
-      {
-        name: "model.list",
-        title: "Changer de modèle",
-        suggested: true,
-        category: "Agent",
-        slash: { name: "models" },
-        run: () => {
-          dialog.replace(() => <DialogModel />)
-        },
-      },
-      {
-        name: "model.cycle_recent",
-        title: "Modèle suivant",
-        category: "Agent",
-        palette: undefined,
-        run: () => {
-          local.model.cycle(1)
-        },
-      },
-      {
-        name: "model.cycle_recent_reverse",
-        title: "Modèle précédent",
-        category: "Agent",
-        palette: undefined,
-        run: () => {
-          local.model.cycle(-1)
-        },
-      },
-      {
-        name: "model.cycle_favorite",
-        title: "Modèle favori suivant",
-        category: "Agent",
-        palette: undefined,
-        run: () => {
-          local.model.cycleFavorite(1)
-        },
-      },
-      {
-        name: "model.cycle_favorite_reverse",
-        title: "Modèle favori précédent",
-        category: "Agent",
-        palette: undefined,
-        run: () => {
-          local.model.cycleFavorite(-1)
-        },
-      },
-      {
-        name: "agent.chat",
-        title: "Passer en mode Chat",
-        category: "Agent",
-        slash: { name: "chat" },
-        run: () => {
-          local.agent.set("chat")
-        },
-      },
-      {
-        name: "agent.list",
-        title: "Changer d’agent",
-        category: "Agent",
-        slash: { name: "agents" },
-        run: () => {
-          dialog.replace(() => <DialogAgent />)
-        },
-      },
-      {
-        name: "usage.show",
-        title: "Voir l’utilisation",
-        category: "Agent",
-        slash: { name: "usage" },
-        run: () => {
-          dialog.replace(() => <DialogUsage />)
-        },
-      },
-      {
-        name: "mcp.list",
-        title: "Serveurs et modèles MCP",
-        category: "Agent",
-        slash: { name: "mcps" },
-        run: () => {
-          dialog.replace(() => <DialogMcp />)
-        },
-      },
-      {
-        name: "agent.cycle",
-        title: "Agent suivant",
-        category: "Agent",
-        palette: undefined,
-        run: () => {
-          local.agent.move(1)
-        },
-      },
-      {
-        name: "variant.cycle",
-        title: "Variante suivante",
-        category: "Agent",
-        run: () => {
-          local.model.variant.cycle()
-        },
-      },
-      {
-        name: "variant.list",
-        title: "Changer la variante du modèle",
-        category: "Agent",
-        palette: local.model.variant.list().length === 0 ? undefined : (true as const),
-        slash: { name: "variants", aliases: ["thinking", "effort"] },
-        run: () => {
-          if (local.model.variant.list().length === 0) {
-            return toast.show({
-              title: "Aucune variante disponible",
-              message: "Le modèle actuel ne prend en charge aucune variante.",
-              variant: "info",
-            })
-          }
-          dialog.replace(() => <DialogVariant />)
-        },
-      },
-      {
-        name: "agent.cycle.reverse",
-        title: "Agent précédent",
-        category: "Agent",
-        palette: undefined,
-        run: () => {
-          local.agent.move(-1)
-        },
-      },
-      {
-        name: "provider.connect",
-        title: "Compte mAI (Connexion & Quota)",
-        suggested: !connected(),
-        slash: { name: "login", aliases: ["auth", "account"] },
-        run: () => {
-          dialog.replace(() => (
-            <DialogIntegration onConnected={(integrationID) => openAfterSignIn(local, dialog, integrationID)} />
-          ))
-        },
-        category: "Compte mAI",
-      },
-      ...(app.highlights?.length
-        ? [
-            {
-              name: "mai.highlights",
-              title: "Nouveautés de version",
-              slash: { name: "highlights" },
-              run: () => dialog.replace(() => <DialogHighlights version={app.version} items={app.highlights ?? []} />),
-              category: "Système",
-            },
-          ]
-        : []),
-      {
-        name: "mai.settings",
-        title: "Ouvrir les paramètres",
-        suggested: true,
-        slash: { name: "settings" },
-        run: () => {
-          dialog.replace(() => <DialogConfig />)
-        },
-        category: "Système",
-      },
-      {
-        name: "mai.status",
-        title: "Afficher l’état",
-        slash: { name: "status" },
-        run: () => {
-          dialog.replace(() => <DialogStatus />)
-        },
-        category: "Système",
-      },
-      ...(updater.open
-        ? [
-            {
-              name: "mai.update",
-              title: "Mettre à jour mAI Code",
-              slash: { name: "update" },
-              run: () => updater.open?.("manual"),
-              category: "Système",
-            },
-          ]
-        : []),
-      ...(client.restart
-        ? [
-            {
-              name: "service.restart",
-              title: "Redémarrer le service",
-              slash: { name: "restart" },
-              run: async () => {
-                const restart = client.restart
-                if (!restart) return
-                dialog.clear()
-                toast.show({ variant: "info", message: "Redémarrage du service…", duration: 30000 })
-                // restart resolves once the replacement service is healthy; the
-                // event stream reattaches through the reconnect loop.
-                await restart()
-                  .then(() => toast.show({ variant: "success", message: "Service redémarré" }))
-                  .catch(toast.error)
-              },
-              category: "Système",
-            },
-          ]
-        : []),
-      {
-        name: "location.reload",
-        title: "Recharger la configuration",
-        slash: { name: "reload" },
-        run: async () => {
-          dialog.clear()
-          toast.show({ variant: "info", message: "Rechargement de la configuration…", duration: 30000 })
-          await client.api.location
-            .reload()
-            .then(() => {
-              toast.show({ variant: "success", message: "Configuration rechargée" })
-            })
-            .catch(toast.error)
-        },
-        category: "Système",
-      },
-      {
-        name: "mai.debug",
-        title: "Informations de débogage",
-        slash: { name: "debug" },
-        run: () => {
-          dialog.replace(() => <DialogDebug />)
-        },
-        category: "Système",
-      },
-      {
-        name: "mai.dev",
-        title: "Mode Dev · Synchronisation upstream et conflits",
-        slash: { name: "dev" },
-        run: () => {
-          dialog.replace(() => <DialogDev />)
-        },
-        category: "Système",
-      },
-      {
-        name: "theme.switch",
-        title: "Changer de thème",
-        slash: { name: "themes" },
-        run: () => {
-          dialog.replace(() => <DialogThemeList />)
-        },
-        category: "Système",
-      },
-      {
-        name: "theme.switch_mode",
-        title: mode() === "dark" ? "Passer en mode clair" : "Passer en mode sombre",
-        palette: undefined,
-        enabled: () => supports(mode() === "dark" ? "light" : "dark"),
-        run: () => {
-          setMode(mode() === "dark" ? "light" : "dark")
-          dialog.clear()
-        },
-        category: "Système",
-      },
-      {
-        name: "theme.mode.lock",
-        title: locked() ? "Déverrouiller le mode du thème" : "Verrouiller le mode du thème",
-        palette: undefined,
-        run: () => {
-          if (locked()) unlock()
-          else lock()
-          dialog.clear()
-        },
-        category: "Système",
-      },
-      {
-        name: "help.show",
-        title: "Aide",
-        slash: { name: "help" },
-        run: () => {
-          dialog.replace(() => <DialogHelp />)
-        },
-        category: "Système",
-      },
-      {
-        name: "docs.open",
-        title: "Ouvrir la documentation",
-        run: () => {
-          openUrl("https://mai-officiel.vercel.app/docs").catch(() => {})
-          dialog.clear()
-        },
-        category: "Système",
-      },
-      {
-        name: "app.exit",
-        title: "Quitter l’application",
-        slash: { name: "exit", aliases: ["quit", "q"] },
-        run: () => exit(),
-        category: "Système",
-      },
-      {
-        name: "app.debug",
-        title: "Afficher/masquer le panneau de débogage",
-        category: "Système",
-        palette: undefined,
-        run: () => {
-          renderer.toggleDebugOverlay()
-          dialog.clear()
-        },
-      },
-      {
-        name: "app.console",
-        title: "Afficher/masquer la console",
-        category: "Système",
-        run: () => {
-          renderer.console.toggle()
-          dialog.clear()
-        },
-      },
-      {
-        name: "terminal.suspend",
-        title: "Suspendre le terminal",
-        category: "Système",
-        palette: undefined,
-        enabled: process.platform !== "win32",
-        run: async () => {
-          await renderer.suspend()
-          process.once("SIGCONT", () => renderer.resume())
-          process.kill(0, "SIGTSTP")
-        },
-      },
-      {
-        name: "terminal.title.toggle",
-        title: terminalTitleEnabled() ? "Désactiver le titre du terminal" : "Activer le titre du terminal",
-        category: "Système",
-        palette: undefined,
-        run: () => {
-          const next = !terminalTitleEnabled()
-          if (!next) setTerminalTitle(renderer, "")
-          void config
-            .update((draft) => {
-              draft.terminal = { ...draft.terminal, title: next }
-            })
-            .catch(toast.error)
-          dialog.clear()
-        },
-      },
-      {
-        name: "app.toggle.animations",
-        title: (config.data.animations ?? true) ? "Désactiver les animations" : "Activer les animations",
-        category: "Système",
-        palette: undefined,
-        run: () => {
-          void config
-            .update((draft) => {
-              draft.animations = !(config.data.animations ?? true)
-            })
-            .catch(toast.error)
-          dialog.clear()
-        },
-      },
-      {
-        name: "app.toggle.file_context",
-        title: (config.data.prompt?.editor ?? true) ? "Désactiver le contexte éditeur" : "Activer le contexte éditeur",
-        category: "Système",
-        palette: undefined,
-        run: () => {
-          void config
-            .update((draft) => {
-              draft.prompt = { ...draft.prompt, editor: !(config.data.prompt?.editor ?? true) }
-            })
-            .catch(toast.error)
-          dialog.clear()
-        },
-      },
-      {
-        name: "app.toggle.diffwrap",
-        title:
-          (config.data.diffs?.wrap ?? "word") === "word"
-            ? "Désactiver le retour à la ligne des diffs"
-            : "Activer le retour à la ligne des diffs",
-        category: "Système",
-        palette: undefined,
-        run: () => {
-          void config
-            .update((draft) => {
-              draft.diffs = {
-                ...draft.diffs,
-                wrap: (config.data.diffs?.wrap ?? "word") === "word" ? "none" : "word",
-              }
-            })
-            .catch(toast.error)
-          dialog.clear()
-        },
-      },
-      {
-        name: "app.toggle.paste_summary",
-        title: pasteSummaryEnabled() ? "Désactiver le résumé des collages" : "Activer le résumé des collages",
-        category: "Système",
-        palette: undefined,
-        run: () => {
-          void config
-            .update((draft) => {
-              draft.prompt = { ...draft.prompt, paste: pasteSummaryEnabled() ? "full" : "compact" }
-            })
-            .catch(toast.error)
-          dialog.clear()
-        },
-      },
-    ].map(
-      ({ name, category, ...command }) =>
-        ({
-          id: name,
-          group: category,
-          bind: false,
-          palette: true as const,
-          ...command,
-        }) satisfies KeymapCommand,
-    ),
-  )
+  const [maiSignedIn, setMaiSignedIn] = createSignal(false)
+
+  const refreshMaiAuthStatus = async () => {
+    const base = (client.url ?? "").replace(/\/+$/, "")
+    if (!base) return
+    try {
+      const headers = new Headers(client.headers)
+      headers.set("Accept", "application/json")
+      const res = await fetch(`${base}/mai-auth/status`, { headers })
+      if (!res.ok) return
+      const body = (await res.json().catch(() => null)) as { authenticated?: unknown } | null
+      if (typeof body?.authenticated === "boolean") {
+        setMaiSignedIn(body.authenticated)
+      }
+    } catch {
+      // Serveur indisponible ou endpoint absent dans un test isolé : état inchangé.
+    }
+  }
+
+  const logoutMaiAccount = async () => {
+    const base = (client.url ?? "").replace(/\/+$/, "")
+    if (!base) {
+      toast.show({ variant: "error", message: "Serveur local mAI indisponible." })
+      return
+    }
+    try {
+      const headers = new Headers(client.headers)
+      headers.set("Accept", "application/json")
+      const res = await fetch(`${base}/mai-auth/logout`, { method: "POST", headers })
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string }
+      if (!res.ok || body.ok === false) {
+        toast.show({
+          variant: "error",
+          message: body.message ?? "Impossible de terminer la déconnexion sur le serveur mAI.",
+        })
+        return
+      }
+      const loc = location.ref ?? data.location.default()
+      await client.api.location.reload().catch(() => undefined)
+      data.location.model.invalidate(loc)
+      data.location.provider.invalidate(loc)
+      data.location.mcp.server.invalidate(loc)
+      data.location.mcp.resource.invalidate(loc)
+      data.location.skill.invalidate(loc)
+      await Promise.all([
+        data.location.model.sync(loc),
+        data.location.provider.sync(loc),
+        data.location.mcp.server.sync(loc),
+        data.location.mcp.resource.sync(loc),
+        data.location.skill.sync(loc),
+      ]).catch(() => undefined)
+      setMaiSignedIn(false)
+      toast.show({ variant: "info", message: "Déconnecté de mAI" })
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      toast.show({ variant: "error", message: `Erreur lors de la déconnexion : ${msg}` })
+    }
+  }
+
+  onMount(() => {
+    void refreshMaiAuthStatus()
+  })
+
+  createEffect(() => {
+    connected()
+    void refreshMaiAuthStatus()
+  })
+
+  const appCommands = createAppCommands({
+    app,
+    config,
+    route,
+    renderer,
+    dialog,
+    local,
+    sessionTabs,
+    panels,
+    client,
+    toast,
+    updater,
+    theme,
+    mode,
+    supports,
+    setMode,
+    locked,
+    lock,
+    unlock,
+    data,
+    location,
+    exit,
+    promptRef,
+    clipboard,
+    openSessions,
+    setOpenSessions,
+    connected,
+    maiSignedIn,
+    setMaiSignedIn,
+    refreshMaiAuthStatus,
+    logoutMaiAccount,
+    terminalTitleEnabled,
+    pasteSummaryEnabled,
+  })
 
   Keymap.createLayer(() => ({
     mode: "global",
@@ -1407,7 +728,7 @@ function App() {
       title: evt.data.title,
       message: evt.data.message,
       variant: evt.data.variant,
-      duration: evt.data.duration,
+      duration: evt.data.duration ?? undefined,
     })
   })
 
@@ -1480,7 +801,7 @@ function App() {
       onMouseUp={(event) => {
         const url = clickedLink(renderer, event)
         if (url) return void openUrl(url).catch(toast.error)
-        if (copyOnSelectEnabled()) Selection.copyOnSelectRelease(event, renderer, toast, clipboard)
+        Selection.copyOnSelectRelease(event, renderer, toast, clipboard, Config.copyMode(config.data))
       }}
     >
       <box
@@ -1496,7 +817,7 @@ function App() {
           <SessionTabs orientation="vertical" width={tabsResize.size()} />
         </Show>
         <box flexGrow={1} minWidth={0} flexDirection="column">
-          <Show when={plugins.ready()}>
+          <Show when={plugins.ready() && !resolving()}>
             <box flexGrow={1} minHeight={0} flexDirection="column">
               <Show when={tabsVisible() && !tabsVertical()}>
                 <SessionTabs />
@@ -1535,7 +856,10 @@ function App() {
         <DevToolsBar />
       </Show>
       <Show when={!startup.skipInitialLoading}>
-        <StartupLoading ready={plugins.ready} />
+        <StartupLoading
+          ready={() => plugins.ready() && !resolving()}
+          label={() => (plugins.ready() ? "Loading session…" : "Loading plugins…")}
+        />
       </Show>
       <Show when={showReconnecting()}>
         <Reconnecting managed={client.restart !== undefined} />

@@ -17,6 +17,7 @@ export type SharedModel = {
   maxContext?: number;
   maxOutput?: number;
   owned_by?: string;
+  promo?: ChatModel["promo"];
   provider?: string;
   reasoning?: ChatModel["reasoning"];
   supported_parameters?: string[];

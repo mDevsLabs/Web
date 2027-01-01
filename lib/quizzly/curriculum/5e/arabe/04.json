@@ -1,2543 +1,2564 @@
 {
+  "flashcards": [
+    {
+      "answer": "الكتاب (al-kitāb) / المدرسة (al-madrasa)",
+      "hint": "ال se place au début pour former le nom défini.",
+      "id": "5e-arabe-04-fc-1",
+      "question": "Quels mots ont l'article ال (al-) ?"
+    },
+    {
+      "answer": "مدرسة (madrasa) / طالبة (ṭāliba)",
+      "hint": "مدرسة et طالبة sont des formes féminines courantes.",
+      "id": "5e-arabe-04-fc-2",
+      "question": "Noms féminins :"
+    },
+    {
+      "answer": "الطالبة (al-ṭāliba) / المعلمة (al-muʿallima)",
+      "hint": "ال s'accole au nom féminin comme au masculin.",
+      "id": "5e-arabe-04-fc-3",
+      "question": "Avec ال, noms féminins définis :"
+    },
+    {
+      "answer": "طالب / طالبة / معلم / معلمة",
+      "hint": "Même mot de base avec forme m ou f.",
+      "id": "5e-arabe-04-fc-4",
+      "question": "Paires masculin / féminin correctes :"
+    }
+  ],
   "id": "5e-arabe-04",
-  "year": "5e",
-  "subject": "arabe",
-  "title": "La grammaire de l'arabe",
   "order": 4,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Accords et articles » et « Phrases simples »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Accords et articles",
+      "Unité 2 — Phrases simples",
+      "ال se place au début pour former le nom défini.",
+      "مدرسة et طالبة sont des formes féminines courantes.",
+      "ال s'accole au nom féminin comme au masculin."
+    ],
+    "summary": "Synthèse de Arabe (5e) sur « La grammaire de l'arabe » : Accords et articles et Phrases simples.",
+    "title": "La grammaire de l'arabe"
+  },
+  "title": "La grammaire de l'arabe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Accords et articles",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "L'article ال",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots ont l'article ال (al-) ?",
+              "correctAnswers": [0, 2],
               "explanation": "ال se place au début pour former le nom défini.",
+              "id": "q1",
               "options": [
                 "الكتاب (al-kitāb)",
                 "كتاب (kitāb)",
                 "المدرسة (al-madrasa)",
                 "قلم (qalam)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots ont l'article ال (al-) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "الكتاب (al-kitāb) signifie :",
+              "correctAnswers": [0],
               "explanation": "Avec ال, le nom est défini : le livre.",
+              "id": "q2",
               "options": ["Le livre", "Un livre", "Maison", "Stylo"],
-              "correctAnswers": [0]
+              "question": "الكتاب (al-kitāb) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Le stylo » :",
+              "correctAnswers": [0],
               "explanation": "On dit القلم (al-qalam).",
+              "id": "q3",
               "options": [
                 "القلم (al-qalam)",
                 "قلم (qalam)",
                 "قلمة (qalama)",
                 "القلمة (al-qalama)"
               ],
-              "correctAnswers": [0]
+              "question": "« Le stylo » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Nom féminin :",
+              "correctAnswers": [0],
               "explanation": "طالبة (ṭāliba) est la forme féminine.",
+              "id": "q4",
               "options": [
                 "طالبة (ṭāliba)",
                 "طالب (ṭālib)",
                 "ولد (walad)",
                 "معلم (muʿallim)"
               ],
-              "correctAnswers": [0]
+              "question": "Nom féminin :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Nom masculin :",
+              "correctAnswers": [0],
               "explanation": "طالب (ṭālib) est masculin.",
+              "id": "q5",
               "options": [
                 "طالب (ṭālib)",
                 "طالبة (ṭāliba)",
                 "بنت (bint)",
                 "أخت (ukht)"
               ],
-              "correctAnswers": [0]
+              "question": "Nom masculin :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "L'école (définie) :",
+              "correctAnswers": [0],
               "explanation": "المدرسة = l'école.",
+              "id": "q6",
               "options": [
                 "المدرسة (al-madrasa)",
                 "مدرسة (madrasa)",
                 "المدرس (al-mudarris)",
                 "مدير (mudīr)"
               ],
-              "correctAnswers": [0]
+              "question": "L'école (définie) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "kitāb sans ال, c'est plutôt :",
+              "correctAnswers": [0],
               "explanation": "Sans article, le nom est indéfini.",
+              "id": "q7",
               "options": ["Un livre", "Le livre", "Les livres", "Mon livre"],
-              "correctAnswers": [0]
+              "question": "kitāb sans ال, c'est plutôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "walad dans الولد (al-walad) :",
+              "correctAnswers": [0],
               "explanation": "Walad = garçon / enfant (m).",
+              "id": "q8",
               "options": ["Garçon", "Fille", "Père", "Maison"],
-              "correctAnswers": [0]
+              "question": "walad dans الولد (al-walad) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La fille (définie) :",
+              "correctAnswers": [0],
               "explanation": "البنت (al-bint).",
+              "id": "q9",
               "options": [
                 "البنت (al-bint)",
                 "بنت (bint)",
                 "الولد (al-walad)",
                 "بنتان (bintān)"
               ],
-              "correctAnswers": [0]
+              "question": "La fille (définie) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "ال se place :",
+              "correctAnswers": [0],
               "explanation": "L'article arabe est un préfixe.",
+              "id": "q10",
               "options": [
                 "Au début du nom",
                 "À la fin",
                 "Deux fois",
                 "Jamais sur un nom"
               ],
-              "correctAnswers": [0]
+              "question": "ال se place :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'article ال"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Masculin et féminin",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Noms féminins :",
+              "correctAnswers": [0, 2],
               "explanation": "مدرسة et طالبة sont des formes féminines courantes.",
+              "id": "q1",
               "options": [
                 "مدرسة (madrasa)",
                 "طالب (ṭālib)",
                 "طالبة (ṭāliba)",
                 "ولد (walad)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Noms féminins :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "طالب / طالبة :",
+              "correctAnswers": [0],
               "explanation": "Même racine, deux genres.",
+              "id": "q2",
               "options": [
                 "Masculin et féminin",
                 "Deux verbes",
                 "Articles",
                 "Pronoms"
               ],
-              "correctAnswers": [0]
+              "question": "طالب / طالبة :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ṭāliba =",
+              "correctAnswers": [0],
               "explanation": "Étudiante au féminin.",
+              "id": "q3",
               "options": ["Étudiante", "Étudiant", "Prof", "Classe"],
-              "correctAnswers": [0]
+              "question": "ṭāliba =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Masculin :",
+              "correctAnswers": [0],
               "explanation": "معلم = enseignant (m).",
+              "id": "q4",
               "options": [
                 "معلم (muʿallim)",
                 "معلمة (muʿallima)",
                 "أخت (ukht)",
                 "بنت (bint)"
               ],
-              "correctAnswers": [0]
+              "question": "Masculin :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "muʿallima =",
+              "correctAnswers": [0],
               "explanation": "Enseignante au féminin.",
+              "id": "q5",
               "options": ["Enseignante", "Enseignant", "Élève", "Directeur"],
-              "correctAnswers": [0]
+              "question": "muʿallima =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "ukht =",
+              "correctAnswers": [0],
               "explanation": "Nom féminin : sœur.",
+              "id": "q6",
               "options": ["Sœur", "Frère", "Mère", "Tante"],
-              "correctAnswers": [0]
+              "question": "ukht =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "akh =",
+              "correctAnswers": [0],
               "explanation": "Nom masculin : frère.",
+              "id": "q7",
               "options": ["Frère", "Sœur", "Oncle", "Cousin"],
-              "correctAnswers": [0]
+              "question": "akh =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Féminin de ṭālib :",
+              "correctAnswers": [0],
               "explanation": "طالبة avec ة.",
+              "id": "q8",
               "options": [
                 "طالبة (ṭāliba)",
                 "طالب (ṭālib)",
                 "الطالب (al-ṭālib)",
                 "طالبون (ṭālibūn)"
               ],
-              "correctAnswers": [0]
+              "question": "Féminin de ṭālib :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "bint =",
+              "correctAnswers": [0],
               "explanation": "Fille, nom féminin.",
+              "id": "q9",
               "options": ["Fille", "Garçon", "Mère", "Sœur"],
-              "correctAnswers": [0]
+              "question": "bint =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le féminin se voit souvent avec :",
+              "correctAnswers": [0],
               "explanation": "La ta marbuta ة est un repère en 5e.",
+              "id": "q10",
               "options": [
                 "ة (ta marbuta)",
                 "ال seulement",
                 "Un chiffre",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Le féminin se voit souvent avec :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Masculin et féminin"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "ال et le féminin",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Avec ال, noms féminins définis :",
+              "correctAnswers": [0, 2],
               "explanation": "ال s'accole au nom féminin comme au masculin.",
+              "id": "q1",
               "options": [
                 "الطالبة (al-ṭāliba)",
                 "طالبة (ṭāliba)",
                 "المعلمة (al-muʿallima)",
                 "معلم (muʿallim)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Avec ال, noms féminins définis :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "L'étudiante (définie) :",
+              "correctAnswers": [0],
               "explanation": "الطالبة = l'étudiante.",
+              "id": "q2",
               "options": [
                 "الطالبة (al-ṭāliba)",
                 "طالبة (ṭāliba)",
                 "الطالب (al-ṭālib)",
                 "طالب (ṭālib)"
               ],
-              "correctAnswers": [0]
+              "question": "L'étudiante (définie) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "L'enseignante :",
+              "correctAnswers": [0],
               "explanation": "المعلمة avec ال.",
+              "id": "q3",
               "options": [
                 "المعلمة (al-muʿallima)",
                 "معلمة (muʿallima)",
                 "المعلم (al-muʿallim)",
                 "معلم (muʿallim)"
               ],
-              "correctAnswers": [0]
+              "question": "L'enseignante :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "madrasa seule =",
+              "correctAnswers": [0],
               "explanation": "Indéfini : une école.",
+              "id": "q4",
               "options": ["Une école", "L'école", "Les écoles", "Mon école"],
-              "correctAnswers": [0]
+              "question": "madrasa seule =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "al-madrasa =",
+              "correctAnswers": [0],
               "explanation": "École définie.",
+              "id": "q5",
               "options": ["L'école", "Une école", "Classe", "Cour"],
-              "correctAnswers": [0]
+              "question": "al-madrasa =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "الأخت (al-ukht) =",
+              "correctAnswers": [0],
               "explanation": "La sœur, avec article.",
+              "id": "q6",
               "options": ["La sœur", "Un frère", "La mère", "Une fille"],
-              "correctAnswers": [0]
+              "question": "الأخت (al-ukht) =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Sans ال, ukht =",
+              "correctAnswers": [0],
               "explanation": "Une sœur (indéfini).",
+              "id": "q7",
               "options": ["Une sœur", "La sœur", "Frère", "Amie"],
-              "correctAnswers": [0]
+              "question": "Sans ال, ukht =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le genre de madrasa :",
+              "correctAnswers": [0],
               "explanation": "École est féminin en arabe courant.",
+              "id": "q8",
               "options": ["Féminin", "Masculin", "Neutre", "Verbe"],
-              "correctAnswers": [0]
+              "question": "Le genre de madrasa :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ال + ṭāliba donne :",
+              "correctAnswers": [0],
               "explanation": "Préfixe ال au féminin.",
+              "id": "q9",
               "options": ["al-ṭāliba", "ṭālibat al", "alṭālib", "ṭāliba al"],
-              "correctAnswers": [0]
+              "question": "ال + ṭāliba donne :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L'article ne change pas le genre :",
+              "correctAnswers": [0],
               "explanation": "ال marque le défini, pas le masculin/féminin.",
+              "id": "q10",
               "options": [
                 "Vrai",
                 "Faux",
                 "Il crée le féminin",
                 "Il supprime ة"
               ],
-              "correctAnswers": [0]
+              "question": "L'article ne change pas le genre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "ال et le féminin"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Accord simple",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Paires masculin / féminin correctes :",
+              "correctAnswers": [0, 1],
               "explanation": "Même mot de base avec forme m ou f.",
+              "id": "q1",
               "options": [
                 "طالب / طالبة",
                 "معلم / معلمة",
                 "كتاب / قلم",
                 "ولد / بنت"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Paires masculin / féminin correctes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Pour « une étudiante » sans ال :",
+              "correctAnswers": [0],
               "explanation": "Ṭāliba suffit.",
+              "id": "q2",
               "options": [
                 "طالبة (ṭāliba)",
                 "الطالبة (al-ṭāliba)",
                 "طالب (ṭālib)",
                 "طالبون (ṭālibūn)"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « une étudiante » sans ال :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Un enseignant » :",
+              "correctAnswers": [0],
               "explanation": "Muʿallim sans article.",
+              "id": "q3",
               "options": [
                 "معلم (muʿallim)",
                 "المعلم (al-muʿallim)",
                 "معلمة (muʿallima)",
                 "المعلمة (al-muʿallima)"
               ],
-              "correctAnswers": [0]
+              "question": "« Un enseignant » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Accord en 5e : nom et adjectif doivent :",
+              "correctAnswers": [0],
               "explanation": "Même genre dans les phrases simples.",
+              "id": "q4",
               "options": [
                 "Avoir le même genre",
                 "Être toujours masculins",
                 "Ignorer ال",
                 "Être identiques"
               ],
-              "correctAnswers": [0]
+              "question": "Accord en 5e : nom et adjectif doivent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "كبير (kabīr) = grand (m) ; grande (f) :",
+              "correctAnswers": [0],
               "explanation": "En 5e : كبيرة (kabīra) au féminin.",
+              "id": "q5",
               "options": [
                 "كبيرة (kabīra)",
                 "كبير (kabīr)",
                 "كبار (kibār)",
                 "الكبير (al-kabīr)"
               ],
-              "correctAnswers": [0]
+              "question": "كبير (kabīr) = grand (m) ; grande (f) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "صغير (ṣaghīr) m ; petite :",
+              "correctAnswers": [0],
               "explanation": "صغيرة (ṣaghīra) au féminin.",
+              "id": "q6",
               "options": [
                 "صغيرة (ṣaghīra)",
                 "صغير (ṣaghīr)",
                 "صغار (ṣighār)",
                 "الصغير (al-ṣaghīr)"
               ],
-              "correctAnswers": [0]
+              "question": "صغير (ṣaghīr) m ; petite :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "طالب كبير =",
+              "correctAnswers": [0],
               "explanation": "Adjectif masculin avec nom masculin.",
+              "id": "q7",
               "options": [
                 "Un grand étudiant (m)",
                 "Une grande étudiante",
                 "Un petit livre",
                 "La grande école"
               ],
-              "correctAnswers": [0]
+              "question": "طالب كبير =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "طالبة صغيرة =",
+              "correctAnswers": [0],
               "explanation": "Accord féminin : ṭāliba + ṣaghīra.",
+              "id": "q8",
               "options": [
                 "Une petite étudiante",
                 "Un petit étudiant",
                 "Grand prof",
                 "Petite maison"
               ],
-              "correctAnswers": [0]
+              "question": "طالبة صغيرة =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "جديد (jadīd) avec كتاب :",
+              "correctAnswers": [0],
               "explanation": "Livre est m : jadīd reste m.",
+              "id": "q9",
               "options": [
                 "كتاب جديد (kitāb jadīd)",
                 "كتاب جديدة",
                 "جديدة كتاب",
                 "الجديد كتاب"
               ],
-              "correctAnswers": [0]
+              "question": "جديد (jadīd) avec كتاب :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L'accord adjectif en phrase simple concerne surtout :",
+              "correctAnswers": [0],
               "explanation": "Masculin avec masculin, féminin avec féminin.",
+              "id": "q10",
               "options": [
                 "Le genre",
                 "La couleur seule",
                 "Les cas classiques",
                 "L'ordre inverse"
               ],
-              "correctAnswers": [0]
+              "question": "L'accord adjectif en phrase simple concerne surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Accord simple"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Défini et indéfini",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Noms indéfinis (sans ال) :",
+              "correctAnswers": [0, 2],
               "explanation": "Sans al-, on lit souvent « un/une ».",
+              "id": "q1",
               "options": [
                 "قلم (qalam)",
                 "القلم (al-qalam)",
                 "بيت (bayt)",
                 "البيت (al-bayt)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Noms indéfinis (sans ال) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Défini =",
+              "correctAnswers": [0],
               "explanation": "Présence de ال.",
+              "id": "q2",
               "options": ["Avec ال", "Sans nom", "Verbe seul", "Pronom seul"],
-              "correctAnswers": [0]
+              "question": "Défini =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Indéfini typique :",
+              "correctAnswers": [0],
               "explanation": "Nom nu sans ال.",
+              "id": "q3",
               "options": [
                 "Nom sans ال",
                 "Nom avec ال deux fois",
                 "Question",
                 "Négation"
               ],
-              "correctAnswers": [0]
+              "question": "Indéfini typique :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« La maison » :",
+              "correctAnswers": [0],
               "explanation": "البيت (al-bayt).",
+              "id": "q4",
               "options": [
                 "البيت (al-bayt)",
                 "بيت (bayt)",
                 "بيوت (buyūt)",
                 "بيتان (baytān)"
               ],
-              "correctAnswers": [0]
+              "question": "« La maison » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Une maison » :",
+              "correctAnswers": [0],
               "explanation": "بيت (bayt).",
+              "id": "q5",
               "options": [
                 "بيت (bayt)",
                 "البيت (al-bayt)",
                 "البيوت (al-buyūt)",
                 "بيتي (baytī)"
               ],
-              "correctAnswers": [0]
+              "question": "« Une maison » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Le professeur » :",
+              "correctAnswers": [0],
               "explanation": "المعلم (al-muʿallim).",
+              "id": "q6",
               "options": [
                 "المعلم (al-muʿallim)",
                 "معلم (muʿallim)",
                 "معلمة (muʿallima)",
                 "معلمون (muʿallimūn)"
               ],
-              "correctAnswers": [0]
+              "question": "« Le professeur » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Une fille » :",
+              "correctAnswers": [0],
               "explanation": "بنت (bint).",
+              "id": "q7",
               "options": [
                 "بنت (bint)",
                 "البنت (al-bint)",
                 "الولد (al-walad)",
                 "بنات (banāt)"
               ],
-              "correctAnswers": [0]
+              "question": "« Une fille » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "الولد =",
+              "correctAnswers": [0],
               "explanation": "Le garçon (défini).",
+              "id": "q8",
               "options": ["Le garçon", "Un garçon", "La fille", "Des garçons"],
-              "correctAnswers": [0]
+              "question": "الولد =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "En français, al-kitāb se traduit souvent par :",
+              "correctAnswers": [0],
               "explanation": "Article défini arabe ≈ le/la.",
+              "id": "q9",
               "options": ["Le livre", "Un livre", "Des livres", "Mon livre"],
-              "correctAnswers": [0]
+              "question": "En français, al-kitāb se traduit souvent par :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour passer de indéfini à défini en 5e, on :",
+              "correctAnswers": [0],
               "explanation": "On ajoute ال au début.",
+              "id": "q10",
               "options": [
                 "Ajoute ال",
                 "Enlève ة",
                 "Met un verbe",
                 "Double le nom"
               ],
-              "correctAnswers": [0]
+              "question": "Pour passer de indéfini à défini en 5e, on :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Défini et indéfini"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Noms de la classe",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Noms masculins de classe :",
+              "correctAnswers": [0, 1],
               "explanation": "Livre et stylo sont masculins ici.",
+              "id": "q1",
               "options": [
                 "كتاب (kitāb)",
                 "قلم (qalam)",
                 "مدرسة (madrasa)",
                 "طالبة (ṭāliba)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Noms masculins de classe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Le cahier » (défini) :",
+              "correctAnswers": [0],
               "explanation": "الدفتر (ad-dafatar) avec ال.",
+              "id": "q2",
               "options": [
                 "الدفتر (ad-dafatar)",
                 "دفتر (dafatar)",
                 "دفترة (dafatra)",
                 "الدفترة (ad-dafatra)"
               ],
-              "correctAnswers": [0]
+              "question": "« Le cahier » (défini) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Un tableau » :",
+              "correctAnswers": [0],
               "explanation": "سبورة (sabbūra) sans article.",
+              "id": "q3",
               "options": [
                 "سبورة (sabbūra)",
                 "السبورة (as-sabbūra)",
                 "سبور (sabbūr)",
                 "السبور (as-sabbūr)"
               ],
-              "correctAnswers": [0]
+              "question": "« Un tableau » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "السبورة (as-sabbūra) =",
+              "correctAnswers": [0],
               "explanation": "Le tableau (défini).",
+              "id": "q4",
               "options": ["Le tableau", "Un tableau", "La gomme", "Le stylo"],
-              "correctAnswers": [0]
+              "question": "السبورة (as-sabbūra) =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Genre de qalam :",
+              "correctAnswers": [0],
               "explanation": "Stylo : masculin en vocabulaire scolaire.",
+              "id": "q5",
               "options": ["Masculin", "Féminin", "Les deux", "Verbe"],
-              "correctAnswers": [0]
+              "question": "Genre de qalam :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« La règle » (définie) :",
+              "correctAnswers": [0],
               "explanation": "المسطرة (al-musṭara).",
+              "id": "q6",
               "options": [
                 "المسطرة (al-musṭara)",
                 "مسطرة (musṭara)",
                 "مسطر (musṭar)",
                 "القلم (al-qalam)"
               ],
-              "correctAnswers": [0]
+              "question": "« La règle » (définie) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "musṭara sans ال =",
+              "correctAnswers": [0],
               "explanation": "Une règle.",
+              "id": "q7",
               "options": ["Une règle", "La règle", "Un stylo", "La porte"],
-              "correctAnswers": [0]
+              "question": "musṭara sans ال =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Le sac » :",
+              "correctAnswers": [0],
               "explanation": "الحقيبة (al-ḥaqība) — féminin.",
+              "id": "q8",
               "options": [
                 "الحقيبة (al-ḥaqība)",
                 "حقيبة (ḥaqība)",
                 "حقيب (ḥaqīb)",
                 "الحقيب (al-ḥaqīb)"
               ],
-              "correctAnswers": [0]
+              "question": "« Le sac » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ḥaqība =",
+              "correctAnswers": [0],
               "explanation": "Sac (f), souvent indéfini sans ال.",
+              "id": "q9",
               "options": ["Un sac", "Le sac", "Stylo", "Table"],
-              "correctAnswers": [0]
+              "question": "ḥaqība =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour désigner l'objet connu en classe, on préfère :",
+              "correctAnswers": [0],
               "explanation": "ال + nom = celui dont on parle.",
+              "id": "q10",
               "options": [
                 "Nom avec ال",
                 "Nom seul toujours",
                 "Verbe seul",
                 "Pronom seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pour désigner l'objet connu en classe, on préfère :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Noms de la classe"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Famille et personnes",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Noms féminins de parenté :",
+              "correctAnswers": [0, 2],
               "explanation": "أم et بنت sont féminins.",
+              "id": "q1",
               "options": [
                 "أم (umm) — mère",
                 "أب (ab) — père",
                 "بنت (bint) — fille",
                 "أخ (akh) — frère"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Noms féminins de parenté :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أب (ab) =",
+              "correctAnswers": [0],
               "explanation": "Père, masculin.",
+              "id": "q2",
               "options": ["Père", "Mère", "Frère", "Fille"],
-              "correctAnswers": [0]
+              "question": "أب (ab) =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أم (umm) =",
+              "correctAnswers": [0],
               "explanation": "Mère, féminin.",
+              "id": "q3",
               "options": ["Mère", "Père", "Sœur", "Garçon"],
-              "correctAnswers": [0]
+              "question": "أم (umm) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Le père » :",
+              "correctAnswers": [0],
               "explanation": "الأب (al-ab).",
+              "id": "q4",
               "options": [
                 "الأب (al-ab)",
                 "أب (ab)",
                 "الأم (al-umm)",
                 "أم (umm)"
               ],
-              "correctAnswers": [0]
+              "question": "« Le père » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« La mère » :",
+              "correctAnswers": [0],
               "explanation": "الأم (al-umm).",
+              "id": "q5",
               "options": [
                 "الأم (al-umm)",
                 "أم (umm)",
                 "الأب (al-ab)",
                 "أب (ab)"
               ],
-              "correctAnswers": [0]
+              "question": "« La mère » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Frère (nom simple) :",
+              "correctAnswers": [0],
               "explanation": "أخ (akh).",
+              "id": "q6",
               "options": ["أخ (akh)", "أخت (ukht)", "أب (ab)", "بنت (bint)"],
-              "correctAnswers": [0]
+              "question": "Frère (nom simple) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Sœur (nom) :",
+              "correctAnswers": [0],
               "explanation": "أخت (ukht).",
+              "id": "q7",
               "options": ["أخت (ukht)", "أخ (akh)", "أم (umm)", "ولد (walad)"],
-              "correctAnswers": [0]
+              "question": "Sœur (nom) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "walad / bint :",
+              "correctAnswers": [0],
               "explanation": "Garçon et fille, genres différents.",
+              "id": "q8",
               "options": [
                 "Garçon et fille",
                 "Deux sœurs",
                 "Deux pères",
                 "Verbes"
               ],
-              "correctAnswers": [0]
+              "question": "walad / bint :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "الأم (al-umm) est :",
+              "correctAnswers": [0],
               "explanation": "Définie et féminine.",
+              "id": "q9",
               "options": ["La mère", "Un père", "Une sœur", "Un garçon"],
-              "correctAnswers": [0]
+              "question": "الأم (al-umm) est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour accorder un adjectif avec umm, on prend :",
+              "correctAnswers": [0],
               "explanation": "Forme féminine de l'adjectif.",
+              "id": "q10",
               "options": [
                 "La forme féminine",
                 "Toujours masculin",
                 "Pas d'accord",
                 "L'article seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pour accorder un adjectif avec umm, on prend :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Famille et personnes"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Couleurs et accords",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Adjectifs féminins :",
+              "correctAnswers": [0, 2],
               "explanation": "Formes adaptées au féminin.",
+              "id": "q1",
               "options": [
                 "بيضاء (bayḍāʾ)",
                 "أبيض (abyaḍ)",
                 "حمراء (ḥamrāʾ)",
                 "أحمر (aḥmar)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Adjectifs féminins :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "abyaḍ =",
+              "correctAnswers": [0],
               "explanation": "Blanc (masculin).",
+              "id": "q2",
               "options": ["Blanc (m)", "Blanche (f)", "Rouge", "Vert"],
-              "correctAnswers": [0]
+              "question": "abyaḍ =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "bayḍāʾ =",
+              "correctAnswers": [0],
               "explanation": "Blanche (féminin).",
+              "id": "q3",
               "options": ["Blanche (f)", "Blanc (m)", "Noir", "Bleu"],
-              "correctAnswers": [0]
+              "question": "bayḍāʾ =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Avec طالبة, « blanche » :",
+              "correctAnswers": [0],
               "explanation": "طالبة بيضاء (ṭāliba bayḍāʾ).",
+              "id": "q4",
               "options": [
                 "طالبة بيضاء",
                 "طالب أبيض",
                 "كتاب أبيض",
                 "مدرسة حمراء"
               ],
-              "correctAnswers": [0]
+              "question": "Avec طالبة, « blanche » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avec طالب, « blanc » :",
+              "correctAnswers": [0],
               "explanation": "طالب أبيض (ṭālib abyad).",
+              "id": "q5",
               "options": ["طالب أبيض", "طالبة بيضاء", "بنت حمراء", "ولد خضر"],
-              "correctAnswers": [0]
+              "question": "Avec طالب, « blanc » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "aḥmar =",
+              "correctAnswers": [0],
               "explanation": "Rouge (m).",
+              "id": "q6",
               "options": ["Rouge (m)", "Rouge (f)", "Vert", "Jaune"],
-              "correctAnswers": [0]
+              "question": "aḥmar =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "ḥamrāʾ =",
+              "correctAnswers": [0],
               "explanation": "Rouge (f).",
+              "id": "q7",
               "options": ["Rouge (f)", "Rouge (m)", "Bleu", "Gris"],
-              "correctAnswers": [0]
+              "question": "ḥamrāʾ =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Un livre rouge » :",
+              "correctAnswers": [0],
               "explanation": "كتاب أحمر (kitāb aḥmar).",
+              "id": "q8",
               "options": [
                 "كتاب أحمر (kitāb aḥmar)",
                 "كتاب حمراء",
                 "كتاب أبيض",
                 "طالبة حمراء"
               ],
-              "correctAnswers": [0]
+              "question": "« Un livre rouge » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Une école verte » (f) :",
+              "correctAnswers": [0],
               "explanation": "مدرسة خضراء (madrasa khaḍrāʾ).",
+              "id": "q9",
               "options": [
                 "مدرسة خضراء (madrasa khaḍrāʾ)",
                 "مدرسة أخضر",
                 "ولد أخضر",
                 "كتاب أخضر"
               ],
-              "correctAnswers": [0]
+              "question": "« Une école verte » (f) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L'adjectif de couleur suit le nom et :",
+              "correctAnswers": [0],
               "explanation": "Il s'accorde en genre avec le nom.",
+              "id": "q10",
               "options": [
                 "S'accorde en genre",
                 "Reste toujours masculin",
                 "Va avant ال",
                 "Ne change jamais"
               ],
-              "correctAnswers": [0]
+              "question": "L'adjectif de couleur suit le nom et :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Couleurs et accords"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Révision articles",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes définies correctes :",
+              "correctAnswers": [0, 2],
               "explanation": "ال + nom au début.",
+              "id": "q1",
               "options": [
                 "الطالب (al-ṭālib)",
                 "طالب (ṭālib)",
                 "الكتاب (al-kitāb)",
                 "كتاب (kitāb)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Formes définies correctes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Indéfini :",
+              "correctAnswers": [0],
               "explanation": "Sans ال.",
+              "id": "q2",
               "options": [
                 "مدرسة (madrasa)",
                 "المدرسة (al-madrasa)",
                 "المدرس (al-mudarris)",
                 "الطالبة (al-ṭāliba)"
               ],
-              "correctAnswers": [0]
+              "question": "Indéfini :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Défini féminin :",
+              "correctAnswers": [0],
               "explanation": "الطالبة.",
+              "id": "q3",
               "options": [
                 "الطالبة (al-ṭāliba)",
                 "طالبة (ṭāliba)",
                 "طالب (ṭālib)",
                 "معلم (muʿallim)"
               ],
-              "correctAnswers": [0]
+              "question": "Défini féminin :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Masculin + ال :",
+              "correctAnswers": [0],
               "explanation": "الولد.",
+              "id": "q4",
               "options": [
                 "الولد (al-walad)",
                 "ولد (walad)",
                 "الولدة (al-walada)",
                 "ولدة (walada)"
               ],
-              "correctAnswers": [0]
+              "question": "Masculin + ال :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Accord : معلمة صغيرة =",
+              "correctAnswers": [0],
               "explanation": "Féminin + féminin.",
+              "id": "q5",
               "options": [
                 "Une petite enseignante",
                 "Un petit enseignant",
                 "Grand livre",
                 "Petit garçon"
               ],
-              "correctAnswers": [0]
+              "question": "Accord : معلمة صغيرة =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Accord : معلم كبير =",
+              "correctAnswers": [0],
               "explanation": "Masculin + masculin.",
+              "id": "q6",
               "options": [
                 "Un grand enseignant",
                 "Une grande enseignante",
                 "Petite fille",
                 "Grande école"
               ],
-              "correctAnswers": [0]
+              "question": "Accord : معلم كبير =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Rôle de ال :",
+              "correctAnswers": [0],
               "explanation": "Marquer le défini.",
+              "id": "q7",
               "options": ["Défini", "Pluriel seul", "Passé", "Futur"],
-              "correctAnswers": [0]
+              "question": "Rôle de ال :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ṭālib sans ال :",
+              "correctAnswers": [0],
               "explanation": "Un étudiant.",
+              "id": "q8",
               "options": [
                 "Un étudiant",
                 "L'étudiant",
                 "L'étudiante",
                 "Les étudiants"
               ],
-              "correctAnswers": [0]
+              "question": "ṭālib sans ال :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "al-ṭālib :",
+              "correctAnswers": [0],
               "explanation": "L'étudiant (m).",
+              "id": "q9",
               "options": [
                 "L'étudiant (m)",
                 "Une étudiante",
                 "Un livre",
                 "La plume"
               ],
-              "correctAnswers": [0]
+              "question": "al-ṭālib :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En 5e, article + accord servent surtout à :",
+              "correctAnswers": [0],
               "explanation": "Nommer et décrire simplement.",
+              "id": "q10",
               "options": [
                 "Nommer et décrire simplement",
                 "Conjuguer au passé",
                 "Analyser les cas",
                 "Traduire en latin"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, article + accord servent surtout à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision articles"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse accords",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bonnes affirmations (5e) :",
+              "correctAnswers": [0, 1],
               "explanation": "ال = défini ; ة aide au féminin.",
+              "id": "q1",
               "options": [
                 "ال marque le défini",
                 "ة peut marquer le féminin",
                 "ال change toujours le genre",
                 "Tous les noms finissent par ة"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Bonnes affirmations (5e) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "طالبة + adjectif :",
+              "correctAnswers": [0],
               "explanation": "Forme féminine de l'adjectif.",
+              "id": "q2",
               "options": [
                 "Forme féminine",
                 "Masculin obligatoire",
                 "Pas d'adjectif",
                 "Verbe seul"
               ],
-              "correctAnswers": [0]
+              "question": "طالبة + adjectif :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le livre défini :",
+              "correctAnswers": [0],
               "explanation": "الكتاب.",
+              "id": "q3",
               "options": [
                 "الكتاب (al-kitāb)",
                 "كتاب (kitāb)",
                 "كتابة (kitāba)",
                 "الكتابة (al-kitāba)"
               ],
-              "correctAnswers": [0]
+              "question": "Le livre défini :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une plume :",
+              "correctAnswers": [0],
               "explanation": "قلم (qalam).",
+              "id": "q4",
               "options": [
                 "قلم (qalam)",
                 "القلم (al-qalam)",
                 "قلمة (qalama)",
                 "القلمة (al-qalama)"
               ],
-              "correctAnswers": [0]
+              "question": "Une plume :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Enseignante :",
+              "correctAnswers": [0],
               "explanation": "معلمة.",
+              "id": "q5",
               "options": [
                 "معلمة (muʿallima)",
                 "معلم (muʿallim)",
                 "معلمون (muʿallimūn)",
                 "المعلم (al-muʿallim)"
               ],
-              "correctAnswers": [0]
+              "question": "Enseignante :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Étudiant (m) :",
+              "correctAnswers": [0],
               "explanation": "طالب.",
+              "id": "q6",
               "options": [
                 "طالب (ṭālib)",
                 "طالبة (ṭāliba)",
                 "الطالبة (al-ṭāliba)",
                 "طالبات (ṭālibāt)"
               ],
-              "correctAnswers": [0]
+              "question": "Étudiant (m) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La fille définie :",
+              "correctAnswers": [0],
               "explanation": "البنت.",
+              "id": "q7",
               "options": [
                 "البنت (al-bint)",
                 "بنت (bint)",
                 "الولد (al-walad)",
                 "بنتان (bintān)"
               ],
-              "correctAnswers": [0]
+              "question": "La fille définie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "L'école définie :",
+              "correctAnswers": [0],
               "explanation": "المدرسة.",
+              "id": "q8",
               "options": [
                 "المدرسة (al-madrasa)",
                 "مدرسة (madrasa)",
                 "مدرس (mudarris)",
                 "المعلم (al-muʿallim)"
               ],
-              "correctAnswers": [0]
+              "question": "L'école définie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "En 5e on apprend surtout :",
+              "correctAnswers": [0],
               "explanation": "Genre, ال et phrases courtes.",
+              "id": "q9",
               "options": [
                 "Genre, ال, phrases simples",
                 "Les trois cas",
                 "Le dual",
                 "Poésie classique"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e on apprend surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "La transcription sert à :",
+              "correctAnswers": [0],
               "explanation": "Prononcer le mot arabe.",
+              "id": "q10",
               "options": [
                 "Prononcer le mot",
                 "Changer le genre",
                 "Remplacer ال",
                 "Éviter le français"
               ],
-              "correctAnswers": [0]
+              "question": "La transcription sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse accords"
         }
-      ]
+      ],
+      "title": "Accords et articles"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Phrases simples",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Pronom أنا",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases correctes avec أنا (anā) :",
+              "correctAnswers": [0, 2],
               "explanation": "أنا introduit le locuteur avec nom ou adjectif accordé.",
+              "id": "q1",
               "options": [
                 "أنا طالب (anā ṭālib)",
                 "أنت طالب (anta ṭālib)",
                 "أنا طالبة (anā ṭāliba)",
                 "هو طالب (huwa ṭālib)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Phrases correctes avec أنا (anā) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Je » en arabe :",
+              "correctAnswers": [0],
               "explanation": "أنا (anā).",
+              "id": "q2",
               "options": [
                 "أنا (anā)",
                 "أنت (anta)",
                 "هو (huwa)",
                 "نحن (naḥnu)"
               ],
-              "correctAnswers": [0]
+              "question": "« Je » en arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أنا طالب (anā ṭālib) =",
+              "correctAnswers": [0],
               "explanation": "Je suis étudiant (m).",
+              "id": "q3",
               "options": [
                 "Je suis étudiant (m)",
                 "Tu es étudiant",
                 "Je suis étudiante",
                 "Il est prof"
               ],
-              "correctAnswers": [0]
+              "question": "أنا طالب (anā ṭālib) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أنا طالبة (anā ṭāliba) =",
+              "correctAnswers": [0],
               "explanation": "Je suis étudiante (f).",
+              "id": "q4",
               "options": [
                 "Je suis étudiante",
                 "Je suis étudiant (m)",
                 "Tu es fille",
                 "Nous sommes"
               ],
-              "correctAnswers": [0]
+              "question": "أنا طالبة (anā ṭāliba) =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dans une phrase simple, أنا :",
+              "correctAnswers": [0],
               "explanation": "Sujet au début, puis nom ou adjectif.",
+              "id": "q5",
               "options": [
                 "Commence la phrase (sujet)",
                 "Est toujours à la fin",
                 "Suit ال seulement",
                 "Remplace tout verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Dans une phrase simple, أنا :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أنا سعيد (anā saʿīd) =",
+              "correctAnswers": [0],
               "explanation": "Je suis content (m).",
+              "id": "q6",
               "options": [
                 "Je suis content (m)",
                 "Je suis contente (f)",
                 "Tu es content",
                 "Il est triste"
               ],
-              "correctAnswers": [0]
+              "question": "أنا سعيد (anā saʿīd) =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أنا سعيدة (anā saʿīda) =",
+              "correctAnswers": [0],
               "explanation": "Je suis contente (f).",
+              "id": "q7",
               "options": [
                 "Je suis contente (f)",
                 "Je suis content (m)",
                 "Tu es contente",
                 "Elle est prof"
               ],
-              "correctAnswers": [0]
+              "question": "أنا سعيدة (anā saʿīda) =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أنا معلم (anā muʿallim) =",
+              "correctAnswers": [0],
               "explanation": "Je suis enseignant.",
+              "id": "q8",
               "options": [
                 "Je suis enseignant",
                 "Je suis enseignante",
                 "Tu es enseignant",
                 "Il est élève"
               ],
-              "correctAnswers": [0]
+              "question": "أنا معلم (anā muʿallim) =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أنا معلمة (anā muʿallima) =",
+              "correctAnswers": [0],
               "explanation": "Je suis enseignante.",
+              "id": "q9",
               "options": [
                 "Je suis enseignante",
                 "Je suis enseignant",
                 "Tu es prof",
                 "Il est directeur"
               ],
-              "correctAnswers": [0]
+              "question": "أنا معلمة (anā muʿallima) =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "أنا indique :",
+              "correctAnswers": [0],
               "explanation": "La personne qui parle.",
+              "id": "q10",
               "options": [
                 "Le locuteur",
                 "L'interlocuteur",
                 "Un objet",
                 "L'article"
               ],
-              "correctAnswers": [0]
+              "question": "أنا indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pronom أنا"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Pronom أنت",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes de « tu » en arabe (5e) :",
+              "correctAnswers": [0, 1],
               "explanation": "Anta pour un garçon/homme, anti pour une fille/femme.",
+              "id": "q1",
               "options": [
                 "أنت (anta) — tu (m)",
                 "أنت (anti) — tu (f)",
                 "أنا (anā)",
                 "هو (huwa)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Formes de « tu » en arabe (5e) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "anta (أنت) s'adresse à :",
+              "correctAnswers": [0],
               "explanation": "Interlocuteur masculin.",
+              "id": "q2",
               "options": [
                 "Un garçon / homme",
                 "Une fille / femme",
                 "Groupe",
                 "Soi-même"
               ],
-              "correctAnswers": [0]
+              "question": "anta (أنت) s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "anti (أنت) s'adresse à :",
+              "correctAnswers": [0],
               "explanation": "Interlocutrice féminine.",
+              "id": "q3",
               "options": [
                 "Une fille / femme",
                 "Un garçon",
                 "Trois personnes",
                 "Personne"
               ],
-              "correctAnswers": [0]
+              "question": "anti (أنت) s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أنت طالب (anta ṭālib) =",
+              "correctAnswers": [0],
               "explanation": "Tu es étudiant (m).",
+              "id": "q4",
               "options": [
                 "Tu es étudiant (m)",
                 "Je suis étudiant",
                 "Tu es étudiante",
                 "Il est étudiant"
               ],
-              "correctAnswers": [0]
+              "question": "أنت طالب (anta ṭālib) =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أنت طالبة (anti ṭāliba) =",
+              "correctAnswers": [0],
               "explanation": "Tu es étudiante (f).",
+              "id": "q5",
               "options": [
                 "Tu es étudiante",
                 "Tu es étudiant (m)",
                 "Je suis étudiante",
                 "Elle est étudiante"
               ],
-              "correctAnswers": [0]
+              "question": "أنت طالبة (anti ṭāliba) =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أنت سعيد (anta saʿīd) =",
+              "correctAnswers": [0],
               "explanation": "Tu es content (m).",
+              "id": "q6",
               "options": [
                 "Tu es content (m)",
                 "Tu es contente (f)",
                 "Je suis content",
                 "Il est content"
               ],
-              "correctAnswers": [0]
+              "question": "أنت سعيد (anta saʿīd) =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أنت سعيدة (anti saʿīda) =",
+              "correctAnswers": [0],
               "explanation": "Tu es contente (f).",
+              "id": "q7",
               "options": [
                 "Tu es contente (f)",
                 "Tu es content (m)",
                 "Je suis contente",
                 "Nous sommes contentes"
               ],
-              "correctAnswers": [0]
+              "question": "أنت سعيدة (anti saʿīda) =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour parler à une camarade fille, on choisit :",
+              "correctAnswers": [0],
               "explanation": "Forme féminine anti + adjectif/nom f.",
+              "id": "q8",
               "options": ["anti (أنت f)", "anta (أنت m)", "anā", "huwa"],
-              "correctAnswers": [0]
+              "question": "Pour parler à une camarade fille, on choisit :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أنت معلم (anta muʿallim) =",
+              "correctAnswers": [0],
               "explanation": "Tu es enseignant (on s'adresse à un homme).",
+              "id": "q9",
               "options": [
                 "Tu es enseignant",
                 "Tu es enseignante",
                 "Je suis enseignant",
                 "Il est élève"
               ],
-              "correctAnswers": [0]
+              "question": "أنت معلم (anta muʿallim) =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "أنت remplace :",
+              "correctAnswers": [0],
               "explanation": "Le nom de la personne à qui l'on parle.",
+              "id": "q10",
               "options": ["L'interlocuteur", "Le locuteur", "Le livre", "ال"],
-              "correctAnswers": [0]
+              "question": "أنت remplace :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pronom أنت"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Phrases avec أنا",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases nominales correctes (je) :",
+              "correctAnswers": [0, 1],
               "explanation": "Anā + nom ou adjectif au bon genre.",
+              "id": "q1",
               "options": [
                 "أنا طالب (anā ṭālib)",
                 "أنا طالبة (anā ṭāliba)",
                 "أنا طالب (anā ṭāliba)",
                 "أنت طالب (anta ṭālib)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrases nominales correctes (je) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أنا في البيت (anā fī al-bayt) =",
+              "correctAnswers": [0],
               "explanation": "Je suis dans la maison (phrase simple avec préposition en 5e).",
+              "id": "q2",
               "options": [
                 "Je suis à la maison",
                 "Tu es à la maison",
                 "Il est à l'école",
                 "Je suis prof"
               ],
-              "correctAnswers": [0]
+              "question": "أنا في البيت (anā fī al-bayt) =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أنا من فرنسا (anā min Faransā) =",
+              "correctAnswers": [0],
               "explanation": "Je suis de France / je viens de France.",
+              "id": "q3",
               "options": [
                 "Je suis de France",
                 "Tu es de France",
                 "Il est marocain",
                 "Je suis à Paris"
               ],
-              "correctAnswers": [0]
+              "question": "أنا من فرنسا (anā min Faransā) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Accord : je suis contente :",
+              "correctAnswers": [0],
               "explanation": "Anā saʿīda au féminin.",
+              "id": "q4",
               "options": [
                 "أنا سعيدة (anā saʿīda)",
                 "أنا سعيد (anā saʿīd)",
                 "أنت سعيدة (anti saʿīda)",
                 "هو سعيد (huwa saʿīd)"
               ],
-              "correctAnswers": [0]
+              "question": "Accord : je suis contente :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أنا طالب جديد (anā ṭālib jadīd) =",
+              "correctAnswers": [0],
               "explanation": "Je suis un nouvel étudiant (m).",
+              "id": "q5",
               "options": [
                 "Je suis un nouvel étudiant",
                 "Je suis une nouvelle étudiante",
                 "Tu es nouvel",
                 "Il est ancien"
               ],
-              "correctAnswers": [0]
+              "question": "أنا طالب جديد (anā ṭālib jadīd) =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أنا طالبة مجتهدة (anā ṭāliba mujtahida) =",
+              "correctAnswers": [0],
               "explanation": "Je suis une étudiante appliquée.",
+              "id": "q6",
               "options": [
                 "Je suis une étudiante appliquée",
                 "Je suis un étudiant paresseux",
                 "Tu es appliquée",
                 "Il est prof"
               ],
-              "correctAnswers": [0]
+              "question": "أنا طالبة مجتهدة (anā ṭāliba mujtahida) =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase simple =",
+              "correctAnswers": [0],
               "explanation": "Peu de mots : sujet + prédicat.",
+              "id": "q7",
               "options": [
                 "Sujet + prédicat",
                 "Cas complexe",
                 "Poème",
                 "Liste de verbes seuls"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase simple =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أنا لست طالبا (anā lastu ṭāliban) — sens approché en 5e :",
+              "correctAnswers": [0],
               "explanation": "Je ne suis pas étudiant (négation simple avec lastu).",
+              "id": "q8",
               "options": [
                 "Je ne suis pas étudiant",
                 "Je suis étudiant",
                 "Tu n'es pas étudiant",
                 "Oui je suis"
               ],
-              "correctAnswers": [0]
+              "question": "أنا لست طالبا (anā lastu ṭāliban) — sens approché en 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أنا أحب المدرسة (anā uḥibbu al-madrasa) =",
+              "correctAnswers": [0],
               "explanation": "J'aime l'école (phrase simple courante).",
+              "id": "q9",
               "options": [
                 "J'aime l'école",
                 "Tu aimes l'école",
                 "Je déteste l'école",
                 "Il aime le livre"
               ],
-              "correctAnswers": [0]
+              "question": "أنا أحب المدرسة (anā uḥibbu al-madrasa) =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Après أنا, l'adjectif s'accorde avec :",
+              "correctAnswers": [0],
               "explanation": "Le locuteur (m ou f).",
+              "id": "q10",
               "options": [
                 "Le genre du locuteur",
                 "Toujours masculin",
                 "L'article seul",
                 "Le verbe anglais"
               ],
-              "correctAnswers": [0]
+              "question": "Après أنا, l'adjectif s'accorde avec :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases avec أنا"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Phrases avec أنت",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases correctes avec « tu » :",
+              "correctAnswers": [0, 1],
               "explanation": "Anta + m ; anti + f.",
+              "id": "q1",
               "options": [
                 "أنت طالب (anta ṭālib)",
                 "أنت طالبة (anti ṭāliba)",
                 "أنا طالب (anā ṭālib)",
                 "أنت طالبة (anta ṭāliba)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrases correctes avec « tu » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أنت كريم (anta karīm) =",
+              "correctAnswers": [0],
               "explanation": "Tu es généreux (m).",
+              "id": "q2",
               "options": [
                 "Tu es généreux (m)",
                 "Tu es généreuse (f)",
                 "Je suis généreux",
                 "Il est généreux"
               ],
-              "correctAnswers": [0]
+              "question": "أنت كريم (anta karīm) =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أنت كريمة (anti karīma) =",
+              "correctAnswers": [0],
               "explanation": "Tu es généreuse (f).",
+              "id": "q3",
               "options": [
                 "Tu es généreuse (f)",
                 "Tu es généreux (m)",
                 "Je suis généreuse",
                 "Elle est généreuse"
               ],
-              "correctAnswers": [0]
+              "question": "أنت كريمة (anti karīma) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أنت في الصف (anta fī aṣ-ṣaff) =",
+              "correctAnswers": [0],
               "explanation": "Tu es en classe.",
+              "id": "q4",
               "options": [
                 "Tu es en classe",
                 "Je suis en classe",
                 "Il est dehors",
                 "Tu es prof"
               ],
-              "correctAnswers": [0]
+              "question": "أنت في الصف (anta fī aṣ-ṣaff) =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أنت من المغرب (anta min al-Maghrib) =",
+              "correctAnswers": [0],
               "explanation": "Tu es du Maroc / tu viens du Maroc.",
+              "id": "q5",
               "options": [
                 "Tu es du Maroc",
                 "Je suis du Maroc",
                 "Il est de France",
                 "Tu es à Rabat"
               ],
-              "correctAnswers": [0]
+              "question": "أنت من المغرب (anta min al-Maghrib) =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur fréquente : anta +",
+              "correctAnswers": [0],
               "explanation": "Anta ne s'accorde pas avec ṭāliba.",
+              "id": "q6",
               "options": [
                 "طالبة (ṭāliba) — incorrect pour anta",
                 "طالب (ṭālib) — correct",
                 "anti + طالبة — correct",
                 "anā + طالب — autre personne"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur fréquente : anta +",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أنت تحب الكتاب (anta tuḥibbu al-kitāb) =",
+              "correctAnswers": [0],
               "explanation": "Tu aimes le livre.",
+              "id": "q7",
               "options": [
                 "Tu aimes le livre",
                 "Je aime le livre",
                 "Tu détestes le livre",
                 "Il lit le livre"
               ],
-              "correctAnswers": [0]
+              "question": "أنت تحب الكتاب (anta tuḥibbu al-kitāb) =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour saluer « tu » :",
+              "correctAnswers": [0],
               "explanation": "مرحبا أنت (marḥaban) ou contexte de cours — phrase courte.",
+              "id": "q8",
               "options": [
                 "On utilise أنت dans une phrase courte",
                 "On supprime le pronom toujours",
                 "On met ال avant أنت",
                 "On inverse tout"
               ],
-              "correctAnswers": [0]
+              "question": "Pour saluer « tu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أنت طالب مجتهد (anta ṭālib mujtahid) =",
+              "correctAnswers": [0],
               "explanation": "Tu es un étudiant appliqué (m).",
+              "id": "q9",
               "options": [
                 "Tu es un étudiant appliqué",
                 "Tu es une étudiante appliquée",
                 "Je suis appliqué",
                 "Il est paresseux"
               ],
-              "correctAnswers": [0]
+              "question": "أنت طالب مجتهد (anta ṭālib mujtahid) =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Choisir anti ou anta dépend :",
+              "correctAnswers": [0],
               "explanation": "Du genre de la personne adressée.",
+              "id": "q10",
               "options": [
                 "Du genre de l'interlocuteur",
                 "De l'heure",
                 "De la couleur du livre",
                 "Du nombre de syllabes"
               ],
-              "correctAnswers": [0]
+              "question": "Choisir anti ou anta dépend :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases avec أنت"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Ordre des mots",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Ordre naturel en phrase simple (5e) :",
+              "correctAnswers": [0, 1],
               "explanation": "Sujet (pronom ou nom) puis prédicat.",
+              "id": "q1",
               "options": [
                 "أنا + nom/adjectif",
                 "أنت + nom/adjectif",
                 "nom + أنا au hasard",
                 "verbe français seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Ordre naturel en phrase simple (5e) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "الطالب مجتهد (aṭ-ṭālib mujtahid) =",
+              "correctAnswers": [0],
               "explanation": "L'étudiant est appliqué (nom + adjectif).",
+              "id": "q2",
               "options": [
                 "L'étudiant est appliqué",
                 "Je suis appliqué",
                 "Tu es appliqué",
                 "Une étudiante appliquée"
               ],
-              "correctAnswers": [0]
+              "question": "الطالب مجتهد (aṭ-ṭālib mujtahid) =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "الطالبة مجتهدة (aṭ-ṭāliba mujtahida) =",
+              "correctAnswers": [0],
               "explanation": "Accord féminin sur l'adjectif.",
+              "id": "q3",
               "options": [
                 "L'étudiante est appliquée",
                 "L'étudiant est appliqué",
                 "Tu es appliquée",
                 "Le livre est neuf"
               ],
-              "correctAnswers": [0]
+              "question": "الطالبة مجتهدة (aṭ-ṭāliba mujtahida) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "En phrase nominale simple, l'adjectif suit :",
+              "correctAnswers": [0],
               "explanation": "Il vient après le nom qu'il qualifie.",
+              "id": "q4",
               "options": [
                 "Le nom",
                 "Toujours أنا",
                 "Toujours ال",
                 "Le verbe en français"
               ],
-              "correctAnswers": [0]
+              "question": "En phrase nominale simple, l'adjectif suit :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "كتاب جديد (kitāb jadīd) dans une phrase =",
+              "correctAnswers": [0],
               "explanation": "Un livre neuf / le livre est neuf selon le contexte.",
+              "id": "q5",
               "options": [
                 "Livre + adjectif accordé (m)",
                 "Livre féminin",
                 "Verbe seul",
                 "Question"
               ],
-              "correctAnswers": [0]
+              "question": "كتاب جديد (kitāb jadīd) dans une phrase =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "مدرسة كبيرة (madrasa kabīra) =",
+              "correctAnswers": [0],
               "explanation": "Grande école / école grande (f + f).",
+              "id": "q6",
               "options": [
                 "École grande (accord f)",
                 "École petit",
                 "Garçon grand",
                 "Stylo neuf"
               ],
-              "correctAnswers": [0]
+              "question": "مدرسة كبيرة (madrasa kabīra) =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pronom sujet + adjectif :",
+              "correctAnswers": [0],
               "explanation": "أنا سعيد / anti saʿīda.",
+              "id": "q7",
               "options": [
                 "Pronom puis adjectif accordé",
                 "Adjectif puis pronom inversé",
                 "Pas de pronom",
                 "Article seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pronom sujet + adjectif :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ال + nom + adjectif : l'adjectif :",
+              "correctAnswers": [0],
               "explanation": "S'accorde avec le nom (genre).",
+              "id": "q8",
               "options": [
                 "S'accorde avec le nom",
                 "Est toujours au masculin",
                 "Remplace ال",
                 "Va avant le pronom"
               ],
-              "correctAnswers": [0]
+              "question": "ال + nom + adjectif : l'adjectif :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase : أنا + ال + nom :",
+              "correctAnswers": [0],
               "explanation": "On peut dire أنا الطالب (je suis l'étudiant) en style simple.",
+              "id": "q9",
               "options": [
                 "Possible en phrase simple",
                 "Interdit en 5e",
                 "Uniquement en anglais",
                 "Sans transcription"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : أنا + ال + nom :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En 5e, l'ordre des mots sert surtout à :",
+              "correctAnswers": [0],
               "explanation": "Dire qui fait quoi ou qui est comment.",
+              "id": "q10",
               "options": [
                 "Exprimer une idée claire",
                 "Apprendre les cas",
                 "Conjuguer le passé",
                 "Lire de droite à gauche seulement"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, l'ordre des mots sert surtout à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ordre des mots"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Phrases et ال",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases avec nom défini :",
+              "correctAnswers": [0, 1],
               "explanation": "ال marque le nom défini dans la phrase.",
+              "id": "q1",
               "options": [
                 "أنا في المدرسة (anā fī al-madrasa)",
                 "الكتاب جديد (al-kitāb jadīd)",
                 "كتاب جديد (kitāb jadīd) — indéfini",
                 "أنت طالب (anta ṭālib)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrases avec nom défini :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أنا أقرأ الكتاب (anā aqraʾu al-kitāb) ≈",
+              "correctAnswers": [0],
               "explanation": "Je lis le livre (phrase simple scolaire).",
+              "id": "q2",
               "options": [
                 "Je lis le livre",
                 "Tu lis le livre",
                 "Je lis un livre",
                 "Il ferme le livre"
               ],
-              "correctAnswers": [0]
+              "question": "أنا أقرأ الكتاب (anā aqraʾu al-kitāb) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "المدرسة كبيرة (al-madrasa kabīra) =",
+              "correctAnswers": [0],
               "explanation": "L'école est grande.",
+              "id": "q3",
               "options": [
                 "L'école est grande",
                 "Une école grande",
                 "Tu es grand",
                 "Le stylo est grand"
               ],
-              "correctAnswers": [0]
+              "question": "المدرسة كبيرة (al-madrasa kabīra) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "المعلم لطيف (al-muʿallim laṭīf) =",
+              "correctAnswers": [0],
               "explanation": "Le professeur est gentil.",
+              "id": "q4",
               "options": [
                 "Le professeur est gentil",
                 "Une prof gentille",
                 "Je suis gentil",
                 "Le livre est gentil"
               ],
-              "correctAnswers": [0]
+              "question": "المعلم لطيف (al-muʿallim laṭīf) =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "المعلمة لطيفة (al-muʿallima laṭīfa) =",
+              "correctAnswers": [0],
               "explanation": "Accord féminin sur l'adjectif.",
+              "id": "q5",
               "options": [
                 "La professeure est gentille",
                 "Le professeur est gentil",
                 "Tu es gentille",
                 "Il est strict"
               ],
-              "correctAnswers": [0]
+              "question": "المعلمة لطيفة (al-muʿallima laṭīfa) =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أنت في المدرسة (anta fī al-madrasa) =",
+              "correctAnswers": [0],
               "explanation": "Tu es à l'école.",
+              "id": "q6",
               "options": [
                 "Tu es à l'école",
                 "Je suis à l'école",
                 "Il est à la maison",
                 "L'école est fermée"
               ],
-              "correctAnswers": [0]
+              "question": "أنت في المدرسة (anta fī al-madrasa) =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "القلم على الطاولة (al-qalam ʿalā aṭ-ṭāwila) ≈",
+              "correctAnswers": [0],
               "explanation": "Le stylo est sur la table (phrase descriptive).",
+              "id": "q7",
               "options": [
                 "Le stylo est sur la table",
                 "Un stylo neuf",
                 "Je prends le stylo",
                 "Tu perds le stylo"
               ],
-              "correctAnswers": [0]
+              "question": "القلم على الطاولة (al-qalam ʿalā aṭ-ṭāwila) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Sans ال dans « je lis un livre » :",
+              "correctAnswers": [0],
               "explanation": "Kitāb indéfini sans al-.",
+              "id": "q8",
               "options": [
                 "أقرأ كتابا (aqraʾu kitāban) — sens approché",
                 "أقرأ الكتاب",
                 "الكتاب أقرأ",
                 "كتاب أنا"
               ],
-              "correctAnswers": [0]
+              "question": "Sans ال dans « je lis un livre » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ال + nom dans la phrase indique :",
+              "correctAnswers": [0],
               "explanation": "Souvent quelque chose de connu ou spécifique.",
+              "id": "q9",
               "options": [
                 "Nom défini / connu",
                 "Toujours pluriel",
                 "Négation",
                 "Futur"
               ],
-              "correctAnswers": [0]
+              "question": "ال + nom dans la phrase indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Combinaison pronom + ال + nom :",
+              "correctAnswers": [0],
               "explanation": "Ex. je suis l'élève : أنا الطالب.",
+              "id": "q10",
               "options": [
                 "Phrase simple possible",
                 "Interdit",
                 "Cas classique",
                 "Pluriel obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Combinaison pronom + ال + nom :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases et ال"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Questions simples",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Mots interrogatifs de base :",
+              "correctAnswers": [0, 1],
               "explanation": "Mā = quoi ; man = qui — niveau 5e.",
+              "id": "q1",
               "options": [
                 "ما (mā) — quoi ?",
                 "من (man) — qui ?",
                 "ال (al-)",
                 "ة (ta marbuta)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Mots interrogatifs de base :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ما اسمك؟ (mā ismuk?) =",
+              "correctAnswers": [0],
               "explanation": "Comment tu t'appelles ? (litt. quoi ton nom ?).",
+              "id": "q2",
               "options": [
                 "Comment tu t'appelles ?",
                 "Où habites-tu ?",
                 "Quelle heure ?",
                 "Au revoir"
               ],
-              "correctAnswers": [0]
+              "question": "ما اسمك؟ (mā ismuk?) =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "من أنت؟ (man anta?) =",
+              "correctAnswers": [0],
               "explanation": "Qui es-tu ?",
+              "id": "q3",
               "options": [
                 "Qui es-tu ?",
                 "Qu'est-ce que c'est ?",
                 "Où es-tu ?",
                 "Merci"
               ],
-              "correctAnswers": [0]
+              "question": "من أنت؟ (man anta?) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أين (ayna) sert à :",
+              "correctAnswers": [0],
               "explanation": "Demander le lieu : où ?",
+              "id": "q4",
               "options": ["Où ?", "Qui ?", "Quoi ?", "Quand ?"],
-              "correctAnswers": [0]
+              "question": "أين (ayna) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أين المدرسة؟ (ayna al-madrasa?) =",
+              "correctAnswers": [0],
               "explanation": "Où est l'école ?",
+              "id": "q5",
               "options": [
                 "Où est l'école ?",
                 "Quelle est l'école ?",
                 "Je suis à l'école",
                 "L'école est grande"
               ],
-              "correctAnswers": [0]
+              "question": "أين المدرسة؟ (ayna al-madrasa?) =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "هل (hal) en début de phrase :",
+              "correctAnswers": [0],
               "explanation": "Introduit une question oui/non.",
+              "id": "q6",
               "options": [
                 "Question oui/non",
                 "Exclamation",
                 "Négation seule",
                 "Article"
               ],
-              "correctAnswers": [0]
+              "question": "هل (hal) en début de phrase :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "هل أنت طالب؟ (hal anta ṭālib?) =",
+              "correctAnswers": [0],
               "explanation": "Es-tu étudiant ?",
+              "id": "q7",
               "options": [
                 "Es-tu étudiant ?",
                 "Je suis étudiant",
                 "Il est étudiant",
                 "Qui es-tu ?"
               ],
-              "correctAnswers": [0]
+              "question": "هل أنت طالب؟ (hal anta ṭālib?) =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Réponse courte positive :",
+              "correctAnswers": [0],
               "explanation": "نعم (naʿam) = oui.",
+              "id": "q8",
               "options": ["نعم (naʿam)", "لا (lā)", "ما (mā)", "من (man)"],
-              "correctAnswers": [0]
+              "question": "Réponse courte positive :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse courte négative :",
+              "correctAnswers": [0],
               "explanation": "لا (lā) = non.",
+              "id": "q9",
               "options": ["لا (lā)", "نعم (naʿam)", "أنا (anā)", "ال (al-)"],
-              "correctAnswers": [0]
+              "question": "Réponse courte négative :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Une question simple se reconnaît par :",
+              "correctAnswers": [0],
               "explanation": "Mot interrogatif ou hal + phrase courte.",
+              "id": "q10",
               "options": [
                 "Mot interrogatif ou hal",
                 "Uniquement ال",
                 "Absence de pronom",
                 "Trois adjectifs"
               ],
-              "correctAnswers": [0]
+              "question": "Une question simple se reconnaît par :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Questions simples"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Négation avec لا",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "لا (lā) peut exprimer :",
+              "correctAnswers": [0, 1],
               "explanation": "Non comme réponse ; parfois négation devant un nom/adjectif en cours simple.",
+              "id": "q1",
               "options": [
                 "Non (réponse)",
                 "Négation simple devant un mot",
                 "Article défini",
                 "Pronom je"
               ],
-              "correctAnswers": [0, 1]
+              "question": "لا (lā) peut exprimer :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "لا، أنا لست طالبا (lā, anā lastu ṭāliban) ≈",
+              "correctAnswers": [0],
               "explanation": "Non, je ne suis pas étudiant.",
+              "id": "q2",
               "options": [
                 "Non, je ne suis pas étudiant",
                 "Oui je suis étudiant",
                 "Tu n'es pas étudiant",
                 "Il est étudiant"
               ],
-              "correctAnswers": [0]
+              "question": "لا، أنا لست طالبا (lā, anā lastu ṭāliban) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ليس (laysa) — sens approché en 5e :",
+              "correctAnswers": [0],
               "explanation": "Nier une phrase nominale : « n'est pas ».",
+              "id": "q3",
               "options": ["N'est pas", "Est", "A", "Va"],
-              "correctAnswers": [0]
+              "question": "ليس (laysa) — sens approché en 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "الكتاب ليس جديدا (al-kitāb laysa jadīdan) ≈",
+              "correctAnswers": [0],
               "explanation": "Le livre n'est pas neuf.",
+              "id": "q4",
               "options": [
                 "Le livre n'est pas neuf",
                 "Le livre est neuf",
                 "Un livre neuf",
                 "Je n'aime pas le livre"
               ],
-              "correctAnswers": [0]
+              "question": "الكتاب ليس جديدا (al-kitāb laysa jadīdan) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "لا قبل un nom — sens courant en classe :",
+              "correctAnswers": [0],
               "explanation": "Parfois « pas de » ou négation selon le modèle vu.",
+              "id": "q5",
               "options": [
                 "Négation / absence selon le modèle",
                 "Toujours « le »",
                 "Toujours « je »",
                 "Pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "لا قبل un nom — sens courant en classe :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Répondre « non » à hal anta ṭālib? :",
+              "correctAnswers": [0],
               "explanation": "لا (lā).",
+              "id": "q6",
               "options": ["لا (lā)", "نعم (naʿam)", "أنا (anā)", "ما (mā)"],
-              "correctAnswers": [0]
+              "question": "Répondre « non » à hal anta ṭālib? :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أنا لست سعيدة (anā lastu saʿīda) =",
+              "correctAnswers": [0],
               "explanation": "Je ne suis pas contente (f).",
+              "id": "q7",
               "options": [
                 "Je ne suis pas contente",
                 "Je suis contente",
                 "Tu n'es pas contente",
                 "Il est content"
               ],
-              "correctAnswers": [0]
+              "question": "أنا لست سعيدة (anā lastu saʿīda) =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Négation en phrase simple reste :",
+              "correctAnswers": [0],
               "explanation": "Sans cas complexes du classique.",
+              "id": "q8",
               "options": [
                 "Courte et claire",
                 "Réservée au passé",
                 "Impossible avec أنا",
                 "Sans mot arabe"
               ],
-              "correctAnswers": [0]
+              "question": "Négation en phrase simple reste :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "lastu s'utilise avec :",
+              "correctAnswers": [0],
               "explanation": "Anā lastu… = je ne suis pas…",
+              "id": "q9",
               "options": [
                 "أنا (je)",
                 "أنت seulement",
                 "ال seulement",
                 "Hors phrase"
               ],
-              "correctAnswers": [0]
+              "question": "lastu s'utilise avec :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "لا comme « non » ≠ لا comme négation :",
+              "correctAnswers": [0],
               "explanation": "Même mot, sens selon le contexte de la phrase.",
+              "id": "q10",
               "options": [
                 "Le contexte tranche",
                 "Deux mots différents",
                 "Toujours article",
                 "Toujours verbe"
               ],
-              "correctAnswers": [0]
+              "question": "لا comme « non » ≠ لا comme négation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Négation avec لا"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Phrases à l'école",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases utiles en classe :",
+              "correctAnswers": [0, 1],
               "explanation": "Présentation et lieu scolaire.",
+              "id": "q1",
               "options": [
                 "أنا طالب (anā ṭālib)",
                 "أنا في الصف (anā fī aṣ-ṣaff)",
                 "هو في القمر",
                 "ال + seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrases utiles en classe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "السلام عليكم (as-salāmu ʿalaykum) =",
+              "correctAnswers": [0],
               "explanation": "Formule de paix / salut courant.",
+              "id": "q2",
               "options": ["Salut / paix sur vous", "Au revoir", "Merci", "Non"],
-              "correctAnswers": [0]
+              "question": "السلام عليكم (as-salāmu ʿalaykum) =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "شكرا (shukran) =",
+              "correctAnswers": [0],
               "explanation": "Merci.",
+              "id": "q3",
               "options": ["Merci", "Bonjour", "Pardon", "Oui"],
-              "correctAnswers": [0]
+              "question": "شكرا (shukran) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أنا أكتب (anā aktub) ≈",
+              "correctAnswers": [0],
               "explanation": "J'écris (phrase simple au présent).",
+              "id": "q4",
               "options": ["J'écris", "Tu écris", "Il lit", "Je dors"],
-              "correctAnswers": [0]
+              "question": "أنا أكتب (anā aktub) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أنت تكتب (anta taktub) ≈",
+              "correctAnswers": [0],
               "explanation": "Tu écris (m).",
+              "id": "q5",
               "options": ["Tu écris", "J'écris", "Elle écrit", "Nous écrivons"],
-              "correctAnswers": [0]
+              "question": "أنت تكتب (anta taktub) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "المعلم في الفصل (al-muʿallim fī al-faṣl) =",
+              "correctAnswers": [0],
               "explanation": "Le professeur est en classe.",
+              "id": "q6",
               "options": [
                 "Le prof est en classe",
                 "Tu es en classe",
                 "Je suis prof",
                 "La classe est grande"
               ],
-              "correctAnswers": [0]
+              "question": "المعلم في الفصل (al-muʿallim fī al-faṣl) =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أنا أحب اللغة العربية (anā uḥibbu al-lugha al-ʿarabiyya) ≈",
+              "correctAnswers": [0],
               "explanation": "J'aime la langue arabe.",
+              "id": "q7",
               "options": [
                 "J'aime la langue arabe",
                 "Tu parles français",
                 "Il déteste l'arabe",
                 "La langue est difficile"
               ],
-              "correctAnswers": [0]
+              "question": "أنا أحب اللغة العربية (anā uḥibbu al-lugha al-ʿarabiyya) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "الواجب سهل (al-wājib sahl) =",
+              "correctAnswers": [0],
               "explanation": "Le devoir est facile.",
+              "id": "q8",
               "options": [
                 "Le devoir est facile",
                 "Le devoir est difficile",
                 "Je suis facile",
                 "Tu es difficile"
               ],
-              "correctAnswers": [0]
+              "question": "الواجب سهل (al-wājib sahl) =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أنا مستعد (anā mustaʿidd) / مستعدة (mustaʿidda) =",
+              "correctAnswers": [0],
               "explanation": "Je suis prêt(e) — accord m/f.",
+              "id": "q9",
               "options": [
                 "Je suis prêt / prête",
                 "Tu es prêt",
                 "Il est en retard",
                 "Nous partons"
               ],
-              "correctAnswers": [0]
+              "question": "أنا مستعد (anā mustaʿidd) / مستعدة (mustaʿidda) =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase simple à l'école combine :",
+              "correctAnswers": [0],
               "explanation": "Pronoms, noms scolaires, ال, verbes basiques.",
+              "id": "q10",
               "options": [
                 "Pronoms, noms, ال, verbes simples",
                 "Cas du nom",
                 "Poésie",
                 "Uniquement chiffres"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase simple à l'école combine :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases à l'école"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse phrases",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Repères phrase simple 5e :",
+              "correctAnswers": [0, 1],
               "explanation": "أنا/أنت, accord, ال, pas de cas classiques.",
+              "id": "q1",
               "options": [
                 "أنا et أنت (m/f)",
                 "Accord nom-adjectif",
                 "Cas nominatif/accusatif classiques",
                 "Phrases courtes"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Repères phrase simple 5e :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Je suis étudiante :",
+              "correctAnswers": [0],
               "explanation": "Anā ṭāliba.",
+              "id": "q2",
               "options": [
                 "أنا طالبة (anā ṭāliba)",
                 "أنت طالبة (anti ṭāliba)",
                 "أنا طالب (anā ṭālib)",
                 "هو طالب (huwa ṭālib)"
               ],
-              "correctAnswers": [0]
+              "question": "Je suis étudiante :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Tu es étudiant (m) :",
+              "correctAnswers": [0],
               "explanation": "Anta ṭālib.",
+              "id": "q3",
               "options": [
                 "أنت طالب (anta ṭālib)",
                 "أنا طالب (anā ṭālib)",
                 "أنت طالبة (anti ṭāliba)",
                 "هي طالبة (hiya ṭāliba)"
               ],
-              "correctAnswers": [0]
+              "question": "Tu es étudiant (m) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "L'étudiant est grand :",
+              "correctAnswers": [0],
               "explanation": "Aṭ-ṭālib kabīr.",
+              "id": "q4",
               "options": [
                 "الطالب كبير (aṭ-ṭālib kabīr)",
                 "الطالبة كبيرة",
                 "أنا كبير",
                 "كتاب كبير"
               ],
-              "correctAnswers": [0]
+              "question": "L'étudiant est grand :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Es-tu étudiant ?",
+              "correctAnswers": [0],
               "explanation": "Hal anta ṭālib?",
+              "id": "q5",
               "options": [
                 "هل أنت طالب؟ (hal anta ṭālib?)",
                 "من أنت؟ (man anta?)",
                 "ما اسمك؟",
                 "شكرا"
               ],
-              "correctAnswers": [0]
+              "question": "Es-tu étudiant ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Non :",
+              "correctAnswers": [0],
               "explanation": "Lā.",
+              "id": "q6",
               "options": ["لا (lā)", "نعم (naʿam)", "أنا (anā)", "ما (mā)"],
-              "correctAnswers": [0]
+              "question": "Non :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Je suis à l'école :",
+              "correctAnswers": [0],
               "explanation": "Anā fī al-madrasa.",
+              "id": "q7",
               "options": [
                 "أنا في المدرسة (anā fī al-madrasa)",
                 "أنت في المدرسة",
                 "أنا في البيت",
                 "المدرسة في أنا"
               ],
-              "correctAnswers": [0]
+              "question": "Je suis à l'école :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le livre est nouveau :",
+              "correctAnswers": [0],
               "explanation": "Al-kitāb jadīd.",
+              "id": "q8",
               "options": [
                 "الكتاب جديد (al-kitāb jadīd)",
                 "كتاب جديد",
                 "أنا جديد",
                 "قلم جديد"
               ],
-              "correctAnswers": [0]
+              "question": "Le livre est nouveau :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "En 5e, une phrase simple évite :",
+              "correctAnswers": [0],
               "explanation": "Les cas grammaticaux de l'arabe classique.",
+              "id": "q9",
               "options": [
                 "Les cas classiques avancés",
                 "Les pronoms",
                 "ال",
                 "Transcription"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, une phrase simple évite :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif du chapitre « Phrases simples » :",
+              "correctAnswers": [0],
               "explanation": "Se présenter et dire des phrases courtes correctes.",
+              "id": "q10",
               "options": [
                 "Se présenter et parler en phrases courtes",
                 "Maîtriser la rhétorique",
                 "Conjuguer tout le passé",
                 "Analyser un poème"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif du chapitre « Phrases simples » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse phrases"
         }
-      ]
+      ],
+      "title": "Phrases simples"
     }
-  ]
+  ],
+  "year": "5e"
 }

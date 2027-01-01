@@ -25,7 +25,7 @@ describe("Installeur cURL /install.sh", () => {
     expect(body).not.toContain("@DOLLAR@");
     expect(body).toContain("installer-manifest.json");
     expect(body).toContain("--desktop");
-    expect(body).toContain("mai-code-desktop-");
+    expect(body).toContain("maicli-desktop-");
     expect(body).toContain("mai-cli-linux-x64-baseline.tar.gz");
     // Contrat avec `mai uninstall` (`cleanShellConfig`)
     expect(body).toContain("# mai\\n");

@@ -20,26 +20,30 @@ const POSES = [
   "good",
   "hearts",
   "idle",
+  "meh",
   "perfect",
   "streak",
   "think",
+  "zero",
 ] as const;
 
 export type QuizzyPose = (typeof POSES)[number];
 
 const LEGENDES: Record<QuizzyPose, string> = {
-  bad: "Quizzy, mauvaise réponse",
-  cheer: "Quizzy, quiz validé",
-  freeze: "Quizzy, gel de série",
-  good: "Quizzy, bonne réponse",
-  hearts: "Quizzy, plus de cœurs",
-  idle: "Quizzy",
-  perfect: "Quizzy, sans-faute",
-  streak: "Quizzy, série",
-  think: "Quizzy réfléchit",
+  bad: "May, mauvaise réponse",
+  cheer: "May, quiz validé",
+  freeze: "May, gel de série",
+  good: "May, bonne réponse",
+  hearts: "May, plus de cœurs",
+  idle: "May",
+  meh: "May, résultat moyen",
+  perfect: "May, sans-faute",
+  streak: "May, série",
+  think: "May réfléchit",
+  zero: "May, aucune bonne réponse",
 };
 
-/** Pose du score : le gel et le sans-faute priment sur la série. */
+/** Pose du score : le gel, le sans-faute et le zéro priment sur la série. */
 export function poseDuScore(bilan: {
   correctCount: number;
   passed: boolean;
@@ -53,11 +57,17 @@ export function poseDuScore(bilan: {
   if (bilan.totalCount > 0 && bilan.correctCount === bilan.totalCount) {
     return "perfect";
   }
+  if (bilan.totalCount > 0 && bilan.correctCount === 0) {
+    return "zero";
+  }
   if (bilan.streakExtended) {
     return "streak";
   }
   if (bilan.passed) {
     return "cheer";
+  }
+  if (bilan.totalCount > 0 && bilan.correctCount / bilan.totalCount >= 0.5) {
+    return "meh";
   }
   return "bad";
 }

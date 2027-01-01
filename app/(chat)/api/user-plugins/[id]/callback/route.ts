@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { consumeConnectorOAuthTransaction } from "@/lib/connectors/oauth-engine";
 import { internalUrl } from "@/lib/integrations/redirect";
 import {
   callbackUriFor,
@@ -124,11 +125,7 @@ export async function GET(
     });
   } catch (error) {
     if (error instanceof OAuthRedirectConfigError) {
-      return fail(
-        request,
-        id,
-        "Configuration OAuth incomplète sur cette instance."
-      );
+      return fail(request, id, "Configuration OAuth incomplète.");
     }
     throw error;
   }
@@ -136,16 +133,28 @@ export async function GET(
     return fail(request, id, "Adresse de retour invalide.");
   }
   try {
-    const [secret, plugin] = await Promise.all([
+    const [secret, plugin, pkceTxn] = await Promise.all([
       readPluginSecret({
         key: "client_secret",
         pluginId: id,
         userId: payload.u,
       }),
       getUserPlugin(payload.u, id),
+      consumeConnectorOAuthTransaction({
+        nonce: payload.n,
+        provider: `userplugin:${id}`,
+        userId: payload.u,
+      }).catch(() => null),
     ]);
-    if (!plugin?.tokenUrl || !plugin.clientId || !secret) {
+    if (!plugin?.tokenUrl || !plugin.clientId) {
       return fail(request, id, "Configuration OAuth incomplète.");
+    }
+    if (!(secret || pkceTxn?.codeVerifier)) {
+      return fail(
+        request,
+        id,
+        "Secret client ou vérificateur PKCE absent : recommencez la connexion."
+      );
     }
     const checked = await validateAndResolveUrl(plugin.tokenUrl);
     if (
@@ -157,11 +166,16 @@ export async function GET(
     }
     const body = new URLSearchParams({
       client_id: plugin.clientId,
-      client_secret: secret,
       code,
       grant_type: "authorization_code",
       redirect_uri: redirectUri,
     });
+    if (secret) {
+      body.set("client_secret", secret);
+    }
+    if (pkceTxn?.codeVerifier) {
+      body.set("code_verifier", pkceTxn.codeVerifier);
+    }
     // La requête porte `client_secret` : elle passe par le client épinglé, qui
     // résout l'hôte, vérifie TOUTES ses adresses, épingle celle retenue sur le
     // socket et revalide chaque saut. Aucune redirection n'est suivie
@@ -184,14 +198,31 @@ export async function GET(
     }
     const parsed = JSON.parse(tokenResponse.text) as {
       access_token?: unknown;
+      expires_in?: unknown;
+      refresh_token?: unknown;
+      scope?: unknown;
     };
     if (typeof parsed.access_token !== "string" || !parsed.access_token) {
       return fail(request, id, "Le fournisseur n'a pas renvoyé de jeton.");
     }
+    const expiresAt =
+      typeof parsed.expires_in === "number" && parsed.expires_in > 0
+        ? new Date(Date.now() + parsed.expires_in * 1000)
+        : null;
+    const accountLabel = pkceTxn?.requestedAlias || "Compte connecté";
+    const providerAccountId = pkceTxn?.requestedAlias
+      ? `alias:${pkceTxn.requestedAlias.toLowerCase().replaceAll(/\s+/g, "-")}`
+      : `oauth:${payload.n.slice(0, 12)}`;
     await storeOauthAccessToken({
       accessToken: parsed.access_token,
-      accountLabel: "Compte connecté",
+      accountLabel,
+      displayAlias: pkceTxn?.requestedAlias ?? undefined,
+      expiresAt,
       pluginId: id,
+      providerAccountId,
+      refreshToken:
+        typeof parsed.refresh_token === "string" ? parsed.refresh_token : null,
+      scopes: typeof parsed.scope === "string" ? parsed.scope : "",
       userId: payload.u,
     });
     const done = NextResponse.redirect(

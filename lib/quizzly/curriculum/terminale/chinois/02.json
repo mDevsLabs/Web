@@ -1,2188 +1,2449 @@
 {
+  "flashcards": [
+    {
+      "answer": "爸爸 (bàba) / 妈妈 (māma)",
+      "hint": "爸爸 et 妈妈 signifient « papa » et « maman » ; 同学 est un camarade de classe, 医生 un médecin.",
+      "id": "terminale-chinois-02-fc-1",
+      "question": "Quels caractères désignent des parents ?"
+    },
+    {
+      "answer": "弟弟 (dìdi) / 妹妹 (mèimei)",
+      "hint": "弟弟 = frère cadet, 妹妹 = sœur cadette ; 桌子 table, 地铁 métro.",
+      "id": "terminale-chinois-02-fc-2",
+      "question": "Quelles expressions concernent la fratrie ?"
+    },
+    {
+      "answer": "教室 (jiàoshì) / 作业 (zuòyè)",
+      "hint": "教室 = salle de classe, 作业 = devoirs ; 厨房 cuisine, 沙发 canapé.",
+      "id": "terminale-chinois-02-fc-3",
+      "question": "Quels mots appartiennent au lexique scolaire ?"
+    },
+    {
+      "answer": "我父母在北京工作。 / 我妹妹在上高中。",
+      "hint": "父母 = parents ; 妹妹 en lycée ; les autres parlent sport ou météo.",
+      "id": "terminale-chinois-02-fc-4",
+      "question": "Quelles phrases parlent de la famille ?"
+    }
+  ],
   "id": "terminale-chinois-02",
-  "year": "terminale",
-  "subject": "chinois",
-  "title": "Le quotidien",
   "order": 2,
+  "subject": "chinois",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Famille, école et loisirs » et « Décrire et raconter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Famille, école et loisirs",
+      "Unité 2 — Décrire et raconter",
+      "爸爸 et 妈妈 signifient « papa » et « maman » ; 同学 est un camarade de classe, 医生 un médecin.",
+      "弟弟 = frère cadet, 妹妹 = sœur cadette ; 桌子 table, 地铁 métro.",
+      "教室 = salle de classe, 作业 = devoirs ; 厨房 cuisine, 沙发 canapé."
+    ],
+    "summary": "Synthèse de Chinois (terminale) sur « Le quotidien » : Famille, école et loisirs et Décrire et raconter.",
+    "title": "Le quotidien"
+  },
+  "title": "Le quotidien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Famille, école et loisirs",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels caractères désignent des parents ?",
+              "correctAnswers": [0, 2],
+              "explanation": "爸爸 et 妈妈 signifient « papa » et « maman » ; 同学 est un camarade de classe, 医生 un médecin.",
+              "id": "q1",
               "options": [
                 "爸爸 (bàba)",
                 "同学 (tóngxué)",
                 "妈妈 (māma)",
                 "医生 (yīshēng)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "爸爸 et 妈妈 signifient « papa » et « maman » ; 同学 est un camarade de classe, 医生 un médecin."
+              "question": "Quels caractères désignent des parents ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Comment dit-on « grand-père paternel » en chinois standard ?",
-              "options": ["奶奶", "爷爷", "外公", "阿姨"],
               "correctAnswers": [1],
-              "explanation": "爷爷 (yéye) désigne le grand-père du côté paternel ; 外公 est le grand-père maternel."
+              "explanation": "爷爷 (yéye) désigne le grand-père du côté paternel ; 外公 est le grand-père maternel.",
+              "id": "q2",
+              "options": ["奶奶", "爷爷", "外公", "阿姨"],
+              "question": "Comment dit-on « grand-père paternel » en chinois standard ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La phrase 我有一个姐姐 signifie :",
+              "correctAnswers": [1],
+              "explanation": "姐姐 (jiějie) = sœur aînée ; 有 (yǒu) = avoir ; 一个 = une.",
+              "id": "q3",
               "options": [
                 "J'ai un frère cadet.",
                 "J'ai une sœur aînée.",
                 "J'ai deux sœurs.",
                 "Ma sœur est enceinte."
               ],
-              "correctAnswers": [1],
-              "explanation": "姐姐 (jiějie) = sœur aînée ; 有 (yǒu) = avoir ; 一个 = une."
+              "question": "La phrase 我有一个姐姐 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Quel mot correspond à « école » ?",
+              "correctAnswers": [1],
+              "explanation": "学校 (xuéxiào) = école ; 医院 hôpital, 商店 magasin, 银行 banque.",
+              "id": "q4",
               "options": ["医院", "学校", "商店", "银行"],
-              "correctAnswers": [1],
-              "explanation": "学校 (xuéxiào) = école ; 医院 hôpital, 商店 magasin, 银行 banque."
+              "question": "Quel mot correspond à « école » ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我每天早上七点上学, que signifie 上学 ?",
+              "correctAnswers": [1],
+              "explanation": "上学 (shàngxué) = aller à l'école / fréquenter l'école.",
+              "id": "q5",
               "options": [
                 "Rentrer à la maison",
                 "Aller à l'école",
                 "Faire ses devoirs",
                 "Prendre le bus"
               ],
-              "correctAnswers": [1],
-              "explanation": "上学 (shàngxué) = aller à l'école / fréquenter l'école."
+              "question": "Dans 我每天早上七点上学, que signifie 上学 ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 老师 désigne :",
+              "correctAnswers": [2],
+              "explanation": "老师 (lǎoshī) = professeur / enseignant (litt. « vieux maître »).",
+              "id": "q6",
               "options": [
                 "Un élève",
                 "Un directeur uniquement",
                 "Un enseignant",
                 "Un parent"
               ],
-              "correctAnswers": [2],
-              "explanation": "老师 (lǎoshī) = professeur / enseignant (litt. « vieux maître »)."
+              "question": "Le mot 老师 désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Comment traduire 下课 ?",
+              "correctAnswers": [1],
+              "explanation": "下课 (xiàkè) = fin de cours / la classe est finie.",
+              "id": "q7",
               "options": [
                 "Commencer le cours",
                 "La cloche sonne, cours terminé",
                 "Pause déjeuner",
                 "Examen"
               ],
-              "correctAnswers": [1],
-              "explanation": "下课 (xiàkè) = fin de cours / la classe est finie."
+              "question": "Comment traduire 下课 ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Quelle phrase exprime un loisir sportif ?",
+              "correctAnswers": [1],
+              "explanation": "打篮球 (dǎ lánqiú) = jouer au basket ; 周末 = le week-end.",
+              "id": "q8",
               "options": [
                 "我在医院工作。",
                 "周末我喜欢打篮球。",
                 "今天我有数学考试。",
                 "我姐姐在大学。"
               ],
-              "correctAnswers": [1],
-              "explanation": "打篮球 (dǎ lánqiú) = jouer au basket ; 周末 = le week-end."
+              "question": "Quelle phrase exprime un loisir sportif ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le caractère 家 dans 家人 signifie surtout :",
+              "correctAnswers": [0],
+              "explanation": "家人 (jiārén) = membres de la famille ; 家 évoque le foyer familial.",
+              "id": "q9",
               "options": [
                 "Maison / foyer / famille",
                 "Pays étranger",
                 "Classe",
                 "Magasin"
               ],
-              "correctAnswers": [0],
-              "explanation": "家人 (jiārén) = membres de la famille ; 家 évoque le foyer familial."
+              "question": "Le caractère 家 dans 家人 signifie surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我和朋友一起看电影, 一起 indique :",
-              "options": ["Seul", "Ensemble", "Hier", "Demain"],
               "correctAnswers": [1],
-              "explanation": "一起 (yìqǐ) = ensemble ; 看电影 = regarder un film."
+              "explanation": "一起 (yìqǐ) = ensemble ; 看电影 = regarder un film.",
+              "id": "q10",
+              "options": ["Seul", "Ensemble", "Hier", "Demain"],
+              "question": "Dans 我和朋友一起看电影, 一起 indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles expressions concernent la fratrie ?",
+              "correctAnswers": [0, 2],
+              "explanation": "弟弟 = frère cadet, 妹妹 = sœur cadette ; 桌子 table, 地铁 métro.",
+              "id": "q1",
               "options": [
                 "弟弟 (dìdi)",
                 "桌子 (zhuōzi)",
                 "妹妹 (mèimei)",
                 "地铁 (dìtiě)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "弟弟 = frère cadet, 妹妹 = sœur cadette ; 桌子 table, 地铁 métro."
+              "question": "Quelles expressions concernent la fratrie ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "奶奶 désigne :",
+              "correctAnswers": [0],
+              "explanation": "奶奶 (nǎinai) = grand-mère du côté du père ; 外婆 = grand-mère maternelle.",
+              "id": "q2",
               "options": [
                 "Grand-mère paternelle",
                 "Grand-mère maternelle",
                 "Tante",
                 "Cousine"
               ],
-              "correctAnswers": [0],
-              "explanation": "奶奶 (nǎinai) = grand-mère du côté du père ; 外婆 = grand-mère maternelle."
+              "question": "奶奶 désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La structure 比 dans 我比我弟弟高 sert à :",
+              "correctAnswers": [0],
+              "explanation": "比 (bǐ) introduit une comparaison : « Je suis plus grand que mon frère cadet ».",
+              "id": "q3",
               "options": [
                 "Comparer (plus … que)",
                 "Nier",
                 "Demander",
                 "Compter"
               ],
-              "correctAnswers": [0],
-              "explanation": "比 (bǐ) introduit une comparaison : « Je suis plus grand que mon frère cadet »."
+              "question": "La structure 比 dans 我比我弟弟高 sert à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Que signifie 考试 ?",
+              "correctAnswers": [1],
+              "explanation": "考试 (kǎoshì) = examen ou contrôle.",
+              "id": "q4",
               "options": [
                 "Devoir maison",
                 "Contrôle / examen",
                 "Récréation",
                 "Cantine"
               ],
-              "correctAnswers": [1],
-              "explanation": "考试 (kǎoshì) = examen ou contrôle."
+              "question": "Que signifie 考试 ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 课 peut signifier :",
-              "options": ["Cours / leçon", "Stylo", "Cour", "Cloche"],
               "correctAnswers": [0],
-              "explanation": "课 (kè) = cours, leçon (数学课 = cours de maths)."
+              "explanation": "课 (kè) = cours, leçon (数学课 = cours de maths).",
+              "id": "q5",
+              "options": ["Cours / leçon", "Stylo", "Cour", "Cloche"],
+              "question": "Le mot 课 peut signifier :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我学汉语两年了, l'aspect duratif est marqué par :",
-              "options": ["了 seul", "了 à la fin + 两 + 年", "不", "吗"],
               "correctAnswers": [1],
-              "explanation": "了 en fin de phrase avec une durée (两年) indique une action commencée et toujours pertinente."
+              "explanation": "了 en fin de phrase avec une durée (两年) indique une action commencée et toujours pertinente.",
+              "id": "q6",
+              "options": ["了 seul", "了 à la fin + 两 + 年", "不", "吗"],
+              "question": "Dans 我学汉语两年了, l'aspect duratif est marqué par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "同学 signifie :",
+              "correctAnswers": [0],
+              "explanation": "同学 (tóngxué) = camarade de classe (同 même, 学 étudier).",
+              "id": "q7",
               "options": [
                 "Camarade de classe",
                 "Colocataire",
                 "Voisin",
                 "Cousin"
               ],
-              "correctAnswers": [0],
-              "explanation": "同学 (tóngxué) = camarade de classe (同 même, 学 étudier)."
+              "question": "同学 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour dire « lire un roman », on dit le plus naturellement :",
+              "correctAnswers": [0],
+              "explanation": "看 (kàn) + 小说 (xiǎoshuō) = lire un roman (le verbe 看 couvre la lecture).",
+              "id": "q8",
               "options": ["看小说", "写小说", "买小说", "听小说"],
-              "correctAnswers": [0],
-              "explanation": "看 (kàn) + 小说 (xiǎoshuō) = lire un roman (le verbe 看 couvre la lecture)."
+              "question": "Pour dire « lire un roman », on dit le plus naturellement :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le weekend en chinois courant s'écrit souvent :",
-              "options": ["周末", "星期末", "Les deux sont possibles", "假日"],
               "correctAnswers": [2],
-              "explanation": "周末 est très courant ; 星期末 est aussi correct ; 假日 = jour férié."
+              "explanation": "周末 est très courant ; 星期末 est aussi correct ; 假日 = jour férié.",
+              "id": "q9",
+              "options": ["周末", "星期末", "Les deux sont possibles", "假日"],
+              "question": "Le weekend en chinois courant s'écrit souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我家有三口人, 口 est un classificateur pour :",
+              "correctAnswers": [0],
+              "explanation": "三口人 = trois personnes (dans la famille) ; 口 compte les bouches / personnes du foyer.",
+              "id": "q10",
               "options": [
                 "Des personnes (membres du foyer)",
                 "Des animaux",
                 "Des livres",
                 "Des bâtiments"
               ],
-              "correctAnswers": [0],
-              "explanation": "三口人 = trois personnes (dans la famille) ; 口 compte les bouches / personnes du foyer."
+              "question": "Dans 我家有三口人, 口 est un classificateur pour :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots appartiennent au lexique scolaire ?",
+              "correctAnswers": [0, 2],
+              "explanation": "教室 = salle de classe, 作业 = devoirs ; 厨房 cuisine, 沙发 canapé.",
+              "id": "q1",
               "options": [
                 "教室 (jiàoshì)",
                 "厨房 (chúfáng)",
                 "作业 (zuòyè)",
                 "沙发 (shāfā)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "教室 = salle de classe, 作业 = devoirs ; 厨房 cuisine, 沙发 canapé."
+              "question": "Quels mots appartiennent au lexique scolaire ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "大学 correspond à :",
-              "options": ["École primaire", "Collège", "Université", "Crèche"],
               "correctAnswers": [2],
-              "explanation": "大学 (dàxué) = université."
+              "explanation": "大学 (dàxué) = université.",
+              "id": "q2",
+              "options": ["École primaire", "Collège", "Université", "Crèche"],
+              "question": "大学 correspond à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La particule 的 dans 我的书 sert à :",
+              "correctAnswers": [0],
+              "explanation": "的 (de) lie le possesseur au nom : mon livre.",
+              "id": "q3",
               "options": [
                 "Marquer la possession / l'attribut",
                 "Former une question",
                 "Nier",
                 "Passer au passé"
               ],
-              "correctAnswers": [0],
-              "explanation": "的 (de) lie le possesseur au nom : mon livre."
+              "question": "La particule 的 dans 我的书 sert à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "踢足球 signifie :",
+              "correctAnswers": [0],
+              "explanation": "踢 (tī) = frapper du pied ; 足球 = ballon de foot.",
+              "id": "q4",
               "options": [
                 "Jouer au football",
                 "Regarder la télé",
                 "Nager",
                 "Cuisiner"
               ],
-              "correctAnswers": [0],
-              "explanation": "踢 (tī) = frapper du pied ; 足球 = ballon de foot."
+              "question": "踢足球 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Quelle traduction pour « petit frère » ?",
-              "options": ["哥哥", "弟弟", "叔叔", "儿子"],
               "correctAnswers": [1],
-              "explanation": "弟弟 (dìdi) = frère cadet ; 哥哥 = frère aîné."
+              "explanation": "弟弟 (dìdi) = frère cadet ; 哥哥 = frère aîné.",
+              "id": "q5",
+              "options": ["哥哥", "弟弟", "叔叔", "儿子"],
+              "question": "Quelle traduction pour « petit frère » ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "上课 signifie :",
+              "correctAnswers": [0],
+              "explanation": "上课 (shàngkè) = commencer le cours / assister au cours.",
+              "id": "q6",
               "options": [
                 "Commencer le cours / être en cours",
                 "Finir l'école",
                 "Manquer l'école",
                 "Déjeuner"
               ],
-              "correctAnswers": [0],
-              "explanation": "上课 (shàngkè) = commencer le cours / assister au cours."
+              "question": "上课 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 爸爸比妈妈大三岁, 岁 signifie :",
+              "correctAnswers": [0],
+              "explanation": "岁 (suì) = an (d'âge) ; 大三岁 = trois ans de plus.",
+              "id": "q7",
               "options": ["Ans (d'âge)", "Mètres", "Euros", "Heures"],
-              "correctAnswers": [0],
-              "explanation": "岁 (suì) = an (d'âge) ; 大三岁 = trois ans de plus."
+              "question": "Dans 爸爸比妈妈大三岁, 岁 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 休息 convient pour :",
-              "options": ["Travailler", "Se reposer", "Courir", "Écrire"],
               "correctAnswers": [1],
-              "explanation": "休息 (xiūxi) = se reposer, faire une pause."
+              "explanation": "休息 (xiūxi) = se reposer, faire une pause.",
+              "id": "q8",
+              "options": ["Travailler", "Se reposer", "Courir", "Écrire"],
+              "question": "Le mot 休息 convient pour :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour demander « Tu as des frères ou sœurs ? », on peut dire :",
+              "correctAnswers": [0],
+              "explanation": "兄弟姐妹 regroupe frères et sœurs ; 吗 forme la question oui/non.",
+              "id": "q9",
               "options": [
                 "你有兄弟姐妹吗？",
                 "你几点上课？",
                 "你吃什么？",
                 "你去哪儿？"
               ],
-              "correctAnswers": [0],
-              "explanation": "兄弟姐妹 regroupe frères et sœurs ; 吗 forme la question oui/non."
+              "question": "Pour demander « Tu as des frères ou sœurs ? », on peut dire :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "图书馆 est :",
+              "correctAnswers": [0],
+              "explanation": "图书馆 (túshūguǎn) = bibliothèque (livres + bâtiment).",
+              "id": "q10",
               "options": [
                 "La bibliothèque",
                 "Le gymnase",
                 "La cantine",
                 "Le laboratoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "图书馆 (túshūguǎn) = bibliothèque (livres + bâtiment)."
+              "question": "图书馆 est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent de la famille ?",
+              "correctAnswers": [0, 2],
+              "explanation": "父母 = parents ; 妹妹 en lycée ; les autres parlent sport ou météo.",
+              "id": "q1",
               "options": [
                 "我父母在北京工作。",
                 "我昨天踢足球。",
                 "我妹妹在上高中。",
                 "今天下雨。"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "父母 = parents ; 妹妹 en lycée ; les autres parlent sport ou météo."
+              "question": "Quelles phrases parlent de la famille ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "父母 signifie :",
+              "correctAnswers": [0],
+              "explanation": "父母 (fùmǔ) = père et mère, les parents.",
+              "id": "q2",
               "options": [
                 "Les parents (père et mère)",
                 "Les grands-parents",
                 "Les oncles",
                 "Les enfants"
               ],
-              "correctAnswers": [0],
-              "explanation": "父母 (fùmǔ) = père et mère, les parents."
+              "question": "父母 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "高中 correspond approximativement à :",
+              "correctAnswers": [1],
+              "explanation": "高中 (gāozhōng) = lycée / enseignement secondaire supérieur.",
+              "id": "q3",
               "options": [
                 "Primaire",
                 "Lycée (secondaire supérieur)",
                 "Université",
                 "Maternelle"
               ],
-              "correctAnswers": [1],
-              "explanation": "高中 (gāozhōng) = lycée / enseignement secondaire supérieur."
+              "question": "高中 correspond approximativement à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le classificateur 本 s'utilise surtout avec :",
+              "correctAnswers": [0],
+              "explanation": "一本书 = un livre ; 本 est le classificateur des ouvrages reliés.",
+              "id": "q4",
               "options": [
                 "Les livres",
                 "Les liquides",
                 "Les véhicules",
                 "Les bâtiments"
               ],
-              "correctAnswers": [0],
-              "explanation": "一本书 = un livre ; 本 est le classificateur des ouvrages reliés."
+              "question": "Le classificateur 本 s'utilise surtout avec :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "听音乐 signifie :",
+              "correctAnswers": [0],
+              "explanation": "听 (tīng) = écouter ; 音乐 = musique.",
+              "id": "q5",
               "options": [
                 "Écouter de la musique",
                 "Jouer de la musique",
                 "Écrire une chanson",
                 "Danser"
               ],
-              "correctAnswers": [0],
-              "explanation": "听 (tīng) = écouter ; 音乐 = musique."
+              "question": "听音乐 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我跟我妈妈一样高, 一样 exprime :",
+              "correctAnswers": [0],
+              "explanation": "一样 (yíyàng) = pareil, autant : « aussi grande que ma mère ».",
+              "id": "q6",
               "options": [
                 "La même chose / autant",
                 "Plus que",
                 "Moins que",
                 "Jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "一样 (yíyàng) = pareil, autant : « aussi grande que ma mère »."
+              "question": "Dans 我跟我妈妈一样高, 一样 exprime :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "叔叔 désigne en général :",
+              "correctAnswers": [0],
+              "explanation": "叔叔 (shūshu) = oncle paternel ou oncle par alliance selon le contexte.",
+              "id": "q7",
               "options": [
                 "Oncle (frère du père ou du mari)",
                 "Grand-père",
                 "Beau-frère",
                 "Cousin"
               ],
-              "correctAnswers": [0],
-              "explanation": "叔叔 (shūshu) = oncle paternel ou oncle par alliance selon le contexte."
+              "question": "叔叔 désigne en général :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "笔 signifie :",
+              "correctAnswers": [0],
+              "explanation": "笔 (bǐ) = stylo, pinceau ou outil pour écrire.",
+              "id": "q8",
               "options": [
                 "Stylo / instrument d'écriture",
                 "Papier",
                 "Table",
                 "Gomme"
               ],
-              "correctAnswers": [0],
-              "explanation": "笔 (bǐ) = stylo, pinceau ou outil pour écrire."
+              "question": "笔 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour « après les cours », on dit souvent :",
+              "correctAnswers": [0],
+              "explanation": "放学后 (fàngxué hòu) = après la fin des cours.",
+              "id": "q9",
               "options": ["放学后", "上课前", "睡觉中", "吃饭吗"],
-              "correctAnswers": [0],
-              "explanation": "放学后 (fàngxué hòu) = après la fin des cours."
+              "question": "Pour « après les cours », on dit souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 忙 décrit quelqu'un :",
+              "correctAnswers": [0],
+              "explanation": "忙 (máng) = occupé, débordé (parents 很忙 = très occupés).",
+              "id": "q10",
               "options": [
                 "Occupé",
                 "Fatigué uniquement",
                 "En vacances",
                 "Malade"
               ],
-              "correctAnswers": [0],
-              "explanation": "忙 (máng) = occupé, débordé (parents 很忙 = très occupés)."
+              "question": "Le mot 忙 décrit quelqu'un :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels loisirs sont nommés correctement ?",
+              "correctAnswers": [0, 2],
+              "explanation": "游泳 = nager, 画画 = dessiner ; 考试 examen, 住院 hospitalisation.",
+              "id": "q1",
               "options": [
                 "游泳 (yóuyǒng)",
                 "考试 (kǎoshì)",
                 "画画 (huàhuà)",
                 "住院 (zhùyuàn)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "游泳 = nager, 画画 = dessiner ; 考试 examen, 住院 hospitalisation."
+              "question": "Quels loisirs sont nommés correctement ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "儿子 signifie :",
-              "options": ["Fils", "Fille", "Neveu", "Petit-fils"],
               "correctAnswers": [0],
-              "explanation": "儿子 (érzi) = fils ; 女儿 = fille."
+              "explanation": "儿子 (érzi) = fils ; 女儿 = fille.",
+              "id": "q2",
+              "options": ["Fils", "Fille", "Neveu", "Petit-fils"],
+              "question": "儿子 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La question 你学什么？ vise :",
+              "correctAnswers": [0],
+              "explanation": "学 = étudier ; on demande ce que la personne apprend (langue, filière…).",
+              "id": "q3",
               "options": [
                 "La matière ou filière étudiée",
                 "L'heure du repas",
                 "Le prix",
                 "La météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "学 = étudier ; on demande ce que la personne apprend (langue, filière…)."
+              "question": "La question 你学什么？ vise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "同学之间 signifie :",
+              "correctAnswers": [0],
+              "explanation": "之间 (zhījiān) = entre ; 同学之间 = entre camarades.",
+              "id": "q4",
               "options": [
                 "Entre camarades de classe",
                 "Entre voisins",
                 "Entre pays",
                 "Entre générations"
               ],
-              "correctAnswers": [0],
-              "explanation": "之间 (zhījiān) = entre ; 同学之间 = entre camarades."
+              "question": "同学之间 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le verbe 玩 dans 出去玩 exprime souvent :",
+              "correctAnswers": [0],
+              "explanation": "出去玩 = sortir (pour s'amuser) ; 玩 = jouer, s'amuser.",
+              "id": "q5",
               "options": ["Sortir s'amuser", "Travailler", "Dormir", "Étudier"],
-              "correctAnswers": [0],
-              "explanation": "出去玩 = sortir (pour s'amuser) ; 玩 = jouer, s'amuser."
+              "question": "Le verbe 玩 dans 出去玩 exprime souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "教室 désigne :",
+              "correctAnswers": [0],
+              "explanation": "教室 (jiàoshì) = salle où l'on enseigne.",
+              "id": "q6",
               "options": [
                 "La salle de classe",
                 "Le bureau du proviseur",
                 "Le dortoir",
                 "La cour seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "教室 (jiàoshì) = salle où l'on enseigne."
+              "question": "教室 désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我弟弟还在上小学, 还在 indique :",
+              "correctAnswers": [0],
+              "explanation": "还在 = encore / toujours (il est encore à l'école primaire).",
+              "id": "q7",
               "options": [
                 "Toujours / encore (situation en cours)",
                 "Déjà fini",
                 "Jamais",
                 "Peut-être"
               ],
-              "correctAnswers": [0],
-              "explanation": "还在 = encore / toujours (il est encore à l'école primaire)."
+              "question": "Dans 我弟弟还在上小学, 还在 indique :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "小学 est :",
+              "correctAnswers": [0],
+              "explanation": "小学 (xiǎoxué) = école primaire.",
+              "id": "q8",
               "options": [
                 "L'école primaire",
                 "Le lycée",
                 "L'université",
                 "La maternelle seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "小学 (xiǎoxué) = école primaire."
+              "question": "小学 est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour « regarder la télévision », on dit :",
+              "correctAnswers": [0],
+              "explanation": "看 (kàn) + 电视 (diànshì) = regarder la télé.",
+              "id": "q9",
               "options": ["看电视", "听电视", "写电视", "吃电视"],
-              "correctAnswers": [0],
-              "explanation": "看 (kàn) + 电视 (diànshì) = regarder la télé."
+              "question": "Pour « regarder la télévision », on dit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 快乐 décrit un état :",
-              "options": ["Heureux / joyeux", "Triste", "En colère", "Malade"],
               "correctAnswers": [0],
-              "explanation": "快乐 (kuàilè) = heureux, joyeux (famille heureuse = 快乐的家庭)."
+              "explanation": "快乐 (kuàilè) = heureux, joyeux (famille heureuse = 快乐的家庭).",
+              "id": "q10",
+              "options": ["Heureux / joyeux", "Triste", "En colère", "Malade"],
+              "question": "Le mot 快乐 décrit un état :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels termes désignent des lieux d'apprentissage ?",
+              "correctAnswers": [0, 2],
+              "explanation": "中学 = collège/lycée, 大学 = université ; 公园 parc, 饭店 restaurant.",
+              "id": "q1",
               "options": [
                 "中学 (zhōngxué)",
                 "公园 (gōngyuán)",
                 "大学 (dàxué)",
                 "饭店 (fàndiàn)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "中学 = collège/lycée, 大学 = université ; 公园 parc, 饭店 restaurant."
+              "question": "Quels termes désignent des lieux d'apprentissage ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "女儿 signifie :",
-              "options": ["Fille (enfant)", "Sœur", "Nièce", "Mère"],
               "correctAnswers": [0],
-              "explanation": "女儿 (nǚ'ér) = fille (enfant des parents)."
+              "explanation": "女儿 (nǚ'ér) = fille (enfant des parents).",
+              "id": "q2",
+              "options": ["Fille (enfant)", "Sœur", "Nièce", "Mère"],
+              "question": "女儿 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La structure 又…又… dans 他又高又帅 sert à :",
+              "correctAnswers": [0],
+              "explanation": "又…又… = à la fois … et … (grand et beau).",
+              "id": "q3",
               "options": [
                 "Enchaîner deux qualités",
                 "Nier",
                 "Comparer deux personnes",
                 "Marquer le futur"
               ],
-              "correctAnswers": [0],
-              "explanation": "又…又… = à la fois … et … (grand et beau)."
+              "question": "La structure 又…又… dans 他又高又帅 sert à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "作业 désigne :",
+              "correctAnswers": [0],
+              "explanation": "作业 (zuòyè) = devoirs scolaires.",
+              "id": "q4",
               "options": [
                 "Les devoirs",
                 "Le salaire",
                 "Le métier adulte",
                 "Le sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "作业 (zuòyè) = devoirs scolaires."
+              "question": "作业 désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 班 peut signifier :",
+              "correctAnswers": [0],
+              "explanation": "班 (bān) = classe, équipe (我班 = ma classe).",
+              "id": "q5",
               "options": [
                 "Classe (groupe d'élèves)",
                 "Montagne",
                 "Couleur",
                 "Fruit"
               ],
-              "correctAnswers": [0],
-              "explanation": "班 (bān) = classe, équipe (我班 = ma classe)."
+              "question": "Le mot 班 peut signifier :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我帮妈妈做饭, 帮 signifie :",
+              "correctAnswers": [0],
+              "explanation": "帮 (bāng) = aider ; 做饭 = préparer à manger / cuisiner.",
+              "id": "q6",
               "options": ["Aider", "Empêcher", "Critiquer", "Oublier"],
-              "correctAnswers": [0],
-              "explanation": "帮 (bāng) = aider ; 做饭 = préparer à manger / cuisiner."
+              "question": "Dans 我帮妈妈做饭, 帮 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "外公 est le grand-père :",
+              "correctAnswers": [0],
+              "explanation": "外公 (wàigōng) = grand-père du côté de la mère.",
+              "id": "q7",
               "options": [
                 "Maternel",
                 "Paternel",
                 "Par alliance uniquement",
                 "D'un ami"
               ],
-              "correctAnswers": [0],
-              "explanation": "外公 (wàigōng) = grand-père du côté de la mère."
+              "question": "外公 est le grand-père :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "跑步 signifie :",
+              "correctAnswers": [0],
+              "explanation": "跑步 (pǎobù) = courir, faire de la course.",
+              "id": "q8",
               "options": [
                 "Courir (footing)",
                 "Marcher lentement",
                 "Nager",
                 "Sauter"
               ],
-              "correctAnswers": [0],
-              "explanation": "跑步 (pǎobù) = courir, faire de la course."
+              "question": "跑步 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour dire « mon père », on dit :",
+              "correctAnswers": [0],
+              "explanation": "我 + 爸爸 ; on peut aussi dire 我父亲 (formel).",
+              "id": "q9",
               "options": ["我爸爸", "我弟弟", "我老师", "我同学"],
-              "correctAnswers": [0],
-              "explanation": "我 + 爸爸 ; on peut aussi dire 我父亲 (formel)."
+              "question": "Pour dire « mon père », on dit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 年轻 signifie :",
-              "options": ["Jeune", "Vieux", "Grand", "Petit"],
               "correctAnswers": [0],
-              "explanation": "年轻 (niánqīng) = jeune (âge ou esprit)."
+              "explanation": "年轻 (niánqīng) = jeune (âge ou esprit).",
+              "id": "q10",
+              "options": ["Jeune", "Vieux", "Grand", "Petit"],
+              "question": "Le mot 年轻 signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles réponses utilisent correctement 有 pour exprimer « avoir » ?",
+              "correctAnswers": [0, 2],
+              "explanation": "有 + quantificateur + nom est la structure standard ; les autres ordres sont incorrects.",
+              "id": "q1",
               "options": [
                 "我有一个哥哥。",
                 "有我哥哥一个。",
                 "她有两个孩子。",
                 "有她两个孩子不。"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "有 + quantificateur + nom est la structure standard ; les autres ordres sont incorrects."
+              "question": "Quelles réponses utilisent correctement 有 pour exprimer « avoir » ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "哥哥 désigne :",
-              "options": ["Frère aîné", "Frère cadet", "Cousin", "Oncle"],
               "correctAnswers": [0],
-              "explanation": "哥哥 (gēge) = frère aîné."
+              "explanation": "哥哥 (gēge) = frère aîné.",
+              "id": "q2",
+              "options": ["Frère aîné", "Frère cadet", "Cousin", "Oncle"],
+              "question": "哥哥 désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 成绩 concerne surtout :",
+              "correctAnswers": [0],
+              "explanation": "成绩 (chéngjì) = résultats, notes à l'école.",
+              "id": "q3",
               "options": [
                 "Les résultats scolaires",
                 "La météo",
                 "La cuisine",
                 "Le transport"
               ],
-              "correctAnswers": [0],
-              "explanation": "成绩 (chéngjì) = résultats, notes à l'école."
+              "question": "Le mot 成绩 concerne surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我每天六点起床, 每天 signifie :",
+              "correctAnswers": [0],
+              "explanation": "每天 (měitiān) = tous les jours ; 起床 = se lever.",
+              "id": "q4",
               "options": [
                 "Chaque jour",
                 "Un jour seulement",
                 "Jamais",
                 "La semaine prochaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "每天 (měitiān) = tous les jours ; 起床 = se lever."
+              "question": "Dans 我每天六点起床, 每天 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "公园 est un lieu pour :",
+              "correctAnswers": [0],
+              "explanation": "公园 (gōngyuán) = parc public.",
+              "id": "q5",
               "options": [
                 "Se promener / loisir",
                 "Passer un examen",
                 "Dormir",
                 "Travailler au bureau"
               ],
-              "correctAnswers": [0],
-              "explanation": "公园 (gōngyuán) = parc public."
+              "question": "公园 est un lieu pour :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La particule 吗 transforme :",
+              "correctAnswers": [0],
+              "explanation": "…吗？ = question fermée (oui/non).",
+              "id": "q6",
               "options": [
                 "Une phrase en question oui/non",
                 "Une phrase au passé",
                 "Un nom en verbe",
                 "Un adjectif en adverbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "…吗？ = question fermée (oui/non)."
+              "question": "La particule 吗 transforme :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "孩子 signifie :",
+              "correctAnswers": [0],
+              "explanation": "孩子 (háizi) = enfant (singulier ou pluriel selon le contexte).",
+              "id": "q7",
               "options": ["Enfant", "Parent", "Professeur", "Ami adulte"],
-              "correctAnswers": [0],
-              "explanation": "孩子 (háizi) = enfant (singulier ou pluriel selon le contexte)."
+              "question": "孩子 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour « jouer aux jeux vidéo », on dit souvent :",
+              "correctAnswers": [0],
+              "explanation": "打游戏 (dǎ yóuxì) = jouer (à des jeux), dont vidéo.",
+              "id": "q8",
               "options": ["打游戏", "打书", "打饭", "打学校"],
-              "correctAnswers": [0],
-              "explanation": "打游戏 (dǎ yóuxì) = jouer (à des jeux), dont vidéo."
+              "question": "Pour « jouer aux jeux vidéo », on dit souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 严格 décrit souvent un professeur :",
+              "correctAnswers": [0],
+              "explanation": "严格 (yángé) = strict, exigeant.",
+              "id": "q9",
               "options": ["Strict", "Drôle", "Absent", "Jeune"],
-              "correctAnswers": [0],
-              "explanation": "严格 (yángé) = strict, exigeant."
+              "question": "Le mot 严格 décrit souvent un professeur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "外婆 est :",
+              "correctAnswers": [0],
+              "explanation": "外婆 (wàipó) = grand-mère du côté maternel.",
+              "id": "q10",
               "options": [
                 "Grand-mère maternelle",
                 "Grand-mère paternelle",
                 "Belle-mère",
                 "Tante"
               ],
-              "correctAnswers": [0],
-              "explanation": "外婆 (wàipó) = grand-mère du côté maternel."
+              "question": "外婆 est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots relèvent du temps libre à la maison ?",
+              "correctAnswers": [0, 2],
+              "explanation": "聊天 = bavarder, 上网 = naviguer sur Internet ; 手术 opération, 罚款 amende.",
+              "id": "q1",
               "options": [
                 "聊天 (liáotiān)",
                 "手术 (shǒushù)",
                 "上网 (shàngwǎng)",
                 "罚款 (fákuǎn)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "聊天 = bavarder, 上网 = naviguer sur Internet ; 手术 opération, 罚款 amende."
+              "question": "Quels mots relèvent du temps libre à la maison ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "聊天 signifie :",
+              "correctAnswers": [0],
+              "explanation": "聊天 (liáotiān) = discuter, causer.",
+              "id": "q2",
               "options": [
                 "Discuter / bavarder",
                 "Étudier en silence",
                 "Courir",
                 "Dormir"
               ],
-              "correctAnswers": [0],
-              "explanation": "聊天 (liáotiān) = discuter, causer."
+              "question": "聊天 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La phrase 我姐姐在大学学经济 signifie :",
+              "correctAnswers": [0],
+              "explanation": "在 + lieu + 学 + matière = étudier … à …",
+              "id": "q3",
               "options": [
                 "Ma sœur aînée étudie l'économie à l'université.",
                 "Ma sœur enseigne au lycée.",
                 "Ma sœur travaille à la banque.",
                 "Ma sœur est économiste retraitée."
               ],
-              "correctAnswers": [0],
-              "explanation": "在 + lieu + 学 + matière = étudier … à …"
+              "question": "La phrase 我姐姐在大学学经济 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 爱好 signifie :",
+              "correctAnswers": [0],
+              "explanation": "爱好 (àihào) = hobby, centre d'intérêt.",
+              "id": "q4",
               "options": [
                 "Loisir / passe-temps favori",
                 "Devoir obligatoire",
                 "Maladie",
                 "Examen"
               ],
-              "correctAnswers": [0],
-              "explanation": "爱好 (àihào) = hobby, centre d'intérêt."
+              "question": "Le mot 爱好 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 不但…而且…, on exprime :",
+              "correctAnswers": [0],
+              "explanation": "不但…而且… = non seulement … mais encore …",
+              "id": "q5",
               "options": [
                 "Non seulement… mais aussi…",
                 "Si… alors…",
                 "Bien que…",
                 "Avant… après…"
               ],
-              "correctAnswers": [0],
-              "explanation": "不但…而且… = non seulement … mais encore …"
+              "question": "Dans 不但…而且…, on exprime :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "校长 désigne :",
+              "correctAnswers": [0],
+              "explanation": "校长 (xiàozhǎng) = directeur d'établissement scolaire.",
+              "id": "q6",
               "options": [
                 "Le proviseur / directeur d'école",
                 "Un élève",
                 "Un parent",
                 "Un médecin"
               ],
-              "correctAnswers": [0],
-              "explanation": "校长 (xiàozhǎng) = directeur d'établissement scolaire."
+              "question": "校长 désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le classificateur 个 devant 孩子 est :",
+              "correctAnswers": [0],
+              "explanation": "一个孩子 = un enfant ; 个 est le classificateur général le plus fréquent.",
+              "id": "q7",
               "options": [
                 "Courant pour compter des personnes",
                 "Interdit",
                 "Réservé aux objets",
                 "Uniquement formel écrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "一个孩子 = un enfant ; 个 est le classificateur général le plus fréquent."
+              "question": "Le classificateur 个 devant 孩子 est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "做饭 concerne :",
+              "correctAnswers": [0],
+              "explanation": "做饭 (zuòfàn) = préparer le repas, cuisiner.",
+              "id": "q8",
               "options": ["Cuisiner", "Faire du sport", "Lire", "Conduire"],
-              "correctAnswers": [0],
-              "explanation": "做饭 (zuòfàn) = préparer le repas, cuisiner."
+              "question": "做饭 concerne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 聪明 décrit quelqu'un :",
+              "correctAnswers": [0],
+              "explanation": "聪明 (cōngming) = intelligent, malin.",
+              "id": "q9",
               "options": [
                 "Intelligent",
                 "Paresseux",
                 "Timide seulement",
                 "Malade"
               ],
-              "correctAnswers": [0],
-              "explanation": "聪明 (cōngming) = intelligent, malin."
+              "question": "Le mot 聪明 décrit quelqu'un :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "For « week-end », l'expression 这个周末 signifie :",
+              "correctAnswers": [0],
+              "explanation": "这个 (zhège) = ce/cette ; 这个周末 = ce week-end-ci.",
+              "id": "q10",
               "options": [
                 "Ce week-end",
                 "Chaque week-end",
                 "Le week-end dernier",
                 "Jamais le week-end"
               ],
-              "correctAnswers": [0],
-              "explanation": "这个 (zhège) = ce/cette ; 这个周末 = ce week-end-ci."
+              "question": "For « week-end », l'expression 这个周末 signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels caractères forment des mots liés à l'école ?",
-              "options": ["学 (xué)", "医 (yī)", "校 (xiào)", "车 (chē)"],
               "correctAnswers": [0, 2],
-              "explanation": "学 + 校 = école ; 医 médecine, 车 véhicule — pas le lexique scolaire 学校."
+              "explanation": "学 + 校 = école ; 医 médecine, 车 véhicule — pas le lexique scolaire 学校.",
+              "id": "q1",
+              "options": ["学 (xué)", "医 (yī)", "校 (xiào)", "车 (chē)"],
+              "question": "Quels caractères forment des mots liés à l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "中学 désigne souvent :",
+              "correctAnswers": [0],
+              "explanation": "中学 (zhōngxué) = école secondaire.",
+              "id": "q2",
               "options": [
                 "L'enseignement secondaire (collège/lycée)",
                 "L'université",
                 "La maternelle",
                 "La formation adulte"
               ],
-              "correctAnswers": [0],
-              "explanation": "中学 (zhōngxué) = école secondaire."
+              "question": "中学 désigne souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La négation 没 dans 我没时间 signifie :",
+              "correctAnswers": [0],
+              "explanation": "没时间 = ne pas avoir de temps ; 没 nie l'existence ou l'action passée.",
+              "id": "q3",
               "options": [
                 "Ne pas avoir (没 + verbe/nom)",
                 "Très",
                 "Toujours",
                 "Peut-être"
               ],
-              "correctAnswers": [0],
-              "explanation": "没时间 = ne pas avoir de temps ; 没 nie l'existence ou l'action passée."
+              "question": "La négation 没 dans 我没时间 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 亲戚 regroupe :",
+              "correctAnswers": [0],
+              "explanation": "亲戚 (qīnqi) = parenté, membres de la famille élargie.",
+              "id": "q4",
               "options": [
                 "Les parents / la parenté",
                 "Les étrangers",
                 "Les camarades",
                 "Les voisins seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "亲戚 (qīnqi) = parenté, membres de la famille élargie."
+              "question": "Le mot 亲戚 regroupe :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我比姐姐小三岁, 小 ici signifie :",
+              "correctAnswers": [0],
+              "explanation": "Avec 岁, 小 indique un âge inférieur : trois ans de moins.",
+              "id": "q5",
               "options": [
                 "Plus jeune (moins âgé)",
                 "Plus petit en taille seulement",
                 "Moins cher",
                 "Plus lent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec 岁, 小 indique un âge inférieur : trois ans de moins."
+              "question": "Dans 我比姐姐小三岁, 小 ici signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "乒乓球 est :",
+              "correctAnswers": [0],
+              "explanation": "乒乓球 (pīngpāngqiú) = tennis de table.",
+              "id": "q6",
               "options": [
                 "Le ping-pong",
                 "Le football",
                 "Le basket",
                 "La natation"
               ],
-              "correctAnswers": [0],
-              "explanation": "乒乓球 (pīngpāngqiú) = tennis de table."
+              "question": "乒乓球 est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 认真 décrit une attitude :",
+              "correctAnswers": [0],
+              "explanation": "认真 (rènzhēn) = sérieux, consciencieux (élève 认真).",
+              "id": "q7",
               "options": [
                 "Sérieux / appliqué",
                 "Distrait",
                 "En colère",
                 "Pressé"
               ],
-              "correctAnswers": [0],
-              "explanation": "认真 (rènzhēn) = sérieux, consciencieux (élève 认真)."
+              "question": "Le mot 认真 décrit une attitude :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour compter « deux frères cadets », on dit :",
+              "correctAnswers": [0],
+              "explanation": "两个 + nom est la forme standard ; 二 devant nom seul est moins naturel ici.",
+              "id": "q8",
               "options": ["两个弟弟", "二弟弟", "两弟弟", "二个弟弟"],
-              "correctAnswers": [0],
-              "explanation": "两个 + nom est la forme standard ; 二 devant nom seul est moins naturel ici."
+              "question": "Pour compter « deux frères cadets », on dit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 累 signifie souvent :",
+              "correctAnswers": [0],
+              "explanation": "累 (lèi) = fatigué (après école ou sport).",
+              "id": "q9",
               "options": ["Fatigué", "Content", "Affamé", "Soif"],
-              "correctAnswers": [0],
-              "explanation": "累 (lèi) = fatigué (après école ou sport)."
+              "question": "Le mot 累 signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我们全家去旅行, 全家 signifie :",
+              "correctAnswers": [0],
+              "explanation": "全家 (quánjiā) = toute la famille.",
+              "id": "q10",
               "options": [
                 "Toute la famille",
                 "Un parent seul",
                 "Les voisins",
                 "La classe"
               ],
-              "correctAnswers": [0],
-              "explanation": "全家 (quánjiā) = toute la famille."
+              "question": "Dans 我们全家去旅行, 全家 signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont grammaticalement acceptables en chinois standard ?",
+              "correctAnswers": [0, 2],
+              "explanation": "常常 + V sans 了 inapproprié ; 复习了吗不 est mal formé ; les deux autres sont correctes.",
+              "id": "q1",
               "options": [
                 "我周末常常去看爷爷。",
                 "我周末常常去看了爷爷。",
                 "他和同学一起复习。",
                 "他和同学一起复习了吗不。"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "常常 + V sans 了 inapproprié ; 复习了吗不 est mal formé ; les deux autres sont correctes."
+              "question": "Quelles phrases sont grammaticalement acceptables en chinois standard ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "复习 signifie :",
+              "correctAnswers": [0],
+              "explanation": "复习 (fùxí) = réviser ce qu'on a appris.",
+              "id": "q2",
               "options": ["Réviser", "Abandonner", "Copier", "Tricher"],
-              "correctAnswers": [0],
-              "explanation": "复习 (fùxí) = réviser ce qu'on a appris."
+              "question": "复习 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 热闹 décrit un lieu :",
+              "correctAnswers": [0],
+              "explanation": "热闹 (rènao) = animé, plein de monde (fête, marché).",
+              "id": "q3",
               "options": ["Animé / vivant", "Silencieux", "Fermé", "Dangereux"],
-              "correctAnswers": [0],
-              "explanation": "热闹 (rènao) = animé, plein de monde (fête, marché)."
+              "question": "Le mot 热闹 décrit un lieu :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "阿姨 peut désigner :",
+              "correctAnswers": [0],
+              "explanation": "阿姨 (āyí) = tante maternelle ou terme pour une femme d'âge moyen.",
+              "id": "q4",
               "options": [
                 "Tante ou dame (politesse)",
                 "Grand-père",
                 "Professeur homme",
                 "Frère"
               ],
-              "correctAnswers": [0],
-              "explanation": "阿姨 (āyí) = tante maternelle ou terme pour une femme d'âge moyen."
+              "question": "阿姨 peut désigner :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我打算毕业后找工作, 打算 exprime :",
+              "correctAnswers": [0],
+              "explanation": "打算 (dǎsuàn) = prévoir, avoir le projet de.",
+              "id": "q5",
               "options": [
                 "Avoir l'intention de",
                 "Regretter",
                 "Nier",
                 "Douter"
               ],
-              "correctAnswers": [0],
-              "explanation": "打算 (dǎsuàn) = prévoir, avoir le projet de."
+              "question": "Dans 我打算毕业后找工作, 打算 exprime :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "毕业 signifie :",
+              "correctAnswers": [0],
+              "explanation": "毕业 (bìyè) = diplômer, finir un cycle d'études.",
+              "id": "q6",
               "options": [
                 "Obtenir son diplôme / terminer ses études",
                 "Commencer l'école",
                 "Redoubler",
                 "Changer de classe"
               ],
-              "correctAnswers": [0],
-              "explanation": "毕业 (bìyè) = diplômer, finir un cycle d'études."
+              "question": "毕业 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 关心 + objet humain signifie :",
+              "correctAnswers": [0],
+              "explanation": "关心 (guānxīn) = se soucier de (父母关心孩子).",
+              "id": "q7",
               "options": [
                 "Se soucier de / s'intéresser à",
                 "Ignorer",
                 "Critiquer",
                 "Quitter"
               ],
-              "correctAnswers": [0],
-              "explanation": "关心 (guānxīn) = se soucier de (父母关心孩子)."
+              "question": "Le mot 关心 + objet humain signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "常常 indique une habitude :",
+              "correctAnswers": [0],
+              "explanation": "常常 (chángcháng) = souvent, fréquemment.",
+              "id": "q8",
               "options": [
                 "Souvent / régulièrement",
                 "Une seule fois",
                 "Jamais",
                 "Demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "常常 (chángcháng) = souvent, fréquemment."
+              "question": "常常 indique une habitude :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "旅行 signifie :",
+              "correctAnswers": [0],
+              "explanation": "旅行 (lǚxíng) = voyage, voyager.",
+              "id": "q9",
               "options": [
                 "Voyager / un voyage",
                 "Travailler",
                 "Dormir",
                 "Étudier à la maison"
               ],
-              "correctAnswers": [0],
-              "explanation": "旅行 (lǚxíng) = voyage, voyager."
+              "question": "旅行 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour résumer l'unité : le thème « famille, école, loisirs » exige surtout :",
+              "correctAnswers": [0],
+              "explanation": "En terminale, ce thème mobilise vocabulaire familial et scolaire, loisirs, 比, 常常, 了+durée, etc.",
+              "id": "q10",
               "options": [
                 "Lexique quotidien + structures de comparaison et d'habitude",
                 "Uniquement la calligraphie",
                 "La politique chinoise",
                 "Les formules de politesse impériales"
               ],
-              "correctAnswers": [0],
-              "explanation": "En terminale, ce thème mobilise vocabulaire familial et scolaire, loisirs, 比, 常常, 了+durée, etc."
+              "question": "Pour résumer l'unité : le thème « famille, école, loisirs » exige surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Famille, école et loisirs"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Décrire et raconter",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels marqueurs conviennent pour situer une action dans le passé récent ?",
+              "correctAnswers": [0, 3],
+              "explanation": "了 marque souvent l'accompli ; 过 indique avoir déjà vécu une expérience ; 吗 et 的 ne situent pas le passé narratif.",
+              "id": "q1",
               "options": [
                 "了 (aspect accompli)",
                 "吗 (question)",
                 "的 (attribut)",
                 "过 (expérience passée)"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "了 marque souvent l'accompli ; 过 indique avoir déjà vécu une expérience ; 吗 et 的 ne situent pas le passé narratif."
+              "question": "Quels marqueurs conviennent pour situer une action dans le passé récent ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 昨天我去了公园, 昨天 signifie :",
-              "options": ["Hier", "Demain", "Aujourd'hui", "Chaque jour"],
               "correctAnswers": [0],
-              "explanation": "昨天 (zuótiān) = hier."
+              "explanation": "昨天 (zuótiān) = hier.",
+              "id": "q2",
+              "options": ["Hier", "Demain", "Aujourd'hui", "Chaque jour"],
+              "question": "Dans 昨天我去了公园, 昨天 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le verbe 看 peut signifier dans un récit :",
+              "correctAnswers": [0],
+              "explanation": "看 couvre voir, regarder et lire selon l'objet.",
+              "id": "q3",
               "options": [
                 "Regarder / voir / lire",
                 "Entendre",
                 "Manger",
                 "Dormir"
               ],
-              "correctAnswers": [0],
-              "explanation": "看 couvre voir, regarder et lire selon l'objet."
+              "question": "Le verbe 看 peut signifier dans un récit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour décrire une personne « grande », on dit le plus couramment :",
+              "correctAnswers": [0],
+              "explanation": "高 = grand (taille) ; 长 décrit surtout longueur d'objets ou distance.",
+              "id": "q4",
               "options": [
                 "高 (gāo)",
                 "长 (cháng) pour la taille humaine seule",
                 "远 (yuǎn)",
                 "重 (zhòng)"
               ],
-              "correctAnswers": [0],
-              "explanation": "高 = grand (taille) ; 长 décrit surtout longueur d'objets ou distance."
+              "question": "Pour décrire une personne « grande », on dit le plus couramment :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "漂亮 décrit :",
+              "correctAnswers": [0],
+              "explanation": "漂亮 (piàoliang) = joli, beau (apparence).",
+              "id": "q5",
               "options": ["Beau / belle", "Laid", "Fatigué", "Fâché"],
-              "correctAnswers": [0],
-              "explanation": "漂亮 (piàoliang) = joli, beau (apparence)."
+              "question": "漂亮 décrit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 然后我们去吃饭, 然后 sert à :",
+              "correctAnswers": [0],
+              "explanation": "然后 (ránhòu) = ensuite, puis (narration).",
+              "id": "q6",
               "options": [
                 "Enchaîner les étapes (ensuite)",
                 "Contredire",
                 "Commencer",
                 "Conclure définitivement"
               ],
-              "correctAnswers": [0],
-              "explanation": "然后 (ránhòu) = ensuite, puis (narration)."
+              "question": "Dans 然后我们去吃饭, 然后 sert à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 因为 introduit :",
+              "correctAnswers": [0],
+              "explanation": "因为 (yīnwèi) = parce que ; souvent avec 所以.",
+              "id": "q7",
               "options": ["La cause", "Le but", "L'heure", "Le lieu"],
-              "correctAnswers": [0],
-              "explanation": "因为 (yīnwèi) = parce que ; souvent avec 所以."
+              "question": "Le mot 因为 introduit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "所以 exprime :",
+              "correctAnswers": [0],
+              "explanation": "所以 (suǒyǐ) = donc, par conséquent.",
+              "id": "q8",
               "options": [
                 "La conséquence",
                 "La condition",
                 "La négation",
                 "La comparaison"
               ],
-              "correctAnswers": [0],
-              "explanation": "所以 (suǒyǐ) = donc, par conséquent."
+              "question": "所以 exprime :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Décrire la météo : 今天很冷 signifie :",
+              "correctAnswers": [0],
+              "explanation": "很 + adjectif = très ; 冷 = froid.",
+              "id": "q9",
               "options": [
                 "Il fait très froid aujourd'hui.",
                 "Il pleut.",
                 "Il fait chaud.",
                 "Il neige."
               ],
-              "correctAnswers": [0],
-              "explanation": "很 + adjectif = très ; 冷 = froid."
+              "question": "Décrire la météo : 今天很冷 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 突然 dans un récit indique :",
-              "options": ["Soudain", "Doucement", "Souvent", "Jamais"],
               "correctAnswers": [0],
-              "explanation": "突然 (tūrán) = soudain, tout à coup."
+              "explanation": "突然 (tūrán) = soudain, tout à coup.",
+              "id": "q10",
+              "options": ["Soudain", "Doucement", "Souvent", "Jamais"],
+              "question": "Le mot 突然 dans un récit indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels adjectifs décrivent des traits physiques ou l'humeur visible ?",
+              "correctAnswers": [0, 2],
+              "explanation": "瘦 = mince, 高兴 = content ; 桌子 table, 地铁 métro.",
+              "id": "q1",
               "options": [
                 "瘦 (shòu)",
                 "桌子 (zhuōzi)",
                 "高兴 (gāoxìng)",
                 "地铁 (dìtiě)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "瘦 = mince, 高兴 = content ; 桌子 table, 地铁 métro."
+              "question": "Quels adjectifs décrivent des traits physiques ou l'humeur visible ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "胖 signifie :",
-              "options": ["Gros / rond", "Mince", "Grand", "Petit en taille"],
               "correctAnswers": [0],
-              "explanation": "胖 (pàng) = corpulent, rond."
+              "explanation": "胖 (pàng) = corpulent, rond.",
+              "id": "q2",
+              "options": ["Gros / rond", "Mince", "Grand", "Petit en taille"],
+              "question": "胖 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 他戴着一副眼镜, 戴着 décrit :",
+              "correctAnswers": [0],
+              "explanation": "戴着 = porter (lunettes, chapeau…) — état en cours dans la description.",
+              "id": "q3",
               "options": [
                 "Porter (accessoire) sur soi",
                 "Acheter",
                 "Casser",
                 "Prêter"
               ],
-              "correctAnswers": [0],
-              "explanation": "戴着 = porter (lunettes, chapeau…) — état en cours dans la description."
+              "question": "Dans 他戴着一副眼镜, 戴着 décrit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "头发 désigne :",
+              "correctAnswers": [0],
+              "explanation": "头发 (tóufa) = cheveux (poils de la tête).",
+              "id": "q4",
               "options": ["Les cheveux", "Les yeux", "La bouche", "Les mains"],
-              "correctAnswers": [0],
-              "explanation": "头发 (tóufa) = cheveux (poils de la tête)."
+              "question": "头发 désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 黑 pour les cheveux signifie :",
+              "correctAnswers": [0],
+              "explanation": "黑 (hēi) = noir ; 黑头发 = cheveux noirs.",
+              "id": "q5",
               "options": ["Noirs", "Blonds", "Roux", "Verts"],
-              "correctAnswers": [0],
-              "explanation": "黑 (hēi) = noir ; 黑头发 = cheveux noirs."
+              "question": "Le mot 黑 pour les cheveux signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "刚才 signifie :",
+              "correctAnswers": [0],
+              "explanation": "刚才 (gāngcái) = il y a un moment (passé très récent).",
+              "id": "q6",
               "options": [
                 "Il y a un instant / tout à l'heure",
                 "Demain matin",
                 "L'an dernier",
                 "Dans longtemps"
               ],
-              "correctAnswers": [0],
-              "explanation": "刚才 (gāngcái) = il y a un moment (passé très récent)."
+              "question": "刚才 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour raconter « il a commencé à pleuvoir », une formulation naturelle est :",
+              "correctAnswers": [0],
+              "explanation": "开始 + V ; 下雨了 = il pleut / il s'est mis à pleuvoir.",
+              "id": "q7",
               "options": [
                 "开始下雨了",
                 "开始下雨吗",
                 "没开始下雨的",
                 "开始下雨过"
               ],
-              "correctAnswers": [0],
-              "explanation": "开始 + V ; 下雨了 = il pleut / il s'est mis à pleuvoir."
+              "question": "Pour raconter « il a commencé à pleuvoir », une formulation naturelle est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 一直 indique souvent :",
+              "correctAnswers": [0],
+              "explanation": "一直 (yìzhí) = sans interruption, continuellement.",
+              "id": "q8",
               "options": [
                 "Continuellement / tout le temps",
                 "Une fois",
                 "Peut-être",
                 "Bientôt"
               ],
-              "correctAnswers": [0],
-              "explanation": "一直 (yìzhí) = sans interruption, continuellement."
+              "question": "Le mot 一直 indique souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我觉得他很有意思, 觉得 signifie :",
+              "correctAnswers": [0],
+              "explanation": "觉得 (juéde) = trouver, estimer (opinion).",
+              "id": "q9",
               "options": [
                 "Trouver / avoir l'impression",
                 "Voir physiquement",
                 "Entendre",
                 "Sentir (odorat)"
               ],
-              "correctAnswers": [0],
-              "explanation": "觉得 (juéde) = trouver, estimer (opinion)."
+              "question": "Dans 我觉得他很有意思, 觉得 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "有意思 signifie souvent :",
+              "correctAnswers": [0],
+              "explanation": "有意思 (yǒu yìsi) = intéressant, drôle.",
+              "id": "q10",
               "options": [
                 "Intéressant / amusant",
                 "Ennuyeux",
                 "Dangereux",
                 "Triste"
               ],
-              "correctAnswers": [0],
-              "explanation": "有意思 (yǒu yìsi) = intéressant, drôle."
+              "question": "有意思 signifie souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels connecteurs organisent un récit chronologique ?",
+              "correctAnswers": [0, 2],
+              "explanation": "首先 = d'abord, 最后 = enfin ; 但是 = mais (opposition), 吗 = question.",
+              "id": "q1",
               "options": [
                 "首先 (shǒuxiān)",
                 "但是 (dànshì)",
                 "最后 (zuìhòu)",
                 "吗 (ma)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "首先 = d'abord, 最后 = enfin ; 但是 = mais (opposition), 吗 = question."
+              "question": "Quels connecteurs organisent un récit chronologique ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "首先 signifie :",
+              "correctAnswers": [0],
+              "explanation": "首先 (shǒuxiān) = en premier lieu, d'abord.",
+              "id": "q2",
               "options": ["D'abord", "Ensuite seulement", "Jamais", "Hier"],
-              "correctAnswers": [0],
-              "explanation": "首先 (shǒuxiān) = en premier lieu, d'abord."
+              "question": "首先 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "最后 signifie :",
+              "correctAnswers": [0],
+              "explanation": "最后 (zuìhòu) = finalement, pour finir.",
+              "id": "q3",
               "options": ["Enfin / à la fin", "Au début", "Parfois", "Souvent"],
-              "correctAnswers": [0],
-              "explanation": "最后 (zuìhòu) = finalement, pour finir."
+              "question": "最后 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 但是 introduit :",
+              "correctAnswers": [0],
+              "explanation": "但是 (dànshì) = mais, cependant.",
+              "id": "q4",
               "options": [
                 "Une opposition",
                 "Une cause",
                 "Une liste",
                 "Une heure"
               ],
-              "correctAnswers": [0],
-              "explanation": "但是 (dànshì) = mais, cependant."
+              "question": "Le mot 但是 introduit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 虽然下雨，但是我们还是去了, 虽然…但是… exprime :",
+              "correctAnswers": [0],
+              "explanation": "虽然…但是… = bien que… toutefois…",
+              "id": "q5",
               "options": [
                 "Concession",
                 "Condition pure",
                 "But",
                 "Interdiction"
               ],
-              "correctAnswers": [0],
-              "explanation": "虽然…但是… = bien que… toutefois…"
+              "question": "Dans 虽然下雨，但是我们还是去了, 虽然…但是… exprime :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "过 après un verbe indique souvent :",
+              "correctAnswers": [0],
+              "explanation": "V+过 = avoir déjà vécu l'action (我去过中国).",
+              "id": "q6",
               "options": [
                 "Expérience passée (avoir déjà…)",
                 "Futur proche",
                 "Impératif",
                 "Pluriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "V+过 = avoir déjà vécu l'action (我去过中国)."
+              "question": "过 après un verbe indique souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 记得 signifie :",
+              "correctAnswers": [0],
+              "explanation": "记得 (jìde) = se rappeler, se souvenir.",
+              "id": "q7",
               "options": ["Se souvenir", "Oublier", "Prévoir", "Refuser"],
-              "correctAnswers": [0],
-              "explanation": "记得 (jìde) = se rappeler, se souvenir."
+              "question": "Le mot 记得 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "忘记 est l'opposé de :",
+              "correctAnswers": [0],
+              "explanation": "忘记 (wàngjì) = oublier.",
+              "id": "q8",
               "options": ["记得", "开始", "结束", "帮助"],
-              "correctAnswers": [0],
-              "explanation": "忘记 (wàngjì) = oublier."
+              "question": "忘记 est l'opposé de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour dire « il y a deux ans », on dit :",
+              "correctAnswers": [0],
+              "explanation": "两年前 (liǎng nián qián) = il y a deux ans.",
+              "id": "q9",
               "options": ["两年前", "二年以前吗", "两前 year", "年两过"],
-              "correctAnswers": [0],
-              "explanation": "两年前 (liǎng nián qián) = il y a deux ans."
+              "question": "Pour dire « il y a deux ans », on dit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 变化 dans un récit signifie souvent :",
-              "options": ["Changement", "Silence", "Vitesse", "Couleur seule"],
               "correctAnswers": [0],
-              "explanation": "变化 (biànhuà) = changement, transformation."
+              "explanation": "变化 (biànhuà) = changement, transformation.",
+              "id": "q10",
+              "options": ["Changement", "Silence", "Vitesse", "Couleur seule"],
+              "question": "Le mot 变化 dans un récit signifie souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent correctement un lieu ?",
+              "correctAnswers": [0, 2],
+              "explanation": "又…又… pour qualités ; 下着雪 = il neige (description) ; les autres sont agrammaticales.",
+              "id": "q1",
               "options": [
                 "这个房间又干净又安静。",
                 "我昨天房间了。",
                 "外面下着雪。",
                 "吗外面雪。"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "又…又… pour qualités ; 下着雪 = il neige (description) ; les autres sont agrammaticales."
+              "question": "Quelles phrases décrivent correctement un lieu ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "干净 signifie :",
+              "correctAnswers": [0],
+              "explanation": "干净 (gānjìng) = propre, net.",
+              "id": "q2",
               "options": ["Propre", "Sale", "Bruyant", "Sombre"],
-              "correctAnswers": [0],
-              "explanation": "干净 (gānjìng) = propre, net."
+              "question": "干净 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "安静 décrit un endroit :",
+              "correctAnswers": [0],
+              "explanation": "安静 (ānjìng) = calme, paisible.",
+              "id": "q3",
               "options": ["Calme", "Animé", "Chaud", "Humide"],
-              "correctAnswers": [0],
-              "explanation": "安静 (ānjìng) = calme, paisible."
+              "question": "安静 décrit un endroit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "外面 signifie :",
+              "correctAnswers": [0],
+              "explanation": "外面 (wàimiàn) = à l'extérieur.",
+              "id": "q4",
               "options": [
                 "Dehors / à l'extérieur",
                 "En bas",
                 "Au plafond",
                 "Dans la poche"
               ],
-              "correctAnswers": [0],
-              "explanation": "外面 (wàimiàn) = à l'extérieur."
+              "question": "外面 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "下着 + phénomène météo (下着雨) décrit :",
+              "correctAnswers": [0],
+              "explanation": "下着… = être en train de (pluie, neige…) — description dynamique.",
+              "id": "q5",
               "options": [
                 "Un état en cours (il pleut)",
                 "Il a plu hier seulement",
                 "Il pleuvra demain",
                 "Pas de pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "下着… = être en train de (pluie, neige…) — description dynamique."
+              "question": "下着 + phénomène météo (下着雨) décrit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 附近 signifie :",
+              "correctAnswers": [0],
+              "explanation": "附近 (fùjìn) = à proximité.",
+              "id": "q6",
               "options": [
                 "Aux alentours / près de",
                 "Très loin",
                 "Au centre exact",
                 "À l'étranger"
               ],
-              "correctAnswers": [0],
-              "explanation": "附近 (fùjìn) = à proximité."
+              "question": "Le mot 附近 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Décrire une ville grande : 大城市 utilise :",
+              "correctAnswers": [0],
+              "explanation": "大 (dà) précède le nom : grande ville.",
+              "id": "q7",
               "options": ["大 + nom", "nom + 小", "很 + verbe", "了 + nom"],
-              "correctAnswers": [0],
-              "explanation": "大 (dà) précède le nom : grande ville."
+              "question": "Décrire une ville grande : 大城市 utilise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 旧 pour un bâtiment signifie :",
+              "correctAnswers": [0],
+              "explanation": "旧 (jiù) = vieux, usé, ancien.",
+              "id": "q8",
               "options": ["Vieux / ancien", "Neuf", "Luxueux", "Vide"],
-              "correctAnswers": [0],
-              "explanation": "旧 (jiù) = vieux, usé, ancien."
+              "question": "Le mot 旧 pour un bâtiment signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "新 est l'antonyme le plus direct de 旧 pour « neuf » :",
-              "options": ["Vrai", "新 (xīn)", "多", "少"],
               "correctAnswers": [1],
-              "explanation": "新 (xīn) = neuf, récent."
+              "explanation": "新 (xīn) = neuf, récent.",
+              "id": "q9",
+              "options": ["Vrai", "新 (xīn)", "多", "少"],
+              "question": "新 est l'antonyme le plus direct de 旧 pour « neuf » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "在 + lieu indique surtout :",
+              "correctAnswers": [0],
+              "explanation": "在 (zài) + lieu = être situé à…",
+              "id": "q10",
               "options": [
                 "La localisation (être à / en)",
                 "Le temps passé",
                 "La négation",
                 "La possession"
               ],
-              "correctAnswers": [0],
-              "explanation": "在 (zài) + lieu = être situé à…"
+              "question": "在 + lieu indique surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels verbes conviennent pour raconter une suite d'actions ?",
+              "correctAnswers": [0, 2],
+              "explanation": "走 marcher/partir, 到 arriver ; 是 seul n'enchaîne pas, 的 n'est pas un verbe narratif.",
+              "id": "q1",
               "options": [
                 "走 (zǒu)",
                 "是 (shì) identité seule",
                 "到 (dào)",
                 "的 (de)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "走 marcher/partir, 到 arriver ; 是 seul n'enchaîne pas, 的 n'est pas un verbe narratif."
+              "question": "Quels verbes conviennent pour raconter une suite d'actions ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "到 dans 我到了车站 signifie :",
+              "correctAnswers": [0],
+              "explanation": "到 (dào) = arriver, atteindre un lieu.",
+              "id": "q2",
               "options": [
                 "Arriver à",
                 "Partir de",
                 "Manquer",
                 "Attendre sans bouger"
               ],
-              "correctAnswers": [0],
-              "explanation": "到 (dào) = arriver, atteindre un lieu."
+              "question": "到 dans 我到了车站 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "走 dans 我们走上山 signifie ici :",
+              "correctAnswers": [0],
+              "explanation": "走 = marcher ; 上山 = monter la montagne.",
+              "id": "q3",
               "options": [
                 "Marcher / monter à pied",
                 "Conduire",
                 "Voler",
                 "Nager"
               ],
-              "correctAnswers": [0],
-              "explanation": "走 = marcher ; 上山 = monter la montagne."
+              "question": "走 dans 我们走上山 signifie ici :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 告诉 signifie :",
+              "correctAnswers": [0],
+              "explanation": "告诉 (gàosu) = informer, raconter à quelqu'un.",
+              "id": "q4",
               "options": [
                 "Dire à quelqu'un / informer",
                 "Demander poliment",
                 "Crier seul",
                 "Mentir"
               ],
-              "correctAnswers": [0],
-              "explanation": "告诉 (gàosu) = informer, raconter à quelqu'un."
+              "question": "Le mot 告诉 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 他对我笑, 对 introduit :",
+              "correctAnswers": [0],
+              "explanation": "对 + personne = envers, à l'égard de.",
+              "id": "q5",
               "options": [
                 "La cible / le destinataire",
                 "Le temps",
                 "La négation",
                 "Le passé"
               ],
-              "correctAnswers": [0],
-              "explanation": "对 + personne = envers, à l'égard de."
+              "question": "Dans 他对我笑, 对 introduit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "笑 signifie :",
+              "correctAnswers": [0],
+              "explanation": "笑 (xiào) = rire, sourire.",
+              "id": "q6",
               "options": ["Rire / sourire", "Pleurer", "Courir", "Dormir"],
-              "correctAnswers": [0],
-              "explanation": "笑 (xiào) = rire, sourire."
+              "question": "笑 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "哭 est l'opposé expressif de :",
+              "correctAnswers": [0],
+              "explanation": "哭 (kū) = pleurer.",
+              "id": "q7",
               "options": ["笑", "走", "吃", "写"],
-              "correctAnswers": [0],
-              "explanation": "哭 (kū) = pleurer."
+              "question": "哭 est l'opposé expressif de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 害怕 exprime :",
+              "correctAnswers": [0],
+              "explanation": "害怕 (hàipà) = avoir peur.",
+              "id": "q8",
               "options": [
                 "Avoir peur",
                 "Avoir faim",
                 "Être content",
                 "Être en retard"
               ],
-              "correctAnswers": [0],
-              "explanation": "害怕 (hàipà) = avoir peur."
+              "question": "Le mot 害怕 exprime :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "终于 marque dans un récit :",
+              "correctAnswers": [0],
+              "explanation": "终于 (zhōngyú) = enfin, à la fin (soulagement).",
+              "id": "q9",
               "options": [
                 "Enfin (après attente)",
                 "Toujours",
                 "Jamais",
                 "Peut-être"
               ],
-              "correctAnswers": [0],
-              "explanation": "终于 (zhōngyú) = enfin, à la fin (soulagement)."
+              "question": "终于 marque dans un récit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我们等了一个小时, 等 signifie :",
-              "options": ["Attendre", "Partir", "Courir", "Manger"],
               "correctAnswers": [0],
-              "explanation": "等 (děng) = attendre."
+              "explanation": "等 (děng) = attendre.",
+              "id": "q10",
+              "options": ["Attendre", "Partir", "Courir", "Manger"],
+              "question": "Dans 我们等了一个小时, 等 signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots servent à décrire une personnalité ?",
+              "correctAnswers": [0, 2],
+              "explanation": "友好 = amical, 害羞 = timide ; 公里 km, 千克 kg — mesures.",
+              "id": "q1",
               "options": [
                 "友好 (yǒuhǎo)",
                 "公里 (gōnglǐ)",
                 "害羞 (hàixiū)",
                 "千克 (qiānkè)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "友好 = amical, 害羞 = timide ; 公里 km, 千克 kg — mesures."
+              "question": "Quels mots servent à décrire une personnalité ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "友好 signifie :",
+              "correctAnswers": [0],
+              "explanation": "友好 (yǒuhǎo) = amical, cordial.",
+              "id": "q2",
               "options": [
                 "Amical / sympathique",
                 "Méchant",
                 "Fatigué",
                 "Occupé"
               ],
-              "correctAnswers": [0],
-              "explanation": "友好 (yǒuhǎo) = amical, cordial."
+              "question": "友好 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "害羞 décrit quelqu'un :",
+              "correctAnswers": [0],
+              "explanation": "害羞 (hàixiū) = timide, réservé.",
+              "id": "q3",
               "options": [
                 "Timide",
                 "Bavard",
                 "Colérique",
                 "Naïf seulement enfant"
               ],
-              "correctAnswers": [0],
-              "explanation": "害羞 (hàixiū) = timide, réservé."
+              "question": "害羞 décrit quelqu'un :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 认真 dans un portrait moral signifie :",
+              "correctAnswers": [0],
+              "explanation": "认真 = appliqué, sérieux dans le travail ou les relations.",
+              "id": "q4",
               "options": [
                 "Sérieux / consciencieux",
                 "Drôle",
                 "Paresseux",
                 "Triste"
               ],
-              "correctAnswers": [0],
-              "explanation": "认真 = appliqué, sérieux dans le travail ou les relations."
+              "question": "Le mot 认真 dans un portrait moral signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 他不但聪明，而且努力, 努力 signifie :",
+              "correctAnswers": [0],
+              "explanation": "努力 (nǔlì) = faire des efforts.",
+              "id": "q5",
               "options": [
                 "Travailler dur / être appliqué",
                 "Se reposer",
                 "Abandonner",
                 "Rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "努力 (nǔlì) = faire des efforts."
+              "question": "Dans 他不但聪明，而且努力, 努力 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 性格 désigne :",
+              "correctAnswers": [0],
+              "explanation": "性格 (xìnggé) = caractère, tempérament.",
+              "id": "q6",
               "options": [
                 "Le caractère / la personnalité",
                 "La taille",
                 "L'âge",
                 "Le métier"
               ],
-              "correctAnswers": [0],
-              "explanation": "性格 (xìnggé) = caractère, tempérament."
+              "question": "Le mot 性格 désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour décrire « parler beaucoup », on dit souvent :",
+              "correctAnswers": [0],
+              "explanation": "话多 (huà duō) = bavard ; 话少 = peu loquace.",
+              "id": "q7",
               "options": ["话多", "话少", "不说话", "听多"],
-              "correctAnswers": [0],
-              "explanation": "话多 (huà duō) = bavard ; 话少 = peu loquace."
+              "question": "Pour décrire « parler beaucoup », on dit souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 印象 dans 我对他印象很好 signifie :",
+              "correctAnswers": [0],
+              "explanation": "印象 (yìnxiàng) = impression (sur quelqu'un).",
+              "id": "q8",
               "options": ["Impression", "Photo", "Contrat", "Carte"],
-              "correctAnswers": [0],
-              "explanation": "印象 (yìnxiàng) = impression (sur quelqu'un)."
+              "question": "Le mot 印象 dans 我对他印象很好 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "熟悉 signifie :",
+              "correctAnswers": [0],
+              "explanation": "熟悉 (shúxī) = bien connaître, être habitué à.",
+              "id": "q9",
               "options": [
                 "Connaître bien / être familiarisé",
                 "Ignorer totalement",
                 "Détester",
                 "Rencontrer une fois"
               ],
-              "correctAnswers": [0],
-              "explanation": "熟悉 (shúxī) = bien connaître, être habitué à."
+              "question": "熟悉 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "陌生 est proche de :",
+              "correctAnswers": [0],
+              "explanation": "陌生 (mòshēng) = inconnu, qu'on ne connaît pas.",
+              "id": "q10",
               "options": [
                 "Inconnu / étranger (non familiarisé)",
                 "Ami proche",
                 "Parent",
                 "Voisin"
               ],
-              "correctAnswers": [0],
-              "explanation": "陌生 (mòshēng) = inconnu, qu'on ne connaît pas."
+              "question": "陌生 est proche de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles formes avec 了 sont plausibles dans un récit au passé ?",
-              "options": ["我买了票。", "我买吗票。", "他到了。", "他到吗。"],
               "correctAnswers": [0, 2],
-              "explanation": "了 marque l'accomplissement (acheter, arriver) ; 吗 ne convient pas ainsi."
+              "explanation": "了 marque l'accomplissement (acheter, arriver) ; 吗 ne convient pas ainsi.",
+              "id": "q1",
+              "options": ["我买了票。", "我买吗票。", "他到了。", "他到吗。"],
+              "question": "Quelles formes avec 了 sont plausibles dans un récit au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "买 signifie :",
-              "options": ["Acheter", "Vendre", "Prêter", "Jeter"],
               "correctAnswers": [0],
-              "explanation": "买 (mǎi) = acheter ; 卖 = vendre."
+              "explanation": "买 (mǎi) = acheter ; 卖 = vendre.",
+              "id": "q2",
+              "options": ["Acheter", "Vendre", "Prêter", "Jeter"],
+              "question": "买 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "票 peut désigner :",
+              "correctAnswers": [0],
+              "explanation": "票 (piào) = ticket, billet.",
+              "id": "q3",
               "options": [
                 "Un billet (transport, spectacle…)",
                 "Une table",
                 "Un arbre",
                 "Une montre"
               ],
-              "correctAnswers": [0],
-              "explanation": "票 (piào) = ticket, billet."
+              "question": "票 peut désigner :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 排队 signifie :",
+              "correctAnswers": [0],
+              "explanation": "排队 (páiduì) = faire la file, attendre son tour.",
+              "id": "q4",
               "options": [
                 "Faire la queue",
                 "Courir",
                 "Monter en voiture",
                 "Dormir"
               ],
-              "correctAnswers": [0],
-              "explanation": "排队 (páiduì) = faire la file, attendre son tour."
+              "question": "Le mot 排队 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 电影开始了, 开始 signifie :",
+              "correctAnswers": [0],
+              "explanation": "开始 (kāishǐ) = commencer.",
+              "id": "q5",
               "options": ["Commencer", "Finir", "Annuler", "Répéter"],
-              "correctAnswers": [0],
-              "explanation": "开始 (kāishǐ) = commencer."
+              "question": "Dans 电影开始了, 开始 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "结束 est l'opposé narratif de :",
+              "correctAnswers": [0],
+              "explanation": "结束 (jiéshù) = terminer, finir.",
+              "id": "q6",
               "options": ["开始", "看", "听", "来"],
-              "correctAnswers": [0],
-              "explanation": "结束 (jiéshù) = terminer, finir."
+              "question": "结束 est l'opposé narratif de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 后来 dans un récit signifie :",
+              "correctAnswers": [0],
+              "explanation": "后来 (hòulái) = par la suite, ensuite (passé).",
+              "id": "q7",
               "options": [
                 "Plus tard (dans la suite)",
                 "Avant tout",
                 "Maintenant seulement",
                 "Jamais après"
               ],
-              "correctAnswers": [0],
-              "explanation": "后来 (hòulái) = par la suite, ensuite (passé)."
+              "question": "Le mot 后来 dans un récit signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "以前 signifie :",
+              "correctAnswers": [0],
+              "explanation": "以前 (yǐqián) = avant, dans le passé.",
+              "id": "q8",
               "options": ["Avant / autrefois", "Après", "Maintenant", "Demain"],
-              "correctAnswers": [0],
-              "explanation": "以前 (yǐqián) = avant, dans le passé."
+              "question": "以前 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "以后 signifie :",
+              "correctAnswers": [0],
+              "explanation": "以后 (yǐhòu) = après, plus tard.",
+              "id": "q9",
               "options": ["Après / dans le futur", "Hier", "Pendant", "Depuis"],
-              "correctAnswers": [0],
-              "explanation": "以后 (yǐhòu) = après, plus tard."
+              "question": "以后 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我们聊了很多, 很多 modifie :",
+              "correctAnswers": [0],
+              "explanation": "很多 = beaucoup ; 聊 = discuter.",
+              "id": "q10",
               "options": [
                 "La quantité (beaucoup)",
                 "La négation",
                 "Le lieu",
                 "La personne sujette"
               ],
-              "correctAnswers": [0],
-              "explanation": "很多 = beaucoup ; 聊 = discuter."
+              "question": "Dans 我们聊了很多, 很多 modifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels adverbes modifient un verbe pour nuancer un récit ?",
+              "correctAnswers": [0, 2],
+              "explanation": "慢慢 = lentement, 赶快 = vite ; 吗 question, 的 seul n'adverbialise pas le verbe.",
+              "id": "q1",
               "options": [
                 "慢慢 (mànmàn)",
                 "吗 (ma)",
                 "赶快 (gǎnkuài)",
                 "的 (de) seul"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "慢慢 = lentement, 赶快 = vite ; 吗 question, 的 seul n'adverbialise pas le verbe."
+              "question": "Quels adverbes modifient un verbe pour nuancer un récit ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "慢慢 signifie :",
-              "options": ["Lentement", "Violemment", "Souvent", "Rarement"],
               "correctAnswers": [0],
-              "explanation": "慢慢 (mànmàn) = doucement, lentement."
+              "explanation": "慢慢 (mànmàn) = doucement, lentement.",
+              "id": "q2",
+              "options": ["Lentement", "Violemment", "Souvent", "Rarement"],
+              "question": "慢慢 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "赶快 signifie :",
+              "correctAnswers": [0],
+              "explanation": "赶快 (gǎnkuài) = se presser, vite.",
+              "id": "q3",
               "options": [
                 "Vite / se dépêcher",
                 "Doucement",
                 "Plus tard",
                 "Jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "赶快 (gǎnkuài) = se presser, vite."
+              "question": "赶快 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 差点儿 indique :",
+              "correctAnswers": [0],
+              "explanation": "差点儿 = manquer de, presque (souvent avec issue évitée ou ratée).",
+              "id": "q4",
               "options": [
                 "Presque (éviter ou manquer)",
                 "Exactement",
                 "Toujours",
                 "Déjà fini"
               ],
-              "correctAnswers": [0],
-              "explanation": "差点儿 = manquer de, presque (souvent avec issue évitée ou ratée)."
+              "question": "Le mot 差点儿 indique :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 我差点儿忘了, le sens est :",
+              "correctAnswers": [0],
+              "explanation": "差点儿 + V = faillir faire… (oubli presque commis).",
+              "id": "q5",
               "options": [
                 "J'ai failli oublier.",
                 "J'ai bien oublié volontairement.",
                 "Je me souviens parfaitement.",
                 "Je n'ai jamais su."
               ],
-              "correctAnswers": [0],
-              "explanation": "差点儿 + V = faillir faire… (oubli presque commis)."
+              "question": "Dans 我差点儿忘了, le sens est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 原来 peut marquer dans un récit :",
+              "correctAnswers": [0],
+              "explanation": "原来 = ah bon, en réalité (prise de conscience).",
+              "id": "q6",
               "options": [
                 "Découverte (ah, en fait…)",
                 "Futur",
                 "Interdiction",
                 "Pluriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "原来 = ah bon, en réalité (prise de conscience)."
+              "question": "Le mot 原来 peut marquer dans un récit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "其实 signifie :",
+              "correctAnswers": [0],
+              "explanation": "其实 (qíshí) = en vérité, en fait.",
+              "id": "q7",
               "options": [
                 "En fait / en réalité",
                 "Peut-être",
                 "Demain",
                 "Souvent"
               ],
-              "correctAnswers": [0],
-              "explanation": "其实 (qíshí) = en vérité, en fait."
+              "question": "其实 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 办法 signifie :",
+              "correctAnswers": [0],
+              "explanation": "办法 (bànfǎ) = moyen, solution.",
+              "id": "q8",
               "options": [
                 "Moyen / solution",
                 "Problème seul",
                 "Couleur",
                 "Animal"
               ],
-              "correctAnswers": [0],
-              "explanation": "办法 (bànfǎ) = moyen, solution."
+              "question": "Le mot 办法 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "解决 + 问题 signifie :",
+              "correctAnswers": [0],
+              "explanation": "解决 (jiějué) = résoudre.",
+              "id": "q9",
               "options": [
                 "Résoudre un problème",
                 "Créer un problème",
                 "Ignorer",
                 "Oublier"
               ],
-              "correctAnswers": [0],
-              "explanation": "解决 (jiějué) = résoudre."
+              "question": "解决 + 问题 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 他一边走一边听音乐, 一边…一边… exprime :",
+              "correctAnswers": [0],
+              "explanation": "一边…一边… = en même temps (marcher et écouter).",
+              "id": "q10",
               "options": [
                 "Deux actions simultanées",
                 "Deux actions impossibles",
                 "Cause et effet",
                 "Passé lointain"
               ],
-              "correctAnswers": [0],
-              "explanation": "一边…一边… = en même temps (marcher et écouter)."
+              "question": "Dans 他一边走一边听音乐, 一边…一边… exprime :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots décrivent des sensations ou états dans un récit ?",
+              "correctAnswers": [0, 2],
+              "explanation": "饿 = avoir faim, 渴 = avoir soif ; 公里 km, 星期 jour de la semaine.",
+              "id": "q1",
               "options": [
                 "饿 (è)",
                 "公里 (gōnglǐ)",
                 "渴 (kě)",
                 "星期 (xīngqī)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "饿 = avoir faim, 渴 = avoir soif ; 公里 km, 星期 jour de la semaine."
+              "question": "Quels mots décrivent des sensations ou états dans un récit ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "饿 signifie :",
+              "correctAnswers": [0],
+              "explanation": "饿 (è) = affamé, avoir faim.",
+              "id": "q2",
               "options": [
                 "Avoir faim",
                 "Avoir sommeil",
                 "Avoir froid",
                 "Avoir peur"
               ],
-              "correctAnswers": [0],
-              "explanation": "饿 (è) = affamé, avoir faim."
+              "question": "饿 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "渴 signifie :",
+              "correctAnswers": [0],
+              "explanation": "渴 (kě) = avoir soif.",
+              "id": "q3",
               "options": [
                 "Avoir soif",
                 "Avoir chaud",
                 "Être malade",
                 "Être content"
               ],
-              "correctAnswers": [0],
-              "explanation": "渴 (kě) = avoir soif."
+              "question": "渴 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 疼 / 痛 décrit souvent :",
+              "correctAnswers": [0],
+              "explanation": "疼/痛 (téng/tòng) = douleur, mal.",
+              "id": "q4",
               "options": ["Une douleur", "Une joie", "Une couleur", "Un son"],
-              "correctAnswers": [0],
-              "explanation": "疼/痛 (téng/tòng) = douleur, mal."
+              "question": "Le mot 疼 / 痛 décrit souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "舒服 signifie :",
+              "correctAnswers": [0],
+              "explanation": "舒服 (shūfu) = confortable, agréable.",
+              "id": "q5",
               "options": [
                 "Confortable / se sentir bien",
                 "Mal à l'aise",
                 "En colère",
                 "Pressé"
               ],
-              "correctAnswers": [0],
-              "explanation": "舒服 (shūfu) = confortable, agréable."
+              "question": "舒服 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 他看起来很高兴, 看起来 signifie :",
+              "correctAnswers": [0],
+              "explanation": "看起来 = avoir l'air, paraître.",
+              "id": "q6",
               "options": [
                 "Avoir l'air de / sembler",
                 "Voir clairement la vérité",
                 "Entendre",
                 "Sentir"
               ],
-              "correctAnswers": [0],
-              "explanation": "看起来 = avoir l'air, paraître."
+              "question": "Dans 他看起来很高兴, 看起来 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 紧张 dans un récit d'examen signifie :",
+              "correctAnswers": [0],
+              "explanation": "紧张 (jǐnzhāng) = nerveux, sous pression.",
+              "id": "q7",
               "options": ["Stressé / tendu", "Détendu", "Ennuyé", "Affamé"],
-              "correctAnswers": [0],
-              "explanation": "紧张 (jǐnzhāng) = nerveux, sous pression."
+              "question": "Le mot 紧张 dans un récit d'examen signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "放松 signifie :",
+              "correctAnswers": [0],
+              "explanation": "放松 (fàngsōng) = se relaxer.",
+              "id": "q8",
               "options": [
                 "Se détendre",
                 "S'inquiéter",
                 "Courir",
                 "Parler fort"
               ],
-              "correctAnswers": [0],
-              "explanation": "放松 (fàngsōng) = se relaxer."
+              "question": "放松 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 满意 exprime :",
+              "correctAnswers": [0],
+              "explanation": "满意 (mǎnyì) = satisfait.",
+              "id": "q9",
               "options": ["Satisfaction", "Regret", "Colère", "Peur"],
-              "correctAnswers": [0],
-              "explanation": "满意 (mǎnyì) = satisfait."
+              "question": "Le mot 满意 exprime :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "失望 est proche de :",
-              "options": ["Déception", "Surprise positive", "Joie", "Calme"],
               "correctAnswers": [0],
-              "explanation": "失望 (shīwàng) = déçu, déception."
+              "explanation": "失望 (shīwàng) = déçu, déception.",
+              "id": "q10",
+              "options": ["Déception", "Surprise positive", "Joie", "Calme"],
+              "question": "失望 est proche de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles stratégies conviennent pour un oral « décrire et raconter » en terminale ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Un récit mobilise repères temporels, connecteurs et aspect ; une liste isolée ou l'absence de description sont inadéquates.",
+              "id": "q1",
               "options": [
                 "Enchaîner temps repères + connecteurs",
                 "Lister des caractères sans phrase",
                 "Utiliser 了 / 过 à bon escient",
                 "Refuser toute description"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Un récit mobilise repères temporels, connecteurs et aspect ; une liste isolée ou l'absence de description sont inadéquates."
+              "question": "Quelles stratégies conviennent pour un oral « décrire et raconter » en terminale ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "总结 dans un compte rendu signifie :",
+              "correctAnswers": [0],
+              "explanation": "总结 (zǒngjié) = résumer, faire la synthèse.",
+              "id": "q2",
               "options": [
                 "Résumer / conclure",
                 "Commencer",
                 "Interrompre",
                 "Crier"
               ],
-              "correctAnswers": [0],
-              "explanation": "总结 (zǒngjié) = résumer, faire la synthèse."
+              "question": "总结 dans un compte rendu signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 经历 comme nom signifie :",
+              "correctAnswers": [0],
+              "explanation": "经历 (jīnglì) = expérience (vécue).",
+              "id": "q3",
               "options": [
                 "Expérience vécue",
                 "Théorie",
                 "Règle grammaticale",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "经历 (jīnglì) = expérience (vécue)."
+              "question": "Le mot 经历 comme nom signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans 这件事让我很难忘, 难忘 signifie :",
+              "correctAnswers": [0],
+              "explanation": "难忘 (nánwàng) = difficile à oublier, mémorable.",
+              "id": "q4",
               "options": ["Inoubliable", "Oubliable", "Ennuyeux", "Courant"],
-              "correctAnswers": [0],
-              "explanation": "难忘 (nánwàng) = difficile à oublier, mémorable."
+              "question": "Dans 这件事让我很难忘, 难忘 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "让 dans 让 + personne + V exprime souvent :",
+              "correctAnswers": [0],
+              "explanation": "让 = laisser, faire (causatif) : « cela m'a rendu… » / « faire faire ».",
+              "id": "q5",
               "options": [
                 "Faire / laisser quelqu'un faire",
                 "Interdire",
                 "Nier",
                 "Comparer"
               ],
-              "correctAnswers": [0],
-              "explanation": "让 = laisser, faire (causatif) : « cela m'a rendu… » / « faire faire »."
+              "question": "让 dans 让 + personne + V exprime souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot 细节 dans une description signifie :",
+              "correctAnswers": [0],
+              "explanation": "细节 (xìjié) = détail concret enrichissant le récit.",
+              "id": "q6",
               "options": ["Détail", "Titre", "Chapitre", "Index"],
-              "correctAnswers": [0],
-              "explanation": "细节 (xìjié) = détail concret enrichissant le récit."
+              "question": "Le mot 细节 dans une description signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "具体 signifie :",
+              "correctAnswers": [0],
+              "explanation": "具体 (jùtǐ) = concret, spécifique.",
+              "id": "q7",
               "options": [
                 "Concret / précis",
                 "Abstrait",
                 "Vague",
                 "Silencieux"
               ],
-              "correctAnswers": [0],
-              "explanation": "具体 (jùtǐ) = concret, spécifique."
+              "question": "具体 signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "简单 dans 他的叙述很简单 signifie ici :",
+              "correctAnswers": [0],
+              "explanation": "简单 = simple, sans complication.",
+              "id": "q8",
               "options": ["Simple / clair", "Complexe", "Faux", "Long"],
-              "correctAnswers": [0],
-              "explanation": "简单 = simple, sans complication."
+              "question": "简单 dans 他的叙述很简单 signifie ici :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le connecteur 于是 marque :",
+              "correctAnswers": [0],
+              "explanation": "于是 (yúshì) = alors, par conséquent (suite logique).",
+              "id": "q9",
               "options": [
                 "Conséquence narrative (du coup)",
                 "Condition si",
                 "Question",
                 "Salutation"
               ],
-              "correctAnswers": [0],
-              "explanation": "于是 (yúshì) = alors, par conséquent (suite logique)."
+              "question": "Le connecteur 于是 marque :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pour clore un récit personnel au lycée, une formule appropriée est :",
+              "correctAnswers": [0],
+              "explanation": "这就是… = voilà / c'est cela (conclusion) ; les autres formes sont incorrectes.",
+              "id": "q10",
               "options": [
                 "这就是那次经历。",
                 "吗经历？",
                 "的结束不",
                 "学校吗去"
               ],
-              "correctAnswers": [0],
-              "explanation": "这就是… = voilà / c'est cela (conclusion) ; les autres formes sont incorrectes."
+              "question": "Pour clore un récit personnel au lycée, une formule appropriée est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Décrire et raconter"
     }
-  ]
+  ],
+  "year": "terminale"
 }

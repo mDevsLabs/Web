@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    // Template de plugin expérimental (runtime JSX custom `__rune_jsx`) :
+    // `strict: false` conservé pour éviter de casser les plugins JS/TS externes
+    // générés depuis ce gabarit tant que l'API GUI expérimentale évolue.
+    "target": "ES2022",
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "jsx": "react",
+    "jsxFactory": "__rune_jsx",
+    "jsxFragmentFactory": "__rune_frag",
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": false,
+    "lib": ["ES2022"],
+    "types": [],
+    "paths": {
+      "@mdevs/mai-plugin": ["./types/plugin.d.ts"],
+      "@mdevs/mai-ui": ["./types/ui.d.ts"],
+      "@rune/ui": ["./types/ui.d.ts"]
+    }
+  },
+  "files": ["./mai.d.ts"],
+  "include": ["${configDir}/**/*.js", "${configDir}/**/*.jsx", "${configDir}/**/*.ts", "${configDir}/**/*.tsx"]
+}

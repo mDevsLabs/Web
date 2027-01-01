@@ -1,2413 +1,2454 @@
 {
+  "flashcards": [
+    {
+      "answer": "Я думаю (ya dumayu) / Я люблю (ya lyublyu)",
+      "hint": "Я думаю et Я люблю ouvrent une opinion ou un goût personnel.",
+      "id": "5e-russe-07-fc-1",
+      "question": "Quelles formules expriment un avis ou un sentiment en russe ?"
+    },
+    {
+      "answer": "Ya dumayu, eto skuchno / Ya dumayu, eto veselo",
+      "hint": "Seul ya dumayu introduit une pensée.",
+      "id": "5e-russe-07-fc-2",
+      "question": "Quelles phrases utilisent « je pense » ?"
+    },
+    {
+      "answer": "Ya lyublyu knigi / Ya lyublyu kino",
+      "hint": "Ya lyublyu marque le goût.",
+      "id": "5e-russe-07-fc-3",
+      "question": "Quelles phrases disent « j'aime » ?"
+    },
+    {
+      "answer": "Ya boyus temnoty / Ya boyus ekzamenov",
+      "hint": "Ya boyus + génitif est le modèle.",
+      "id": "5e-russe-07-fc-4",
+      "question": "Quelles phrases disent « j'ai peur » ?"
+    }
+  ],
   "id": "5e-russe-07",
-  "year": "5e",
-  "subject": "russe",
-  "title": "Opinions et sentiments en russe",
   "order": 7,
+  "subject": "russe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Donner son avis » et « Nuancer »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Donner son avis",
+      "Unité 2 — Nuancer",
+      "Я думаю et Я люблю ouvrent une opinion ou un goût personnel.",
+      "Seul ya dumayu introduit une pensée.",
+      "Ya lyublyu marque le goût."
+    ],
+    "summary": "Synthèse de Russe (5e) sur « Opinions et sentiments en russe » : Donner son avis et Nuancer.",
+    "title": "Opinions et sentiments en russe"
+  },
+  "title": "Opinions et sentiments en russe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Donner son avis",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formules expriment un avis ou un sentiment en russe ?",
+              "correctAnswers": [0, 1],
               "explanation": "Я думаю et Я люблю ouvrent une opinion ou un goût personnel.",
+              "id": "q1",
               "options": [
                 "Я думаю (ya dumayu)",
                 "Я люблю (ya lyublyu)",
                 "До свидания (do svidaniya)",
                 "Спасибо (spasibo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formules expriment un avis ou un sentiment en russe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « Я думаю (ya dumayu) » ?",
+              "correctAnswers": [0],
               "explanation": "Dumayu correspond à « je pense ».",
+              "id": "q2",
               "options": ["Je pense", "J'ai peur", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Que signifie « Я думаю (ya dumayu) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Que signifie « Я люблю (ya lyublyu) » ?",
+              "correctAnswers": [0],
               "explanation": "Lyublyu exprime l'affection ou le goût.",
+              "id": "q3",
               "options": ["J'aime", "Je pense", "J'ai peur", "Bonjour"],
-              "correctAnswers": [0]
+              "question": "Que signifie « Я люблю (ya lyublyu) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Que signifie « Я боюсь (ya boyus) » ?",
+              "correctAnswers": [0],
               "explanation": "Boyus indique une crainte.",
+              "id": "q4",
               "options": ["J'ai peur", "J'aime", "Je pense", "Merci"],
-              "correctAnswers": [0]
+              "question": "Que signifie « Я боюсь (ya boyus) » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Comment dire « je pense » en russe ?",
+              "correctAnswers": [0],
               "explanation": "Ya dumayu est la formule de base.",
+              "id": "q5",
               "options": ["Ya dumayu", "Ya lyublyu", "Ya boyus", "Mozhet byt"],
-              "correctAnswers": [0]
+              "question": "Comment dire « je pense » en russe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Dans « Ya dumayu, eto khorosho », ya dumayu sert à…",
+              "correctAnswers": [0],
               "explanation": "On annonce un jugement.",
+              "id": "q6",
               "options": ["Donner son avis", "Saluer", "Hésiter", "Opposer"],
-              "correctAnswers": [0]
+              "question": "Dans « Ya dumayu, eto khorosho », ya dumayu sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Ya lyublyu muzyku » parle de…",
+              "correctAnswers": [0],
               "explanation": "Lyublyu + nom = ce qu'on aime.",
+              "id": "q7",
               "options": ["Un goût", "Une peur", "Un doute", "Un mais"],
-              "correctAnswers": [0]
+              "question": "« Ya lyublyu muzyku » parle de…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ya boyus sobak » exprime…",
+              "correctAnswers": [0],
               "explanation": "Boyus décrit ce qui fait peur.",
+              "id": "q8",
               "options": ["Une crainte", "Un avis", "Un amour", "Un salut"],
-              "correctAnswers": [0]
+              "question": "« Ya boyus sobak » exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle phrase donne un avis ?",
+              "correctAnswers": [0],
               "explanation": "Dumayu introduit un jugement.",
+              "id": "q9",
               "options": [
                 "Ya dumayu, eto interesno",
                 "Spasibo, papa",
                 "Do svidaniya",
                 "Privet, mama"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase donne un avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour « j'aime le sport » :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu convient pour un hobby.",
+              "id": "q10",
               "options": [
                 "Ya lyublyu sport",
                 "Ya boyus sport",
                 "Ya dumayu sport",
                 "No sport"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « j'aime le sport » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent « je pense » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Seul ya dumayu introduit une pensée.",
+              "id": "q1",
               "options": [
                 "Ya dumayu, eto skuchno",
                 "Ya dumayu, eto veselo",
                 "Ya lyublyu eto",
                 "Spasibo"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases utilisent « je pense » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ya dumayu, eto interesno » = …",
+              "correctAnswers": [0],
               "explanation": "Interesno = intéressant.",
+              "id": "q2",
               "options": [
                 "Je pense que c'est intéressant",
                 "J'aime les chiens",
                 "J'ai peur",
                 "Peut-être"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya dumayu, eto interesno » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Après ya dumayu, on ajoute…",
+              "correctAnswers": [0],
               "explanation": "On précise l'idée jugée.",
+              "id": "q3",
               "options": [
                 "Un jugement",
                 "Un au revoir",
                 "Un prénom seul",
                 "Un nombre"
               ],
-              "correctAnswers": [0]
+              "question": "Après ya dumayu, on ajoute…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ya dumayu, eto trudno » : trudno = …",
+              "correctAnswers": [0],
               "explanation": "Trudno signifie difficile.",
+              "id": "q4",
               "options": ["Difficile", "Facile", "Bon", "Petit"],
-              "correctAnswers": [0]
+              "question": "« Ya dumayu, eto trudno » : trudno = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le mot « penser » à la 1re personne :",
+              "correctAnswers": [0],
               "explanation": "Dumayu vient de dumat.",
+              "id": "q5",
               "options": ["Dumayu", "Lyublyu", "Boyus", "No"],
-              "correctAnswers": [0]
+              "question": "Le mot « penser » à la 1re personne :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« À mon avis, c'est bien » :",
+              "correctAnswers": [0],
               "explanation": "Khorosho = bien.",
+              "id": "q6",
               "options": [
                 "Ya dumayu, eto khorosho",
                 "Ya boyus khorosho",
                 "Mozhet byt, net",
                 "No, poka"
               ],
-              "correctAnswers": [0]
+              "question": "« À mon avis, c'est bien » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ya dumayu sert à…",
+              "correctAnswers": [0],
               "explanation": "C'est une opinion personnelle.",
+              "id": "q7",
               "options": [
                 "Partager ce qu'on croit",
                 "Compter",
                 "Saluer",
                 "Avoir peur"
               ],
-              "correctAnswers": [0]
+              "question": "Ya dumayu sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Skuchno dans ya dumayu, eto skuchno = …",
+              "correctAnswers": [0],
               "explanation": "Skuchno = ennuyeux.",
+              "id": "q8",
               "options": ["Ennuyeux", "Délicieux", "Rapide", "Loin"],
-              "correctAnswers": [0]
+              "question": "Skuchno dans ya dumayu, eto skuchno = …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle phrase n'est PAS une pensée ?",
+              "correctAnswers": [0],
               "explanation": "Boyus exprime la peur.",
+              "id": "q9",
               "options": [
                 "Ya boyus vysoty",
                 "Ya dumayu, eto legko",
                 "Ya dumayu, da",
                 "Ya dumayu, net"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase n'est PAS une pensée ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En classe, pour donner son avis :",
+              "correctAnswers": [0],
               "explanation": "Ya dumayu ouvre la prise de parole.",
+              "id": "q10",
               "options": [
                 "Ya dumayu, eto pravilno",
                 "Ya boyus uroka",
                 "Mozhet byt chay",
                 "No, zdravstvuyte"
               ],
-              "correctAnswers": [0]
+              "question": "En classe, pour donner son avis :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent « j'aime » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ya lyublyu marque le goût.",
+              "id": "q1",
               "options": [
                 "Ya lyublyu knigi",
                 "Ya lyublyu kino",
                 "Ya boyus knigi",
                 "Do svidaniya"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases disent « j'aime » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ya lyublyu morozhenoye » = …",
+              "correctAnswers": [0],
               "explanation": "Morozhenoye = glace.",
+              "id": "q2",
               "options": [
                 "J'aime la glace",
                 "Je pense à la glace",
                 "J'ai peur",
                 "Peut-être"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya lyublyu morozhenoye » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Lyublyu vient du verbe…",
+              "correctAnswers": [0],
               "explanation": "Lyubit = aimer.",
+              "id": "q3",
               "options": ["Aimer", "Penser", "Craindre", "Douter"],
-              "correctAnswers": [0]
+              "question": "Lyublyu vient du verbe…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« J'aime la musique » :",
+              "correctAnswers": [0],
               "explanation": "Muzyku est l'accusatif.",
+              "id": "q4",
               "options": [
                 "Ya lyublyu muzyku",
                 "Ya dumayu muzyku",
                 "Ya boyus muzyku",
                 "No muzyka"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime la musique » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ya lyublyu igry » : igry = …",
+              "correctAnswers": [0],
               "explanation": "Igry = jeux.",
+              "id": "q5",
               "options": ["Des jeux", "Des examens", "Des nuits", "Des mais"],
-              "correctAnswers": [0]
+              "question": "« Ya lyublyu igry » : igry = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase de goût :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu + nom fonctionne en 5e.",
+              "id": "q6",
               "options": [
                 "Ya lyublyu zhivotnykh",
                 "Ya boyus zhivotnykh",
                 "Ya dumayu, net",
                 "Spasibo"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase de goût :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Zhivotnykh = …",
+              "correctAnswers": [0],
               "explanation": "Animaux au génitif pluriel.",
+              "id": "q7",
               "options": [
                 "Les animaux",
                 "Les professeurs",
                 "Les villes",
                 "Les nombres"
               ],
-              "correctAnswers": [0]
+              "question": "Zhivotnykh = …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour un hobby :",
+              "correctAnswers": [0],
               "explanation": "Risovat = dessiner.",
+              "id": "q8",
               "options": [
                 "Ya lyublyu risovat",
                 "Ya boyus risovat",
                 "Ya dumayu risovat",
                 "Mozhet risovat"
               ],
-              "correctAnswers": [0]
+              "question": "Pour un hobby :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Letom dans ya lyublyu letom kupatsya = …",
+              "correctAnswers": [0],
               "explanation": "Letom = en été.",
+              "id": "q9",
               "options": ["En été", "En hiver", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Letom dans ya lyublyu letom kupatsya = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Ya lyublyu ne remplace pas…",
+              "correctAnswers": [0],
               "explanation": "Boyus reste pour la peur.",
+              "id": "q10",
               "options": ["Ya boyus", "Privet", "Da", "Net"],
-              "correctAnswers": [0]
+              "question": "Ya lyublyu ne remplace pas…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent « j'ai peur » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ya boyus + génitif est le modèle.",
+              "id": "q1",
               "options": [
                 "Ya boyus temnoty",
                 "Ya boyus ekzamenov",
                 "Ya lyublyu temnotu",
                 "Ya dumayu, da"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases disent « j'ai peur » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ya boyus » = …",
+              "correctAnswers": [0],
               "explanation": "Boyus = j'ai peur.",
+              "id": "q2",
               "options": ["J'ai peur", "Je pense", "J'aime", "Mais"],
-              "correctAnswers": [0]
+              "question": "« Ya boyus » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Temnoty = …",
+              "correctAnswers": [0],
               "explanation": "Obscurité au génitif.",
+              "id": "q3",
               "options": [
                 "De l'obscurité",
                 "De la lumière",
                 "Du thé",
                 "De la musique"
               ],
-              "correctAnswers": [0]
+              "question": "Temnoty = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ekzamenov = …",
+              "correctAnswers": [0],
               "explanation": "Examens au génitif pluriel.",
+              "id": "q4",
               "options": [
                 "Des examens",
                 "Des bonbons",
                 "Des livres",
                 "Des saluts"
               ],
-              "correctAnswers": [0]
+              "question": "Ekzamenov = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Boyus s'oppose à…",
+              "correctAnswers": [0],
               "explanation": "Lyublyu exprime le plaisir.",
+              "id": "q5",
               "options": ["Ya lyublyu", "Spasibo", "Poka", "Zdravstvuyte"],
-              "correctAnswers": [0]
+              "question": "Boyus s'oppose à…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Vysoty = …",
+              "correctAnswers": [0],
               "explanation": "Hauteur au génitif.",
+              "id": "q6",
               "options": ["La hauteur", "La musique", "L'école", "Le maybe"],
-              "correctAnswers": [0]
+              "question": "Vysoty = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« J'ai peur des chiens » :",
+              "correctAnswers": [0],
               "explanation": "Sobak = chiens (gén.).",
+              "id": "q7",
               "options": [
                 "Ya boyus sobak",
                 "Ya lyublyu sobak",
                 "Ya dumayu sobak",
                 "No sobaki"
               ],
-              "correctAnswers": [0]
+              "question": "« J'ai peur des chiens » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase de crainte :",
+              "correctAnswers": [0],
               "explanation": "Groza = orage.",
+              "id": "q8",
               "options": [
                 "Ya boyus groza",
                 "Ya lyublyu groza",
                 "Ya dumayu, khorosho",
                 "Privet"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase de crainte :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Groza = …",
+              "correctAnswers": [0],
               "explanation": "Orage au génitif.",
+              "id": "q9",
               "options": ["L'orage", "Le dessin", "Le matin", "La ville"],
-              "correctAnswers": [0]
+              "question": "Groza = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Ya boyus sert à…",
+              "correctAnswers": [0],
               "explanation": "On nomme la source de peur.",
+              "id": "q10",
               "options": ["Parler d'une peur", "Aimer", "Penser", "Nuancer"],
-              "correctAnswers": [0]
+              "question": "Ya boyus sert à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels débuts sont des avis ou sentiments ?",
+              "correctAnswers": [0, 1],
               "explanation": "Dumayu et lyublyu ne sont pas des saluts.",
+              "id": "q1",
               "options": [
                 "Ya dumayu",
                 "Ya lyublyu",
                 "Spasibo (spasibo)",
                 "Do svidaniya (do svidaniya)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels débuts sont des avis ou sentiments ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le trio du chapitre (penser, aimer, craindre) :",
+              "correctAnswers": [0],
               "explanation": "Trois verbes à la 1re personne.",
+              "id": "q2",
               "options": [
                 "Dumayu, lyublyu, boyus",
                 "No, mozhet byt, spasibo",
                 "Kto, gde, kogda",
                 "Da, net, poka"
               ],
-              "correctAnswers": [0]
+              "question": "Le trio du chapitre (penser, aimer, craindre) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ya dumayu, eto khorosho » et « Ya lyublyu eto » :",
+              "correctAnswers": [0],
               "explanation": "L'un juge, l'autre aime.",
+              "id": "q3",
               "options": [
                 "Avis puis sentiment",
                 "Deux saluts",
                 "Deux peurs",
                 "Deux peut-être"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya dumayu, eto khorosho » et « Ya lyublyu eto » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "On n'utilise pas boyus pour…",
+              "correctAnswers": [0],
               "explanation": "Boyus n'exprime pas un goût.",
+              "id": "q4",
               "options": [
                 "Dire qu'on aime",
                 "Dire qu'on a peur",
                 "Nommer une crainte",
                 "Parler d'un orage"
               ],
-              "correctAnswers": [0]
+              "question": "On n'utilise pas boyus pour…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Eto dans ya dumayu, eto interesno = …",
+              "correctAnswers": [0],
               "explanation": "Eto = cela / ce.",
+              "id": "q5",
               "options": ["Cela", "Bonjour", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Eto dans ya dumayu, eto interesno = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quelle phrase mélange penser et peur ?",
+              "correctAnswers": [0],
               "explanation": "Deux verbes du chapitre dans une réponse.",
+              "id": "q6",
               "options": [
                 "Ya dumayu, no ya boyus",
                 "Ya lyublyu, ya lyublyu",
                 "Spasibo, do svidaniya",
                 "Mozhet byt, mozhet byt"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase mélange penser et peur ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour dire « j'aime et c'est bien » en deux phrases :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu puis dumayu restent simples.",
+              "id": "q7",
               "options": [
                 "Ya lyublyu. Ya dumayu, eto khorosho",
                 "Ya boyus. Spasibo",
                 "No. Poka",
                 "Mozhet byt. Privet"
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire « j'aime et c'est bien » en deux phrases :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas un sentiment du chapitre ?",
+              "correctAnswers": [0],
               "explanation": "Spasibo remercie.",
+              "id": "q8",
               "options": ["Spasibo", "Dumayu", "Lyublyu", "Boyus"],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas un sentiment du chapitre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pravilno = …",
+              "correctAnswers": [0],
               "explanation": "Correct, juste.",
+              "id": "q9",
               "options": ["Correct", "Ennuyeux", "Cher", "Lent"],
-              "correctAnswers": [0]
+              "question": "Pravilno = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase d'opinion :",
+              "correctAnswers": [0],
               "explanation": "Legko = facile.",
+              "id": "q10",
               "options": [
                 "Ya dumayu, eto legko",
                 "Ya boyus legko",
                 "Ya lyublyu legko",
                 "No legko"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase d'opinion :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses donnent un avis sur l'école ?",
+              "correctAnswers": [0, 1],
               "explanation": "Dumayu juge ; lyublyu aime un aspect.",
+              "id": "q1",
               "options": [
                 "Ya dumayu, urok interesnyy",
                 "Ya lyublyu shkolu",
                 "Ya boyus shkolu",
                 "Poka, papa"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses donnent un avis sur l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Urok interesnyy = …",
+              "correctAnswers": [0],
               "explanation": "Cours intéressant.",
+              "id": "q2",
               "options": [
                 "Le cours est intéressant",
                 "J'ai peur du cours",
                 "Peut-être cours",
                 "Mais cours"
               ],
-              "correctAnswers": [0]
+              "question": "Urok interesnyy = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ya lyublyu russkiy yazyk » = …",
+              "correctAnswers": [0],
               "explanation": "On aime la langue russe.",
+              "id": "q3",
               "options": [
                 "J'aime la langue russe",
                 "Je pense russe",
                 "J'ai peur du russe",
                 "Mais russe"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya lyublyu russkiy yazyk » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ya boyus otvetit » : otvetit = …",
+              "correctAnswers": [0],
               "explanation": "Répondre (infinitif).",
+              "id": "q4",
               "options": ["Répondre", "Chanter", "Courir", "Dormir"],
-              "correctAnswers": [0]
+              "question": "« Ya boyus otvetit » : otvetit = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avis sur un devoir facile :",
+              "correctAnswers": [0],
               "explanation": "Legko = facile.",
+              "id": "q5",
               "options": [
                 "Ya dumayu, domashneye zadaniye legkoye",
                 "Ya boyus domashneye zadaniye",
                 "Mozhet byt, spasibo",
                 "No, do svidaniya"
               ],
-              "correctAnswers": [0]
+              "question": "Avis sur un devoir facile :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Shkolu dans ya lyublyu shkolu = …",
+              "correctAnswers": [0],
               "explanation": "École à l'accusatif.",
+              "id": "q6",
               "options": ["L'école", "La peur", "Le maybe", "Le mais"],
-              "correctAnswers": [0]
+              "question": "Shkolu dans ya lyublyu shkolu = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Peur de parler en classe :",
+              "correctAnswers": [0],
               "explanation": "Boyus + infinitif possible en 5e.",
+              "id": "q7",
               "options": [
                 "Ya boyus govorit",
                 "Ya lyublyu govorit",
                 "Ya dumayu govorit",
                 "No govorit"
               ],
-              "correctAnswers": [0]
+              "question": "Peur de parler en classe :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Govorit = …",
+              "correctAnswers": [0],
               "explanation": "Parler.",
+              "id": "q8",
               "options": ["Parler", "Manger", "Lire", "Écrire"],
-              "correctAnswers": [0]
+              "question": "Govorit = …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Je pense que le prof est sympa » :",
+              "correctAnswers": [0],
               "explanation": "Uchitel = professeur.",
+              "id": "q9",
               "options": [
                 "Ya dumayu, uchitel khoroshiy",
                 "Ya boyus uchitel",
                 "Ya lyublyu, mozhet byt",
                 "Spasibo, uchitel"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense que le prof est sympa » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Khoroshiy = …",
+              "correctAnswers": [0],
               "explanation": "Bon, sympa.",
+              "id": "q10",
               "options": ["Bon / sympa", "Ennuyeux", "Noir", "Lent"],
-              "correctAnswers": [0]
+              "question": "Khoroshiy = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent de loisirs aimés ?",
+              "correctAnswers": [0, 1],
               "explanation": "Lyublyu + activité ou objet.",
+              "id": "q1",
               "options": [
                 "Ya lyublyu tantsevat",
                 "Ya lyublyu slushat muzyku",
                 "Ya boyus tantsevat",
                 "Zdravstvuyte"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases parlent de loisirs aimés ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Tantsevat = …",
+              "correctAnswers": [0],
               "explanation": "Danser.",
+              "id": "q2",
               "options": ["Danser", "Nager", "Dessiner", "Lire"],
-              "correctAnswers": [0]
+              "question": "Tantsevat = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Slushat muzyku = …",
+              "correctAnswers": [0],
               "explanation": "Écouter de la musique.",
+              "id": "q3",
               "options": [
                 "Écouter de la musique",
                 "Avoir peur de la musique",
                 "Peut-être musique",
                 "Mais musique"
               ],
-              "correctAnswers": [0]
+              "question": "Slushat muzyku = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ya dumayu, futbol zdorovo » : zdorovo = …",
+              "correctAnswers": [0],
               "explanation": "Super, génial (fam.).",
+              "id": "q4",
               "options": ["Super", "Peur", "Mais", "Peut-être"],
-              "correctAnswers": [0]
+              "question": "« Ya dumayu, futbol zdorovo » : zdorovo = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avis sur un film :",
+              "correctAnswers": [0],
               "explanation": "Kino = cinéma/film.",
+              "id": "q5",
               "options": [
                 "Ya dumayu, eto kino skuchno",
                 "Ya boyus kino",
                 "Ya lyublyu, no net",
                 "Spasibo, kino"
               ],
-              "correctAnswers": [0]
+              "question": "Avis sur un film :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ya lyublyu gulyat v parke » : gulyat = …",
+              "correctAnswers": [0],
               "explanation": "Se promener.",
+              "id": "q6",
               "options": ["Se promener", "Avoir peur", "Penser", "Nuancer"],
-              "correctAnswers": [0]
+              "question": "« Ya lyublyu gulyat v parke » : gulyat = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Peur des grandes foules :",
+              "correctAnswers": [0],
               "explanation": "Tolpa = foule.",
+              "id": "q7",
               "options": [
                 "Ya boyus bolshoy tolpe",
                 "Ya lyublyu tolpe",
                 "Ya dumayu tolpe",
                 "Mozhet byt tolpe"
               ],
-              "correctAnswers": [0]
+              "question": "Peur des grandes foules :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ya lyublyu chitat » = …",
+              "correctAnswers": [0],
               "explanation": "J'aime lire.",
+              "id": "q8",
               "options": [
                 "J'aime lire",
                 "Je pense lire",
                 "J'ai peur de lire",
                 "Peut-être lire"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya lyublyu chitat » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Chitat = …",
+              "correctAnswers": [0],
               "explanation": "Lire.",
+              "id": "q9",
               "options": ["Lire", "Cuisiner", "Jouer", "Dormir"],
-              "correctAnswers": [0]
+              "question": "Chitat = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sentiment positif sur la neige :",
+              "correctAnswers": [0],
               "explanation": "Sneg = neige.",
+              "id": "q10",
               "options": [
                 "Ya lyublyu sneg",
                 "Ya boyus sneg",
                 "Ya dumayu, no",
                 "Mozhet byt sneg"
               ],
-              "correctAnswers": [0]
+              "question": "Sentiment positif sur la neige :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases contiennent ya boyus (ya boyus) ?",
+              "correctAnswers": [0, 1],
               "explanation": "Les deux formules expriment une peur.",
+              "id": "q1",
               "options": [
                 "Ya boyus (ya boyus)",
                 "Ya boyus zmey (ya boyus zmey)",
                 "Ya lyublyu (ya lyublyu)",
                 "Spasibo (spasibo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases contiennent ya boyus (ya boyus) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Zmey = …",
+              "correctAnswers": [0],
               "explanation": "Serpent.",
+              "id": "q2",
               "options": ["Serpent", "Chat", "Livre", "Thé"],
-              "correctAnswers": [0]
+              "question": "Zmey = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quelle paire est penser + transcription ?",
+              "correctAnswers": [0],
               "explanation": "Dumayu = je pense.",
+              "id": "q3",
               "options": [
                 "Ya dumayu (ya dumayu)",
                 "No (no)",
                 "Mozhet byt (mozhet byt)",
                 "Spasibo (spasibo)"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle paire est penser + transcription ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« J'aime le thé » :",
+              "correctAnswers": [0],
               "explanation": "Chay = thé.",
+              "id": "q4",
               "options": [
                 "Ya lyublyu chay",
                 "Ya boyus chay",
                 "Ya dumayu chay",
                 "No chay"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime le thé » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Opinion négative :",
+              "correctAnswers": [0],
               "explanation": "Ploho = mal.",
+              "id": "q5",
               "options": [
                 "Ya dumayu, eto ploho",
                 "Ya lyublyu ploho",
                 "Ya boyus ploho",
                 "Mozhet ploho"
               ],
-              "correctAnswers": [0]
+              "question": "Opinion négative :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ploho = …",
+              "correctAnswers": [0],
               "explanation": "Mal, mauvais.",
+              "id": "q6",
               "options": ["Mal", "Bien", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Ploho = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Peur de la nuit :",
+              "correctAnswers": [0],
               "explanation": "Noch = nuit.",
+              "id": "q7",
               "options": [
                 "Ya boyus nochi",
                 "Ya lyublyu nochi",
                 "Ya dumayu nochi",
                 "No nochi"
               ],
-              "correctAnswers": [0]
+              "question": "Peur de la nuit :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nochi = …",
+              "correctAnswers": [0],
               "explanation": "Nuit au génitif.",
+              "id": "q8",
               "options": ["De la nuit", "Du matin", "Du sport", "Du maybe"],
-              "correctAnswers": [0]
+              "question": "Nochi = …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Je pense, oui » en russe :",
+              "correctAnswers": [0],
               "explanation": "Da = oui.",
+              "id": "q9",
               "options": [
                 "Ya dumayu, da",
                 "Ya boyus, da",
                 "Ya lyublyu, da",
                 "Mozhet, da"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense, oui » en russe :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Je pense, non » :",
+              "correctAnswers": [0],
               "explanation": "Net = non.",
+              "id": "q10",
               "options": [
                 "Ya dumayu, net",
                 "Ya lyublyu, net",
                 "Spasibo, net",
                 "Poka, net"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense, non » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles équivalences français/russe sont justes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Lyublyu aime ; boyus craint.",
+              "id": "q1",
               "options": [
                 "J'aime les chats = Ya lyublyu koshek",
                 "J'ai peur = Ya boyus",
                 "Je pense = Ya lyublyu",
                 "Merci = Ya boyus"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles équivalences français/russe sont justes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Koshek = …",
+              "correctAnswers": [0],
               "explanation": "Chats au génitif pluriel.",
+              "id": "q2",
               "options": ["Des chats", "Des chiens", "Des profs", "Des mais"],
-              "correctAnswers": [0]
+              "question": "Koshek = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduire « j'aime voyager » :",
+              "correctAnswers": [0],
               "explanation": "Puteshestvovat = voyager.",
+              "id": "q3",
               "options": [
                 "Ya lyublyu puteshestvovat",
                 "Ya boyus puteshestvovat",
                 "Ya dumayu puteshestvovat",
                 "No puteshestvovat"
               ],
-              "correctAnswers": [0]
+              "question": "Traduire « j'aime voyager » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Je pense que c'est amusant » :",
+              "correctAnswers": [0],
               "explanation": "Veselo = amusant.",
+              "id": "q4",
               "options": [
                 "Ya dumayu, eto veselo",
                 "Ya boyus veselo",
                 "Ya lyublyu, mozhet byt",
                 "Spasibo, veselo"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense que c'est amusant » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Veselo = …",
+              "correctAnswers": [0],
               "explanation": "Gai, amusant.",
+              "id": "q5",
               "options": ["Amusant", "Triste", "Peur", "Mais"],
-              "correctAnswers": [0]
+              "question": "Veselo = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Peur de l'eau profonde :",
+              "correctAnswers": [0],
               "explanation": "Glubokaya voda.",
+              "id": "q6",
               "options": [
                 "Ya boyus glubokoy vody",
                 "Ya lyublyu vody",
                 "Ya dumayu vody",
                 "Mozhet vody"
               ],
-              "correctAnswers": [0]
+              "question": "Peur de l'eau profonde :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« J'aime ma famille » :",
+              "correctAnswers": [0],
               "explanation": "Semya = famille.",
+              "id": "q7",
               "options": [
                 "Ya lyublyu svoyu semyu",
                 "Ya boyus semyu",
                 "Ya dumayu semyu",
                 "No semyu"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime ma famille » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Avis sur la pluie :",
+              "correctAnswers": [0],
               "explanation": "Dozhd = pluie.",
+              "id": "q8",
               "options": [
                 "Ya dumayu, dozhd ne ochen",
                 "Ya lyublyu dozhd ne ochen",
                 "Ya boyus dozhd ne ochen",
                 "Mozhet dozhd"
               ],
-              "correctAnswers": [0]
+              "question": "Avis sur la pluie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ne ochen = …",
+              "correctAnswers": [0],
               "explanation": "Pas très.",
+              "id": "q9",
               "options": ["Pas très", "Très", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Ne ochen = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase de crainte logique :",
+              "correctAnswers": [0],
               "explanation": "Infinitif après boyus.",
+              "id": "q10",
               "options": [
                 "Ya boyus poteryatsya",
                 "Ya lyublyu poteryatsya",
                 "Ya dumayu poteryatsya",
                 "No poteryatsya"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase de crainte logique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots-clés résument « Donner son avis » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Dumayu et lyublyu ouvrent pensée et goût.",
+              "id": "q1",
               "options": [
                 "Ya dumayu (ya dumayu)",
                 "Ya lyublyu (ya lyublyu)",
                 "Do svidaniya (do svidaniya)",
                 "Spasibo (spasibo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots-clés résument « Donner son avis » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Pour un avis, on choisit d'abord…",
+              "correctAnswers": [0],
               "explanation": "Dumayu avant les outils de nuance.",
+              "id": "q2",
               "options": ["Ya dumayu", "No", "Mozhet byt", "Poka"],
-              "correctAnswers": [0]
+              "question": "Pour un avis, on choisit d'abord…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Pour un goût :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu reste la clé.",
+              "id": "q3",
               "options": ["Ya lyublyu", "Ya boyus", "Spasibo", "Do svidaniya"],
-              "correctAnswers": [0]
+              "question": "Pour un goût :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour une peur :",
+              "correctAnswers": [0],
               "explanation": "Boyus + complément.",
+              "id": "q4",
               "options": ["Ya boyus", "Ya dumayu", "Ya lyublyu", "Privet"],
-              "correctAnswers": [0]
+              "question": "Pour une peur :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Bilan : « Je pense, c'est correct »",
+              "correctAnswers": [0],
               "explanation": "Pravilno révise l'unité.",
+              "id": "q5",
               "options": [
                 "Ya dumayu, eto pravilno",
                 "Ya lyublyu pravilno",
                 "Ya boyus pravilno",
                 "No pravilno"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « Je pense, c'est correct »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Bilan : « J'aime danser »",
+              "correctAnswers": [0],
               "explanation": "Tantsevat revu plus tôt.",
+              "id": "q6",
               "options": [
                 "Ya lyublyu tantsevat",
                 "Ya boyus tantsevat",
                 "Ya dumayu tantsevat",
                 "Mozhet tantsevat"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « J'aime danser »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Bilan : « J'ai peur des examens »",
+              "correctAnswers": [0],
               "explanation": "Ekzamenov est au génitif.",
+              "id": "q7",
               "options": [
                 "Ya boyus ekzamenov",
                 "Ya lyublyu ekzamenov",
                 "Ya dumayu ekzamenov",
                 "No ekzamenov"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « J'ai peur des examens »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase est un salut, pas un avis ?",
+              "correctAnswers": [0],
               "explanation": "Zdravstvuyte accueille.",
+              "id": "q8",
               "options": [
                 "Zdravstvuyte",
                 "Ya dumayu, da",
                 "Ya lyublyu chay",
                 "Ya boyus groza"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est un salut, pas un avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Eto khorosho après ya dumayu signifie…",
+              "correctAnswers": [0],
               "explanation": "Jugement positif sur cela.",
+              "id": "q9",
               "options": [
                 "Je pense que c'est bien",
                 "J'aime bien",
                 "J'ai peur",
                 "Peut-être bien"
               ],
-              "correctAnswers": [0]
+              "question": "Eto khorosho après ya dumayu signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif de l'unité u1 :",
+              "correctAnswers": [0],
               "explanation": "Exprimer pensée, goût et peur clairement.",
+              "id": "q10",
               "options": [
                 "Donner son avis et ses sentiments",
                 "Nuancer avec mais",
                 "Dire seulement bonjour",
                 "Conjuguer au subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif de l'unité u1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Donner son avis"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Nuancer",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots russes nuancent une phrase ?",
+              "correctAnswers": [0, 1],
               "explanation": "Но et Может быть adoucissent ou opposent une idée.",
+              "id": "q1",
               "options": [
                 "Но (no)",
                 "Может быть (mozhet byt)",
                 "Спасибо (spasibo)",
                 "Привет (privet)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots russes nuancent une phrase ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Но (no) » signifie…",
+              "correctAnswers": [0],
               "explanation": "No introduit une opposition ou un contraste.",
+              "id": "q2",
               "options": ["Mais", "Peut-être", "Je pense", "J'aime"],
-              "correctAnswers": [0]
+              "question": "« Но (no) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Может быть (mozhet byt) » signifie…",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt marque le doute ou l'hypothèse.",
+              "id": "q3",
               "options": ["Peut-être", "Mais", "J'ai peur", "Merci"],
-              "correctAnswers": [0]
+              "question": "« Может быть (mozhet byt) » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour nuancer « j'aime, mais c'est difficile » :",
+              "correctAnswers": [0],
               "explanation": "No lie les deux parties.",
+              "id": "q4",
               "options": [
                 "Ya lyublyu, no eto trudno",
                 "Ya boyus, no spasibo",
                 "Mozhet byt, privet",
                 "Spasibo, no da"
               ],
-              "correctAnswers": [0]
+              "question": "Pour nuancer « j'aime, mais c'est difficile » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "No se place…",
+              "correctAnswers": [0],
               "explanation": "Souvent entre deux idées contrastées.",
+              "id": "q5",
               "options": [
                 "Entre deux parties de phrase",
                 "Seulement au début",
                 "Seulement à la fin",
                 "Dans un prénom"
               ],
-              "correctAnswers": [0]
+              "question": "No se place…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Mozhet byt, zavtra » = …",
+              "correctAnswers": [0],
               "explanation": "Peut-être demain.",
+              "id": "q6",
               "options": [
                 "Peut-être demain",
                 "Mais demain",
                 "Je pense demain",
                 "J'ai peur demain"
               ],
-              "correctAnswers": [0]
+              "question": "« Mozhet byt, zavtra » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle phrase hésite ?",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt ouvre l'incertitude.",
+              "id": "q7",
               "options": [
                 "Mozhet byt, ya poydu",
                 "Ya dumayu, eto khorosho",
                 "Ya lyublyu chay",
                 "Ya boyus sobak"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase hésite ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ya dumayu, eto khorosho, no trudno » : no sert à…",
+              "correctAnswers": [0],
               "explanation": "On admet une difficulté après un avis positif.",
+              "id": "q8",
               "options": [
                 "Opposer deux idées",
                 "Saluer",
                 "Avoir peur",
                 "Aimer"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya dumayu, eto khorosho, no trudno » : no sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Transcription de но :",
+              "correctAnswers": [0],
               "explanation": "No se prononce « no ».",
+              "id": "q9",
               "options": ["No", "Mozhet byt", "Boyus", "Dumayu"],
-              "correctAnswers": [0]
+              "question": "Transcription de но :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription de может быть :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt = peut-être.",
+              "id": "q10",
               "options": ["Mozhet byt", "No", "Lyublyu", "Spasibo"],
-              "correctAnswers": [0]
+              "question": "Transcription de может быть :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent « mais » (no) ?",
+              "correctAnswers": [0, 1],
               "explanation": "No relie deux propositions contrastées.",
+              "id": "q1",
               "options": [
                 "Ya lyublyu kino, no eto dolgo",
                 "Eto interesno, no trudno",
                 "Mozhet byt, da",
                 "Spasibo, papa"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases utilisent « mais » (no) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Dolgo = …",
+              "correctAnswers": [0],
               "explanation": "Longtemps / long.",
+              "id": "q2",
               "options": ["Long / longtemps", "Facile", "Peur", "Peut-être"],
-              "correctAnswers": [0]
+              "question": "Dolgo = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« J'aime, mais j'ai peur » :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu puis boyus avec no.",
+              "id": "q3",
               "options": [
                 "Ya lyublyu, no ya boyus",
                 "Ya dumayu, mozhet byt",
                 "Spasibo, no",
                 "Privet, boyus"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime, mais j'ai peur » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "No ne remplace pas…",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt exprime le doute, pas l'opposition.",
+              "id": "q4",
               "options": [
                 "Mozhet byt pour « mais »",
                 "L'idée de contraste",
                 "Une deuxième clause",
                 "Un avis nuancé"
               ],
-              "correctAnswers": [0]
+              "question": "No ne remplace pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ya dumayu, da, no ne ochen » = …",
+              "correctAnswers": [0],
               "explanation": "Oui, mais pas très (sûr).",
+              "id": "q5",
               "options": [
                 "Je pense oui, mais pas très",
                 "J'aime, peur, maybe",
                 "Salut mais merci",
                 "Peut-être mais non"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya dumayu, da, no ne ochen » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Contraste sur la météo :",
+              "correctAnswers": [0],
               "explanation": "Beau mais froid typique en 5e.",
+              "id": "q6",
               "options": [
                 "Khorosho, no kholodno",
                 "Mozhet byt, spasibo",
                 "Ya boyus, privet",
                 "Lyublyu, do svidaniya"
               ],
-              "correctAnswers": [0]
+              "question": "Contraste sur la météo :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Kholodno = …",
+              "correctAnswers": [0],
               "explanation": "Froid (il fait froid).",
+              "id": "q7",
               "options": ["Froid", "Chaud", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Kholodno = …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Film intéressant mais long » :",
+              "correctAnswers": [0],
               "explanation": "Interesnyy no dolgiy.",
+              "id": "q8",
               "options": [
                 "Interesnyy, no dolgiy",
                 "Boyus, no lyublyu",
                 "Mozhet byt kino",
                 "Spasibo, kino"
               ],
-              "correctAnswers": [0]
+              "question": "« Film intéressant mais long » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dolgiy = …",
+              "correctAnswers": [0],
               "explanation": "Long (adj.).",
+              "id": "q9",
               "options": ["Long", "Court", "Peur", "Penser"],
-              "correctAnswers": [0]
+              "question": "Dolgiy = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "No convient quand…",
+              "correctAnswers": [0],
               "explanation": "Deux vérités partielles coexistent.",
+              "id": "q10",
               "options": [
                 "On veut un contraste",
                 "On dit bonjour",
                 "On est sûr à 100 %",
                 "On remercie"
               ],
-              "correctAnswers": [0]
+              "question": "No convient quand…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases commencent par « peut-être » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Mozhet byt ouvre une réponse incertaine.",
+              "id": "q1",
               "options": [
                 "Mozhet byt, da",
                 "Mozhet byt, net",
                 "Ya dumayu, da",
                 "No, spasibo"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases commencent par « peut-être » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Mozhet byt, ya ne poydu » = …",
+              "correctAnswers": [0],
               "explanation": "Peut-être je n'irai pas.",
+              "id": "q2",
               "options": [
                 "Peut-être je n'irai pas",
                 "Mais je n'irai pas",
                 "Je pense que non",
                 "J'ai peur d'aller"
               ],
-              "correctAnswers": [0]
+              "question": "« Mozhet byt, ya ne poydu » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Mozhet byt indique…",
+              "correctAnswers": [0],
               "explanation": "On n'est pas certain.",
+              "id": "q3",
               "options": ["Un doute", "Un salut", "Une peur sûre", "Un mais"],
-              "correctAnswers": [0]
+              "question": "Mozhet byt indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Réponse prudente à « Tu viens ? » :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt laisse la porte ouverte.",
+              "id": "q4",
               "options": ["Mozhet byt", "Ya boyus", "Spasibo", "Do svidaniya"],
-              "correctAnswers": [0]
+              "question": "Réponse prudente à « Tu viens ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Mozhet byt, eto pravda » = …",
+              "correctAnswers": [0],
               "explanation": "Peut-être que c'est vrai.",
+              "id": "q5",
               "options": [
                 "Peut-être que c'est vrai",
                 "Mais c'est vrai",
                 "J'aime la vérité",
                 "J'ai peur"
               ],
-              "correctAnswers": [0]
+              "question": "« Mozhet byt, eto pravda » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pravda = …",
+              "correctAnswers": [0],
               "explanation": "Vérité.",
+              "id": "q6",
               "options": ["Vérité", "Mensonge", "Peur", "Mais"],
-              "correctAnswers": [0]
+              "question": "Pravda = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "On combine avis + doute :",
+              "correctAnswers": [0],
               "explanation": "Dumayu puis mozhet byt nuancent.",
+              "id": "q7",
               "options": [
                 "Ya dumayu, mozhet byt, eto khorosho",
                 "Ya boyus, no spasibo",
                 "Spasibo, mozhet byt",
                 "Privet, no"
               ],
-              "correctAnswers": [0]
+              "question": "On combine avis + doute :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mozhet byt ne remplace pas…",
+              "correctAnswers": [0],
               "explanation": "No oppose ; mozhet byt doute.",
+              "id": "q8",
               "options": [
                 "No pour un contraste net",
                 "Une hésitation",
                 "Une hypothèse",
                 "Une réponse courte"
               ],
-              "correctAnswers": [0]
+              "question": "Mozhet byt ne remplace pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Peut-être plus tard » :",
+              "correctAnswers": [0],
               "explanation": "Pozzhe = plus tard.",
+              "id": "q9",
               "options": [
                 "Mozhet byt, pozzhe",
                 "No, pozzhe",
                 "Ya lyublyu pozzhe",
                 "Ya boyus pozzhe"
               ],
-              "correctAnswers": [0]
+              "question": "« Peut-être plus tard » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pozzhe = …",
+              "correctAnswers": [0],
               "explanation": "Plus tard.",
+              "id": "q10",
               "options": ["Plus tard", "Tôt", "Mais", "Peur"],
-              "correctAnswers": [0]
+              "question": "Pozzhe = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases mélangent dumayu et no ?",
+              "correctAnswers": [0, 1],
               "explanation": "Penser puis contrast avec no.",
+              "id": "q1",
               "options": [
                 "Ya dumayu, eto khorosho, no dorogo",
                 "Ya dumayu, interesno, no trudno",
                 "Mozhet byt, spasibo",
                 "Ya lyublyu, privet"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases mélangent dumayu et no ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Dorogo = …",
+              "correctAnswers": [0],
               "explanation": "Cher (prix élevé).",
+              "id": "q2",
               "options": ["Cher", "Gratuit", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Dorogo = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Je pense que oui, mais… » :",
+              "correctAnswers": [0],
               "explanation": "Da, no introduit la nuance.",
+              "id": "q3",
               "options": [
                 "Ya dumayu, da, no…",
                 "Ya boyus, da",
                 "Mozhet byt, lyublyu",
                 "Spasibo, no da"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense que oui, mais… » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Nuancer une peur :",
+              "correctAnswers": [0],
               "explanation": "Boyus mais lyublyu aussi possible.",
+              "id": "q4",
               "options": [
                 "Ya boyus, no ya lyublyu smotret",
                 "Ya dumayu, spasibo",
                 "Mozhet byt, boyus",
                 "No, do svidaniya"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer une peur :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Smotret = …",
+              "correctAnswers": [0],
               "explanation": "Regarder.",
+              "id": "q5",
               "options": ["Regarder", "Courir", "Dormir", "Manger"],
-              "correctAnswers": [0]
+              "question": "Smotret = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Peut-être j'ai peur » :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt + boyus adoucit.",
+              "id": "q6",
               "options": [
                 "Mozhet byt, ya boyus",
                 "No, ya boyus",
                 "Ya lyublyu boyus",
                 "Spasibo, boyus"
               ],
-              "correctAnswers": [0]
+              "question": "« Peut-être j'ai peur » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase la plus prudente :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt montre l'incertitude.",
+              "id": "q7",
               "options": [
                 "Mozhet byt, eto pravilno",
                 "Eto pravilno!",
                 "Ya boyus, net",
                 "Spasibo, da"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase la plus prudente :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« J'aime, mais peut-être demain » :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu, mozhet byt zavtra.",
+              "id": "q8",
               "options": [
                 "Ya lyublyu, mozhet byt, zavtra",
                 "Ya boyus zavtra",
                 "No zavtra",
                 "Spasibo zavtra"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime, mais peut-être demain » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "No et mozhet byt ensemble :",
+              "correctAnswers": [0],
               "explanation": "Contraste puis doute sur la suite.",
+              "id": "q9",
               "options": [
                 "Eto khorosho, no mozhet byt trudno",
                 "Spasibo, no privet",
                 "Ya boyus, lyublyu",
                 "Do svidaniya, da"
               ],
-              "correctAnswers": [0]
+              "question": "No et mozhet byt ensemble :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif de nuancer :",
+              "correctAnswers": [0],
               "explanation": "Éviter les avis trop absolus.",
+              "id": "q10",
               "options": [
                 "Montrer doute ou contraste",
                 "Ne parler que en salutations",
                 "Oublier ya dumayu",
                 "Utiliser le subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif de nuancer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des outils de nuance du chapitre ?",
+              "correctAnswers": [0, 1],
               "explanation": "No et mozhet byt complètent dumayu/lyublyu/boyus.",
+              "id": "q1",
               "options": [
                 "No (no)",
                 "Mozhet byt (mozhet byt)",
                 "Privet (privet)",
                 "Poka (poka)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont des outils de nuance du chapitre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduire « mais » :",
+              "correctAnswers": [0],
               "explanation": "No = mais.",
+              "id": "q2",
               "options": ["No", "Mozhet byt", "Dumayu", "Boyus"],
-              "correctAnswers": [0]
+              "question": "Traduire « mais » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduire « peut-être » :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt = peut-être.",
+              "id": "q3",
               "options": ["Mozhet byt", "No", "Lyublyu", "Spasibo"],
-              "correctAnswers": [0]
+              "question": "Traduire « peut-être » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ya lyublyu shkolu, no ustal » : ustal = …",
+              "correctAnswers": [0],
               "explanation": "Fatigué.",
+              "id": "q4",
               "options": ["Fatigué", "Content", "Peur", "Peut-être"],
-              "correctAnswers": [0]
+              "question": "« Ya lyublyu shkolu, no ustal » : ustal = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Contraste école :",
+              "correctAnswers": [0],
               "explanation": "Aime l'école mais cours difficile.",
+              "id": "q5",
               "options": [
                 "Ya lyublyu shkolu, no urok trudnyy",
                 "Ya boyus shkolu",
                 "Mozhet byt shkola",
                 "Spasibo, shkola"
               ],
-              "correctAnswers": [0]
+              "question": "Contraste école :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Mozhet byt, ya dumayu, da » = …",
+              "correctAnswers": [0],
               "explanation": "Peut-être je pense oui.",
+              "id": "q6",
               "options": [
                 "Peut-être je pense oui",
                 "Mais je pense oui",
                 "J'ai peur oui",
                 "Merci oui"
               ],
-              "correctAnswers": [0]
+              "question": "« Mozhet byt, ya dumayu, da » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase avec no seulement :",
+              "correctAnswers": [0],
               "explanation": "Deux clauses liées par mais.",
+              "id": "q7",
               "options": [
                 "Ya dumayu, eto legko, no skuchno",
                 "Mozhet byt legko",
                 "Ya boyus legko",
                 "Spasibo legko"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase avec no seulement :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase avec mozhet byt seulement :",
+              "correctAnswers": [0],
               "explanation": "Réponse non engageante.",
+              "id": "q8",
               "options": ["Mozhet byt", "No", "Ya boyus", "Ya lyublyu"],
-              "correctAnswers": [0]
+              "question": "Phrase avec mozhet byt seulement :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ustal après no montre…",
+              "correctAnswers": [0],
               "explanation": "Contraste avec l'idée positive d'avant.",
+              "id": "q9",
               "options": [
                 "Un mais (fatigue)",
                 "Un salut",
                 "Une peur",
                 "Un maybe seul"
               ],
-              "correctAnswers": [0]
+              "question": "Ustal après no montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Nuancer ≠ …",
+              "correctAnswers": [0],
               "explanation": "Nuancer adoucit ; affirmer catégoriquement non.",
+              "id": "q10",
               "options": [
                 "Parler sans aucun doute",
                 "Utiliser no",
                 "Utiliser mozhet byt",
                 "Combiner avec ya dumayu"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer ≠ …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses utilisent mozhet byt correctement ?",
+              "correctAnswers": [0, 1],
               "explanation": "Mozhet byt + oui/non ou idée incertaine.",
+              "id": "q1",
               "options": [
                 "Mozhet byt, segodnya",
                 "Mozhet byt, pozzhe",
                 "No, segodnya",
                 "Spasibo, pozzhe"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses utilisent mozhet byt correctement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Segodnya = …",
+              "correctAnswers": [0],
               "explanation": "Aujourd'hui.",
+              "id": "q2",
               "options": ["Aujourd'hui", "Demain", "Mais", "Peur"],
-              "correctAnswers": [0]
+              "question": "Segodnya = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Peut-être aujourd'hui » :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt, segodnya.",
+              "id": "q3",
               "options": [
                 "Mozhet byt, segodnya",
                 "No, segodnya",
                 "Ya boyus segodnya",
                 "Ya lyublyu segodnya"
               ],
-              "correctAnswers": [0]
+              "question": "« Peut-être aujourd'hui » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« C'est bien, mais cher » :",
+              "correctAnswers": [0],
               "explanation": "Khorosho, no dorogo.",
+              "id": "q4",
               "options": [
                 "Khorosho, no dorogo",
                 "Mozhet byt dorogo",
                 "Ya boyus dorogo",
                 "Spasibo dorogo"
               ],
-              "correctAnswers": [0]
+              "question": "« C'est bien, mais cher » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Inviter avec doute :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt, poydem?",
+              "id": "q5",
               "options": [
                 "Mozhet byt, poydem?",
                 "No, poydem!",
                 "Ya boyus poydem",
                 "Spasibo poydem"
               ],
-              "correctAnswers": [0]
+              "question": "Inviter avec doute :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Poydem = …",
+              "correctAnswers": [0],
               "explanation": "Allons (nous).",
+              "id": "q6",
               "options": ["Allons", "Restons", "Peur", "Mais"],
-              "correctAnswers": [0]
+              "question": "Poydem = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Je pense, mais j'ai peur » :",
+              "correctAnswers": [0],
               "explanation": "Dumayu + no + boyus.",
+              "id": "q7",
               "options": [
                 "Ya dumayu, no ya boyus",
                 "Mozhet byt, spasibo",
                 "Ya lyublyu, privet",
                 "No, do svidaniya"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense, mais j'ai peur » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle nuance est la plus douce ?",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt adoucit plus que non sec.",
+              "id": "q8",
               "options": [
                 "Mozhet byt, net",
                 "Net!",
                 "Ya boyus",
                 "Spasibo, net"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle nuance est la plus douce ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Film : peut-être intéressant » :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt, interesno.",
+              "id": "q9",
               "options": [
                 "Mozhet byt, interesno",
                 "No interesno",
                 "Ya boyus interesno",
                 "Spasibo interesno"
               ],
-              "correctAnswers": [0]
+              "question": "« Film : peut-être intéressant » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "No après un compliment :",
+              "correctAnswers": [0],
               "explanation": "Eto khorosho, no… limite l'enthousiasme.",
+              "id": "q10",
               "options": [
                 "Eto khorosho, no…",
                 "Eto khorosho!",
                 "Mozhet byt!",
                 "Spasibo!"
               ],
-              "correctAnswers": [0]
+              "question": "No après un compliment :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases opposent deux sentiments ?",
+              "correctAnswers": [0, 1],
               "explanation": "No entre lyublyu et boyus ou dumayu et boyus.",
+              "id": "q1",
               "options": [
                 "Ya lyublyu, no ya boyus",
                 "Ya dumayu, khorosho, no boyus",
                 "Mozhet byt, spasibo",
                 "Privet, poka"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases opposent deux sentiments ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« J'aime nager, mais j'ai peur de l'eau profonde » simplifié :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu kupatsya, no boyus glubiny.",
+              "id": "q2",
               "options": [
                 "Ya lyublyu kupatsya, no boyus glubiny",
                 "Ya dumayu voda",
                 "Mozhet byt voda",
                 "Spasibo voda"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime nager, mais j'ai peur de l'eau profonde » simplifié :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Glubiny = …",
+              "correctAnswers": [0],
               "explanation": "Profondeur (gén.).",
+              "id": "q3",
               "options": ["De la profondeur", "Du sport", "Du thé", "Du maybe"],
-              "correctAnswers": [0]
+              "question": "Glubiny = …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Réponse nuancée sur le temps :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt, poydet dozhd.",
+              "id": "q4",
               "options": [
                 "Mozhet byt, poydet dozhd",
                 "No dozhd",
                 "Ya lyublyu dozhd",
                 "Ya boyus dozhd"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse nuancée sur le temps :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Poydet dozhd = …",
+              "correctAnswers": [0],
               "explanation": "Il va pleuvoir.",
+              "id": "q5",
               "options": ["Il va pleuvoir", "Il fait beau", "Mais", "Peur"],
-              "correctAnswers": [0]
+              "question": "Poydet dozhd = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Peut-être je viendrai » :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt, ya priedu.",
+              "id": "q6",
               "options": [
                 "Mozhet byt, ya priedu",
                 "No, ya priedu",
                 "Ya boyus priedu",
                 "Spasibo priedu"
               ],
-              "correctAnswers": [0]
+              "question": "« Peut-être je viendrai » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Priedu = …",
+              "correctAnswers": [0],
               "explanation": "Je viendrai.",
+              "id": "q7",
               "options": ["Je viendrai", "Je pars", "Peur", "Mais"],
-              "correctAnswers": [0]
+              "question": "Priedu = …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "No après ya lyublyu :",
+              "correctAnswers": [0],
               "explanation": "Aime mais… limite ou contredit.",
+              "id": "q8",
               "options": [
                 "Ya lyublyu, no…",
                 "Ya lyublyu!",
                 "Mozhet byt lyublyu",
                 "Spasibo lyublyu"
               ],
-              "correctAnswers": [0]
+              "question": "No après ya lyublyu :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Différence no / mozhet byt :",
+              "correctAnswers": [0],
               "explanation": "No = opposition ; mozhet byt = incertitude.",
+              "id": "q9",
               "options": [
                 "Contraste vs doute",
                 "Deux saluts",
                 "Deux peurs",
                 "Deux mercis"
               ],
-              "correctAnswers": [0]
+              "question": "Différence no / mozhet byt :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase complète nuancée :",
+              "correctAnswers": [0],
               "explanation": "Avis + mais + peur possible.",
+              "id": "q10",
               "options": [
                 "Ya dumayu, eto zdorovo, no ya boyus",
                 "Spasibo, poka",
                 "Privet, mama",
                 "Do svidaniya, net"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complète nuancée :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles transcriptions vont avec « mais » et « peut-être » ?",
+              "correctAnswers": [0, 1],
               "explanation": "No et mozhet byt sont les paires cyrillique/transcription.",
+              "id": "q1",
               "options": [
                 "Но (no)",
                 "Может быть (mozhet byt)",
                 "Я думаю (ya dumayu)",
                 "Спасибо (spasibo)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles transcriptions vont avec « mais » et « peut-être » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Choisir « mais » en russe :",
+              "correctAnswers": [0],
               "explanation": "No = mais.",
+              "id": "q2",
               "options": ["No", "Mozhet byt", "Boyus", "Dumayu"],
-              "correctAnswers": [0]
+              "question": "Choisir « mais » en russe :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Choisir « peut-être » en russe :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt = peut-être.",
+              "id": "q3",
               "options": ["Mozhet byt", "No", "Lyublyu", "Privet"],
-              "correctAnswers": [0]
+              "question": "Choisir « peut-être » en russe :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ya dumayu, mozhet byt, net » = …",
+              "correctAnswers": [0],
               "explanation": "Je pense, peut-être non.",
+              "id": "q4",
               "options": [
                 "Je pense, peut-être non",
                 "Mais non",
                 "J'aime non",
                 "J'ai peur non"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya dumayu, mozhet byt, net » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Eto veselo, no pozdno » : pozdno = …",
+              "correctAnswers": [0],
               "explanation": "Tard.",
+              "id": "q5",
               "options": ["Tard", "Tôt", "Peut-être", "Peur"],
-              "correctAnswers": [0]
+              "question": "« Eto veselo, no pozdno » : pozdno = …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Contraste horaire :",
+              "correctAnswers": [0],
               "explanation": "Amusant mais tard.",
+              "id": "q6",
               "options": [
                 "Veselo, no pozdno",
                 "Mozhet byt pozdno",
                 "Boyus pozdno",
                 "Spasibo pozdno"
               ],
-              "correctAnswers": [0]
+              "question": "Contraste horaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Peut-être c'est vrai, mais difficile » :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt pravda, no trudno.",
+              "id": "q7",
               "options": [
                 "Mozhet byt, eto pravda, no trudno",
                 "No mozhet byt spasibo",
                 "Ya boyus pravda",
                 "Ya lyublyu trudno"
               ],
-              "correctAnswers": [0]
+              "question": "« Peut-être c'est vrai, mais difficile » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase n'utilise ni no ni mozhet byt ?",
+              "correctAnswers": [0],
               "explanation": "Phrase simple d'avis sans nuance.",
+              "id": "q8",
               "options": [
                 "Ya dumayu, eto khorosho",
                 "Ya dumayu, khorosho, no trudno",
                 "Mozhet byt, da",
                 "Eto khorosho, no dolgo"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase n'utilise ni no ni mozhet byt ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Nuancer un « j'aime » :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu, no ne vsegda.",
+              "id": "q9",
               "options": [
                 "Ya lyublyu, no ne vsegda",
                 "Ya boyus vsegda",
                 "Spasibo vsegda",
                 "Mozhet byt vsegda"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer un « j'aime » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Ne vsegda = …",
+              "correctAnswers": [0],
               "explanation": "Pas toujours.",
+              "id": "q10",
               "options": ["Pas toujours", "Toujours", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Ne vsegda = …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions français → russe sont correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Mais = no ; peut-être = mozhet byt.",
+              "id": "q1",
               "options": [
                 "Mais = no (no)",
                 "Peut-être = mozhet byt (mozhet byt)",
                 "Mais = mozhet byt",
                 "Peur = no"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles traductions français → russe sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Oui, mais non » simplifié :",
+              "correctAnswers": [0],
               "explanation": "Da, no net.",
+              "id": "q2",
               "options": [
                 "Da, no net",
                 "Mozhet byt net",
                 "Ya boyus net",
                 "Spasibo net"
               ],
-              "correctAnswers": [0]
+              "question": "« Oui, mais non » simplifié :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Peut-être demain nous irons » :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt, zavtra my poydem.",
+              "id": "q3",
               "options": [
                 "Mozhet byt, zavtra my poydem",
                 "No zavtra poydem",
                 "Ya lyublyu zavtra",
                 "Ya boyus zavtra"
               ],
-              "correctAnswers": [0]
+              "question": "« Peut-être demain nous irons » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Je pense que c'est bien, mais long » :",
+              "correctAnswers": [0],
               "explanation": "Ya dumayu, khorosho, no dolgo.",
+              "id": "q4",
               "options": [
                 "Ya dumayu, eto khorosho, no dolgo",
                 "Mozhet byt dolgo",
                 "Ya boyus dolgo",
                 "Spasibo dolgo"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense que c'est bien, mais long » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Réponse polie incertaine :",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt adoucit un refus.",
+              "id": "q5",
               "options": [
                 "Mozhet byt, izvinite",
                 "No!",
                 "Ya boyus",
                 "Spasibo!"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse polie incertaine :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Izvinite = …",
+              "correctAnswers": [0],
               "explanation": "Excusez-moi / pardon.",
+              "id": "q6",
               "options": ["Pardon", "Merci", "Mais", "Peur"],
-              "correctAnswers": [0]
+              "question": "Izvinite = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« J'aime, mais j'ai peur des araignées » :",
+              "correctAnswers": [0],
               "explanation": "Lyublyu prirodu, no boyus paukov.",
+              "id": "q7",
               "options": [
                 "Ya lyublyu prirodu, no boyus paukov",
                 "Mozhet byt pauki",
                 "Ya dumayu pauki",
                 "Spasibo pauki"
               ],
-              "correctAnswers": [0]
+              "question": "« J'aime, mais j'ai peur des araignées » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Paukov = …",
+              "correctAnswers": [0],
               "explanation": "Araignées (gén. pl.).",
+              "id": "q8",
               "options": [
                 "Des araignées",
                 "Des chats",
                 "Des livres",
                 "Des mais"
               ],
-              "correctAnswers": [0]
+              "question": "Paukov = …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase avec les cinq mots-clés du chapitre possible :",
+              "correctAnswers": [0],
               "explanation": "On peut enchaîner dumayu, lyublyu, boyus, no, mozhet byt.",
+              "id": "q9",
               "options": [
                 "Ya dumayu, ya lyublyu, no mozhet byt, ya boyus",
                 "Spasibo, poka",
                 "Privet, do svidaniya",
                 "Net, da"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase avec les cinq mots-clés du chapitre possible :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Meilleure définition de « Nuancer » :",
+              "correctAnswers": [0],
               "explanation": "Ajouter mais ou peut-être à un avis.",
+              "id": "q10",
               "options": [
                 "Adoucir ou opposer avec no et mozhet byt",
                 "Ne parler qu'en salutations",
                 "Remplacer ya dumayu",
                 "Ignorer les sentiments"
               ],
-              "correctAnswers": [0]
+              "question": "Meilleure définition de « Nuancer » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples cyrillique/transcription sont justes pour u2 ?",
+              "correctAnswers": [0, 1],
               "explanation": "No et mozhet byt sont le cœur de Nuancer.",
+              "id": "q1",
               "options": [
                 "Но (no)",
                 "Может быть (mozhet byt)",
                 "Привет (privet)",
                 "Пока (poka)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels couples cyrillique/transcription sont justes pour u2 ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Bilan : « mais » en russe",
+              "correctAnswers": [0],
               "explanation": "No clôt l'unité de contraste.",
+              "id": "q2",
               "options": [
                 "No (no)",
                 "Mozhet byt (mozhet byt)",
                 "Boyus (boyus)",
                 "Dumayu (dumayu)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « mais » en russe",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Bilan : « peut-être » en russe",
+              "correctAnswers": [0],
               "explanation": "Mozhet byt pour l'incertitude.",
+              "id": "q3",
               "options": [
                 "Mozhet byt (mozhet byt)",
                 "No (no)",
                 "Lyublyu (lyublyu)",
                 "Spasibo (spasibo)"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « peut-être » en russe",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase modèle du chapitre entier :",
+              "correctAnswers": [0],
               "explanation": "Penser, aimer, craindre, nuancer.",
+              "id": "q4",
               "options": [
                 "Ya dumayu, ya lyublyu, no mozhet byt, ya boyus",
                 "Spasibo, poka",
                 "Privet, do svidaniya",
                 "Net, da, net"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle du chapitre entier :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ya lyublyu, no eto trudno » résume…",
+              "correctAnswers": [0],
               "explanation": "Goût + contraste difficulté.",
+              "id": "q5",
               "options": [
                 "Aimer mais trouver difficile",
                 "Peur seule",
                 "Salut",
                 "Subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "« Ya lyublyu, no eto trudno » résume…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Mozhet byt, ya poydu v kino » = …",
+              "correctAnswers": [0],
               "explanation": "Peut-être j'irai au cinéma.",
+              "id": "q6",
               "options": [
                 "Peut-être j'irai au cinéma",
                 "Mais j'irai",
                 "J'ai peur du cinéma",
                 "Je pense toujours"
               ],
-              "correctAnswers": [0]
+              "question": "« Mozhet byt, ya poydu v kino » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "No vs mozhet byt en un mot :",
+              "correctAnswers": [0],
               "explanation": "Opposition / doute.",
+              "id": "q7",
               "options": [
                 "Mais / peut-être",
                 "Bonjour / merci",
                 "Peur / amour",
                 "Oui / non seuls"
               ],
-              "correctAnswers": [0]
+              "question": "No vs mozhet byt en un mot :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase est la plus nuancée ?",
+              "correctAnswers": [0],
               "explanation": "Contraste no + doute mozhet byt.",
+              "id": "q8",
               "options": [
                 "Ya dumayu, eto khorosho, no mozhet byt trudno",
                 "Eto khorosho!",
                 "Ya boyus",
                 "Spasibo"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est la plus nuancée ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Objectif u2 « Nuancer » :",
+              "correctAnswers": [0],
               "explanation": "Enrichir avis et sentiments avec no et mozhet byt.",
+              "id": "q9",
               "options": [
                 "Opposer ou douter avec no et mozhet byt",
                 "Apprendre seulement les saluts",
                 "Supprimer ya dumayu",
                 "Utiliser le subjonctif français"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif u2 « Nuancer » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre 07 en une idée :",
+              "correctAnswers": [0],
               "explanation": "Exprimer et nuancer opinions et sentiments en russe simple.",
+              "id": "q10",
               "options": [
                 "Opinions (dumayu, lyublyu, boyus) nuancées (no, mozhet byt)",
                 "Alphabet seul",
                 "Grammaire 6e",
                 "Conversation sans transcriptions"
               ],
-              "correctAnswers": [0]
+              "question": "Chapitre 07 en une idée :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Nuancer"
     }
-  ]
+  ],
+  "year": "5e"
 }

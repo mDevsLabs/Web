@@ -7,13 +7,22 @@ import {
 } from "@/lib/auth/plan";
 import type { MaiUser } from "@/lib/auth/session";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
-import { getWeeklyAiTokenUsage } from "@/lib/db/queries/chats";
+import {
+  getWeeklyAiTokenUsage,
+  releaseWeeklyTokenUsage,
+  reserveWeeklyTokenUsage,
+} from "@/lib/db/queries/chats";
 import { getPersistedTier } from "@/lib/db/users";
 import { isDevPreviewEnabled, isDevPreviewUserId } from "@/lib/dev/preview";
 import { ChatbotError } from "@/lib/errors";
 import { getClientIp } from "@/lib/net/client-ip";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
-import { checkIpRateLimit, RateLimitUnavailableError } from "@/lib/ratelimit";
+import {
+  type ChatRateLimitScope,
+  checkIpRateLimit,
+  RateLimitUnavailableError,
+} from "@/lib/ratelimit";
+import { isVercelRuntime } from "@/lib/runtime/platform";
 
 export type ChatAuth = {
   sessionToken: string;
@@ -25,13 +34,10 @@ export type ChatAuth = {
 // Résolution du tier : la valeur persistée dans users.tier (ligne dont
 // users.id correspond à l'identifiant canonique de l'utilisateur authentifié)
 // fait autorité et écrase tout tier obsolète porté par le JWT ou un cache.
-// Exception : ligne users ABSENTE (compte créé côté plateforme sans miroir
-// local — connexion API/CLI, compte antérieur à la table). Le JWT est vérifié
-// cryptographiquement et son tier est rafraîchi depuis /usage : il reste la
-// meilleure source disponible, et un refus ferme bloquerait des abonnés
-// payants légitimes (bug « L'accès à Agent requiert un forfait valide »).
-// En revanche, tier inconnu (invalid) ou base injoignable (unavailable)
-// restent des échecs fermes : le tier du jeton ne les compense pas.
+// Si la ligne users est absente (missing), authenticateChatRequest() échoue
+// fermé sur `free` (SEC-37 : aucun privilège payant hérité d'un JWT encore
+// valide après suppression de compte). Un tier inconnu (invalid) ou une base
+// injoignable (unavailable) restent des refus fermes.
 export async function resolveAuthoritativeTier(params: {
   userId: string | null | undefined;
 }): Promise<
@@ -54,8 +60,9 @@ export async function authenticateChatRequest(): Promise<{
     // Diagnostic : une panne du module botid (réseau, runtime) ne doit plus se
     // confondre avec un vrai refus bot — l'échec est tracé, puis traité comme
     // « non classé » pour ne pas fabriquer un access_denied fantôme. Un vrai
-    // bot reste bloqué par isBot. En mode Aperçu Dev local, BotID est ignoré.
-    isDevPreviewEnabled()
+    // bot reste bloqué par isBot. En mode Aperçu Dev local ou hors Vercel
+    // (ex. Cloudflare Workers), BotID est court-circuité sans latence CPU.
+    isDevPreviewEnabled() || !isVercelRuntime()
       ? Promise.resolve(null)
       : checkBotId().catch((botIdError: unknown) => {
           console.warn(
@@ -84,15 +91,12 @@ export async function authenticateChatRequest(): Promise<{
   if (tierResult.ok) {
     authoritativeTier = tierResult.tier;
   } else if (tierResult.reason === "missing") {
-    // Ligne users absente : repli sur le tier de la session vérifiée. Un tier
-    // de session non canonique reste un refus ferme (jamais de privilège
-    // implicite dérivé d'une valeur inconnue).
-    const sessionTier = parseCanonicalTier(maiUser.tier);
-    if (!sessionTier) {
-      return { error: "unauthorized", tierFailure: "invalid" };
-    }
-    console.warn("[chat-auth] tier_source=session code=users_row_missing");
-    authoritativeTier = sessionTier;
+    // SEC-37 : ligne users absente ⇒ fail-closed sur `free` (jamais de privilège
+    // payant hérité d'un JWT encore valide après suppression de compte).
+    console.warn(
+      "[chat-auth] tier_source=fallback_free code=users_row_missing"
+    );
+    authoritativeTier = "free";
   } else {
     // Tier inconnu/invalide ou base injoignable : refus ferme remonté à
     // l'appelant (plan_required explicite, jamais de privilèges implicites).
@@ -121,12 +125,14 @@ export async function authenticateChatRequest(): Promise<{
  * que `authenticateChatRequest`, sans BotID pour les routes `requireUser()`).
  * Fail-closed si le forfait en base est invalide ou si la base est injoignable.
  */
-export async function resolveEffectiveUserTier(
-  maiUser: MaiUser
-): Promise<
+export async function resolveEffectiveUserTier(maiUser: {
+  email?: string | null;
+  id?: string | null;
+  tier?: string | null;
+}): Promise<
   { ok: true; tier: CanonicalTier } | { ok: false; response: Response }
 > {
-  const userId = maiUser.id || maiUser.email;
+  const userId = maiUser.id || maiUser.email || "";
   if (isDevPreviewEnabled() && isDevPreviewUserId(userId)) {
     return { ok: true, tier: parseCanonicalTier(maiUser.tier) ?? "max" };
   }
@@ -146,16 +152,11 @@ export async function resolveEffectiveUserTier(
     };
   }
   if (tierResult.reason === "missing") {
-    const sessionTier = parseCanonicalTier(maiUser.tier);
-    if (sessionTier) {
-      return { ok: true, tier: sessionTier };
-    }
-    return {
-      ok: false,
-      response: errorResponse("plan_required", {
-        message: "Le forfait de session est inconnu ou invalide.",
-      }),
-    };
+    // SEC-37 : ligne users absente ⇒ repli fail-closed sur `free`.
+    console.warn(
+      "[chat-auth] tier_source=fallback_free code=users_row_missing"
+    );
+    return { ok: true, tier: "free" };
   }
   return {
     ok: false,
@@ -171,16 +172,36 @@ export async function resolveEffectiveUserTier(
   };
 }
 
-export function weeklyQuotaExceeded(maiUser: MaiUser): boolean {
-  return maiUser.tokensUsed >= maiUser.limit;
-}
-
 /**
  * S-01 : Vérifie le quota hebdomadaire directement sur `weekly_usage` en base.
  * Le chemin rapide de `resolveMaiSession` n'embarquant ni `tokensUsed` réel
  * ni `limit` à jour dans le JWT, les routes IA interactives contrôlent
  * l'usage réel en base et refusent (fail-closed 503) si la lecture échoue.
  */
+async function resolveEffectiveWeeklyLimit(
+  canonicalTier: Exclude<ReturnType<typeof parseCanonicalTier>, null>,
+  userId: string
+): Promise<number> {
+  const baseLimit = getTierChatWeeklyLimit(canonicalTier);
+  if (baseLimit <= 0) {
+    return baseLimit;
+  }
+  try {
+    const [{ getRawClient }, { getUserQuotaBoost }] = await Promise.all([
+      import("@/lib/db/queries/connection"),
+      import("@/lib/site/tiers"),
+    ]);
+    const sql = getRawClient();
+    if (!sql) {
+      return baseLimit;
+    }
+    const boost = await getUserQuotaBoost(sql, userId, "mai");
+    return baseLimit + Math.max(0, boost);
+  } catch {
+    return baseLimit;
+  }
+}
+
 export async function enforceWeeklyTokenQuota(params: {
   tier: string;
   userId: string;
@@ -190,7 +211,8 @@ export async function enforceWeeklyTokenQuota(params: {
   upgradeUrl?: string;
 }): Promise<Response | null> {
   const canonicalTier = parseCanonicalTier(params.tier) ?? "free";
-  const limit = getTierChatWeeklyLimit(canonicalTier);
+  // BUG-49 (Q7=A) : appliquer les boosts actifs `user_quota_boosts`.
+  const limit = await resolveEffectiveWeeklyLimit(canonicalTier, params.userId);
 
   if (
     params.tokensUsedHint !== undefined &&
@@ -240,12 +262,155 @@ export async function enforceWeeklyTokenQuota(params: {
   return null;
 }
 
+/**
+ * C-19 : Réserve atomiquement les jetons avant l'appel fournisseur et retourne
+ * une fonction de libération idempotente à appeler en cas d'échec ou d'annulation.
+ */
+export type WeeklyTokenQuotaReservation =
+  | {
+      markCommitted: () => void;
+      markUnreconciled?: () => void;
+      release: () => Promise<void>;
+      reservedTokens: number;
+      response: null;
+      weekStart?: string;
+    }
+  | {
+      markCommitted: () => void;
+      markUnreconciled?: () => void;
+      release: () => Promise<void>;
+      reservedTokens: 0;
+      response: Response;
+      weekStart?: undefined;
+    };
+
+export async function reserveWeeklyTokenQuota(params: {
+  tier: string;
+  userId: string;
+  reserveTokens: number;
+  tokensUsedHint?: number;
+  resetAt?: string | null;
+  message?: string;
+  upgradeUrl?: string;
+}): Promise<WeeklyTokenQuotaReservation> {
+  const noop = async () => undefined;
+  const noopCommit = () => undefined;
+  const canonicalTier = parseCanonicalTier(params.tier) ?? "free";
+  // BUG-49 (Q7=A) : appliquer les boosts actifs `user_quota_boosts`.
+  const limit = await resolveEffectiveWeeklyLimit(canonicalTier, params.userId);
+
+  if (
+    params.tokensUsedHint !== undefined &&
+    limit > 0 &&
+    params.tokensUsedHint >= limit
+  ) {
+    return {
+      markCommitted: noopCommit,
+      markUnreconciled: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("quota_exceeded", {
+        details: {
+          limit,
+          ...(params.resetAt ? { resetAt: params.resetAt } : {}),
+          ...(params.upgradeUrl ? { upgradeUrl: params.upgradeUrl } : {}),
+          used: params.tokensUsedHint,
+        },
+        message:
+          params.message ??
+          "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
+      }),
+    };
+  }
+
+  if (isDevPreviewEnabled() && isDevPreviewUserId(params.userId)) {
+    return {
+      markCommitted: noopCommit,
+      markUnreconciled: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: null,
+    };
+  }
+
+  const reservation = await reserveWeeklyTokenUsage({
+    limit,
+    reserveTokens: params.reserveTokens,
+    userId: params.userId,
+  });
+
+  if (reservation.allowed === null) {
+    return {
+      markCommitted: noopCommit,
+      markUnreconciled: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("service_unavailable", {
+        message:
+          "Impossible de vérifier votre quota hebdomadaire pour le moment. Veuillez réessayer.",
+      }),
+    };
+  }
+
+  if (!reservation.allowed) {
+    return {
+      markCommitted: noopCommit,
+      markUnreconciled: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("quota_exceeded", {
+        details: {
+          limit,
+          ...(params.resetAt ? { resetAt: params.resetAt } : {}),
+          ...(params.upgradeUrl ? { upgradeUrl: params.upgradeUrl } : {}),
+          used: reservation.used,
+        },
+        message:
+          params.message ??
+          "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
+      }),
+    };
+  }
+
+  let settled = false;
+  let unreconciled = false;
+  const markCommitted = () => {
+    settled = true;
+  };
+  const markUnreconciled = () => {
+    // Le débit réel a échoué après production d'une réponse : on conserve la
+    // réservation sans déclarer le débit comme « committed » (BUG-05).
+    unreconciled = true;
+  };
+  const release = async () => {
+    if (settled || unreconciled || reservation.reservedTokens <= 0) {
+      return;
+    }
+    settled = true;
+    await releaseWeeklyTokenUsage({
+      reservedTokens: reservation.reservedTokens,
+      userId: params.userId,
+      weekStart: reservation.weekStart,
+    });
+  };
+
+  return {
+    markCommitted,
+    markUnreconciled,
+    release,
+    reservedTokens: reservation.reservedTokens,
+    response: null,
+    weekStart: reservation.weekStart,
+  };
+}
+
 export async function enforceChatRateLimit(
   request: Request,
-  userId: string
+  userId: string,
+  scope: ChatRateLimitScope = "chat"
 ): Promise<void> {
   try {
-    await checkIpRateLimit(getClientIp(request.headers), userId);
+    await checkIpRateLimit(getClientIp(request.headers), userId, scope);
   } catch (error) {
     // En production, l'absence de Redis ne bascule plus sur un seau mémoire
     // par instance (quota multiplié par N). Le chat IA répond 503.

@@ -115,7 +115,7 @@ export async function getDailyActivity(
     await Promise.all([
       database
         .select({
-          day: sql<string>`date_trunc('day', ${usageEvent.createdAt})::text`,
+          day: sql<string>`date_trunc('day', ${usageEvent.createdAt} AT TIME ZONE 'UTC')::text`,
           tokens: sql<string>`coalesce(sum(${usageEvent.totalTokens}), 0)::text`,
         })
         .from(usageEvent)
@@ -127,40 +127,44 @@ export async function getDailyActivity(
             lte(usageEvent.createdAt, to)
           )
         )
-        .groupBy(sql`date_trunc('day', ${usageEvent.createdAt})`),
+        .groupBy(
+          sql`date_trunc('day', ${usageEvent.createdAt} AT TIME ZONE 'UTC')`
+        ),
 
       database
         .select({
-          day: sql<string>`date_trunc('day', ${mprojectsSpeechGenerations.createdAt})::text`,
+          day: sql<string>`date_trunc('day', ${mprojectsSpeechGenerations.createdAt} AT TIME ZONE 'UTC')::text`,
           tokens: sql<string>`coalesce(sum(${mprojectsSpeechGenerations.tokensCount}), 0)::text`,
         })
         .from(mprojectsSpeechGenerations)
         .where(
           and(
             inArray(mprojectsSpeechGenerations.userId, userIds),
+            eq(mprojectsSpeechGenerations.status, "completed"),
             gte(mprojectsSpeechGenerations.createdAt, from),
             lte(mprojectsSpeechGenerations.createdAt, to)
           )
         )
         .groupBy(
-          sql`date_trunc('day', ${mprojectsSpeechGenerations.createdAt})`
+          sql`date_trunc('day', ${mprojectsSpeechGenerations.createdAt} AT TIME ZONE 'UTC')`
         ),
 
       database
         .select({
           count: sql<string>`count(*)::text`,
-          day: sql<string>`date_trunc('day', ${mprojectsImageGenerations.createdAt})::text`,
+          day: sql<string>`date_trunc('day', ${mprojectsImageGenerations.createdAt} AT TIME ZONE 'UTC')::text`,
         })
         .from(mprojectsImageGenerations)
         .where(
           and(
             inArray(mprojectsImageGenerations.userId, userIds),
+            eq(mprojectsImageGenerations.status, "completed"),
             gte(mprojectsImageGenerations.createdAt, from),
             lte(mprojectsImageGenerations.createdAt, to)
           )
         )
         .groupBy(
-          sql`date_trunc('day', ${mprojectsImageGenerations.createdAt})`
+          sql`date_trunc('day', ${mprojectsImageGenerations.createdAt} AT TIME ZONE 'UTC')`
         ),
 
       // Conversations SUPPRIMÉES, connues par le seul journal de consommation.
@@ -174,7 +178,7 @@ export async function getDailyActivity(
       // chaleur et des séries.
       database
         .select({
-          day: sql<string>`date_trunc('day', ${usageEvent.createdAt})::text`,
+          day: sql<string>`date_trunc('day', ${usageEvent.createdAt} AT TIME ZONE 'UTC')::text`,
           total: sql<string>`count(DISTINCT ${usageEvent.chatId})::text`,
         })
         .from(usageEvent)
@@ -189,11 +193,13 @@ export async function getDailyActivity(
             isNull(chat.id)
           )
         )
-        .groupBy(sql`date_trunc('day', ${usageEvent.createdAt})`),
+        .groupBy(
+          sql`date_trunc('day', ${usageEvent.createdAt} AT TIME ZONE 'UTC')`
+        ),
 
       database
         .select({
-          day: sql<string>`date_trunc('day', ${chat.createdAt})::text`,
+          day: sql<string>`date_trunc('day', ${chat.createdAt} AT TIME ZONE 'UTC')::text`,
           total: sql<string>`count(*)::text`,
         })
         .from(chat)
@@ -204,11 +210,11 @@ export async function getDailyActivity(
             lte(chat.createdAt, to)
           )
         )
-        .groupBy(sql`date_trunc('day', ${chat.createdAt})`),
+        .groupBy(sql`date_trunc('day', ${chat.createdAt} AT TIME ZONE 'UTC')`),
 
       database
         .select({
-          day: sql<string>`date_trunc('day', ${agentRun.createdAt})::text`,
+          day: sql<string>`date_trunc('day', ${agentRun.createdAt} AT TIME ZONE 'UTC')::text`,
           total: sql<string>`count(*)::text`,
         })
         .from(agentRun)
@@ -219,7 +225,9 @@ export async function getDailyActivity(
             lte(agentRun.createdAt, to)
           )
         )
-        .groupBy(sql`date_trunc('day', ${agentRun.createdAt})`),
+        .groupBy(
+          sql`date_trunc('day', ${agentRun.createdAt} AT TIME ZONE 'UTC')`
+        ),
     ]);
 
   const byDay = new Map<string, StatsDailyActivity>();
@@ -331,7 +339,7 @@ async function getPeakWeek(
   const rows = await database
     .select({
       tokens: sql<string>`coalesce(sum(${usageEvent.totalTokens}), 0)::text`,
-      week: sql<string>`date_trunc('week', ${usageEvent.createdAt})::text`,
+      week: sql<string>`date_trunc('week', ${usageEvent.createdAt} AT TIME ZONE 'UTC')::text`,
     })
     .from(usageEvent)
     .where(
@@ -342,7 +350,9 @@ async function getPeakWeek(
         lte(usageEvent.createdAt, to)
       )
     )
-    .groupBy(sql`date_trunc('week', ${usageEvent.createdAt})`)
+    .groupBy(
+      sql`date_trunc('week', ${usageEvent.createdAt} AT TIME ZONE 'UTC')`
+    )
     .orderBy(desc(sql`sum(${usageEvent.totalTokens})`))
     .limit(1);
 

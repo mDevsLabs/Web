@@ -4,7 +4,7 @@
 
 Retrieve pending permission requests for a location.
 
-Returns: `{ location: Location.PublicRef; data: Permission.Request[] }`
+Renvoie : `{ location: Location.PublicRef; data: Permission.Request[] }`
 
 ## Types
 

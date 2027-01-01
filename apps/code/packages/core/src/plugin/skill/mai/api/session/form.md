@@ -4,23 +4,23 @@
 
 Retrieve pending forms for a session.
 
-Returns: `{ data: Form.Info[] }`
+Renvoie : `{ data: Form.Info[] }`
 
 ## GET /api/session/{sessionID}/form/{formID}
 
 Retrieve a form and its current state for a session.
 
-Returns: `{ data: Form.Detail }`
+Renvoie : `{ data: Form.Detail }`
 
 ## POST /api/session/{sessionID}/form/{formID}/reply
 
 Submit an answer to a pending form.
 
-Body:
+Corps :
 
 - `answer: Record<string, Form.Value>`
 
-Returns: nothing
+Renvoie : rien
 
 ## Types
 

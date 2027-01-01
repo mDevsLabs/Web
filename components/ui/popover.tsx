@@ -16,13 +16,29 @@ function PopoverAnchor({ ...props }: React.ComponentProps<typeof Popover.Anchor>
   return <Popover.Anchor data-slot="popover-anchor" {...props} />;
 }
 
+function resolvePopoverTheme(
+  className: string | undefined,
+  fallbackTheme: "light" | "dark"
+): "light" | "dark" {
+  if (!className) return fallbackTheme;
+  const tokens = className.trim().split(/\s+/);
+  if (tokens.includes("light")) return "light";
+  if (tokens.includes("dark")) return "dark";
+  return fallbackTheme;
+}
+
 function PopoverContent({
   className,
   align = "center",
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof Popover.Content>) {
-  const theme = useMdevsTheme();
+  const hostTheme = useMdevsTheme();
+  const explicitTheme = props["data-md-theme" as keyof typeof props] as
+    | "light"
+    | "dark"
+    | undefined;
+  const theme = explicitTheme ?? resolvePopoverTheme(className, hostTheme);
   return (
     <Popover.Portal>
       <Popover.Content

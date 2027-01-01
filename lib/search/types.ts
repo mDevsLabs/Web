@@ -36,13 +36,14 @@
  * dans le registre du serveur — jamais une nouvelle requête côté client.
  */
 export const SEARCH_SOURCE_KEYS = [
+  "alert",
   "audio",
-  "blackline",
   "bot",
   "chat",
   "cli",
   "coder",
   "command",
+  "device",
   "doc",
   "file",
   "image",
@@ -50,12 +51,14 @@ export const SEARCH_SOURCE_KEYS = [
   "memory",
   "message",
   "model",
+  "music",
   "page",
   "planning",
   "plugin",
   "project",
   "quizzly",
   "run",
+  "settings",
   "site",
   "skill",
   "stats",
@@ -70,13 +73,14 @@ export function isSearchSourceKey(value: string): value is SearchSourceKey {
 
 /** Étiquettes des sources : un seul endroit fait autorité sur la casse. */
 export const SEARCH_SOURCE_LABELS: Record<SearchSourceKey, string> = {
+  alert: "Alertes de veille",
   audio: "Générations audio",
-  blackline: "Blackline (Jeu 3D)",
-  bot: "Bots",
+  bot: "Modèles d'Agents",
   chat: "Discussions",
   cli: "mAI CLI & Commandes",
   coder: "mAI Code (Atelier de code)",
   command: "Commandes",
+  device: "Appareils connectés",
   doc: "Fichiers de projet",
   file: "Fichiers",
   image: "Générations d'images",
@@ -84,17 +88,100 @@ export const SEARCH_SOURCE_LABELS: Record<SearchSourceKey, string> = {
   memory: "Mémoire",
   message: "Messages",
   model: "Modèles",
+  music: "mAI Music",
   page: "Pages",
   planning: "Planification",
   plugin: "Plugins",
   project: "Projets",
   quizzly: "Quizzly (Quiz & Matières)",
   run: "Étapes d'agent",
+  settings: "Paramètres & Raccourcis",
   site: "Site officiel & Docs",
   skill: "Skills",
   stats: "Modèles utilisés",
   vibe: "Vibe (Réseau social)",
 };
+
+const OPERATOR_ALIAS_MAP: Record<string, SearchSourceKey[]> = {
+  alerte: ["alert"],
+  alertes: ["alert"],
+  appareil: ["device"],
+  appareils: ["device"],
+  audio: ["audio"],
+  bot: ["bot"],
+  bots: ["bot"],
+  chat: ["chat"],
+  chats: ["chat"],
+  device: ["device"],
+  discussion: ["chat"],
+  discussions: ["chat"],
+  doc: ["doc"],
+  fichier: ["file", "doc"],
+  fichiers: ["file", "doc"],
+  file: ["file", "doc"],
+  image: ["image"],
+  images: ["image"],
+  mcp: ["mcp"],
+  memoire: ["memory"],
+  memory: ["memory"],
+  message: ["message"],
+  messages: ["message"],
+  modele: ["model"],
+  modeles: ["model"],
+  music: ["music"],
+  musique: ["music"],
+  page: ["page"],
+  pages: ["page"],
+  parametre: ["settings"],
+  parametres: ["settings"],
+  planning: ["planning"],
+  plugin: ["plugin"],
+  plugins: ["plugin"],
+  project: ["project"],
+  projet: ["project"],
+  projets: ["project"],
+  quizzly: ["quizzly"],
+  settings: ["settings"],
+  site: ["site"],
+  skill: ["skill"],
+  skills: ["skill"],
+  vibe: ["vibe"],
+};
+
+/**
+ * Extrait les opérateurs `in:<source>` d'une requête utilisateur (ex. `in:music lofi`)
+ * pour restreindre l'index côté serveur sans interroger les autres sources.
+ */
+export function parseInternalSearchOperators(rawQuery: string): {
+  query: string;
+  sources: SearchSourceKey[];
+} {
+  const sources = new Set<SearchSourceKey>();
+  const keptTokens: string[] = [];
+  for (const token of rawQuery.trim().split(/\s+/)) {
+    const match = token.match(/^in:([a-z0-9_-]+)$/i);
+    if (match) {
+      const normalized = match[1]
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "");
+      const mapped = OPERATOR_ALIAS_MAP[normalized];
+      if (mapped) {
+        for (const key of mapped) sources.add(key);
+        continue;
+      }
+      if (isSearchSourceKey(normalized)) {
+        sources.add(normalized);
+        continue;
+      }
+    }
+    if (token) keptTokens.push(token);
+  }
+  return {
+    query: keptTokens.join(" ").trim(),
+    sources: [...sources],
+  };
+}
 
 /** Un résultat, quelle que soit sa source. */
 export type SearchHit = {

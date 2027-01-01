@@ -57,6 +57,7 @@ export function useInfiniteFeed<T extends { id?: string | number }>({
     seeded ? Boolean(initialNextCursor) : true
   );
   const inFlightRef = useRef(false);
+  const loadGenRef = useRef(0);
   const fetchPageRef = useRef(fetchPage);
   // Le saut n'est valable que pour le TOUT premier déclenchement de l'effet
   // d'resetKey ; après, resetKey/refresh repassent par l'API.
@@ -68,13 +69,22 @@ export function useInfiniteFeed<T extends { id?: string | number }>({
   }, [fetchPage]);
 
   const load = useCallback(async (cursor?: string, isInitial = false) => {
-    if (inFlightRef.current) return;
+    // BUG-40 : un rechargement initial (changement d'onglet/filtre ou refresh)
+    // ne doit jamais être abandonné si un fetch précédent est en vol ; seul
+    // loadMore est ignoré tant qu'un chargement est actif.
+    if (!isInitial && inFlightRef.current) return;
+    const gen = ++loadGenRef.current;
     inFlightRef.current = true;
-    if (isInitial) setIsLoading(true);
-    else setIsLoadingMore(true);
+    if (isInitial) {
+      setIsLoading(true);
+      setIsLoadingMore(false);
+    } else {
+      setIsLoadingMore(true);
+    }
     setError(null);
     try {
       const res = await fetchPageRef.current(cursor);
+      if (gen !== loadGenRef.current) return;
       setItems((prev) => {
         if (isInitial) return res.items;
         // Garde anti-doublon (posts éventuellement rejoués par le rang)
@@ -85,11 +95,14 @@ export function useInfiniteFeed<T extends { id?: string | number }>({
       hasMoreRef.current = Boolean(res.nextCursor);
       setHasMore(Boolean(res.nextCursor));
     } catch (err: any) {
+      if (gen !== loadGenRef.current) return;
       setError(err?.message || "Impossible de charger le fil.");
     } finally {
-      inFlightRef.current = false;
-      setIsLoading(false);
-      setIsLoadingMore(false);
+      if (gen === loadGenRef.current) {
+        inFlightRef.current = false;
+        setIsLoading(false);
+        setIsLoadingMore(false);
+      }
     }
   }, []);
 

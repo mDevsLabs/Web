@@ -263,7 +263,7 @@ const layer = Layer.effect(
       audiences: ["local"],
       defaultAudience: "local",
       prompt:
-        "Artifacts are served as HTML by this mAI Code server under a path of its own, so link assets relatively (./app.js, Vite's base: './'). Only people who can reach this server can open them.",
+        "Artifacts are served as HTML by this mAICLI server under a path of its own, so link assets relatively (./app.js, Vite's base: './'). Only people who can reach this server can open them.",
       destination: () => Effect.succeed("local"),
       create: (input) => Effect.succeed({ url: viewURL(input.id) }),
       update: (id) => Effect.succeed({ url: viewURL(id) }),

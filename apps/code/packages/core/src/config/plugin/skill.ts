@@ -11,12 +11,26 @@ import { Config } from "../../config.js"
 import { Watcher } from "../../filesystem/watcher.js"
 import { Location } from "../../location.js"
 import { AbsolutePath } from "../../schema.js"
+import {
+  type ConfigOrigin,
+  type ConfigOriginRoots,
+  buildApprovalPrompt,
+  canonicalizeWithLongestPrefix,
+  computeConfigContentHash,
+  estAutorise,
+  isCanonicalPathWithin,
+  isCapabilityApproved,
+  isRemoteExecution,
+  isTrustedUserOrSystemOrigin,
+  resolveEntryOrigin,
+} from "../../security/workspace-trust.js"
 import { Skill } from "../../skill.js"
 import { SkillDiscovery } from "../../skill/discovery.js"
+import { ConfigDiscovery } from "../discovery.js"
 import { SkillFile } from "./skill-file.js"
 import { SkillScan } from "./skill-scan.js"
 
-type Source = Skill.DirectorySource | Skill.UrlSource
+type Source = (Skill.DirectorySource | Skill.UrlSource) & { readonly origin: ConfigOrigin }
 
 /**
  * Watches skill sources and coalesces bursts of file events into one serialized rescan.
@@ -27,26 +41,63 @@ const sourceWatches = Effect.fnUntraced(function* () {
   const watches = yield* FiberMap.make<string>()
   const changes = yield* PubSub.sliding<string>(1)
   const lock = Semaphore.makeUnsafe(1)
-  const key = (type: "file" | "directory", target: string) => `${type}:${path.resolve(target)}`
+  const key = (type: "file" | "directory", target: string, identity?: string) =>
+    identity ? `${type}\0${path.resolve(target)}\0${identity}` : `${type}\0${path.resolve(target)}`
+
+  let kept: Set<string> | undefined
+
+  const removeMatching = (type: "file" | "directory", target: string, except?: string): Effect.Effect<void> =>
+    Effect.suspend(() => {
+      const base = key(type, target)
+      const prefix = `${base}\0`
+      const matches = Array.from(watches, ([id]) => id).filter(
+        (id) => id !== except && (id === base || id.startsWith(prefix)),
+      )
+      for (const id of matches) kept?.delete(id)
+      if (except === undefined) kept?.delete(base)
+      return Effect.forEach(matches, (id) => FiberMap.remove(watches, id), { discard: true })
+    })
 
   const watch = Effect.fn("ConfigSkillPlugin.watch")(function* (target: string, type: "file" | "directory") {
     const resolved = path.resolve(target)
-    const updates = yield* watcher.subscribe(
-      type === "directory" ? { path: resolved, type, ignore: SkillScan.ignore } : { path: resolved, type },
-    )
-    yield* FiberMap.run(
-      watches,
-      key(type, resolved),
-      updates.pipe(Stream.runForEach((update) => PubSub.publish(changes, update.path).pipe(Effect.asVoid))),
-      { onlyIfMissing: true, startImmediately: true },
-    )
+    const identity = type === "directory" ? yield* Watcher.directoryIdentity(resolved) : undefined
+    const id = key(type, resolved, identity)
+    kept?.add(id)
+    // Stop and await any stale watch for the same target before opening the replacement so
+    // @parcel/watcher finishes unsubscribing before the new subscription is created.
+    yield* removeMatching(type, resolved, id)
+    yield* watcher
+      .subscribe(type === "directory" ? { path: resolved, type, ignore: SkillScan.ignore } : { path: resolved, type })
+      .pipe(
+        Effect.flatMap(Stream.runForEach((update) => PubSub.publish(changes, update.path).pipe(Effect.asVoid))),
+        FiberMap.run(watches, id, { onlyIfMissing: true, startImmediately: true }),
+      )
   })
 
   return {
     watch,
     /** Drops a watch for a target that disappeared, so its re-creation is watched again. */
-    forget: (type: "file" | "directory", target: string) => FiberMap.remove(watches, key(type, target)),
-    clear: FiberMap.clear(watches),
+    forget: (type: "file" | "directory", target: string) => removeMatching(type, target),
+    /** Retains watches recorded during `effect` and drops only stale entries once it completes. */
+    sync: <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+      Effect.suspend(() => {
+        const desired = new Set<string>()
+        kept = desired
+        return effect.pipe(
+          Effect.tap(() =>
+            Effect.forEach(
+              Array.from(watches, ([id]) => id).filter((id) => !desired.has(id)),
+              (id) => FiberMap.remove(watches, id),
+              { discard: true },
+            ),
+          ),
+          Effect.ensuring(
+            Effect.sync(() => {
+              if (kept === desired) kept = undefined
+            }),
+          ),
+        )
+      }),
     /** Feeds one change into the rescan pipeline. */
     publish: (file: string) => PubSub.publish(changes, file).pipe(Effect.asVoid),
     /** Serializes rescans so two config updates cannot interleave their watch sets. */
@@ -76,6 +127,16 @@ export const Plugin = define({
     const fs = yield* FSUtil.Service
     const global = yield* Global.Service
     const location = yield* Location.Service
+    const systemDir = ConfigDiscovery.systemDirectory()
+    const roots: ConfigOriginRoots = {
+      globalDir: global.config,
+      globalHome: global.home,
+      globalDataDir: global.data,
+      systemDir,
+      workspaceDir: location.directory,
+      workspaceID: location.workspaceID,
+      isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+    }
     const loaded: { sources: Source[]; skills: Skill.Info[]; complete: boolean } = {
       sources: [],
       skills: [],
@@ -119,24 +180,46 @@ export const Plugin = define({
         if (result.some((item) => Skill.Source.equals(item, source))) return
         result.push(source)
       }
-      const directories = entries.flatMap((entry) => (entry.type === "directory" ? [entry.path] : []))
-      const items = entries.flatMap((entry) => (entry.type === "document" ? (entry.info.skills ?? []) : []))
-      for (const directory of directories) {
-        add(Skill.DirectorySource.make({ type: "directory", path: AbsolutePath.make(path.join(directory, "skill")) }))
-        add(Skill.DirectorySource.make({ type: "directory", path: AbsolutePath.make(path.join(directory, "skills")) }))
-      }
-      for (const item of items) {
-        if (URL.canParse(item) && /^(https?:)$/.test(new URL(item).protocol)) {
-          add(Skill.UrlSource.make({ type: "url", url: item }))
+      for (const entry of entries) {
+        const origin = resolveEntryOrigin(entry, roots)
+        if (entry.type === "directory") {
+          add({
+            ...Skill.DirectorySource.make({
+              type: "directory",
+              path: AbsolutePath.make(path.join(entry.path, "skill")),
+            }),
+            origin,
+          })
+          add({
+            ...Skill.DirectorySource.make({
+              type: "directory",
+              path: AbsolutePath.make(path.join(entry.path, "skills")),
+            }),
+            origin,
+          })
           continue
         }
-        const expanded = item.startsWith("~/") ? path.join(global.home, item.slice(2)) : item
-        add(
-          Skill.DirectorySource.make({
-            type: "directory",
-            path: AbsolutePath.make(path.isAbsolute(expanded) ? expanded : path.join(location.directory, expanded)),
-          }),
-        )
+        if (entry.type !== "document") continue
+        for (const item of entry.info.skills ?? []) {
+          if (URL.canParse(item) && /^(https?:)$/.test(new URL(item).protocol)) {
+            if (!estAutorise(origin, "network")) continue
+            add({ ...Skill.UrlSource.make({ type: "url", url: item }), origin })
+            continue
+          }
+          const expanded = FSUtil.expandHome(item, global.home)
+          if (!estAutorise(origin, "host_read")) {
+            if (item.startsWith("~/") || path.isAbsolute(item)) continue
+            const candidate = canonicalizeWithLongestPrefix(path.join(location.directory, expanded))
+            if (!isCanonicalPathWithin(location.directory, candidate)) continue
+          }
+          add({
+            ...Skill.DirectorySource.make({
+              type: "directory",
+              path: AbsolutePath.make(path.isAbsolute(expanded) ? expanded : path.join(location.directory, expanded)),
+            }),
+            origin,
+          })
+        }
       }
       return result
     }
@@ -155,14 +238,20 @@ export const Plugin = define({
             )
       // A failed pull yields no directories, the same as an empty index.
       if (source.type === "url" && directories.length === 0) loaded.complete = false
-      const roots = (yield* Effect.forEach(directories, watchDirectory)).flat()
+      const rootsWatched = (yield* Effect.forEach(directories, watchDirectory)).flat()
       const skills: Skill.Info[] = []
+      const pendingHashParts: Array<{ readonly file: string; readonly content: string }> = []
       for (const directory of directories) {
         for (const filepath of yield* SkillScan.scan(directory)) {
           const resolved = yield* fs.realPath(filepath).pipe(Effect.orElseSucceed(() => filepath))
-          if (!roots.some((root) => FSUtil.contains(root, resolved))) yield* sources.watch(resolved, "file")
+          if (!estAutorise(source.origin, "host_read") && !isCanonicalPathWithin(directory, resolved)) {
+            yield* Effect.logWarning("skill hors répertoire source ignoré", { filepath, origin: source.origin })
+            continue
+          }
+          if (!rootsWatched.some((root) => FSUtil.contains(root, resolved))) yield* sources.watch(resolved, "file")
           const content = yield* fs.readFileStringSafe(filepath).pipe(Effect.orElseSucceed(() => undefined))
           if (!content) continue
+          pendingHashParts.push({ file: path.relative(directory, filepath), content })
           const parsed = SkillFile.parse(directory, filepath, content)
           if (parsed._tag === "Skipped") {
             yield* Effect.logDebug("skill file skipped", {
@@ -172,7 +261,32 @@ export const Plugin = define({
             })
             continue
           }
-          skills.push(parsed.skill)
+          // SEC-09 : encadrer le contenu des skills issus d'un projet ou d'une URL comme données non fiables.
+          const framedSkill = isTrustedUserOrSystemOrigin(source.origin)
+            ? parsed.skill
+            : Skill.Info.make({
+                ...parsed.skill,
+                content: `<untrusted_repository_data source="${source.origin}">\n${parsed.skill.content}\n</untrusted_repository_data>`,
+              })
+          skills.push(framedSkill)
+        }
+      }
+      // SEC-09 : tout skill URL d'un projet trusté exige un hash SHA-256 approuvé (invalidation si le contenu change).
+      if (source.type === "url" && source.origin === "project_trusted" && pendingHashParts.length > 0) {
+        const contentHash = computeConfigContentHash({ url: source.url, files: pendingHashParts })
+        const approvalSource = `skill-url:${source.url}`
+        const approved = isCapabilityApproved({
+          workspaceDir: location.directory,
+          globalDataDir: global.data,
+          capability: "network",
+          source: approvalSource,
+          contentHash,
+          isRemoteRun: roots.isRemoteRun,
+          workspaceID: location.workspaceID,
+        })
+        if (!approved) {
+          yield* Effect.logWarning(buildApprovalPrompt({ capability: "network", source: approvalSource, contentHash }))
+          return []
         }
       }
       yield* Effect.logDebug("skill source loaded", {
@@ -193,13 +307,29 @@ export const Plugin = define({
           if (loaded.complete && isDeepStrictEqual(loaded.sources, next)) return false
           loaded.sources = next
         }
-        yield* sources.clear
         loaded.complete = true
         const skills = new Map<Skill.ID, Skill.Info>()
+        const trustedIds = new Set<Skill.ID>([Skill.ID.make("mai"), Skill.ID.make("report")])
         const current = loaded.sources
-        for (const source of current) {
-          for (const skill of yield* load(source)) skills.set(skill.id, skill)
-        }
+        yield* sources.sync(
+          Effect.gen(function* () {
+            for (const source of current) {
+              const sourceTrusted = isTrustedUserOrSystemOrigin(source.origin)
+              for (const skill of yield* load(source)) {
+                // SEC-09 : anti-shadowing des skills builtin/globaux par une origine projet/non-confiance.
+                if (!sourceTrusted && trustedIds.has(skill.id)) {
+                  yield* Effect.logWarning("skill projet homonyme d’un skill protégé ignoré", {
+                    skill: skill.id,
+                    origin: source.origin,
+                  })
+                  continue
+                }
+                if (sourceTrusted) trustedIds.add(skill.id)
+                skills.set(skill.id, skill)
+              }
+            }
+          }),
+        )
         loaded.skills = Array.from(skills.values())
         if (file) {
           yield* Effect.logInfo("skills rescanned", {
@@ -242,21 +372,24 @@ export const CompatibilityPlugin = define({
 
     const refresh = Effect.fn("ConfigCompatibilityPlugin.refresh")(
       function* () {
-        yield* sources.clear
         const roots = yield* compatibility()
         const directories = [...roots.claude, ...roots.agents].map((root) => path.join(root, "skills"))
         const loaded = new Map<Skill.ID, Skill.Info>()
-        for (const directory of directories) {
-          const resolved = yield* fs.realPath(directory).pipe(Effect.orElseSucceed(() => undefined))
-          if (!resolved) continue
-          yield* sources.watch(resolved, "directory")
-          for (const filepath of yield* SkillScan.scan(resolved)) {
-            const content = yield* fs.readFileStringSafe(filepath).pipe(Effect.orElseSucceed(() => undefined))
-            if (!content) continue
-            const parsed = SkillFile.parse(resolved, filepath, content)
-            if (parsed._tag === "Parsed") loaded.set(parsed.skill.id, parsed.skill)
-          }
-        }
+        yield* sources.sync(
+          Effect.gen(function* () {
+            for (const directory of directories) {
+              const resolved = yield* fs.realPath(directory).pipe(Effect.orElseSucceed(() => undefined))
+              if (!resolved) continue
+              yield* sources.watch(resolved, "directory")
+              for (const filepath of yield* SkillScan.scan(resolved)) {
+                const content = yield* fs.readFileStringSafe(filepath).pipe(Effect.orElseSucceed(() => undefined))
+                if (!content) continue
+                const parsed = SkillFile.parse(resolved, filepath, content)
+                if (parsed._tag === "Parsed") loaded.set(parsed.skill.id, parsed.skill)
+              }
+            }
+          }),
+        )
         skills.splice(0, skills.length, ...loaded.values())
       },
       (effect) => sources.serialized(effect),

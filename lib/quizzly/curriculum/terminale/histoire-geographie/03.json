@@ -1,2733 +1,2755 @@
 {
+  "flashcards": [
+    {
+      "answer": "Géologie des bassins sédimentaires / Contrôle politique des gisements (OPEP, alliances)",
+      "hint": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+      "id": "terminale-histoire-geographie-03-fc-1",
+      "question": "Quels facteurs expliquent la concentration géographique des réserves de pétrole ?"
+    },
+    {
+      "answer": "Répartition inégale et demande croissante / Usages agricoles et urbains en hausse",
+      "hint": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+      "id": "terminale-histoire-geographie-03-fc-2",
+      "question": "Pourquoi l'eau douce est-elle une ressource stratégique au XXIe siècle ?"
+    },
+    {
+      "answer": "Coltan et or en RDC / Lithium et cobalt pour batteries",
+      "hint": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+      "id": "terminale-histoire-geographie-03-fc-3",
+      "question": "Quels minerais alimentent tensions et financement de conflits ?"
+    },
+    {
+      "answer": "Élevage bovin et exportations / Cultures de rente (soja)",
+      "hint": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+      "id": "terminale-histoire-geographie-03-fc-4",
+      "question": "Quelles logiques expliquent la déforestation en Amazonie ?"
+    }
+  ],
   "id": "terminale-histoire-geographie-03",
-  "year": "terminale",
-  "subject": "histoire-geographie",
-  "title": "L'environnement, entre exploitation et protection",
   "order": 3,
+  "subject": "histoire-geographie",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Confondre mondialisation et internationalisation (la mondialisation est une interdépendance globale et instantanée).",
+      "Croire que les flux ne concernent que les marchandises (les flux d'informations et de capitaux sont majeurs)."
+    ],
+    "formulaOrRule": "Mondialisation = Réseaux de transport + TIC + Libéralisation des échanges + FTN",
+    "keyPoints": [
+      "Les façades maritimes (Asie orientale, Europe du Nord, Amérique du Nord) concentrent l'essentiel du commerce mondial (maritimisation).",
+      "Les métropoles globales (New York, Londres, Tokyo, Paris) commandent les flux financiers, culturels et technologiques.",
+      "Des inégalités spatiales fortes : intégration des littoraux et métropoles, marginalisation des territoires enclavés."
+    ],
+    "mnemonic": "Pôles, Flux, Réseaux : la mondialisation interconnecte les métropoles côtières.",
+    "summary": "La mondialisation organise l'espace mondial en réseaux hiérarchisés, favorisant la littoralisation et la métropolisation des activités économiques.",
+    "title": "Mondialisation & Dynamiques territoriales"
+  },
+  "title": "L'environnement, entre exploitation et protection",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Ressources et conflits",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Énergies fossiles et géopolitique",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "prompt": "Quels facteurs expliquent la concentration géographique des réserves de pétrole ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Géologie des bassins sédimentaires",
                 "Contrôle politique des gisements (OPEP, alliances)",
                 "Production immédiate par désertification",
                 "Absence de consommation dans les pays industrialisés"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quels facteurs expliquent la concentration géographique des réserves de pétrole ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "prompt": "L'OPEP regroupe principalement :",
+              "correctAnswers": [0],
+              "explanation": "Coordination des exportateurs depuis 1960.",
+              "id": "q2",
               "options": [
                 "Des pays exportateurs de pétrole",
                 "Des importateurs d'uranium",
                 "L'Union européenne",
                 "Les États-Unis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coordination des exportateurs depuis 1960."
+              "question": "L'OPEP regroupe principalement :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "prompt": "Le choc pétrolier de 1973 illustre surtout :",
+              "correctAnswers": [0],
+              "explanation": "Embargo et flambée après la guerre du Kippour.",
+              "id": "q3",
               "options": [
                 "La vulnérabilité des économies importatrices",
                 "La fin du pétrole mondial",
                 "L'autarcie française",
                 "Des prix durablement bas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Embargo et flambée après la guerre du Kippour."
+              "question": "Le choc pétrolier de 1973 illustre surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "prompt": "Le gaz de schiste aux États-Unis entraîne :",
+              "correctAnswers": [0],
+              "explanation": "La fracturation hydraulique transforme le bilan énergétique.",
+              "id": "q4",
               "options": [
                 "Relance de production et controverses environnementales",
                 "Zéro émission de CO2",
                 "Fin des relations avec le Golfe",
                 "Interdiction du nucléaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fracturation hydraulique transforme le bilan énergétique."
+              "question": "Le gaz de schiste aux États-Unis entraîne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "prompt": "Le « peak oil » désigne :",
+              "correctAnswers": [0],
+              "explanation": "Théorie du pic de Hubbert sur les gisements conventionnels.",
+              "id": "q5",
               "options": [
                 "Un maximum de production puis un déclin",
                 "Une formation instantanée de pétrole",
                 "L'exportation par tous les États",
                 "Le remplacement immédiat par le charbon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Théorie du pic de Hubbert sur les gisements conventionnels."
+              "question": "Le « peak oil » désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "prompt": "Ormuz et Suez sont stratégiques car :",
+              "correctAnswers": [0],
+              "explanation": "Les chokepoints rendent les approvisionnements fragiles.",
+              "id": "q6",
               "options": [
                 "Ils concentrent une part majeure des flux d'hydrocarbures",
                 "Ils sont réservés au tourisme",
                 "Ils évitent tout conflit",
                 "Ils ne concernent que l'Asie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les chokepoints rendent les approvisionnements fragiles."
+              "question": "Ormuz et Suez sont stratégiques car :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "prompt": "La rente pétrolière peut provoquer le « mal hollandais » :",
+              "correctAnswers": [0],
+              "explanation": "La survalorisation monétaire nuit à d'autres secteurs.",
+              "id": "q7",
               "options": [
                 "Monnaie surévaluée et industrie affaiblie",
                 "Absence de monnaie nationale",
                 "Disparition des gisements",
                 "Interdiction des exportations"
               ],
-              "correctAnswers": [0],
-              "explanation": "La survalorisation monétaire nuit à d'autres secteurs."
+              "question": "La rente pétrolière peut provoquer le « mal hollandais » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "prompt": "Le charbon reste massif au XXIe siècle surtout en :",
+              "correctAnswers": [0],
+              "explanation": "Électricité et industrialisation y restent très charbonnées.",
+              "id": "q8",
               "options": [
                 "Chine et Inde",
                 "Islande",
                 "Luxembourg",
                 "Antarctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Électricité et industrialisation y restent très charbonnées."
+              "question": "Le charbon reste massif au XXIe siècle surtout en :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "prompt": "La combustion des fossiles émet surtout :",
+              "correctAnswers": [0],
+              "explanation": "Principale source anthropique de réchauffement.",
+              "id": "q9",
               "options": [
                 "Du CO2 et des gaz à effet de serre",
                 "Uniquement de l'ozone stratosphérique sans climat",
                 "De la lumière sans gaz",
                 "Aucun gaz"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principale source anthropique de réchauffement."
+              "question": "La combustion des fossiles émet surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "prompt": "La sécurité énergétique intègre aujourd'hui :",
+              "correctAnswers": [0],
+              "explanation": "Résilience des approvisionnements et objectifs climatiques.",
+              "id": "q10",
               "options": [
                 "Diversification et transition bas-carbone",
                 "Dépendance à un seul fournisseur",
                 "Rejet des ENR",
                 "Stocks illimités gratuits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Résilience des approvisionnements et objectifs climatiques."
+              "question": "La sécurité énergétique intègre aujourd'hui :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Énergies fossiles et géopolitique"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "L'eau, ressource disputée",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "prompt": "Pourquoi l'eau douce est-elle une ressource stratégique au XXIe siècle ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Répartition inégale et demande croissante",
                 "Identique à l'eau salée pour l'irrigation",
                 "Usages agricoles et urbains en hausse",
                 "Inépuisable partout sans stress"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Pourquoi l'eau douce est-elle une ressource stratégique au XXIe siècle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "prompt": "Le bassin du Nil oppose surtout :",
+              "correctAnswers": [0],
+              "explanation": "Le barrage GERD alimente des tensions avec l'aval.",
+              "id": "q2",
               "options": [
                 "Égypte, Éthiopie et Soudan",
                 "France et Allemagne",
                 "Brésil et Argentine",
                 "Japon et Corée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le barrage GERD alimente des tensions avec l'aval."
+              "question": "Le bassin du Nil oppose surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "prompt": "L'eau virtuelle mesure :",
+              "correctAnswers": [0],
+              "explanation": "Exporter du blé exporte aussi l'eau utilisée pour le produire.",
+              "id": "q3",
               "options": [
                 "L'eau incorporée aux biens échangés",
                 "Les nuages uniquement",
                 "Les pluies océaniques sans usage",
                 "Les glaciers sans fonte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exporter du blé exporte aussi l'eau utilisée pour le produire."
+              "question": "L'eau virtuelle mesure :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "prompt": "La mer d'Aral a régressé surtout à cause de :",
+              "correctAnswers": [0],
+              "explanation": "Détournement massif des affluents.",
+              "id": "q4",
               "options": [
                 "Irrigation cotonnière soviétique",
                 "Tsunamis",
                 "Montée générale des océans",
                 "Déforestation amazonienne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Détournement massif des affluents."
+              "question": "La mer d'Aral a régressé surtout à cause de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "prompt": "Un aquifère fossile se caractérise par :",
+              "correctAnswers": [0],
+              "explanation": "Pompage intensif sans recharge rapide.",
+              "id": "q5",
               "options": [
                 "Une recharge très lente",
                 "Un remplissage annuel garanti",
                 "Une salinité nulle obligatoire",
                 "Une localisation uniquement alpine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pompage intensif sans recharge rapide."
+              "question": "Un aquifère fossile se caractérise par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "prompt": "Le Jourdain est un enjeu car :",
+              "correctAnswers": [0],
+              "explanation": "Israël, Jordanie, Palestine, Syrie.",
+              "id": "q6",
               "options": [
                 "Plusieurs États aux ressources limitées s'y partagent l'eau",
                 "C'est le plus long fleuve du monde",
                 "Il ne coule qu'en hiver",
                 "Il est sans conflit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Israël, Jordanie, Palestine, Syrie."
+              "question": "Le Jourdain est un enjeu car :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "prompt": "La dessalination au Golfe pose problème de :",
+              "correctAnswers": [0],
+              "explanation": "Technique coûteuse et énergivore.",
+              "id": "q7",
               "options": [
                 "Consommation énergétique et rejets salins",
                 "Coût nul",
                 "Production de pétrole",
                 "Gel des pipelines"
               ],
-              "correctAnswers": [0],
-              "explanation": "Technique coûteuse et énergivore."
+              "question": "La dessalination au Golfe pose problème de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "prompt": "Le Punjab indien pompe surtout pour :",
+              "correctAnswers": [0],
+              "explanation": "Révolution verte et surutilisation des nappes.",
+              "id": "q8",
               "options": [
                 "L'agriculture irriguée",
                 "Le tourisme spatial",
                 "La sidérurgie seule",
                 "Refroidir des centrales uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Révolution verte et surutilisation des nappes."
+              "question": "Le Punjab indien pompe surtout pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "prompt": "Un stress hydrique élevé signifie :",
+              "correctAnswers": [0],
+              "explanation": "Concurrence accrue entre usages.",
+              "id": "q9",
               "options": [
                 "Prélèvements proches ou au-delà de la ressource renouvelable",
                 "Excès d'eau permanent",
                 "Absence d'agriculture",
                 "Pluie quotidienne garantie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concurrence accrue entre usages."
+              "question": "Un stress hydrique élevé signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "prompt": "Le droit international de l'eau est surtout :",
+              "correctAnswers": [0],
+              "explanation": "Pas de traité global contraignant pour tous.",
+              "id": "q10",
               "options": [
                 "Fragmenté, bassin par bassin",
                 "Unifié par un tribunal mondial",
                 "Absent",
                 "Réservé aux océans"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de traité global contraignant pour tous."
+              "question": "Le droit international de l'eau est surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'eau, ressource disputée"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Minerais et conflits armés",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "prompt": "Quels minerais alimentent tensions et financement de conflits ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Coltan et or en RDC",
                 "Lithium et cobalt pour batteries",
                 "Sel de cuisine uniquement",
                 "Glace polaire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quels minerais alimentent tensions et financement de conflits ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "prompt": "Le coltan sert surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Fortement demandé pour téléphones et ordinateurs.",
+              "id": "q2",
               "options": [
                 "Composants électroniques (condensateurs)",
                 "Béton armé",
                 "Textile",
                 "Céréales"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fortement demandé pour téléphones et ordinateurs."
+              "question": "Le coltan sert surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "prompt": "Les « minerais de sang » désignent :",
+              "correctAnswers": [0],
+              "explanation": "Commerce peut financer milices.",
+              "id": "q3",
               "options": [
                 "Minerais extraits dans des zones de conflit",
                 "Sel gemme",
                 "Sable des plages uniquement",
                 "Glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commerce peut financer milices."
+              "question": "Les « minerais de sang » désignent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "prompt": "Le lithium est crucial pour :",
+              "correctAnswers": [0],
+              "explanation": "Triangle lithium (Chili, Argentine, Bolivie).",
+              "id": "q4",
               "options": [
                 "Batteries et véhicules électriques",
                 "Pétrole",
                 "Coton",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Triangle lithium (Chili, Argentine, Bolivie)."
+              "question": "Le lithium est crucial pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "prompt": "La RDC concentre une part importante de :",
+              "correctAnswers": [0],
+              "explanation": "Chaîne d'approvisionnement des batteries.",
+              "id": "q5",
               "options": ["Cobalt", "Bananes", "Blé nordique", "Vin"],
-              "correctAnswers": [0],
-              "explanation": "Chaîne d'approvisionnement des batteries."
+              "question": "La RDC concentre une part importante de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "prompt": "Une embargo sur les minerais vise souvent à :",
+              "correctAnswers": [0],
+              "explanation": "Outils de pression internationale.",
+              "id": "q6",
               "options": [
                 "Couper financements armés",
                 "Augmenter la guerre",
                 "Interdire l'électronique mondiale",
                 "Supprimer l'eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outils de pression internationale."
+              "question": "Une embargo sur les minerais vise souvent à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "prompt": "Le recyclage des métaux vise aussi à :",
+              "correctAnswers": [0],
+              "explanation": "Économie circulaire des matériaux.",
+              "id": "q7",
               "options": [
                 "Réduire pression sur gisements",
                 "Augmenter conflits",
                 "Interdire téléphones",
                 "Vider les océans"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie circulaire des matériaux."
+              "question": "Le recyclage des métaux vise aussi à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "prompt": "Les multinationales minières sont critiquées pour :",
+              "correctAnswers": [0],
+              "explanation": "Débats sur gouvernance des ressources.",
+              "id": "q8",
               "options": [
                 "Impacts sociaux et environnementaux locaux",
                 "Absence totale de production",
                 "Travail uniquement en Antarctique",
                 "Zéro profit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débats sur gouvernance des ressources."
+              "question": "Les multinationales minières sont critiquées pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "prompt": "Le cuivre est essentiel pour :",
+              "correctAnswers": [0],
+              "explanation": "Conductivité pour infrastructures.",
+              "id": "q9",
               "options": [
                 "Réseaux électriques et ENR",
                 "Pétrole uniquement",
                 "Textile",
                 "Glaces"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conductivité pour infrastructures."
+              "question": "Le cuivre est essentiel pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "prompt": "La certification « conflict-free » vise :",
+              "correctAnswers": [0],
+              "explanation": "Transparence des chaînes d'approvisionnement.",
+              "id": "q10",
               "options": [
                 "Tracer l'origine des minerais",
                 "Interdire toute mine",
                 "Supprimer l'électronique",
                 "Augmenter les armes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transparence des chaînes d'approvisionnement."
+              "question": "La certification « conflict-free » vise :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Minerais et conflits armés"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Amazonie et déforestation",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "prompt": "Quelles logiques expliquent la déforestation en Amazonie ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Élevage bovin et exportations",
                 "Cultures de rente (soja)",
                 "Ski alpin en forêt",
                 "Pêche en haute montagne"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quelles logiques expliquent la déforestation en Amazonie ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "prompt": "Le Brésil est le premier exportateur mondial de :",
+              "correctAnswers": [0],
+              "explanation": "Lien avec défrichement et prairies.",
+              "id": "q2",
               "options": [
                 "Bœuf et soja (among top)",
                 "Neige",
                 "Pétrole arctique",
                 "Diamants uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien avec défrichement et prairies."
+              "question": "Le Brésil est le premier exportateur mondial de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "prompt": "La déforestation réduit :",
+              "correctAnswers": [0],
+              "explanation": "Forêt amazonienne = réservoir carbone.",
+              "id": "q3",
               "options": [
                 "Puits de carbone et biodiversité",
                 "Uniquement le tourisme",
                 "Le niveau des océans instantanément",
                 "Les émissions de CO2"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forêt amazonienne = réservoir carbone."
+              "question": "La déforestation réduit :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "prompt": "Les territoires indigènes en Amazonie :",
+              "correctAnswers": [0],
+              "explanation": "Enjeux de gouvernance foncière.",
+              "id": "q4",
               "options": [
                 "Protègent parfois mieux la forêt",
                 "Sont toujours responsables du déboisement",
                 "N'existent pas",
                 "Interdisent toute forêt"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeux de gouvernance foncière."
+              "question": "Les territoires indigènes en Amazonie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "prompt": "Le Código Florestal brésilien concerne :",
+              "correctAnswers": [0],
+              "explanation": "Débats sur reserves légales.",
+              "id": "q5",
               "options": [
                 "Règles d'usage des terres",
                 "Pêche en Méditerranée",
                 "Nucléaire",
                 "Autoroutes seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débats sur reserves légales."
+              "question": "Le Código Florestal brésilien concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "prompt": "La route Transamazonienne a favorisé :",
+              "correctAnswers": [0],
+              "explanation": "Ouverture de fronts agricoles.",
+              "id": "q6",
               "options": [
                 "Colonisation et déforestation",
                 "Protection intégrale",
                 "Glaciation",
                 "Pêche arctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ouverture de fronts agricoles."
+              "question": "La route Transamazonienne a favorisé :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "prompt": "Feux amazoniens sont souvent liés à :",
+              "correctAnswers": [0],
+              "explanation": "Usage du feu pour convertir la forêt.",
+              "id": "q7",
               "options": [
                 "Défrichement et sécheresses",
                 "Volcan sous-marin",
                 "Pétrole en Antarctique",
                 "Aucune activité humaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usage du feu pour convertir la forêt."
+              "question": "Feux amazoniens sont souvent liés à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "prompt": "Le « soy moratorium » visait :",
+              "correctAnswers": [0],
+              "explanation": "Accord avec négociants.",
+              "id": "q8",
               "options": [
                 "Soja sans déforestation récente",
                 "Interdiction de manger",
                 "Pêche industrielle",
                 "Charbon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accord avec négociants."
+              "question": "Le « soy moratorium » visait :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "prompt": "La forêt amazonienne influence :",
+              "correctAnswers": [0],
+              "explanation": "« Pompe » climatique régionale.",
+              "id": "q9",
               "options": [
                 "Cycles hydrologiques régionaux et mondes",
                 "Uniquement le Brésil sans climat",
                 "La Lune",
                 "Les marées seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Pompe » climatique régionale."
+              "question": "La forêt amazonienne influence :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "prompt": "L'accord de Paris relie déforestation à :",
+              "correctAnswers": [0],
+              "explanation": "Mécanismes de préservation forestière.",
+              "id": "q10",
               "options": [
                 "Réduction émissions (REDD+)",
                 "Subvention charbon",
                 "Pêche",
                 "Nucléaire seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mécanismes de préservation forestière."
+              "question": "L'accord de Paris relie déforestation à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Amazonie et déforestation"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Océans et surpêche",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "prompt": "Pourquoi les ressources halieutiques sont disputées ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Surpêche et effondrements de stocks",
                 "Zones économiques exclusives (ZEE)",
                 "Absence totale de règles maritimes",
                 "Pêche uniquement fluviale"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Pourquoi les ressources halieutiques sont disputées ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "prompt": "Une ZEE s'étend jusqu'à :",
+              "correctAnswers": [0],
+              "explanation": "Convention UNCLOS 1982.",
+              "id": "q2",
               "options": [
                 "200 milles nautiques",
                 "10 km",
                 "L'orbite lunaire",
                 "1 mille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention UNCLOS 1982."
+              "question": "Une ZEE s'étend jusqu'à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "prompt": "La surpêche signifie :",
+              "correctAnswers": [0],
+              "explanation": "Menace sécurité alimentaire.",
+              "id": "q3",
               "options": [
                 "Prélèvements supérieurs à la régénération",
                 "Pêche interdite partout",
                 "Stocks infinis",
                 "Pêche sans bateaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Menace sécurité alimentaire."
+              "question": "La surpêche signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "prompt": "Le thon rouge méditerranéen illustre :",
+              "correctAnswers": [0],
+              "explanation": "Surpêche et quotas.",
+              "id": "q4",
               "options": [
                 "Pression sur espèces à forte valeur",
                 "Abondance illimitée",
                 "Pêche en montagne",
                 "Absence de commerce"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surpêche et quotas."
+              "question": "Le thon rouge méditerranéen illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "prompt": "L'Arctique devient un enjeu car :",
+              "correctAnswers": [0],
+              "explanation": "Géopolitique polaire.",
+              "id": "q5",
               "options": [
                 "Fonte des glaces ouvre routes et ressources",
                 "Il n'a pas de poisson",
                 "Interdit toute navigation",
                 "Sans pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géopolitique polaire."
+              "question": "L'Arctique devient un enjeu car :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "prompt": "Les « mers grises » désignent :",
+              "correctAnswers": [0],
+              "explanation": "Gouvernance maritime incomplète.",
+              "id": "q6",
               "options": [
                 "Zones de compétence floue en haute mer",
                 "Mers sans poisson",
                 "Déserts",
                 "Lacs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gouvernance maritime incomplète."
+              "question": "Les « mers grises » désignent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "prompt": "La piraterie au large de Somalie était liée à :",
+              "correctAnswers": [0],
+              "explanation": "Revenus et chaos côtier.",
+              "id": "q7",
               "options": [
                 "Effondrement État et pêche illégale",
                 "Tourisme",
                 "Ski",
                 "Vin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Revenus et chaos côtier."
+              "question": "La piraterie au large de Somalie était liée à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "prompt": "L'aquaculture compense partiellement :",
+              "correctAnswers": [0],
+              "explanation": "Mais pose problèmes sanitaires/environnementaux.",
+              "id": "q8",
               "options": [
                 "Déclin de la pêche sauvage",
                 "Toutes les surpêches sans impact",
                 "Disparition des océans",
                 "Charbon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mais pose problèmes sanitaires/environnementaux."
+              "question": "L'aquaculture compense partiellement :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "prompt": "L'UE fixe des quotas via :",
+              "correctAnswers": [0],
+              "explanation": "Gestion des stocks européens.",
+              "id": "q9",
               "options": [
                 "Politique commune des pêches",
                 "OPEP",
                 "OTAN",
                 "NASA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gestion des stocks européens."
+              "question": "L'UE fixe des quotas via :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "prompt": "Les plastics océans menacent :",
+              "correctAnswers": [0],
+              "explanation": "Pollution globalisée des mers.",
+              "id": "q10",
               "options": [
                 "Chaînes alimentaires marines",
                 "Uniquement les plages sans vie",
                 "La Lune",
                 "Le pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pollution globalisée des mers."
+              "question": "Les plastics océans menacent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Océans et surpêche"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Terres rares et numérique",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "prompt": "Pourquoi les terres rares sont stratégiques ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Indispensables à électronique et ENR",
                 "Concentration géographique de l'offre",
                 "Abondantes et uniformément réparties",
                 "Sans lien avec la transition"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Pourquoi les terres rares sont stratégiques ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "prompt": "La Chine domine historiquement :",
+              "correctAnswers": [0],
+              "explanation": "Chaîne intégrée mine-refinement.",
+              "id": "q2",
               "options": [
                 "Transformation des terres rares",
                 "Export bananes seules",
                 "Pêche antarctique",
                 "Vin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaîne intégrée mine-refinement."
+              "question": "La Chine domine historiquement :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "prompt": "Terres rares servent notamment pour :",
+              "correctAnswers": [0],
+              "explanation": "Technologies vertes et numériques.",
+              "id": "q3",
               "options": [
                 "Aimants de éoliennes et écrans",
                 "Pain uniquement",
                 "Charbon",
                 "Sel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Technologies vertes et numériques."
+              "question": "Terres rares servent notamment pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "prompt": "Le néodyme est utilisé pour :",
+              "correctAnswers": [0],
+              "explanation": "Motors ENR et véhicules.",
+              "id": "q4",
               "options": ["Aimants puissants", "Pétrole", "Coton", "Poisson"],
-              "correctAnswers": [0],
-              "explanation": "Motors ENR et véhicules."
+              "question": "Le néodyme est utilisé pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "prompt": "L'Union européenne développe :",
+              "correctAnswers": [0],
+              "explanation": "Réduire dépendance.",
+              "id": "q5",
               "options": [
                 "Stratégie de diversification des approvisionnements",
                 "Interdiction de smartphones",
                 "Charbon massif",
                 "Pêche seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduire dépendance."
+              "question": "L'Union européenne développe :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "prompt": "Extraire terres rares peut :",
+              "correctAnswers": [0],
+              "explanation": "Coûts environnementaux élevés.",
+              "id": "q6",
               "options": [
                 "Polluer sols et eaux localement",
                 "Être sans impact",
                 "Créer de la glace",
                 "Vider l'atmosphère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coûts environnementaux élevés."
+              "question": "Extraire terres rares peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "prompt": "Le Groenland est convoité pour :",
+              "correctAnswers": [0],
+              "explanation": "Fonte libère accès.",
+              "id": "q7",
               "options": [
                 "Potentiel minier et géostratégie",
                 "Bananes",
                 "Désert",
                 "Pétrole uniquement sans minerais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fonte libère accès."
+              "question": "Le Groenland est convoité pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "prompt": "Recyclage des terres rares reste :",
+              "correctAnswers": [0],
+              "explanation": "Défis d'efficacité matière.",
+              "id": "q8",
               "options": [
                 "Limité techniquement et économiquement",
                 "À 100% partout",
                 "Interdit",
                 "Sans intérêt"
               ],
-              "correctAnswers": [0],
-              "explanation": "Défis d'efficacité matière."
+              "question": "Recyclage des terres rares reste :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "prompt": "Guerre commerciale USA-Chine a touché :",
+              "correctAnswers": [0],
+              "explanation": "Arme économique possible.",
+              "id": "q9",
               "options": [
                 "Exportations de terres rares",
                 "Poisson uniquement",
                 "Vin",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arme économique possible."
+              "question": "Guerre commerciale USA-Chine a touché :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "prompt": "Substitution matériaux vise à :",
+              "correctAnswers": [0],
+              "explanation": "Recherche et innovation.",
+              "id": "q10",
               "options": [
                 "Réduire dépendance aux terres rares",
                 "Augmenter conflits",
                 "Interdire ENR",
                 "Supprimer mines"
               ],
-              "correctAnswers": [0],
-              "explanation": "Recherche et innovation."
+              "question": "Substitution matériaux vise à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Terres rares et numérique"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Sécheresse et stress hydrique",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "prompt": "Quels facteurs aggravent le stress hydrique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Changement climatique",
                 "Prélèvements agricoles intensifs",
                 "Pluie garantie partout",
                 "Fonte instantanée des océans"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quels facteurs aggravent le stress hydrique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "prompt": "La Californie connaît des sécheresses liées à :",
+              "correctAnswers": [0],
+              "explanation": "Agriculture et urbanisation.",
+              "id": "q2",
               "options": [
                 "Climat et surutilisation de l'eau",
                 "Excès de pluie",
                 "Pétrole",
                 "Glaces artificielles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agriculture et urbanisation."
+              "question": "La Californie connaît des sécheresses liées à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "prompt": "Le bassin méditerranéen est classé :",
+              "correctAnswers": [0],
+              "explanation": "IPC C: risque sécheresse élevé.",
+              "id": "q3",
               "options": [
                 "Hotspot climatique",
                 "Sans sécheresse",
                 "Pôle froid",
                 "Sans agriculture"
               ],
-              "correctAnswers": [0],
-              "explanation": "IPC C: risque sécheresse élevé."
+              "question": "Le bassin méditerranéen est classé :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "prompt": "La Grande Barrière de corail souffre aussi de :",
+              "correctAnswers": [0],
+              "explanation": "Océans plus chauds.",
+              "id": "q4",
               "options": [
                 "Bleaching lié à réchauffement",
                 "Excès d'eau douce seule",
                 "Charbon",
                 "Pêche en montagne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Océans plus chauds."
+              "question": "La Grande Barrière de corail souffre aussi de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "prompt": "Irrigation intensive en Espagne peut :",
+              "correctAnswers": [0],
+              "explanation": "Maraîchage exportateur.",
+              "id": "q5",
               "options": [
                 "Assécher nappes et rivières",
                 "Créer des glaciers",
                 "Stopper le tourisme",
                 "Produire pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maraîchage exportateur."
+              "question": "Irrigation intensive en Espagne peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "prompt": "Le IPCC relie sécheresses à :",
+              "correctAnswers": [0],
+              "explanation": "Impacts différenciés.",
+              "id": "q6",
               "options": [
                 "Événements plus fréquents/intenses dans certaines régions",
                 "Fin de l'agriculture mondiale",
                 "Pluie uniforme",
                 "Glaciation globale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Impacts différenciés."
+              "question": "Le IPCC relie sécheresses à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "prompt": "Le Sahel illustre :",
+              "correctAnswers": [0],
+              "explanation": "Climat, pastoralisme, ressources.",
+              "id": "q7",
               "options": [
                 "Vulnérabilité hydrique et conflits",
                 "Excès d'eau permanent",
                 "Pôle technologique",
                 "Pétrole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Climat, pastoralisme, ressources."
+              "question": "Le Sahel illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "prompt": "La virtualisation de l'eau peut :",
+              "correctAnswers": [0],
+              "explanation": "Importateurs externalisent consommation.",
+              "id": "q8",
               "options": [
                 "Déplacer stress hydrique via commerce",
                 "Créer de l'eau",
                 "Stopper importations",
                 "Geler fleuves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Importateurs externalisent consommation."
+              "question": "La virtualisation de l'eau peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "prompt": "Adaptation au stress hydrique inclut :",
+              "correctAnswers": [0],
+              "explanation": "Gestion intégrée des ressources.",
+              "id": "q9",
               "options": [
                 "Économie d'eau et réutilisation",
                 "Gaspillage",
                 "Charbon",
                 "Ignorer climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gestion intégrée des ressources."
+              "question": "Adaptation au stress hydrique inclut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "prompt": "Megadrought au Colorado concerne :",
+              "correctAnswers": [0],
+              "explanation": "Lake Mead niveaux bas.",
+              "id": "q10",
               "options": [
                 "Barrages et villes du Sud-Ouest US",
                 "Europe seule",
                 "Antarctique",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lake Mead niveaux bas."
+              "question": "Megadrought au Colorado concerne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sécheresse et stress hydrique"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Corridors et chokepoints",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "prompt": "Pourquoi certains détroits sont des chokepoints ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Concentration des flux énergétiques",
                 "Passage obligé pour le commerce maritime",
                 "Sans intérêt stratégique",
                 "Réservés au tourisme"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Pourquoi certains détroits sont des chokepoints ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "prompt": "Ormuz voit passer une part importante du :",
+              "correctAnswers": [0],
+              "explanation": "Golfe Persique.",
+              "id": "q2",
               "options": [
                 "Pétrole exporté par mer",
                 "Blé uniquement",
                 "Neige",
                 "Vin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Golfe Persique."
+              "question": "Ormuz voit passer une part importante du :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "prompt": "Malacca est crucial pour :",
+              "correctAnswers": [0],
+              "explanation": "Liaison Océan Indien-Pacifique.",
+              "id": "q3",
               "options": [
                 "Approvisionnement Asie en énergie",
                 "Ski",
                 "Pêche alpine",
                 "Charbon seul sans trafic"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liaison Océan Indien-Pacifique."
+              "question": "Malacca est crucial pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "prompt": "Blocage du canal de Suez (2021) a montré :",
+              "correctAnswers": [0],
+              "explanation": "Ever Given.",
+              "id": "q4",
               "options": [
                 "Fragilité des chaînes logistiques",
                 "Autarcie instantanée",
                 "Fin du commerce",
                 "Pétrole gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ever Given."
+              "question": "Blocage du canal de Suez (2021) a montré :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "prompt": "Pipeline Nord Stream illustre :",
+              "correctAnswers": [0],
+              "explanation": "Géopolitique gazière.",
+              "id": "q5",
               "options": [
                 "Gaz russe vers Europe",
                 "Eau potable",
                 "Poisson",
                 "Coton"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géopolitique gazière."
+              "question": "Pipeline Nord Stream illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "prompt": "LNG signifie :",
+              "correctAnswers": [0],
+              "explanation": "Diversifie routes d'approvisionnement.",
+              "id": "q6",
               "options": [
                 "Gaz naturel liquéfié transporté par navires",
                 "Pétrole liquide",
                 "Charbon",
                 "Uranium"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diversifie routes d'approvisionnement."
+              "question": "LNG signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "prompt": "Sanctions sur pétrole/gaz visent :",
+              "correctAnswers": [0],
+              "explanation": "Armes économiques.",
+              "id": "q7",
               "options": [
                 "Pression géopolitique via ressources",
                 "Augmenter biodiversité seule",
                 "Pêche",
                 "Vin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Armes économiques."
+              "question": "Sanctions sur pétrole/gaz visent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "prompt": "Route du Cap si Suez bloqué :",
+              "correctAnswers": [0],
+              "explanation": "Contournement Afrique.",
+              "id": "q8",
               "options": [
                 "Allonge trajets et coûts",
                 "Supprime commerce",
                 "Gèle océans",
                 "Charbon seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contournement Afrique."
+              "question": "Route du Cap si Suez bloqué :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "prompt": "Infrastructures portuaires (Rotterdam) :",
+              "correctAnswers": [0],
+              "explanation": "Hubs logistiques.",
+              "id": "q9",
               "options": [
                 "Nœuds de redistribution énergétique",
                 "Sans trafic",
                 "Montagne",
                 "Désert seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hubs logistiques."
+              "question": "Infrastructures portuaires (Rotterdam) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "prompt": "Cyberattaques sur pipelines montrent :",
+              "correctAnswers": [0],
+              "explanation": "Sécurité énergétique élargie.",
+              "id": "q10",
               "options": [
                 "Vulnérabilité des réseaux critiques",
                 "Absence d'énergie",
                 "Pêche",
                 "Glaces"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécurité énergétique élargie."
+              "question": "Cyberattaques sur pipelines montrent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Corridors et chokepoints"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Accaparement des terres",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "prompt": "Qu'est-ce que le land grabbing ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Acquisition massive de terres agricoles à l'étranger",
                 "Projets bioénergies et sécurité alimentaire",
                 "Redistribution aux paysans sans investisseurs",
                 "Interdiction des exportations"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Qu'est-ce que le land grabbing ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "prompt": "Land grabbing touche souvent :",
+              "correctAnswers": [0],
+              "explanation": "Investisseurs étrangers.",
+              "id": "q2",
               "options": [
                 "Afrique et Asie du Sud-Est",
                 "Antarctique habité",
                 "Lune",
                 "Espace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Investisseurs étrangers."
+              "question": "Land grabbing touche souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "prompt": "Motivations incluent :",
+              "correctAnswers": [0],
+              "explanation": "Accès ressources lointaines.",
+              "id": "q3",
               "options": [
                 "Sécurité alimentaire des importateurs",
                 "Biocarburants",
                 "Créer des déserts volontairement",
                 "Pêche en montagne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accès ressources lointaines."
+              "question": "Motivations incluent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "prompt": "La Banque mondiale a alerté sur :",
+              "correctAnswers": [0],
+              "explanation": "Gouvernance foncière.",
+              "id": "q4",
               "options": [
                 "Transparence et droits locaux",
                 "Interdiction agriculture",
                 "Charbon",
                 "Pétrole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gouvernance foncière."
+              "question": "La Banque mondiale a alerté sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "prompt": "Accaparement peut provoquer :",
+              "correctAnswers": [0],
+              "explanation": "Conflits fonciers.",
+              "id": "q5",
               "options": [
                 "Déplacement de populations",
                 "Plus de forêt partout",
                 "Glaciation",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conflits fonciers."
+              "question": "Accaparement peut provoquer :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "prompt": "Ethiopie/Soudan ont connu :",
+              "correctAnswers": [0],
+              "explanation": "Débats souveraineté alimentaire.",
+              "id": "q6",
               "options": [
                 "Locations massives de terres",
                 "Interdiction agriculture",
                 "Pêche seule",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débats souveraineté alimentaire."
+              "question": "Ethiopie/Soudan ont connu :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "prompt": "Fonds souverains investissent pour :",
+              "correctAnswers": [0],
+              "explanation": "Logique géo-économique.",
+              "id": "q7",
               "options": [
                 "Sécuriser approvisionnements",
                 "Détruire sols",
                 "Vider océans",
                 "Charbon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logique géo-économique."
+              "question": "Fonds souverains investissent pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "prompt": "Organisations paysannes dénoncent :",
+              "correctAnswers": [0],
+              "explanation": "Via Campesina etc.",
+              "id": "q8",
               "options": [
                 "Expropriations et accaparement",
                 "Excès de forêt",
                 "Trop de démocratie",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Via Campesina etc."
+              "question": "Organisations paysannes dénoncent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "prompt": "Le code volontaire FAO (2012) vise :",
+              "correctAnswers": [0],
+              "explanation": "Cadre non contraignant.",
+              "id": "q9",
               "options": [
                 "Bonnes pratiques investissements responsables",
                 "Interdire toute agriculture",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre non contraignant."
+              "question": "Le code volontaire FAO (2012) vise :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "prompt": "Land grabbing lie environnement et :",
+              "correctAnswers": [0],
+              "explanation": "Globalisation des ressources.",
+              "id": "q10",
               "options": [
                 "Géo-économie alimentaire",
                 "Ski",
                 "Lune",
                 "Poisson seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Globalisation des ressources."
+              "question": "Land grabbing lie environnement et :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Accaparement des terres"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Ressources et guerres",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "prompt": "Comment l'environnement entre-t-il dans les conflits armés ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Contrôle de ressources (pétrole, eau)",
                 "Dégradations environnementales des combats",
                 "Guerres sans dimension territoriale",
                 "Partage systématique des ressources"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Comment l'environnement entre-t-il dans les conflits armés ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "prompt": "Guerre du Golfe 1990-1991 liée aussi à :",
-              "options": ["Pétrole koweïtien", "Bananes", "Neige", "Vin"],
               "correctAnswers": [0],
-              "explanation": "Sécurité approvisionnements."
+              "explanation": "Sécurité approvisionnements.",
+              "id": "q2",
+              "options": ["Pétrole koweïtien", "Bananes", "Neige", "Vin"],
+              "question": "Guerre du Golfe 1990-1991 liée aussi à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "prompt": "Incendies de puits au Koweït (1991) :",
+              "correctAnswers": [0],
+              "explanation": "Retour experience écologique guerre.",
+              "id": "q3",
               "options": [
                 "Catastrophe environnementale",
                 "Refroidissement climatique global",
                 "Pêche",
                 "Glaces"
               ],
-              "correctAnswers": [0],
-              "explanation": "Retour experience écologique guerre."
+              "question": "Incendies de puits au Koweït (1991) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "prompt": "Darfour a été analysé avec :",
+              "correctAnswers": [0],
+              "explanation": "Débats sécurité climatique.",
+              "id": "q4",
               "options": [
                 "Stress ressources et climat",
                 "Excès d'eau seule",
                 "Pétrole antarctique",
                 "Ski"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débats sécurité climatique."
+              "question": "Darfour a été analysé avec :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "prompt": "Les « guerres de l'eau » sont :",
+              "correctAnswers": [0],
+              "explanation": "Prospective géopolitique.",
+              "id": "q5",
               "options": [
                 "Hypothèse de tensions futures/locales",
                 "Conflits sans eau",
                 "Guerres lunaires",
                 "Pêche seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prospective géopolitique."
+              "question": "Les « guerres de l'eau » sont :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "prompt": "Minerais en RDC alimentent :",
+              "correctAnswers": [0],
+              "explanation": "Économie de guerre.",
+              "id": "q6",
               "options": [
                 "Financements de milices",
                 "Paix durable automatique",
                 "Pêche",
                 "Vin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie de guerre."
+              "question": "Minerais en RDC alimentent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "prompt": "Sanctions pétrolières visent :",
+              "correctAnswers": [0],
+              "explanation": "Pression économique.",
+              "id": "q7",
               "options": [
                 "Capacité belliqueuse via rente",
                 "Forêts",
                 "Poisson",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression économique."
+              "question": "Sanctions pétrolières visent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "prompt": "Mines antipersonnel laissent :",
+              "correctAnswers": [0],
+              "explanation": "Pollution militaire.",
+              "id": "q8",
               "options": [
                 "Sols inutilisables longtemps",
                 "Plus de biodiversité instantanée",
                 "Pétrole",
                 "Glaces"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pollution militaire."
+              "question": "Mines antipersonnel laissent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "prompt": "Clause « ressources » dans certains traités vise :",
+              "correctAnswers": [0],
+              "explanation": "Coopération internationale.",
+              "id": "q9",
               "options": [
                 "Éviter conflits d'approvisionnement",
                 "Interdire commerce",
                 "Charbon seul",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coopération internationale."
+              "question": "Clause « ressources » dans certains traités vise :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "prompt": "Peacebuilding environnemental inclut :",
+              "correctAnswers": [0],
+              "explanation": "Stabilisation post-conflit.",
+              "id": "q10",
               "options": [
                 "Gestion partagée des ressources",
                 "Destruction des écosystèmes",
                 "Charbon",
                 "Guerre permanente"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stabilisation post-conflit."
+              "question": "Peacebuilding environnemental inclut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ressources et guerres"
         }
-      ]
+      ],
+      "title": "Ressources et conflits"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Transition et acteurs",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Transition énergétique",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "prompt": "Quels piliers compose la transition énergétique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Sobriété et efficacité énergétique",
                 "Décarbonation et ENR",
                 "Charbon sans limite",
                 "Rejet de toute régulation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quels piliers compose la transition énergétique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "prompt": "La France vise via ses lois énergie-climat :",
+              "correctAnswers": [0],
+              "explanation": "Objectifs nationaux et européens.",
+              "id": "q2",
               "options": [
                 "Réduction des émissions et mix bas-carbone",
                 "100% charbon",
                 "Zéro électricité",
                 "Pétrole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectifs nationaux et européens."
+              "question": "La France vise via ses lois énergie-climat :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "prompt": "Le nucléaire français est débattu car :",
+              "correctAnswers": [0],
+              "explanation": "Choix sociopolitiques.",
+              "id": "q3",
               "options": [
                 "Bas carbone mais déchets et centralisation",
                 "Sans électricité",
                 "100% charbon",
                 "Interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix sociopolitiques."
+              "question": "Le nucléaire français est débattu car :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "prompt": "L'effacement énergétique signifie :",
+              "correctAnswers": [0],
+              "explanation": "Efficacité.",
+              "id": "q4",
               "options": [
                 "Réduire consommation sans perdre service",
                 "Augmenter charbon",
                 "Couper l'électricité",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Efficacité."
+              "question": "L'effacement énergétique signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "prompt": "Les ENR intermittentes nécessitent :",
+              "correctAnswers": [0],
+              "explanation": "Intégration système.",
+              "id": "q5",
               "options": [
                 "Stockage et réseaux flexibles",
                 "Rien",
                 "Charbon obligatoire",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intégration système."
+              "question": "Les ENR intermittentes nécessitent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "prompt": "La taxonomie européenne classe :",
+              "correctAnswers": [0],
+              "explanation": "Orientation investissements.",
+              "id": "q6",
               "options": [
                 "Activités durables pour finance",
                 "Poisson",
                 "Pétrole sans critère",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Orientation investissements."
+              "question": "La taxonomie européenne classe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "prompt": "Un PPE fixe :",
+              "correctAnswers": [0],
+              "explanation": "Planification française.",
+              "id": "q7",
               "options": [
                 "Programmation pluriannuelle de l'énergie",
                 "Pêche",
                 "Charbon seul",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Planification française."
+              "question": "Un PPE fixe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "prompt": "La neutralité carbone vise :",
+              "correctAnswers": [0],
+              "explanation": "Objectif 2050 UE.",
+              "id": "q8",
               "options": [
                 "Équilibre émissions et absorptions",
                 "Plus d'émissions",
                 "Charbon",
                 "Pétrole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif 2050 UE."
+              "question": "La neutralité carbone vise :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "prompt": "Les communautés énergétiques citoyennes :",
+              "correctAnswers": [0],
+              "explanation": "Gouvernance locale.",
+              "id": "q9",
               "options": [
                 "Production locale partagée",
                 "Interdisent ENR",
                 "Charbon",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gouvernance locale."
+              "question": "Les communautés énergétiques citoyennes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "prompt": "La transition juste vise à :",
+              "correctAnswers": [0],
+              "explanation": "Dimension sociale.",
+              "id": "q10",
               "options": [
                 "Ne pas laisser perdants sociaux",
                 "Supprimer emplois sans accompagnement",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension sociale."
+              "question": "La transition juste vise à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Transition énergétique"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Accord de Paris et COP",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "prompt": "Que consacre l'accord de Paris (2015) ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Objectif de limiter le réchauffement",
                 "CDN nationales",
                 "Interdiction immédiate de toute énergie",
                 "Souveraineté sans coopération"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Que consacre l'accord de Paris (2015) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "prompt": "Les COP sont :",
+              "correctAnswers": [0],
+              "explanation": "Cadre UNFCCC.",
+              "id": "q2",
               "options": [
                 "Conférences climat de l'ONU",
                 "OPEP",
                 "OTAN",
                 "OMC seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre UNFCCC."
+              "question": "Les COP sont :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "prompt": "La COP21 s'est tenue à :",
+              "correctAnswers": [0],
+              "explanation": "2015.",
+              "id": "q3",
               "options": ["Paris", "Moscou", "Tokyo seul", "Lune"],
-              "correctAnswers": [0],
-              "explanation": "2015."
+              "question": "La COP21 s'est tenue à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "prompt": "Les CDN sont :",
+              "correctAnswers": [0],
+              "explanation": "Engagements souverains.",
+              "id": "q4",
               "options": [
                 "Contributions déterminées au niveau national",
                 "Charbon obligatoire",
                 "Pêche",
                 "Vin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Engagements souverains."
+              "question": "Les CDN sont :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "prompt": "Le « bottom-up » parisien signifie :",
+              "correctAnswers": [0],
+              "explanation": "Architecture flexible.",
+              "id": "q5",
               "options": [
                 "Engagements nationaux agrégés",
                 "Imposition centrale unique",
                 "Sans États",
                 "Charbon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Architecture flexible."
+              "question": "Le « bottom-up » parisien signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "prompt": "Le bilan global (2023) visait à :",
+              "correctAnswers": [0],
+              "explanation": "Global stocktake.",
+              "id": "q6",
               "options": [
                 "Évaluer progrès collectifs",
                 "Interdire COP",
                 "Pétrole seul",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Global stocktake."
+              "question": "Le bilan global (2023) visait à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "prompt": "Kyoto (1997) visait surtout :",
+              "correctAnswers": [0],
+              "explanation": "Protocole pré-Paris.",
+              "id": "q7",
               "options": [
                 "Réductions quotas pays industrialisés",
                 "Fin de démographie",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protocole pré-Paris."
+              "question": "Kyoto (1997) visait surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "prompt": "Les pays émergents demandent :",
+              "correctAnswers": [0],
+              "explanation": "Justice climatique.",
+              "id": "q8",
               "options": [
                 "Financement et transferts technologiques",
                 "Rien",
                 "Plus charbon sans limite",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Justice climatique."
+              "question": "Les pays émergents demandent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "prompt": "Climat et biodiversité COP15 Montréal (2022) :",
+              "correctAnswers": [0],
+              "explanation": "30% protection 2030.",
+              "id": "q9",
               "options": [
                 "Accord cadre nature",
                 "Charbon",
                 "Pétrole seul",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "30% protection 2030."
+              "question": "Climat et biodiversité COP15 Montréal (2022) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "prompt": "Retrait temporaire USA sous Trump a montré :",
+              "correctAnswers": [0],
+              "explanation": "Reversibilité engagements.",
+              "id": "q10",
               "options": [
                 "Fragilité politique des accords",
                 "Unanimité permanente",
                 "Fin climat",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reversibilité engagements."
+              "question": "Retrait temporaire USA sous Trump a montré :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Accord de Paris et COP"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "États et souveraineté",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "prompt": "Quels leviers étatiques pour l'environnement ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Réglementation et normes",
                 "Fiscalité carbone et incitations",
                 "Absence de toute règle",
                 "Dépendance exclusive aux firmes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quels leviers étatiques pour l'environnement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "prompt": "La taxe carbone vise à :",
+              "correctAnswers": [0],
+              "explanation": "Signal-prix.",
+              "id": "q2",
               "options": [
                 "Internaliser le coût de la pollution",
                 "Subventionner charbon",
                 "Interdire ENR",
                 "Supprimer État"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signal-prix."
+              "question": "La taxe carbone vise à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "prompt": "Le principe de précaution :",
+              "correctAnswers": [0],
+              "explanation": "Droit environnemental.",
+              "id": "q3",
               "options": [
                 "Agir face au risque scientifique incertain",
                 "Ignorer risques",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Droit environnemental."
+              "question": "Le principe de précaution :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "prompt": "Le pollueur-payeur signifie :",
+              "correctAnswers": [0],
+              "explanation": "Principe économique.",
+              "id": "q4",
               "options": [
                 "Le responsable assume les coûts",
                 "Gratuité pollution",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe économique."
+              "question": "Le pollueur-payeur signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "prompt": "ZFE en France visent :",
+              "correctAnswers": [0],
+              "explanation": "Mobilité basse émission.",
+              "id": "q5",
               "options": [
                 "Qualité air en agglomération",
                 "Pétrole",
                 "Pêche",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mobilité basse émission."
+              "question": "ZFE en France visent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "prompt": "Le Green Deal européen est :",
+              "correctAnswers": [0],
+              "explanation": "Politique intégrée.",
+              "id": "q6",
               "options": [
                 "Stratégie de transition UE",
                 "Charbon",
                 "Pêche seule",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique intégrée."
+              "question": "Le Green Deal européen est :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "prompt": "Souveraineté énergétique allemande post-2022 :",
+              "correctAnswers": [0],
+              "explanation": "Choc géopolitique russe.",
+              "id": "q7",
               "options": [
                 "Diversification gaz et accélération ENR",
                 "100% charbon sans changement",
                 "Pétrole seul",
                 "Autarcie totale instantanée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choc géopolitique russe."
+              "question": "Souveraineté énergétique allemande post-2022 :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "prompt": "Le CESE n'est pas un État mais illustre :",
+              "correctAnswers": [0],
+              "explanation": "Gouvernance démocratique.",
+              "id": "q8",
               "options": [
                 "Concertation société civile en France",
                 "OTAN",
                 "OPEP",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gouvernance démocratique."
+              "question": "Le CESE n'est pas un État mais illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "prompt": "Le contentieux climatique grandit contre :",
+              "correctAnswers": [0],
+              "explanation": "Justiciabilité du climat.",
+              "id": "q9",
               "options": [
                 "États ou entreprises inactifs",
                 "Forêts",
                 "Poisson",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Justiciabilité du climat."
+              "question": "Le contentieux climatique grandit contre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "prompt": "Subventions fossiles sont critiquées car :",
+              "correctAnswers": [0],
+              "explanation": "Verrou carbonné.",
+              "id": "q10",
               "options": [
                 "Elles contredisent objectifs climat",
                 "Elles n'existent pas",
                 "Elles interdisent charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Verrou carbonné."
+              "question": "Subventions fossiles sont critiquées car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "États et souveraineté"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "ONG et société civile",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "prompt": "Quel rôle pour les ONG environnementales ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Advocacy et expertise",
                 "Mobilisation citoyenne",
                 "Remplacement total des États",
                 "Silence sur multinationales"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quel rôle pour les ONG environnementales ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "prompt": "Greenpeace est connu pour :",
+              "correctAnswers": [0],
+              "explanation": "Militantisme transnational.",
+              "id": "q2",
               "options": [
                 "Actions médiatiques et campagnes",
                 "OPEP",
                 "Charbon",
                 "Banques seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Militantisme transnational."
+              "question": "Greenpeace est connu pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "prompt": "WWF travaille surtout sur :",
+              "correctAnswers": [0],
+              "explanation": "Conservation.",
+              "id": "q3",
               "options": [
                 "Biodiversité et habitats",
                 "Charbon",
                 "Pétrole",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation."
+              "question": "WWF travaille surtout sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "prompt": "Marches pour le climat (2019) montrent :",
+              "correctAnswers": [0],
+              "explanation": "Fridays for Future.",
+              "id": "q4",
               "options": [
                 "Mobilisation jeunesse et société civile",
                 "Absence d'intérêt",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fridays for Future."
+              "question": "Marches pour le climat (2019) montrent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "prompt": "Les ONG participent aux COP comme :",
+              "correctAnswers": [0],
+              "explanation": "Pluralisme négociations.",
+              "id": "q5",
               "options": [
                 "Observateurs et lobby",
                 "Armées",
                 "OPEP",
                 "Banques centrales"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pluralisme négociations."
+              "question": "Les ONG participent aux COP comme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "prompt": "Biodiversité : IPBES produit :",
+              "correctAnswers": [0],
+              "explanation": "Équivalent IPCC pour nature.",
+              "id": "q6",
               "options": [
                 "Évaluations scientifiques",
                 "Charbon",
                 "Pétrole",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Équivalent IPCC pour nature."
+              "question": "Biodiversité : IPBES produit :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "prompt": "Campagnes boycott visent :",
+              "correctAnswers": [0],
+              "explanation": "Consommation responsable.",
+              "id": "q7",
               "options": [
                 "Pression sur entreprises",
                 "États uniquement sans public",
                 "Charbon seul",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Consommation responsable."
+              "question": "Campagnes boycott visent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "prompt": "Les associations locales bloquent parfois :",
+              "correctAnswers": [0],
+              "explanation": "Acceptabilité territoriale.",
+              "id": "q8",
               "options": [
                 "Projets ENR ou infrastructures",
                 "Toute énergie sans débat",
                 "Air",
                 "Eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acceptabilité territoriale."
+              "question": "Les associations locales bloquent parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "prompt": "Transparence des ONG concerne :",
+              "correctAnswers": [0],
+              "explanation": "Crédibilité.",
+              "id": "q9",
               "options": [
                 "Financement et gouvernance",
                 "Secret total",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Crédibilité."
+              "question": "Transparence des ONG concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "prompt": "Société civile et médias :",
+              "correctAnswers": [0],
+              "explanation": "Spiralisation débat public.",
+              "id": "q10",
               "options": [
                 "Sensibilisent l'opinion",
                 "Interdisent science",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spiralisation débat public."
+              "question": "Société civile et médias :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "ONG et société civile"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Entreprises et RSE",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "prompt": "En quoi la RSE environnementale est débattue ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Greenwashing vs engagements mesurables",
                 "Chaînes d'approvisionnement",
                 "Absence d'impact des firmes",
                 "Fin du commerce"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "En quoi la RSE environnementale est débattue ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "prompt": "Greenwashing désigne :",
+              "correctAnswers": [0],
+              "explanation": "Critique marketing vert.",
+              "id": "q2",
               "options": [
                 "Communication écologique trompeuse",
                 "Transparence totale",
                 "Charbon caché",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critique marketing vert."
+              "question": "Greenwashing désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "prompt": "Scope 3 comptabilise :",
+              "correctAnswers": [0],
+              "explanation": "Bilan carbone entreprise.",
+              "id": "q3",
               "options": [
                 "Émissions indirectes de la chaîne de valeur",
                 "Uniquement bureau",
                 "Charbon seul",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bilan carbone entreprise."
+              "question": "Scope 3 comptabilise :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "prompt": "Les multinationales agroalimentaires sont pressées sur :",
+              "correctAnswers": [0],
+              "explanation": "Huile de palme, soja.",
+              "id": "q4",
               "options": [
                 "Déforestation supply chain",
                 "Neige",
                 "Lune",
                 "Pétrole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Huile de palme, soja."
+              "question": "Les multinationales agroalimentaires sont pressées sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "prompt": "ISR en finance signifie :",
+              "correctAnswers": [0],
+              "explanation": "Critères ESG.",
+              "id": "q5",
               "options": [
                 "Investissement socialement responsable",
                 "Charbon pur",
                 "Pêche",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critères ESG."
+              "question": "ISR en finance signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "prompt": "Duty of care (devoir de vigilance) vise :",
+              "correctAnswers": [0],
+              "explanation": "Loi française 2017.",
+              "id": "q6",
               "options": [
                 "Responsabilité filières à l'étranger",
                 "Immunité totale",
                 "Charbon",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loi française 2017."
+              "question": "Duty of care (devoir de vigilance) vise :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "prompt": "Compensation carbone est critiquée si :",
+              "correctAnswers": [0],
+              "explanation": "Risque de report.",
+              "id": "q7",
               "options": [
                 "Elle remplace réductions réelles",
                 "Elle est transparente",
                 "Elle plante des arbres",
                 "Elle mesure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Risque de report."
+              "question": "Compensation carbone est critiquée si :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "prompt": "Économie circulaire vise :",
+              "correctAnswers": [0],
+              "explanation": "Modèle opposed au linéaire.",
+              "id": "q8",
               "options": [
                 "Réduire gaspillage et réutiliser",
                 "Jeter plus",
                 "Charbon",
                 "Pétrole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle opposed au linéaire."
+              "question": "Économie circulaire vise :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "prompt": "Lobbying des fossiles aux COP :",
+              "correctAnswers": [0],
+              "explanation": "Débat gouvernance.",
+              "id": "q9",
               "options": [
                 "Influence négociations",
                 "Absence totale",
                 "Pêche",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat gouvernance."
+              "question": "Lobbying des fossiles aux COP :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "prompt": "Reporting extra-financier DPEF/CSRD :",
+              "correctAnswers": [0],
+              "explanation": "Régulation européenne.",
+              "id": "q10",
               "options": [
                 "Oblige transparence impacts",
                 "Secret",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Régulation européenne."
+              "question": "Reporting extra-financier DPEF/CSRD :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Entreprises et RSE"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Énergies renouvelables",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "prompt": "Quels défis posent les ENR à grande échelle ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Intermittence et stockage",
                 "Investissements et acceptabilité",
                 "Zéro matériaux",
                 "Suppression des réseaux"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quels défis posent les ENR à grande échelle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "prompt": "Le solaire photovoltaïque transforme :",
+              "correctAnswers": [0],
+              "explanation": "Technologie mature.",
+              "id": "q2",
               "options": [
                 "Rayonnement en électricité",
                 "Charbon",
                 "Pétrole direct",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Technologie mature."
+              "question": "Le solaire photovoltaïque transforme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "prompt": "L'éolien offshore offre :",
+              "correctAnswers": [0],
+              "explanation": "Mer du Nord etc.",
+              "id": "q3",
               "options": [
                 "Gros potentiel mais coûts infrastructure",
                 "Zéro vent",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mer du Nord etc."
+              "question": "L'éolien offshore offre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "prompt": "Hydraulique reste :",
+              "correctAnswers": [0],
+              "explanation": "Barrages.",
+              "id": "q4",
               "options": [
                 "Grande source renouvelable historique",
                 "Inexistante",
                 "Charbon",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Barrages."
+              "question": "Hydraulique reste :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "prompt": "Hydrogène vert utilise :",
+              "correctAnswers": [0],
+              "explanation": "Vector énergie débattu.",
+              "id": "q5",
               "options": [
                 "Électricité renouvelable pour électrolyse",
                 "Charbon sans CO2",
                 "Pêche",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vector énergie débattu."
+              "question": "Hydrogène vert utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "prompt": "Géothermie en Islande montre :",
+              "correctAnswers": [0],
+              "explanation": "Ressource endogène.",
+              "id": "q6",
               "options": [
                 "Chauffage et électricité locaux",
                 "Charbon massif",
                 "Pétrole seul",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ressource endogène."
+              "question": "Géothermie en Islande montre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "prompt": "Smart grids permettent :",
+              "correctAnswers": [0],
+              "explanation": "Numérique et ENR.",
+              "id": "q7",
               "options": [
                 "Gestion flexible demande/offre",
                 "Couper tout réseau",
                 "Charbon seul",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Numérique et ENR."
+              "question": "Smart grids permettent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "prompt": "Rare earth pour éoliennes montre :",
+              "correctAnswers": [0],
+              "explanation": "Géopolitique ENR.",
+              "id": "q8",
               "options": [
                 "Transition matériaux stratégiques",
                 "Absence matériaux",
                 "Poisson",
                 "Vin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géopolitique ENR."
+              "question": "Rare earth pour éoliennes montre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "prompt": "NIMBY concerne :",
+              "correctAnswers": [0],
+              "explanation": "Acceptabilité.",
+              "id": "q9",
               "options": [
                 "Opposition locale à projets",
                 "Charbon partout",
                 "Pétrole",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acceptabilité."
+              "question": "NIMBY concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "prompt": "Coût LCOE des ENR a :",
+              "correctAnswers": [0],
+              "explanation": "Compétitivité marché.",
+              "id": "q10",
               "options": [
                 "Baissé pour solaire/éolien",
                 "Augmenté partout sans exception",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétitivité marché."
+              "question": "Coût LCOE des ENR a :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Énergies renouvelables"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Justice climatique",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "prompt": "Qu'implique la justice climatique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Responsabilités différenciées Nord-Sud",
                 "Vulnérabilités des pays du Sud",
                 "Responsabilité identique sans histoire",
                 "Climat sans social"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Qu'implique la justice climatique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "prompt": "CBDR-RC signifie :",
+              "correctAnswers": [0],
+              "explanation": "Principe Rio 1992.",
+              "id": "q2",
               "options": [
                 "Responsabilités communes mais différenciées",
                 "Charbon pour tous",
                 "Pêche",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe Rio 1992."
+              "question": "CBDR-RC signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "prompt": "Fonds vert pour le climat aide :",
+              "correctAnswers": [0],
+              "explanation": "Financement multilatéral.",
+              "id": "q3",
               "options": [
                 "Projets adaptation/attenuation Sud",
                 "Charbon",
                 "Pétrole seul",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Financement multilatéral."
+              "question": "Fonds vert pour le climat aide :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "prompt": "Perte et préjudice aux COP :",
+              "correctAnswers": [0],
+              "explanation": "Débat indemnisation.",
+              "id": "q4",
               "options": [
                 "Dommages irréversibles pour pays vulnérables",
                 "Neige",
                 "Vin",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat indemnisation."
+              "question": "Perte et préjudice aux COP :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "prompt": "Bangladesh illustre :",
+              "correctAnswers": [0],
+              "explanation": "Adaptation.",
+              "id": "q5",
               "options": [
                 "Vulnérabilité delta et cyclones",
                 "Immunité climat",
                 "Charbon zéro",
                 "Désert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adaptation."
+              "question": "Bangladesh illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "prompt": "Réfugiés climatiques :",
+              "correctAnswers": [0],
+              "explanation": "Droit international incomplet.",
+              "id": "q6",
               "options": [
                 "Statut juridique encore flou",
                 "Reconnus partout depuis 1951",
                 "Inexistent",
                 "Charbon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Droit international incomplet."
+              "question": "Réfugiés climatiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "prompt": "Empreinte carbone historique :",
+              "correctAnswers": [0],
+              "explanation": "Dette climatique débattue.",
+              "id": "q7",
               "options": [
                 "Industrialisation early adopters",
                 "Afrique seule",
                 "Poisson",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dette climatique débattue."
+              "question": "Empreinte carbone historique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "prompt": "Extractivisme en Global Sud critique :",
+              "correctAnswers": [0],
+              "explanation": "Néocolonialisme économique.",
+              "id": "q8",
               "options": [
                 "Export matières premières sans valeur ajoutée locale",
                 "Justice parfaite",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Néocolonialisme économique."
+              "question": "Extractivisme en Global Sud critique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "prompt": "Femmes et climat :",
+              "correctAnswers": [0],
+              "explanation": "Genre et environnement.",
+              "id": "q9",
               "options": [
                 "Vulnérabilités et rôles agricoles",
                 "Sans lien",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre et environnement."
+              "question": "Femmes et climat :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "prompt": "Climate justice movements viennent souvent :",
+              "correctAnswers": [0],
+              "explanation": "Mouvements transnationaux.",
+              "id": "q10",
               "options": [
                 "Sud global et alliances Nord",
                 "Charbon seul",
                 "OPEP",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mouvements transnationaux."
+              "question": "Climate justice movements viennent souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Justice climatique"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Villes durables",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "prompt": "Quels enjeux pour les métropoles durables ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Mobilité et ilots de chaleur",
                 "Bâtiments bas-carbone et déchets",
                 "Étalement sans limite",
                 "Absence de population urbaine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quels enjeux pour les métropoles durables ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "prompt": "Copenhague est citée pour :",
+              "correctAnswers": [0],
+              "explanation": "Politiques municipales.",
+              "id": "q2",
               "options": [
                 "Vélo et chauffage urbain vert",
                 "100% autoroute",
                 "Charbon",
                 "Désert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politiques municipales."
+              "question": "Copenhague est citée pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "prompt": "Ilots de chaleur urbains :",
+              "correctAnswers": [0],
+              "explanation": "Béton et climat.",
+              "id": "q3",
               "options": [
                 "Températures plus hautes en ville",
                 "Glaciation",
                 "Pétrole",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Béton et climat."
+              "question": "Ilots de chaleur urbains :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "prompt": "Transport public réduit :",
+              "correctAnswers": [0],
+              "explanation": "Planification urbaine.",
+              "id": "q4",
               "options": [
                 "Émissions et congestion",
                 "Rien",
                 "Charbon seul",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Planification urbaine."
+              "question": "Transport public réduit :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "prompt": "Smart city peut :",
+              "correctAnswers": [0],
+              "explanation": "Numérique et durabilité.",
+              "id": "q5",
               "options": [
                 "Optimiser énergie et déchets",
                 "Surveiller sans débat éthique",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Numérique et durabilité."
+              "question": "Smart city peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "prompt": "Rénovation énergétique des bâtiments :",
+              "correctAnswers": [0],
+              "explanation": "Parc bâti vieillissant.",
+              "id": "q6",
               "options": [
                 "Levier majeur bas-carbone",
                 "Inutile",
                 "Charbon",
                 "Pétrole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parc bâti vieillissant."
+              "question": "Rénovation énergétique des bâtiments :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "prompt": "Métropoles côtières face à :",
+              "correctAnswers": [0],
+              "explanation": "Adaptation littoral.",
+              "id": "q7",
               "options": [
                 "Montée des eaux",
                 "Sécheresse seule",
                 "Charbon",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adaptation littoral."
+              "question": "Métropoles côtières face à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "prompt": "Zéro déchet vise :",
+              "correctAnswers": [0],
+              "explanation": "Économie circulaire urbaine.",
+              "id": "q8",
               "options": [
                 "Réduire, réemployer, recycler",
                 "Tout brûler",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie circulaire urbaine."
+              "question": "Zéro déchet vise :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "prompt": "Gentrification verte critique :",
+              "correctAnswers": [0],
+              "explanation": "Inégalités urbaines.",
+              "id": "q9",
               "options": [
                 "Écologie qui expulse pauvres",
                 "Justice parfaite",
                 "Charbon",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inégalités urbaines."
+              "question": "Gentrification verte critique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "prompt": "Agenda 2030 objectif 11 :",
+              "correctAnswers": [0],
+              "explanation": "ODD ON.",
+              "id": "q10",
               "options": [
                 "Villes inclusives et durables",
                 "Charbon",
                 "Pétrole",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "ODD ON."
+              "question": "Agenda 2030 objectif 11 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Villes durables"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Agriculture durable",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "prompt": "Quels modèles pour une agriculture plus durable ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Agroécologie et réduction d'intrants",
                 "Sécurité alimentaire et santé des sols",
                 "Monoculture sans eau",
                 "Fin des exportations"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Quels modèles pour une agriculture plus durable ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "prompt": "Green Revolution a aussi causé :",
+              "correctAnswers": [0],
+              "explanation": "Bilan mitigé productiviste.",
+              "id": "q2",
               "options": [
                 "Pression sur eau et intrants",
                 "Paradis écologique partout",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bilan mitigé productiviste."
+              "question": "Green Revolution a aussi causé :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "prompt": "Agroécologie favorise :",
+              "correctAnswers": [0],
+              "explanation": "Pratiques locales adaptées.",
+              "id": "q3",
               "options": [
                 "Biodiversité agricole",
                 "Charbon",
                 "Pétrole",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pratiques locales adaptées."
+              "question": "Agroécologie favorise :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "prompt": "PAC européenne est critiquée pour :",
+              "correctAnswers": [0],
+              "explanation": "Réformes en cours.",
+              "id": "q4",
               "options": [
                 "Subventions parfois contraires à climat",
                 "Perfection écologique",
                 "Poisson",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réformes en cours."
+              "question": "PAC européenne est critiquée pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "prompt": "Sécurité alimentaire mondiale :",
+              "correctAnswers": [0],
+              "explanation": "Accès et distribution.",
+              "id": "q5",
               "options": [
                 "800M+ sous-alimentés malgré production",
                 "Résolu totalement",
                 "Charbon",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accès et distribution."
+              "question": "Sécurité alimentaire mondiale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "prompt": "OGM débat porte sur :",
+              "correctAnswers": [0],
+              "explanation": "Controverses sociales.",
+              "id": "q6",
               "options": [
                 "Biodiversité, brevets, souveraineté",
                 "Uniquement couleur",
                 "Charbon",
                 "Neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "Controverses sociales."
+              "question": "OGM débat porte sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "prompt": "Sols épuisés menacent :",
+              "correctAnswers": [0],
+              "explanation": "Agriculture régénératrice.",
+              "id": "q7",
               "options": [
                 "Fertility et séquestration carbone",
                 "Pétrole",
                 "Poisson",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Agriculture régénératrice."
+              "question": "Sols épuisés menacent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "prompt": "Empreinte eau alimentation :",
+              "correctAnswers": [0],
+              "explanation": "Diète et ressources.",
+              "id": "q8",
               "options": [
                 "Viande bovine très consommatrice",
                 "Zéro eau pour blé",
                 "Charbon",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diète et ressources."
+              "question": "Empreinte eau alimentation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "prompt": "Circuits courts visent :",
+              "correctAnswers": [0],
+              "explanation": "Relocalisation partielle.",
+              "id": "q9",
               "options": [
                 "Réduire transport et soutenir local",
                 "Export mondial unique",
                 "Charbon",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relocalisation partielle."
+              "question": "Circuits courts visent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "prompt": "Sécheresse Horn of Africa touche :",
-              "options": ["Pastoralisme et famine", "Ski", "Charbon", "Vin"],
               "correctAnswers": [0],
-              "explanation": "Vulnérabilité alimentaire."
+              "explanation": "Vulnérabilité alimentaire.",
+              "id": "q10",
+              "options": ["Pastoralisme et famine", "Ski", "Charbon", "Vin"],
+              "question": "Sécheresse Horn of Africa touche :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Agriculture durable"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Limites planétaires",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "prompt": "Que décrit le concept de limites planétaires ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance.",
+              "id": "q1",
               "options": [
                 "Seuils écologiques à ne pas dépasser",
                 "Interdépendance des systèmes Earth",
                 "Croissance sans limite biosphère",
                 "Ressources infinies"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Réponses liées aux enjeux terminale HG : exploitation des ressources et conflits ou transition et gouvernance."
+              "question": "Que décrit le concept de limites planétaires ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "prompt": "Rapport Meadows (1972) :",
+              "correctAnswers": [0],
+              "explanation": "Prospective systémique.",
+              "id": "q2",
               "options": [
                 "Limites à la croissance",
                 "Ressources infinies",
                 "Charbon pur",
                 "Pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prospective systémique."
+              "question": "Rapport Meadows (1972) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "prompt": "Sixième extinction concerne :",
+              "correctAnswers": [0],
+              "explanation": "Holocène/Anthropocène.",
+              "id": "q3",
               "options": [
                 "Biodiversité effondrement accéléré",
                 "Dinos seulement",
                 "Charbon",
                 "Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Holocène/Anthropocène."
+              "question": "Sixième extinction concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "prompt": "Jour du dépassement (Earth Overshoot) :",
+              "correctAnswers": [0],
+              "explanation": "Ecological footprint.",
+              "id": "q4",
               "options": [
                 "Date où humanity consomme ressource annuelle",
                 "Neige",
                 "Vin",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ecological footprint."
+              "question": "Jour du dépassement (Earth Overshoot) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "prompt": "Anthropocène désigne :",
+              "correctAnswers": [0],
+              "explanation": "Géologie débattue.",
+              "id": "q5",
               "options": [
                 "Empreinte humaine sur systèmes Terre",
                 "Ère sans humains",
                 "Charbon seul",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géologie débattue."
+              "question": "Anthropocène désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "prompt": "Acidification océans liée à :",
+              "correctAnswers": [0],
+              "explanation": "Menace plancton/coraux.",
+              "id": "q6",
               "options": ["Absorption CO2", "Pêche", "Charbon seul", "Neige"],
-              "correctAnswers": [0],
-              "explanation": "Menace plancton/coraux."
+              "question": "Acidification océans liée à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "prompt": "Déforestation affecte cycle :",
+              "correctAnswers": [0],
+              "explanation": "Services écosystémiques.",
+              "id": "q7",
               "options": [
                 "Carbone et hydrologie",
                 "Lune",
                 "Pétrole seul",
                 "Poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Services écosystémiques."
+              "question": "Déforestation affecte cycle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "prompt": "Planetary boundaries incluent :",
+              "correctAnswers": [0],
+              "explanation": "Cadre Stockholm Resilience.",
+              "id": "q8",
               "options": [
                 "Changement climatique, biodiversité, cycles azote/phosphore",
                 "Charbon seul",
                 "Pêche",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre Stockholm Resilience."
+              "question": "Planetary boundaries incluent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "prompt": "Décroissance débattue comme :",
+              "correctAnswers": [0],
+              "explanation": "École de pensée.",
+              "id": "q9",
               "options": [
                 "Alternative au productivisme",
                 "Obligation mondiale immédiate",
                 "Charbon",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "École de pensée."
+              "question": "Décroissance débattue comme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "prompt": "Scénarios IPCC montrent :",
+              "correctAnswers": [0],
+              "explanation": "Prospective climat.",
+              "id": "q10",
               "options": [
                 "Trajectoires selon émissions",
                 "Un seul futur",
                 "Charbon obligatoire",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prospective climat."
+              "question": "Scénarios IPCC montrent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Limites planétaires"
         }
-      ]
+      ],
+      "title": "Transition et acteurs"
     }
-  ]
+  ],
+  "year": "terminale"
 }

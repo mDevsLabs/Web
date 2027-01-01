@@ -1,7 +1,8 @@
 import { getMaiCodeApiV1Base } from "@mdevs/mai-auth"
-import { OpenAICompatibleChat } from "../protocols/openai-compatible-chat.js"
+import { OpenAIChat } from "../protocols/openai-chat.js"
 import { OpenAIEmbeddings, type OptionsInput as OpenAIEmbeddingOptions } from "../protocols/openai-embeddings.js"
 import { OpenAIImages } from "../protocols/openai-images.js"
+import { OpenAISpeech } from "../protocols/openai-speech.js"
 import { OpenAITranscription } from "../protocols/openai-transcription.js"
 import { Provider } from "../provider.js"
 import type { OpenAINativeOptionsInput } from "./openai-options.js"
@@ -15,9 +16,10 @@ export const mai = Provider.make({
   baseURL: getMaiCodeApiV1Base(),
   auth: Provider.apiKey("MAI_SESSION_TOKEN"),
   apis: {
-    language: OpenAICompatibleChat.api.with<OpenAINativeOptionsInput>({}),
+    language: OpenAIChat.api.with<OpenAINativeOptionsInput>({}),
     image: OpenAIImages.api,
     embedding: OpenAIEmbeddings.api.with<OpenAIEmbeddingOptions>({}),
+    speech: OpenAISpeech.api,
     transcription: OpenAITranscription.api,
   },
 })

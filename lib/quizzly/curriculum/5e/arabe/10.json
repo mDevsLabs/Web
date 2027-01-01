@@ -1,2458 +1,2499 @@
 {
+  "flashcards": [
+    {
+      "answer": "Wa alaykum as-salām / Bonjour en français seulement",
+      "hint": "Les deux formules échangent le salut de paix à l'école.",
+      "id": "5e-arabe-10-fc-1",
+      "question": "Mini-dialogue : « السلام عليكم » — « وعليكم السلام ». Quelles réponses conviennent au salut ?"
+    },
+    {
+      "answer": "أمس (ams) / ذهبت (dhahabtu)",
+      "hint": "Ams est hier et dhahabtu indique « je suis allé ».",
+      "id": "5e-arabe-10-fc-2",
+      "question": "« أمس ذهبت إلى المدرسة » : quels mots renvoient au passé d'hier ?"
+    },
+    {
+      "answer": "غدا (ghadan) / سأحضر (sa'aḥḍaru)",
+      "hint": "Ghadan et sa'aḥḍaru situent l'action à venir.",
+      "id": "5e-arabe-10-fc-3",
+      "question": "« غدا سأحضر الحفلة المدرسية » : quels indices parlent de demain ?"
+    },
+    {
+      "answer": "أحب (uḥibb) / لا أحب (lā uḥibb)",
+      "hint": "Uḥibb et lā uḥibb marquent aime / n'aime pas.",
+      "id": "5e-arabe-10-fc-4",
+      "question": "« أنا أحب القراءة » et « لا أحب الضوضاء » : quels mots expriment un avis ?"
+    }
+  ],
   "id": "5e-arabe-10",
-  "year": "5e",
-  "subject": "arabe",
-  "title": "Vers l'examen en l'arabe",
   "order": 10,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Compréhension » et « Expression »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Compréhension",
+      "Unité 2 — Expression",
+      "Les deux formules échangent le salut de paix à l'école.",
+      "Ams est hier et dhahabtu indique « je suis allé ».",
+      "Ghadan et sa'aḥḍaru situent l'action à venir."
+    ],
+    "summary": "Synthèse de Arabe (5e) sur « Vers l'examen en l'arabe » : Compréhension et Expression.",
+    "title": "Vers l'examen en l'arabe"
+  },
+  "title": "Vers l'examen en l'arabe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Compréhension",
       "quizzes": [
         {
           "id": "q01",
-          "title": "À l'école le matin",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Mini-dialogue : « السلام عليكم » — « وعليكم السلام ». Quelles réponses conviennent au salut ?",
+              "correctAnswers": [0, 1],
               "explanation": "Les deux formules échangent le salut de paix à l'école.",
+              "id": "q1",
               "options": [
                 "Wa alaykum as-salām",
                 "Bonjour en français seulement",
                 "Ma'a salāma (au revoir)",
                 "Shukran (merci)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Mini-dialogue : « السلام عليكم » — « وعليكم السلام ». Quelles réponses conviennent au salut ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أنا طالب في المدرسة » : que signifie طالب (tālib) ?",
+              "correctAnswers": [1],
               "explanation": "Tālib désigne un élève ou un étudiant.",
+              "id": "q2",
               "options": ["Professeur", "Élève", "Directeur", "Bibliothèque"],
-              "correctAnswers": [1]
+              "question": "« أنا طالب في المدرسة » : que signifie طالب (tālib) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« هذه حقيبتي » : حقيبة (ḥaqība) veut dire…",
+              "correctAnswers": [0],
               "explanation": "Al-ḥaqība est le cartable ou le sac d'école.",
+              "id": "q3",
               "options": ["Cartable", "Classe", "Cour", "Cantine"],
-              "correctAnswers": [0]
+              "question": "« هذه حقيبتي » : حقيبة (ḥaqība) veut dire…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le professeur dit « افتحوا كتابكم ». Que doit faire la classe ?",
+              "correctAnswers": [1],
               "explanation": "Iftaḥū signifie « ouvrez » ; kitāb est le livre.",
+              "id": "q4",
               "options": [
                 "Fermer le cahier",
                 "Ouvrir le livre",
                 "Sortir dehors",
                 "Manger"
               ],
-              "correctAnswers": [1]
+              "question": "Le professeur dit « افتحوا كتابكم ». Que doit faire la classe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أين القلم؟ » — « على المكتب ». Où est le stylo ?",
+              "correctAnswers": [1],
               "explanation": "Alā al-maktab indique que le qalam est sur le bureau.",
+              "id": "q5",
               "options": [
                 "Sous la chaise",
                 "Sur le bureau",
                 "Dans la cour",
                 "Chez moi"
               ],
-              "correctAnswers": [1]
+              "question": "« أين القلم؟ » — « على المكتب ». Où est le stylo ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« الدرس سهل » : que pense l'élève du cours ?",
+              "correctAnswers": [1],
               "explanation": "Sahl signifie facile ; l'avis est positif.",
+              "id": "q6",
               "options": [
                 "Le cours est difficile",
                 "Le cours est facile",
                 "Il n'aime pas l'école",
                 "Il est en retard"
               ],
-              "correctAnswers": [1]
+              "question": "« الدرس سهل » : que pense l'élève du cours ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« نحن في الصف الخامس » : quel niveau ?",
+              "correctAnswers": [1],
               "explanation": "As-sāf al-khāmis correspond à la cinquième classe.",
+              "id": "q7",
               "options": ["Sixième", "Cinquième", "Quatrième", "Seconde"],
-              "correctAnswers": [1]
+              "question": "« نحن في الصف الخامس » : quel niveau ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« أحب مادة اللغة العربية » : quel est son avis ?",
+              "correctAnswers": [1],
               "explanation": "Uḥibb exprime un goût pour la matière arabe.",
+              "id": "q8",
               "options": [
                 "Il déteste l'arabe",
                 "Il aime l'arabe",
                 "Il est absent",
                 "Il a faim"
               ],
-              "correctAnswers": [1]
+              "question": "« أحب مادة اللغة العربية » : quel est son avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« الساعة الثامنة » au début de journée : quelle heure ?",
+              "correctAnswers": [0],
               "explanation": "Ath-thāminia est huit heures, début de cours.",
+              "id": "q9",
               "options": ["Huit heures", "Midi", "Minuit", "Trois heures"],
-              "correctAnswers": [0]
+              "question": "« الساعة الثامنة » au début de journée : quelle heure ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« شكراً يا أستاذ » après l'explication : que fait l'élève ?",
+              "correctAnswers": [1],
               "explanation": "Shukran remercie l'enseignant (ustādh).",
+              "id": "q10",
               "options": [
                 "Insulte le prof",
                 "Remercie",
                 "Part sans parler",
                 "Demande la cantine"
               ],
-              "correctAnswers": [1]
+              "question": "« شكراً يا أستاذ » après l'explication : que fait l'élève ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À l'école le matin"
         },
         {
           "id": "q02",
-          "title": "Hier à l'école (أمس)",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« أمس ذهبت إلى المدرسة » : quels mots renvoient au passé d'hier ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ams est hier et dhahabtu indique « je suis allé ».",
+              "id": "q1",
               "options": [
                 "أمس (ams)",
                 "غدا (ghadan)",
                 "ذهبت (dhahabtu)",
                 "سأذهب (sa'adhhabu)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "« أمس ذهبت إلى المدرسة » : quels mots renvoient au passé d'hier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« درستُ الرياضيات أمس » : qu'a-t-il fait hier ?",
+              "correctAnswers": [1],
               "explanation": "Darastu al-riyāḍiyāt : étude des maths au passé.",
+              "id": "q2",
               "options": [
                 "Il jouera demain",
                 "Il a étudié les maths",
                 "Il dort maintenant",
                 "Il mange"
               ],
-              "correctAnswers": [1]
+              "question": "« درستُ الرياضيات أمس » : qu'a-t-il fait hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« قرأنا قصة قصيرة » au passé : activité en classe ?",
+              "correctAnswers": [1],
               "explanation": "Qara'nā une histoire courte, lecture collective.",
+              "id": "q3",
               "options": [
                 "Sport",
                 "Lecture d'une histoire",
                 "Examen demain",
                 "Vacances"
               ],
-              "correctAnswers": [1]
+              "question": "« قرأنا قصة قصيرة » au passé : activité en classe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« لم أفهم السؤال » : quel est son avis sur la question ?",
+              "correctAnswers": [1],
               "explanation": "Lam afham exprime qu'il n'a pas compris.",
+              "id": "q4",
               "options": [
                 "Tout était clair",
                 "Il n'a pas compris",
                 "Il adore l'examen",
                 "C'était facile"
               ],
-              "correctAnswers": [1]
+              "question": "« لم أفهم السؤال » : quel est son avis sur la question ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« كتبتُ الواجب في البيت » : où a-t-il écrit ?",
+              "correctAnswers": [1],
               "explanation": "Fī al-bayt : le devoir a été fait à la maison.",
+              "id": "q5",
               "options": [
                 "À la cantine",
                 "À la maison",
                 "Dans la cour",
                 "À la piscine"
               ],
-              "correctAnswers": [1]
+              "question": "« كتبتُ الواجب في البيت » : où a-t-il écrit ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« كان الطقس جميلاً » : météo d'hier ?",
+              "correctAnswers": [1],
               "explanation": "Kāna jamīlan : le temps était beau.",
+              "id": "q6",
               "options": [
                 "Pluie forte",
                 "Beau temps",
                 "Neige",
                 "Orage seulement"
               ],
-              "correctAnswers": [1]
+              "question": "« كان الطقس جميلاً » : météo d'hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« رسمتُ في حصة الفن » : quelle matière ?",
+              "correctAnswers": [1],
               "explanation": "Ḥiṣṣat al-fann : cours d'arts plastiques.",
+              "id": "q7",
               "options": [
                 "Arabe",
                 "Arts / dessin",
                 "Sport",
                 "Musique interdite"
               ],
-              "correctAnswers": [1]
+              "question": "« رسمتُ في حصة الفن » : quelle matière ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« أكلتُ في المقصف » : lieu de la pause ?",
+              "correctAnswers": [1],
               "explanation": "Al-maqṣaf est souvent la cantine scolaire.",
+              "id": "q8",
               "options": ["Bibliothèque", "Cantine", "Toilettes", "Gymnase"],
-              "correctAnswers": [1]
+              "question": "« أكلتُ في المقصف » : lieu de la pause ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« سأعدُّ الدرس غداً » dit-il après : il parle de…",
+              "correctAnswers": [1],
               "explanation": "Contraste : hier passé, demain il préparera (sa'u'addu).",
+              "id": "q9",
               "options": [
                 "Hier seulement",
                 "Demain préparer le cours",
                 "Maintenant",
                 "Jamais"
               ],
-              "correctAnswers": [1]
+              "question": "« سأعدُّ الدرس غداً » dit-il après : il parle de…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« أمس كان الاختبار صعباً » : son avis sur l'épreuve ?",
+              "correctAnswers": [1],
               "explanation": "Ṣa'ban : l'examen d'hier était difficile.",
+              "id": "q10",
               "options": ["Très facile", "Difficile", "Annulé", "Absent"],
-              "correctAnswers": [1]
+              "question": "« أمس كان الاختبار صعباً » : son avis sur l'épreuve ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hier à l'école (أمس)"
         },
         {
           "id": "q03",
-          "title": "Demain (غدا)",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« غدا سأحضر الحفلة المدرسية » : quels indices parlent de demain ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ghadan et sa'aḥḍaru situent l'action à venir.",
+              "id": "q1",
               "options": [
                 "غدا (ghadan)",
                 "أمس (ams)",
                 "سأحضر (sa'aḥḍaru)",
                 "حضرت (ḥaḍartu)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "« غدا سأحضر الحفلة المدرسية » : quels indices parlent de demain ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« سنزور المكتبة غداً » : que fera la classe ?",
+              "correctAnswers": [1],
               "explanation": "Sanazūr : visite future de la bibliothèque.",
+              "id": "q2",
               "options": [
                 "Ils ont visité hier",
                 "Ils visiteront demain",
                 "Ils dorment",
                 "Ils partent en vacances"
               ],
-              "correctAnswers": [1]
+              "question": "« سنزور المكتبة غداً » : que fera la classe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« سأستيقظ مبكراً » pour l'école : intention ?",
+              "correctAnswers": [1],
               "explanation": "Se lever tôt demain pour être à l'heure.",
+              "id": "q3",
               "options": [
                 "Dormir tard",
                 "Se lever tôt",
                 "Manquer l'école",
                 "Ne pas étudier"
               ],
-              "correctAnswers": [1]
+              "question": "« سأستيقظ مبكراً » pour l'école : intention ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« غدا لدينا اختبار في العلوم » : quand est l'épreuve ?",
+              "correctAnswers": [1],
               "explanation": "Ghadan + ikhtibār : examen de sciences demain.",
+              "id": "q4",
               "options": [
                 "Aujourd'hui",
                 "Demain",
                 "La semaine dernière",
                 "Jamais"
               ],
-              "correctAnswers": [1]
+              "question": "« غدا لدينا اختبار في العلوم » : quand est l'épreuve ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أعتقد أنني سأنجح » : quel type de phrase ?",
+              "correctAnswers": [1],
               "explanation": "A'taqidu : avis personnel sur la réussite future.",
+              "id": "q5",
               "options": [
                 "Ordre du prof",
                 "Opinion optimiste",
                 "Question grammaticale",
                 "Salut"
               ],
-              "correctAnswers": [1]
+              "question": "« أعتقد أنني سأنجح » : quel type de phrase ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« سأحضّر حقيبتي الليلة » : pourquoi ce soir ?",
+              "correctAnswers": [0],
               "explanation": "Préparer le cartable avant le lendemain scolaire.",
+              "id": "q6",
               "options": [
                 "Pour demain",
                 "Pour hier",
                 "Pour l'été",
                 "Pour rien"
               ],
-              "correctAnswers": [0]
+              "question": "« سأحضّر حقيبتي الليلة » : pourquoi ce soir ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« غدا سألعب كرة القدم » après les cours : activité ?",
+              "correctAnswers": [1],
               "explanation": "Football prévu demain, hors cours principal.",
+              "id": "q7",
               "options": [
                 "Examen d'arabe",
                 "Foot demain",
                 "Lecture hier",
                 "Cantine fermée"
               ],
-              "correctAnswers": [1]
+              "question": "« غدا سألعب كرة القدم » après les cours : activité ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« لن أتأخر غداً » : promesse de l'élève ?",
+              "correctAnswers": [1],
               "explanation": "Lan ata'akhkhar : il ne sera pas en retard.",
+              "id": "q8",
               "options": [
                 "Il sera en retard",
                 "Il sera à l'heure",
                 "Il quittera l'école",
                 "Il ne viendra pas"
               ],
-              "correctAnswers": [1]
+              "question": "« لن أتأخر غداً » : promesse de l'élève ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« سأسأل الأستاذ عن الدرس » : demain il va…",
+              "correctAnswers": [1],
               "explanation": "Sa'as'alu : poser une question au professeur.",
+              "id": "q9",
               "options": [
                 "Ignorer le cours",
                 "Demander une explication",
                 "Dormir en classe",
                 "Manger seul"
               ],
-              "correctAnswers": [1]
+              "question": "« سأسأل الأستاذ عن الدرس » : demain il va…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« أمس راجعتُ، غدا سأمتحن » : lien des deux jours ?",
+              "correctAnswers": [1],
               "explanation": "Révision hier, examen prévu demain.",
+              "id": "q10",
               "options": [
                 "Aucun lien",
                 "Révision puis examen",
                 "Vacances",
                 "Sport seulement"
               ],
-              "correctAnswers": [1]
+              "question": "« أمس راجعتُ، غدا سأمتحن » : lien des deux jours ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Demain (غدا)"
         },
         {
           "id": "q04",
-          "title": "Avis et préférences",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« أنا أحب القراءة » et « لا أحب الضوضاء » : quels mots expriment un avis ?",
+              "correctAnswers": [0, 1],
               "explanation": "Uḥibb et lā uḥibb marquent aime / n'aime pas.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibb)",
                 "لا أحب (lā uḥibb)",
                 "كتاب (kitāb)",
                 "مدرسة (madrasa)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« أنا أحب القراءة » et « لا أحب الضوضاء » : quels mots expriment un avis ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أظن أن هذا الدرس مفيد » : que pense-t-il ?",
+              "correctAnswers": [1],
               "explanation": "Mufīd : le cours lui semble utile.",
+              "id": "q2",
               "options": [
                 "Inutile",
                 "Utile",
                 "Ennuyeux seulement",
                 "Trop court"
               ],
-              "correctAnswers": [1]
+              "question": "« أظن أن هذا الدرس مفيد » : que pense-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« رأيي أن التعاون جيد » : sujet de l'avis ?",
+              "correctAnswers": [1],
               "explanation": "At-ta'āwun : travailler ensemble est bien.",
+              "id": "q3",
               "options": [
                 "La triche",
                 "La coopération",
                 "Le bruit",
                 "La punition"
               ],
-              "correctAnswers": [1]
+              "question": "« رأيي أن التعاون جيد » : sujet de l'avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« لا أحب أن أتأخر » : sentiment ?",
+              "correctAnswers": [1],
               "explanation": "Il n'aime pas arriver en retard.",
+              "id": "q4",
               "options": [
                 "Il aime le retard",
                 "Il déteste être en retard",
                 "Il adore dormir",
                 "Il quitte l'école"
               ],
-              "correctAnswers": [1]
+              "question": "« لا أحب أن أتأخر » : sentiment ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dialogue : « هل تحب الرياضيات؟ » — « نعم، أحبها » : réponse ?",
+              "correctAnswers": [1],
               "explanation": "Réponse affirmative avec uḥibbuhā.",
+              "id": "q5",
               "options": [
                 "Non",
                 "Oui, il aime",
                 "Il ne sait pas",
                 "Peut-être demain"
               ],
-              "correctAnswers": [1]
+              "question": "Dialogue : « هل تحب الرياضيات؟ » — « نعم، أحبها » : réponse ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« أجد اللغة العربية جميلة » : avis sur la langue ?",
+              "correctAnswers": [1],
               "explanation": "Jamīla : il trouve l'arabe beau.",
+              "id": "q6",
               "options": ["Laide", "Belle", "Difficile seulement", "Interdite"],
-              "correctAnswers": [1]
+              "question": "« أجد اللغة العربية جميلة » : avis sur la langue ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« في رأيي، النوم مبكراً مهمة » : conseil ?",
+              "correctAnswers": [1],
               "explanation": "Opinion : se coucher tôt est important.",
+              "id": "q7",
               "options": [
                 "Veiller tard",
                 "Dormir tôt",
                 "Ne pas dormir",
                 "Manger tard"
               ],
-              "correctAnswers": [1]
+              "question": "« في رأيي، النوم مبكراً مهمة » : conseil ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« لا أظن أن الواجب صعب » : niveau du devoir ?",
+              "correctAnswers": [1],
               "explanation": "Il pense que le devoir n'est pas difficile.",
+              "id": "q8",
               "options": [
                 "Très difficile",
                 "Pas si difficile",
                 "Absent",
                 "Impossible"
               ],
-              "correctAnswers": [1]
+              "question": "« لا أظن أن الواجب صعب » : niveau du devoir ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« أحب العمل مع أصدقائي » : préférence en classe ?",
+              "correctAnswers": [1],
               "explanation": "Travail avec les amis (aṣdiqā').",
+              "id": "q9",
               "options": [
                 "Seul toujours",
                 "Avec des amis",
                 "Sans livre",
                 "Sans prof"
               ],
-              "correctAnswers": [1]
+              "question": "« أحب العمل مع أصدقائي » : préférence en classe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« أكره الخجل في المشاركة » : problème pour lui ?",
+              "correctAnswers": [1],
               "explanation": "Il n'aime pas la timidité pour participer.",
+              "id": "q10",
               "options": [
                 "Parler trop",
                 "Ne pas oser parler",
                 "Manger",
                 "Jouer"
               ],
-              "correctAnswers": [1]
+              "question": "« أكره الخجل في المشاركة » : problème pour lui ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Avis et préférences"
         },
         {
           "id": "q05",
-          "title": "Dialogue avec le professeur",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« من فضلك، أعد الشرح » : quelles expressions sont polies ?",
+              "correctAnswers": [0, 1],
               "explanation": "Min fadlik et demande de répéter l'explication.",
+              "id": "q1",
               "options": [
                 "من فضلك (min fadlik)",
                 "أعد الشرح (a'id ash-sharḥ)",
                 "اصمت (uṣmut)",
                 "اخرج (ukhruj)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« من فضلك، أعد الشرح » : quelles expressions sont polies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« هل يمكن أن أسأل؟ » : que veut l'élève ?",
+              "correctAnswers": [1],
               "explanation": "Demande la permission de poser une question.",
+              "id": "q2",
               "options": ["Sortir", "Poser une question", "Dormir", "Manger"],
-              "correctAnswers": [1]
+              "question": "« هل يمكن أن أسأل؟ » : que veut l'élève ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le prof répond « تفضل » : sens ?",
+              "correctAnswers": [1],
               "explanation": "Tafaḍḍal invite à parler ou avancer.",
+              "id": "q3",
               "options": ["Va-t'en", "Je t'écoute / vas-y", "Non", "Fermé"],
-              "correctAnswers": [1]
+              "question": "Le prof répond « تفضل » : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« لم أفهم، هل يمكن الإبطاء؟ » : demande ?",
+              "correctAnswers": [1],
               "explanation": "Parler plus lentement pour comprendre.",
+              "id": "q4",
               "options": [
                 "Plus vite",
                 "Plus lentement",
                 "Silence total",
                 "Changer de matière"
               ],
-              "correctAnswers": [1]
+              "question": "« لم أفهم، هل يمكن الإبطاء؟ » : demande ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أعتقد أن الجawab صحيح » : confiance ?",
+              "correctAnswers": [1],
               "explanation": "Ṣaḥīḥ : il pense que sa réponse est correcte.",
+              "id": "q5",
               "options": ["Fausse", "Correcte", "Absente", "Interdite"],
-              "correctAnswers": [1]
+              "question": "« أعتقد أن الجawab صحيح » : confiance ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« شكراً على المساعدة » après correction : politesse ?",
+              "correctAnswers": [0],
               "explanation": "Remerciement pour l'aide du professeur.",
+              "id": "q6",
               "options": ["Oui", "Non", "Insulte", "Ordre"],
-              "correctAnswers": [0]
+              "question": "« شكراً على المساعدة » après correction : politesse ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« آسف، تأخرت » à l'entrée : excuse ?",
+              "correctAnswers": [1],
               "explanation": "Āsif : il s'excuse pour le retard.",
+              "id": "q7",
               "options": ["Il se vante", "Il s'excuse", "Il part", "Il rit"],
-              "correctAnswers": [1]
+              "question": "« آسف، تأخرت » à l'entrée : excuse ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« هل هذا صحيح يا أستاذ؟ » : type de phrase ?",
+              "correctAnswers": [1],
               "explanation": "Vérification d'une réponse auprès du prof.",
+              "id": "q8",
               "options": [
                 "Salut",
                 "Question de confirmation",
                 "Blague",
                 "Cantine"
               ],
-              "correctAnswers": [1]
+              "question": "« هل هذا صحيح يا أستاذ؟ » : type de phrase ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« أرى أن القواعد واضحة اليوم » : avis sur la leçon ?",
+              "correctAnswers": [1],
               "explanation": "Les règles lui semblent claires aujourd'hui.",
+              "id": "q9",
               "options": ["Floues", "Claires", "Inutiles", "Absentes"],
-              "correctAnswers": [1]
+              "question": "« أرى أن القواعد واضحة اليوم » : avis sur la leçon ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« سأحاول أكثر غداً » après une note moyenne : attitude ?",
+              "correctAnswers": [1],
               "explanation": "Effort promis pour demain.",
+              "id": "q10",
               "options": ["Abandon", "Effort futur", "Colère", "Silence"],
-              "correctAnswers": [1]
+              "question": "« سأحاول أكثر غداً » après une note moyenne : attitude ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dialogue avec le professeur"
         },
         {
           "id": "q06",
-          "title": "Entre camarades",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« هل عندك قلم؟ » — « نعم، تفضل » : que se passe-t-il ?",
+              "correctAnswers": [0, 1],
               "explanation": "Demande de stylo et prêt poli entre élèves.",
+              "id": "q1",
               "options": ["Prêt d'un stylo", "Combat", "Examen", "Cantine"],
-              "correctAnswers": [0, 1]
+              "question": "« هل عندك قلم؟ » — « نعم، تفضل » : que se passe-t-il ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أمس ساعدتُ زميلي » : action d'hier ?",
+              "correctAnswers": [1],
               "explanation": "Il a aidé un camarade (zamīl).",
+              "id": "q2",
               "options": [
                 "Il a triché",
                 "Il a aidé",
                 "Il a dormi",
                 "Il a crié"
               ],
-              "correctAnswers": [1]
+              "question": "« أمس ساعدتُ زميلي » : action d'hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« غدا نعمل مشروعاً معاً » : projet ?",
+              "correctAnswers": [1],
               "explanation": "Travail commun prévu demain.",
+              "id": "q3",
               "options": ["Seul", "En groupe demain", "Hier", "Jamais"],
-              "correctAnswers": [1]
+              "question": "« غدا نعمل مشروعاً معاً » : projet ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« أحب أن نشارك الأفكار » : avis ?",
+              "correctAnswers": [1],
               "explanation": "Partager les idées en classe lui plaît.",
+              "id": "q4",
               "options": [
                 "Garder tout secret",
                 "Partager les idées",
                 "Ne pas parler",
                 "Quitter"
               ],
-              "correctAnswers": [1]
+              "question": "« أحب أن نشارك الأفكار » : avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« لا أظن أن الغش جيد » : éthique ?",
+              "correctAnswers": [1],
               "explanation": "Il condamne la triche (ghish).",
+              "id": "q5",
               "options": [
                 "La triche est bien",
                 "La triche est mal",
                 "Il triche",
                 "Il ignore"
               ],
-              "correctAnswers": [1]
+              "question": "« لا أظن أن الغش جيد » : éthique ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« هل فهمت الدرس؟ » — « نعم، شكراً » : compréhension ?",
+              "correctAnswers": [1],
               "explanation": "Il a compris et remercie.",
+              "id": "q6",
               "options": ["Non", "Oui", "Peut-être hier", "Demain"],
-              "correctAnswers": [1]
+              "question": "« هل فهمت الدرس؟ » — « نعم، شكراً » : compréhension ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« رأيي أن الصداقة مهمة في المدرسة » : valeur ?",
+              "correctAnswers": [1],
               "explanation": "L'amitié compte pour lui à l'école.",
+              "id": "q7",
               "options": [
                 "Inutile",
                 "Importante",
                 "Interdite",
                 "Rare seulement"
               ],
-              "correctAnswers": [1]
+              "question": "« رأيي أن الصداقة مهمة في المدرسة » : valeur ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« أمس ضحكنا في الفسحة » : moment ?",
+              "correctAnswers": [1],
               "explanation": "Récréation (fusta) hier, ambiance joyeuse.",
+              "id": "q8",
               "options": [
                 "En cours silencieux",
                 "À la récré",
                 "La nuit",
                 "Demain examen"
               ],
-              "correctAnswers": [1]
+              "question": "« أمس ضحكنا في الفسحة » : moment ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« سأدعوك غداً للمكتبة » : invitation ?",
+              "correctAnswers": [1],
               "explanation": "Invitation bibliothèque demain.",
+              "id": "q9",
               "options": ["Hier", "Demain", "Jamais", "Cantine seule"],
-              "correctAnswers": [1]
+              "question": "« سأدعوك غداً للمكتبة » : invitation ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« أعتقد أن زميلي مجتهد » : compliment ?",
+              "correctAnswers": [1],
               "explanation": "Mujtahid : il trouve son camarade travailleur.",
+              "id": "q10",
               "options": ["Paresseux", "Travailleur", "Absent", "En colère"],
-              "correctAnswers": [1]
+              "question": "« أعتقد أن زميلي مجتهد » : compliment ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Entre camarades"
         },
         {
           "id": "q07",
-          "title": "Matières et emploi du temps",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« اليوم لدينا علوم ثم تاريخ » : quels mots nomment des matières ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ulūm (sciences) et tārīkh (histoire).",
+              "id": "q1",
               "options": [
                 "علوم (ulūm)",
                 "تاريخ (tārīkh)",
                 "غدا (ghadan)",
                 "أمس (ams)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« اليوم لدينا علوم ثم تاريخ » : quels mots nomment des matières ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« الحصة الأولى عربية » : première heure ?",
+              "correctAnswers": [1],
               "explanation": "Cours d'arabe en première période.",
+              "id": "q2",
               "options": ["Sport", "Arabe", "Musique", "Vacances"],
-              "correctAnswers": [1]
+              "question": "« الحصة الأولى عربية » : première heure ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« أمس كانت حصة الرياضة ممتعة » : avis sur le sport ?",
+              "correctAnswers": [1],
               "explanation": "Mumti'a : séance agréable hier.",
+              "id": "q3",
               "options": ["Ennuyeuse", "Agréable", "Annulée", "Inconnue"],
-              "correctAnswers": [1]
+              "question": "« أمس كانت حصة الرياضة ممتعة » : avis sur le sport ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« غدا لن تكون هناك حصة فن » : quoi demain ?",
+              "correctAnswers": [1],
               "explanation": "Pas de cours d'arts demain.",
+              "id": "q4",
               "options": [
                 "Plus de français",
                 "Pas de cours d'art",
                 "Double maths",
                 "Tout le jour libre"
               ],
-              "correctAnswers": [1]
+              "question": "« غدا لن تكون هناك حصة فن » : quoi demain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أحب الحصة الأخيرة لأنها قصيرة » : préférence ?",
+              "correctAnswers": [1],
               "explanation": "Dernière période perçue comme courte.",
+              "id": "q5",
               "options": [
                 "La première longue",
                 "La dernière courte",
                 "Aucune",
                 "Toutes égales"
               ],
-              "correctAnswers": [1]
+              "question": "« أحب الحصة الأخيرة لأنها قصيرة » : préférence ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« ننتقل إلى الصف بعد الرنة » : signal ?",
+              "correctAnswers": [0],
               "explanation": "Changement de classe après la sonnerie.",
+              "id": "q6",
               "options": ["Cloche", "Neige", "Examen", "Vacances"],
-              "correctAnswers": [0]
+              "question": "« ننتقل إلى الصف بعد الرنة » : signal ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« أمس نسيتُ جدول الحصص » : problème ?",
+              "correctAnswers": [1],
               "explanation": "Oubli de l'emploi du temps hier.",
+              "id": "q7",
               "options": [
                 "Il savait tout",
                 "Il a oublié le planning",
                 "Il est prof",
                 "Il est en vacances"
               ],
-              "correctAnswers": [1]
+              "question": "« أمس نسيتُ جدول الحصص » : problème ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« سأكتب المواعيد في دفتر غداً » : organisation ?",
+              "correctAnswers": [1],
               "explanation": "Noter les horaires demain dans le cahier.",
+              "id": "q8",
               "options": ["Chaos", "Organisation", "Abandon", "Triche"],
-              "correctAnswers": [1]
+              "question": "« سأكتب المواعيد في دفتر غداً » : organisation ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« في رأيي، التوازن بين المواد مهم » : avis ?",
+              "correctAnswers": [1],
               "explanation": "Équilibre entre les matières est important.",
+              "id": "q9",
               "options": [
                 "Une seule matière",
                 "Équilibre",
                 "Rien étudier",
                 "Tout ignorer"
               ],
-              "correctAnswers": [1]
+              "question": "« في رأيي، التوازن بين المواد مهم » : avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« الحصة طويلة لكن مفيدة » : deux idées ?",
+              "correctAnswers": [1],
               "explanation": "Long mais utile : avis nuancé.",
+              "id": "q10",
               "options": [
                 "Courte et inutile",
                 "Longue et utile",
                 "Annulée",
                 "Sans prof"
               ],
-              "correctAnswers": [1]
+              "question": "« الحصة طويلة لكن مفيدة » : deux idées ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Matières et emploi du temps"
         },
         {
           "id": "q08",
-          "title": "Maison et devoirs",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« بعد المدرسة سأكمل الواجب » : quels mots parlent des devoirs ?",
+              "correctAnswers": [0, 1],
               "explanation": "Wājib (devoir) et sa'ukmil (je finirai).",
+              "id": "q1",
               "options": [
                 "واجب (wājib)",
                 "سأكمل (sa'ukmil)",
                 "ملعب (mal'ab)",
                 "حفلة (ḥafla)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« بعد المدرسة سأكمل الواجب » : quels mots parlent des devoirs ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أمس ساعدتني أمي في القراءة » : qui a aidé ?",
+              "correctAnswers": [1],
               "explanation": "Sa mère (ummī) l'a aidé hier.",
+              "id": "q2",
               "options": ["Le directeur", "Sa mère", "Un étranger", "Personne"],
-              "correctAnswers": [1]
+              "question": "« أمس ساعدتني أمي في القراءة » : qui a aidé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« غدا سأراجع قبل النوم » : habitude ?",
+              "correctAnswers": [0],
               "explanation": "Révision prévue demain avant de dormir.",
+              "id": "q3",
               "options": [
                 "Réviser la nuit avant sleep",
                 "Ne jamais réviser",
                 "Réviser en cours seulement",
                 "Oublier"
               ],
-              "correctAnswers": [0]
+              "question": "« غدا سأراجع قبل النوم » : habitude ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« أجد الواجب طويلاً أحياناً » : avis ?",
+              "correctAnswers": [1],
               "explanation": "Parfois le devoir lui semble long.",
+              "id": "q4",
               "options": [
                 "Toujours court",
                 "Parfois long",
                 "Absent",
                 "Facile toujours"
               ],
-              "correctAnswers": [1]
+              "question": "« أجد الواجب طويلاً أحياناً » : avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أحب أن أدرس في غرفتي الهادئة » : lieu préféré ?",
+              "correctAnswers": [1],
               "explanation": "Chambre calme pour étudier.",
+              "id": "q5",
               "options": [
                 "Rue bruyante",
                 "Chambre calme",
                 "Cour de récré",
                 "Cantine"
               ],
-              "correctAnswers": [1]
+              "question": "« أحب أن أدرس في غرفتي الهادئة » : lieu préféré ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« لم أنهِ الواجب أمس » : situation d'hier ?",
+              "correctAnswers": [1],
               "explanation": "Devoir non terminé hier.",
+              "id": "q6",
               "options": [
                 "Tout fini",
                 "Non terminé",
                 "Pas de devoir",
                 "Examen réussi"
               ],
-              "correctAnswers": [1]
+              "question": "« لم أنهِ الواجب أمس » : situation d'hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« سأنهيه غداً بعد المغرب » : quand demain ?",
+              "correctAnswers": [1],
               "explanation": "Après le coucher du soleil (maghrib).",
+              "id": "q7",
               "options": [
                 "Avant l'aube",
                 "Après maghrib",
                 "Jamais",
                 "En classe"
               ],
-              "correctAnswers": [1]
+              "question": "« سأنهيه غداً بعد المغرب » : quand demain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« أظن أن الترتيب يساعد » : conseil perso ?",
+              "correctAnswers": [1],
               "explanation": "Être ordonné aide à travailler.",
+              "id": "q8",
               "options": [
                 "Le désordre aide",
                 "L'ordre aide",
                 "Rien écrire",
                 "Tout jeter"
               ],
-              "correctAnswers": [1]
+              "question": "« أظن أن الترتيب يساعد » : conseil perso ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« شكراً لأبي على الطاولة الجديدة » : objet ?",
+              "correctAnswers": [1],
               "explanation": "Nouvelle table pour étudier.",
+              "id": "q9",
               "options": ["Vélo", "Table d'étude", "Téléphone seul", "Ballon"],
-              "correctAnswers": [1]
+              "question": "« شكراً لأبي على الطاولة الجديدة » : objet ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« غدا لن أؤجل الواجب » : décision ?",
+              "correctAnswers": [1],
               "explanation": "Il ne repoussera plus le devoir demain.",
+              "id": "q10",
               "options": [
                 "Encore retard",
                 "Ne pas procrastiner",
                 "Abandonner",
                 "Tricher"
               ],
-              "correctAnswers": [1]
+              "question": "« غدا لن أؤجل الواجب » : décision ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Maison et devoirs"
         },
         {
           "id": "q09",
-          "title": "École et vie quotidienne",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« أستيقظ، أتناول الفطور، أذهب إلى المدرسة » : quelles actions du matin ?",
+              "correctAnswers": [0, 1],
               "explanation": "Réveil, petit-déjeuner et trajet scolaire.",
+              "id": "q1",
               "options": [
                 "أستيقظ (astayqiẓ)",
                 "أتناول الفطور (atanaul al-fuṭūr)",
                 "أنام (anām)",
                 "ألعب فقط (al'ab faqaṭ)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "« أستيقظ، أتناول الفطور، أذهب إلى المدرسة » : quelles actions du matin ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أمس تأخرتُ لأن الحافلة تأخرت » : cause ?",
+              "correctAnswers": [1],
               "explanation": "Bus en retard ⇒ élève en retard.",
+              "id": "q2",
               "options": [
                 "Il est parti tôt",
                 "Bus en retard",
                 "Pas d'école",
                 "Vacances"
               ],
-              "correctAnswers": [1]
+              "question": "« أمس تأخرتُ لأن الحافلة تأخرت » : cause ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« غدا سأذهب مشياً إذا كان الجو جميلاً » : transport ?",
+              "correctAnswers": [1],
               "explanation": "Marche demain si beau temps.",
+              "id": "q3",
               "options": ["Avion", "À pied si beau temps", "Bateau", "Jamais"],
-              "correctAnswers": [1]
+              "question": "« غدا سأذهب مشياً إذا كان الجو جميلاً » : transport ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« أحب الفطور قبل الدراسة » : avis ?",
+              "correctAnswers": [1],
               "explanation": "Petit-déjeuner avant de travailler.",
+              "id": "q4",
               "options": [
                 "Sans manger",
                 "Manger avant d'étudier",
                 "Dormir",
                 "Skip school"
               ],
-              "correctAnswers": [1]
+              "question": "« أحب الفطور قبل الدراسة » : avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أرى أن النظافة مهمة في الفصل » : sujet ?",
+              "correctAnswers": [1],
               "explanation": "Propreté de la classe (fi al-faṣl).",
+              "id": "q5",
               "options": ["Bruit", "Propreté", "Triche", "Colère"],
-              "correctAnswers": [1]
+              "question": "« أرى أن النظافة مهمة في الفصل » : sujet ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« أمس نظفنا السبورة » : tâche d'hier ?",
+              "correctAnswers": [1],
               "explanation": "Nettoyage du tableau par la classe.",
+              "id": "q6",
               "options": [
                 "Casser",
                 "Nettoyer le tableau",
                 "Peindre la rue",
                 "Examen"
               ],
-              "correctAnswers": [1]
+              "question": "« أمس نظفنا السبورة » : tâche d'hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« غدا سأحضر ماءً extra » : pourquoi ?",
+              "correctAnswers": [0],
               "explanation": "Plus d'eau pour la journée chaude demain.",
+              "id": "q7",
               "options": [
                 "Sport / chaleur",
                 "Neige",
                 "Examen oral seul",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "« غدا سأحضر ماءً extra » : pourquoi ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« لا أحب الازدحام عند الباب » : gêne ?",
+              "correctAnswers": [1],
               "explanation": "Foule à la porte le dérange.",
+              "id": "q8",
               "options": [
                 "Aime la foule",
                 "N'aime pas la bousculade",
                 "Aime dormir",
                 "Aime la pluie"
               ],
-              "correctAnswers": [1]
+              "question": "« لا أحب الازدحام عند الباب » : gêne ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« في رأيي، احترام القوانين ضروري » : valeur ?",
+              "correctAnswers": [1],
               "explanation": "Respecter les règles est nécessaire.",
+              "id": "q9",
               "options": [
                 "Ignorer règles",
                 "Respecter règles",
                 "Tricher",
                 "Crier"
               ],
-              "correctAnswers": [1]
+              "question": "« في رأيي، احترام القوانين ضروري » : valeur ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« سأنام مبكراً الليلة للامتحان غداً » : préparation ?",
+              "correctAnswers": [1],
               "explanation": "Coucher tôt ce soir pour l'examen de demain.",
+              "id": "q10",
               "options": [
                 "Veiller toute la nuit",
                 "Dormir tôt ce soir",
                 "Ne pas venir",
                 "Jouer"
               ],
-              "correctAnswers": [1]
+              "question": "« سأنام مبكراً الليلة للامتحان غداً » : préparation ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "École et vie quotidienne"
         },
         {
           "id": "q10",
-          "title": "Bilan compréhension examen",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Texte : « أمس درستُ، اليوم أفهم أكثر، غدا سأتدرب » : quels repères temporels ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ams, al-yawm et ghadan structurent le récit.",
+              "id": "q1",
               "options": ["أمس", "اليوم", "غدا", "أبداً (jamais seul)"],
-              "correctAnswers": [0, 2]
+              "question": "Texte : « أمس درستُ، اليوم أفهم أكثر، غدا سأتدرب » : quels repères temporels ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« أفهم السؤال الآن » : moment ?",
+              "correctAnswers": [1],
               "explanation": "Al-ān : compréhension actuelle.",
+              "id": "q2",
               "options": ["Hier", "Maintenant", "Demain matin", "Jamais"],
-              "correctAnswers": [1]
+              "question": "« أفهم السؤال الآن » : moment ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« أعتقد أنني مستعد » : sentiment avant examen ?",
+              "correctAnswers": [0],
               "explanation": "Musta'id : il se sent prêt.",
+              "id": "q3",
               "options": [
                 "Prêt",
                 "Totalement perdu",
                 "En vacances",
                 "En colère"
               ],
-              "correctAnswers": [0]
+              "question": "« أعتقد أنني مستعد » : sentiment avant examen ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« سأقرأ التعليمات بعناية غداً » : stratégie ?",
+              "correctAnswers": [1],
               "explanation": "Lire les consignes avec attention.",
+              "id": "q4",
               "options": [
                 "Ignorer consignes",
                 "Lire consignes",
                 "Copier voisin",
                 "Partir"
               ],
-              "correctAnswers": [1]
+              "question": "« سأقرأ التعليمات بعناية غداً » : stratégie ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أمس أخطأتُ، لكنني تعلمتُ » : leçon ?",
+              "correctAnswers": [1],
               "explanation": "Erreur hier mais apprentissage.",
+              "id": "q5",
               "options": [
                 "Rien appris",
                 "Appris de l'erreur",
                 "Abandon",
                 "Triche"
               ],
-              "correctAnswers": [1]
+              "question": "« أمس أخطأتُ، لكنني تعلمتُ » : leçon ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« لا أحب التسرع في الإجابة » : avis ?",
+              "correctAnswers": [1],
               "explanation": "Répondre trop vite lui déplaît.",
+              "id": "q6",
               "options": [
                 "Aime se précipiter",
                 "Préfère réfléchir",
                 "Ne répond jamais",
                 "Dort"
               ],
-              "correctAnswers": [1]
+              "question": "« لا أحب التسرع في الإجابة » : avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« غدا سأراجع الكلمات الجديدة » : objectif ?",
+              "correctAnswers": [1],
               "explanation": "Révision du vocabulaire neuf demain.",
+              "id": "q7",
               "options": [
                 "Oublier mots",
                 "Revoir vocabulaire",
                 "Ne pas lire",
                 "Sport seul"
               ],
-              "correctAnswers": [1]
+              "question": "« غدا سأراجع الكلمات الجديدة » : objectif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« في رأيي، الهدوء يساعد في الفهم » : condition ?",
+              "correctAnswers": [1],
               "explanation": "Calme favorise la compréhension.",
+              "id": "q8",
               "options": ["Bruit maximum", "Calme", "Course", "Bagarre"],
-              "correctAnswers": [1]
+              "question": "« في رأيي، الهدوء يساعد في الفهم » : condition ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« شكراً للمعلم على النصائح » : relation ?",
+              "correctAnswers": [1],
               "explanation": "Gratitude envers les conseils du prof.",
+              "id": "q9",
               "options": [
                 "Mépris",
                 "Remerciement",
                 "Silence hostile",
                 "Triche"
               ],
-              "correctAnswers": [1]
+              "question": "« شكراً للمعلم على النصائح » : relation ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« سأحاول، وهذا هو الأهم » : attitude finale ?",
+              "correctAnswers": [1],
               "explanation": "L'effort compte plus que la perfection immédiate.",
+              "id": "q10",
               "options": [
                 "Ne rien tenter",
                 "Faire de son mieux",
                 "Quitter l'examen",
                 "Copier"
               ],
-              "correctAnswers": [1]
+              "question": "« سأحاول، وهذا هو الأهم » : attitude finale ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bilan compréhension examen"
         }
-      ]
+      ],
+      "title": "Compréhension"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Expression",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Saluer et répondre",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses conviennent à « السلام عليكم » à l'école ?",
+              "correctAnswers": [0, 1],
               "explanation": "Le salut arabe attend la formule de retour ou équivalent poli.",
+              "id": "q1",
               "options": [
                 "وعليكم السلام",
                 "Wa alaykum as-salām",
                 "Ma'a salāma",
                 "Shukran pour un salut"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses conviennent à « السلام عليكم » à l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dire « Bonjour » poliment en arabe courant ?",
+              "correctAnswers": [0],
               "explanation": "Sabāḥ al-khayr est une formule du matin.",
+              "id": "q2",
               "options": [
                 "Sabāḥ al-khayr",
                 "Ma'a salāma",
                 "Na'am seul",
                 "Ukhruj"
               ],
-              "correctAnswers": [0]
+              "question": "Comment dire « Bonjour » poliment en arabe courant ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse à « كيف حالك؟ » si tu vas bien :",
+              "correctAnswers": [0],
               "explanation": "Al-ḥamdu lillāh exprime que tout va bien.",
+              "id": "q3",
               "options": ["Al-ḥamdu lillāh", "Lā afham", "Ghadan", "Ams"],
-              "correctAnswers": [0]
+              "question": "Réponse à « كيف حالك؟ » si tu vas bien :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour dire « Je suis élève » :",
+              "correctAnswers": [0],
               "explanation": "Ana tālib / tāliba selon le genre.",
+              "id": "q4",
               "options": ["Ana tālib", "Ana madrasa", "Ana qalam", "Ana bab"],
-              "correctAnswers": [0]
+              "question": "Pour dire « Je suis élève » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Remercier le professeur :",
+              "correctAnswers": [0],
               "explanation": "Shukran ya ustādh est adapté.",
+              "id": "q5",
               "options": ["Shukran ya ustādh", "Min fadlik", "Ghadan", "Ams"],
-              "correctAnswers": [0]
+              "question": "Remercier le professeur :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Demander poliment « S'il vous plaît » :",
+              "correctAnswers": [0],
               "explanation": "Min fadlik / min fadliki selon l'interlocuteur.",
+              "id": "q6",
               "options": ["Min fadlik", "Uṣmut", "Sari'", "La"],
-              "correctAnswers": [0]
+              "question": "Demander poliment « S'il vous plaît » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Dire « au revoir » en partant de l'école :",
+              "correctAnswers": [0],
               "explanation": "Ma'a as-salāma est une formule de départ.",
+              "id": "q7",
               "options": [
                 "Ma'a as-salāma",
                 "As-salāmu alaykum seul",
                 "Kitāb",
                 "Madrasa"
               ],
-              "correctAnswers": [0]
+              "question": "Dire « au revoir » en partant de l'école :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Présenter son avis « Je pense que… » :",
+              "correctAnswers": [0],
               "explanation": "A'taqidu anna… introduit une opinion.",
+              "id": "q8",
               "options": ["A'taqidu anna…", "Dhahabtu…", "Sa'adhhabu…", "Ams…"],
-              "correctAnswers": [0]
+              "question": "Présenter son avis « Je pense que… » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dire « J'aime l'école » :",
+              "correctAnswers": [0],
               "explanation": "Uḥibb al-madrasa exprime le goût.",
+              "id": "q9",
               "options": ["Uḥibb al-madrasa", "Lā uḥibb", "Katabtu", "Nāmitu"],
-              "correctAnswers": [0]
+              "question": "Dire « J'aime l'école » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Excuser un retard :",
+              "correctAnswers": [0],
               "explanation": "Āsif, ta'akhkhartu : désolé, je suis en retard.",
+              "id": "q10",
               "options": [
                 "Āsif, ta'akhkhartu",
                 "Shukran jazīlan pour retard",
                 "Ana musta'id",
                 "Ghadan faqaṭ"
               ],
-              "correctAnswers": [0]
+              "question": "Excuser un retard :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Saluer et répondre"
         },
         {
           "id": "q02",
-          "title": "Parler d'hier (أمس)",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent du passé d'hier ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ams et verbes au passé comme dhahabtu.",
+              "id": "q1",
               "options": [
                 "Ams dhahabtu ilā al-madrasa",
                 "Ghadan sa'adhhabu",
                 "Ams darastu",
                 "Sa'adrusu ghadan"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases parlent du passé d'hier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Hier j'ai lu » :",
+              "correctAnswers": [0],
               "explanation": "Qara'tu ams ou ams qara'tu.",
+              "id": "q2",
               "options": [
                 "Qara'tu ams",
                 "Sa'aqra'u ghadan",
                 "Ana aqra'u al-ān",
                 "Lā aqra'"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier j'ai lu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Hier il a plu » (idée simple) :",
+              "correctAnswers": [0],
               "explanation": "Ams kāna mataran ou matar ams.",
+              "id": "q3",
               "options": [
                 "Ams kāna mataran",
                 "Ghadan matar",
                 "Lā matar abadan",
                 "Sa'umṭir al-ān"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier il a plu » (idée simple) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Je n'ai pas compris hier » :",
+              "correctAnswers": [0],
               "explanation": "Ams lam afham.",
+              "id": "q4",
               "options": [
                 "Ams lam afham",
                 "Ghadan afham",
                 "Ana afham dā'iman",
                 "Sa'afham"
               ],
-              "correctAnswers": [0]
+              "question": "« Je n'ai pas compris hier » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Hier nous avons écrit » :",
+              "correctAnswers": [0],
               "explanation": "Ams katabnā.",
+              "id": "q5",
               "options": [
                 "Ams katabnā",
                 "Sa'naktubu",
                 "Katabtu ghadan",
                 "Lā katabnā"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier nous avons écrit » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Donner un avis : « Hier le cours était intéressant » :",
+              "correctAnswers": [0],
               "explanation": "Ams kāna ad-dars mumtia'an.",
+              "id": "q6",
               "options": [
                 "Ams kāna ad-dars mumtia'an",
                 "Ghadan ad-dars",
                 "Ad-dars lā",
                 "Sa'adhhab"
               ],
-              "correctAnswers": [0]
+              "question": "Donner un avis : « Hier le cours était intéressant » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Hier j'ai aidé un ami » :",
+              "correctAnswers": [0],
               "explanation": "Ams sa'adtُ ṣadīqan.",
+              "id": "q7",
               "options": [
                 "Ams sa'adtُ ṣadīqan",
                 "Sa'usa'idu",
                 "Lā sa'ada",
                 "Ghadan faqaṭ"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier j'ai aidé un ami » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nier une action hier : « Je n'ai pas triché » :",
+              "correctAnswers": [0],
               "explanation": "Lam ughish ams.",
+              "id": "q8",
               "options": [
                 "Lam ughish ams",
                 "Ghishitu ams",
                 "Sa'ughish",
                 "Ughish al-ān"
               ],
-              "correctAnswers": [0]
+              "question": "Nier une action hier : « Je n'ai pas triché » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Hier j'étais fatigué » :",
+              "correctAnswers": [0],
               "explanation": "Kuntu mut'ab ams.",
+              "id": "q9",
               "options": [
                 "Kuntu mut'ab ams",
                 "Sa'akūn mut'ab",
                 "Ana mut'ab al-ān seul",
                 "Ghadan mut'ab"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier j'étais fatigué » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Contraste : « Hier j'ai révisé » :",
+              "correctAnswers": [0],
               "explanation": "Murāja'a ams pour révision passée.",
+              "id": "q10",
               "options": [
                 "Murāja'tu ams",
                 "Sa'urāji'u ghadan",
                 "Lā murāja'a",
                 "Sa'adhhab"
               ],
-              "correctAnswers": [0]
+              "question": "Contraste : « Hier j'ai révisé » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parler d'hier (أمس)"
         },
         {
           "id": "q03",
-          "title": "Parler de demain (غدا)",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent de demain ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ghadan et futur sa'…",
+              "id": "q1",
               "options": [
                 "Ghadan sa'adhhabu",
                 "Ams dhahabtu",
                 "Sa'adrusu ghadan",
                 "Qara'tu ams"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases parlent de demain ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Demain j'irai à l'école » :",
+              "correctAnswers": [0],
               "explanation": "Sa'adhhabu ilā al-madrasa ghadan.",
+              "id": "q2",
               "options": [
                 "Sa'adhhabu ilā al-madrasa ghadan",
                 "Dhahabtu ams",
                 "Ana huna",
                 "Lā adhhab"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain j'irai à l'école » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Demain nous aurons un examen » :",
+              "correctAnswers": [0],
               "explanation": "Ghadan ladanā ikhtibār.",
+              "id": "q3",
               "options": [
                 "Ghadan ladanā ikhtibār",
                 "Ams ikhtibār",
                 "Lā ikhtibār",
                 "Ikhtibār ams"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain nous aurons un examen » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Opinion : « Je crois que demain sera facile » :",
+              "correctAnswers": [0],
               "explanation": "A'taqidu anna ghadan sa-yakūn sahlā.",
+              "id": "q4",
               "options": [
                 "A'taqidu anna ghadan sa-yakūn sahlā",
                 "Lam afham ams",
                 "Kuntu ta'ban",
                 "Ma'a salāma"
               ],
-              "correctAnswers": [0]
+              "question": "Opinion : « Je crois que demain sera facile » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Demain je me lèverai tôt » :",
+              "correctAnswers": [0],
               "explanation": "Sa'astayqiẓu bakīran ghadan.",
+              "id": "q5",
               "options": [
                 "Sa'astayqiẓu bakīran ghadan",
                 "Nāmitu al-ān",
                 "Ams istayqaẓtu",
                 "Lā anām"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain je me lèverai tôt » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Je ne serai pas en retard demain » :",
+              "correctAnswers": [0],
               "explanation": "Lan ata'akhkhar ghadan.",
+              "id": "q6",
               "options": [
                 "Lan ata'akhkhar ghadan",
                 "Ta'akhkhartu ams",
                 "Sa'ata'akhkhar",
                 "Ata'akhkhar al-ān"
               ],
-              "correctAnswers": [0]
+              "question": "« Je ne serai pas en retard demain » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Demain je poserai une question » :",
+              "correctAnswers": [0],
               "explanation": "Sa'as'alu su'ālan ghadan.",
+              "id": "q7",
               "options": [
                 "Sa'as'alu su'ālan ghadan",
                 "Sa'altu ams",
                 "Lā as'al",
                 "Jawabtu"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain je poserai une question » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Demain on travaillera en groupe » :",
+              "correctAnswers": [0],
               "explanation": "Sa na'mal ma'an ghadan.",
+              "id": "q8",
               "options": [
                 "Sa na'mal ma'an ghadan",
                 "A'malna ams",
                 "Lā 'amal",
                 "Faqaṭ al-ān"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain on travaillera en groupe » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Promesse : « Demain je ferai mieux » :",
+              "correctAnswers": [0],
               "explanation": "Sa'af'al ahsan ghadan.",
+              "id": "q9",
               "options": [
                 "Sa'af'al ahsan ghadan",
                 "Fa'altu sayyi'an ams",
                 "Lā af'al",
                 "Ghadan lā"
               ],
-              "correctAnswers": [0]
+              "question": "Promesse : « Demain je ferai mieux » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ce soir je prépare pour demain » :",
+              "correctAnswers": [0],
               "explanation": "Al-layla u'addidu li-ghadin.",
+              "id": "q10",
               "options": [
                 "Al-layla u'addidu li-ghadin",
                 "Ams u'addidu",
                 "Lā u'addid",
                 "Ghadan ams"
               ],
-              "correctAnswers": [0]
+              "question": "« Ce soir je prépare pour demain » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parler de demain (غدا)"
         },
         {
           "id": "q04",
-          "title": "Donner son avis",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment un avis personnel ?",
+              "correctAnswers": [0, 1],
               "explanation": "A'taqidu et uḥibb introduisent opinion et préférence.",
+              "id": "q1",
               "options": ["A'taqidu anna…", "Uḥibb…", "Kitāb", "Qalam"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases expriment un avis personnel ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Je trouve que le cours est utile » :",
+              "correctAnswers": [0],
               "explanation": "Ajidu anna ad-dars mufīd.",
+              "id": "q2",
               "options": [
                 "Ajidu anna ad-dars mufīd",
                 "Dhahabtu",
                 "Sa'adhhab",
                 "Lā afham"
               ],
-              "correctAnswers": [0]
+              "question": "« Je trouve que le cours est utile » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Je n'aime pas le bruit » :",
+              "correctAnswers": [0],
               "explanation": "Lā uḥibb al-ḍawḍā'.",
+              "id": "q3",
               "options": [
                 "Lā uḥibb al-ḍawḍā'",
                 "Uḥibb al-ḍawḍā'",
                 "Shukran",
                 "Min fadlik"
               ],
-              "correctAnswers": [0]
+              "question": "« Je n'aime pas le bruit » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« À mon avis, la lecture est importante » :",
+              "correctAnswers": [0],
               "explanation": "Fī ra'yī, al-qirā'a muhemma.",
+              "id": "q4",
               "options": [
                 "Fī ra'yī, al-qirā'a muhemma",
                 "Ghadan faqaṭ",
                 "Ams lā",
                 "Katabtu"
               ],
-              "correctAnswers": [0]
+              "question": "« À mon avis, la lecture est importante » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Je pense que la réponse est correcte » :",
+              "correctAnswers": [0],
               "explanation": "A'taqidu anna al-jawāb ṣaḥīḥ.",
+              "id": "q5",
               "options": [
                 "A'taqidu anna al-jawāb ṣaḥīḥ",
                 "Jawāb khāṭi'",
                 "Lā jawāb",
                 "Ma'a salāma"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense que la réponse est correcte » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Oui, j'aime les maths » :",
+              "correctAnswers": [0],
               "explanation": "Na'am, uḥibb ar-riyāḍiyāt.",
+              "id": "q6",
               "options": [
                 "Na'am, uḥibb ar-riyāḍiyāt",
                 "Lā uḥibb",
                 "Ghadan",
                 "Ams"
               ],
-              "correctAnswers": [0]
+              "question": "« Oui, j'aime les maths » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Je crois que demain sera difficile » :",
+              "correctAnswers": [0],
               "explanation": "A'taqidu anna ghadan sa-yakūn ṣa'ban.",
+              "id": "q7",
               "options": [
                 "A'taqidu anna ghadan sa-yakūn ṣa'ban",
                 "Sahl al-ān",
                 "Ams sahl",
                 "Shukran"
               ],
-              "correctAnswers": [0]
+              "question": "« Je crois que demain sera difficile » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Je préfère travailler calmement » :",
+              "correctAnswers": [0],
               "explanation": "Afḍḍil al-'amal bi-hudū'.",
+              "id": "q8",
               "options": [
                 "Afḍḍil al-'amal bi-hudū'",
                 "Afḍḍil al-ṣawt",
                 "Lā 'amal",
                 "Ughish"
               ],
-              "correctAnswers": [0]
+              "question": "« Je préfère travailler calmement » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Je n'aime pas être en retard » :",
+              "correctAnswers": [0],
               "explanation": "Lā uḥibb an ata'akhkhar.",
+              "id": "q9",
               "options": [
                 "Lā uḥibb an ata'akhkhar",
                 "Uḥibb at-ta'akhkhur",
                 "Sa'ata'akhkhar",
                 "Ams"
               ],
-              "correctAnswers": [0]
+              "question": "« Je n'aime pas être en retard » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Je trouve l'arabe beau » :",
+              "correctAnswers": [0],
               "explanation": "Ajidu al-lugha al-'arabiyya jamīla.",
+              "id": "q10",
               "options": [
                 "Ajidu al-lugha al-'arabiyya jamīla",
                 "Ajiduha qabīha",
                 "Lā lugha",
                 "Ghadan"
               ],
-              "correctAnswers": [0]
+              "question": "« Je trouve l'arabe beau » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Donner son avis"
         },
         {
           "id": "q05",
-          "title": "À l'école : demander et répondre",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Demandes polies en classe :",
+              "correctAnswers": [0, 1],
               "explanation": "Hal yumkin… et min fadlik sont courantes.",
+              "id": "q1",
               "options": [
                 "Hal yumkin an as'al?",
                 "Min fadlik",
                 "Ukhruj al-ān",
                 "Uṣmut dā'iman"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Demandes polies en classe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Où est le stylo ? » :",
+              "correctAnswers": [0],
               "explanation": "Ayna al-qalam?",
+              "id": "q2",
               "options": [
                 "Ayna al-qalam?",
                 "Mā ismuk?",
                 "Kayfa ḥāluk?",
                 "Ghadan"
               ],
-              "correctAnswers": [0]
+              "question": "« Où est le stylo ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Pouvez-vous répéter ? » :",
+              "correctAnswers": [0],
               "explanation": "Hal yumkin an tu'īd?",
+              "id": "q3",
               "options": [
                 "Hal yumkin an tu'īd?",
                 "Shukran",
                 "Ma'a salāma",
                 "Ana tālib"
               ],
-              "correctAnswers": [0]
+              "question": "« Pouvez-vous répéter ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Je n'ai pas compris » :",
+              "correctAnswers": [0],
               "explanation": "Lam afham.",
+              "id": "q4",
               "options": [
                 "Lam afham",
                 "Fahimtu jami'an",
                 "Sa'afham ghadan faqaṭ",
                 "Katabtu"
               ],
-              "correctAnswers": [0]
+              "question": "« Je n'ai pas compris » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« C'est mon cartable » :",
+              "correctAnswers": [0],
               "explanation": "Hadhihi ḥaqībatī.",
+              "id": "q5",
               "options": [
                 "Hadhihi ḥaqībatī",
                 "Hadhā bab",
                 "Hadhā ustādh",
                 "Hadhihi madrasa"
               ],
-              "correctAnswers": [0]
+              "question": "« C'est mon cartable » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ouvrez le livre » (impératif prof) tu entends :",
+              "correctAnswers": [0],
               "explanation": "Iftaḥ al-kitāb / iftaḥū kitābakum.",
+              "id": "q6",
               "options": ["Iftaḥ al-kitāb", "Ughliq", "Nam", "Kul"],
-              "correctAnswers": [0]
+              "question": "« Ouvrez le livre » (impératif prof) tu entends :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Répondre « Oui, j'ai fini » :",
+              "correctAnswers": [0],
               "explanation": "Na'am, anhaytu.",
+              "id": "q7",
               "options": ["Na'am, anhaytu", "Lā, lam anhay", "Ghadan", "Ams"],
-              "correctAnswers": [0]
+              "question": "Répondre « Oui, j'ai fini » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Quelle heure est-il ? » :",
+              "correctAnswers": [0],
               "explanation": "Kam as-sā'a?",
+              "id": "q8",
               "options": ["Kam as-sā'a?", "Ayna?", "Mā?", "Limādhā?"],
-              "correctAnswers": [0]
+              "question": "« Quelle heure est-il ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Nous sommes en cinquième » :",
+              "correctAnswers": [0],
               "explanation": "Naḥnu fī as-sāf al-khāmis.",
+              "id": "q9",
               "options": [
                 "Naḥnu fī as-sāf al-khāmis",
                 "Naḥnu fī al-bayt",
                 "Sa'adhhab",
                 "Ams"
               ],
-              "correctAnswers": [0]
+              "question": "« Nous sommes en cinquième » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Merci pour l'aide » :",
+              "correctAnswers": [0],
               "explanation": "Shukran 'alā al-musā'ada.",
+              "id": "q10",
               "options": [
                 "Shukran 'alā al-musā'ada",
                 "Āsif",
                 "Min fadlik?",
                 "Lā shukr"
               ],
-              "correctAnswers": [0]
+              "question": "« Merci pour l'aide » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À l'école : demander et répondre"
         },
         {
           "id": "q06",
-          "title": "Mini-dialogues écrits",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réponses possibles à « هل فهمت؟ » si tu as compris :",
+              "correctAnswers": [0, 1],
               "explanation": "Na'am, fahimtu ou équivalent affirmatif.",
+              "id": "q1",
               "options": [
                 "Na'am, fahimtu",
                 "Lā, lam afham",
                 "Ghadan faqaṭ",
                 "Ma'a salāma"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Réponses possibles à « هل فهمت؟ » si tu as compris :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Compléter : « ___، أين الحمام؟ » (politesse) :",
+              "correctAnswers": [0],
               "explanation": "Min fadlik précède la demande.",
+              "id": "q2",
               "options": ["Min fadlik", "Shukran", "Ghadan", "Ams"],
-              "correctAnswers": [0]
+              "question": "Compléter : « ___، أين الحمام؟ » (politesse) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ami : « هل عندك ماء؟ » — Tu as de l'eau :",
+              "correctAnswers": [0],
               "explanation": "Na'am, 'indī mā'.",
+              "id": "q3",
               "options": [
                 "Na'am, 'indī mā'",
                 "Lā, lā mā'",
                 "Sa'adhhab",
                 "Ughish"
               ],
-              "correctAnswers": [0]
+              "question": "Ami : « هل عندك ماء؟ » — Tu as de l'eau :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Prof : « أجب على السؤال » — Tu commences :",
+              "correctAnswers": [0],
               "explanation": "Al-jawāb huwa… ou réponse directe.",
+              "id": "q4",
               "options": [
                 "Al-jawāb huwa…",
                 "Ma'a salāma",
                 "Ana nāmit",
                 "Ghadan"
               ],
-              "correctAnswers": [0]
+              "question": "Prof : « أجب على السؤال » — Tu commences :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« أمس لم أحضر » — excuse :",
+              "correctAnswers": [0],
               "explanation": "Explique absence d'hier avec lam aḥḍur ams.",
+              "id": "q5",
               "options": [
                 "Lam aḥḍur ams",
                 "Sa'aḥḍur ams",
                 "Aḥḍurtu",
                 "Ghadan aḥḍur"
               ],
-              "correctAnswers": [0]
+              "question": "« أمس لم أحضر » — excuse :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« غدا سأحضر باكراً » — promesse :",
+              "correctAnswers": [0],
               "explanation": "Présence tôt demain.",
+              "id": "q6",
               "options": [
                 "Sa'aḥḍur bakīran ghadan",
                 "Ta'akhkhartu",
                 "Lā adhhab",
                 "Ams faqaṭ"
               ],
-              "correctAnswers": [0]
+              "question": "« غدا سأحضر باكراً » — promesse :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Donner avis : « الدرس ___ » (facile) :",
+              "correctAnswers": [0],
               "explanation": "Ad-dars sahl.",
+              "id": "q7",
               "options": [
                 "Ad-dars sahl",
                 "Ad-dars bab",
                 "Ad-dars qalam",
                 "Ad-dars ghadan"
               ],
-              "correctAnswers": [0]
+              "question": "Donner avis : « الدرس ___ » (facile) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« ___ أحب المدرسة » (marqueur opinion) :",
+              "correctAnswers": [0],
               "explanation": "Ana uḥibb al-madrasa.",
+              "id": "q8",
               "options": [
                 "Ana uḥibb al-madrasa",
                 "Lā kitāb",
                 "Sa'adhhab",
                 "Ams dhahabtu"
               ],
-              "correctAnswers": [0]
+              "question": "« ___ أحب المدرسة » (marqueur opinion) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Refuser poliment bruit : « ___ أحب الضوضاء » :",
+              "correctAnswers": [0],
               "explanation": "Lā uḥibb al-ḍawḍā'.",
+              "id": "q9",
               "options": [
                 "Lā uḥibb al-ḍawḍā'",
                 "Uḥibb al-ḍawḍā'",
                 "Shukran",
                 "Min fadlik"
               ],
-              "correctAnswers": [0]
+              "question": "Refuser poliment bruit : « ___ أحب الضوضاء » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Clore un échange : « ___ » :",
+              "correctAnswers": [0],
               "explanation": "Ma'a as-salāma ou shukran.",
+              "id": "q10",
               "options": [
                 "Ma'a as-salāma",
                 "As-salāmu alaykum seul pour partir",
                 "Iftaḥ",
                 "Qara'tu"
               ],
-              "correctAnswers": [0]
+              "question": "Clore un échange : « ___ » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mini-dialogues écrits"
         },
         {
           "id": "q07",
-          "title": "Vocabulaire école + transcription",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots désignent des objets scolaires ?",
+              "correctAnswers": [0, 1],
               "explanation": "Kitāb (livre) et qalam (stylo).",
+              "id": "q1",
               "options": ["Kitāb (livre)", "Qalam (stylo)", "Ghadan", "Ams"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots désignent des objets scolaires ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Madrasa (مدرسة) signifie :",
+              "correctAnswers": [0],
               "explanation": "École.",
+              "id": "q2",
               "options": ["École", "Maison", "Rue", "Mer"],
-              "correctAnswers": [0]
+              "question": "Madrasa (مدرسة) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ustādh (أستاذ) :",
+              "correctAnswers": [0],
               "explanation": "Professeur / enseignant.",
+              "id": "q3",
               "options": ["Professeur", "Élève", "Stylo", "Table"],
-              "correctAnswers": [0]
+              "question": "Ustādh (أستاذ) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ṣaf (صف) :",
+              "correctAnswers": [0],
               "explanation": "Classe (niveau ou salle).",
+              "id": "q4",
               "options": ["Classe", "Cuisine", "Jardin public", "Avion"],
-              "correctAnswers": [0]
+              "question": "Ṣaf (صف) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Wājib (واجب) :",
+              "correctAnswers": [0],
               "explanation": "Devoir scolaire.",
+              "id": "q5",
               "options": ["Devoir", "Jeux", "Vacances", "Salut"],
-              "correctAnswers": [0]
+              "question": "Wājib (واجب) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ikhtibār (اختبار) :",
+              "correctAnswers": [0],
               "explanation": "Examen / contrôle.",
+              "id": "q6",
               "options": ["Examen", "Repas", "Sommeil", "Ballon"],
-              "correctAnswers": [0]
+              "question": "Ikhtibār (اختبار) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Maktab (مكتب) :",
+              "correctAnswers": [0],
               "explanation": "Bureau.",
+              "id": "q7",
               "options": ["Bureau", "Porte", "Chaussure", "Nuage"],
-              "correctAnswers": [0]
+              "question": "Maktab (مكتب) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Murāja'a (مراجعة) :",
+              "correctAnswers": [0],
               "explanation": "Révision.",
+              "id": "q8",
               "options": ["Révision", "Triche", "Retard", "Colère"],
-              "correctAnswers": [0]
+              "question": "Murāja'a (مراجعة) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Zamīl (زميل) :",
+              "correctAnswers": [0],
               "explanation": "Camarade de classe.",
+              "id": "q9",
               "options": ["Camarade", "Directeur", "Mère", "Arbre"],
-              "correctAnswers": [0]
+              "question": "Zamīl (زميل) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Ḥiṣṣa (حصة) :",
+              "correctAnswers": [0],
               "explanation": "Période / heure de cours.",
+              "id": "q10",
               "options": ["Heure de cours", "Vacances", "Nuit", "Route"],
-              "correctAnswers": [0]
+              "question": "Ḥiṣṣa (حصة) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vocabulaire école + transcription"
         },
         {
           "id": "q08",
-          "title": "Phrases pour l'examen oral",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases utiles avant de répondre à l'examen :",
+              "correctAnswers": [0, 1],
               "explanation": "Demander de répéter ou confirmer qu'on a compris.",
+              "id": "q1",
               "options": [
                 "Hal yumkin an tu'īd?",
                 "Fahimtu as-su'āl",
                 "Ughish",
                 "Ana ghadan faqaṭ"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrases utiles avant de répondre à l'examen :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Je suis prêt » :",
+              "correctAnswers": [0],
               "explanation": "Ana musta'id / musta'ida.",
+              "id": "q2",
               "options": ["Ana musta'id", "Ana nāim", "Lā afham", "Ghadan"],
-              "correctAnswers": [0]
+              "question": "« Je suis prêt » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Pouvez-vous parler plus lentement ? » :",
+              "correctAnswers": [0],
               "explanation": "Hal yumkin al-i'bā' bi-buṭ'?",
+              "id": "q3",
               "options": [
                 "Hal yumkin al-i'bā' bi-buṭ'?",
                 "Sari'an jiddan",
                 "Uṣmut",
                 "Shukran faqaṭ"
               ],
-              "correctAnswers": [0]
+              "question": "« Pouvez-vous parler plus lentement ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Voici ma réponse » :",
+              "correctAnswers": [0],
               "explanation": "Hādhā jawābī.",
+              "id": "q4",
               "options": ["Hādhā jawābī", "Hādhā bab", "Ma'a salāma", "Ams"],
-              "correctAnswers": [0]
+              "question": "« Voici ma réponse » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Je ne suis pas sûr » :",
+              "correctAnswers": [0],
               "explanation": "Laysa 'indī yaqīn.",
+              "id": "q5",
               "options": [
                 "Laysa 'indī yaqīn",
                 "Ana mut'akid 100%",
                 "Jawāb ṣaḥīḥ dā'iman",
                 "Lā as'al"
               ],
-              "correctAnswers": [0]
+              "question": "« Je ne suis pas sûr » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Hier j'ai révisé pour aujourd'hui » :",
+              "correctAnswers": [0],
               "explanation": "Ams rāja'tu li-l-yawm.",
+              "id": "q6",
               "options": [
                 "Ams rāja'tu li-l-yawm",
                 "Ghadan rāja'tu",
                 "Lā murāja'a",
                 "Sa'ughish"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier j'ai révisé pour aujourd'hui » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Demain je continuerai à m'entraîner » :",
+              "correctAnswers": [0],
               "explanation": "Ghadan sa'astamirr fi t-tadrīb.",
+              "id": "q7",
               "options": [
                 "Ghadan sa'astamirr fi t-tadrīb",
                 "Ams only",
                 "Lā adrus",
                 "Nam"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain je continuerai à m'entraîner » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Opinion : « Je pense avoir bien répondu » :",
+              "correctAnswers": [0],
               "explanation": "A'taqidu annanī ajabtu jayyidan.",
+              "id": "q8",
               "options": [
                 "A'taqidu annanī ajabtu jayyidan",
                 "Lā jawāb",
                 "Shukran",
                 "Min fadlik"
               ],
-              "correctAnswers": [0]
+              "question": "Opinion : « Je pense avoir bien répondu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Merci, j'ai terminé » :",
+              "correctAnswers": [0],
               "explanation": "Shukran, anhaytu.",
+              "id": "q9",
               "options": ["Shukran, anhaytu", "Lam anhay", "Ukhruj", "Ghadan"],
-              "correctAnswers": [0]
+              "question": "« Merci, j'ai terminé » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Puis-je poser une autre question ? » :",
+              "correctAnswers": [0],
               "explanation": "Hal yumkin su'āl ākhar?",
+              "id": "q10",
               "options": [
                 "Hal yumkin su'āl ākhar?",
                 "Lā as'al",
                 "Ma'a salāma",
                 "Kitāb"
               ],
-              "correctAnswers": [0]
+              "question": "« Puis-je poser une autre question ? » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases pour l'examen oral"
         },
         {
           "id": "q09",
-          "title": "Mélange temps et avis",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Repères temporels à utiliser en phrase :",
+              "correctAnswers": [0, 1],
               "explanation": "Ams (hier) et ghadan (demain) cadrent le récit scolaire.",
+              "id": "q1",
               "options": ["Ams", "Ghadan", "Qalam", "Maktab"],
-              "correctAnswers": [0, 1]
+              "question": "Repères temporels à utiliser en phrase :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Phrase complète passé : « Hier j'ai étudié l'arabe » :",
+              "correctAnswers": [0],
               "explanation": "Ams darastu al-lugha al-'arabiyya.",
+              "id": "q2",
               "options": [
                 "Ams darastu al-lugha al-'arabiyya",
                 "Sa'adrusu ghadan",
                 "Lā adrus",
                 "Ana maktab"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complète passé : « Hier j'ai étudié l'arabe » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase futur : « Demain je lirai » :",
+              "correctAnswers": [0],
               "explanation": "Ghadan sa'aqra'u.",
+              "id": "q3",
               "options": [
                 "Ghadan sa'aqra'u",
                 "Qara'tu ams",
                 "Lā aqra'",
                 "Shukran"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase futur : « Demain je lirai » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Avis : « Je trouve la révision utile » :",
+              "correctAnswers": [0],
               "explanation": "Ajidu anna al-murāja'a mufīda.",
+              "id": "q4",
               "options": [
                 "Ajidu anna al-murāja'a mufīda",
                 "Murāja'a lā",
                 "Ghadan bab",
                 "Ams qalam"
               ],
-              "correctAnswers": [0]
+              "question": "Avis : « Je trouve la révision utile » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Aujourd'hui je comprends mieux » :",
+              "correctAnswers": [0],
               "explanation": "Al-yawm afham ahsan.",
+              "id": "q5",
               "options": [
                 "Al-yawm afham ahsan",
                 "Ams afham ahsan",
                 "Ghadan lā",
                 "Lā afham abadan"
               ],
-              "correctAnswers": [0]
+              "question": "« Aujourd'hui je comprends mieux » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Je n'aime pas oublier mes affaires » :",
+              "correctAnswers": [0],
               "explanation": "Lā uḥibb an ansā ḥuqūqī.",
+              "id": "q6",
               "options": [
                 "Lā uḥibb an ansā ḥaqībatī",
                 "Uḥibb an ansā",
                 "Sa'ansā",
                 "Ghadan"
               ],
-              "correctAnswers": [0]
+              "question": "« Je n'aime pas oublier mes affaires » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Demain je parlerai en arabe plus » :",
+              "correctAnswers": [0],
               "explanation": "Ghadan sa'atakallamu al-'arabiyya akthar.",
+              "id": "q7",
               "options": [
                 "Ghadan sa'atakallamu al-'arabiyya akthar",
                 "Ams only English",
                 "Lā atakallam",
                 "Ma'a salāma"
               ],
-              "correctAnswers": [0]
+              "question": "« Demain je parlerai en arabe plus » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Hier le prof a expliqué » :",
+              "correctAnswers": [0],
               "explanation": "Ams sharaha al-ustādh.",
+              "id": "q8",
               "options": [
                 "Ams sharaha al-ustādh",
                 "Sa'yashraḥu ghadan",
                 "Lā sharḥ",
                 "Ana ustādh"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier le prof a expliqué » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Je crois que l'effort compte » :",
+              "correctAnswers": [0],
               "explanation": "A'taqidu anna al-juhūd muhim.",
+              "id": "q9",
               "options": [
                 "A'taqidu anna al-juhūd muhim",
                 "Al-juhūd lā",
                 "Kitāb",
                 "Qalam"
               ],
-              "correctAnswers": [0]
+              "question": "« Je crois que l'effort compte » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Clôture positive : « Inchallah je réussirai demain » :",
+              "correctAnswers": [0],
               "explanation": "In shā'a llāh, sa'anjah ghadan (niveau 5e simplifié).",
+              "id": "q10",
               "options": [
                 "In shā'a llāh, sa'anjah ghadan",
                 "Lam anjah ams",
                 "Lā adrus",
                 "Ughish"
               ],
-              "correctAnswers": [0]
+              "question": "Clôture positive : « Inchallah je réussirai demain » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mélange temps et avis"
         },
         {
           "id": "q10",
-          "title": "Expression finale examen",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formules polies pour l'examen :",
+              "correctAnswers": [0, 1],
               "explanation": "Min fadlik et shukran restent essentielles.",
+              "id": "q1",
               "options": ["Min fadlik", "Shukran", "Ukhruj", "Uṣmut"],
-              "correctAnswers": [0, 1]
+              "question": "Formules polies pour l'examen :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Se présenter : « Je m'appelle… » :",
+              "correctAnswers": [0],
               "explanation": "Ismī…",
+              "id": "q2",
               "options": ["Ismī…", "Ana madrasa", "Ghadan", "Ams"],
-              "correctAnswers": [0]
+              "question": "Se présenter : « Je m'appelle… » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« J'ai dix ans » (approximation 5e) :",
+              "correctAnswers": [0],
               "explanation": "'Umri 'ashar sinīn (forme simple).",
+              "id": "q3",
               "options": [
                 "'Umri 'ashar sinīn",
                 "Ana ustādh",
                 "Lā 'umr",
                 "Sa'adhhab"
               ],
-              "correctAnswers": [0]
+              "question": "« J'ai dix ans » (approximation 5e) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Je viens de France » (exemple pays) :",
+              "correctAnswers": [0],
               "explanation": "Ana min Faransa.",
+              "id": "q4",
               "options": [
                 "Ana min Faransa",
                 "Ana min qalam",
                 "Ghadan min",
                 "Ams min"
               ],
-              "correctAnswers": [0]
+              "question": "« Je viens de France » (exemple pays) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avis : « J'aime apprendre l'arabe » :",
+              "correctAnswers": [0],
               "explanation": "Uḥibb ta'allum al-'arabiyya.",
+              "id": "q5",
               "options": [
                 "Uḥibb ta'allum al-'arabiyya",
                 "Lā uḥibb ta'allum",
                 "Sa'ata'allam ams faqaṭ",
                 "Ma'a salāma"
               ],
-              "correctAnswers": [0]
+              "question": "Avis : « J'aime apprendre l'arabe » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Hier j'ai fait une erreur, demain je corrigerai » :",
+              "correctAnswers": [0],
               "explanation": "Ams akhṭa'tu, ghadan sa'uṣliḥu.",
+              "id": "q6",
               "options": [
                 "Ams akhṭa'tu, ghadan sa'uṣliḥu",
                 "Ghadan akhṭa'tu ams",
                 "Lā akhṭi'",
                 "Sa'ughish"
               ],
-              "correctAnswers": [0]
+              "question": "« Hier j'ai fait une erreur, demain je corrigerai » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Pouvez-vous m'aider ? » :",
+              "correctAnswers": [0],
               "explanation": "Hal yumkin an tusā'idanī?",
+              "id": "q7",
               "options": [
                 "Hal yumkin an tusā'idanī?",
                 "Lā musā'ada",
                 "Ana ustādh",
                 "Qalam"
               ],
-              "correctAnswers": [0]
+              "question": "« Pouvez-vous m'aider ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Je pense que j'ai besoin de réviser » :",
+              "correctAnswers": [0],
               "explanation": "A'taqidu annanī aḥtāju ilā murāja'a.",
+              "id": "q8",
               "options": [
                 "A'taqidu annanī aḥtāju ilā murāja'a",
                 "Lā murāja'a",
                 "Ghadan lā",
                 "Shukran faqaṭ"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense que j'ai besoin de réviser » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Bonne chance à tous demain » :",
+              "correctAnswers": [0],
               "explanation": "Tuṣbiḥū 'alā khayr / ḥaẓẓ sa'īd ghadan (sens bonne chance).",
+              "id": "q9",
               "options": [
                 "Ḥaẓẓ sa'īd li-l-jamī' ghadan",
                 "Ma'a salāma ams",
                 "Lā ghadan",
                 "Uṣmut"
               ],
-              "correctAnswers": [0]
+              "question": "« Bonne chance à tous demain » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase de fin : « Merci, au revoir » :",
+              "correctAnswers": [0],
               "explanation": "Shukran, ma'a as-salāma.",
+              "id": "q10",
               "options": [
                 "Shukran, ma'a as-salāma",
                 "Min fadlik seul",
                 "As-salāmu alaykum pour quitter sans merci",
                 "Iftaḥ al-bab"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase de fin : « Merci, au revoir » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Expression finale examen"
         }
-      ]
+      ],
+      "title": "Expression"
     }
-  ]
+  ],
+  "year": "5e"
 }

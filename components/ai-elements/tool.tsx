@@ -16,9 +16,20 @@ import {
 import { PluginToolLogo } from "@/lib/integrations/logo";
 import { cn } from "@/lib/utils";
 import { CheckCircleIcon, ChevronDownIcon, CircleIcon, ClockIcon, XCircleIcon } from "@mdevs/icons";
+import dynamic from "next/dynamic";
 import { isValidElement } from "react";
 
-import { CodeBlock } from "./code-block";
+const CodeBlock = dynamic(
+  () => import("./code-block").then((module) => module.CodeBlock),
+  {
+    loading: () => (
+      <pre className="m-0 overflow-x-auto p-4 font-mono text-xs text-muted-foreground">
+        Chargement…
+      </pre>
+    ),
+    ssr: false,
+  }
+);
 
 export type ToolProps = ComponentProps<typeof Collapsible>;
 

@@ -3,17 +3,28 @@ export * as Identity from "./identity.js"
 import { makeLocationNode } from "@mdevs/mai-util/effect/app-node"
 import { httpFetch } from "@mdevs/mai-util/effect/app-node-platform"
 import { AppProcess } from "@mdevs/mai-util/process"
+import { Global } from "@mdevs/mai-util/global"
 import type { Entry } from "@mdevs/mai-schema/config"
 import { ConfigIdentity } from "@mdevs/mai-schema/config/identity"
 import { Clock, Context, Duration, Effect, Layer, Option, Predicate, Schema } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { ChildProcess } from "effect/process"
 import { Config } from "./config.js"
+import { ConfigDiscovery } from "./config/discovery.js"
 import { ConfigIntegration } from "./config/integration.js"
 import { Credential } from "./credential.js"
 import { KeyedMutex } from "./effect/keyed-mutex.js"
-import { Flag } from "./flag.js"
 import { Integration } from "./integration.js"
+import { Location } from "./location.js"
+import { Provider } from "./provider.js"
+import { buildAllowlistedChildEnv } from "./security/child-env-sanitize.js"
+import {
+  type ConfigOriginRoots,
+  estAutorise,
+  isRemoteExecution,
+  isTrustedUserOrSystemOrigin,
+  resolveEntryOrigin,
+} from "./security/workspace-trust.js"
 
 /** The method ID an `oidc` identity's credentials carry; see owns. */
 export const METHOD = Integration.MethodID.make("oidc")
@@ -63,7 +74,7 @@ export class TokenError extends Schema.TaggedError<TokenError>()("Identity.Token
 export type Error = NotFoundError | SignInRequiredError | TokenError
 
 export interface Interface {
-  /** The identity configured under `id`, or undefined when there is none or the identities flag is off. */
+  /** The identity configured under `id`, or undefined when there is none. */
   readonly get: (id: string) => Effect.Effect<ConfigIdentity.Info | undefined>
   /** A current token for one identity, renewed when it is about to expire. */
   readonly token: (id: string) => Effect.Effect<string, Error>
@@ -75,9 +86,23 @@ export interface Interface {
 
 export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-Identity") {}
 
-/** Identities from every config document, a later document replacing an earlier one's identity of the same ID. */
-export const configured = (entries: readonly Entry[]): Record<string, ConfigIdentity.Info> =>
-  Object.assign({}, ...entries.flatMap((entry) => (entry.type === "document" ? [entry.info.identities ?? {}] : [])))
+/**
+ * Identities from trusted global/system/explicit config documents only (SEC-03).
+ * Project, env_content, integration, and unknown documents cannot declare identities.
+ */
+export const configured = (
+  entries: readonly Entry[],
+  roots: ConfigOriginRoots = {},
+): Record<string, ConfigIdentity.Info> =>
+  Object.assign(
+    {},
+    ...entries.flatMap((entry) => {
+      if (entry.type !== "document") return []
+      const origin = resolveEntryOrigin(entry, roots)
+      if (!isTrustedUserOrSystemOrigin(origin) || !estAutorise(origin, "execute")) return []
+      return [entry.info.identities ?? {}]
+    }),
+  )
 
 /** The identities header values reference as `{identity:<id>}`. */
 export const referenced = (headers: Readonly<Record<string, string>> | undefined) =>
@@ -93,6 +118,18 @@ export const bearer = (
 })
 
 /**
+ * What a request to a provider that names `identity` sends: `filled`, its `headers` with each `{identity:<id>}`
+ * filled in, and the identity's `token` as the bearer token unless one of those headers already carries it. Chat and
+ * gateway discovery both send these, so a gateway lists models with the same credentials chat uses.
+ */
+export const requestHeaders = (input: {
+  readonly identity: string
+  readonly token: string
+  readonly headers: Readonly<Record<string, string>> | undefined
+  readonly filled: Record<string, string> | undefined
+}) => (referenced(input.headers).has(input.identity) ? input.filled : bearer(input.filled, input.token))
+
+/**
  * Whether a credential is a sign-in for this identity: made by its OAuth method for the same issuer and client. A
  * credential another definition of the same ID left behind is never sent, nor its refresh token used.
  */
@@ -101,15 +138,6 @@ export const owns = (identity: ConfigIdentity.Oidc, credential: Credential.OAuth
   typeof credential.metadata?.issuer === "string" &&
   credential.metadata.issuer.replace(/\/+$/, "") === identity.issuer.replace(/\/+$/, "") &&
   credential.metadata.client_id === identity.client_id
-
-/** The credential a refused refresh leaves: still selected, so no other account takes over, but unusable. */
-export const invalidated = (credential: Credential.OAuth): Credential.OAuth => ({
-  ...credential,
-  access: "",
-  refresh: "",
-  expires: 0,
-  metadata: { ...credential.metadata, rejected: true },
-})
 
 const decodeClaims = Schema.decodeUnknownOption(
   Schema.fromJsonString(
@@ -139,6 +167,8 @@ export const signIn = (input: {
   readonly id: string
   readonly identity: ConfigIdentity.Oidc
   readonly fetch: typeof globalThis.fetch
+  /** Whether the integration reports that it needs a sign-in while nobody is signed in to the identity. */
+  readonly required?: boolean
 }): Integration.OAuthImplementation => {
   const identity = input.identity
   const oidc = Effect.promise(() => import("./identity/oidc.js"))
@@ -152,11 +182,14 @@ export const signIn = (input: {
     identity: {
       integrationID: integrationID(input.id),
       name: identity.name,
+      ...(input.required ? { required: { status: "needs_auth", message: `Sign in with ${identity.name}` } } : {}),
       // A sign-in that can't be used shows as needing a new one, which replaces it.
       status: (credential) => {
         if (credential.type !== "oauth" || !owns(identity, credential))
           return { status: "needs_auth", message: "The saved sign-in is for a different identity provider" }
         if (credential.metadata?.rejected === true) return { status: "needs_auth", message: "The sign-in expired" }
+        if (identity.token === "id" && typeof credential.metadata?.idToken !== "string")
+          return { status: "needs_auth", message: "The identity provider returned no ID token" }
         return undefined
       },
     },
@@ -180,33 +213,46 @@ export const signIn = (input: {
   }
 }
 
-/** The providers config names an identity for, with the name config gives each; later documents win. */
-export const providers = (entries: readonly Entry[]) =>
+/** The providers config names an identity for, excluding sovereign `mai` and untrusted origins (SEC-03). */
+export const providers = (entries: readonly Entry[], roots: ConfigOriginRoots = {}) =>
   new Map(
-    entries.flatMap((entry) =>
-      entry.type === "document" && !(entry instanceof ConfigIntegration.Document)
-        ? Object.entries(entry.info.providers ?? {}).flatMap(([id, provider]) =>
-            provider.identity ? [[id, { identity: provider.identity, name: provider.name }] as const] : [],
-          )
-        : [],
-    ),
+    entries.flatMap((entry) => {
+      if (entry.type !== "document" || entry instanceof ConfigIntegration.Document) return []
+      const origin = resolveEntryOrigin(entry, roots)
+      if (!isTrustedUserOrSystemOrigin(origin)) return []
+      return Object.entries(entry.info.providers ?? {}).flatMap(([id, provider]) =>
+        provider.identity && id !== Provider.ID.mai && provider.canonical !== Provider.ID.mai
+          ? [[id, { identity: provider.identity, name: provider.name }] as const]
+          : [],
+      )
+    }),
   )
 
 const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
     const config = yield* Config.Service
-    const flags = yield* Flag.Service
     const credentials = yield* Credential.Service
+    const global = yield* Global.Service
+    const location = yield* Location.Service
     const processes = yield* AppProcess.Service
     const fetch = yield* FetchHttpClient.Fetch
+    const systemDir = ConfigDiscovery.systemDirectory()
+    const roots: ConfigOriginRoots = {
+      globalDir: global.config,
+      globalHome: global.home,
+      globalDataDir: global.data,
+      systemDir,
+      workspaceDir: location.directory,
+      workspaceID: location.workspaceID,
+      isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+    }
     const locks = KeyedMutex.makeUnsafe<string>()
     // A command's last token, kept while its command is unchanged and the token has not expired.
     const cache = new Map<string, { readonly command: string; readonly token: string; readonly expires: number }>()
 
     const get = Effect.fn("Identity.get")(function* (id: string) {
-      if (!(yield* flags.enabled("identities"))) return undefined
-      return configured(yield* config.entries())[id]
+      return configured(yield* config.entries(), roots)[id]
     })
 
     const oidc = Effect.fnUntraced(function* (
@@ -217,7 +263,16 @@ const layer = Layer.effect(
       const saved = (yield* credentials.list(integrationID(id))).at(-1)
       if (saved?.value.type !== "oauth") return yield* signIn()
       if (!owns(identity, saved.value)) return yield* signIn("The saved sign-in is for a different identity provider")
-      const due = (current: Credential.OAuth, now: number) => Credential.expiring(current, now, REFRESH_AHEAD)
+      // An ID token can expire before the credential does, as one saved while the identity sent the access token does.
+      const due = (current: Credential.OAuth, now: number) => {
+        const idToken = current.metadata?.idToken
+        return (
+          Credential.expiring(current, now, REFRESH_AHEAD) ||
+          (identity.token === "id" &&
+            typeof idToken === "string" &&
+            (expiry(idToken) ?? 0) <= now + Duration.toMillis(REFRESH_AHEAD))
+        )
+      }
       const value = due(saved.value, yield* Clock.currentTimeMillis)
         ? yield* Effect.gen(function* () {
             const { IdentityOidc } = yield* Effect.promise(() => import("./identity/oidc.js"))
@@ -232,7 +287,7 @@ const layer = Layer.effect(
                     Effect.catch((error) =>
                       Predicate.isTagged(error, "IdentityOidc.RefreshRejected")
                         ? Effect.logWarning("identity sign-in expired", { identity: id }).pipe(
-                            Effect.as(invalidated(current)),
+                            Effect.as(Credential.invalidated(current)),
                           )
                         : Effect.fail(error),
                     ),
@@ -273,16 +328,30 @@ const layer = Layer.effect(
       const [program, ...args] = identity.command
       if (!program) return yield* fail("the command is empty")
       const result = yield* processes
-        .run(ChildProcess.make(program, args, { extendEnv: true, stdin: "ignore" }), {
-          timeout: COMMAND_TIMEOUT,
-          maxOutputBytes: 1024 * 1024,
-        })
+        .run(
+          ChildProcess.make(program, args, {
+            // SEC-03 / SEC-48 : environnement minimal en allowlist, jamais extendEnv: true.
+            env: buildAllowlistedChildEnv(process.env),
+            extendEnv: false,
+            stdin: "ignore",
+          }),
+          {
+            timeout: COMMAND_TIMEOUT,
+            maxOutputBytes: 1024 * 1024,
+          },
+        )
         .pipe(Effect.mapError(() => fail("the command failed to start or did not finish within 60 seconds")))
       // Its output can hold secrets, so only the status is reported.
       if (result.exitCode !== 0) return yield* fail(`the command exited with status ${result.exitCode}`)
+      if (result.stdoutTruncated) return yield* fail("the command printed more than 1 MiB")
       const output = parseOutput(result.stdout.toString("utf8"))
       if (!output) return yield* fail("the command printed no token")
-      const expires = output.expires ?? now + Duration.toMillis(COMMAND_TTL)
+      if (Number.isNaN(output.expires))
+        return yield* fail("the command printed an expires_at that is neither ISO 8601 nor Unix seconds")
+      const ran = yield* Clock.currentTimeMillis
+      if (output.expires !== undefined && output.expires <= ran)
+        return yield* fail("the command printed a token that has already expired")
+      const expires = output.expires ?? ran + Duration.toMillis(COMMAND_TTL)
       cache.set(id, { command: key, token: output.token, expires })
       return output.token
     })
@@ -301,7 +370,7 @@ const layer = Layer.effect(
         Record<string, string> | undefined,
         Error
       > {
-        if (!headers || !(yield* flags.enabled("identities"))) return headers && { ...headers }
+        if (!headers) return headers
         const ids = referenced(headers)
         if (ids.size === 0) return { ...headers }
         const tokens = new Map(
@@ -320,23 +389,25 @@ const layer = Layer.effect(
 
 const CommandOutput = Schema.Struct({
   token: Schema.String,
-  expires_at: Schema.optional(Schema.Union([Schema.Number, Schema.String])),
+  expires_at: Schema.optional(Schema.Unknown),
 })
 const decodeCommandOutput = Schema.decodeUnknownOption(Schema.fromJsonString(CommandOutput))
 
-// A command prints a bare token, or JSON with `token` and an optional `expires_at` in ISO 8601 or Unix seconds.
+// A command prints a bare token, or JSON with `token` and an optional `expires_at` in ISO 8601 or Unix seconds. An
+// `expires_at` that is neither comes back as NaN.
 function parseOutput(stdout: string) {
   const text = stdout.trim()
   if (!text.startsWith("{")) return text ? { token: text, expires: undefined } : undefined
   const output = Option.getOrUndefined(decodeCommandOutput(text))
   if (!output?.token) return undefined
   const at = output.expires_at
-  const expires = typeof at === "number" ? at * 1000 : at === undefined ? undefined : Date.parse(at)
-  return { token: output.token, expires: expires === undefined || Number.isNaN(expires) ? undefined : expires }
+  if (at === undefined) return { token: output.token, expires: undefined }
+  if (typeof at === "number") return { token: output.token, expires: Number.isFinite(at) ? at * 1000 : NaN }
+  return { token: output.token, expires: typeof at === "string" ? Date.parse(at) : NaN }
 }
 
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [Config.node, Flag.node, Credential.node, AppProcess.node, httpFetch],
+  deps: [Config.node, Credential.node, Global.node, Location.node, AppProcess.node, httpFetch],
 })

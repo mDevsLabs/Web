@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckIcon, LockIcon } from "@mdevs/icons";
 import { useStatistiquesQuizzly } from "@/components/quizzly/statistiques";
 import type { CategorieSucces, SuccesVue } from "@/lib/quizzly/achievements";
 import { cn } from "@/lib/utils";
@@ -55,7 +56,11 @@ function CarteSucces({ succes }: { succes: SuccesVue }) {
               : "bg-muted text-muted-foreground"
           )}
         >
-          {succes.debloque ? "✓" : "•"}
+          {succes.debloque ? (
+            <CheckIcon className="size-3.5" />
+          ) : (
+            <LockIcon className="size-3" />
+          )}
         </span>
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground">

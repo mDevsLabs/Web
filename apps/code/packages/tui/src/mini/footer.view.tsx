@@ -8,7 +8,8 @@
 // All state comes from the parent RunFooter through SolidJS signals.
 // The view itself is stateless except for derived memos.
 /** @jsxImportSource @opentui/solid */
-import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+import { useRenderer } from "@opentui/solid"
+import { useTerminalDimensions } from "../util/terminal-dimensions"
 import { RGBA, TextBuffer, TextBufferView } from "@opentui/core"
 import { For, Match, Show, Switch, createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 import { OneCellSpinner } from "../component/one-cell-spinner"
@@ -33,7 +34,6 @@ import { RunFormBody } from "./footer.form"
 import { createFormBodyState, type FormBodyState } from "./form.shared"
 import { footerStatuslinePolicy } from "./footer.width"
 import { Keymap } from "../context/keymap"
-import type { ClipboardService } from "../context/clipboard"
 import { modelInfo } from "./variant.shared"
 import { monoShortcut } from "./mono"
 import { stringWidth } from "../util/string-width"
@@ -41,89 +41,14 @@ import { formatContextUsage } from "../util/session"
 import { errorMessage } from "../util/error"
 import { createSingleFlight } from "../util/single-flight"
 
-import type {
-  FooterPromptRoute,
-  FooterQueuedPrompt,
-  FooterState,
-  FooterSubagentState,
-  FooterView,
-  FormCancel,
-  FormReply,
-  MiniSettingChange,
-  MiniSettings,
-  PermissionReply,
-  QueuedPromptAction,
-  RunAgent,
-  RunCommand,
-  RunInput,
-  RunPrompt,
-  RunProvider,
-  RunReference,
-  RunTuiConfig,
-} from "./types"
-import type { RunTheme } from "./theme"
-
-const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
-
-const EMPTY_BORDER = {
-  topLeft: "",
-  bottomLeft: "",
-  vertical: "",
-  topRight: "",
-  bottomRight: "",
-  horizontal: " ",
-  bottomT: "",
-  topT: "",
-  cross: "",
-  leftT: "",
-  rightT: "",
-}
-
-type RunFooterViewProps = {
-  directory: () => string
-  findFiles: (query: string) => Promise<string[]>
-  agents: () => RunAgent[]
-  references: () => RunReference[]
-  commands: () => RunCommand[] | undefined
-  providers: () => RunProvider[] | undefined
-  currentAgent: () => string
-  currentAgentID: () => string | undefined
-  currentModel: () => RunInput["model"]
-  variants: () => string[]
-  currentVariant: () => string | undefined
-  state: () => FooterState
-  startup?: () => { version: string; detail: string } | undefined
-  view?: () => FooterView
-  subagent?: () => FooterSubagentState
-  queuedPrompts?: () => FooterQueuedPrompt[]
-  theme: () => RunTheme
-  tuiConfig: RunTuiConfig
-  mono: boolean
-  miniSettings: () => MiniSettings
-  history?: () => RunPrompt[]
-  clipboard?: Pick<ClipboardService, "read">
-  onSubmit: (input: RunPrompt) => boolean | Promise<boolean>
-  onPermissionReply: (input: PermissionReply) => void | Promise<void>
-  onFormReply: (input: FormReply) => void | Promise<void>
-  onFormCancel: (input: FormCancel) => void | Promise<void>
-  onCycle: () => void
-  onInterrupt: () => boolean
-  onQueuedPromptAction?: (action: QueuedPromptAction, inboxID: string) => Promise<void>
-  onEditorOpen: (input: { value: string }) => Promise<string | undefined>
-  onInputClear: () => void
-  onExitRequest?: () => boolean
-  onRequestExit?: (fn: (() => boolean) | undefined) => void
-  onExit: () => void
-  onAgentSelect: (agent: string) => void
-  onModelSelect: (model: NonNullable<RunInput["model"]>) => void
-  onVariantSelect: (variant: string | undefined) => void
-  onRows: (rows: number) => void
-  onLayout: (input: { route: FooterPromptRoute; subagentRows: number }) => void
-  onStatus: (text: string) => void
-  onMiniSettingChange: (change: MiniSettingChange) => void | Promise<void>
-  onSubagentSelect?: (sessionID: string | undefined) => void
-  onSubagentInterrupt?: (sessionID: string) => void
-}
+import type { FooterPromptRoute, FooterSubagentState, FooterView, QueuedPromptAction } from "./types"
+import {
+  EMPTY_BORDER,
+  computeFooterStatusText,
+  money,
+  registerFooterViewKeymap,
+  type RunFooterViewProps,
+} from "./footer.view-helpers"
 
 export function RunFooterView(props: RunFooterViewProps) {
   const renderer = useRenderer()
@@ -211,6 +136,9 @@ export function RunFooterView(props: RunFooterViewProps) {
     const current = usage()
     return current && current.tokens > 0 ? formatContextUsage(current.tokens, current.percent) : ""
   })
+  const cacheHit = createMemo(() =>
+    usage()?.cacheHitPercent !== undefined ? `${usage()!.cacheHitPercent}% cache` : "",
+  )
   const cost = createMemo(() => (usage()?.cost ? money.format(usage()!.cost!) : ""))
   const takeover = createMemo(() => exiting() || (busy() && armed()) || !!props.state().notice.trim())
   const footerDetails = createMemo(() => props.miniSettings().footer === "show" && !takeover())
@@ -238,6 +166,7 @@ export function RunFooterView(props: RunFooterViewProps) {
     const details = [busy() ? "en cours" : "inactif", `agent ${props.currentAgent()}`]
     if (current) details.push(variant ? `${current} ${variant}` : current)
     if (contextUsage()) details.push(contextUsage())
+    if (cacheHit()) details.push(cacheHit())
     if (cost()) details.push(cost())
     if (queuedPrompts().length > 0) details.push(`${queuedPrompts().length} en attente`)
     if (activeTabs().length > 0)
@@ -368,6 +297,7 @@ export function RunFooterView(props: RunFooterViewProps) {
     agents: props.agents,
     references: props.references,
     commands: props.commands,
+    authenticated: props.authenticated,
     state: props.state,
     view: promptView,
     prompt,
@@ -395,31 +325,20 @@ export function RunFooterView(props: RunFooterViewProps) {
   const menu = createMemo(() => prompt() && composer.visible())
   const stateStatus = createMemo(() => props.state().status.trim())
   const notice = createMemo(() => props.state().notice.trim())
-  const statusText = createMemo(() => {
-    if (exiting() || (busy() && armed())) {
-      const key = exiting() ? clearShortcut() : interruptLabel()
-      const action = exiting() ? "quitter" : "arrêter"
-      if (!key) return exiting() ? "Sortie prévue" : "Arrêt demandé"
-      const phrases = [
-        `Appuyez encore sur ${key} pour ${exiting() ? "quitter" : "interrompre"}`,
-        `${key} encore pour ${exiting() ? "quitter" : "interrompre"}`,
-        `${key} encore : ${action}`,
-        `${key} ${action}`,
-      ]
-      return phrases.find((text) => stringWidth(text) <= statusWidth()) ?? phrases[phrases.length - 1]!
-    }
-
-    if (notice()) return notice()
-    if (!footerDetails()) return shell() ? "Shell" : ""
-    if (busy()) {
-      if (stateStatus() === "reconnecting") return "reconnexion"
-      const key = interruptLabel()
-      if (!key) return "En cours"
-      const label = `${key} arrêt`
-      return stringWidth(label) <= statusWidth() ? label : `${key} fin`
-    }
-    return stateStatus() || (shell() ? "Shell" : "")
-  })
+  const statusText = createMemo(() =>
+    computeFooterStatusText({
+      exiting: exiting(),
+      busy: busy(),
+      armed: armed(),
+      clearShortcut: clearShortcut(),
+      interruptLabel: interruptLabel(),
+      statusWidth: statusWidth(),
+      notice: notice(),
+      footerDetails: footerDetails(),
+      shell: shell(),
+      stateStatus: stateStatus(),
+    }),
+  )
   const agentStatus = createMemo(() => {
     if (!footerDetails() || !prompt() || shell()) return undefined
     return props.currentAgent()
@@ -490,7 +409,7 @@ export function RunFooterView(props: RunFooterViewProps) {
         footerDetails() && contextUsage()
           ? {
               compact: usage()?.percent === undefined ? contextUsage() : `${usage()!.percent}% ctx`,
-              full: contextUsage(),
+              full: cacheHit() ? `${contextUsage()} · ${cacheHit()}` : contextUsage(),
             }
           : undefined,
       cost: footerDetails() ? cost() : undefined,
@@ -543,82 +462,21 @@ export function RunFooterView(props: RunFooterViewProps) {
     renderer.resetSplitFooterForReplay({ clearSavedLines: false })
   }
 
-  Keymap.createLayer(() => ({
-    commands: [
-      {
-        id: "app.clear",
-        title: "Effacer l’écran",
-        group: "Système",
-        run: clearScreen,
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    enabled: active().type === "prompt" && route().type === "composer" && !composer.visible(),
-    commands: [
-      {
-        id: "command.palette.show",
-        title: "Ouvrir la palette de commandes",
-        group: "Prompt",
-        run: openCommand,
-      },
-      {
-        id: "variant.cycle",
-        title: "Changer de variante",
-        group: "Modèle",
-        run: props.onCycle,
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    enabled: active().type === "prompt" && route().type === "composer" && tabs().length > 0,
-    commands: [
-      {
-        id: "session.child.first",
-        title: "Voir les sous-agents",
-        group: "Session",
-        run: openSubagentMenu,
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    enabled: active().type === "prompt" && route().type === "composer" && queuedPrompts().length > 0,
-    commands: [
-      {
-        id: "session.queued_prompts",
-        title: "Voir les invites en file",
-        group: "Prompt",
-        run: openQueuedMenu,
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    enabled:
-      active().type === "prompt" &&
-      route().type === "subagent" &&
-      selectedTab()?.status === "running" &&
-      !!props.onSubagentInterrupt,
-    priority: 1,
-    commands: [
-      {
-        id: "composer.subagent.interrupt",
-        title: "Interrompre le sous-agent",
-        group: "Session",
-        run: () => {
-          const current = selectedTab()
-          if (current?.status !== "running") {
-            return
-          }
-
-          props.onSubagentInterrupt?.(current.sessionID)
-        },
-      },
-    ],
-  }))
+  registerFooterViewKeymap({
+    active,
+    route,
+    composerVisible: composer.visible,
+    tabs,
+    queuedPrompts,
+    selectedTab,
+    hasSubagentInterrupt: () => Boolean(props.onSubagentInterrupt),
+    clearScreen,
+    openCommand,
+    onCycle: props.onCycle,
+    openSubagentMenu,
+    openQueuedMenu,
+    onSubagentInterrupt: props.onSubagentInterrupt,
+  })
 
   createEffect(() => {
     const current = route()

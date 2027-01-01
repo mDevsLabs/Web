@@ -100,6 +100,13 @@ export async function readProfile(
     blockedByMe = Boolean(socialRows[0]?.blocked_by_me);
     blockedMe = Boolean(socialRows[0]?.blocked_me);
     mutedByMe = Boolean(socialRows[0]?.muted_by_me);
+
+    // Un blocage dans l'un ou l'autre sens interdit la pré-hydratation SSR du
+    // profil et de ses publications : on retourne `null` afin que le client
+    // passe par l'API, qui applique le refus explicite 403.
+    if (blockedByMe || blockedMe) {
+      return null;
+    }
   }
 
   let posts: any[];

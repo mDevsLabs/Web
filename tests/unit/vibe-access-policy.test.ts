@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   decideDmRecipient,
   decideStoryInteraction,
-} from "../../vibe-access-policy";
+} from "../../lib/vibe/server/api/backend/vibe-access-policy";
 
 describe("Stories — lecture et interaction", () => {
   const base = {

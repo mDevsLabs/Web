@@ -80,7 +80,12 @@ export async function buildCodeSkillsSnapshot(params: {
   userId: string;
 }): Promise<CodeSkillsSnapshot> {
   const userSkills = await getSkillsByUserId({ userId: params.userId }).catch(
-    () => []
+    (error) => {
+      console.error("[code/skills] Impossible de charger les skills:", {
+        message: error instanceof Error ? error.message : String(error),
+      });
+      return [];
+    }
   );
 
   const byTemplateId = new Map<string, (typeof userSkills)[number]>();

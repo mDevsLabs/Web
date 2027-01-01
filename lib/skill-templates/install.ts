@@ -6,7 +6,9 @@ import {
   deleteSkill,
   getMcpServersByUserId,
   getSkillByTemplateId,
+  getSkillsByUserId,
 } from "@/lib/db/queries";
+import { findSqlState, isUniqueViolationError } from "@/lib/errors";
 import { getSkillTemplate } from "./catalog";
 import type { SkillTemplateManifest } from "./types";
 
@@ -54,15 +56,6 @@ export type SkillTemplateInstallSuccess = {
 
 export type SkillTemplateInstallResult =
   SkillTemplateInstallSuccess | SkillTemplateInstallFailure;
-
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: unknown }).code === "23505"
-  );
-}
 
 // Résout les noms de serveurs MCP déclarés par un modèle vers les serveurs
 // réellement installés par l'utilisateur (correspondance insensible à la casse).
@@ -155,11 +148,15 @@ export async function installSkillTemplate(params: {
       userId: params.userId,
     });
   } catch (error) {
-    if (isUniqueViolation(error)) {
-      const concurrent = await getSkillByTemplateId({
-        templateId: template.id,
-        userId: params.userId,
-      });
+    if (isUniqueViolationError(error)) {
+      const concurrent =
+        (await getSkillByTemplateId({
+          templateId: template.id,
+          userId: params.userId,
+        })) ??
+        (await getSkillsByUserId({ userId: params.userId })).find(
+          (item) => item.templateId === template.id
+        );
       if (concurrent) {
         return {
           alreadyInstalled: true,
@@ -172,6 +169,11 @@ export async function installSkillTemplate(params: {
         };
       }
     }
+    console.error("[skill-templates] Échec installation du skill:", {
+      message: error instanceof Error ? error.message : String(error),
+      sqlState: findSqlState(error),
+      templateId: template.id,
+    });
     return {
       code: "internal_error",
       message: "L'installation du skill a échoué. Réessayez dans un instant.",

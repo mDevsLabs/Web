@@ -1,19 +1,14 @@
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de auth-revocation.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce module est désormais entièrement vérifié par TypeScript.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
- * Décision de révocation d'un JWT, partagée par le backend Val Town.
+ * Décision de révocation d'un JWT.
  *
- * Deux autorités de révocation coexistent (SQLite Val Town et PostgreSQL).
- * Une seule réponse « révoqué » suffit à refuser ; en revanche, une autorité
- * indisponible ne vaut PAS « non révoqué » : l'état est inconnu et la requête
- * protégée doit être temporairement refusée (503 côté HTTP), jamais acceptée
- * sur la seule signature du jeton.
+ * Une autorité indisponible ne vaut PAS « non révoqué » : l'état est inconnu
+ * et la requête protégée doit être temporairement refusée (503 côté HTTP),
+ * jamais acceptée sur la seule signature du jeton.
  *
- * Module volontairement sans import Deno/Next : il est utilisé par config.ts
+ * Module volontairement sans import Next : il est utilisé par config.ts
  * et testé directement par Vitest.
  */
 

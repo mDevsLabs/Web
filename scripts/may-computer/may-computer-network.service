@@ -1,0 +1,15 @@
+[Unit]
+Description=Politique reseau pare-feu et bridge isole pour l'ordinateur May
+Documentation=file:///opt/may-computer/RUNBOOK.md
+Requires=docker.service
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/may-computer-setup-network.sh
+ExecReload=/usr/local/sbin/may-computer-setup-network.sh
+
+[Install]
+WantedBy=multi-user.target

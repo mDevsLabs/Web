@@ -8,6 +8,7 @@ import {
   promptCredentialField,
   requireMaiCliSession,
   resolveMaiMcpTemplateMatch,
+  syncAfterMaiCliMutation,
   unwrapMaiApi,
 } from "../auth/mai-extensions"
 
@@ -58,6 +59,7 @@ export default Runtime.handler(
         ...(Object.keys(credentials).length > 0 ? { credentials } : {}),
       }),
     ).pipe(Effect.flatMap((res) => unwrapMaiApi(res, session)))
+    yield* syncAfterMaiCliMutation(session.token)
 
     const msg =
       result.message ??

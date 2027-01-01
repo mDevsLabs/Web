@@ -1,14 +1,8 @@
 import { createStore, unwrap } from "solid-js/store"
-import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
-import { usePaste, useRenderer, useTerminalDimensions } from "@opentui/solid"
-import {
-  decodePasteBytes,
-  stripAnsiSequences,
-  TextAttributes,
-  type BoxRenderable,
-  type ScrollBoxRenderable,
-  type TextareaRenderable,
-} from "@opentui/core"
+import { createEffect, createMemo, createSignal, onCleanup, onMount, Show } from "solid-js"
+import { usePaste, useRenderer } from "@opentui/solid"
+import { useTerminalDimensions } from "../../util/terminal-dimensions"
+import { decodePasteBytes, stripAnsiSequences, type ScrollBoxRenderable, type TextareaRenderable } from "@opentui/core"
 import { openUrl } from "@mdevs/mai-util/open"
 import { useTheme } from "../../context/theme"
 import type { FormAnswer, FormField, FormValue } from "@mdevs/mai-client"
@@ -19,11 +13,9 @@ import { useDialog } from "../../ui/dialog"
 import { useToast } from "../../ui/toast"
 import { Keymap } from "../../context/keymap"
 import { useInteractivity } from "../../context/interactivity"
-import { useCursorStyle } from "../../config"
 import { errorMessage } from "../../util/error"
 import {
   formCustom,
-  formDisplayValue,
   formInitialValues,
   formLabel,
   formRows,
@@ -35,27 +27,18 @@ import {
   isFormAnswerField,
 } from "../../util/form"
 import type { FormAnswerField } from "../../util/form"
+import {
+  FormAnswerView,
+  FormExternalView,
+  FormFooterBar,
+  FormReviewView,
+  FormTabsBar,
+  formDrafts,
+  truncateFormLabel,
+  type FormDraft,
+} from "./form-view"
 
 export const FORM_MODE = "form"
-
-function truncate(label: string, max: number) {
-  return label.length > max ? label.slice(0, max - 1).trimEnd() + "…" : label
-}
-
-type FormDraft = {
-  tab: number
-  answers: Record<string, FormValue | undefined>
-  custom: Record<string, string | undefined>
-  externalReady: Record<string, boolean>
-  selected: number
-  editing: boolean
-  error: string
-}
-
-// Holds in-progress answers per form across FormPrompt remounts, since the
-// session route is keyed by sessionID and unmounts on tab switch. Mirrors
-// component/prompt/draft-stash.ts: a draft is consumed on take.
-const drafts = new Map<string, FormDraft>()
 
 export function FormPrompt(props: { form: FormWithLocation }) {
   const data = useData()
@@ -66,13 +49,12 @@ export function FormPrompt(props: { form: FormWithLocation }) {
   const keymap = Keymap.use()
   const enabled = useInteractivity()
   const active = () => enabled() && dialog.stack.length === 0 && keymap.mode.current() === FORM_MODE
-  const cursorStyle = useCursorStyle()
   const clipboard = useClipboard()
   const toast = useToast()
   const configuredFields = props.form.fields.filter(isFormAnswerField)
   const initial = formInitialValues(props.form.fields)
-  const draft = drafts.get(props.form.id)
-  drafts.delete(props.form.id)
+  const draft = formDrafts.get(props.form.id)
+  formDrafts.delete(props.form.id)
 
   const [tabHover, setTabHover] = createSignal<number | "confirm" | null>(null)
   const [reviewContentHeight, setReviewContentHeight] = createSignal(0)
@@ -119,7 +101,10 @@ export function FormPrompt(props: { form: FormWithLocation }) {
   })
   const tabs = createMemo(() => (single() ? 1 : fields().length + 1))
   const tabbed = createMemo(() => {
-    const width = fields().reduce((sum, item) => sum + truncate(formLabel(item), 24).length + 3, "Valider".length + 3)
+    const width = fields().reduce(
+      (sum, item) => sum + truncateFormLabel(formLabel(item), 24).length + 3,
+      "Valider".length + 3,
+    )
     return width <= dimensions().width - 8
   })
   const completed = (item: FormField) => {
@@ -220,7 +205,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
     // Textual answers live in the editor until committed, so capture them here.
     const current = answerField()
     const snapshot = unwrap(store)
-    drafts.set(props.form.id, {
+    formDrafts.set(props.form.id, {
       ...snapshot,
       custom:
         current && textarea && !textarea.isDestroyed
@@ -482,7 +467,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
     setStore("error", "")
     void openUrl(current.url)
       .then(() => setStore("externalReady", { ...store.externalReady, [current.key]: true }))
-      .catch(() => setStore("error", "Could not open the browser. Copy the URL and continue manually."))
+      .catch(() => setStore("error", "Impossible d'ouvrir le navigateur. Copiez l'URL et continuez manuellement."))
   }
 
   function copyExternal() {
@@ -797,360 +782,81 @@ export function FormPrompt(props: { form: FormWithLocation }) {
           </box>
         </Show>
         <Show when={!single() && tabbed()}>
-          <box flexDirection="row" paddingLeft={1}>
-            <For each={fields()}>
-              {(item, index) => {
-                const isTab = () => index() === store.tab
-                const color = () =>
-                  isTab() ? theme.text.base : tabHover() === index() ? theme.text.formfield.focused : theme.text.muted
-                return (
-                  <box
-                    paddingRight={2}
-                    backgroundColor={theme.background.raised.base}
-                    onMouseOver={() => setTabHover(index())}
-                    onMouseOut={() => setTabHover(null)}
-                    onMouseUp={() => {
-                      if (renderer.getSelection()?.getSelectedText()) return
-                      selectTabFromMouse(item)
-                    }}
-                  >
-                    <text fg={color()} attributes={isTab() ? TextAttributes.BOLD : undefined}>
-                      {truncate(formLabel(item), 24)}
-                    </text>
-                  </box>
-                )
-              }}
-            </For>
-            <box
-              backgroundColor={theme.background.raised.base}
-              onMouseOver={() => setTabHover("confirm")}
-              onMouseOut={() => setTabHover(null)}
-              onMouseUp={() => {
-                if (renderer.getSelection()?.getSelectedText()) return
-                selectTabFromMouse()
-              }}
-            >
-              <text
-                fg={
-                  confirm()
-                    ? theme.text.base
-                    : tabHover() === "confirm"
-                      ? theme.text.formfield.focused
-                      : theme.text.muted
-                }
-                attributes={confirm() ? TextAttributes.BOLD : undefined}
-              >
-                Valider
-              </text>
-            </box>
-          </box>
+          <FormTabsBar
+            fields={fields}
+            tab={() => store.tab}
+            confirm={confirm}
+            tabHover={tabHover}
+            setTabHover={setTabHover}
+            onSelectTab={selectTabFromMouse}
+          />
         </Show>
 
         <Show when={!confirm() && externalField()}>
           {(external) => (
-            <box paddingLeft={1} gap={1}>
-              <Show when={external().title}>
-                <text fg={theme.text.base}>{external().title}</text>
-              </Show>
-              <Show when={external().description}>
-                <text fg={theme.text.muted}>{external().description}</text>
-              </Show>
-              <text
-                fg={theme.text.action.primary.base}
-                onMouseUp={() => {
-                  if (renderer.getSelection()?.getSelectedText()) return
-                  openExternal()
-                }}
-              >
-                {external().url}
-              </text>
-              <text fg={store.answers[external().key] === true ? theme.text.feedback.success.base : theme.text.muted}>
-                {store.answers[external().key] === true
-                  ? "✓ Confirmé"
-                  : store.externalReady[external().key]
-                    ? "Terminez l’action externe, puis appuyez sur Entrée pour confirmer."
-                    : "Ouvrez ou copiez l’URL, terminez l’action externe, puis confirmez."}
-              </text>
-            </box>
+            <FormExternalView
+              external={external()}
+              acknowledged={() => store.answers[external().key] === true}
+              ready={() => Boolean(store.externalReady[external().key])}
+              onOpen={openExternal}
+            />
           )}
         </Show>
 
         <Show when={!confirm() && answerField()}>
-          <box paddingLeft={1} gap={1}>
-            <box>
-              <text fg={theme.text.base}>{answerField()!.description ?? formLabel(answerField()!)}</text>
-            </box>
-            <Show when={textual() ? answerField()!.key : undefined} keyed>
-              <box paddingLeft={1}>
-                <textarea
-                  cursorStyle={cursorStyle()}
-                  ref={(val: TextareaRenderable) => {
-                    textarea = val
-                    val.traits = { status: "ANSWER" }
-                    queueMicrotask(() => {
-                      if (val.isDestroyed) return
-                      val.gotoLineEnd()
-                      setInputTarget(val)
-                    })
-                  }}
-                  initialValue={
-                    input() || formDisplayValue(answerField()!, store.answers[answerField()!.key], "(aucune)")
-                  }
-                  placeholder={placeholder()}
-                  placeholderColor={theme.text.muted}
-                  minHeight={1}
-                  maxHeight={6}
-                  textColor={theme.text.base}
-                  focusedTextColor={theme.text.base}
-                  cursorColor={theme.text.base}
-                />
-              </box>
-            </Show>
-            <Show when={!textual()}>
-              <box>
-                <For each={rows()}>
-                  {(row, i) => {
-                    const active = () => i() === store.selected
-                    const picked = () => {
-                      const value = store.answers[answerField()?.key ?? ""]
-                      if (Array.isArray(value)) return value.includes(String(row.value))
-                      return value === row.value
-                    }
-                    return (
-                      <box
-                        onMouseMove={() => setStore("selected", i())}
-                        onMouseDown={() => setStore("selected", i())}
-                        onMouseUp={() => {
-                          if (renderer.getSelection()?.getSelectedText()) return
-                          selectOption()
-                        }}
-                      >
-                        <box flexDirection="row">
-                          <box backgroundColor={theme.background.raised.base} paddingRight={1}>
-                            <text fg={active() ? theme.text.formfield.focused : theme.text.muted}>{`${i() + 1}.`}</text>
-                          </box>
-                          <box backgroundColor={theme.background.raised.base} flexDirection="row">
-                            <Show when={multi()}>
-                              <text
-                                width={4}
-                                flexShrink={0}
-                                fg={
-                                  active()
-                                    ? theme.text.formfield.focused
-                                    : picked()
-                                      ? theme.text.formfield.selected
-                                      : theme.text.muted
-                                }
-                              >
-                                [{picked() ? "✓" : " "}]
-                              </text>
-                            </Show>
-                            <text fg={active() ? theme.text.formfield.focused : theme.text.formfield.base}>
-                              {row.label}
-                            </text>
-                          </box>
-                          <Show when={!multi()}>
-                            <text fg={theme.text.formfield.selected}>{picked() ? " ✓" : ""}</text>
-                          </Show>
-                        </box>
-                        <Show when={row.description}>
-                          <box paddingLeft={multi() ? 7 : 3}>
-                            <text fg={theme.text.muted}>{row.description}</text>
-                          </box>
-                        </Show>
-                      </box>
-                    )
-                  }}
-                </For>
-                <Show when={custom()}>
-                  <box
-                    onMouseMove={() => setStore("selected", rows().length)}
-                    onMouseDown={() => setStore("selected", rows().length)}
-                    onMouseUp={() => {
-                      if (renderer.getSelection()?.getSelectedText()) return
-                      selectOption()
-                    }}
-                  >
-                    <box flexDirection="row">
-                      <box backgroundColor={theme.background.raised.base} paddingRight={1}>
-                        <text fg={other() ? theme.text.formfield.focused : theme.text.muted}>
-                          {`${rows().length + 1}.`}
-                        </text>
-                      </box>
-                      <box flexDirection="row" flexGrow={1} backgroundColor={theme.background.raised.base}>
-                        <Show when={multi()}>
-                          <text
-                            width={4}
-                            flexShrink={0}
-                            fg={
-                              other()
-                                ? theme.text.formfield.focused
-                                : customChecked()
-                                  ? theme.text.formfield.selected
-                                  : theme.text.muted
-                            }
-                          >
-                            [{customChecked() ? "✓" : " "}]
-                          </text>
-                        </Show>
-                        <Show
-                          when={store.editing}
-                          fallback={
-                            <>
-                              <text fg={other() ? theme.text.formfield.focused : theme.text.formfield.base}>
-                                {input() || "Saisir votre propre réponse"}
-                              </text>
-                              <Show when={!multi() && customPicked()}>
-                                <text fg={theme.text.formfield.selected}>✓</text>
-                              </Show>
-                            </>
-                          }
-                        >
-                          <textarea
-                            flexGrow={1}
-                            cursorStyle={cursorStyle()}
-                            ref={(val: TextareaRenderable) => {
-                              textarea = val
-                              val.traits = { status: "ANSWER" }
-                              queueMicrotask(() => {
-                                if (val.isDestroyed) return
-                                val.setText(input())
-                                val.gotoLineEnd()
-                                setInputTarget(val)
-                              })
-                            }}
-                            initialValue={input()}
-                            placeholder="Saisir votre propre réponse"
-                            placeholderColor={theme.text.muted}
-                            minHeight={1}
-                            maxHeight={6}
-                            textColor={theme.text.formfield.focused}
-                            focusedTextColor={theme.text.formfield.focused}
-                            cursorColor={theme.text.formfield.focused}
-                            onContentChange={(value) => {
-                              const current = answerField()
-                              if (!current || !textarea || textarea.isDestroyed) return
-                              updateCustom(current, typeof value === "string" ? value : textarea.plainText)
-                            }}
-                          />
-                        </Show>
-                      </box>
-                    </box>
-                  </box>
-                </Show>
-              </box>
-            </Show>
-          </box>
+          {(current) => (
+            <FormAnswerView
+              answerField={current}
+              textual={textual}
+              multi={multi}
+              custom={custom}
+              other={other}
+              editing={() => store.editing}
+              selected={() => store.selected}
+              input={input}
+              placeholder={placeholder}
+              customPicked={customPicked}
+              customChecked={customChecked}
+              rows={rows}
+              answerFor={(key) => store.answers[key]}
+              onSelectIndex={(index) => setStore("selected", index)}
+              onSelectOption={selectOption}
+              onUpdateCustom={updateCustom}
+              getTextarea={() => textarea}
+              setTextarea={(val) => {
+                textarea = val
+              }}
+              setInputTarget={setInputTarget}
+            />
+          )}
         </Show>
 
         <Show when={confirm()}>
-          <scrollbox
-            maxHeight={reviewMaxHeight()}
-            contentOptions={{ minHeight: 0 }}
-            scrollbarOptions={{ visible: false }}
-            ref={(r: ScrollBoxRenderable) => (review = r)}
-          >
-            <box
-              onSizeChange={function (this: BoxRenderable) {
-                setReviewContentHeight(this.height)
-              }}
-            >
-              <For each={fields()}>
-                {(item) => {
-                  if (item.type === "external") {
-                    const acknowledged = () => store.answers[item.key] === true
-                    return (
-                      <box paddingLeft={1}>
-                        <text>
-                          <span style={{ fg: theme.text.muted }}>{truncate(formLabel(item), 40)}:</span>{" "}
-                          <span
-                            style={{
-                              fg: acknowledged() ? theme.text.feedback.success.base : theme.text.feedback.error.base,
-                            }}
-                          >
-                            {acknowledged() ? "Confirmé" : "(confirmation requise)"}
-                          </span>
-                        </text>
-                      </box>
-                    )
-                  }
-                  const value = () => formDisplayValue(item, store.answers[item.key], "(aucune)")
-                  const answered = () => store.answers[item.key] !== undefined
-                  const missing = () => !answered() && item.required === true
-                  const invalid = () => formValidateValue(item, store.answers[item.key])
-                  return (
-                    <box paddingLeft={1}>
-                      <text>
-                        <span style={{ fg: theme.text.muted }}>{truncate(formLabel(item), 40)}:</span>{" "}
-                        <span
-                          style={{
-                            fg:
-                              invalid() || missing()
-                                ? theme.text.feedback.error.base
-                                : answered()
-                                  ? theme.text.base
-                                  : theme.text.muted,
-                          }}
-                        >
-                          {invalid() ?? (answered() ? value() : missing() ? "(obligatoire)" : "(sans réponse)")}
-                        </span>
-                      </text>
-                    </box>
-                  )
-                }}
-              </For>
-            </box>
-          </scrollbox>
-        </Show>
-      </box>
-      <box
-        flexDirection="row"
-        flexShrink={0}
-        gap={1}
-        paddingLeft={2}
-        paddingRight={3}
-        paddingBottom={1}
-        justifyContent="space-between"
-      >
-        <box flexDirection="row" gap={2}>
-          <Show when={!single()}>
-            <text fg={theme.text.base}>
-              {"⇆"} <span style={{ fg: theme.text.muted }}>tab</span>
-            </text>
-          </Show>
-          <Show when={!confirm() && !textual() && !externalField() && !store.editing}>
-            <text fg={theme.text.base}>
-              {"↑↓"} <span style={{ fg: theme.text.muted }}>sélectionner</span>
-            </text>
-          </Show>
-          <Show when={confirm() && reviewContentHeight() > reviewMaxHeight()}>
-            <text fg={theme.text.base}>
-              {"↑↓"} <span style={{ fg: theme.text.muted }}>défiler</span>
-            </text>
-          </Show>
-          <text
-            fg={theme.text.base}
-            onMouseUp={() => {
-              if (renderer.getSelection()?.getSelectedText()) return
-              if (confirm()) submit()
-              if (externalField()) acknowledgeExternal()
+          <FormReviewView
+            fields={fields}
+            answerFor={(key) => store.answers[key]}
+            maxHeight={reviewMaxHeight}
+            onRef={(r) => {
+              review = r
             }}
-          >
-            enter <span style={{ fg: theme.text.muted }}>{actionLabel()}</span>
-          </text>
-          <Show when={externalField()}>
-            <text fg={theme.text.base} onMouseUp={copyExternal}>
-              c <span style={{ fg: theme.text.muted }}>copier</span>
-            </text>
-          </Show>
-          <text fg={theme.text.base} onMouseUp={cancel}>
-            esc <span style={{ fg: theme.text.muted }}>{store.editing && !textual() ? "fermer" : "ignorer"}</span>
-          </text>
-        </box>
-        <Show when={store.error}>
-          <text fg={theme.text.feedback.error.base}>{store.error}</text>
+            onContentHeight={setReviewContentHeight}
+          />
         </Show>
       </box>
+      <FormFooterBar
+        single={single}
+        confirm={confirm}
+        textual={textual}
+        external={() => externalField() !== undefined}
+        editing={() => store.editing}
+        showScrollHint={() => confirm() && reviewContentHeight() > reviewMaxHeight()}
+        actionLabel={actionLabel}
+        error={() => store.error}
+        onSubmit={submit}
+        onAcknowledgeExternal={acknowledgeExternal}
+        onCopyExternal={copyExternal}
+        onCancel={cancel}
+      />
     </box>
   )
 }

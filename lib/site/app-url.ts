@@ -8,6 +8,8 @@
  * car le premier rendu client ne correspond plus au serveur.
  */
 
+import { isNetlifyRuntime } from "@/lib/runtime/platform";
+
 const DEFAULT_APP_URL = "https://m-ai.fr";
 
 /** Base du site, déduite de la requête réelle quand elle est disponible. */
@@ -15,6 +17,15 @@ export function getAppUrl(reqHeaders?: Headers): string {
   const configured = process.env.NEXT_PUBLIC_APP_URL;
   if (configured) return configured.replace(/\/$/, "");
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  if (process.env.CF_PAGES_URL)
+    return process.env.CF_PAGES_URL.replace(/\/$/, "");
+  const netlifyUrl =
+    process.env.DEPLOY_PRIME_URL?.trim() ||
+    process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL?.trim() ||
+    process.env.DEPLOY_URL?.trim() ||
+    process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL?.trim() ||
+    (isNetlifyRuntime() ? process.env.URL?.trim() : undefined);
+  if (netlifyUrl) return netlifyUrl.replace(/\/$/, "");
 
   if (reqHeaders) {
     const host =

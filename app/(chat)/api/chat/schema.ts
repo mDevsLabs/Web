@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { REGENERATE_VARIANT_SCHEMA } from "@/lib/ai/regenerate-variant";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import { buildCustomInstructionsSchema } from "@/lib/plans/custom-instructions";
+import { normalizeTierKey } from "@/lib/plans/tier-limits";
 
 const textPartSchema = z.object({
   // Aligné sur /api/agent (8000) : le composer Chat autorise plus de 2000
@@ -35,7 +37,7 @@ const filePartSchema = z.object({
         v.startsWith("text/") ||
         v === "application/pdf" ||
         v === "application/json",
-      { message: "Type de fichier non supporté" }
+      { message: "Type de fichier non pris en charge" }
     ),
   // AI SDK v7 (FileUIPart) nomme le fichier `filename` ; certains envois
   // historiques portent encore `name`. Accepter les deux évite un 400 sur un
@@ -79,13 +81,19 @@ const sessionMessageSchema = z.object({
 });
 
 // `customInstructions` est un override par requête, borné par le forfait de
-// l'utilisateur : le schéma est donc une fabrique (voir POST dans route.ts),
-// et non une constante exportée. Un tier absent ou inconnu est normalisé en
-// « free » par lib/plans/tier-limits.ts — soit la limite la plus stricte,
-// ce qui est la bonne direction pour un garde-fou de longueur.
-export const buildPostRequestBodySchema = (tier?: string | null) =>
+// l'utilisateur : le schéma dépend uniquement du forfait normalisé (4 valeurs
+// possibles : free, plus, pro, max). Mémoïser par forfait évite de reconstruire
+// tout le graphe Zod à chaque requête POST /api/chat (économie Fluid CPU).
+const postRequestBodySchemaCache = new Map<
+  string,
+  ReturnType<typeof createPostRequestBodySchema>
+>();
+
+const createPostRequestBodySchema = (tier?: string | null) =>
   z.object({
     agentId: z.string().uuid().nullable().optional(),
+    /** Fuseau horaire IANA détecté côté client (ex : Europe/Paris). */
+    clientTimezone: z.string().max(100).optional(),
     customInstructions: buildCustomInstructionsSchema(tier),
     enabledTools: z.array(z.string()).optional().default([]),
     // Historique complet de la session en mode Fantôme : envoyé par le client à
@@ -123,7 +131,24 @@ export const buildPostRequestBodySchema = (tier?: string | null) =>
     // remplace tout ce qui suit. La suppression en base est différée tant que
     // la nouvelle réponse n'est pas persistée (issue #46).
     truncateAfterMessageId: z.string().min(8).max(64).optional(),
+    /** Variante de régénération : standard, plus courte ou plus longue. */
+    regenerateVariant: REGENERATE_VARIANT_SCHEMA.optional(),
+    /** Active les consignes d'oralité naturelle (appel vocal temps réel). */
+    voiceMode: z.boolean().optional(),
+    /** Libellé d'origine affiché dans le titre de la conversation vocale. */
+    voiceLabel: z.string().min(1).max(40).optional(),
   });
+
+export const buildPostRequestBodySchema = (tier?: string | null) => {
+  const key = normalizeTierKey(tier);
+  const cached = postRequestBodySchemaCache.get(key);
+  if (cached) {
+    return cached;
+  }
+  const built = createPostRequestBodySchema(key);
+  postRequestBodySchemaCache.set(key, built);
+  return built;
+};
 
 // Le type est inchangé quelle que soit la limite : seule la contrainte
 // `.max()` varie selon le forfait, pas la forme du payload.

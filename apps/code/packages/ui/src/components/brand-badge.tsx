@@ -9,7 +9,7 @@ export interface BrandBadgeProps extends ComponentProps<"div"> {
 }
 
 /**
- * Badge de marque mAI Code affichant le logo officiel, la version active et le canal.
+ * Badge de marque mAICLI affichant le logo officiel, la version active et le canal.
  */
 export function BrandBadge(props: BrandBadgeProps) {
   const [local, others] = splitProps(props, ["label", "version", "channel", "pulse", "class", "classList"])
@@ -28,7 +28,7 @@ export function BrandBadge(props: BrandBadgeProps) {
       <span data-slot="brand-badge-emblem" aria-hidden="true">
         <img src={brandLogoUrl} alt="" draggable={false} />
       </span>
-      <span data-slot="brand-badge-name">{local.label ?? "mAI Code"}</span>
+      <span data-slot="brand-badge-name">{local.label ?? "mAICLI"}</span>
       <Show when={local.version}>
         <span data-slot="brand-badge-version">v{local.version!.replace(/^v/, "")}</span>
       </Show>

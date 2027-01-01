@@ -13,7 +13,7 @@ export const metadata: Metadata = {
  */
 export default async function OfflinePage() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
+    <main className="min-h-dvh flex items-center justify-center bg-background px-4 py-12">
       <div className="surface-card max-w-md w-full flex flex-col items-center text-center gap-4">
         <div className="size-12 rounded-2xl border border-border/60 bg-muted/50 flex items-center justify-center text-muted-foreground">
           <WifiOffIcon className="size-6" />

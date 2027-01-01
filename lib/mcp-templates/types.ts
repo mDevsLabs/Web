@@ -56,7 +56,7 @@ export type McpTemplateManifest = {
   author: string;
   category: string;
   tags: string[];
-  /** Icône lucide-react (même mécanique que les plugins). */
+  /** Icône `@mdevs/icons` (même mécanique que les plugins). */
   icon: { type: "lucide"; name: string };
   minTier: "free" | "plus" | "pro" | "max";
 

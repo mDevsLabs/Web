@@ -20,18 +20,28 @@ export function EconomyStatusPill({
   compact = false,
   onNavigate,
 }: EconomyStatusPillProps) {
-  const { isBatterySaver, isEconomy, isVeille } = useEconomy();
+  const { isBatterySaver, isEconomy, isEconomyRequested, isVeille } =
+    useEconomy();
 
   if (!isEconomy && !isVeille) {
     return null;
   }
 
-  const label = isVeille ? "Mode veille" : "Mode économie";
+  // Distinguer l'économie manuelle (« Mode économie ») de la sauvegarde
+  // automatique sur batterie faible pour éviter de laisser croire que
+  // l'interrupteur manuel reste bloqué après désactivation.
+  const label = isVeille
+    ? "Mode veille"
+    : !isEconomyRequested && isBatterySaver
+      ? "Batterie faible"
+      : "Mode économie";
   const detail = isVeille
     ? "Mode veille actif — animations et actualisations réduites pendant la tâche lourde"
-    : isBatterySaver
-      ? "Mode économie actif (batterie faible) — animations et actualisations réduites"
-      : "Mode économie actif — animations et actualisations réduites";
+    : isBatterySaver && !isEconomyRequested
+      ? "Mode économie automatique (batterie faible) — animations et actualisations réduites"
+      : isBatterySaver
+        ? "Mode économie actif (batterie faible) — animations et actualisations réduites"
+        : "Mode économie actif — animations et actualisations réduites";
 
   return (
     <Link

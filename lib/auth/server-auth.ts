@@ -6,7 +6,11 @@ export {
   verifyLoginUser,
   verifyUserPasswordById,
 } from "./server/login";
-export { downgradeUserToFree, redeemUpgradeCodeForUser } from "./server/plans";
+export {
+  downgradeUserToFree,
+  readBillingProfileForUser,
+  redeemUpgradeCodeForUser,
+} from "./server/plans";
 export {
   confirmUserEmailChange,
   getUserAvatarUrl,
@@ -21,8 +25,6 @@ export {
 export {
   MAI_SESSION_AUDIENCES,
   MAI_SESSION_ISSUER,
-  parseUserAgent,
-  recordConnectedDevice,
   SESSION_TOKEN_LIFETIME,
   signUserToken,
 } from "./server/session";

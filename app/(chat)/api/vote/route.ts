@@ -1,5 +1,10 @@
 import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
+import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedJson,
+} from "@/lib/api/bounded-body";
 import { getMaiUser, type MaiUser } from "@/lib/auth/session";
 import {
   getChatById,
@@ -32,7 +37,7 @@ export async function GET(request: Request) {
   if (!chatId) {
     return new ChatbotError(
       "bad_request:api",
-      "Parameter chatId is required."
+      "Le paramètre chatId est requis."
     ).toResponse();
   }
 
@@ -62,12 +67,23 @@ export async function PATCH(request: Request) {
   let messageId: string;
   let type: "up" | "down";
 
+  const bodyResult = await readBoundedJson(request, BODY_LIMITS.SIMPLE_ACTION);
+  if (!bodyResult.ok) {
+    if (bodyResult.reason === "too_large") {
+      return payloadTooLargeResponse();
+    }
+    return new ChatbotError(
+      "bad_request:api",
+      "Les paramètres chatId, messageId et type sont requis."
+    ).toResponse();
+  }
+
   try {
-    ({ chatId, messageId, type } = voteSchema.parse(await request.json()));
+    ({ chatId, messageId, type } = voteSchema.parse(bodyResult.data));
   } catch {
     return new ChatbotError(
       "bad_request:api",
-      "Parameters chatId, messageId, and type are required."
+      "Les paramètres chatId, messageId et type sont requis."
     ).toResponse();
   }
 
@@ -97,5 +113,5 @@ export async function PATCH(request: Request) {
     type,
   });
 
-  return new Response("Message voted", { status: 200 });
+  return new Response("Vote enregistré", { status: 200 });
 }

@@ -2,6 +2,7 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 import { getRedisClient } from "@/lib/cache/redis-client";
+import { isCloudflareRuntime, isNetlifyPreview } from "@/lib/runtime/platform";
 
 /**
  * Liste de révocation distribuée dans Redis pour éviter d'interroger Neon
@@ -23,11 +24,16 @@ import { getRedisClient } from "@/lib/cache/redis-client";
  * Le build est exempté : il n'exécute aucune requête de session et n'a pas à
  * connaître le secret d'exécution.
  */
-function assertProductionRevocationConfigured(): void {
+export function assertProductionRevocationConfigured(): void {
   if (process.env.NODE_ENV !== "production") return;
   if (process.env.NEXT_PHASE === "phase-production-build") return;
   if (process.env.VITEST) return;
   if (process.env.REDIS_URL?.trim()) return;
+  // Sur Cloudflare Workers (Redis TCP désactivé) et sur les previews Netlify
+  // (où Redis peut ne pas être provisionné), la révocation distribuée s'appuie
+  // directement sur PostgreSQL (`token_blacklist`, `users.is_blocked` et
+  // `users.token_version` via `getHttpSql()`).
+  if (isCloudflareRuntime() || isNetlifyPreview()) return;
   throw new Error(
     "[auth] REDIS_URL est obligatoire en production : sans révocation distribuée, une session révoquée reste valide sur les autres instances."
   );
@@ -89,10 +95,9 @@ export async function revokeTokenInRedis(
 /**
  * Révoque une session par l'EMPREINTE de son jeton (et non le jeton lui-même).
  *
- * C'est la forme que porte `connected_devices.token_hash` : supprimer un
- * appareil ne fournit jamais le JWT brut, donc `revokeTokenInRedis` (qui hache
- * à nouveau son argument) produirait une clé sans rapport avec celle que le
- * chemin rapide consulte.
+ * La liste noire ne conserve jamais le JWT brut : `revokeTokenInRedis` (qui
+ * hache à nouveau son argument) produirait une clé sans rapport avec celle que
+ * le chemin rapide consulte.
  */
 export async function revokeTokenHashInRedis(
   tokenHash: string,
@@ -121,7 +126,7 @@ export async function revokeTokenHashInRedis(
   }
 }
 
-/** Révoque une session précise par son `jti` (suppression d'appareil). */
+/** Révoque une session précise par son `jti`. */
 export async function revokeJtiInRedis(
   jti: string,
   options?: { ttlSeconds?: number }
@@ -190,6 +195,14 @@ export async function checkTokenRevocationInRedis(
   }
 ): Promise<RedisRevocationStatus> {
   if (!token) return "active";
+  // Sur Cloudflare Workers (ou preview Netlify sans Redis), ne jamais renvoyer
+  // `"active"` afin que l'appelant consulte PostgreSQL (`token_blacklist`).
+  if (
+    isCloudflareRuntime() ||
+    (isNetlifyPreview() && !process.env.REDIS_URL?.trim())
+  ) {
+    return "unavailable";
+  }
   if (!process.env.REDIS_URL?.trim()) {
     return "active";
   }
@@ -222,8 +235,8 @@ export async function checkTokenRevocationInRedis(
     if (values[0] !== null) {
       return "revoked";
     }
-    // Un `jti` révoqué suffit : c'est la forme écrite par la suppression d'un
-    // appareil (`blacklistDeviceRecord`), que le chemin rapide ne lisait pas.
+    // Un `jti` révoqué suffit : c'est une forme de révocation que le chemin
+    // rapide consulte.
     if (jtiKey && values[1] !== null) {
       return "revoked";
     }
@@ -236,7 +249,12 @@ export async function checkTokenRevocationInRedis(
         if (typeof options?.issuedAtSeconds !== "number") {
           return "revoked";
         }
-        return options.issuedAtSeconds * 1000 <= revokedAtMs
+        // `iat` est tronqué à la seconde entière : comparer à la seconde
+        // (et non <= `revokedAtMs`) évite de rejeter une reconnexion légitime
+        // effectuée dans la même seconde que la révocation globale. Les jetons
+        // antérieurs de cette seconde sont révoqués via leurs clés token/jti.
+        const revokedAtSeconds = Math.floor(revokedAtMs / 1000);
+        return options.issuedAtSeconds < revokedAtSeconds
           ? "revoked"
           : "active";
       }

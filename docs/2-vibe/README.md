@@ -30,8 +30,8 @@ Tout Vibe vit sous `.vibe-root` ; les classes dépendant du thème s'écrivent
 `vibe-dark:`, jamais `dark:` ; les URL passent par `components/vibe/router.tsx`.
 Le détail et les raisons sont dans les guides ci-dessus.
 
-Les données sont lues en **lecture seule** directement en Postgres par
+Les données sont lues en **lecture seule** côté serveur par
 `lib/vibe/server/` pour la première couche d'écran, tandis que les écritures,
-l'IA et le temps réel restent sur le backend. Une erreur de lecture rend la
-graine `null` et l'appel API reprend la main : la réplication n'est jamais un
-point de défaillance unique.
+l'IA et le temps réel restent sur le relais API. Une erreur de lecture rend la
+graine `null` et l'appel API reprend la main : la pré-hydratation n'est jamais
+un point de défaillance unique.

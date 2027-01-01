@@ -1,4 +1,7 @@
-﻿import { redirect } from "next/navigation";
+﻿import { io } from "next/cache";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { RouteSkeleton } from "@/components/common/route-skeleton";
 import { getMaiUser } from "@/lib/auth/session";
 import {
   getAgentsByUserId,
@@ -8,11 +11,12 @@ import { PlanningClient } from "./planning-client";
 
 export const metadata = {
   description:
-    "Programmez l'envoi automatique de messages à l'IA avec vos bots et outils préférés.",
+    "Programmez l'envoi automatique de messages à l'IA avec vos modèles d'agents et outils préférés.",
   title: "Planification | mAI",
 };
 
-export default async function PlanningPage() {
+async function PlanningContent() {
+  await io();
   const user = await getMaiUser();
   if (!user) {
     redirect("/login");
@@ -30,5 +34,13 @@ export default async function PlanningPage() {
       initialSchedules={initialSchedules}
       userId={userId}
     />
+  );
+}
+
+export default function PlanningPage() {
+  return (
+    <Suspense fallback={<RouteSkeleton cards={2} />}>
+      <PlanningContent />
+    </Suspense>
   );
 }

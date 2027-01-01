@@ -6,7 +6,7 @@ import type { CliState, CliTerminalBridge } from "../cli-protocol";
 declare global { interface Window { maiTerminal: CliTerminalBridge; } }
 
 const terminal = new Terminal({
-  cursorBlink: true, fontSize: 14, fontFamily: "Consolas, monospace",
+  cursorBlink: true, fontSize: 14, fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
   theme: { background: "#0a0a0a", foreground: "#ededed", cursor: "#ededed" },
 });
 const fit = new FitAddon();

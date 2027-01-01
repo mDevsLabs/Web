@@ -1,0 +1,58 @@
+{
+  "author": "mAI",
+  "category": "education",
+  "description": "Données ouvertes de l'orientation et de l'enseignement en France (sans clé API) : formations et statistiques d'admission Parcoursup, et annuaire officiel des écoles, collèges et lycées.",
+  "icon": {
+    "name": "Compass",
+    "type": "lucide"
+  },
+  "id": "orientation",
+  "name": "Orientation & Établissements",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "orientation",
+    "parcoursup",
+    "établissements",
+    "lycées",
+    "collèges",
+    "écoles",
+    "enseignement supérieur",
+    "public"
+  ],
+  "tools": [
+    {
+      "description": "Recherche des formations post-bac dans Parcoursup (filière, ville, département, sélectivité, taux d'accès et capacité).",
+      "effect": "read",
+      "id": "searchParcoursupFormations",
+      "label": "Chercher sur Parcoursup",
+      "systemHint": "searchParcoursupFormations (filtre par filière, ville, département ou sélectivité ; cite toujours l'année de session et le lien Parcoursup)"
+    },
+    {
+      "description": "Consulte les statistiques détaillées d'admission Parcoursup (taux d'accès, origine du bac, mentions, boursiers) par code UAI ou mot-clé.",
+      "effect": "read",
+      "id": "getParcoursupFormationStats",
+      "label": "Statistiques Parcoursup",
+      "systemHint": "getParcoursupFormationStats (détaille l'origine des admis, les mentions et le rang du dernier appelé sans interpréter un taux historique comme une garantie)"
+    },
+    {
+      "description": "Recherche des écoles, collèges, lycées, EREA et CIO ouverts dans l'annuaire officiel de l'Éducation nationale.",
+      "effect": "read",
+      "id": "searchEducationEstablishments",
+      "label": "Annuaire des établissements",
+      "systemHint": "searchEducationEstablishments (filtre par commune, code postal, département, type d'établissement et statut public/privé)"
+    },
+    {
+      "description": "Lit la fiche complète d'un établissement scolaire français à partir de son code UAI.",
+      "effect": "read",
+      "id": "getEducationEstablishment",
+      "label": "Fiche établissement (UAI)",
+      "systemHint": "getEducationEstablishment (exige un code UAI de 7 chiffres + 1 lettre, affiche coordonnées, voies et sections)"
+    }
+  ],
+  "version": "1.0.0"
+}

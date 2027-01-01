@@ -10,6 +10,7 @@ import {
   getGlobalMemories,
   searchMemories,
 } from "@/lib/db/queries";
+import { isChatInReadOnlyPlanMode } from "@/lib/may/memory";
 
 // Gestion de la mémoire côté Agent : mêmes opérations que l'outil du Chat
 // (lib/ai/tools/memory.ts), exposées via le contrat AgentTool (entrée validée,
@@ -62,6 +63,18 @@ export const manageMemoryTool = defineTool({
         : getGlobalMemories({ userId: context.userId });
 
     try {
+      // Garde stricte 1.0.0 : le mode Plan est en lecture seule, jamais d'écriture mémoire.
+      if (
+        (input.action === "add" || input.action === "delete") &&
+        context.chatId &&
+        (await isChatInReadOnlyPlanMode(context.chatId))
+      ) {
+        return toolFailure(
+          "plan_read_only",
+          "Le mode Plan est strictement en lecture seule : aucune écriture mémoire n'est autorisée."
+        );
+      }
+
       switch (input.action) {
         case "add": {
           const content = sanitizeContent(input.content);

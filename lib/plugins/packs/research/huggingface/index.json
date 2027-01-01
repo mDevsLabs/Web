@@ -1,13 +1,13 @@
 {
   "author": "mAI",
   "category": "research",
-  "description": "Explorez les modèles et jeux de données publics de Hugging Face (sans clé API) : téléchargements, likes, tâche, bibliothèques et fiche détaillée.",
-  "icon": { "name": "Cpu", "type": "lucide" },
+  "description": "Reliez Hugging Face via OAuth 2.0 (+ PKCE) ou jeton personnel (hf_…), ou explorez librement le Hub public : modèles, datasets, Spaces privés et publics, licences et fiches détaillées en lecture seule.",
+  "icon": { "src": "/plugins/huggingface.svg", "type": "image" },
   "id": "huggingface",
   "name": "Hugging Face",
   "permissions": {
     "network": "read-only",
-    "readsUserData": false,
+    "readsUserData": true,
     "requiresApproval": false,
     "writesUserData": false
   },
@@ -15,32 +15,48 @@
     "huggingface",
     "modèles",
     "datasets",
+    "spaces",
     "ia",
     "machine learning",
-    "public"
+    "oauth",
+    "jeton"
   ],
   "tools": [
     {
-      "description": "Recherche des modèles publics Hugging Face par nom, tâche ou bibliothèque.",
+      "description": "Lit le profil et les organisations du compte Hugging Face connecté.",
+      "effect": "read",
+      "id": "huggingfaceWhoAmI",
+      "label": "Profil Hugging Face",
+      "systemHint": "Retourne le nom d'utilisateur et les organisations accessibles sans exposer aucun jeton."
+    },
+    {
+      "description": "Liste les modèles, datasets ou Spaces du compte Hugging Face connecté (y compris privés).",
+      "effect": "read",
+      "id": "huggingfaceListMyRepos",
+      "label": "Mes dépôts Hugging Face",
+      "systemHint": "Permet de lister les modèles, datasets ou Spaces de l'utilisateur connecté ou d'une organisation."
+    },
+    {
+      "description": "Recherche des modèles Hugging Face par nom, auteur, tâche ou bibliothèque.",
       "effect": "read",
       "id": "searchHuggingFaceModels",
       "label": "Rechercher des modèles",
-      "systemHint": "searchHuggingFaceModels (cherche des modèles publics Hugging Face avec téléchargements, likes, tâche et bibliothèque ; ne suppose pas qu'un modèle est utilisable sans lire sa fiche)"
+      "systemHint": "searchHuggingFaceModels (cherche des modèles Hugging Face avec téléchargements, likes, tâche et bibliothèque ; ne suppose pas qu'un modèle est utilisable sans lire sa fiche)"
     },
     {
-      "description": "Recherche des jeux de données publics Hugging Face.",
+      "description": "Recherche des jeux de données Hugging Face.",
       "effect": "read",
       "id": "searchHuggingFaceDatasets",
       "label": "Rechercher des datasets",
-      "systemHint": "searchHuggingFaceDatasets (cherche des jeux de données publics Hugging Face ; vérifier licence et taille avant de recommander un entraînement)"
+      "systemHint": "searchHuggingFaceDatasets (cherche des jeux de données Hugging Face ; vérifier licence et taille avant de recommander un entraînement)"
     },
     {
       "description": "Fiche détaillée d'un modèle Hugging Face : tâche, bibliothèque, licence, tags et fichiers.",
       "effect": "read",
       "id": "getHuggingFaceModel",
       "label": "Fiche d'un modèle",
-      "systemHint": "getHuggingFaceModel (lit la fiche d'un modèle public Hugging Face à partir de son identifiant owner/nom, avec licence, tâche et fichiers)"
+      "systemHint": "getHuggingFaceModel (lit la fiche d'un modèle Hugging Face à partir de son identifiant owner/nom, avec licence, tâche et fichiers)"
     }
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

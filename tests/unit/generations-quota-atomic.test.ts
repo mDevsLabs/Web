@@ -32,6 +32,7 @@ const {
     limit: 5,
     ok: true as const,
     reservationId: "res-img-1",
+    usageDate: "2026-12-29",
     used: 1,
   })),
   reserveSpeechMock: vi.fn(async () => ({
@@ -51,6 +52,13 @@ vi.mock("@/lib/auth/require-user", () => ({
       username: "eleve",
     },
     userId: "user-1",
+  }),
+}));
+
+vi.mock("@/lib/db/users", () => ({
+  getPersistedTier: async () => ({
+    ok: true as const,
+    tier: "free" as const,
   }),
 }));
 
@@ -210,6 +218,7 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
         limit: 5,
         ok: true as const,
         reservationId: "res-img-42",
+        usageDate: "2026-12-29",
         used: 1,
       };
     });
@@ -252,10 +261,13 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
     );
     const failRes = await postImage(failReq);
     expect(failRes.status).toBe(502);
-    expect(releaseImageMock).toHaveBeenCalledWith({
-      reservationId: "res-img-1",
-      userId: "user-1",
-    });
+    expect(releaseImageMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reservationId: "res-img-1",
+        usageDate: "2026-12-29",
+        userId: "user-1",
+      })
+    );
   });
 
   it("bloque la génération et libère le quota si le stockage de l'image échoue", async () => {
@@ -263,6 +275,7 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
       limit: 5,
       ok: true as const,
       reservationId: "res-img-ko",
+      usageDate: "2026-12-29",
       used: 1,
     }));
     persistImageMock.mockResolvedValueOnce({
@@ -288,9 +301,12 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
     // Persistance bloquante : on ne confirme jamais une image non durable.
     expect(res.status).toBe(503);
     expect(confirmImageMock).not.toHaveBeenCalled();
-    expect(releaseImageMock).toHaveBeenCalledWith({
-      reservationId: "res-img-ko",
-      userId: "user-1",
-    });
+    expect(releaseImageMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reservationId: "res-img-ko",
+        usageDate: "2026-12-29",
+        userId: "user-1",
+      })
+    );
   });
 });

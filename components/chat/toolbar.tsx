@@ -45,12 +45,12 @@ type ToolProps = {
 };
 
 const READING_LEVELS = [
-  "Elementary",
-  "Middle School",
-  "Keep current level",
-  "High School",
-  "College",
-  "Graduate",
+  "Élémentaire",
+  "Collège",
+  "Conserver le niveau actuel",
+  "Lycée",
+  "Université",
+  "Master et au-delà",
 ];
 
 const Tool = ({
@@ -191,7 +191,7 @@ const ReadingLevelSelector = ({
       sendMessage({
         parts: [
           {
-            text: `Please adjust the reading level to ${READING_LEVELS[currentLevel]} level.`,
+            text: `Adapte le niveau de lecture à « ${READING_LEVELS[currentLevel]} ».`,
             type: "text",
           },
         ],
@@ -306,13 +306,13 @@ const createFixErrorTool = (
   consoleOutput: string,
   documentId?: string
 ): ArtifactToolbarItem => ({
-  description: "Fix error",
+  description: "Corriger l'erreur",
   icon: <WrenchIcon className="size-4" />,
   onClick: ({ sendMessage: send }) => {
     send({
       parts: [
         {
-          text: `Fix the error in the existing script${documentId ? ` (id: ${documentId})` : ""} using updateDocument. Do not create a new script. Console error:\n\n${consoleOutput}`,
+          text: `Corrige l'erreur dans le script existant${documentId ? ` (id: ${documentId})` : ""} avec updateDocument. Ne crée pas un nouveau script. Erreur console :\n\n${consoleOutput}`,
           type: "text",
         },
       ],
@@ -426,7 +426,7 @@ const PureToolbar = ({
   );
 
   if (!artifactDefinition) {
-    throw new Error("Artifact definition not found!");
+    throw new Error("Définition d'artefact introuvable !");
   }
 
   const toolsByArtifactKind = consoleError

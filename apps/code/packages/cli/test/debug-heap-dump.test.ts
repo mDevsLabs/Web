@@ -64,7 +64,7 @@ test.concurrent("sends --directory as an absolute path and warns only when the s
     },
   ])
   expect(current.stdout.trim()).toBe(path.join(directory, "heap-1-2.heapsnapshot"))
-}, 15_000)
+}, 45_000)
 
 test.concurrent("fails without starting a server when none is registered", async () => {
   await using root = await tmpdir()

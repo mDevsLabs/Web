@@ -300,10 +300,22 @@ export function contexteDepuisStatistiques(
   xp: number;
 } {
   const global = somme(lignes);
+  const matieresPratiquees = new Set(
+    lignes
+      .filter((ligne) => ligne.totalCount > 0 && ligne.matiereId)
+      .map((ligne) => ligne.matiereId)
+  ).size;
+  const sujetsDeclares = new Set(entree.sujets.filter(Boolean)).size;
+  // `subjects: []` signifie « toutes les matières actives » : on compte alors
+  // les matières distinctes réellement pratiquées pour débloquer « trois-matieres ».
+  const matieresSuivies =
+    sujetsDeclares === 0
+      ? matieresPratiquees
+      : Math.max(sujetsDeclares, matieresPratiquees);
   return {
     bonnesReponses: global.bonnes,
     ligue: entree.ligue,
-    matieresSuivies: new Set(entree.sujets).size,
+    matieresSuivies,
     niveau: entierPositif(entree.niveau),
     quizParfaits: global.parfaits,
     quizReussis: global.reussis,

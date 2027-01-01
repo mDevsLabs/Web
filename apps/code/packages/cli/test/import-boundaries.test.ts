@@ -40,7 +40,7 @@ describe("CLI frontend import boundaries", () => {
     expect(Object.keys(cli.exports).filter((key) => key === "./mini" || key.startsWith("./mini/"))).toEqual([])
   })
 
-  test("keeps run and Mini on separate evaluation graphs", async () => {
+  test("keeps run off TUI Mini runtime", async () => {
     const run = await bundleInputs("packages/cli/src/commands/handlers/run.ts")
     expect(run).toContain("packages/cli/src/run/run.ts")
     expect(run).toContain("packages/cli/src/util/error.ts")
@@ -51,15 +51,6 @@ describe("CLI frontend import boundaries", () => {
     expect(run).not.toContain("packages/tui/src/mini/footer.ts")
     expect(run).not.toContain("packages/tui/src/mini/scrollback.surface.ts")
     expect(run).not.toContain("packages/tui/src/runtime.tsx")
-
-    const mini = await bundleInputs("packages/cli/src/commands/handlers/mini.ts")
-    expect(mini).toContain("packages/cli/src/mini.ts")
-    expect(mini).toContain("packages/tui/src/mini/index.ts")
-    expect(mini).toContain("packages/tui/src/mini/runtime.ts")
-    expect(mini).not.toContain("packages/cli/src/run/run.ts")
-    expect(mini).not.toContain("packages/cli/src/run/noninteractive.ts")
-    expect(mini).not.toContain("packages/cli/src/run/ui.ts")
-    expect(mini).not.toContain("packages/tui/src/runtime.tsx")
   })
 
   test("keeps TUI Mini independent from Core, Server, and CLI", async () => {

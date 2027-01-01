@@ -1,2763 +1,2786 @@
 {
+  "flashcards": [
+    {
+      "answer": "Un coût supporté par un tiers non partie au marché / Une surproduction par rapport à l'optimum social",
+      "hint": "L'externalité négative impose un coût externe ; le marché produit alors trop par rapport au optimum de Pigou.",
+      "id": "terminale-ses-03-fc-1",
+      "question": "Une externalité négative se caractérise par (deux réponses) :"
+    },
+    {
+      "answer": "Modifie directement le bien-être d'un tiers / Peut être positive ou négative",
+      "hint": "Elle affecte l'utilité ou la production d'autrui indépendamment des prix ; le marché peut sous-produire ou surproduire.",
+      "id": "terminale-ses-03-fc-2",
+      "question": "Une externalité technologique (réelle) :"
+    },
+    {
+      "answer": "Non-rivalité / Non-exclusion",
+      "hint": "Tous peuvent en profiter simultanément et l'exclusion est impraticable.",
+      "id": "terminale-ses-03-fc-3",
+      "question": "Un bien public pur se distingue par :"
+    },
+    {
+      "answer": "Droits de propriété bien définis / Coûts de transaction nuls ou négligeables",
+      "hint": "Sans ces conditions, la correction privée peut échouer.",
+      "id": "terminale-ses-03-fc-4",
+      "question": "Coase (1960) suppose pour l'efficience par négociation :"
+    }
+  ],
   "id": "terminale-ses-03",
-  "year": "terminale",
-  "subject": "ses",
-  "title": "Action publique et environnement",
   "order": 3,
+  "subject": "ses",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Confondre déplacement le long de la courbe d'offre (dû au prix) et déplacement de la courbe entière (dû aux coûts ou technologies).",
+      "Penser qu'un prix plafond favorise toujours les offreurs."
+    ],
+    "formulaOrRule": "Équilibre : Quantité Offerte = Quantité Demandée → Prix d'équilibre p*",
+    "keyPoints": [
+      "La loi de la demande : la quantité demandée est généralement une fonction décroissante du prix.",
+      "La loi de l'offre : la quantité offerte est généralement une fonction croissante du prix.",
+      "L'équilibre concurrentiel maximise le surplus global (surplus du consommateur + surplus du producteur).",
+      "Les 5 conditions de la Concurrence Pure et Parfaite (CPP) : Atomicité, Homogénéité, Libre entrée, Transparence, Mobilité des facteurs."
+    ],
+    "mnemonic": "Prix monte = Demande baisse, Offre augmente !",
+    "summary": "Le modèle du marché concurrentiel explique comment la confrontation de l'offre et de la demande détermine le prix d'équilibre et l'allocation des ressources.",
+    "title": "Le Marché concurrentiel & Équilibre des prix"
+  },
+  "title": "Action publique et environnement",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Externalités",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Externalités — notions",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "L'externalité négative impose un coût externe ; le marché produit alors trop par rapport au optimum de Pigou.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Une externalité négative se caractérise par (deux réponses) :",
               "options": [
                 "Un coût supporté par un tiers non partie au marché",
                 "Une surproduction par rapport à l'optimum social",
                 "Un prix qui reflète tous les coûts privés et sociaux",
                 "Un excédent du consommateur maximal en concurrence pure"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "L'externalité négative impose un coût externe ; le marché produit alors trop par rapport au optimum de Pigou."
+              "question": "Une externalité négative se caractérise par (deux réponses) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'égalité prix/coût marginal social aligne incitations privées et bien-être collectif.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "L'optimum de Pigou internalise les externalités lorsque :",
               "options": [
                 "Le prix marginal privé égale le coût marginal social",
                 "Le profit est nul",
                 "La demande est parfaitement inélastique",
                 "L'État fixe un prix plancher"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'égalité prix/coût marginal social aligne incitations privées et bien-être collectif."
+              "question": "L'optimum de Pigou internalise les externalités lorsque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le bénéfice externe n'étant pas rémunéré, la production privée reste insuffisante.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Une externalité positive entraîne typiquement :",
               "options": [
                 "Une sous-production par rapport à l'optimum social",
                 "Une surproduction",
                 "L'absence de défaillance de marché",
                 "Un monopole naturel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le bénéfice externe n'étant pas rémunéré, la production privée reste insuffisante."
+              "question": "Une externalité positive entraîne typiquement :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Non-rivalité : la consommation d'un agent n'en réduit pas la disponibilité ; non-exclusion : difficile d'exclure les non-payeurs.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Le concept de « bien public pur » implique :",
               "options": [
                 "Non-rivalité et non-exclusion",
                 "Rivalité et exclusion",
                 "Externalité négative systématique",
                 "Concurrence parfaite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Non-rivalité : la consommation d'un agent n'en réduit pas la disponibilité ; non-exclusion : difficile d'exclure les non-payeurs."
+              "question": "Le concept de « bien public pur » implique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pollution affecte des tiers sans compensation contractuelle : externalité négative liée à la production.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "La pollution atmosphérique d'une usine est un exemple d'externalité :",
               "options": [
                 "Négative de production",
                 "Positive de consommation",
                 "Interne",
                 "Pécuniaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pollution affecte des tiers sans compensation contractuelle : externalité négative liée à la production."
+              "question": "La pollution atmosphérique d'une usine est un exemple d'externalité :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elle passe par les prix (ex. hausse du loyer) sans distorsion directe des quantités échangées.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Une externalité pécuniaire :",
               "options": [
                 "Ne constitue pas une défaillance de marché au sens microéconomique standard",
                 "Justifie toujours une taxe pigouvienne",
                 "Réduit le PIB réel",
                 "Est identique à une externalité technologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle passe par les prix (ex. hausse du loyer) sans distorsion directe des quantités échangées."
+              "question": "Une externalité pécuniaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chacun a intérêt à consommer sans payer lorsque l'exclusion est coûteuse.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Le free-rider (passager clandestin) concerne surtout :",
               "options": [
                 "Les biens publics",
                 "Les biens privés rivalis",
                 "Les externalités négatives",
                 "Les oligopoles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chacun a intérêt à consommer sans payer lorsque l'exclusion est coûteuse."
+              "question": "Le free-rider (passager clandestin) concerne surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Internaliser réaligne coûts privés et coûts sociaux via prix, taxes, droits ou contrats.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Internaliser une externalité, c'est :",
               "options": [
                 "Faire porter le coût ou le bénéfice externe à l'agent responsable",
                 "Supprimer toute régulation",
                 "Nationaliser le secteur",
                 "Interdire le commerce international"
               ],
-              "correctAnswers": [0],
-              "explanation": "Internaliser réaligne coûts privés et coûts sociaux via prix, taxes, droits ou contrats."
+              "question": "Internaliser une externalité, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Théorème de Coase : avec droits de propriété définis et négociation possible, l'allocation efficiente est atteignable.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Coase (1960) souligne que, sans coûts de transaction, :",
               "options": [
                 "La négociation privée peut atteindre l'efficience quel que soit l'attribut initial des droits",
                 "Seule la taxe est efficace",
                 "Le marché échoue toujours",
                 "L'État doit produire le bien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Théorème de Coase : avec droits de propriété définis et négociation possible, l'allocation efficiente est atteignable."
+              "question": "Coase (1960) souligne que, sans coûts de transaction, :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pollution (externalité) et climat ( bien public global) justifient une action publique.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Une défaillance de marché liée à l'environnement peut résulter de :",
               "options": [
                 "Externalités et biens publics",
                 "Uniquement de la concurrence",
                 "L'absence de PIB",
                 "La seule inflation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pollution (externalité) et climat ( bien public global) justifient une action publique."
+              "question": "Une défaillance de marché liée à l'environnement peut résulter de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Externalités — notions"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Externalités technologiques et pécuniaires",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Elle affecte l'utilité ou la production d'autrui indépendamment des prix ; le marché peut sous-produire ou surproduire.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Une externalité technologique (réelle) :",
               "options": [
                 "Modifie directement le bien-être d'un tiers",
                 "Passe uniquement par les prix du marché",
                 "Peut être positive ou négative",
                 "Est toujours internalisée par le marché"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Elle affecte l'utilité ou la production d'autrui indépendamment des prix ; le marché peut sous-produire ou surproduire."
+              "question": "Une externalité technologique (réelle) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'effet transite par le marché immobilier sans distorsion directe des quantités d'un autre marché.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Externalité pécuniaire typique :",
               "options": [
                 "Hausse des loyers quand une gare ouvre à proximité",
                 "Fumée d'usine sur les cultures voisines",
                 "Bruit de voisinage non compensé",
                 "Rejet de CO₂ dans l'atmosphère"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'effet transite par le marché immobilier sans distorsion directe des quantités d'un autre marché."
+              "question": "Externalité pécuniaire typique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Seules les externalités technologiques justifient classiquement une correction publique au sens microéconomique.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "La distinction technologique / pécuniaire sert surtout à :",
               "options": [
                 "Identifier les vraies défaillances de marché",
                 "Calculer le PIB",
                 "Mesurer l'inflation",
                 "Définir le SMIC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Seules les externalités technologiques justifient classiquement une correction publique au sens microéconomique."
+              "question": "La distinction technologique / pécuniaire sert surtout à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le vaccin protège aussi les non-vaccinés : bénéfice externe.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Vaccination générant immunité collective illustre :",
               "options": [
                 "Externalité positive de consommation",
                 "Externalité négative de production",
                 "Externalité pécuniaire seule",
                 "Absence d'effet externe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le vaccin protège aussi les non-vaccinés : bénéfice externe."
+              "question": "Vaccination générant immunité collective illustre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les spillovers technologiques sous-rémunèrent l'innovateur.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "R&D non brevetée diffusée aux concurrents peut créer :",
               "options": [
                 "Externalité positive",
                 "Monopole garanti",
                 "Externalité pécuniaire obligatoire",
                 "Optimum automatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les spillovers technologiques sous-rémunèrent l'innovateur."
+              "question": "R&D non brevetée diffusée aux concurrents peut créer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le bruit nuit directement aux riverains sans passer par un prix.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Pollution sonore d'un aéroport est une externalité :",
               "options": [
                 "Négative technologique",
                 "Positive de consommation",
                 "Pécuniaire par définition",
                 "Interne à l'entreprise"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le bruit nuit directement aux riverains sans passer par un prix."
+              "question": "Pollution sonore d'un aéroport est une externalité :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Effet via le marché foncier, pas défaillance classique sur le marché du bien pollué.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Quand une usine ferme, baisse du loyer local :",
               "options": [
                 "Externalité pécuniaire",
                 "Externalité négative technologique",
                 "Bien public pur",
                 "Taxe pigouvienne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet via le marché foncier, pas défaillance classique sur le marché du bien pollué."
+              "question": "Quand une usine ferme, baisse du loyer local :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est l'usage du véhicule qui génère l'émission.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Externalité négative de consommation : exemple",
               "options": [
                 "Automobiliste polluant en conduisant",
                 "Usine rejetant des effluents",
                 "Subvention à la R&D",
                 "Parc public gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est l'usage du véhicule qui génère l'émission."
+              "question": "Externalité négative de consommation : exemple",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le marché libre produit trop ; la correction réduit l'écart avec le coût social.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Internaliser une externalité technologique négative vise à :",
               "options": [
                 "Réduire la quantité échangée vers l'optimum social",
                 "Maximiser le profit privé",
                 "Supprimer toute production",
                 "Augmenter la surproduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le marché libre produit trop ; la correction réduit l'écart avec le coût social."
+              "question": "Internaliser une externalité technologique négative vise à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pollution et climat sont des effets externes non marchandés.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "En SES terminale, l'environnement est souvent analysé via :",
               "options": [
                 "Externalités technologiques négatives",
                 "Uniquement externalités pécuniaires",
                 "Théorie des jeux sans marché",
                 "Mercantilisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pollution et climat sont des effets externes non marchandés."
+              "question": "En SES terminale, l'environnement est souvent analysé via :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Externalités technologiques et pécuniaires"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Biens publics et ressources communes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Tous peuvent en profiter simultanément et l'exclusion est impraticable.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Un bien public pur se distingue par :",
               "options": [
                 "Non-rivalité",
                 "Non-exclusion",
                 "Rivalité totale",
                 "Profit maximum privé"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Tous peuvent en profiter simultanément et l'exclusion est impraticable."
+              "question": "Un bien public pur se distingue par :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Caractéristique des biens privés rivalis.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "La rivalité signifie :",
               "options": [
                 "La consommation d'un agent réduit la disponibilité pour les autres",
                 "Impossibilité de taxer",
                 "Absence de production",
                 "Marché parfait"
               ],
-              "correctAnswers": [0],
-              "explanation": "Caractéristique des biens privés rivalis."
+              "question": "La rivalité signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rivalité sans exclusion efficace incite à surpêcher.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Ressource commune (pêche en haute mer) risque :",
               "options": [
                 "Surexploitation type « tragédie des communs »",
                 "Sous-utilisation systématique",
                 "Optimum privé automatique",
                 "Bien public pur sans rivalité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rivalité sans exclusion efficace incite à surpêcher."
+              "question": "Ressource commune (pêche en haute mer) risque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les émissions d'un pays affectent tous ; exclusion impossible.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Climat stable mondial ressemble à :",
               "options": [
                 "Bien public global",
                 "Bien privé rival",
                 "Externalité pécuniaire seule",
                 "Monopole naturel local"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les émissions d'un pays affectent tous ; exclusion impossible."
+              "question": "Climat stable mondial ressemble à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Non-rivalité locale et financement collectif typiques.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Éclairage public municipal est plutôt :",
               "options": [
                 "Bien public local (club ou public selon cas)",
                 "Bien privé pur",
                 "Externalité positive seule",
                 "Quota d'importation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Non-rivalité locale et financement collectif typiques."
+              "question": "Éclairage public municipal est plutôt :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chacun espère que les autres paieront.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Le passager clandestin sur un bien public mène à :",
               "options": [
                 "Sous-financement ou sous-production",
                 "Surproduction privée optimale",
                 "Prix marché efficace",
                 "Taxe pigouvienne automatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chacun espère que les autres paieront."
+              "question": "Le passager clandestin sur un bien public mène à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exemples : abonnement, infrastructures payantes.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Bien club :",
               "options": [
                 "Exclusion possible, non-rivalité à l'intérieur du club",
                 "Non-exclusion totale",
                 "Toujours gratuit",
                 "Sans régulation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemples : abonnement, infrastructures payantes."
+              "question": "Bien club :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gouvernance locale peut éviter tragédie sans État seul.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Ostrom montre que certaines communs :",
               "options": [
                 "Peuvent être gérées par règles communautaires",
                 "Échouent toujours sans privatisation totale",
                 "Interdisent toute coopération",
                 "Suppriment rivalité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gouvernance locale peut éviter tragédie sans État seul."
+              "question": "Ostrom montre que certaines communs :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bénéfices diffus, tentations de free-riding.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Biodiversité mondiale pose enjeu de :",
               "options": [
                 "Bien public global et externalités",
                 "Uniquement marché privé",
                 "SMIC",
                 "Balance commerciale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bénéfices diffus, tentations de free-riding."
+              "question": "Biodiversité mondiale pose enjeu de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le marché sous-fournit les biens publics.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Défaillance marché + bien public justifie :",
               "options": [
                 "Intervention publique ou accords collectifs",
                 "Laisser faire seul",
                 "Suppression propriété",
                 "Interdiction science"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le marché sous-fournit les biens publics."
+              "question": "Défaillance marché + bien public justifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Biens publics et ressources communes"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Théorème de Coase",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Sans ces conditions, la correction privée peut échouer.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Coase (1960) suppose pour l'efficience par négociation :",
               "options": [
                 "Droits de propriété bien définis",
                 "Coûts de transaction nuls ou négligeables",
                 "Impossibilité de contrat",
                 "Monopole obligatoire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Sans ces conditions, la correction privée peut échouer."
+              "question": "Coase (1960) suppose pour l'efficience par négociation :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les agents échangent droits jusqu'à l'optimum.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Le théorème de Coase indique que l'allocation efficiente :",
               "options": [
                 "Ne dépend pas de l'attribution initiale des droits si négociation possible",
                 "Dépend toujours du plus riche",
                 "Exige nationalisation",
                 "Interdit les tribunaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les agents échangent droits jusqu'à l'optimum."
+              "question": "Le théorème de Coase indique que l'allocation efficiente :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pollution diffuse : négociation entre milliers d'agents est coûteuse.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Coûts de transaction élevés (nombreux agents) :",
               "options": [
                 "Favorisent intervention publique (taxes, normes)",
                 "Garantissent négociation privée",
                 "Rendent Coase trivial",
                 "Suppriment externalités"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pollution diffuse : négociation entre milliers d'agents est coûteuse."
+              "question": "Coûts de transaction élevés (nombreux agents) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compensation monétaire entre gagnants et perdants.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Attribution du droit à polluer vs à respirer air pur :",
               "options": [
                 "Change la répartition du revenu, pas l'efficience en Coase pur",
                 "Change toujours la quantité efficiente",
                 "Sans effet",
                 "Interdit en droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compensation monétaire entre gagnants et perdants."
+              "question": "Attribution du droit à polluer vs à respirer air pur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négociation directe si peu d'acteurs.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Exemple classique Coase : usine bruyante et voisin :",
               "options": [
                 "Bargaining sur niveau de bruit et paiement",
                 "Taxe seule obligatoire",
                 "Interdiction marché",
                 "Externalité pécuniaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Négociation directe si peu d'acteurs."
+              "question": "Exemple classique Coase : usine bruyante et voisin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Climat global illustre limites pratiques.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Critique du théorème en politique environnementale :",
               "options": [
                 "Acteurs nombreux et asymétrie d'information",
                 "Marché toujours parfait",
                 "Absence d'externalités",
                 "PIB mal mesuré"
               ],
-              "correctAnswers": [0],
-              "explanation": "Climat global illustre limites pratiques."
+              "question": "Critique du théorème en politique environnementale :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Clarté des droits facilite accords et marchés.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Définir la propriété des ressources (pêche, forêt) :",
               "options": [
                 "Préalable à négociation ou gestion",
                 "Inutile",
                 "Interdit par Coase",
                 "Remplace toute norme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clarté des droits facilite accords et marchés."
+              "question": "Définir la propriété des ressources (pêche, forêt) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux voies d'internalisation des externalités.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Coase vs Pigou : débat central",
               "options": [
                 "Marché négocié vs taxe étatique",
                 "Keynes vs Hayek seul",
                 "Offre vs demande sans externalité",
                 "Inflation vs chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux voies d'internalisation des externalités."
+              "question": "Coase vs Pigou : débat central",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Frais qui freinent accords privés.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Coûts de transaction incluent :",
               "options": [
                 "Information, négociation, exécution des contrats",
                 "Uniquement taxes",
                 "Profit entreprise",
                 "Export net"
               ],
-              "correctAnswers": [0],
-              "explanation": "Frais qui freinent accords privés."
+              "question": "Coûts de transaction incluent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Instruments publics remplacent négociation impossible.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "En cas de coûts de transaction prohibeifs, l'État peut :",
               "options": [
                 "Imposer taxe, norme ou marché de permis",
                 "Laisser surproduction",
                 "Supprimer droits",
                 "Ignorer pollution"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instruments publics remplacent négociation impossible."
+              "question": "En cas de coûts de transaction prohibeifs, l'État peut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Théorème de Coase"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Optimum de Pigou",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Internalisation et maximisation du bien-être collectif définissent l'optimum de Pigou.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "L'optimum pigouvien requiert (deux réponses) :",
               "options": [
                 "Internaliser l'externalité (coûts/bénéfices sociaux pris en compte)",
                 "Quantité où le surplus social est maximal",
                 "Surproduction par rapport au marché libre",
                 "Absence de toute intervention publique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Internalisation et maximisation du bien-être collectif définissent l'optimum de Pigou."
+              "question": "L'optimum pigouvien requiert (deux réponses) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le producteur ignore une partie du coût.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Sur un marché avec externalité négative non corrigée :",
               "options": [
                 "Quantité produite > optimum social",
                 "Quantité = optimum",
                 "Quantité = zéro obligatoire",
                 "Prix = coût social"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le producteur ignore une partie du coût."
+              "question": "Sur un marché avec externalité négative non corrigée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pigou : taxe = dommage marginal au optimum.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Taxe pigouvienne idéale égale en principe :",
               "options": [
                 "Externalité marginale au niveau optimal",
                 "PIB par habitant",
                 "Taux de chômage",
                 "SMIC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pigou : taxe = dommage marginal au optimum."
+              "question": "Taxe pigouvienne idéale égale en principe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Encourager activité sous-fournie.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Externalité positive : subvention pigouvienne vise à :",
               "options": [
                 "Augmenter production vers optimum social",
                 "Réduire production",
                 "Supprimer marché",
                 "Taxer consommateurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Encourager activité sous-fournie."
+              "question": "Externalité positive : subvention pigouvienne vise à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Incertitude scientifique et politique.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Difficulté pratique taxe pigouvienne :",
               "options": [
                 "Estimer dommages et externalité marginale",
                 "Absence théorie",
                 "Interdit en UE",
                 "Toujours sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Incertitude scientifique et politique."
+              "question": "Difficulté pratique taxe pigouvienne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Somme des coûts pour la société.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Coût marginal social (CMS) :",
               "options": [
                 "Coût privé + coût externe marginal",
                 "Coût privé seul",
                 "Revenu fiscal",
                 "Profit comptable"
               ],
-              "correctAnswers": [0],
-              "explanation": "Somme des coûts pour la société."
+              "question": "Coût marginal social (CMS) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prix/montant tenant compte externalité.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Graphiquement, optimum social où :",
               "options": [
                 "Offre sociale croise demande",
                 "Profit max seul",
                 "Chômage zéro",
                 "Export max"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prix/montant tenant compte externalité."
+              "question": "Graphiquement, optimum social où :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Économie du bien-être et correction des défaillances.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Pigou critique le :",
               "options": [
                 "Laisser-faire face aux externalités",
                 "Planification totale",
                 "Mercantilisme historique",
                 "Keynésianisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie du bien-être et correction des défaillances."
+              "question": "Pigou critique le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Recettes fiscales et correction environnementale.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Double dividende (débat) : taxe carbone pourrait :",
               "options": [
                 "Réduire émissions et financer baisse d'autres impôts",
                 "Augmenter pollution",
                 "Supprimer État",
                 "Interdire innovation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Recettes fiscales et correction environnementale."
+              "question": "Double dividende (débat) : taxe carbone pourrait :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Écart entre quantité marché et sociale.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Sans correction, perte sèche associée :",
               "options": [
                 "Triangle de Harberger (surproduction)",
                 "Full emploi",
                 "Excédent max",
                 "Zero deadweight"
               ],
-              "correctAnswers": [0],
-              "explanation": "Écart entre quantité marché et sociale."
+              "question": "Sans correction, perte sèche associée :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Optimum de Pigou"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Climat et externalités globales",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Émissions localisées, conséquences planétaires diffuses.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Gaz à effet de serre (GES) :",
               "options": [
                 "Externalité négative globale",
                 "Effet sur climat partagé par tous",
                 "Bien privé rival exclusif",
                 "Sans lien énergie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Émissions localisées, conséquences planétaires diffuses."
+              "question": "Gaz à effet de serre (GES) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Incitation à minimiser coût national sans coordination.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Free-riding climatique :",
               "options": [
                 "Pays retardent effort si autres agissent",
                 "Tous coopèrent toujours",
                 "Marché internalise seul",
                 "Sans accords"
               ],
-              "correctAnswers": [0],
-              "explanation": "Incitation à minimiser coût national sans coordination."
+              "question": "Free-riding climatique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Incertitudes scientifiques et économiques.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Coût marginal des dommages climatiques :",
               "options": [
                 "Difficile à estimer sur long terme",
                 "Connu avec certitude",
                 "Nul",
                 "Égal SMIC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Incertitudes scientifiques et économiques."
+              "question": "Coût marginal des dommages climatiques :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Architecture souple de contributions nationales.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Accord de Paris (2015) :",
               "options": [
                 "Objectifs nationaux déterminés (NDC) et coopération",
                 "Taxe carbone mondiale unique imposée",
                 "Interdiction énergie",
                 "Sans États"
               ],
-              "correctAnswers": [0],
-              "explanation": "Architecture souple de contributions nationales."
+              "question": "Accord de Paris (2015) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat justice climatique et actualisation.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Externalité intergénérationnelle :",
               "options": [
                 "Coûts/bénéfices reportés aux générations futures",
                 "Uniquement même année",
                 "Pécuniaire seule",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat justice climatique et actualisation."
+              "question": "Externalité intergénérationnelle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Choix éthique et technique majeur.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Taux d'actualisation élevé dans coût-bénéfice climat :",
               "options": [
                 "Réduit poids des dommages futurs",
                 "Augmente action aujourd'hui",
                 "Sans effet",
                 "Interdit politique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix éthique et technique majeur."
+              "question": "Taux d'actualisation élevé dans coût-bénéfice climat :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politiques sectorielles ciblées.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Secteurs émetteurs majeurs en France (débat) :",
               "options": [
                 "Transports, bâtiment, industrie, agriculture",
                 "Uniquement services",
                 "Export seul",
                 "Sans données"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politiques sectorielles ciblées."
+              "question": "Secteurs émetteurs majeurs en France (débat) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prix effectif plus bas → demande plus forte.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Effet rebond (Jevons) :",
               "options": [
                 "Gain efficacité peut accroître usage total",
                 "Baisse consommation garantie",
                 "Sans lien énergie",
                 "Interdit technologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prix effectif plus bas → demande plus forte."
+              "question": "Effet rebond (Jevons) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Responsabilités communes mais différenciées (CBDR).",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Justice climatique oppose souvent :",
               "options": [
                 "Pays historiquement émetteurs vs pays vulnérables",
                 "SMIC vs prix",
                 "Export vs import seul",
                 "Chômage vs inflation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Responsabilités communes mais différenciées (CBDR)."
+              "question": "Justice climatique oppose souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Échelle globale de la défaillance.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Internaliser GES nécessite surtout :",
               "options": [
                 "Coopération internationale et instruments nationaux",
                 "Laisser-faire seul",
                 "Suppression propriété",
                 "Fin mesure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échelle globale de la défaillance."
+              "question": "Internaliser GES nécessite surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Climat et externalités globales"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Pollution, santé et inégalités",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Externalité négative + inégalités de exposition.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Externalités environnementales et santé :",
               "options": [
                 "Pollution atmosphérique augmente morbidité",
                 "Populations précaires souvent plus exposées",
                 "Effets toujours pécuniaires seuls",
                 "Sans coût social"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Externalité négative + inégalités de exposition."
+              "question": "Externalités environnementales et santé :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dimension sociale de l'environnement.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Zones à faibles revenus près d'infrastructures polluantes :",
               "options": [
                 "Illustrent inégalité environnementale",
                 "Prouvent absence externalité",
                 "Optimum marché",
                 "Sans lien SES"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension sociale de l'environnement."
+              "question": "Zones à faibles revenus près d'infrastructures polluantes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dommages sanitaires chiffrables partiellement.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Coût social de la pollution inclut :",
               "options": [
                 "Dépenses santé et perte productivité",
                 "Uniquement taxe perçue",
                 "Profit entreprise",
                 "Export net"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dommages sanitaires chiffrables partiellement."
+              "question": "Coût social de la pollution inclut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Enjeu santé publique urbaine.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Particules fines (PM2.5) :",
               "options": [
                 "Externalité négative avec effets cardiovasculaires",
                 "Bien public pur",
                 "Subvention verte",
                 "Quota pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu santé publique urbaine."
+              "question": "Particules fines (PM2.5) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réglementation technique type instrument.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Normes antipollution automobiles visent à :",
               "options": [
                 "Internaliser part des externalités",
                 "Supprimer transport",
                 "Augmenter émissions",
                 "Fin innovation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réglementation technique type instrument."
+              "question": "Normes antipollution automobiles visent à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Espaces verts génèrent bénéfices non marchandés.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Externalité positive d'un parc urbain :",
               "options": [
                 "Bien-être et santé des riverains",
                 "Taxe carbone",
                 "Permis négociable",
                 "Monopole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espaces verts génèrent bénéfices non marchandés."
+              "question": "Externalité positive d'un parc urbain :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Charte environnement 2004, débats SES.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Principe de précaution :",
               "options": [
                 "Agir face au risque grave même incertitude",
                 "Attendre certitude totale",
                 "Interdit régulation",
                 "Remplace science"
               ],
-              "correctAnswers": [0],
-              "explanation": "Charte environnement 2004, débats SES."
+              "question": "Principe de précaution :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Principe de droit environnemental français et UE.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Pollueur-payeur :",
               "options": [
                 "Agent responsable supporte coûts de correction",
                 "État paie toujours",
                 "Consommateur exempté",
                 "Sans fondement juridique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe de droit environnemental français et UE."
+              "question": "Pollueur-payeur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Renvoi dividende ou minima sociaux.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Externalités et justice sociale :",
               "options": [
                 "Taxes vertes peuvent être régressives sans compensation",
                 "Toujours progressives prouvé",
                 "Sans débat",
                 "Interdit pauvres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renvoi dividende ou minima sociaux."
+              "question": "Externalités et justice sociale :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transparence et action publique locale.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Mesure qualité air (AQI) sert à :",
               "options": [
                 "Informer et fonder politiques",
                 "Calculer PIB seul",
                 "Fixer SMIC",
                 "Remplacer médecine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transparence et action publique locale."
+              "question": "Mesure qualité air (AQI) sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pollution, santé et inégalités"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Économie circulaire et externalités",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Coûts environnementaux non intégrés aux prix.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Économie linéaire « extraire-produire-jeter » :",
               "options": [
                 "Externalise coûts déchets et ressources",
                 "Peut surconsommer matières premières",
                 "Élimine toute externalité",
                 "Est déjà circulaire partout"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Coûts environnementaux non intégrés aux prix."
+              "question": "Économie linéaire « extraire-produire-jeter » :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dégradation écosystèmes et santé.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Externalité négative des déchets plastiques :",
               "options": [
                 "Pollution océans et paysages",
                 "Bien public pur",
                 "Taxe sur le travail",
                 "Chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dégradation écosystèmes et santé."
+              "question": "Externalité négative des déchets plastiques :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réemploi, réparation, recyclage.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Économie circulaire vise à :",
               "options": [
                 "Réduire gaspillage et boucler flux matières",
                 "Maximiser déchets",
                 "Supprimer recyclage",
                 "Interdire production"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réemploi, réparation, recyclage."
+              "question": "Économie circulaire vise à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Filères à responsabilité élargie en France.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Extended producer responsibility (REP) :",
               "options": [
                 "Producteur internalise fin de vie du produit",
                 "Subvention sans obligation",
                 "Externalité pécuniaire",
                 "Monopole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Filères à responsabilité élargie en France."
+              "question": "Extended producer responsibility (REP) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Marché secondaire faible sans incitations.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Recyclage insuffisant sans régulation car :",
               "options": [
                 "Externalités non prises en compte par marché",
                 "Coût nul",
                 "Demande infinie",
                 "Sans tri"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marché secondaire faible sans incitations."
+              "question": "Recyclage insuffisant sans régulation car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Critique consommation et durabilité.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Obsolescence programmée (débat) :",
               "options": [
                 "Stratégie accroissant déchets et consommation",
                 "Externalité positive",
                 "Optimum social",
                 "Bien public"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critique consommation et durabilité."
+              "question": "Obsolescence programmée (débat) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fiscalité pigouvienne sectorielle.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Taxe générale sur activités polluantes (TGAP) :",
               "options": [
                 "Exemple d'instrument fiscal environnemental",
                 "Allocation chômage",
                 "SMIC",
                 "Quota monétaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fiscalité pigouvienne sectorielle."
+              "question": "Taxe générale sur activités polluantes (TGAP) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Effort collectif avec bénéfice environnemental.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Externalité positive du tri sélectif collectif :",
               "options": [
                 "Réduction pollution amont si suffisamment suivi",
                 "Surproduction carbone",
                 "Fin déchets",
                 "Sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effort collectif avec bénéfice environnemental."
+              "question": "Externalité positive du tri sélectif collectif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prévention plutôt que correction a posteriori.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Écoconception :",
               "options": [
                 "Intègre impacts environnementaux dès conception",
                 "Ignore externalités",
                 "Remplace droit",
                 "Interdit matériaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prévention plutôt que correction a posteriori."
+              "question": "Écoconception :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transition écologique et marché du travail.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Cercle vertueux circularité et emploi (débat) :",
               "options": [
                 "Filières recyclage et réparation créent activités",
                 "Supprime tout emploi",
                 "Sans lien SES",
                 "Chômage garanti"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transition écologique et marché du travail."
+              "question": "Cercle vertueux circularité et emploi (débat) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Économie circulaire et externalités"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Débats sur l'action publique",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Efficacité économique et objectifs sociaux.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Arguments pour intervention publique environnementale :",
               "options": [
                 "Défaillances de marché (externalités, biens publics)",
                 "Protection santé et générations futures",
                 "Marché toujours optimal sans État",
                 "Interdiction toute croissance"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Efficacité économique et objectifs sociaux."
+              "question": "Arguments pour intervention publique environnementale :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coûts administratifs et lobbies.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Argument libéral critique :",
               "options": [
                 "Risque d'efficacité faible et capture réglementaire",
                 "Externalités inexistantes",
                 "Climat faux",
                 "Science interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coûts administratifs et lobbies."
+              "question": "Argument libéral critique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat Stigler appliqué à l'environnement.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Capture réglementaire :",
               "options": [
                 "Secteur régulé influence règles à son profit",
                 "Optimum social garanti",
                 "Sans entreprises",
                 "Fin démocratie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat Stigler appliqué à l'environnement."
+              "question": "Capture réglementaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Controverses éthiques en évaluation.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Approche par les coûts de la vie (VSL) :",
               "options": [
                 "Monétise risque mortalité pour évaluer politiques",
                 "Remplace démocratie",
                 "Sans controverse",
                 "SMIC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Controverses éthiques en évaluation."
+              "question": "Approche par les coûts de la vie (VSL) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Climat global vs air local.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Subsidiarité (UE) :",
               "options": [
                 "Action au niveau le plus pertinent (local à global)",
                 "Tout à Bruxelles",
                 "Sans collectivités",
                 "Interdit régions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Climat global vs air local."
+              "question": "Subsidiarité (UE) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat démocratie et transition.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Lobbying industrie fossile peut :",
               "options": [
                 "Retarder internalisation externalités",
                 "Garantir taxe optimale",
                 "Supprimer profit",
                 "Fin externalités"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat démocratie et transition."
+              "question": "Lobbying industrie fossile peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rôle de coordination et infrastructures.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "État stratège (Chesnais) en environnement :",
               "options": [
                 "Oriente investissements long terme (réseaux, R&D verte)",
                 "Laisser-faire pur",
                 "Sans planification",
                 "Interdit taxes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rôle de coordination et infrastructures."
+              "question": "État stratège (Chesnais) en environnement :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gilets jaunes et débat justice fiscale.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Acceptabilité sociale taxe carbone :",
               "options": [
                 "Dépend redistribution et services alternatifs",
                 "Toujours maximale",
                 "Sans lien pouvoir d'achat",
                 "Interdit pauvres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gilets jaunes et débat justice fiscale."
+              "question": "Acceptabilité sociale taxe carbone :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Information comme instrument complémentaire.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Multiplication labels (énergie, bio) vise à :",
               "options": [
                 "Réduire asymétrie d'information",
                 "Créer externalité négative",
                 "Remplacer loi",
                 "Supprimer consommation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Information comme instrument complémentaire."
+              "question": "Multiplication labels (énergie, bio) vise à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Courbe de Kuznets environnementale discutée.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Trade-off croissance-environnement (débat) :",
               "options": [
                 "Découplage possible mais incertain selon secteurs",
                 "Impossible toute croissance verte",
                 "Identité PIB pollution",
                 "Sans données"
               ],
-              "correctAnswers": [0],
-              "explanation": "Courbe de Kuznets environnementale discutée."
+              "question": "Trade-off croissance-environnement (débat) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Débats sur l'action publique"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Études de cas et synthèse externalités",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Pollution ne s'arrête pas aux frontières.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Mer du Nord et acide sulfurique (historique) illustrent :",
               "options": [
                 "Externalités transfrontières",
                 "Nécessité coopération",
                 "Bien privé pur",
                 "Absence défaillance"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Pollution ne s'arrête pas aux frontières."
+              "question": "Mer du Nord et acide sulfurique (historique) illustrent :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exemple relativement efficace de coopération.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Protocole de Montréal :",
               "options": [
                 "Réduction substances appauvrissant ozone",
                 "Taxe carbone mondiale",
                 "Fin pêche",
                 "Sans succès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple relativement efficace de coopération."
+              "question": "Protocole de Montréal :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dommages écosystèmes et activités côtières.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Deepwater Horizon (2010) :",
               "options": [
                 "Externalité négative majeure pétrole en mer",
                 "Externalité positive",
                 "Bien club",
                 "Sans coût"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dommages écosystèmes et activités côtières."
+              "question": "Deepwater Horizon (2010) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Instrument territorial qualité air.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "ZFE (zone faibles émissions) :",
               "options": [
                 "Restreint circulation véhicules polluants en agglomération",
                 "Subvention fossile",
                 "Permis carbone global",
                 "Sans local"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instrument territorial qualité air."
+              "question": "ZFE (zone faibles émissions) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pollinisation, filtration eau, etc.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Biodiversité : effet externe destruction habitat :",
               "options": [
                 "Perte services écosystémiques pour société",
                 "Gain marché automatique",
                 "Pécuniaire seule",
                 "Sans lien économie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pollinisation, filtration eau, etc."
+              "question": "Biodiversité : effet externe destruction habitat :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ne pas confondre avec externalité technologique classique.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Externalité réseau (numérique) diffère car :",
               "options": [
                 "Valeur augmente avec utilisateurs (effet réseau)",
                 "Toujours négative",
                 "Identique pollution",
                 "Sans marché"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ne pas confondre avec externalité technologique classique."
+              "question": "Externalité réseau (numérique) diffère car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politiques réelles souvent sous-optimales.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Internalisation partielle signifie :",
               "options": [
                 "Correction incomplète laisse écart à optimum",
                 "Optimum atteint",
                 "Sans instrument",
                 "Taxe nulle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politiques réelles souvent sous-optimales."
+              "question": "Internalisation partielle signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Base choix instrument mixte.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Coût d'abattement marginal croissant :",
               "options": [
                 "Réduire pollution devient plus cher à mesure qu'on s'approche de zéro",
                 "Toujours constant",
                 "Nul",
                 "Sans graphique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base choix instrument mixte."
+              "question": "Coût d'abattement marginal croissant :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Optimum pigouvien ≠ répartition juste.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "SES : lien externalité et bien-être social :",
               "options": [
                 "Efficacité allocative vs équité peuvent diverger",
                 "Toujours identiques",
                 "Sans norme",
                 "Interdit redistribution"
               ],
-              "correctAnswers": [0],
-              "explanation": "Optimum pigouvien ≠ répartition juste."
+              "question": "SES : lien externalité et bien-être social :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fondement microéconomique action publique environnementale.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Synthèse chapitre externalités :",
               "options": [
                 "Marché seul sous-produit/surproduit ; correction publique ou négociée",
                 "Marché parfait environnement",
                 "Fin action publique",
                 "Externalités pécuniaires seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fondement microéconomique action publique environnementale."
+              "question": "Synthèse chapitre externalités :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Études de cas et synthèse externalités"
         }
-      ]
+      ],
+      "title": "Externalités"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Instruments",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Taxes et tarification carbone",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Signal prix oriente producteurs et ménages.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Une taxe pigouvienne sur carbone vise à :",
               "options": [
                 "Internaliser externalité GES",
                 "Réduire émissions en modifiant prix relatifs",
                 "Supprimer toute consommation énergétique",
                 "Remplacer droit environnemental"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Signal prix oriente producteurs et ménages."
+              "question": "Une taxe pigouvienne sur carbone vise à :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Composante fiscalité climat nationale.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "ICC (impôt carbone) en France concerne surtout :",
               "options": [
                 "Combustibles fossiles (evolution vers tarification élargie)",
                 "Uniquement aviation sans autre secteur",
                 "Allocations chômage",
                 "Exportations agricoles seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Composante fiscalité climat nationale."
+              "question": "ICC (impôt carbone) en France concerne surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chaque agent réduit jusqu'à coût marginal = taxe.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Avantage taxe vs norme uniforme :",
               "options": [
                 "Coût d'abattement minimisé si agents hétérogènes",
                 "Sans recettes",
                 "Interdit entreprises",
                 "Coût identique pour tous obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque agent réduit jusqu'à coût marginal = taxe."
+              "question": "Avantage taxe vs norme uniforme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat compétitivité et ajuster frontières.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Risque fuite carbone :",
               "options": [
                 "Production émigrante vers pays moins stricts",
                 "Augmentation automatique emploi local",
                 "Fin compétitivité concept",
                 "Sans industrie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat compétitivité et ajuster frontières."
+              "question": "Risque fuite carbone :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat double dividende et acceptabilité.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Recettes taxe carbone peuvent :",
               "options": [
                 "Financer transition ou baisser autres impôts",
                 "Être obligatoirement brûlées",
                 "Interdire budget",
                 "Sans affectation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat double dividende et acceptabilité."
+              "question": "Recettes taxe carbone peuvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Signal prix insuffisant.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Taxe trop basse :",
               "options": [
                 "Laisse émissions au-dessus optimum",
                 "Atteint zéro émission garanti",
                 "Sans effet",
                 "Remplace innovation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signal prix insuffisant."
+              "question": "Taxe trop basse :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Arbitrage environnement / compétitivité / justice.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Taxe trop élevée sans adaptation :",
               "options": [
                 "Coût social excessif et risque rejet politique",
                 "Optimum garanti",
                 "Full emploi",
                 "Sans pauvreté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arbitrage environnement / compétitivité / justice."
+              "question": "Taxe trop élevée sans adaptation :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse partielle fuite carbone.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Mécanisme d'ajustement carbone aux frontières (MACF UE) :",
               "options": [
                 "Nivellement partiel coût carbone import/industrie",
                 "Suppression taxe interne",
                 "Fin commerce",
                 "Quota monétaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponse partielle fuite carbone."
+              "question": "Mécanisme d'ajustement carbone aux frontières (MACF UE) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prix vs quantité (Weitzman).",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Comparé à norme quantitative, taxe fixe :",
               "options": [
                 "Quantité d'émission incertaine si demande change",
                 "Quantité certaine",
                 "Sans prix",
                 "Interdit marché"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prix vs quantité (Weitzman)."
+              "question": "Comparé à norme quantitative, taxe fixe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Instrument de référence microéconomique.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Tarification carbone reconnue par économistes pour :",
               "options": [
                 "Efficacité allocative en théorie",
                 "Supprimer État",
                 "Fin externalités sans politique",
                 "Gratuité énergie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instrument de référence microéconomique."
+              "question": "Tarification carbone reconnue par économistes pour :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Taxes et tarification carbone"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Redevances et fiscalité environnementale",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Tarification usage + financement service public.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Redevance (redevance pesée, eau) :",
               "options": [
                 "Paiement pour usage ressource ou service",
                 "Peut financer gestion collective",
                 "Est toujours une taxe pigouvienne pure",
                 "Sans lien environnement"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Tarification usage + financement service public."
+              "question": "Redevance (redevance pesée, eau) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fiscalité corrective sectorielle.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "TGAP en France :",
               "options": [
                 "Taxe sur activités polluantes",
                 "Subvention chômage",
                 "SMIC",
                 "Permis carbone seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fiscalité corrective sectorielle."
+              "question": "TGAP en France :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Incitation réduction déchets amont.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Redevance mise en décharge :",
               "options": [
                 "Internalise part coût traitement déchets",
                 "Externalité positive",
                 "Bien public pur",
                 "Sans producteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Incitation réduction déchets amont."
+              "question": "Redevance mise en décharge :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat affectation et signal.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Fiscalité environnementale vs fiscalité budgétaire :",
               "options": [
                 "Objectif écologique peut primer sur rendement",
                 "Toujours identiques",
                 "Interdit recettes",
                 "Sans distinction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat affectation et signal."
+              "question": "Fiscalité environnementale vs fiscalité budgétaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1990s : contestation et abandon partiel.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Écotaxe camions (historique France) :",
               "options": [
                 "Illustre acceptabilité politique fragile",
                 "Succès sans contestation",
                 "Remplace climat",
                 "Fin transport"
               ],
-              "correctAnswers": [0],
-              "explanation": "1990s : contestation et abandon partiel."
+              "question": "Écotaxe camions (historique France) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Instrument mixte prix + incitation achat.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Bonus-malus automobile :",
               "options": [
                 "Fiscalité différenciée selon émissions CO₂",
                 "Norme unique sans prix",
                 "Allocation logement",
                 "Quota pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instrument mixte prix + incitation achat."
+              "question": "Bonus-malus automobile :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Distinction objet fiscal.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Redevance audiovisuelle (contre-exemple) :",
               "options": [
                 "N'est pas un instrument environnemental",
                 "Taxe carbone",
                 "Permis échange",
                 "TGAP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction objet fiscal."
+              "question": "Redevance audiovisuelle (contre-exemple) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Externalité transport aérien global.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Taxe sur kérosène aviation (débat) :",
               "options": [
                 "Faible taxation internationale historique",
                 "Interdite partout",
                 "Remplace train obligatoire",
                 "Sans externalité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Externalité transport aérien global."
+              "question": "Taxe sur kérosène aviation (débat) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ex. système ETS et minimums.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Harmonisation fiscale environnementale UE :",
               "options": [
                 "Limite concurrence fiscale dommageable",
                 "Impossible juridiquement",
                 "Sans directive",
                 "Fin États"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. système ETS et minimums."
+              "question": "Harmonisation fiscale environnementale UE :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Justice sociale des instruments.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Régressivité possible taxes énergie :",
               "options": [
                 "Compensation via transfers ou tarifs sociaux",
                 "Inexistante toujours",
                 "Interdit pauvres consommer",
                 "Sans politique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Justice sociale des instruments."
+              "question": "Régressivité possible taxes énergie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Redevances et fiscalité environnementale"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Normes et standards",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Instrument commande-contrôle.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Normes environnementales (techniques) :",
               "options": [
                 "Imposent seuil ou technologie",
                 "Quantité ou qualité contrôlée réglementairement",
                 "Garantissent toujours moindre coût global",
                 "Remplacent toute taxe"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Instrument commande-contrôle."
+              "question": "Normes environnementales (techniques) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Weitzman : choix selon pente dommages/coûts.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Norme vs taxe : incertitude sur coûts :",
               "options": [
                 "Norme fixe quantité, coût inconnu",
                 "Taxe fixe coût marginal, quantité incertaine",
                 "Identiques",
                 "Sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Weitzman : choix selon pente dommages/coûts."
+              "question": "Norme vs taxe : incertitude sur coûts :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réglementation produit UE.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Norme Euro sur émissions véhicules neufs :",
               "options": [
                 "Standard performance environnementale",
                 "Subvention fossile",
                 "Marché permis carbone",
                 "RSA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réglementation produit UE."
+              "question": "Norme Euro sur émissions véhicules neufs :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Même effort pour producteurs hétérogènes.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Inconvénient norme uniforme :",
               "options": [
                 "Coût d'abattement élevé pour certains producteurs",
                 "Flexibilité maximale",
                 "Recettes fiscales",
                 "Sans contrôle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même effort pour producteurs hétérogènes."
+              "question": "Inconvénient norme uniforme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Permis intégrés et meilleures techniques disponibles.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Normes d'émissions industrielles (IED) :",
               "options": [
                 "Limites polluants secteur par secteur",
                 "Taxe unique",
                 "Privatisation",
                 "Chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Permis intégrés et meilleures techniques disponibles."
+              "question": "Normes d'émissions industrielles (IED) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Instrument réglementaire fort.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Interdiction plastique à usage unique :",
               "options": [
                 "Norme prohibitive",
                 "Taxe pigouvienne",
                 "Permis négociable",
                 "Subvention consommation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instrument réglementaire fort."
+              "question": "Interdiction plastique à usage unique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prévisibilité écologique.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Avantage norme :",
               "options": [
                 "Objectif environnemental clair et vérifiable",
                 "Toujours moindre coût",
                 "Sans administration",
                 "Fin innovation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prévisibilité écologique."
+              "question": "Avantage norme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Calendrier réglementaire transition auto.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Zéro émission véhicules neufs (objectif UE) :",
               "options": [
                 "Norme/standard de marché futur",
                 "Externalité pécuniaire",
                 "Bien club",
                 "Allocation chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Calendrier réglementaire transition auto."
+              "question": "Zéro émission véhicules neufs (objectif UE) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Application droit environnement.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Non-conformité norme entraîne :",
               "options": [
                 "Sanctions administratives ou pénales",
                 "Toujours subvention",
                 "Sans contrôle",
                 "Profit obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Application droit environnement."
+              "question": "Non-conformité norme entraîne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politiques publiques combinent instruments.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Mix norme + taxe :",
               "options": [
                 "Courant (ex. norme minimale + prix carbone)",
                 "Interdit",
                 "Redondant toujours",
                 "Sans exemple"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politiques publiques combinent instruments."
+              "question": "Mix norme + taxe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Normes et standards"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Marchés de permis d'émission",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Instrument cap-and-trade.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Système ETS (UE) :",
               "options": [
                 "Plafond d'émissions (cap) + échange de quotas",
                 "Permet flexibilité entre entreprises",
                 "Fixe prix carbone avec certitude totale",
                 "Sans plafond"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Instrument cap-and-trade."
+              "question": "Système ETS (UE) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat allocation initiale et concurrence.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Quota gratuit vs aux enchères :",
               "options": [
                 "Enchères génèrent recettes publiques",
                 "Gratuit sans enjeu",
                 "Interdit entreprises",
                 "Fin marché"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat allocation initiale et concurrence."
+              "question": "Quota gratuit vs aux enchères :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Volatilité politique et économique.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Prix du carbone sur ETS varie car :",
               "options": [
                 "Offre/demande de quotas",
                 "Toujours fixe légalement",
                 "Sans marché",
                 "SMIC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Volatilité politique et économique."
+              "question": "Prix du carbone sur ETS varie car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Weitzman : dommages incertains → quantité.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Avantage permis vs taxe si incertitude dommages :",
               "options": [
                 "Quantité totale plafonnée",
                 "Coût entreprise nul",
                 "Sans entreprises",
                 "Interdit État"
               ],
-              "correctAnswers": [0],
-              "explanation": "Weitzman : dommages incertains → quantité."
+              "question": "Avantage permis vs taxe si incertitude dommages :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lissage efforts intertemporels.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Banking de quotas :",
               "options": [
                 "Reporter surplus à période future",
                 "Interdit stockage",
                 "Supprime plafond",
                 "Fin climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lissage efforts intertemporels."
+              "question": "Banking de quotas :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réformes récentes système.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Fuite carbone ETS atténuée par :",
               "options": [
                 "Réduction progressive gratuits + MACF",
                 "Suppression plafond",
                 "Fin industrie",
                 "Chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réformes récentes système."
+              "question": "Fuite carbone ETS atténuée par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Propriété marchande temporaire.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Permis d'émission =",
               "options": [
                 "Droit limité à émettre polluant",
                 "Subvention verte",
                 "Norme sans échange",
                 "Taxe fixe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Propriété marchande temporaire."
+              "question": "Permis d'émission =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contrôle et intégrité nécessaires.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Scandale fraude quotas (historique) :",
               "options": [
                 "Montre enjeux gouvernance marché",
                 "Prouve perfection",
                 "Sans régulation",
                 "Fin ETS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrôle et intégrité nécessaires."
+              "question": "Scandale fraude quotas (historique) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réforme Fit for 55.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Élargissement ETS (bâtiment, transport) :",
               "options": [
                 "Étend signal carbone secteurs",
                 "Supprime taxe intérieure",
                 "Interdit ménages",
                 "Sans débat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réforme Fit for 55."
+              "question": "Élargissement ETS (bâtiment, transport) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coût d'opportunité d'émettre.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Cap-and-trade internalise externalité via :",
               "options": [
                 "Prix implicite carbone sur quotas",
                 "Gratuité totale",
                 "Externalité pécuniaire",
                 "RSA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coût d'opportunité d'émettre."
+              "question": "Cap-and-trade internalise externalité via :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Marchés de permis d'émission"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Subventions et incitations vertes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Instrument pull/push technologique.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Subvention R&D renouvelables :",
               "options": [
                 "Corrige externalité positive sous-investie",
                 "Peut accélérer innovation bas-carbone",
                 "Remplace toujours taxe",
                 "Sans coût budget"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Instrument pull/push technologique."
+              "question": "Subvention R&D renouvelables :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Incitation financière secteur bâtiment.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "MaPrimeRénov' (France) :",
               "options": [
                 "Subvention rénovation énergétique logement",
                 "Taxe carbone",
                 "Permis échange",
                 "Norme seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Incitation financière secteur bâtiment."
+              "question": "MaPrimeRénov' (France) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Évaluation impact nécessaire.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Risque subvention :",
               "options": [
                 "Effet d'aubaine et coût inefficace",
                 "Optimum automatique",
                 "Sans entreprise",
                 "Fin marché"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évaluation impact nécessaire."
+              "question": "Risque subvention :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Instrument fiscal incitatif.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Crédit d'impôt transition énergétique passé :",
               "options": [
                 "Réduit coût privé actions vertes",
                 "Externalité négative",
                 "Quota carbone",
                 "Interdit ménages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instrument fiscal incitatif."
+              "question": "Crédit d'impôt transition énergétique passé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux leviers prix opposés.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Subvention vs taxe sur polluant :",
               "options": [
                 "Subvention baisse coût vert ; taxe relève coût polluant",
                 "Identiques",
                 "Subvention augmente pollution directe",
                 "Sans différence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux leviers prix opposés."
+              "question": "Subvention vs taxe sur polluant :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soutien prix producteurs verts.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Feed-in tariff (historique éolien) :",
               "options": [
                 "Prix garanti électricité renouvelable",
                 "Sanction pénale",
                 "Chômage",
                 "Export pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soutien prix producteurs verts."
+              "question": "Feed-in tariff (historique éolien) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Éviter greenwashing et aubaines.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Conditionnalité aides entreprises vertes :",
               "options": [
                 "Objectifs écologiques vérifiables",
                 "Sans contrôle",
                 "Interdit PME",
                 "Fin État"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éviter greenwashing et aubaines."
+              "question": "Conditionnalité aides entreprises vertes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Correction défaillance + service public.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Subvention transport public :",
               "options": [
                 "Externalité positive mobilité propre renforcée",
                 "Taxe carbone",
                 "Permis",
                 "Norme interdiction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Correction défaillance + service public."
+              "question": "Subvention transport public :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transparence action publique.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Budget vert (green budgeting) :",
               "options": [
                 "Repère dépenses favorables/défavorables climat",
                 "Supprime fiscalité",
                 "Sans Parlement",
                 "PIB seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transparence action publique."
+              "question": "Budget vert (green budgeting) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politique industrielle et climat.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Mix subvention + taxe carbone :",
               "options": [
                 "Renforce transition (prix et investissement)",
                 "Interdit",
                 "Redondant toujours",
                 "Sans France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique industrielle et climat."
+              "question": "Mix subvention + taxe carbone :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Subventions et incitations vertes"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Réglementation et contrôle",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Application du droit = dimension instrument.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Contrôle et sanctions environnementaux :",
               "options": [
                 "Assurent crédibilité des normes",
                 "Peuvent dissuader infractions",
                 "Remplacent toujours incitations prix",
                 "Sans administration"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Application du droit = dimension instrument."
+              "question": "Contrôle et sanctions environnementaux :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "État garantit conformité.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Inspection des installations classées (ICPE) :",
               "options": [
                 "Contrôle respect réglementation",
                 "Subvention",
                 "Permis carbone ménage",
                 "RSA"
               ],
-              "correctAnswers": [0],
-              "explanation": "État garantit conformité."
+              "question": "Inspection des installations classées (ICPE) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Complète prévention et réparation.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Amende administrative pollution :",
               "options": [
                 "Sanction pécuniaire internalisant partiellement",
                 "Subvention",
                 "Bien public",
                 "Chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complète prévention et réparation."
+              "question": "Amende administrative pollution :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Droit réparation post-dommage.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Responsabilité environnementale élargie :",
               "options": [
                 "Oblige réparation dommages écologiques",
                 "Taxe carbone",
                 "Quota gratuit",
                 "Sans justice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Droit réparation post-dommage."
+              "question": "Responsabilité environnementale élargie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Commande-contrôle avec agrément.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Licence environnementale :",
               "options": [
                 "Autorisation conditionnée au respect exigences",
                 "Marché permis GES",
                 "Impôt revenu",
                 "Export seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commande-contrôle avec agrément."
+              "question": "Licence environnementale :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coût application et corruption.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Contrôle faible (débat) :",
               "options": [
                 "Normes inefficaces si non appliquées",
                 "Garantit optimum",
                 "Sans fraude",
                 "Fin pollution"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coût application et corruption."
+              "question": "Contrôle faible (débat) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Harmonisation marché unique vert.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Droit de l'environnement UE prime sur :",
               "options": [
                 "Droit national incompatible (principe primauté)",
                 "Toujours loi locale seule",
                 "Sans effet",
                 "SMIC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Harmonisation marché unique vert."
+              "question": "Droit de l'environnement UE prime sur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prévention plutôt que cure.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Plan de prévention risques :",
               "options": [
                 "Instrument anticipatif territorial",
                 "Taxe seule",
                 "Permis échange",
                 "Subvention chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prévention plutôt que cure."
+              "question": "Plan de prévention risques :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Démocratie environnementale.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Contrôle citoyen (associations) :",
               "options": [
                 "Complète action publique (alertes, justice)",
                 "Remplace État",
                 "Interdit",
                 "Sans recours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Démocratie environnementale."
+              "question": "Contrôle citoyen (associations) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coût administratif des instruments.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Compliance entreprise :",
               "options": [
                 "Mise en conformité proactive avec normes",
                 "Externalité pécuniaire",
                 "Fin régulation",
                 "Optimum sans coût"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coût administratif des instruments."
+              "question": "Compliance entreprise :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Réglementation et contrôle"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Nudge et information",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Instruments comportementaux doux.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Nudge (Thaler & Sunstein) :",
               "options": [
                 "Architecture choix modifiant comportement sans interdiction",
                 "Information simplifiée (étiquetage)",
                 "Toujours taxe maximale",
                 "Supprime liberté"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Instruments comportementaux doux."
+              "question": "Nudge (Thaler & Sunstein) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Signal comparatif achat.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Étiquette énergie sur électroménager :",
               "options": [
                 "Réduit asymétrie information consommateur",
                 "Taxe carbone",
                 "Permis",
                 "Norme interdiction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signal comparatif achat."
+              "question": "Étiquette énergie sur électroménager :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat transparence consommation.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Affichage environnemental alimentaire (expérimentations) :",
               "options": [
                 "Informe impact carbone/écologique",
                 "Subvention fossile",
                 "Quota GES",
                 "RSA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat transparence consommation."
+              "question": "Affichage environnemental alimentaire (expérimentations) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comportement ≠ internalisation complète.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Limite nudge seul :",
               "options": [
                 "Externalités fortes peuvent exiger prix ou normes",
                 "Remplace tout État",
                 "Optimum garanti",
                 "Sans biais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comportement ≠ internalisation complète."
+              "question": "Limite nudge seul :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ex. renouvellement contrat énergie verte.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Défaut option vertueuse (green default) :",
               "options": [
                 "Option présélectionnée favorisant choix durable",
                 "Taxe",
                 "Sanction pénale",
                 "Interdit consommer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. renouvellement contrat énergie verte."
+              "question": "Défaut option vertueuse (green default) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Éducation et normes sociales.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Campagne sensibilisation déchets :",
               "options": [
                 "Instrument informationnel complémentaire",
                 "Remplace tri obligatoire toujours",
                 "Sans effet possible",
                 "Fin économie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éducation et normes sociales."
+              "question": "Campagne sensibilisation déchets :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Économie comportementale et climat.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Biais présent (myopie) justifie parfois :",
               "options": [
                 "Régulation plus que seul nudge",
                 "Laisser-faire pur",
                 "Absence politique",
                 "Fin actualisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie comportementale et climat."
+              "question": "Biais présent (myopie) justifie parfois :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gouvernance et pression marché.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Score carbone entreprise (reporting CSRD) :",
               "options": [
                 "Transparence pour investisseurs et régulateur",
                 "Subvention",
                 "Permis gratuit",
                 "Chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gouvernance et pression marché."
+              "question": "Score carbone entreprise (reporting CSRD) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Information + responsabilité filière.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Prix affiché carbone produit :",
               "options": [
                 "Aide comparer externalité intégrée",
                 "Remplace toute taxe",
                 "Sans méthode",
                 "Interdit UE"
               ],
-              "correctAnswers": [0],
-              "explanation": "Information + responsabilité filière."
+              "question": "Prix affiché carbone produit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "SES : efficacité vs autonomie.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Nudge et liberté paternalisme :",
               "options": [
                 "Débat éthique légitimité État",
                 "Sans controverse",
                 "Interdit philosophie",
                 "Fin démocratie"
               ],
-              "correctAnswers": [0],
-              "explanation": "SES : efficacité vs autonomie."
+              "question": "Nudge et liberté paternalisme :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nudge et information"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Coopération internationale",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Coopération + marchés carbone projet (évolution).",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Instruments climat internationaux :",
               "options": [
                 "Accords multilatéraux (Paris)",
                 "Mécanismes flexibilité (Art. 6)",
                 "Suppression souveraineté totale",
                 "Sans ONG"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Coopération + marchés carbone projet (évolution)."
+              "question": "Instruments climat internationaux :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Premier cadre quantifié ; limites USA etc.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Protocole Kyoto (historique) :",
               "options": [
                 "Objectifs binding pays industrialisés (période)",
                 "Taxe mondiale unique",
                 "Fin GES",
                 "Sans marchés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Premier cadre quantifié ; limites USA etc."
+              "question": "Protocole Kyoto (historique) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Principe équité Nord-Sud.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "CBDR-RC :",
               "options": [
                 "Responsabilités communes différenciées",
                 "Interdit pays émergents agir",
                 "Taxe France seule",
                 "Chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe équité Nord-Sud."
+              "question": "CBDR-RC :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Instrument financier solidarité.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Fonds vert pour le climat :",
               "options": [
                 "Aide financière pays en développement",
                 "Subvention fossile",
                 "Permis UE seule",
                 "RSA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instrument financier solidarité."
+              "question": "Fonds vert pour le climat :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soft law vs hard law débattu.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Coopération sans contrainte binding (Paris) :",
               "options": [
                 "Incertitude sur effort collectif suffisant",
                 "Garantit 1,5°C seul",
                 "Sans NDC",
                 "Fin COP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soft law vs hard law débattu."
+              "question": "Coopération sans contrainte binding (Paris) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compatibilité commerce international.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Border adjustment et accords :",
               "options": [
                 "Tension avec règles commerce (OMC)",
                 "Sans débat",
                 "Interdit UE",
                 "Fin taxe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compatibilité commerce international."
+              "question": "Border adjustment et accords :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jeu stratégique international.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Diplomatie climat et intérêts nationaux :",
               "options": [
                 "Free-riding menace objectifs globaux",
                 "Coopération automatique",
                 "Sans État",
                 "PIB seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jeu stratégique international."
+              "question": "Diplomatie climat et intérêts nationaux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Approches hybrides globales/sectorielles.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Accords sectoriels (aviation CIATA) :",
               "options": [
                 "Instruments ciblés secteur difficile",
                 "Remplacent Paris",
                 "Sans émissions",
                 "Norme SMIC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Approches hybrides globales/sectorielles."
+              "question": "Accords sectoriels (aviation CIATA) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Justice et efficacité climat.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Technologie transfert Sud :",
               "options": [
                 "Instrument réduction externalité globale",
                 "Externalité pécuniaire",
                 "Interdit brevet",
                 "Fin innovation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Justice et efficacité climat."
+              "question": "Technologie transfert Sud :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gouvernance climatique mondiale.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "COP annuelle :",
               "options": [
                 "Forum négociation et revue ambitions",
                 "Tribunal pénal",
                 "Banque centrale",
                 "Sans société civile"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gouvernance climatique mondiale."
+              "question": "COP annuelle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération internationale"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Évaluation coût-bénéfice",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Outil décision avec limites éthiques.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Analyse coût-bénéfice (ACB) politique climat :",
               "options": [
                 "Compare coûts abattement et dommages évités",
                 "Repose sur actualisation flux futurs",
                 "Élimine incertitude",
                 "Remplace démocratie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Outil décision avec limites éthiques."
+              "question": "Analyse coût-bénéfice (ACB) politique climat :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Guide choix entre instruments/secteurs.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Coût marginal d'abattement (CMA) :",
               "options": [
                 "Coût d'une unité de réduction supplémentaire",
                 "SMIC",
                 "Chômage",
                 "Export"
               ],
-              "correctAnswers": [0],
-              "explanation": "Guide choix entre instruments/secteurs."
+              "question": "Coût marginal d'abattement (CMA) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logique taxe unique ou marché permis.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Égalité CMA entre secteurs (efficacité) :",
               "options": [
                 "Minimise coût total pour objectif donné",
                 "Maximise toujours emploi",
                 "Interdit taxe",
                 "Sans graphique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logique taxe unique ou marché permis."
+              "question": "Égalité CMA entre secteurs (efficacité) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat éthique intergénérationnel.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Dommages climatiques estimés (Stern, Nordhaus) :",
               "options": [
                 "Divergent sur taux actualisation",
                 "Identiques",
                 "Sans modèle",
                 "Fin science"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat éthique intergénérationnel."
+              "question": "Dommages climatiques estimés (Stern, Nordhaus) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Référence évaluation projets publics.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Coût social carbone (SCC) :",
               "options": [
                 "Estimation dommage marginal tonne CO₂",
                 "Prix ETS toujours égal",
                 "SMIC",
                 "Quota pêche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Référence évaluation projets publics."
+              "question": "Coût social carbone (SCC) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Critiques écologistes et éthiques.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Limites ACB environnement :",
               "options": [
                 "Valeur vie, irréversibilités, incertitudes",
                 "Perfection information",
                 "Sans critique",
                 "Interdit chiffres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critiques écologistes et éthiques."
+              "question": "Limites ACB environnement :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Distinct de coût-bénéfice global.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Principe coût-efficacité :",
               "options": [
                 "Atteindre objectif au moindre coût",
                 "Maximiser profit privé",
                 "Ignorer objectif",
                 "Fin norme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinct de coût-bénéfice global."
+              "question": "Principe coût-efficacité :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Controverses méthodologiques.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Externalités non marchandées chiffrées via :",
               "options": [
                 "Méthodes contingent valuation, coût voyage",
                 "Comptabilité nationale seule",
                 "Sans controverse",
                 "SMIC"
               ],
-              "correctAnswers": [0],
-              "explanation": "Controverses méthodologiques."
+              "question": "Externalités non marchandées chiffrées via :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Learning by doing politiques publiques.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Évaluation ex post politique verte :",
               "options": [
                 "Mesure effets réels vs anticipés",
                 "Inutile",
                 "Interdit stats",
                 "Fin contrôle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Learning by doing politiques publiques."
+              "question": "Évaluation ex post politique verte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "SES : science + démocratie.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "ACB ne tranche pas seule :",
               "options": [
                 "Choix politiques et valeurs sociales",
                 "Remplace Parlement",
                 "Sans citoyens",
                 "Optimum unique prouvé"
               ],
-              "correctAnswers": [0],
-              "explanation": "SES : science + démocratie."
+              "question": "ACB ne tranche pas seule :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Évaluation coût-bénéfice"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Mix instrumentale et synthèse",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Pas de solution unique ; complémentarités.",
               "id": "q1",
-              "type": "multiple_choice",
-              "prompt": "Mix optimal instruments environnement :",
               "options": [
                 "Combine prix, normes, subventions, info",
                 "Dépend secteur et incertitudes",
                 "Toujours taxe seule",
                 "Interdit régulation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Pas de solution unique ; complémentarités."
+              "question": "Mix optimal instruments environnement :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Norme plancher, taxe pour au-delà.",
               "id": "q2",
-              "type": "single_choice",
-              "prompt": "Taxe + norme minimale :",
               "options": [
                 "Filet environnemental + flexibilité",
                 "Redondant inutile toujours",
                 "Interdit UE",
                 "Fin ETS"
               ],
-              "correctAnswers": [0],
-              "explanation": "Norme plancher, taxe pour au-delà."
+              "question": "Taxe + norme minimale :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Acceptabilité et équité transition.",
               "id": "q3",
-              "type": "single_choice",
-              "prompt": "Transition juste :",
               "options": [
                 "Accompagne ménages/workers affectés par instruments",
                 "Ignore justice",
                 "Supprime taxe",
                 "Chômage voulu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acceptabilité et équité transition."
+              "question": "Transition juste :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "État stratège + instruments marché.",
               "id": "q4",
-              "type": "single_choice",
-              "prompt": "Planification énergétique nationale :",
               "options": [
                 "Oriente mix long terme complémentaire prix",
                 "Remplace marché total",
                 "Sans objectif",
                 "Interdit renouvelable"
               ],
-              "correctAnswers": [0],
-              "explanation": "État stratège + instruments marché."
+              "question": "Planification énergétique nationale :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cohérence signal carbone.",
               "id": "q5",
-              "type": "single_choice",
-              "prompt": "Effet cumulé taxe carbone + ETS + normes :",
               "options": [
                 "Nécessite coordination pour éviter surcoût",
                 "Toujours incohérent",
                 "Sans France",
                 "Fin climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cohérence signal carbone."
+              "question": "Effet cumulé taxe carbone + ETS + normes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règle prix vs quantité.",
               "id": "q6",
-              "type": "single_choice",
-              "prompt": "Instrument choisi si coûts incertains (Weitzman) :",
               "options": [
                 "Taxe si dommages steep",
                 "Permis si dommages plats",
                 "Toujours subvention",
                 "Sans théorie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règle prix vs quantité."
+              "question": "Instrument choisi si coûts incertains (Weitzman) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politique industrielle verte.",
               "id": "q7",
-              "type": "single_choice",
-              "prompt": "Décarbonation industrie lourde :",
               "options": [
                 "Mix subventions, normes, hydrogène, MACF",
                 "Taxe seule suffit toujours",
                 "Sans innovation",
                 "Interdit UE"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique industrielle verte."
+              "question": "Décarbonation industrie lourde :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Subsidiarité et échelles.",
               "id": "q8",
-              "type": "single_choice",
-              "prompt": "Local vs global instruments :",
               "options": [
                 "ZFE local, ETS/Paris global",
                 "Tout local",
                 "Tout sans État",
                 "Chômage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Subsidiarité et échelles."
+              "question": "Local vs global instruments :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gouvernance adaptive.",
               "id": "q9",
-              "type": "single_choice",
-              "prompt": "Évaluation continue mix (France Stratégie, CGDD) :",
               "options": [
                 "Ajuste instruments selon résultats",
                 "Interdit mesure",
                 "Fin débat",
                 "Sans data"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gouvernance adaptive."
+              "question": "Évaluation continue mix (France Stratégie, CGDD) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Terminale SES : de la défaillance à la politique environnementale.",
               "id": "q10",
-              "type": "single_choice",
-              "prompt": "Synthèse chapitre instruments :",
               "options": [
                 "Action publique corrige externalités via boîte à outils variée",
                 "Marché seul suffit",
                 "Instruments sans coût",
                 "Externalités pécuniaires seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terminale SES : de la défaillance à la politique environnementale."
+              "question": "Synthèse chapitre instruments :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mix instrumentale et synthèse"
         }
-      ]
+      ],
+      "title": "Instruments"
     }
-  ]
+  ],
+  "year": "terminale"
 }

@@ -61,7 +61,7 @@ function icon(status: McpServer["status"]) {
     case "connected":
       return "✓"
     case "needs_auth":
-      return "⚠"
+      return "!"
     case "failed":
       return "✗"
     default:

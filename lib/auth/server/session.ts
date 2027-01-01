@@ -1,7 +1,6 @@
 import "server-only";
 
 import { SignJWT } from "jose";
-import { classifyClientIp } from "@/auth-login-security";
 import { requireMaiJwtSecret } from "@/lib/auth/jwt-secret";
 import { assertTimingEqualizerCost } from "@/lib/auth/password-hashing";
 import {
@@ -9,8 +8,6 @@ import {
   MAI_SESSION_ISSUER,
   MAI_SESSION_TOKEN_TYPE,
 } from "@/lib/auth/session-claims";
-import { hashSessionToken } from "@/lib/auth/session-revocation";
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 
 function getJwtSecret(): Uint8Array {
   return requireMaiJwtSecret();
@@ -77,150 +74,6 @@ export async function signUserToken(
     .setIssuedAt()
     .setExpirationTime(SESSION_TOKEN_LIFETIME)
     .sign(getJwtSecret());
-}
-
-/** Lit le `jti` d'un jeton qu'on vient d'émettre (aucune vérification : c'est
- *  notre propre signature, et seules les valeurs internes sont lues). */
-function readTokenJti(token: string): string | null {
-  try {
-    const encoded = token.split(".")[1];
-    if (!encoded) return null;
-    const parsed = JSON.parse(
-      Buffer.from(encoded, "base64url").toString("utf8")
-    ) as { jti?: unknown };
-    return typeof parsed.jti === "string" && parsed.jti ? parsed.jti : null;
-  } catch {
-    return null;
-  }
-}
-
-export function parseUserAgent(ua: string) {
-  const uaLower = (ua || "").toLowerCase();
-  let os = "linux";
-  let osVersion = "Linux";
-
-  if (uaLower.includes("iphone")) {
-    os = "apple";
-    osVersion = "iPhone (iOS)";
-  } else if (uaLower.includes("ipad")) {
-    os = "apple";
-    osVersion = "iPad (iPadOS)";
-  } else if (uaLower.includes("mac os") || uaLower.includes("macintosh")) {
-    os = "apple";
-    osVersion = "macOS";
-  } else if (
-    uaLower.includes("windows nt 10.0") ||
-    uaLower.includes("windows 11") ||
-    uaLower.includes("windows 10")
-  ) {
-    os = "microsoft";
-    osVersion = "Windows 10/11";
-  } else if (uaLower.includes("win")) {
-    os = "microsoft";
-    osVersion = "Windows";
-  } else if (uaLower.includes("android")) {
-    os = "google";
-    osVersion = "Android";
-  } else if (uaLower.includes("ubuntu")) {
-    os = "linux";
-    osVersion = "Ubuntu Linux";
-  } else if (uaLower.includes("debian")) {
-    os = "linux";
-    osVersion = "Debian Linux";
-  } else if (uaLower.includes("fedora")) {
-    os = "linux";
-    osVersion = "Fedora Linux";
-  }
-
-  let model = "Navigateur Web";
-  let version = "";
-
-  if (uaLower.includes("mai-cli") || uaLower.includes("mai cli")) {
-    model = "mAI CLI";
-    version = "Terminal";
-  } else if (uaLower.includes("firefox")) {
-    model = "Firefox";
-    const m = ua.match(/Firefox\/(\d+(\.\d+)?)/);
-    if (m) version = m[1];
-  } else if (uaLower.includes("chrome") && !uaLower.includes("edg")) {
-    model = "Chrome";
-    const m = ua.match(/Chrome\/(\d+(\.\d+)?)/);
-    if (m) version = m[1];
-  } else if (uaLower.includes("edg")) {
-    model = "Edge";
-    const m = ua.match(/Edg\/(\d+(\.\d+)?)/);
-    if (m) version = m[1];
-  } else if (uaLower.includes("safari") && !uaLower.includes("chrome")) {
-    model = "Safari";
-    const m = ua.match(/Version\/(\d+(\.\d+)?)/);
-    if (m) version = m[1];
-  }
-
-  return {
-    device_model: model,
-    device_name: `${osVersion} · ${model}`,
-    device_version: version,
-    os,
-  };
-}
-
-/**
- * Enregistre un appareil connecté SANS jamais persister le JWT.
- *
- * La table `connected_devices` contenait le jeton complet en clair : une fuite
- * de base (ou une lecture support) suffisait à rejouer n'importe quelle session.
- * Seules l'empreinte SHA-256 et le `jti` sont stockés — le premier pour
- * reconnaître l'appareil courant, le second pour révoquer une session précise
- * (`DELETE /v1/devices/:id`). Une clé API n'est jamais un appareil : c'est un
- * identifiant de programme, pas une session navigateur.
- */
-export async function recordConnectedDevice(params: {
-  ip: string;
-  token: string;
-  userAgent: string;
-  userId: string;
-}): Promise<void> {
-  if (!params.token) return;
-  // Une clé API (`mai-…`) ne doit jamais entrer dans `connected_devices` : le
-  // handler `GET /v1/devices` le faisait, exposant la clé en clair.
-  if (/^(mai|mproject)_?/i.test(params.token) && !params.token.includes(".")) {
-    return;
-  }
-  try {
-    await dbReady();
-    const sql = getRawClient();
-    if (!sql) return;
-
-    const tokenHash = `sha256:${hashSessionToken(params.token)}`;
-    const jti = readTokenJti(params.token);
-    // Une IP privée ou illisible ne doit pas être présentée comme une adresse
-    // publique : `classifyClientIp` renvoie `Local` ou `Inconnue`.
-    const connectionIp = classifyClientIp(params.ip).ip;
-
-    const existing = await sql`
-      SELECT id FROM connected_devices
-      WHERE token = ${tokenHash} OR token_hash = ${tokenHash}
-      LIMIT 1
-    `.catch(() => []);
-
-    if (existing.length === 0) {
-      const { os, device_model, device_version, device_name } = parseUserAgent(
-        params.userAgent || ""
-      );
-      await sql`
-        INSERT INTO connected_devices (user_id, token, token_hash, token_jti, os, device_model, device_version, ip_address, device_name, last_active)
-        VALUES (${params.userId}::text, ${tokenHash}, ${tokenHash}, ${jti}, ${os}, ${device_model}, ${device_version}, ${connectionIp}, ${device_name}, NOW())
-      `.catch(() => {});
-    } else {
-      await sql`
-        UPDATE connected_devices
-        SET last_active = NOW(), token_jti = COALESCE(${jti}, token_jti)
-        WHERE token_hash = ${tokenHash} OR token = ${tokenHash}
-      `.catch(() => {});
-    }
-  } catch (err) {
-    console.warn("[server-auth] Erreur enregistrement connected_device:", err);
-  }
 }
 
 export async function trySignRefreshedToken(params: {

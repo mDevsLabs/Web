@@ -1,4 +1,5 @@
 import { csvCell } from "@/lib/export/formatters";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import {
   DOCUMENT_MAX_BYTES,
   safeFetchBuffer,
@@ -184,6 +185,12 @@ export async function extractDocument(params: {
     }
 
     if (contentType.includes("pdf") || urlLower.endsWith(".pdf")) {
+      if (isCloudflareRuntime()) {
+        return {
+          error:
+            "L'extraction PDF n'est pas disponible sur cet environnement Cloudflare Workers.",
+        };
+      }
       const { PDFParse } = await import("pdf-parse");
       const parser = new PDFParse({ data: new Uint8Array(buffer) });
       try {

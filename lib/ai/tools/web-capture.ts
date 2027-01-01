@@ -85,7 +85,15 @@ export const webCapture = tool({
       // rediriger vers 169.254.169.254) et corps plafonné pendant la lecture —
       // `(await response.text()).slice(...)` allouait tout avant troncature.
       const fetched = await safeFetchText(finalUrl, {
-        allowedContentTypes: ["html", "xml", "text/", "json"],
+        allowedContentTypes: [
+          "text/",
+          "application/xhtml+xml",
+          "application/xml",
+          "application/json",
+          "application/ld+json",
+          "application/rss+xml",
+          "application/atom+xml",
+        ],
         headers: {
           Accept: "text/html,application/xhtml+xml",
           "User-Agent":

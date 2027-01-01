@@ -12,7 +12,6 @@ import { Bus } from "@mdevs/mai-core/bus"
 import { EventLogger } from "@mdevs/mai-core/event-logger"
 import { FileSystemSearch } from "@mdevs/mai-core/filesystem/search"
 import { Credential } from "@mdevs/mai-core/credential"
-import { EnvSecret } from "@mdevs/mai-core/env-secret"
 import { Config } from "@mdevs/mai-core/config"
 import { PermissionSaved } from "@mdevs/mai-core/permission/saved"
 import { BrowserTunnelGateway } from "@mdevs/mai-core/experimental/browser-tunnel"
@@ -24,6 +23,7 @@ import { VideoGeneration } from "@mdevs/mai-core/video-generation"
 import { Worktree } from "@mdevs/mai-core/worktree"
 import { Session } from "@mdevs/mai-core/session"
 import { Instance } from "@mdevs/mai-core/instance/service"
+import { SessionAsset } from "@mdevs/mai-core/session/asset"
 import { SessionTransfer } from "@mdevs/mai-core/session/transfer"
 import { InstructionEntry } from "@mdevs/mai-core/session/instruction-entry"
 import { ShellSelect } from "@mdevs/mai-core/shell/select"
@@ -53,7 +53,7 @@ import { Environments } from "@mdevs/mai-core/environments"
 import { WorkspaceConnector } from "@mdevs/mai-core/environment/workspace-connector"
 import { Watcher } from "@mdevs/mai-core/filesystem/watcher"
 import { FileWatch } from "@mdevs/mai-core/filesystem/file-watch"
-import { HttpEffect, HttpRouter, UrlParams } from "effect/http"
+import { HttpEffect, HttpRouter, HttpServerRequest, HttpServerResponse, UrlParams } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
 import { Context, Effect, Layer, Option } from "effect"
 import { Base64 } from "effect/encoding"
@@ -63,7 +63,7 @@ import { SpaceStore } from "./space-store"
 import { CorsConfig } from "./cors"
 import { handlers } from "./handlers"
 import { MachinesFlag } from "./handlers/machine"
-import { authorizationLayer } from "./middleware/authorization"
+import { authorizationLayer, authorizedRequest, unauthorizedResponse } from "./middleware/authorization"
 import { schemaErrorLayer } from "./middleware/schema-error"
 import { defectResponseLayer } from "./middleware/defect-response"
 import { ServerPairing } from "./pairing"
@@ -73,6 +73,7 @@ import { formLocationLayer } from "./middleware/form-location"
 import { sessionLocationLayer } from "./middleware/session-location"
 import { ServerInfo } from "./server-info"
 import { MaiAuthRoutes } from "./mai-auth-routes"
+import { RemoteRoutes } from "./remote-routes"
 import { REDACTED_URL_PARAMS } from "./request-tracing"
 import type { EmbeddedRoutesOptions, ServerOptions } from "./options"
 
@@ -101,6 +102,7 @@ const applicationServiceNodes = [
   Session.node,
   Instance.node,
   SessionTransfer.node,
+  SessionAsset.node,
   InstructionEntry.node,
   SdkPlugins.node,
   PluginUpdate.node,
@@ -108,7 +110,6 @@ const applicationServiceNodes = [
   PtyTicket.node,
   BrowserTunnelGateway.node,
   Credential.node,
-  EnvSecret.node,
   WellKnown.node,
   ServerPairing.node,
   SpaceStore.node,
@@ -141,14 +142,20 @@ export function createRoutes(
   serviceURLs: () => ReadonlyArray<string> = () => [],
   overrides: LayerNode.Replacements = [],
 ) {
-  return makeRoutes(options.password ? Option.some(options.password) : Option.none(), options, serviceURLs, overrides)
+  const password = options.password?.trim()
+  if (!password && options.unauthenticated !== true) {
+    throw new Error(
+      "Mot de passe serveur obligatoire (SEC-17). Définissez `password` ou optez explicitement pour `unauthenticated: true`.",
+    )
+  }
+  return makeRoutes(password ? Option.some(password) : Option.none(), options, serviceURLs, overrides)
 }
 
 type InstanceNode = LayerNode.Provider<Instance.Service, never, typeof Node.tags.values.global>
 
 /**
- * The routes without a listener: no Basic auth, so the embedder owns access control. A per-Session `Instance`
- * provider goes in `overrides` as `Instance.node.replace(...)`.
+ * The routes without a listener. SEC-17 : fail-closed par défaut — exige un mot de passe
+ * ou un opt-in explicite `unauthenticated: true` si l'embedder gère l'authentification en amont.
  */
 export function createEmbeddedRoutes(
   options: EmbeddedRoutesOptions = {},
@@ -156,8 +163,14 @@ export function createEmbeddedRoutes(
   /** @deprecated Pass `Instance.node.replace(instances)` first in `overrides`. Removed in the next minor. */
   instances?: InstanceNode,
 ) {
+  const password = options.password?.trim()
+  if (!password && options.unauthenticated !== true) {
+    throw new Error(
+      "Authentification requise pour les routes embedded (SEC-17). Passez `password` ou `unauthenticated: true` explicitement.",
+    )
+  }
   return makeRoutes(
-    Option.none(),
+    password ? Option.some(password) : Option.none(),
     options,
     () => [],
     instances ? [Instance.node.replace(instances), ...overrides] : overrides,
@@ -187,7 +200,16 @@ function makeRoutes(
               if (!handle) return Effect.fail(new Error("The MaiCode API is not ready yet."))
               if (Option.isSome(credential)) request.headers.set("authorization", credential.value)
               return Effect.tryPromise({
-                try: () => handle(request),
+                try: (signal) => {
+                  const combined = AbortSignal.any([request.signal, signal])
+                  if (combined.aborted)
+                    return Promise.reject(
+                      combined.reason instanceof Error
+                        ? combined.reason
+                        : new DOMException("Opération annulée.", "AbortError"),
+                    )
+                  return handle(new Request(request, { signal: combined }))
+                },
                 catch: (error) => (error instanceof Error ? error : new Error(String(error))),
               })
             }),
@@ -256,6 +278,23 @@ function makeRoutes(
         ),
         ServerInfo.layer(serviceURLs, Context.get(context, Global.Service).tmp, options.app),
       )
+      // SEC-62 : /openapi.json protégé par la même authentification que le reste de l'API.
+      const openApiAuthLayer = HttpRouter.middleware(
+        Effect.gen(function* () {
+          const config = yield* ServerAuth.Config
+          return (effect) =>
+            Effect.gen(function* () {
+              const request = yield* HttpServerRequest.HttpServerRequest
+              if (new URL(request.url, "http://localhost").pathname === "/openapi.json") {
+                if (ServerAuth.required(config) && !(yield* authorizedRequest(request, config))) {
+                  return unauthorizedResponse(request)
+                }
+              }
+              return yield* effect
+            })
+        }),
+        { global: true },
+      )
       const api = HttpApiBuilder.layer(Api, { openapiPath: "/openapi.json" }).pipe(
         Layer.provide(handlers.pipe(Layer.provide(services), Layer.provide(Layer.succeed(CorsConfig, options)))),
         Layer.provide(formLocationLayer),
@@ -264,10 +303,13 @@ function makeRoutes(
         Layer.provide(authorizationLayer),
         Layer.provide(schemaErrorLayer),
         Layer.provide(auth),
+        Layer.provide(internalAllowlist.layer),
         HttpRouter.provideRequest(requestServices),
         Layer.merge(defectResponseLayer),
         Layer.merge(RemoteAccess.layer.pipe(Layer.provide(auth))),
+        Layer.merge(openApiAuthLayer.pipe(Layer.provide(auth))),
         Layer.merge(MaiAuthRoutes.layer.pipe(Layer.provide(auth))),
+        Layer.merge(RemoteRoutes.layer.pipe(Layer.provide(services))),
         Layer.provideMerge(services),
         // MCP server names are path parameters, and clients name servers longer than find-my-way's default 100 characters.
         Layer.provideMerge(
@@ -279,11 +321,41 @@ function makeRoutes(
           Effect.sync(() => {
             internal = Context.get(context, HttpRouter.HttpRouter)
               .asHttpEffect()
-              .pipe(HttpEffect.toWebHandlerWith(context))
+              .pipe(HttpEffect.toWebHandlerWith(Context.add(context, InternalRequest, true)))
           }),
         ),
       )
       return Layer.merge(api, V1Migration.layer.pipe(Layer.provide(services)))
     }),
   )
+}
+
+const InternalRequest = Context.Reference<boolean>("@mdevs/mai-server/InternalRequest", {
+  defaultValue: () => false,
+})
+
+// Garde autoritaire pour les requêtes Code Mode `mai-code://`, vérifiée sur la route résolue par HttpRouter
+// afin que la normalisation du routeur (casse, slashes doublés/finaux, `;`, encodage, HEAD -> GET) ne puisse la contourner.
+const internalAllowlist = HttpRouter.middleware((effect) =>
+  Effect.gen(function* () {
+    if (!(yield* InternalRequest)) return yield* effect
+    const request = yield* HttpServerRequest.HttpServerRequest
+    const route = yield* HttpRouter.RouteContext
+    if (
+      CodeModeApi.allowsRoute(request.method, route.route.path) &&
+      canonicalStaticSegments(request.url, route.route.path)
+    )
+      return yield* effect
+    return HttpServerResponse.jsonUnsafe(
+      { _tag: "ForbiddenError", message: CodeModeApi.disallowed(request.method, route.route.path) },
+      { status: 403 },
+    )
+  }),
+)
+
+function canonicalStaticSegments(url: string, routePath: string) {
+  const actual = url.split("?", 1)[0]!.split("/")
+  const expected = routePath.split("/")
+  if (actual.length !== expected.length) return false
+  return expected.every((segment, i) => segment.startsWith(":") || actual[i] === segment)
 }

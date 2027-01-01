@@ -12,7 +12,7 @@ import { copyImageToClipboard, downloadImage } from "@/lib/utils";
 export const imageArtifact = new Artifact({
   actions: [
     {
-      description: "View Previous version",
+      description: "Voir la version précédente",
       icon: <UndoIcon size={18} />,
       isDisabled: ({ currentVersionIndex }) => {
         if (currentVersionIndex === 0) {
@@ -26,7 +26,7 @@ export const imageArtifact = new Artifact({
       },
     },
     {
-      description: "View Next version",
+      description: "Voir la version suivante",
       icon: <RedoIcon size={18} />,
       isDisabled: ({ isCurrentVersion }) => {
         if (isCurrentVersion) {
@@ -40,7 +40,7 @@ export const imageArtifact = new Artifact({
       },
     },
     {
-      description: "Download image",
+      description: "Télécharger l'image",
       icon: <DownloadIcon size={18} />,
       onClick: ({ content }) => {
         downloadImage(content, "mai-image.png");
@@ -48,7 +48,7 @@ export const imageArtifact = new Artifact({
       },
     },
     {
-      description: "Copy image to clipboard",
+      description: "Copier l'image dans le presse-papiers",
       icon: <CopyIcon size={18} />,
       onClick: async ({ content }) => {
         const success = await copyImageToClipboard(content);
@@ -61,7 +61,7 @@ export const imageArtifact = new Artifact({
     },
   ],
   content: ImageEditor,
-  description: "Useful for image generation",
+  description: "Utile pour la génération d'images",
   kind: "image",
   onStreamPart: ({ streamPart, setArtifact }) => {
     if (streamPart.type === "data-imageDelta") {

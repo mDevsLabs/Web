@@ -1,14 +1,11 @@
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-dms.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce module est désormais entièrement vérifié par TypeScript.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — DMs & NOTIFICATIONS (vibe-dms.ts)
  * Point d'entrée : orchestration des routes + réexports du socle partagé.
- * Le module est scindé (limite de taille Val Town) en :
+ * Le module est scindé par responsabilité métier en :
  *  - vibe-dms-core.ts              socle partagé (tables, compte mAI, helpers)
  *  - vibe-dms-conversations.ts     recherche, conversations, messages, envoi
  *  - vibe-dms-message-actions.ts   épinglage, recherche, non-lu, réactions, mAI
@@ -20,6 +17,7 @@
 import type { Hono } from "hono";
 import type { RegisterMultiFn } from "./vibe-common";
 import { registerDMDirectRoutes } from "./vibe-dms-conversations";
+import { canRunLazySchemaEnsure } from "./schema-ensure";
 import { ensureDMTables, ensureMAIAccount } from "./vibe-dms-core";
 import { registerDMGroupRoutes } from "./vibe-dms-groups";
 import { registerDMMessageActionRoutes } from "./vibe-dms-message-actions";
@@ -38,8 +36,10 @@ export function registerVibeDMsRoutes(
   app: Hono,
   registerMulti: RegisterMultiFn
 ) {
-  ensureDMTables();
-  ensureMAIAccount();
+  if (canRunLazySchemaEnsure()) {
+    ensureDMTables();
+    ensureMAIAccount();
+  }
   registerDMDirectRoutes(app, registerMulti);
   registerDMMessageActionRoutes(app, registerMulti);
   registerDMModerationRoutes(app, registerMulti);

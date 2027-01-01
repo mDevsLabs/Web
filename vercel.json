@@ -1,8 +1,32 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "fluid": true,
   "framework": "nextjs",
-  "regions": ["fra1"],
+  "functions": {
+    "app/(chat)/api/agent/route.ts": {
+      "supportsCancellation": true
+    },
+    "app/(chat)/api/chat/route.ts": {
+      "supportsCancellation": true
+    },
+    "app/(chat)/api/deep-research/[id]/stream/route.ts": {
+      "supportsCancellation": true
+    },
+    "app/(chat)/api/mai-search/summary/route.ts": {
+      "supportsCancellation": true
+    },
+    "app/(chat)/api/site/assistant/route.ts": {
+      "supportsCancellation": true
+    },
+    "app/(chat)/api/vibe/[...path]/route.ts": {
+      "supportsCancellation": true
+    },
+    "app/api/code/remote/runs/[id]/stream/route.ts": {
+      "supportsCancellation": true
+    }
+  },
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "regions": ["fra1"]
 }

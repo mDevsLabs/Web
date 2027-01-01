@@ -58,10 +58,26 @@ export function issueSession(config: Info, now = Date.now()) {
   return `${stamp}.${sign(password, stamp)}`
 }
 
-export function verifySession(token: string, config: Info) {
+// Sessions révoquées individuellement en mémoire (SEC-49).
+const revokedSessionTokens = new Set<string>()
+
+export function revokeSession(token: string) {
+  const hash = createHash("sha256").update(token).digest("hex")
+  revokedSessionTokens.add(hash)
+}
+
+export function isSessionRevoked(token: string) {
+  const hash = createHash("sha256").update(token).digest("hex")
+  return revokedSessionTokens.has(hash)
+}
+
+export function verifySession(token: string, config: Info, now = Date.now()) {
   const password = passwordOf(config)
   if (password === undefined) return false
-  return verifySignature(token, (timestamp) => sign(password, timestamp)) !== undefined
+  if (isSessionRevoked(token)) return false
+  const expires = verifySignature(token, (timestamp) => sign(password, timestamp))
+  // SEC-49 : vérifier effectivement l'expiration portée par le jeton appairé.
+  return expires !== undefined && expires * 1000 > now
 }
 
 // File tickets stand in for credentials on media URLs, which cannot carry a header. Each is signed with its own key
@@ -93,12 +109,6 @@ function verifySignature(token: string, mac: (timestamp: string) => string) {
   const actual = Buffer.from(parts[1])
   if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return undefined
   return timestamp
-}
-
-// Browsers share cookies across ports on the same host, so the name carries the port to keep local servers apart.
-export function sessionCookieName(host: string | undefined) {
-  const port = URL.parse(`http://${host ?? ""}`)?.port
-  return port ? `mai_session_${port}` : "mai_session"
 }
 
 const SESSION_KEY = "mai-session-v1"

@@ -1,0 +1,55 @@
+{
+  "author": "mAI",
+  "category": "mobilite",
+  "description": "Transports publics et géocodage ouverts sans clé API : exploration des jeux de données transport.data.gouv.fr et géocodage mondial OpenStreetMap / Nominatim.",
+  "icon": {
+    "name": "Map",
+    "type": "lucide"
+  },
+  "id": "mobilite-cartes",
+  "name": "Mobilité & Cartes ouvertes",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "mobilité",
+    "transport",
+    "france",
+    "openstreetmap",
+    "nominatim",
+    "géocodage",
+    "cartes",
+    "adresses",
+    "public"
+  ],
+  "tools": [
+    {
+      "id": "searchMobilityDatasets",
+      "label": "Trouver des données mobilité",
+      "description": "Recherche des jeux de données publics par lieu, mode et disponibilité du temps réel.",
+      "systemHint": "searchMobilityDatasets (recherche les jeux de données publics français pour les transports en commun, vélos et trottinettes partagés, covoiturage, aménagements cyclables, recharge électrique, stationnement et trafic ; précise la zone et les formats disponibles)"
+    },
+    {
+      "id": "getMobilityDatasetDetails",
+      "label": "Détails d’un jeu mobilité",
+      "description": "Affiche les ressources, formats et dates de mise à jour d’un jeu de données du PAN.",
+      "systemHint": "getMobilityDatasetDetails (affiche les ressources, formats, dernières mises à jour et liens officiels d’un jeu de données identifié par son slug transport.data.gouv.fr)"
+    },
+    {
+      "id": "geocodeOsmPlace",
+      "label": "Géocoder un lieu",
+      "description": "Trouve les coordonnées GPS et l'adresse d'un lieu via Nominatim.",
+      "systemHint": "geocodeOsmPlace (convertit un nom de lieu ou une adresse en coordonnées latitude/longitude OpenStreetMap)"
+    },
+    {
+      "id": "reverseGeocodeOsm",
+      "label": "Géocodage inversé",
+      "description": "Identifie l'adresse et la ville correspondant à des coordonnées GPS.",
+      "systemHint": "reverseGeocodeOsm (trouve l'adresse complète à partir de latitude et longitude)"
+    }
+  ],
+  "version": "1.0.0"
+}

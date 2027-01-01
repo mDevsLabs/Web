@@ -6,6 +6,9 @@
  */
 
 import { SlidersIcon as Sliders } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Input } from "@mdevs/ui/primitives/input";
+import { Switch } from "@mdevs/ui/primitives/switch";
 import type React from "react";
 
 export interface FeedSettingsSectionProps {
@@ -42,7 +45,7 @@ export const FeedSettingsSection: React.FC<FeedSettingsSectionProps> = ({
             { id: "stream", label: "Abonnements" },
             { id: "trending", label: "Tendances" },
           ].map((mode) => (
-            <button
+            <Button
               className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${
                 feedDefaultMode === mode.id
                   ? "bg-white text-black border-white"
@@ -50,36 +53,31 @@ export const FeedSettingsSection: React.FC<FeedSettingsSectionProps> = ({
               }`}
               key={mode.id}
               onClick={() => setFeedDefaultMode(mode.id as any)}
-              type="button"
+              size="sm"
+              variant={feedDefaultMode === mode.id ? "solid" : "outline"}
             >
               {mode.label}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-zinc-900">
-        <div>
-          <span className="font-semibold text-white">
-            Masquer les repartages (reposts)
-          </span>
-          <p className="text-zinc-500 text-[11px]">
-            N'affiche que les publications originales dans votre flux
-          </p>
-        </div>
-        <input
+      <div className="space-y-1 pt-2 border-t border-zinc-900">
+        <Switch
           checked={hideReposts}
-          className="w-4 h-4 accent-white cursor-pointer"
-          onChange={(e) => setHideReposts(e.target.checked)}
-          type="checkbox"
+          label="Masquer les repartages (reposts)"
+          onCheckedChange={setHideReposts}
         />
+        <p className="text-zinc-500 text-[11px] pl-11">
+          N&apos;affiche que les publications originales dans votre flux
+        </p>
       </div>
 
       <div className="space-y-1.5 pt-2 border-t border-zinc-900">
         <label className="text-zinc-400 font-mono uppercase text-[11px]">
           Mots-clés &amp; #Hashtags masqués
         </label>
-        <input
+        <Input
           className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
           onChange={(e) => setBlockedKeywords(e.target.value)}
           placeholder="spoilers, politique, crypto (séparés par des virgules)"

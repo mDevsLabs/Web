@@ -1,0 +1,2439 @@
+{
+  "flashcards": [
+    {
+      "answer": "Un angle droit mesure 90° ; un angle aigu mesure moins de 90° et un angle obtus mesure entre 90° et 180°.",
+      "hint": "La mesure de référence est l'angle droit, obtenu avec une équerre.",
+      "id": "4e-mathematiques-06-fc-1",
+      "question": "Quelles mesures définissent les angles droit, aigu et obtus ?"
+    },
+    {
+      "answer": "Le périmètre est la longueur du tour de la figure ; l'aire est la mesure de la surface intérieure.",
+      "hint": "Périmètre en unités de longueur, aire en unités carrées.",
+      "id": "4e-mathematiques-06-fc-2",
+      "question": "Quelle différence entre périmètre et aire ?"
+    },
+    {
+      "answer": "On multiplie ou on divise par 100 à chaque rang entre unités d'aire voisines, par exemple de m² à dm² ou de dm² à cm².",
+      "hint": "Chaque côté est multiplié par 10, donc l'aire par 10 × 10.",
+      "id": "4e-mathematiques-06-fc-3",
+      "question": "De quel facteur convertit-on deux unités d'aire voisines ?"
+    },
+    {
+      "answer": "Le volume d'un pavé droit est le produit de ses trois dimensions : longueur × largeur × hauteur.",
+      "hint": "Comme le litre vaut 1 dm³, ce produit donne aussi une capacité.",
+      "id": "4e-mathematiques-06-fc-4",
+      "question": "Quelle formule donne le volume d'un pavé droit ?"
+    }
+  ],
+  "id": "4e-mathematiques-06",
+  "order": 6,
+  "subject": "mathematiques",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre périmètre et aire, ou utiliser le diamètre comme rayon dans l'aire du disque."
+    ],
+    "keyPoints": [
+      "Un angle droit mesure 90° ; la somme des angles d'un triangle vaut 180° et celle d'un quadrilatère vaut 360°.",
+      "Le parallélogramme a ses côtés opposés parallèles et égaux ; le rectangle et le carré ont des diagonales qui se coupent en leur milieu.",
+      "Un rectangle non carré a deux axes de symétrie, un carré en a quatre, un triangle équilatéral en a trois et un cercle en a une infinité.",
+      "Les aires usuelles sont longueur × largeur, (base × hauteur) ÷ 2 pour le triangle, π × rayon² pour le disque, avec des unités carrées.",
+      "Le volume d'un pavé droit, d'un prisme ou d'un cylindre vaut aire de la base multipliée par la hauteur ; les volumes voisins se convertissent par 1 000."
+    ],
+    "summary": "Synthèse de Mathématiques (4e) sur « Géométrie et mesures » : Figures et Périmètres, aires et volumes.",
+    "title": "Géométrie et mesures"
+  },
+  "title": "Géométrie et mesures",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Par définition, un angle aigu a une mesure comprise entre 0° et 90°, sans atteindre ces deux bornes.",
+              "id": "q1",
+              "options": [
+                "Sa mesure est strictement inférieure à 90°.",
+                "Sa mesure est strictement supérieure à 0°.",
+                "Sa mesure vaut exactement 90°.",
+                "Sa mesure est supérieure à 180°."
+              ],
+              "question": "Dans la figure d'un angle aigu, quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un angle droit mesure exactement 90°. L'angle plat mesure 180°, donc deux fois plus.",
+              "id": "q2",
+              "options": ["90°", "135 degrés", "180 degrés", "270 degrés"],
+              "question": "Quelle est la mesure d'un angle droit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les angles se classent selon leur mesure : aigu en dessous de 90°, droit à 90°, obtus entre 90° et 180°, plat à 180°.",
+              "id": "q3",
+              "options": [
+                "Il mesure exactement 90°.",
+                "Entre 90° et 180°.",
+                "Il mesure moins de 90°.",
+                "Il mesure 360°."
+              ],
+              "question": "Comment reconnaît-on un angle obtus sur une figure, sans rapporteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un angle plat mesure 180° : ses deux côtés forment une droite.",
+              "id": "q4",
+              "options": [
+                "Un angle aigu",
+                "Un angle rentrant",
+                "Un angle plat",
+                "Un angle nul"
+              ],
+              "question": "Quel nom donne-t-on à un angle dont la mesure vaut 180° ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les deux côtés d'un angle sont deux demi-droites ayant la même origine : c'est le sommet de l'angle.",
+              "id": "q5",
+              "options": [
+                "Le point situé au milieu du premier côté de l'angle",
+                "L'extrémité libre du deuxième côté de l'angle",
+                "Le point où la bissectrice coupe le troisième côté",
+                "Leur origine commune"
+              ],
+              "question": "Qu'est-ce que le sommet d'un angle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La bissectrice partage l'angle en deux angles adjacents et égaux : chacun vaut la moitié de l'angle initial.",
+              "id": "q6",
+              "options": [
+                "Partage en deux angles égaux",
+                "C'est un côté de l'angle.",
+                "C'est la droite qui mesure l'angle.",
+                "C'est un angle de 90°."
+              ],
+              "question": "Que signifie exactement « la bissectrice d'un angle » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'équerre permet de contrôler et de tracer des angles droits, notamment sur les côtés d'un rectangle.",
+              "id": "q7",
+              "options": [
+                "Une règle graduée",
+                "Une équerre",
+                "Un compas",
+                "Un rapporteur seul"
+              ],
+              "question": "Avec quel instrument vérifie-t-on qu'un angle est droit dans un exercice de construction ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "35 + 55 = 90 : les deux angles adjacents forment ensemble un angle droit.",
+              "id": "q8",
+              "options": ["100°", "125°", "90°", "180°"],
+              "question": "Deux angles adjacents mesurent 35° et 55°. Quelle est la mesure de l'angle qu'ils forment ensemble ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Côté commun et positions de part et d'autre définissent deux angles adjacents.",
+              "id": "q9",
+              "options": [
+                "Deux angles opposés par le sommet",
+                "Deux angles complémentaires égaux",
+                "Deux angles supplémentaires identiques",
+                "Deux angles adjacents"
+              ],
+              "question": "Comment appelle-t-on deux angles qui ont le même sommet, un côté commun et qui sont situés de part et d'autre de ce côté commun ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "72 ÷ 2 = 36 : chaque angle créé par la bissectrice mesure la moitié de l'angle de départ.",
+              "id": "q10",
+              "options": ["36°", "72°", "144°", "18°"],
+              "question": "Un angle mesure 72°. Que vaut chacun des deux angles formés par sa bissectrice ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Angles : vocabulaire et mesure"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Un triangle rectangle a un angle droit, et l'hypoténuse est le côté situé en face de cet angle droit.",
+              "id": "q1",
+              "options": [
+                "Il possède un angle droit.",
+                "Ses trois côtés sont égaux.",
+                "Son hypoténuse est le côté opposé à l'angle droit.",
+                "Chacun de ses angles mesure 60°."
+              ],
+              "question": "Quelles propriétés définissent un triangle rectangle ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans un triangle équilatéral, les trois angles sont égaux. Comme leur somme vaut 180°, chacun mesure 180 ÷ 3 = 60°.",
+              "id": "q2",
+              "options": [
+                "Parce qu'un côté vaut 60 cm.",
+                "Ils valent 60° chacun.",
+                "Parce qu'il a un angle droit.",
+                "Parce qu'il est isocèle."
+              ],
+              "question": "Pourquoi les trois angles d'un triangle équilatéral mesurent-ils chacun 60° ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "50 + 70 = 120, donc le troisième angle vaut 180 − 120 = 60°.",
+              "id": "q3",
+              "options": ["50°", "70°", "60°", "80°"],
+              "question": "Dans un triangle, deux angles mesurent 50° et 70°. Que mesure le troisième angle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un triangle isocèle a au moins deux côtés égaux : deux côtés, ou les trois dans le cas particulier de l'équilatéral.",
+              "id": "q4",
+              "options": [
+                "Équilatéral et sans aucun côté égal aux autres",
+                "Rectangle et toujours équilatéral à la fois",
+                "Scalène avec trois côtés tous différents",
+                "Isocèle"
+              ],
+              "question": "Comment appelle-t-on un triangle qui a deux côtés de même longueur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les angles à la base sont égaux : (180 − 40) ÷ 2 = 140 ÷ 2 = 70°.",
+              "id": "q5",
+              "options": [
+                "70° chacun",
+                "40° chacun",
+                "100° chacun",
+                "140° chacun"
+              ],
+              "question": "Dans un triangle isocèle ABC avec AB = AC, l'angle au sommet A mesure 40°. Que mesurent les angles à la base B et C ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'hypoténuse fait face à l'angle droit de 90° ; elle est donc plus longue que chacun des côtés de l'angle droit.",
+              "id": "q6",
+              "options": [
+                "C'est un côté de l'angle droit.",
+                "Le côté opposé à l'angle droit.",
+                "C'est le plus petit côté.",
+                "C'est la hauteur du triangle."
+              ],
+              "question": "Qu'est-ce que l'hypoténuse d'un triangle rectangle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un triangle acutangle a trois angles aigus. Un triangle rectangle a un angle droit et un triangle obtusangle a un angle obtus.",
+              "id": "q7",
+              "options": [
+                "Un triangle rectangle",
+                "Un triangle obtusangle",
+                "Un triangle acutangle",
+                "Un triangle plat"
+              ],
+              "question": "Quel triangle a ses trois angles aigus, tous inférieurs à 90° ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un triangle scalène a trois côtés de longueurs différentes : aucun côté n'est égal à un autre.",
+              "id": "q8",
+              "options": [
+                "Équilatéral avec ses trois côtés de même longueur",
+                "Isocèle avec exactement deux côtés égaux",
+                "Rectangle avec un angle droit de 90°",
+                "Scalène"
+              ],
+              "question": "Un triangle n'a aucun côté égal à un autre. Comment le qualifie-t-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Il a un angle droit (90°) et deux angles égaux (45°) : c'est un triangle rectangle isocèle.",
+              "id": "q9",
+              "options": [
+                "Rectangle isocèle",
+                "Équilatéral",
+                "Obtusangle quelconque",
+                "Plat et dégénéré"
+              ],
+              "question": "Un triangle a des angles de 45°, 45° et 90°. Quelle est sa nature la plus précise ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La somme des angles d'un triangle vaut 180°, donc le troisième angle vaut 180 − (38 + 64) = 180 − 102 = 78°.",
+              "id": "q10",
+              "options": [
+                "On multiplie 38° par 64°.",
+                "180° − (38° + 64°).",
+                "On fait 64° − 38°.",
+                "Chaque angle vaut 60°."
+              ],
+              "question": "Les angles d'un triangle mesurent 38°, 64° et un troisième angle inconnu. Comment trouve-t-on ce troisième angle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Triangles : nature et somme des angles"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "La hauteur est perpendiculaire au côté opposé, tandis que la médiane relie un sommet au milieu du côté opposé.",
+              "id": "q1",
+              "options": [
+                "Le diamètre de son cercle circonscrit",
+                "Une hauteur issue d'un sommet du triangle",
+                "Le côté le plus long du triangle",
+                "Une médiane issue d'un sommet du triangle"
+              ],
+              "question": "Quels segments sont bien définis dans tout triangle non dégénéré ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Par définition, une hauteur est perpendiculaire au côté sur lequel elle s'appuie ; ce côté est alors appelé base.",
+              "id": "q2",
+              "options": [
+                "C'est un segment qui partage un côté en deux.",
+                "C'est le plus long côté du triangle.",
+                "Un segment perpendiculaire au côté opposé.",
+                "C'est un angle du triangle."
+              ],
+              "question": "Qu'est-ce qu'une hauteur d'un triangle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La médiane passe par un sommet et par le milieu du côté opposé à ce sommet.",
+              "id": "q3",
+              "options": [
+                "Un segment perpendiculaire à tous les côtés",
+                "Un segment joignant les milieux de deux côtés",
+                "Un segment passant par les trois sommets",
+                "Du sommet au milieu du côté opposé."
+              ],
+              "question": "Qu'est-ce qu'une médiane d'un triangle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "4 + 7 = 11, et 11 est inférieur à 12 : l'inégalité triangulaire n'est pas vérifiée, le triangle est impossible.",
+              "id": "q4",
+              "options": [
+                "Non.",
+                "Oui, toujours.",
+                "Oui, s'il est rectangle.",
+                "Oui, s'il est équilatéral."
+              ],
+              "question": "Peut-on construire un triangle de côtés 4 cm, 7 cm et 12 cm ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "3 + 5 = 8, et 8 > 6 : on peut alors rabattre les côtés et fermer la figure, le triangle existe.",
+              "id": "q5",
+              "options": [
+                "Le plus grand côté dépasse la somme des deux autres",
+                "3 cm + 5 cm > 6 cm.",
+                "Les trois côtés ont la même longueur",
+                "Le plus grand côté vaut le double du plus petit"
+              ],
+              "question": "Quelle condition permet de construire un triangle de côtés 3 cm, 5 cm et 6 cm ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Dans un triangle rectangle, les côtés qui forment l'angle droit sont perpendiculaires entre eux : chacun peut donc être une hauteur.",
+              "id": "q6",
+              "options": [
+                "Le milieu de l'hypoténuse.",
+                "La bissectrice de l'angle droit.",
+                "Les côtés de l'angle droit.",
+                "Un troisième côté extérieur."
+              ],
+              "question": "Dans un triangle rectangle, quelle est la hauteur issue du sommet de l'angle droit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans un triangle isocèle, la hauteur issue du sommet principal est aussi une médiane : elle partage la base en deux parties égales.",
+              "id": "q7",
+              "options": [
+                "Elle est toujours égale à la base",
+                "Elle passe par le milieu d'un autre côté",
+                "Elle est parallèle à la base",
+                "Elle coupe aussi la base en son milieu"
+              ],
+              "question": "Dans un triangle isocèle, que peut-on dire de la hauteur issue du sommet principal ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La médiatrice d'un segment est la perpendiculaire à ce segment en son milieu : c'est son axe de symétrie.",
+              "id": "q8",
+              "options": [
+                "Son axe de symétrie",
+                "Une droite parallèle au segment et à distance fixe",
+                "Le segment reliant les deux extrémités du diamètre",
+                "La droite passant par le sommet d'un triangle"
+              ],
+              "question": "Qu'est-ce que la médiatrice d'un segment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les trois hauteurs d'un triangle sont concourantes en un point appelé orthocentre.",
+              "id": "q9",
+              "options": [
+                "Le barycentre",
+                "L'orthocentre",
+                "Le centre de gravité",
+                "Le sommet principal"
+              ],
+              "question": "Comment s'appelle le point d'intersection des trois hauteurs d'un triangle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La médiatrice est l'axe de symétrie du segment : un point de cet axe reste fixe et ses distances aux deux points symétriques sont égales.",
+              "id": "q10",
+              "options": [
+                "Parce qu'il est sur le segment.",
+                "Parce qu'il forme un angle droit.",
+                "Parce que la symétrie axiale d'axe la médiatrice échange les deux extrémités tout en conservant les distances.",
+                "Parce qu'il est le sommet du triangle."
+              ],
+              "question": "Pourquoi un point situé sur la médiatrice d'un segment est-il à égale distance des extrémités ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Hauteurs, médianes et construction des triangles"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Un rectangle a quatre angles droits et des diagonales égales qui se coupent en leur milieu, sans être nécessairement perpendiculaires.",
+              "id": "q1",
+              "options": [
+                "Ses quatre angles sont droits.",
+                "Ses diagonales sont toujours perpendiculaires.",
+                "Ses quatre côtés sont égaux.",
+                "Ses diagonales ont la même longueur."
+              ],
+              "question": "Quelles propriétés sont toujours vraies pour un rectangle ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le rectangle vérifie la définition du parallélogramme (côtés opposés parallèles) et ajoute la condition des angles droits.",
+              "id": "q2",
+              "options": [
+                "Parce qu'il a trois côtés égaux.",
+                "Parce que ses diagonales sont perpendiculaires.",
+                "Parce qu'il n'a aucun angle droit.",
+                "Parce que ses côtés opposés sont parallèles comme dans tout parallélogramme, avec en plus quatre angles droits."
+              ],
+              "question": "Pourquoi un rectangle est-il un parallélogramme particulier ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dans un parallélogramme, les côtés opposés sont deux à deux parallèles et de même longueur.",
+              "id": "q3",
+              "options": [
+                "Ils sont parallèles et égaux",
+                "Ils sont perpendiculaires et égaux",
+                "Ils sont parallèles et de longueurs différentes",
+                "Ils se coupent tous en un même point"
+              ],
+              "question": "Que peut-on dire des côtés opposés d'un parallélogramme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les diagonales d'un parallélogramme se coupent en leur milieu, qui est le centre de symétrie de la figure.",
+              "id": "q4",
+              "options": [
+                "Elles sont toujours de même longueur et perpendiculaires entre elles",
+                "Elles se coupent en leur milieu commun",
+                "Elles se prolongent jusqu'à se rencontrer en dehors de la figure",
+                "Elles coupent la figure en quatre triangles rectangles identiques"
+              ],
+              "question": "Que font les diagonales d'un parallélogramme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Deux angles consécutifs d'un parallélogramme sont supplémentaires : 180 − 110 = 70°.",
+              "id": "q5",
+              "options": ["110°", "55°", "70°", "180°"],
+              "question": "Dans un parallélogramme, un angle mesure 110°. Que mesure l'angle adjacent sur le même côté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans un rectangle, les deux diagonales ont la même longueur : BD = AC = 13 cm.",
+              "id": "q6",
+              "options": [
+                "26 cm.",
+                "6,5 cm.",
+                "On ne peut pas savoir.",
+                "13 cm aussi."
+              ],
+              "question": "Dans un rectangle ABCD, la diagonale AC mesure 13 cm. Que vaut la diagonale BD ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "AC est formée de AO et OC, deux segments égaux : AC = 4,5 + 4,5 = 9 cm.",
+              "id": "q7",
+              "options": ["9 cm", "4,5 cm", "13,5 cm", "18 cm"],
+              "question": "Le centre O d'un rectangle est le milieu de ses diagonales. Si AO mesure 4,5 cm, que mesure AC ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le codage des côtés parallèles (mêmes flèches) suffit à reconnaître un parallélogramme.",
+              "id": "q8",
+              "options": [
+                "Un seul côté horizontal et un seul côté vertical",
+                "Deux paires de côtés parallèles",
+                "Une diagonale plus longue que l'autre diagonale",
+                "Tous les angles égaux à 60 degrés exactement"
+              ],
+              "question": "Comment reconnaît-on un parallélogramme sur un dessin codé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des côtés opposés parallèles définissent un parallélogramme ; sans angle droit, ce n'est ni un rectangle ni un carré.",
+              "id": "q9",
+              "options": [
+                "Un rectangle",
+                "Un carré",
+                "Un parallélogramme",
+                "Un losange quelconque"
+              ],
+              "question": "Un quadrilatère a ses côtés opposés parallèles, mais aucun angle droit. Quelle est sa nature ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans un parallélogramme, l'égalité des diagonales caractérise le rectangle ; sans angle droit, les diagonales sont donc différentes.",
+              "id": "q10",
+              "options": [
+                "Parce qu'il a trois côtés.",
+                "Parce que ses côtés sont perpendiculaires.",
+                "Parce que ses angles opposés sont égaux.",
+                "Parce que si ses diagonales étaient égales, ses angles deviendraient droits et il s'agirait alors d'un rectangle."
+              ],
+              "question": "Pourquoi un parallélogramme non rectangle n'a-t-il pas des diagonales égales ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Quadrilatères : parallélogramme et rectangle"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Le carré cumule les propriétés du rectangle (angles droits) et du losange (côtés égaux).",
+              "id": "q1",
+              "options": [
+                "Il a seulement deux côtés égaux.",
+                "Ses quatre côtés sont égaux.",
+                "Ses quatre angles sont droits.",
+                "Il n'a aucun axe de symétrie."
+              ],
+              "question": "Quelles propriétés sont vraies pour un carré ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dans un losange, les diagonales sont perpendiculaires et bissectrices l'une de l'autre, sans être nécessairement égales.",
+              "id": "q2",
+              "options": [
+                "Elles sont perpendiculaires et se coupent en leur milieu",
+                "Elles sont égales et perpendiculaires entre elles",
+                "Elles se coupent en leur milieu sans être perpendiculaires",
+                "Elles sont toutes les deux parallèles à un même côté"
+              ],
+              "question": "Que peut-on dire des diagonales d'un losange qui n'est pas un carré ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un trapèze est un quadrilatère dont deux côtés sont parallèles : ces côtés parallèles sont appelés les bases.",
+              "id": "q3",
+              "options": [
+                "Quatre angles droits et quatre côtés égaux en longueur",
+                "Deux côtés parallèles",
+                "Trois côtés égaux et un angle droit exactement",
+                "Deux diagonales égales et perpendiculaires entre elles"
+              ],
+              "question": "Quelle est la définition la plus simple d'un trapèze ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La hauteur d'un trapèze est la distance entre les deux bases : elle se mesure perpendiculairement à ces bases.",
+              "id": "q4",
+              "options": [
+                "La somme des deux bases.",
+                "Le côté non parallèle le plus long.",
+                "Distance entre les bases.",
+                "La diagonale du trapèze."
+              ],
+              "question": "Dans un trapèze, qu'appelle-t-on la hauteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans un losange (un parallélogramme), les angles consécutifs sont supplémentaires : 180 − 120 = 60°.",
+              "id": "q5",
+              "options": ["120°", "90°", "30°", "60°"],
+              "question": "Un losange a un angle de 120°. Que mesure l'angle adjacent sur le même côté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le carré est l'intersection des familles du rectangle et du losange : il vérifie toutes leurs propriétés communes.",
+              "id": "q6",
+              "options": [
+                "Angles droits et côtés égaux.",
+                "Parce qu'il a trois côtés égaux.",
+                "Parce que ses diagonales sont parallèles.",
+                "Parce qu'il n'a aucun axe de symétrie."
+              ],
+              "question": "Pourquoi un carré est-il à la fois un rectangle et un losange ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans un trapèze isocèle, les deux côtés non parallèles ont la même longueur et les angles à chaque base sont égaux.",
+              "id": "q7",
+              "options": [
+                "Ils sont perpendiculaires aux bases",
+                "Ils sont égaux",
+                "Ils sont toujours plus longs que les bases",
+                "Ils forment un angle droit entre eux"
+              ],
+              "question": "Dans un trapèze isocèle, que peut-on dire des côtés non parallèles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un losange aux diagonales égales a aussi des angles droits : c'est un carré.",
+              "id": "q8",
+              "options": [
+                "Un rectangle quelconque sans côtés égaux",
+                "Un trapèze avec une seule paire de côtés parallèles",
+                "Un carré",
+                "Un triangle rectangle avec deux côtés égaux"
+              ],
+              "question": "Comment s'appelle un losange dont les diagonales sont égales ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Comme tout parallélogramme, le losange a ses angles opposés égaux deux à deux.",
+              "id": "q9",
+              "options": [
+                "Ils sont tous droits",
+                "Ils sont supplémentaires deux à deux",
+                "Ils mesurent tous 90 degrés",
+                "Ils sont égaux deux à deux"
+              ],
+              "question": "Que peut-on dire des angles opposés d'un losange ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Quatre côtés égaux caractérisent le losange ; l'absence d'angle droit exclut le carré, cas particulier du losange.",
+              "id": "q10",
+              "options": [
+                "D'un losange qui n'est pas un carré, car il a quatre côtés égaux sans avoir d'angle droit.",
+                "D'un rectangle.",
+                "D'un trapèze isocèle.",
+                "D'un triangle équilatéral."
+              ],
+              "question": "Un quadrilatère a quatre côtés égaux, mais aucun angle droit. De quelle figure s'agit-il ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Carré, losange et trapèze"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Le rayon a pour extrémités le centre et un point du cercle ; le diamètre, corde passant par le centre, vaut deux fois le rayon.",
+              "id": "q1",
+              "options": [
+                "Le disque est le trait circulaire seul.",
+                "Le rayon vaut le double du diamètre.",
+                "Le diamètre est une corde passant par le centre.",
+                "Le rayon relie le centre à un point du cercle."
+              ],
+              "question": "Quelles affirmations sur le cercle sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le cercle est seulement le contour ; le disque est la surface pleine limitée par ce contour, centre compris.",
+              "id": "q2",
+              "options": [
+                "Le disque est plus petit que le cercle.",
+                "Le disque est plein, le cercle non.",
+                "Le cercle est plein et le disque est vide.",
+                "Le disque n'a pas de centre."
+              ],
+              "question": "Quelle est la différence entre un cercle et un disque ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le diamètre vaut deux fois le rayon : 2 × 7,5 = 15 cm.",
+              "id": "q3",
+              "options": ["7,5 cm", "22,5 cm", "15 cm", "3,75 cm"],
+              "question": "Si le rayon d'un cercle vaut 7,5 cm, que vaut son diamètre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le rayon est la moitié du diamètre : 18 ÷ 2 = 9 cm.",
+              "id": "q4",
+              "options": ["18 cm", "36 cm", "4,5 cm", "9 cm"],
+              "question": "Que vaut le rayon d'un cercle de diamètre 18 cm ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux extrémités d'une corde appartiennent au cercle ; un rayon a l'une de ses extrémités au centre.",
+              "id": "q5",
+              "options": ["Une corde", "Un rayon", "Un arc", "Une médiatrice"],
+              "question": "Comment appelle-t-on un segment dont les extrémités sont sur le cercle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le diamètre mesure 2R alors que toute autre corde a une longueur inférieure ou égale à 2R, avec égalité seulement pour le diamètre.",
+              "id": "q6",
+              "options": [
+                "Parce qu'il est horizontal.",
+                "Il traverse le centre.",
+                "Parce qu'il touche le cercle en trois points.",
+                "Parce qu'il est perpendiculaire au rayon."
+              ],
+              "question": "Pourquoi le diamètre est-il la plus longue des cordes d'un cercle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un arc est une partie du trait circulaire, délimitée par deux points appartenant au cercle.",
+              "id": "q7",
+              "options": [
+                "Un segment reliant le centre au cercle",
+                "La surface pleine délimitée par le cercle",
+                "Une partie du cercle.",
+                "Une droite qui coupe le cercle en un point"
+              ],
+              "question": "Qu'est-ce qu'un arc de cercle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Par définition, tous les points du cercle sont à la même distance R du centre : ici 6 cm.",
+              "id": "q8",
+              "options": ["0 cm", "12 cm", "3 cm", "6 cm"],
+              "question": "Un point appartient au cercle de centre O et de rayon 6 cm. Que vaut sa distance à O ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le centre est à égale distance des extrémités de la corde : il appartient donc à sa médiatrice.",
+              "id": "q9",
+              "options": [
+                "Elle passe par le centre du cercle",
+                "Elle est parallèle à la corde",
+                "Elle coupe le cercle en trois points",
+                "Elle passe par les extrémités de la corde"
+              ],
+              "question": "Quelle est la médiatrice d'une corde d'un cercle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le rayon vaut la moitié du diamètre : 11 ÷ 2 = 5,5 cm.",
+              "id": "q10",
+              "options": [
+                "On multiplie par 2.",
+                "11 ÷ 2 = 5,5 cm.",
+                "On ajoute 11 cm.",
+                "Le rayon vaut 11 cm."
+              ],
+              "question": "Un cercle a pour diamètre 11 cm. Comment trouve-t-on son rayon ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Cercle et disque : vocabulaire essentiel"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le diamètre est une corde passant par le centre ; la médiatrice d'une corde passe aussi par le centre, équidistant de ses extrémités.",
+              "id": "q1",
+              "options": [
+                "Le diamètre est une corde particulière passant par le centre.",
+                "La médiatrice d'une corde passe par le centre du cercle.",
+                "Tout rayon est une corde du cercle.",
+                "Une corde ne peut pas être horizontale."
+              ],
+              "question": "Quelles affirmations sur les cordes d'un cercle sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les côtés d'un angle au centre sont deux rayons ; son sommet est le centre O du cercle.",
+              "id": "q2",
+              "options": [
+                "Un angle dont le sommet est sur le cercle",
+                "Un angle formé par deux cordes parallèles",
+                "Un angle dont le sommet est le centre du cercle",
+                "Un angle de 90° au centre du cercle"
+              ],
+              "question": "Qu'est-ce qu'un angle au centre d'un cercle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un tour complet vaut 360° : 90° en représente le quart, comme un angle droit représente le quart d'un tour complet.",
+              "id": "q3",
+              "options": [
+                "La moitié du cercle",
+                "Les trois quarts du cercle",
+                "Le cercle entier",
+                "Le quart du cercle"
+              ],
+              "question": "Un angle au centre mesure 90°. Quelle fraction du cercle complet intercepte-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La médiatrice d'une corde est perpendiculaire à la corde, la partage en deux et passe par le centre du cercle.",
+              "id": "q4",
+              "options": [
+                "Elle passe par le centre et coupe la corde en son milieu",
+                "Elle est parallèle à la corde et passe par le centre",
+                "Elle coupe la corde en un point situé au quart de la corde",
+                "Elle ne rencontre jamais le cercle"
+              ],
+              "question": "Dans un cercle, une corde mesure 10 cm. Que peut-on dire de sa médiatrice ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La perpendiculaire à une corde en son milieu est sa médiatrice : elle passe donc par le centre du cercle.",
+              "id": "q5",
+              "options": [
+                "Il est parallèle à la corde concernée",
+                "Il est sur la médiatrice",
+                "Il prolonge la corde jusqu'au centre",
+                "Il forme un angle aigu avec la corde"
+              ],
+              "question": "Si un rayon rencontre une corde perpendiculairement en son milieu, que sait-on de ce rayon ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le centre est à égale distance des trois points : il appartient aux médiatrices, dont l'intersection donne le centre du cercle.",
+              "id": "q6",
+              "options": [
+                "On relie les trois points entre eux.",
+                "On prend le milieu du plus grand segment.",
+                "Intersection des médiatrices.",
+                "On prolonge un des trois segments."
+              ],
+              "question": "Comment construit-on le centre d'un cercle passant par trois points non alignés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le milieu de l'hypoténuse est à égale distance des trois sommets : c'est le centre du cercle circonscrit.",
+              "id": "q7",
+              "options": [
+                "Au sommet de l'angle droit",
+                "En un point extérieur au triangle",
+                "Au milieu d'un côté de l'angle droit",
+                "Au milieu de l'hypoténuse"
+              ],
+              "question": "Dans un triangle rectangle, où se situe le centre de son cercle circonscrit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux points qui bornent un arc de cercle sont ses extrémités ; ils appartiennent au cercle.",
+              "id": "q8",
+              "options": [
+                "Les extrémités",
+                "Les sommets principaux",
+                "Les points de tangence",
+                "Les centres secondaires"
+              ],
+              "question": "Un arc est délimité par deux points du cercle. Comment appelle-t-on ces deux points ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'ouverture du compas doit être égale au rayon : ici OA vaut 4 cm, puisque A appartient au cercle de centre O et de rayon 4 cm.",
+              "id": "q9",
+              "options": ["8 cm", "4 cm", "2 cm", "12 cm"],
+              "question": "Pour tracer un cercle de centre O et de rayon 4 cm passant par A, quelle ouverture de compas faut-il prendre, entre O et A ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les extrémités d'un diamètre sont à la même distance du centre, dans des directions opposées : elles sont symétriques par rapport à O.",
+              "id": "q10",
+              "options": [
+                "Parce qu'ils sont horizontaux.",
+                "Parce qu'ils forment un angle droit.",
+                "Parce que le centre est le milieu du diamètre qui les relie, donc chacun est l'image de l'autre par la symétrie centrale de centre O.",
+                "Parce qu'ils sont sur la médiatrice."
+              ],
+              "question": "Pourquoi deux points diamétralement opposés sont-ils symétriques par rapport au centre du cercle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Cercle : cordes, angles au centre et médiatrices"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le rectangle non carré et le losange non carré ont deux axes ; le carré en a quatre et le cercle en a une infinité.",
+              "id": "q1",
+              "options": [
+                "Un rectangle qui n'est pas un carré",
+                "Un carré",
+                "Un losange qui n'est pas un carré",
+                "Un cercle"
+              ],
+              "question": "Quelles figures ont exactement deux axes de symétrie ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Par définition, l'axe de symétrie est la médiatrice du segment joignant un point et son symétrique.",
+              "id": "q2",
+              "options": [
+                "Les deux points sont confondus.",
+                "La droite passe par les deux points.",
+                "Les deux points sont alignés sur (d).",
+                "La droite (d) est la médiatrice du segment qui relie ces deux points, donc elle le coupe perpendiculairement en son milieu."
+              ],
+              "question": "Que signifie dire que deux points sont symétriques par rapport à une droite (d) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un triangle isocèle a un seul axe : la hauteur issue du sommet principal, qui est aussi une médiane.",
+              "id": "q3",
+              "options": ["Un seul.", "Deux axes", "Trois axes", "Aucun axe"],
+              "question": "Combien d'axes de symétrie possède un triangle isocèle qui n'est pas équilatéral ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Tout diamètre du cercle est un axe de symétrie : il y en a donc une infinité.",
+              "id": "q4",
+              "options": [
+                "Exactement deux axes perpendiculaires",
+                "Une infinité",
+                "Exactement quatre axes diagonaux",
+                "Aucun axe de symétrie"
+              ],
+              "question": "Combien d'axes de symétrie possède un cercle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Chaque hauteur d'un triangle équilatéral est un axe de symétrie : il en possède trois.",
+              "id": "q5",
+              "options": ["Un seul axe", "Deux axes", "Trois axes", "Six axes"],
+              "question": "Combien d'axes de symétrie possède un triangle équilatéral ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un rectangle non carré n'a que deux axes : les médiatrices de ses côtés, pas ses diagonales.",
+              "id": "q6",
+              "options": [
+                "Parce que le rectangle n'a aucun axe.",
+                "Parce que ses diagonales sont égales.",
+                "Parce que ses angles sont droits.",
+                "Les sommets ne se correspondent pas."
+              ],
+              "question": "Pourquoi les diagonales d'un rectangle non carré ne sont-elles pas des axes de symétrie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Tout point d'un axe de symétrie est invariant : il reste fixe lors du pliage le long de l'axe.",
+              "id": "q7",
+              "options": [
+                "Le point M lui-même",
+                "Le point symétrique de M par rapport à un sommet",
+                "Le milieu du segment reliant M à un autre point",
+                "Un point situé à la même distance mais de l'autre côté"
+              ],
+              "question": "Un point M est situé sur l'axe de symétrie d'une figure. Quelle est son image par cette symétrie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La symétrie axiale est une isométrie : longueurs et mesures d'angles sont conservées.",
+              "id": "q8",
+              "options": [
+                "Uniquement les longueurs horizontales",
+                "Toutes les longueurs",
+                "Uniquement les angles droits",
+                "Rien du tout, tout change"
+              ],
+              "question": "Que conserve la symétrie axiale pour les longueurs ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un carré a quatre axes : les deux médiatrices des côtés opposés et ses deux diagonales.",
+              "id": "q9",
+              "options": [
+                "Deux axes seulement",
+                "Six axes au total",
+                "Quatre axes",
+                "Une infinité d'axes"
+              ],
+              "question": "Combien d'axes de symétrie possède un carré ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les deux côtés d'un angle sont symétriques par rapport à la bissectrice, qui est donc un axe de symétrie de l'angle.",
+              "id": "q10",
+              "options": [
+                "Elle est parallèle aux deux côtés.",
+                "Elle coupe l'angle en trois parties.",
+                "Elle passe par le sommet opposé.",
+                "Axe de symétrie de l'angle."
+              ],
+              "question": "Quelle est la particularité de la bissectrice d'un angle du point de vue des symétries ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Symétrie axiale : axes des figures usuelles"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "La symétrie centrale conserve le centre et envoie chaque point sur le point diamétralement opposé par rapport à O.",
+              "id": "q1",
+              "options": [
+                "Le centre O est échangé avec un autre point.",
+                "Le centre O est fixe, invariant par la symétrie.",
+                "Les images sont toujours situées sur une même droite verticale.",
+                "Un point et son image sont alignés avec O, à égale distance de part et d'autre."
+              ],
+              "question": "Quelles propriétés caractérisent la symétrie centrale de centre O ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le centre O est le milieu du segment MM' : M' est aligné avec M et O, à égale distance de O.",
+              "id": "q2",
+              "options": [
+                "De l'autre côté de O.",
+                "On trace la perpendiculaire en M.",
+                "On place M' au milieu de OM.",
+                "On relie M au centre O seulement."
+              ],
+              "question": "Comment construit-on le symétrique d'un point M par rapport à un centre O ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Si O est le milieu de [AB], alors AO = OB = 3,4 cm, et AB mesure 6,8 cm.",
+              "id": "q3",
+              "options": ["6,8 cm", "3,4 cm", "1,7 cm", "10,2 cm"],
+              "question": "Le point O est le milieu du segment [AB] et AO mesure 3,4 cm. Que mesure OB ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les diagonales d'un parallélogramme se coupent en leur milieu commun, centre de symétrie centrale.",
+              "id": "q4",
+              "options": [
+                "Le milieu d'un des côtés du parallélogramme",
+                "Le sommet opposé à l'angle le plus grand",
+                "L'intersection des diagonales",
+                "Un point situé à l'extérieur du parallélogramme"
+              ],
+              "question": "Quel est le centre de symétrie d'un parallélogramme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La symétrie centrale envoie une droite sur une droite parallèle ; si elle ne passe pas par O, elle est distincte.",
+              "id": "q5",
+              "options": [
+                "La même droite, inchangée",
+                "Une droite perpendiculaire à la première",
+                "Un point situé sur la droite",
+                "Une droite parallèle à la première"
+              ],
+              "question": "Que devient une droite ne passant pas par le centre O lorsqu'on lui applique la symétrie centrale de centre O ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le centre O est le milieu du diamètre : les deux extrémités sont symétriques par rapport à O.",
+              "id": "q6",
+              "options": [
+                "Le centre est leur milieu.",
+                "Parce que le cercle tourne sur lui-même.",
+                "Parce que le diamètre est horizontal.",
+                "Parce que le rayon vaut le diamètre."
+              ],
+              "question": "Pourquoi les extrémités d'un diamètre d'un cercle sont-elles symétriques par rapport au centre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La symétrie centrale est une isométrie : elle conserve longueurs, angles et aires des figures.",
+              "id": "q7",
+              "options": [
+                "Uniquement les longueurs horizontales",
+                "Les longueurs et les mesures d'angles",
+                "Uniquement les aires des carrés",
+                "Aucune grandeur des figures"
+              ],
+              "question": "Que conserve la symétrie centrale sur les figures ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un parallélogramme non rectangle et non losange a un centre de symétrie sans avoir d'axe de symétrie.",
+              "id": "q8",
+              "options": [
+                "Un carré aux quatre côtés égaux",
+                "Un cercle de centre donné",
+                "Un parallélogramme oblique",
+                "Un triangle équilatéral régulier"
+              ],
+              "question": "Quelle figure a un centre de symétrie mais aucun axe de symétrie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "O est le milieu de [AB], donc AO vaut la moitié de AB : 9 ÷ 2 = 4,5 cm.",
+              "id": "q9",
+              "options": ["9 cm", "18 cm", "3 cm", "4,5 cm"],
+              "question": "Si O est le centre de symétrie du segment [AB] et si AB mesure 9 cm, que mesure AO ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une demi-rotation conserve l'orientation, tandis qu'un pliage axial la renverse : c'est une différence essentielle.",
+              "id": "q10",
+              "options": [
+                "La symétrie centrale conserve l'orientation par une rotation de 180°, alors que la symétrie axiale la renverse comme dans un miroir.",
+                "Les deux renversent l'orientation.",
+                "Aucune des deux ne conserve les longueurs.",
+                "La symétrie centrale échange les axes."
+              ],
+              "question": "En quoi la symétrie centrale diffère-t-elle de la symétrie axiale pour l'orientation d'une figure ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Symétrie centrale et centre de symétrie"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Angles opposés égaux et diagonales qui se coupent en leur milieu valent pour tout parallélogramme, rectangle ou non.",
+              "id": "q1",
+              "options": [
+                "Ses angles opposés sont égaux deux à deux.",
+                "Ses diagonales sont toujours égales entre elles.",
+                "Ses quatre angles sont tous droits.",
+                "Ses diagonales se coupent en leur milieu commun."
+              ],
+              "question": "Quelles affirmations sont toujours vraies pour un parallélogramme ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "360 − (90 + 85 + 70) = 360 − 245 = 115° pour le quatrième angle du quadrilatère.",
+              "id": "q2",
+              "options": ["70°.", "115°", "90°.", "245°."],
+              "question": "La somme des angles d'un quadrilatère vaut 360°. Trois de ses angles mesurent 90°, 85° et 70°. Que vaut le quatrième angle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "6 + 10 = 16, et 16 < 17 : l'inégalité triangulaire échoue, le triangle ne peut pas être construit.",
+              "id": "q3",
+              "options": [
+                "Oui, car 17 est le plus grand côté",
+                "Oui, car les trois nombres sont différents",
+                "Non, car 6 + 10 est inférieur à 17",
+                "Non, car un côté mesure 17 cm"
+              ],
+              "question": "Un triangle a pour côtés 6 cm, 10 cm et 17 cm. Peut-on le construire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un rectangle non carré a deux axes : les médiatrices de ses côtés parallèles.",
+              "id": "q4",
+              "options": [
+                "Quatre axes exactement",
+                "Une infinité d'axes possibles",
+                "Aucun axe de symétrie",
+                "Deux axes"
+              ],
+              "question": "Combien d'axes de symétrie possède un rectangle qui n'est pas un carré ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les angles consécutifs d'un parallélogramme, donc d'un losange, sont supplémentaires : 180 − 100 = 80°.",
+              "id": "q5",
+              "options": ["80°", "100°", "40°", "180°"],
+              "question": "Dans un losange, un angle mesure 100°. Que mesure l'angle qui lui est adjacent ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Propriété caractéristique de la médiatrice : ses points sont exactement ceux qui sont à égale distance de A et de B.",
+              "id": "q6",
+              "options": [
+                "Il est plus proche de A.",
+                "Distances égales à A et B.",
+                "Il est le milieu de [AB].",
+                "Il forme un angle droit en A."
+              ],
+              "question": "Un point appartient à la médiatrice du segment [AB]. Que peut-on en déduire sur ses distances à A et à B ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le carré a quatre axes de symétrie et son centre est le point de symétrie centrale de la figure.",
+              "id": "q7",
+              "options": [
+                "Le rectangle non carré",
+                "Le losange non carré",
+                "Le carré",
+                "Le parallélogramme oblique"
+              ],
+              "question": "Quelle figure possède à la fois quatre axes de symétrie et un centre de symétrie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans un triangle équilatéral, les trois angles sont égaux à 60°, un tiers de 180°.",
+              "id": "q8",
+              "options": [
+                "Trois angles de 90° exactement",
+                "Un angle droit et deux angles aigus",
+                "Deux angles obtus et un angle aigu",
+                "Trois angles de 60°"
+              ],
+              "question": "Un triangle équilatéral a un côté de 8 cm. Quelle est la nature de ses angles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les angles opposés d'un parallélogramme sont égaux : l'angle en C vaut donc 65°, comme l'angle en A.",
+              "id": "q9",
+              "options": ["65°", "115°", "25°", "180°"],
+              "question": "Dans un parallélogramme ABCD, l'angle en A mesure 65°. Que mesure l'angle en C, qui lui est opposé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Tous les points du cercle sont à la distance R du centre : ce point est donc le seul à être à égale distance de tous.",
+              "id": "q10",
+              "options": [
+                "Parce que le cercle est un disque.",
+                "Distance R du centre O.",
+                "Parce que son diamètre vaut 360°.",
+                "Parce que ses cordes sont parallèles."
+              ],
+              "question": "Pourquoi le centre d'un cercle est-il le seul point à égale distance de tous les points du cercle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Figures usuelles : synthèse et raisonnements"
+        }
+      ],
+      "title": "Figures"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le périmètre est le tour de la figure : rectangle 2(L+l), carré 4c, triangle somme des trois côtés.",
+              "id": "q1",
+              "options": [
+                "Périmètre d'un rectangle : 2 × (longueur + largeur).",
+                "Périmètre d'un carré de côté c : 4 × c.",
+                "Périmètre d'un carré de côté c : c × c.",
+                "Périmètre d'un triangle : base × hauteur."
+              ],
+              "question": "Quelles formules de périmètre sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "2 × (12 + 5) = 2 × 17 = 34 cm. Ne pas oublier d'ajouter les quatre côtés.",
+              "id": "q2",
+              "options": ["17 cm", "60 cm", "34 cm", "29 cm"],
+              "question": "Un rectangle mesure 12 cm sur 5 cm. Quel est son périmètre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "4 × 8,4 = 33,6 cm. Le périmètre s'additionne, contrairement à l'aire qui multiplierait le côté par lui-même.",
+              "id": "q3",
+              "options": [
+                "16,8 cm",
+                "25,2 cm",
+                "70,56 cm",
+                "33,6 cm, car on additionne quatre fois la longueur du côté : 4 × 8,4 = 33,6."
+              ],
+              "question": "Un carré a un côté de 8,4 cm. Que vaut son périmètre en centimètres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "6,5 + 4 + 3,5 = 14 cm : le périmètre d'un triangle est la somme de ses trois côtés.",
+              "id": "q4",
+              "options": ["14 cm", "10 cm", "21 cm", "91 cm"],
+              "question": "Un triangle a pour côtés 6,5 cm, 4 cm et 3,5 cm. Que vaut son périmètre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les côtés opposés sont égaux : 11 + 6 + 11 + 6 = 34 cm.",
+              "id": "q5",
+              "options": ["17 cm", "34 cm", "66 cm", "23 cm"],
+              "question": "Un parallélogramme a une base de 11 cm et un côté adjacent de 6 cm. Que vaut son périmètre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "10 + 6 + 5 + 5 = 26 cm. La hauteur du trapèze n'intervient pas dans le calcul du périmètre.",
+              "id": "q6",
+              "options": [
+                "16 cm",
+                "21 cm",
+                "26 cm, soit 10 + 6 + 5 + 5, en additionnant les quatre côtés du trapèze.",
+                "40 cm"
+              ],
+              "question": "Un trapèze a pour bases 10 cm et 6 cm, et pour côtés non parallèles 5 cm chacun. Que vaut son périmètre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "P ≈ π × d = 3,14 × 10 = 31,4 cm. Le rayon vaudrait 5 cm et donnerait un demi-périmètre.",
+              "id": "q7",
+              "options": [
+                "Environ 15,7 cm",
+                "Environ 62,8 cm",
+                "Environ 78,5 cm",
+                "Environ 31,4 cm"
+              ],
+              "question": "Un cercle a un diamètre de 10 cm. Quelle valeur approchée a son périmètre avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un hexagone régulier a six côtés égaux : 6 × 7 = 42 cm.",
+              "id": "q8",
+              "options": ["42 cm", "14 cm", "28 cm", "49 cm"],
+              "question": "Un hexagone régulier a des côtés de 7 cm. Que vaut son périmètre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Demi-circonférence : π × 5 ≈ 15,7 cm. Plus le diamètre de 10 cm : 15,7 + 10 ≈ 25,7 cm.",
+              "id": "q9",
+              "options": [
+                "Environ 15,7 cm",
+                "Environ 25,7 cm",
+                "Environ 10 cm",
+                "Environ 78,5 cm"
+              ],
+              "question": "Un demi-cercle de rayon 5 cm est limité par un diamètre. Que vaut environ son périmètre complet, arc et diamètre compris ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Tour complet : 60 m. La porte de 2 m n'a pas besoin de clôture : 60 − 2 = 58 m.",
+              "id": "q10",
+              "options": [
+                "60 m",
+                "56 m",
+                "58 m, car le tour complet vaut 2 × (18 + 12) = 60 m, auxquels on retire les 2 m de l'ouverture.",
+                "62 m"
+              ],
+              "question": "Un jardin rectangulaire mesure 18 m sur 12 m et une porte de 2 m supprime une partie de la clôture. Quelle longueur de clôture faut-il poser ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Périmètres des figures usuelles"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "L'aire du rectangle est le produit longueur × largeur ; pour le carré, c × c. Les autres formules donnent des périmètres.",
+              "id": "q1",
+              "options": [
+                "Aire d'un rectangle : longueur × largeur.",
+                "Aire d'un rectangle : 2 × (longueur + largeur).",
+                "Aire d'un carré de côté c : c × c.",
+                "Aire d'un carré de côté c : 4 × c."
+              ],
+              "question": "Quelles formules d'aire sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "15 × 8 = 120 cm². L'addition 15 + 8 donnerait un demi-périmètre, pas l'aire.",
+              "id": "q2",
+              "options": ["46 cm²", "23 cm²", "105 cm²", "120 cm²"],
+              "question": "Un rectangle mesure 15 cm sur 8 cm. Quelle est son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "7,5 × 4,2 = 31,5 dm². Les dimensions sont homogènes, donc le résultat s'exprime directement en dm².",
+              "id": "q3",
+              "options": [
+                "31,5 dm², car 7,5 × 4,2 = 31,5 lorsque les deux dimensions sont dans la même unité.",
+                "11,7 dm²",
+                "63 dm²",
+                "23,4 dm²"
+              ],
+              "question": "La surface d'une table rectangulaire mesure 7,5 dm sur 4,2 dm. Que vaut son aire en dm² ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "9 × 9 = 81 cm². Ne pas confondre avec le périmètre qui vaudrait 4 × 9 = 36 cm.",
+              "id": "q4",
+              "options": ["18 cm²", "81 cm²", "36 cm²", "72 cm²"],
+              "question": "Un carré de côté 9 cm a quelle aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Largeur = aire ÷ longueur = 96 ÷ 12 = 8 cm.",
+              "id": "q5",
+              "options": ["12 cm", "16 cm", "8 cm", "24 cm"],
+              "question": "Un rectangle d'aire 96 cm² a une longueur de 12 cm. Que vaut sa largeur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "12,5 × 12,5 = 156,25 cm². L'aire du carré est le carré de son côté.",
+              "id": "q6",
+              "options": [
+                "25 cm²",
+                "50 cm²",
+                "144 cm²",
+                "156,25 cm², car 12,5 × 12,5 = 156,25 lorsque l'on multiplie le côté par lui-même."
+              ],
+              "question": "Un carré mesure 12,5 cm de côté. Quelle est son aire exacte ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "72 ÷ 9 = 8 cm : on retrouve la largeur en divisant l'aire par la longueur.",
+              "id": "q7",
+              "options": ["8 cm", "9 cm", "7 cm", "81 cm"],
+              "question": "Un rectangle d'aire 72 cm² a une longueur de 9 cm. Quelle est sa largeur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "4 × 4 = 16 dm². Le périmètre vaudrait 16 dm, mais l'unité de l'aire est le décimètre carré.",
+              "id": "q8",
+              "options": ["8 dm²", "16 dm²", "32 dm²", "64 dm²"],
+              "question": "Une serviette carrée a un côté de 4 dm. Quelle est son aire en dm² ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On convertit d'abord : 2 m = 200 cm. Puis 200 × 30 = 6 000 cm². Il faut homogénéiser les unités avant de multiplier.",
+              "id": "q9",
+              "options": ["600 cm²", "60 cm²", "6 000 cm²", "2 300 cm²"],
+              "question": "Un rectangle mesure 2 m sur 30 cm. Que vaut son aire en centimètres carrés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Rectangle : 24 × 15 = 360 m². Carré : 18 × 18 = 324 m². La différence vaut 360 − 324 = 36 m².",
+              "id": "q10",
+              "options": [
+                "Le carré, par 36 m².",
+                "Ils ont la même aire.",
+                "Le rectangle, par 9 m².",
+                "Le rectangle avec 360 m² contre 324 m² pour le carré, soit 36 m² de plus pour le rectangle."
+              ],
+              "question": "Un terrain rectangulaire de 24 m sur 15 m doit être comparé à un terrain carré de 18 m de côté. Lequel a la plus grande aire et de combien la dépasse-t-elle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Aires du rectangle et du carré"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Le triangle vaut la moitié du parallélogramme de même base et hauteur ; le côté adjacent incliné ne remplace pas la hauteur.",
+              "id": "q1",
+              "options": [
+                "Aire d'un triangle : base × hauteur.",
+                "Aire d'un triangle : (base × hauteur) ÷ 2.",
+                "Aire d'un parallélogramme : base × côté adjacent.",
+                "Aire d'un parallélogramme : base × hauteur correspondante."
+              ],
+              "question": "Quelles formules sont exactes pour ces aires ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "(10 × 6) ÷ 2 = 60 ÷ 2 = 30 cm². Oublier le ÷ 2 double le résultat.",
+              "id": "q2",
+              "options": ["30 cm²", "60 cm²", "16 cm²", "36 cm²"],
+              "question": "Un triangle a une base de 10 cm et une hauteur de 6 cm. Quelle est son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "(7,2 × 5) ÷ 2 = 18 cm². La hauteur doit être perpendiculaire à la base choisie.",
+              "id": "q3",
+              "options": [
+                "36 cm²",
+                "18 cm², car (7,2 × 5) ÷ 2 = 36 ÷ 2 = 18 lorsque la hauteur est perpendiculaire à la base.",
+                "12,2 cm²",
+                "24,4 cm²"
+              ],
+              "question": "Un triangle a une base de 7,2 cm et la hauteur correspondante mesure 5 cm. Que vaut son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "11 × 6 = 66 cm² : le parallélogramme a la même aire qu'un rectangle de même base et même hauteur.",
+              "id": "q4",
+              "options": ["33 cm²", "34 cm²", "66 cm²", "132 cm²"],
+              "question": "Un parallélogramme a une base de 11 cm et une hauteur de 6 cm. Quelle est son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "9 × 5,5 = 49,5 cm². Ici pas de division par 2, contrairement au triangle.",
+              "id": "q5",
+              "options": ["44,5 cm²", "99 cm²", "29 cm²", "49,5 cm²"],
+              "question": "Un parallélogramme a une base de 9 cm et une hauteur de 5,5 cm. Que vaut son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Hauteur = (2 × aire) ÷ base = (2 × 42) ÷ 14 = 84 ÷ 14 = 6 cm.",
+              "id": "q6",
+              "options": [
+                "6 cm, car l'aire détermine base × hauteur = 84, donc la hauteur vaut 84 ÷ 14 = 6 cm.",
+                "3 cm",
+                "14 cm",
+                "36 cm"
+              ],
+              "question": "Un triangle d'aire 42 cm² a une base de 14 cm. Que vaut la hauteur correspondante ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Base = aire ÷ hauteur = 80 ÷ 8 = 10 cm.",
+              "id": "q7",
+              "options": ["8 cm", "10 cm", "9 cm", "72 cm"],
+              "question": "Un parallélogramme d'aire 80 cm² a pour hauteur 8 cm. Quelle est la base correspondante ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "(6 × 8) ÷ 2 = 24 cm² : les côtés de l'angle droit servent de base et de hauteur.",
+              "id": "q8",
+              "options": ["14 cm²", "48 cm²", "24 cm²", "28 cm²"],
+              "question": "Dans un triangle rectangle de côtés d'angle droit 6 cm et 8 cm, quelle est l'aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Parallélogramme : 12 × 5 = 60 cm². Triangle : 60 ÷ 2 = 30 cm², soit la moitié.",
+              "id": "q9",
+              "options": [
+                "Elles sont égales entre elles",
+                "L'aire du triangle est le double",
+                "On ne peut pas comparer sans les côtés",
+                "L'aire du triangle est la moitié de celle du parallélogramme"
+              ],
+              "question": "Un triangle et un parallélogramme ont la même base de 12 cm et la même hauteur de 5 cm. Comment se comparent leurs aires ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Seule la distance perpendiculaire entre les bases donne la hauteur ; le côté incliné la dépasse et fausserait le calcul.",
+              "id": "q10",
+              "options": [
+                "Parce que la hauteur doit être perpendiculaire à la base, alors que le côté adjacent est incliné et donc plus long que la distance perpendiculaire.",
+                "Parce que le côté adjacent est parallèle.",
+                "Parce que la hauteur vaut toujours la base.",
+                "Parce que le parallélogramme est un rectangle."
+              ],
+              "question": "Pourquoi ne faut-il pas prendre le côté adjacent incliné comme hauteur d'un parallélogramme ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Aires du triangle et du parallélogramme"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Décomposer ou compléter puis soustraire sont les deux méthodes usuelles pour les figures composées.",
+              "id": "q1",
+              "options": [
+                "On décompose la figure en figures usuelles dont on additionne les aires.",
+                "On multiplie toujours longueur par largeur, même pour un triangle.",
+                "On additionne les périmètres pour obtenir l'aire.",
+                "On peut aussi soustraire l'aire d'une partie manquante à l'aire de la figure complète."
+              ],
+              "question": "Quelles démarches sont correctes pour calculer une aire composée ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "((10 + 6) ÷ 2) × 5 = 8 × 5 = 40 cm². La demi-somme des bases donne ici 8 cm.",
+              "id": "q2",
+              "options": ["80 cm²", "40 cm²", "30 cm²", "48 cm²"],
+              "question": "Un trapèze a pour bases 10 cm et 6 cm et pour hauteur 5 cm. Quelle est son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "((8 + 14) ÷ 2) × 6 = 11 × 6 = 66 cm². C'est la formule du trapèze, moyenne des bases fois hauteur.",
+              "id": "q3",
+              "options": [
+                "132 cm²",
+                "48 cm²",
+                "On fait la demi-somme des bases multipliée par la hauteur : ((8 + 14) ÷ 2) × 6 = 11 × 6 = 66 cm².",
+                "84 cm²"
+              ],
+              "question": "Un trapèze mesure 8 cm et 14 cm de bases pour une hauteur de 6 cm. Comment calcule-t-on son aire, et combien vaut-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "70 − (4 × 3) = 70 − 12 = 58 cm² : on soustrait la partie manquante de la grande figure.",
+              "id": "q4",
+              "options": ["70 cm²", "82 cm²", "12 cm²", "58 cm²"],
+              "question": "Une figure en L est un rectangle de 10 cm sur 7 cm auquel on retire un rectangle de 4 cm sur 3 cm. Quelle est son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Rectangle : 40 cm². Triangle : (8 × 4) ÷ 2 = 16 cm². Total : 40 + 16 = 56 cm².",
+              "id": "q5",
+              "options": ["56 cm²", "40 cm²", "72 cm²", "48 cm²"],
+              "question": "Une figure associe un rectangle de 8 cm sur 5 cm et un triangle de base 8 cm et de hauteur 4 cm. Que vaut l'aire totale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Hauteur = aire ÷ demi-somme des bases = 75 ÷ ((12 + 8) ÷ 2) = 75 ÷ 10 = 7,5 cm.",
+              "id": "q6",
+              "options": [
+                "75 cm",
+                "7,5 cm, car la demi-somme des bases vaut 10 cm et 75 ÷ 10 = 7,5.",
+                "3,75 cm",
+                "20 cm"
+              ],
+              "question": "Un trapèze d'aire 75 cm² a des bases de 12 cm et 8 cm. Que vaut sa hauteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Carré : 100 cm². Triangle retiré : (6 × 4) ÷ 2 = 12 cm². Reste : 100 − 12 = 88 cm².",
+              "id": "q7",
+              "options": ["100 cm²", "76 cm²", "88 cm²", "94 cm²"],
+              "question": "Un carré de 10 cm de côté perd un triangle de base 6 cm et de hauteur 4 cm. Que reste-t-il comme aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "((9 + 15) ÷ 2) × 4 = 12 × 4 = 48 cm².",
+              "id": "q8",
+              "options": ["24 cm²", "60 cm²", "96 cm²", "48 cm²"],
+              "question": "Un trapèze a des bases de 9 cm et 15 cm et une hauteur de 4 cm. Quelle est son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une croix se partage en rectangles simples : l'aire totale est la somme des aires de ces rectangles.",
+              "id": "q9",
+              "options": [
+                "La décomposer en rectangles dont on additionne les aires",
+                "Multiplier les deux plus grandes dimensions",
+                "Additionner tous les périmètres partiels",
+                "Retrancher la plus grande aire de la plus petite"
+              ],
+              "question": "Pour calculer l'aire d'une figure en forme de croix, quelle décomposition est la plus simple ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "112 ÷ 2 = 56 cm² par triangle. C'est la relation inverse entre triangle et parallélogramme de mêmes base et hauteur.",
+              "id": "q10",
+              "options": [
+                "112 cm²",
+                "56 cm², car le parallélogramme vaut 14 × 8 = 112 cm² et chaque triangle en est la moitié.",
+                "28 cm²",
+                "224 cm²"
+              ],
+              "question": "Un parallélogramme de base 14 cm et de hauteur 8 cm est formé de deux triangles égaux superposables. Que vaut l'aire de chacun de ces triangles ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Aires du trapèze et des figures composées"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "L'aire du disque utilise le rayon ; le demi-disque en vaut la moitié et la couronne est une différence de deux disques.",
+              "id": "q1",
+              "options": [
+                "Aire du disque de diamètre d : π × d × d.",
+                "Aire du disque de rayon R : π × R × R.",
+                "Aire d'une couronne : aire du grand disque moins aire du petit disque.",
+                "Aire du demi-disque de rayon R : π × R × R."
+              ],
+              "question": "Quelles formules liées au disque sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "πR² = 3,14 × 25 = 78,5 cm². Le périmètre vaudrait environ 31,4 cm, ce n'est pas l'aire.",
+              "id": "q2",
+              "options": [
+                "Environ 31,4 cm²",
+                "Environ 157 cm²",
+                "Environ 78,5 cm², car π × 5 × 5 = 3,14 × 25 = 78,5 lorsque l'on utilise le rayon.",
+                "Environ 25 cm²"
+              ],
+              "question": "Un disque a un rayon de 5 cm. Que vaut environ son aire avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "3,14 × 6 × 6 = 3,14 × 36 = 113,04 cm². L'unité d'une aire est le centimètre carré.",
+              "id": "q3",
+              "options": [
+                "Environ 37,68 cm²",
+                "Environ 226,08 cm²",
+                "Environ 113 cm",
+                "Environ 113,04 cm²"
+              ],
+              "question": "Avec π ≈ 3,14, un disque de rayon 6 cm a quelle aire approchée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le rayon est la moitié du diamètre : 12 ÷ 2 = 6 cm. Il faut ce rayon avant de calculer l'aire.",
+              "id": "q4",
+              "options": ["6 cm", "12 cm", "3 cm", "24 cm"],
+              "question": "Un disque a pour diamètre 12 cm. Quel est son rayon ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le rayon vaut 1,2 m : π × 1,2² ≈ 4,52 m². Utiliser le diamètre comme rayon donnerait environ quatre fois trop.",
+              "id": "q5",
+              "options": [
+                "Environ 1,51 m²",
+                "Environ 4,52 m², car π × 1,2 × 1,2 ≈ 3,14 × 1,44 ≈ 4,52.",
+                "Environ 9,04 m²",
+                "Environ 3,77 m²"
+              ],
+              "question": "Un tapis circulaire a un rayon de 1,2 m. Quelle aire approximative couvre-t-il avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Disque complet : 3,14 × 64 = 200,96 cm². La moitié vaut 100,48 cm².",
+              "id": "q6",
+              "options": [
+                "Environ 200,96 cm²",
+                "Environ 50,24 cm²",
+                "Environ 100,48 cm²",
+                "Environ 25,12 cm²"
+              ],
+              "question": "Un demi-disque a un rayon de 8 cm. Que vaut environ son aire avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "π × 10² − π × 6² = π × (100 − 36) = 64π cm².",
+              "id": "q7",
+              "options": ["16π cm²", "136π cm²", "100π cm²", "64π cm²"],
+              "question": "Que vaut, en fonction de π, l'aire d'une couronne de rayon extérieur 10 cm et de rayon intérieur 6 cm ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "R² = 50,24 ÷ 3,14 = 16, donc R = 4 cm.",
+              "id": "q8",
+              "options": ["4 cm", "8 cm", "16 cm", "2 cm"],
+              "question": "Un disque d'aire environ 50,24 cm² est calculé avec π ≈ 3,14. Que vaut son rayon ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Doubler le rayon multiplie πR² par 2² = 4. Le périmètre, lui, ne serait que doublé.",
+              "id": "q9",
+              "options": [
+                "Elle est multipliée par deux.",
+                "Elle est multipliée par quatre, car l'aire dépend du carré du rayon : (2R)² vaut quatre fois R².",
+                "Elle est multipliée par huit.",
+                "Elle reste inchangée."
+              ],
+              "question": "Si le rayon d'un disque est doublé, comment évolue son aire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "π × 25 ÷ 2 = 78,5 ÷ 2 = 39,25 cm² environ.",
+              "id": "q10",
+              "options": [
+                "Environ 78,5 cm²",
+                "Environ 15,7 cm²",
+                "Environ 39,25 cm²",
+                "Environ 25 cm²"
+              ],
+              "question": "Un demi-disque de rayon 5 cm a quelle aire approchée avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Aires du disque, du demi-disque et de la couronne"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Le volume du pavé est le produit des trois dimensions ; celui du cube est le cube de son côté, 6c étant l'aire totale.",
+              "id": "q1",
+              "options": [
+                "Volume d'un pavé droit : longueur × largeur.",
+                "Volume d'un cube de côté c : 6 × c.",
+                "Volume d'un pavé droit : longueur × largeur × hauteur.",
+                "Volume d'un cube de côté c : c × c × c."
+              ],
+              "question": "Quelles formules de volume sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "12 × 5 × 4 = 60 × 4 = 240 cm³. Les deux premières dimensions donneraient l'aire d'une face.",
+              "id": "q2",
+              "options": ["180 cm³", "120 cm³", "34 cm³", "240 cm³"],
+              "question": "Un pavé droit mesure 12 cm, 5 cm et 4 cm. Quel est son volume ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "7 × 3 × 5 = 105 cm³. Il faut multiplier les trois dimensions, pas seulement deux.",
+              "id": "q3",
+              "options": [
+                "105 cm³, car 7 × 3 × 5 = 21 × 5 = 105 lorsque les trois dimensions sont multipliées.",
+                "45 cm³",
+                "30 cm³",
+                "75 cm³"
+              ],
+              "question": "Une boîte a la forme d'un pavé droit de dimensions 7 cm, 3 cm et 5 cm. Que vaut son volume intérieur en centimètres cubes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "7 × 7 × 7 = 343 cm³. L'aire d'une face vaudrait 49 cm².",
+              "id": "q4",
+              "options": ["49 cm³", "343 cm³", "28 cm³", "21 cm³"],
+              "question": "Un cube a un côté de 7 cm. Quel est son volume ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Hauteur = volume ÷ (longueur × largeur) = 180 ÷ 60 = 3 cm.",
+              "id": "q5",
+              "options": ["6 cm", "10 cm", "3 cm", "30 cm"],
+              "question": "Un pavé droit de volume 180 cm³ a une base de 10 cm sur 6 cm. Que vaut sa hauteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "5³ = 125 dm³. Or 1 dm³ vaut 1 litre, ce cube contiendrait donc 125 litres.",
+              "id": "q6",
+              "options": [
+                "25 dm³",
+                "15 dm³",
+                "75 dm³",
+                "125 dm³, car 5 × 5 × 5 = 125 : le volume du cube est le cube de son côté."
+              ],
+              "question": "Un cube de côté 5 dm peut servir de contenant. Que vaut son volume en décimètres cubes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On convertit : 0,8 m et 0,5 m. Volume : 2 × 0,8 × 0,5 = 0,8 m³. Les unités doivent être homogènes.",
+              "id": "q7",
+              "options": ["0,8 m³", "80 m³", "0,08 m³", "8 m³"],
+              "question": "Un pavé droit mesure 2 m, 80 cm et 50 cm. Que vaut son volume en mètres cubes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "6 × 6 × 6 = 216 : le côté du cube est donc 6 cm.",
+              "id": "q8",
+              "options": ["18 cm", "6 cm", "12 cm", "36 cm"],
+              "question": "Un cube a un volume de 216 cm³. Que vaut son côté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le volume est multiplié par 2 × 2 × 2 = 8. L'aire d'une face, elle, serait multipliée par 4.",
+              "id": "q9",
+              "options": ["Par 2", "Par 4", "Par 8", "Par 6"],
+              "question": "Si toutes les dimensions d'un pavé droit sont doublées, par combien son volume est-il multiplié ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un produit de nombres associés à des unités différentes n'a pas de sens : l'homogénéité des unités est indispensable.",
+              "id": "q10",
+              "options": [
+                "Multiplier d'abord les unités entre elles.",
+                "Ajouter les trois dimensions entre elles.",
+                "Diviser le résultat par le nombre de faces.",
+                "Ne pas mélanger les unités : il faut d'abord tout exprimer dans la même unité, par exemple tout en mètres ou tout en centimètres."
+              ],
+              "question": "Quelle maladresse faut-il éviter avant de multiplier les trois dimensions d'un pavé droit ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Volumes du pavé droit et du cube"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Prisme et cylindre suivent aire de base × hauteur ; la pyramide et le cône prennent le tiers de ce produit.",
+              "id": "q1",
+              "options": [
+                "Le volume d'un prisme droit est aire de la base × hauteur.",
+                "Le volume d'un cylindre de rayon R et hauteur h est π × R² × h.",
+                "Le volume d'un cylindre est π × R × h.",
+                "Le volume d'une pyramide est aire de la base × hauteur."
+              ],
+              "question": "Quelles relations de volume sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "3,14 × 72 = 226,08 cm³ environ. Le tiers de ce volume correspondrait à un cône de mêmes base et hauteur.",
+              "id": "q2",
+              "options": [
+                "Environ 226,08 cm³, car π × 3² × 8 = 3,14 × 9 × 8 = 3,14 × 72 ≈ 226,08.",
+                "Environ 75,36 cm³",
+                "Environ 150,72 cm³",
+                "Environ 452,16 cm³"
+              ],
+              "question": "Un cylindre a un rayon de 3 cm et une hauteur de 8 cm. Que vaut environ son volume avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Volume du prisme : aire de la base × longueur = 30 × 12 = 360 cm³.",
+              "id": "q3",
+              "options": ["180 cm³", "360 cm³", "42 cm³", "720 cm³"],
+              "question": "Un prisme droit a pour base un triangle d'aire 30 cm² et pour longueur 12 cm. Que vaut son volume ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "40 × 15 = 600 cm³ : pour tout prisme droit, on multiplie l'aire de la base par la hauteur.",
+              "id": "q4",
+              "options": ["55 cm³", "200 cm³", "600 cm³", "120 cm³"],
+              "question": "Un prisme a une base de trapèze d'aire 40 cm² et une longueur de 15 cm. Quel est son volume ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Aire de la base : 36 cm². Volume : 36 × 9 ÷ 3 = 108 cm³. Le facteur 1/3 est indispensable.",
+              "id": "q5",
+              "options": ["324 cm³", "54 cm³", "36 cm³", "108 cm³"],
+              "question": "Une pyramide à base carrée de 6 cm de côté a une hauteur de 9 cm. Que vaut son volume ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "πR²h ÷ 3 = 3,14 × 9 × 9 ÷ 3 = 84,78 cm³ environ. Sans le ÷ 3, on obtiendrait le cylindre associé.",
+              "id": "q6",
+              "options": [
+                "Environ 84,78 cm³, car le tiers de π × 9 × 9 vaut 27π, soit environ 27 × 3,14 = 84,78.",
+                "Environ 254,34 cm³",
+                "Environ 28,26 cm³",
+                "Environ 169,56 cm³"
+              ],
+              "question": "Un cône de révolution a un rayon de base de 3 cm et une hauteur de 9 cm. Que vaut environ son volume avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le rayon vaut 5 cm : π × 25 × 12 = 300π ≈ 942 cm³. Utiliser 10 comme rayon quadruplerait le résultat.",
+              "id": "q7",
+              "options": [
+                "Environ 3 768 cm³",
+                "Environ 942 cm³",
+                "Environ 377 cm³",
+                "Environ 471 cm³"
+              ],
+              "question": "Un cylindre a un diamètre de 10 cm et une hauteur de 12 cm. Que vaut environ son volume avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "150π = π × 5² × h = 25π × h, donc h = 150π ÷ 25π = 6 cm.",
+              "id": "q8",
+              "options": ["5 cm", "25 cm", "6 cm", "150 cm"],
+              "question": "Un cylindre de rayon 5 cm a un volume de 150π cm³. Que vaut sa hauteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "66 × 10 = 660 cm³. Pour un prisme, la base peut être n'importe quelle figure plane.",
+              "id": "q9",
+              "options": ["132 cm³", "330 cm³", "76 cm³", "660 cm³"],
+              "question": "Un prisme droit a pour base un parallélogramme d'aire 66 cm² et pour hauteur 10 cm. Que vaut son volume ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "À base et hauteur égales, cône et pyramide valent le tiers du prisme ou du cylindre associé.",
+              "id": "q10",
+              "options": [
+                "Parce que la formule du cône, un tiers de πR²h, est exactement le tiers de la formule analogue du cylindre pour les mêmes R et h.",
+                "Parce que le cône n'a pas de sommet.",
+                "Parce que sa hauteur est toujours réduite.",
+                "Parce que son rayon est plus petit."
+              ],
+              "question": "Pourquoi le volume d'un cône vaut-il le tiers de celui du cylindre de même base et même hauteur ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Volumes du prisme, du cylindre, de la pyramide et du cône"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Quand la longueur est multipliée par 10, l'aire est multipliée par 100 : chaque rang d'unité d'aire vaut un facteur 100.",
+              "id": "q1",
+              "options": [
+                "1 m² = 100 dm².",
+                "1 m² = 10 dm².",
+                "1 dm² = 100 cm².",
+                "1 dm² = 10 cm²."
+              ],
+              "question": "Quelles conversions d'aires sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "3,5 × 10 000 = 35 000 cm². Le facteur 10 000 vient de 100 × 100 pour deux rangs d'unités.",
+              "id": "q2",
+              "options": [
+                "350 cm²",
+                "35 000 cm², car passer du mètre carré au centimètre carré multiplie par 100 deux fois, soit par 10 000.",
+                "350 000 cm²",
+                "3 500 cm²"
+              ],
+              "question": "Que vaut 3,5 m² en centimètres carrés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "450 ÷ 10 000 = 0,045 m². Chaque rang compte pour 100, et il y a deux rangs entre cm² et m².",
+              "id": "q3",
+              "options": ["0,45 m²", "4,5 m²", "0,045 m²", "45 m²"],
+              "question": "Que vaut 450 cm² en mètres carrés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "1 dm² = 100 cm², donc 7 dm² = 700 cm². Le facteur est 100, pas 10.",
+              "id": "q4",
+              "options": ["70 cm²", "7 000 cm²", "77 cm²", "700 cm²"],
+              "question": "Que vaut 7 dm² en centimètres carrés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "1 km² = 100 ha, donc 2,8 × 100 = 280 ha.",
+              "id": "q5",
+              "options": ["280 ha", "28 ha", "2 800 ha", "280 000 ha"],
+              "question": "Que vaut 2,8 km² en hectares ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Il faut multiplier par 10 000 : 1,2 ha = 12 000 m².",
+              "id": "q6",
+              "options": [
+                "120 m²",
+                "12 000 m², car 1 ha = 10 000 m² et donc 1,2 × 10 000 = 12 000.",
+                "1 200 m²",
+                "120 000 m²"
+              ],
+              "question": "Un terrain de 1,2 hectare est vendu par lots. Combien de mètres carrés représente-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "85 000 ÷ 10 000 = 8,5 m² : on divise par 10 000 pour passer des cm² aux m².",
+              "id": "q7",
+              "options": ["0,85 m²", "85 m²", "8,5 m²", "850 m²"],
+              "question": "Que vaut 85 000 cm² en mètres carrés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "0,25 × 10 000 = 2 500 cm². Deux rangs × 100 donnent bien le facteur 10 000.",
+              "id": "q8",
+              "options": ["25 cm²", "250 cm²", "25 000 cm²", "2 500 cm²"],
+              "question": "Que vaut 0,25 m² en centimètres carrés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "40 cm = 0,4 m. Aire : 1,5 × 0,4 = 0,6 m² après homogénéisation des unités.",
+              "id": "q9",
+              "options": ["0,6 m²", "60 m²", "6 m²", "0,06 m²"],
+              "question": "Un rectangle de 1,5 m sur 40 cm a quelle aire en mètres carrés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Parce que chaque côté est multiplié par 10 et que l'aire est le produit des deux côtés, donc 10 × 10 = 100 : le facteur 10 sur les longueurs devient 100 sur les aires.",
+              "id": "q10",
+              "options": [
+                "Parce que le damier compte 100 cases.",
+                "Parce que chaque côté est multiplié par 10 et que l'aire est le produit des deux côtés, donc 10 × 10 = 100.",
+                "Parce que le mètre vaut 100 décimètres.",
+                "Parce que l'aire s'additionne."
+              ],
+              "question": "Pourquoi passer de m² à dm² multiplie-t-il par 100 et non par 10 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Conversions d'aires"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Le litre correspond au décimètre cube : 1 L = 1 dm³ = 1000 cm³ = 1000 mL, et 1 m³ = 1000 dm³ = 1000 L.",
+              "id": "q1",
+              "options": [
+                "1 dm³ = 100 litres.",
+                "1 dm³ = 1 litre.",
+                "1 m³ = 100 litres.",
+                "1 cm³ = 1 millilitre."
+              ],
+              "question": "Quelles équivalences de volume sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "1 dm³ = 1 L, donc 5,2 dm³ = 5,2 L sans changement de nombre.",
+              "id": "q2",
+              "options": ["52 L", "0,52 L", "5,2 L", "520 L"],
+              "question": "Que vaut 5,2 dm³ en litres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "750 ÷ 1000 = 0,75 L. Un litre vaut 1000 cm³, c'est-à-dire 1000 mL.",
+              "id": "q3",
+              "options": [
+                "750 L",
+                "7,5 L",
+                "0,075 L",
+                "0,75 L, car 750 cm³ divisé par 1 000 cm³ par litre donne 0,75 litre."
+              ],
+              "question": "On verse 750 cm³ d'eau dans un verre doseur gradué en litres décimaux. Que lit-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "1 m³ = 1000 L, donc 0,003 × 1000 = 3 L.",
+              "id": "q4",
+              "options": ["3 L", "0,3 L", "30 L", "300 L"],
+              "question": "Que vaut 0,003 m³ en litres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "1 m³ = 1000 dm³ : 2,4 × 1000 = 2400 dm³. Le facteur est 1000, pas 100.",
+              "id": "q5",
+              "options": ["240 dm³", "2 400 dm³", "24 dm³", "240 000 dm³"],
+              "question": "Que vaut 2,4 m³ en décimètres cubes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "3500 ÷ 1000 = 3,5 L. Mille millilitres forment un litre.",
+              "id": "q6",
+              "options": [
+                "35 L",
+                "0,35 L",
+                "3,5 L, car 3 500 mL divisés par 1 000 mL par litre donnent exactement 3,5 litres.",
+                "350 L"
+              ],
+              "question": "Une bouteille affiche 3 500 mL sur son étiquette. Combien de litres contient-elle, en gardant un nombre décimal simple ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "1 dm³ = 1000 cm³, donc 18 × 1000 = 18 000 cm³.",
+              "id": "q7",
+              "options": ["1 800 cm³", "180 cm³", "18 cm³", "18 000 cm³"],
+              "question": "Que vaut 18 dm³ en centimètres cubes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "1 dm × 1 dm × 1 dm = 1 dm³, et 1 dm³ = 1 L par définition des capacités usuelles.",
+              "id": "q8",
+              "options": ["1 L", "10 L", "100 L", "1 000 L"],
+              "question": "Un cube d'arête 1 dm a quel volume en litres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "4,7 × 1000 = 4700 L. Passer du mètre cube au litre multiplie par 1000.",
+              "id": "q9",
+              "options": ["470 L", "4 700 L", "47 000 L", "4,7 L"],
+              "question": "Que vaut 4,7 m³ en litres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Trois dimensions mises à l'échelle 10 donnent un facteur 10³ = 1000 sur les volumes.",
+              "id": "q10",
+              "options": [
+                "Parce qu'il y a 1 000 litres dans un mètre.",
+                "Parce que le volume s'additionne.",
+                "Parce que les trois longueurs sont multipliées par 10, et 10 × 10 × 10 = 1 000 pour le produit des trois dimensions.",
+                "Parce que le litre vaut 1 000 mètres."
+              ],
+              "question": "Pourquoi le facteur entre unités de volume voisines est-il 1 000 plutôt que 100 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Conversions de volumes et de capacités"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Homogénéiser d'abord, calculer avec π ≈ 3,14 et convertir à la fin évite la plupart des erreurs d'unités.",
+              "id": "q1",
+              "options": [
+                "On homogénéise les unités avant tout calcul de produit.",
+                "On mélange mètres et centimètres dans un même produit sans convertir.",
+                "On arrondit π à 3 dès les premières étapes intermédiaires.",
+                "On convertit le résultat dans l'unité demandée en fin de calcul."
+              ],
+              "question": "Quelles démarches sont correctes pour traiter ces problèmes de grandeurs ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Surface du mur : 6 × 2,5 = 15 m². Nombre de pots : 15 ÷ 3 = 5.",
+              "id": "q2",
+              "options": ["3 pots", "4 pots", "15 pots", "5 pots"],
+              "question": "Un mur de 6 m sur 2,5 m doit être peint. Un pot couvre 3 m². Combien faut-il de pots ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sol : 20 m². Carreau : 0,5 × 0,5 = 0,25 m². 20 ÷ 0,25 = 80 carreaux, conversions faites avant.",
+              "id": "q3",
+              "options": [
+                "80 carreaux, car le sol vaut 20 m² et chaque carreau couvre 0,25 m², soit 20 ÷ 0,25 = 80.",
+                "40 carreaux",
+                "20 carreaux",
+                "200 carreaux"
+              ],
+              "question": "Un salon rectangulaire de 5 m sur 4 m est carrelé avec des carreaux carrés de 50 cm de côté. Combien faut-il de carreaux ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Volume : 80 × 40 × 30 = 96 000 cm³, soit 96 L puisque 1000 cm³ = 1 L.",
+              "id": "q4",
+              "options": ["9,6 L", "96 L", "960 L", "60 L"],
+              "question": "Un aquarium mesure 80 cm sur 40 cm sur 30 cm. Quel volume d'eau contient-il en litres, à ras bord ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "10 × 4 × 1,5 = 60 m³. Toutes les dimensions sont en mètres, le résultat est en mètres cubes.",
+              "id": "q5",
+              "options": ["40 m³", "15 m³", "60 m³", "600 m³"],
+              "question": "Une piscine rectangulaire de 10 m sur 4 m a une profondeur uniforme de 1,5 m. Que vaut son volume d'eau en mètres cubes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Volume : 5400 cm³. En litres : 5400 ÷ 1000 = 5,4 L. La conversion finale est indispensable.",
+              "id": "q6",
+              "options": [
+                "540 L",
+                "54 L",
+                "0,54 L",
+                "5,4 L, car 25 × 18 × 12 = 5 400 cm³ et 5 400 ÷ 1 000 = 5,4 litres."
+              ],
+              "question": "Une boîte de 25 cm sur 18 cm sur 12 cm est remplie de jus. Que vaut sa contenance en litres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "π × 7² = 3,14 × 49 = 153,86 cm². Le périmètre vaudrait environ 43,96 cm.",
+              "id": "q7",
+              "options": [
+                "Environ 153,86 cm²",
+                "Environ 43,96 cm²",
+                "Environ 21,98 cm²",
+                "Environ 49 cm²"
+              ],
+              "question": "Une plaque circulaire de rayon 7 cm est découpée dans une feuille. Quelle aire faut-il prévoir avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Aire : ((18 + 22) ÷ 2) × 15 = 20 × 15 = 300 m². Prix : 300 × 12 = 3600 €.",
+              "id": "q8",
+              "options": ["240 €", "3 600 €", "7 200 €", "480 €"],
+              "question": "Un terrain trapézoïdal de bases 18 m et 22 m et de hauteur 15 m est vendu 12 € le mètre carré. Que rapporte la vente ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Volume : π × 2² × 5 = 20π dm³ ≈ 62,8 dm³, soit 62,8 L puisque 1 dm³ = 1 L.",
+              "id": "q9",
+              "options": [
+                "Environ 20 L",
+                "Environ 31,4 L",
+                "Environ 62,8 L",
+                "Environ 125,6 L"
+              ],
+              "question": "Un réservoir cylindrique a un rayon de 2 dm et une hauteur de 5 dm. Que vaut environ sa contenance en litres avec π ≈ 3,14 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Rayon : 2 ÷ 2 = 1 m. Aire : 3,14 × 1 × 1 = 3,14 m². Le périmètre vaudrait environ 6,28 m.",
+              "id": "q10",
+              "options": [
+                "Environ 12,56 m²",
+                "Environ 6,28 m²",
+                "Environ 1,57 m²",
+                "Environ 3,14 m², car le rayon vaut 1 m et l'aire π × 1² vaut donc environ 3,14 m²."
+              ],
+              "question": "Pour une nappe ronde de diamètre 2 m, quelle aire de tissu faut-il prévoir environ avec π ≈ 3,14, et pourquoi diviser le diamètre par 2 ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Problèmes raisonnés : périmètres, aires et volumes"
+        }
+      ],
+      "title": "Périmètres, aires et volumes"
+    }
+  ],
+  "year": "4e"
+}

@@ -1,7 +1,7 @@
 /**
  * ORIGINE CANONIQUE DE L'APPLICATION.
  *
- * `metadataBase` pointait sur `https://mai.val.run`, l'ancien backend Val Town.
+ * `metadataBase` pointait sur `https://mai.val.run`, l'ancien hôte API historique.
  * Toutes les URL absolues des métadonnées (Open Graph, Twitter, icônes) étaient
  * donc construites sur une origine qui n'héberge pas les pages : les
  * prévisualiseurs de partage recevaient des liens vers un service en
@@ -13,6 +13,8 @@
  * même s'il est configuré par erreur — c'est une origine d'API, pas une origine
  * de site.
  */
+
+import { isNetlifyRuntime } from "@/lib/runtime/platform";
 
 export const CANONICAL_ORIGIN_FALLBACK = "https://mai-officiel.vercel.app";
 
@@ -51,13 +53,28 @@ function vercelOrigin(value: string | undefined): string | null {
   );
 }
 
-export function resolveCanonicalOrigin(env: Env = process.env): string {
+export function resolveCanonicalOrigin(env?: Env): string {
+  const effectiveEnv = env ?? process.env;
+  const netlifyPrimeUrl =
+    env === undefined
+      ? process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL
+      : env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL;
+  const netlifyDeployUrl =
+    env === undefined
+      ? process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL
+      : env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL;
   const candidates = [
-    originOf(env.NEXT_PUBLIC_APP_URL),
-    originOf(env.APP_URL),
-    originOf(env.AUTH_URL),
-    vercelOrigin(env.VERCEL_PROJECT_PRODUCTION_URL),
-    vercelOrigin(env.VERCEL_URL),
+    originOf(effectiveEnv.NEXT_PUBLIC_APP_URL),
+    originOf(effectiveEnv.APP_URL),
+    originOf(effectiveEnv.AUTH_URL),
+    vercelOrigin(effectiveEnv.VERCEL_PROJECT_PRODUCTION_URL),
+    vercelOrigin(effectiveEnv.VERCEL_URL),
+    originOf(effectiveEnv.CF_PAGES_URL),
+    originOf(effectiveEnv.DEPLOY_PRIME_URL),
+    originOf(netlifyPrimeUrl),
+    originOf(effectiveEnv.DEPLOY_URL),
+    originOf(netlifyDeployUrl),
+    isNetlifyRuntime(env) ? originOf(effectiveEnv.URL) : null,
   ];
   for (const candidate of candidates) {
     if (candidate) {

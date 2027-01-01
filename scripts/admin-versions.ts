@@ -178,7 +178,7 @@ export async function applyVersionToPackage(
 async function printVersions() {
   const packages = await listPackageVersions();
   console.log(
-    `\n${c.bold}📦 Versions actuelles (${packages.length} paquet(s))${c.reset}`
+    `\n${c.bold}Versions actuelles (${packages.length} paquet(s))${c.reset}`
   );
   for (const [index, pkg] of packages.entries()) {
     const version = pkg.version ?? `${c.red}absente${c.reset}`;
@@ -191,25 +191,25 @@ async function printVersions() {
 function printResult(version: string, result: VersionUpdateResult) {
   if (result.updated.length) {
     console.log(
-      `\n ${c.brightGreen}✅ ${result.updated.length} paquet(s) mis en version ${version}${c.reset}`
+      `\n ${c.brightGreen}[OK] ${result.updated.length} paquet(s) mis en version ${version}${c.reset}`
     );
     for (const label of result.updated)
       console.log(`    ${c.dim}${label}${c.reset}`);
   }
   if (result.unchanged.length) {
     console.log(
-      ` ${c.dim}ℹ️  ${result.unchanged.length} paquet(s) déjà à jour ou sans champ « version ».${c.reset}`
+      ` ${c.dim}[INFO] ${result.unchanged.length} paquet(s) déjà à jour ou sans champ « version ».${c.reset}`
     );
   }
   if (result.errors.length) {
-    console.error(` ${c.red}❌ Échecs :${c.reset}`);
+    console.error(` ${c.red}[ERREUR] Échecs :${c.reset}`);
     for (const error of result.errors) console.error(`    ${error}`);
   }
 }
 
 /** Console interactive des versions, appelée depuis l'option 18 du menu admin. */
 export async function runVersionManager(rl: readline.Interface) {
-  console.log(`\n${c.cyan}🏷️  Versions des paquets du monorepo${c.reset}`);
+  console.log(`\n${c.cyan}Versions des paquets du monorepo${c.reset}`);
   while (true) {
     console.log(`\n  ${c.bold}1${c.reset}  Voir les versions actuelles`);
     console.log(
@@ -235,7 +235,7 @@ export async function runVersionManager(rl: readline.Interface) {
       ).trim();
       if (!isValidVersion(version)) {
         console.error(
-          ` ${c.red}⚠️  Version invalide : « ${version} » (attendu : x.y.z).${c.reset}`
+          ` ${c.red}[ATTENTION] Version invalide : « ${version} » (attendu : x.y.z).${c.reset}`
         );
         await waitEnter(rl);
         continue;
@@ -254,7 +254,7 @@ export async function runVersionManager(rl: readline.Interface) {
       const version = (await rl.question("Nouvelle version : ")).trim();
       if (!isValidVersion(version)) {
         console.error(
-          ` ${c.red}⚠️  Version invalide : « ${version} » (attendu : x.y.z).${c.reset}`
+          ` ${c.red}[ATTENTION] Version invalide : « ${version} » (attendu : x.y.z).${c.reset}`
         );
         await waitEnter(rl);
         continue;
@@ -262,22 +262,24 @@ export async function runVersionManager(rl: readline.Interface) {
       const result = await applyVersionToPackage(selector, version);
       if (!result) {
         console.error(
-          ` ${c.red}⚠️  Paquet introuvable : « ${selector} ».${c.reset}`
+          ` ${c.red}[ATTENTION] Paquet introuvable : « ${selector} ».${c.reset}`
         );
       } else if (result.updated) {
         console.log(
-          `\n ${c.brightGreen}✅ ${result.pkg.name} passe en version ${version}.${c.reset}`
+          `\n ${c.brightGreen}[OK] ${result.pkg.name} passe en version ${version}.${c.reset}`
         );
       } else {
         console.log(
-          `\n ${c.dim}ℹ️  ${result.pkg.name} est déjà en version ${version} ou n'a pas de champ « version ».${c.reset}`
+          `\n ${c.dim}[INFO] ${result.pkg.name} est déjà en version ${version} ou n'a pas de champ « version ».${c.reset}`
         );
       }
       await waitEnter(rl);
       continue;
     }
 
-    console.log(` ${c.red}⚠️  Choix invalide : « ${choice} ».${c.reset}`);
+    console.log(
+      ` ${c.red}[ATTENTION] Choix invalide : « ${choice} ».${c.reset}`
+    );
   }
 }
 

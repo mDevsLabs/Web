@@ -13,6 +13,7 @@ import {
   encodeSegment,
 } from "../../../shared/authorized-api";
 import { sourceRef, truncateText } from "../../../shared/public-api";
+import { createGithubExtendedReadTools } from "./extended-read";
 import manifest from "./index.json";
 
 /**
@@ -808,6 +809,7 @@ export const githubPlugin: PluginDefinition = {
     searchGithubCode: searchGithubCode(deps),
     searchGithubIssues: searchGithubIssues(deps),
     searchGithubRepositories: searchGithubRepositories(deps),
+    ...createGithubExtendedReadTools(deps),
   }),
   manifest: manifest as PluginManifest,
 };

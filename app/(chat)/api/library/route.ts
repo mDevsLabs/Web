@@ -3,6 +3,7 @@ import { readBoundedBody, readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   deleteUserCloudFile,
   getUserCloudFiles,
@@ -31,8 +32,12 @@ export async function GET() {
       return errorResponse("auth_required", { message: "Non authentifié." });
     }
     const { user, userId } = auth;
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
     const [storage, files] = await Promise.all([
-      getUserCloudStorage(userId, user.tier),
+      getUserCloudStorage(userId, tierResult.tier),
       getUserCloudFiles(userId),
     ]);
 
@@ -48,7 +53,9 @@ export async function GET() {
     });
   } catch (error) {
     logError("Erreur API Library GET", error);
-    return errorResponse("internal_error", { message: "Erreur serveur." });
+    return errorResponse("internal_error", {
+      message: "Le service est momentanément indisponible.",
+    });
   }
 }
 
@@ -104,6 +111,11 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const bytes = new Uint8Array(await file.arrayBuffer());
     const upload = await uploadUserCloudFile({
       bytes,
@@ -111,7 +123,7 @@ export async function POST(req: NextRequest) {
       filename: file.name,
       maxFileBytes: MAX_LIBRARY_FILE_SIZE,
       userId,
-      userTier: user.tier,
+      userTier: tierResult.tier,
     });
     if (!upload.ok) {
       return NextResponse.json(upload.payload, {

@@ -3,11 +3,11 @@
 import {
   CheckCircle2Icon,
   HelpCircleIcon,
-  SendIcon,
   TriangleAlertIcon,
 } from "@mdevs/icons";
 import { useMemo, useState } from "react";
 import { z } from "zod";
+import { AiSendIcon } from "@/components/common/ai-action-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -495,7 +495,7 @@ export function AgentUserInputCard({
             size="sm"
             type="button"
           >
-            <SendIcon className="size-3.5" />
+            <AiSendIcon className="size-3.5" />
             {isSubmitting ? "Envoi…" : "Envoyer"}
           </Button>
         )}

@@ -42,6 +42,16 @@ export const experiments: Experiment[] = [
     description: "Rechercher dans les messages de la session ouverte via /find ou <leader>f",
   },
   {
+    id: "compaction_fold",
+    title: "Replier les compactions",
+    description: "Afficher une compaction terminée sur une ligne qui ouvre son résumé",
+  },
+  {
+    id: "terminal-results",
+    title: "Badges de résultat du terminal",
+    description: "Signaler les achèvements et erreurs non lus aux terminaux qui prennent en charge OSC 7501",
+  },
+  {
     id: "rich_media",
     title: "Médias enrichis",
     description: "Vidéo intégrée, visionneuse plein écran et image dans l’image",

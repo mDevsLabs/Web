@@ -1,8 +1,6 @@
 "use client";
 
-import { AlertTriangleIcon as AlertTriangle } from "@mdevs/icons";
 import { useRef, useState } from "react";
-import toast from "react-hot-toast";
 import {
   isAllowedSupportMime,
   SUPPORT_ATTACHMENT_LIMITS,
@@ -14,6 +12,7 @@ import type {
   TicketAttachmentUploadState,
   TicketRole,
 } from "@/components/site/support/ticket-detail/ticket-detail-types";
+import { toast } from "@/components/site/ui/toast-provider";
 import { SITE_API_ROUTES } from "@/lib/site/api-routes";
 
 type UploadResponse = {
@@ -79,16 +78,8 @@ export function useTicketDetailAttachments({
 
     const toUpload = Array.from(files).slice(0, remaining);
     if (files.length > remaining) {
-      toast(
-        `Seuls ${remaining} fichier(s) sur ${files.length} seront uploadés (limite ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET}/rôle).`,
-        {
-          icon: (
-            <AlertTriangle
-              aria-hidden="true"
-              className="h-4 w-4 text-amber-500"
-            />
-          ),
-        }
+      toast.warning(
+        `Seuls ${remaining} fichier(s) sur ${files.length} seront uploadés (limite ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET}/rôle).`
       );
     }
 

@@ -1,3 +1,5 @@
+import { isNetlifyRuntime } from "@/lib/runtime/platform";
+
 /**
  * Résolution de l'URL publique de base pour les endpoints CRON.
  *
@@ -27,6 +29,22 @@ export function getCronBaseUrl(
     return vercelUrl.startsWith("http")
       ? vercelUrl.replace(/\/+$/, "")
       : `https://${vercelUrl.replace(/\/+$/, "")}`;
+  }
+
+  const cfPagesUrl = env.CF_PAGES_URL?.trim();
+  if (cfPagesUrl) {
+    return cfPagesUrl.startsWith("http")
+      ? cfPagesUrl.replace(/\/+$/, "")
+      : `https://${cfPagesUrl.replace(/\/+$/, "")}`;
+  }
+
+  const netlifyUrl =
+    env.DEPLOY_PRIME_URL?.trim() ||
+    (isNetlifyRuntime(env) ? env.URL?.trim() : undefined);
+  if (netlifyUrl) {
+    return netlifyUrl.startsWith("http")
+      ? netlifyUrl.replace(/\/+$/, "")
+      : `https://${netlifyUrl.replace(/\/+$/, "")}`;
   }
 
   return null;

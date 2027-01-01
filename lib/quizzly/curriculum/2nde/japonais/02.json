@@ -1,2193 +1,2414 @@
 {
+  "flashcards": [
+    {
+      "answer": "はは (haha) / ちち (chichi)",
+      "hint": "はは et ちち sont les termes neutres pour « ma mère » et « mon père » ; おかあさん / おとうさん sont polis ou utilisés pour parler des parents d'autrui.",
+      "id": "2nde-japonais-02-fc-1",
+      "question": "Quels mots désignent « mère » et « père » en japonais courant (parlé à la maison) ?"
+    },
+    {
+      "answer": "いえ (ie) / へや (heya)",
+      "hint": "いえ = maison ; へや = chambre/pièce. daigaku = université, nihon = Japon.",
+      "id": "2nde-japonais-02-fc-2",
+      "question": "Quels termes désignent des pièces ou lieux de la maison en japonais ?"
+    },
+    {
+      "answer": "がっこう (gakkou) / せんせい (sensei)",
+      "hint": "学校 gakkou = école ; 先生 sensei = professeur. Les autres ne sont pas scolaires.",
+      "id": "2nde-japonais-02-fc-3",
+      "question": "Quels mots sont liés à l'école ?"
+    },
+    {
+      "answer": "あさ (asa) / ひる (hiru)",
+      "hint": "朝 asa = matin ; 昼 hiru = midi/journée. 夜 yoru = soir ; 日本 = Japon.",
+      "id": "2nde-japonais-02-fc-4",
+      "question": "Quels mots expriment des moments de la journée scolaire ?"
+    }
+  ],
   "id": "2nde-japonais-02",
-  "year": "2nde",
-  "subject": "japonais",
-  "title": "Le quotidien",
   "order": 2,
+  "subject": "japonais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Famille, école et loisirs » et « Décrire et raconter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Famille, école et loisirs",
+      "Unité 2 — Décrire et raconter",
+      "はは et ちち sont les termes neutres pour « ma mère » et « mon père » ; おかあさん / おとうさん sont polis ou utilisés pour parler des parents d'autrui.",
+      "いえ = maison ; へや = chambre/pièce. daigaku = université, nihon = Japon.",
+      "学校 gakkou = école ; 先生 sensei = professeur. Les autres ne sont pas scolaires."
+    ],
+    "summary": "Synthèse de Japonais (2nde) sur « Le quotidien » : Famille, école et loisirs et Décrire et raconter.",
+    "title": "Le quotidien"
+  },
+  "title": "Le quotidien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Famille, école et loisirs",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Les membres de la famille",
           "questions": [
             {
-              "question": "Quels mots désignent « mère » et « père » en japonais courant (parlé à la maison) ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "はは et ちち sont les termes neutres pour « ma mère » et « mon père » ; おかあさん / おとうさん sont polis ou utilisés pour parler des parents d'autrui.",
+              "id": "q1",
               "options": [
                 "はは (haha)",
                 "ちち (chichi)",
                 "おかあさん (okaasan)",
                 "おとうさん (otousan)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "はは et ちち sont les termes neutres pour « ma mère » et « mon père » ; おかあさん / おとうさん sont polis ou utilisés pour parler des parents d'autrui."
+              "question": "Quels mots désignent « mère » et « père » en japonais courant (parlé à la maison) ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment écrit-on « frère aîné » en rōmaji ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "兄 se lit ani (frère aîné). otouto = frère cadet, onii-san = forme polie, imouto = sœur cadette.",
+              "id": "q2",
               "options": ["ani", "otouto", "onii-san", "imouto"],
-              "correctAnswers": [0],
-              "explanation": "兄 se lit ani (frère aîné). otouto = frère cadet, onii-san = forme polie, imouto = sœur cadette."
+              "question": "Comment écrit-on « frère aîné » en rōmaji ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que signifie かぞく (kazoku) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "家族 kazoku = la famille (ensemble des proches).",
+              "id": "q3",
               "options": ["famille", "maison", "parent", "enfant"],
-              "correctAnswers": [0],
-              "explanation": "家族 kazoku = la famille (ensemble des proches)."
+              "question": "Que signifie かぞく (kazoku) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel hiragana correspond au son « ko » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "La ligne K : か ka, き ki, く ku, け ke, こ ko.",
+              "id": "q4",
               "options": ["こ", "き", "く", "け"],
-              "correctAnswers": [0],
-              "explanation": "La ligne K : か ka, き ki, く ku, け ke, こ ko."
+              "question": "Quel hiragana correspond au son « ko » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dit-on « grand-mère (côté maternel) » en japonais neutre ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "祖母 sobo = ma grand-mère (ligne maternelle en registre neutre).",
+              "id": "q5",
               "options": [
                 "そぼ (sobo)",
                 "ばば (baba)",
                 "おばあさん (obaasan)",
                 "ちち (chichi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "祖母 sobo = ma grand-mère (ligne maternelle en registre neutre)."
+              "question": "Comment dit-on « grand-mère (côté maternel) » en japonais neutre ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire いもうと (imouto) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "妹 imouto = petite sœur (cadette).",
+              "id": "q6",
               "options": ["sœur cadette", "sœur aînée", "cousin", "fille"],
-              "correctAnswers": [0],
-              "explanation": "妹 imouto = petite sœur (cadette)."
+              "question": "Que veut dire いもうと (imouto) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quelle lecture en rōmaji pour あに (frère aîné) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "兄 s'écrit あに et se romanise ani.",
+              "id": "q7",
               "options": ["ani", "ane", "onii", "otoko"],
-              "correctAnswers": [0],
-              "explanation": "兄 s'écrit あに et se romanise ani."
+              "question": "Quelle lecture en rōmaji pour あに (frère aîné) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Dans おとうと (otouto), que signifie le mot ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "弟 otouto = frère cadet.",
+              "id": "q8",
               "options": ["frère cadet", "oncle", "cousin", "fils"],
-              "correctAnswers": [0],
-              "explanation": "弟 otouto = frère cadet."
+              "question": "Dans おとうと (otouto), que signifie le mot ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel mot japonais correspond à « enfant » (général) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "子供 kodomo = enfant.",
+              "id": "q9",
               "options": [
                 "こども (kodomo)",
                 "かぞく (kazoku)",
                 "がくせい (gakusei)",
                 "せんせい (sensei)"
               ],
-              "correctAnswers": [0],
-              "explanation": "子供 kodomo = enfant."
+              "question": "Quel mot japonais correspond à « enfant » (général) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment écrit-on « sœur aînée » en hiragana (lecture courante du kanji 姉) ?",
-              "type": "single_choice",
-              "options": ["あね", "いもうと", "おねえさん", "はは"],
               "correctAnswers": [0],
-              "explanation": "姉 en registre neutre se lit あね (ane)."
+              "explanation": "姉 en registre neutre se lit あね (ane).",
+              "id": "q10",
+              "options": ["あね", "いもうと", "おねえさん", "はは"],
+              "question": "Comment écrit-on « sœur aînée » en hiragana (lecture courante du kanji 姉) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les membres de la famille"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "À la maison",
           "questions": [
             {
-              "question": "Quels termes désignent des pièces ou lieux de la maison en japonais ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "いえ = maison ; へや = chambre/pièce. daigaku = université, nihon = Japon.",
+              "id": "q1",
               "options": [
                 "いえ (ie)",
                 "へや (heya)",
                 "だいがく (daigaku)",
                 "にほん (nihon)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "いえ = maison ; へや = chambre/pièce. daigaku = université, nihon = Japon."
+              "question": "Quels termes désignent des pièces ou lieux de la maison en japonais ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Que signifie いえ (ie) ?",
-              "type": "single_choice",
-              "options": ["maison / chez soi", "école", "parc", "magasin"],
               "correctAnswers": [0],
-              "explanation": "家 ie = maison, foyer."
+              "explanation": "家 ie = maison, foyer.",
+              "id": "q2",
+              "options": ["maison / chez soi", "école", "parc", "magasin"],
+              "question": "Que signifie いえ (ie) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dit-on « chambre » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "部屋 heya = pièce, chambre.",
+              "id": "q3",
               "options": [
                 "へや (heya)",
                 "みせ (mise)",
                 "えき (eki)",
                 "がっこう (gakkou)"
               ],
-              "correctAnswers": [0],
-              "explanation": "部屋 heya = pièce, chambre."
+              "question": "Comment dit-on « chambre » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel rōmaji pour キッチン emprunté courant « cuisine » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "キッチン kicchin (emprunt) = cuisine moderne.",
+              "id": "q4",
               "options": ["kicchin", "kyoushitsu", "toire", "ima"],
-              "correctAnswers": [0],
-              "explanation": "キッチン kicchin (emprunt) = cuisine moderne."
+              "question": "Quel rōmaji pour キッチン emprunté courant « cuisine » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire いま (ima) dans le contexte maison ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "居間 ima = salon. Attention : いま se prononce pareil pour « maintenant » (kanji 今) selon le contexte.",
+              "id": "q5",
               "options": [
                 "salon / pièce à vivre",
                 "maintenant",
                 "demain",
                 "porte"
               ],
-              "correctAnswers": [0],
-              "explanation": "居間 ima = salon. Attention : いま se prononce pareil pour « maintenant » (kanji 今) selon le contexte."
+              "question": "Que veut dire いま (ima) dans le contexte maison ?",
+              "type": "single_choice"
             },
             {
-              "question": "Lecture hiragana de « e » (devant) en まえ (devant) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "前 mae : ま + え = devant.",
+              "id": "q6",
               "options": ["え", "あ", "お", "い"],
-              "correctAnswers": [0],
-              "explanation": "前 mae : ま + え = devant."
+              "question": "Lecture hiragana de « e » (devant) en まえ (devant) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dit-on « salle de bains / bain » souvent entendu ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "お風呂 ofuro = bain japonais.",
+              "id": "q7",
               "options": [
                 "おふろ (ofuro)",
                 "べんきょう (benkyou)",
                 "ごはん (gohan)",
                 "でんわ (denwa)"
               ],
-              "correctAnswers": [0],
-              "explanation": "お風呂 ofuro = bain japonais."
+              "question": "Comment dit-on « salle de bains / bain » souvent entendu ?",
+              "type": "single_choice"
             },
             {
-              "question": "Signification de うち (uchi) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "うち uchi = chez nous, ma maison (registre familier).",
+              "id": "q8",
               "options": [
                 "chez moi / ma maison (familier)",
                 "dehors",
                 "école",
                 "gare"
               ],
-              "correctAnswers": [0],
-              "explanation": "うち uchi = chez nous, ma maison (registre familier)."
+              "question": "Signification de うち (uchi) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel mot pour « jardin » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "庭 niwa = jardin.",
+              "id": "q9",
               "options": [
                 "にわ (niwa)",
                 "うみ (umi)",
                 "やま (yama)",
                 "みち (michi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "庭 niwa = jardin."
+              "question": "Quel mot pour « jardin » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de トイレ (toilettes) ?",
-              "type": "single_choice",
-              "options": ["toire", "tori", "tokoro", "tomodachi"],
               "correctAnswers": [0],
-              "explanation": "トイレ toire = toilettes (emprunt)."
+              "explanation": "トイレ toire = toilettes (emprunt).",
+              "id": "q10",
+              "options": ["toire", "tori", "tokoro", "tomodachi"],
+              "question": "Rōmaji de トイレ (toilettes) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À la maison"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "L'école",
           "questions": [
             {
-              "question": "Quels mots sont liés à l'école ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "学校 gakkou = école ; 先生 sensei = professeur. Les autres ne sont pas scolaires.",
+              "id": "q1",
               "options": [
                 "がっこう (gakkou)",
                 "せんせい (sensei)",
                 "レストラン (resutoran)",
                 "うみ (umi)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "学校 gakkou = école ; 先生 sensei = professeur. Les autres ne sont pas scolaires."
+              "question": "Quels mots sont liés à l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Que signifie がくせい (gakusei) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "学生 gakusei = élève, étudiant.",
+              "id": "q2",
               "options": [
                 "élève / étudiant",
                 "professeur",
                 "directeur",
                 "classe"
               ],
-              "correctAnswers": [0],
-              "explanation": "学生 gakusei = élève, étudiant."
+              "question": "Que signifie がくせい (gakusei) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dit-on « cours / leçon » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "授業 jugyou = cours.",
+              "id": "q3",
               "options": [
                 "じゅぎょう (jugyou)",
                 "しごと (shigoto)",
                 "りょこう (ryokou)",
                 "スポーツ (supootsu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "授業 jugyou = cours."
+              "question": "Comment dit-on « cours / leçon » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel hiragana pour « ga » dans がっこう ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "学校 : が (ga) avec dakuten.",
+              "id": "q4",
               "options": ["が", "か", "ぎ", "ぐ"],
-              "correctAnswers": [0],
-              "explanation": "学校 : が (ga) avec dakuten."
+              "question": "Quel hiragana pour « ga » dans がっこう ?",
+              "type": "single_choice"
             },
             {
-              "question": "Signification de きょうしつ (kyoushitsu) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "教室 kyoushitsu = salle de classe.",
+              "id": "q5",
               "options": [
                 "salle de classe",
                 "bibliothèque",
                 "cantine",
                 "cour de récréation"
               ],
-              "correctAnswers": [0],
-              "explanation": "教室 kyoushitsu = salle de classe."
+              "question": "Signification de きょうしつ (kyoushitsu) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de べんきょう (étudier) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "勉強 benkyou = étude, révisions.",
+              "id": "q6",
               "options": ["benkyou", "benri", "bento", "byouin"],
-              "correctAnswers": [0],
-              "explanation": "勉強 benkyou = étude, révisions."
+              "question": "Rōmaji de べんきょう (étudier) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire テスト (tesuto) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Emprunt anglais test = contrôle.",
+              "id": "q7",
               "options": ["contrôle / test", "texte", "temps", "thé"],
-              "correctAnswers": [0],
-              "explanation": "Emprunt anglais test = contrôle."
+              "question": "Que veut dire テスト (tesuto) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dit-on « devoirs (scolaires) » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "宿題 shukudai = devoirs.",
+              "id": "q8",
               "options": [
                 "しゅくだい (shukudai)",
                 "しごと (shigoto)",
                 "おかね (okane)",
                 "てがみ (tegami)"
               ],
-              "correctAnswers": [0],
-              "explanation": "宿題 shukudai = devoirs."
+              "question": "Comment dit-on « devoirs (scolaires) » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de ともだち (tomodachi) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "友達 tomodachi = ami.",
+              "id": "q9",
               "options": ["ami(e)", "professeur", "frère", "voisin"],
-              "correctAnswers": [0],
-              "explanation": "友達 tomodachi = ami."
+              "question": "Sens de ともだち (tomodachi) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quelle matière : すうがく (suugaku) ?",
-              "type": "single_choice",
-              "options": ["mathématiques", "japonais", "anglais", "sport"],
               "correctAnswers": [0],
-              "explanation": "数学 suugaku = maths."
+              "explanation": "数学 suugaku = maths.",
+              "id": "q10",
+              "options": ["mathématiques", "japonais", "anglais", "sport"],
+              "question": "Quelle matière : すうがく (suugaku) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'école"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Horaires scolaires",
           "questions": [
             {
-              "question": "Quels mots expriment des moments de la journée scolaire ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "朝 asa = matin ; 昼 hiru = midi/journée. 夜 yoru = soir ; 日本 = Japon.",
+              "id": "q1",
               "options": [
                 "あさ (asa)",
                 "ひる (hiru)",
                 "よる (yoru)",
                 "にほん (nihon)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "朝 asa = matin ; 昼 hiru = midi/journée. 夜 yoru = soir ; 日本 = Japon."
+              "question": "Quels mots expriment des moments de la journée scolaire ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dit-on « lundi » en japonais ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "月曜日 getsuyoubi = lundi (jour de la lune).",
+              "id": "q2",
               "options": [
                 "げつようび (getsuyoubi)",
                 "かようび (kayoubi)",
                 "もくようび (mokuyoubi)",
                 "にちようび (nichiyoubi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "月曜日 getsuyoubi = lundi (jour de la lune)."
+              "question": "Comment dit-on « lundi » en japonais ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que signifie きょう (kyou) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "今日 kyou = aujourd'hui.",
+              "id": "q3",
               "options": ["aujourd'hui", "hier", "demain", "semaine"],
-              "correctAnswers": [0],
-              "explanation": "今日 kyou = aujourd'hui."
+              "question": "Que signifie きょう (kyou) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de まいにち (tous les jours) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "毎日 mainichi = chaque jour.",
+              "id": "q4",
               "options": ["mainichi", "maiasa", "mada", "motto"],
-              "correctAnswers": [0],
-              "explanation": "毎日 mainichi = chaque jour."
+              "question": "Rōmaji de まいにち (tous les jours) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de じかん (jikan) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "時間 jikan = temps, heure(s).",
+              "id": "q5",
               "options": [
                 "heure / temps",
                 "minute seulement",
                 "semaine",
                 "mois"
               ],
-              "correctAnswers": [0],
-              "explanation": "時間 jikan = temps, heure(s)."
+              "question": "Sens de じかん (jikan) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dit-on « 8 heures » (forme simple) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "八時 hachiji = 8 h.",
+              "id": "q6",
               "options": [
                 "はちじ (hachiji)",
                 "はちにん (hachinin)",
                 "やっつ (yattsu)",
                 "はちがつ (hachigatsu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "八時 hachiji = 8 h."
+              "question": "Comment dit-on « 8 heures » (forme simple) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel jour : 金曜日 (kinyoubi) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "金曜日 = vendredi (jour de l'or/métal).",
+              "id": "q7",
               "options": ["vendredi", "jeudi", "samedi", "mercredi"],
-              "correctAnswers": [0],
-              "explanation": "金曜日 = vendredi (jour de l'or/métal)."
+              "question": "Quel jour : 金曜日 (kinyoubi) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Hiragana du chiffre 9 lu « ku » seul ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Neuf : 九 → ku ou kyuu selon comptage ; en 9 objets on dit きゅう often.",
+              "id": "q8",
               "options": ["きゅう / く (contexte)", "き", "こ", "け"],
-              "correctAnswers": [0],
-              "explanation": "Neuf : 九 → ku ou kyuu selon comptage ; en 9 objets on dit きゅう often."
+              "question": "Hiragana du chiffre 9 lu « ku » seul ?",
+              "type": "single_choice"
             },
             {
-              "question": "Signification de はじまる (hajimaru) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "始まる hajimaru = commencer (intransitif).",
+              "id": "q9",
               "options": ["commencer", "finir", "ouvrir (un livre)", "fermer"],
-              "correctAnswers": [0],
-              "explanation": "始まる hajimaru = commencer (intransitif)."
+              "question": "Signification de はじまる (hajimaru) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire おわる (owaru) ?",
-              "type": "single_choice",
-              "options": ["se terminer / finir", "dormir", "manger", "jouer"],
               "correctAnswers": [0],
-              "explanation": "終わる owaru = finir."
+              "explanation": "終わる owaru = finir.",
+              "id": "q10",
+              "options": ["se terminer / finir", "dormir", "manger", "jouer"],
+              "question": "Que veut dire おわる (owaru) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Horaires scolaires"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Loisirs et sport",
           "questions": [
             {
-              "question": "Quels mots concernent les loisirs ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Sport et musique = loisirs ; hôpital et banque non.",
+              "id": "q1",
               "options": [
                 "スポーツ (supootsu)",
                 "おんがく (ongaku)",
                 "びょういん (byouin)",
                 "ぎんこう (ginkou)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Sport et musique = loisirs ; hôpital et banque non."
+              "question": "Quels mots concernent les loisirs ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dit-on « lire » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "読む yomu = lire.",
+              "id": "q2",
               "options": [
                 "よむ (yomu)",
                 "かく (kaku)",
                 "きく (kiku)",
                 "みる (miru)"
               ],
-              "correctAnswers": [0],
-              "explanation": "読む yomu = lire."
+              "question": "Comment dit-on « lire » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de うた (uta) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "歌 uta = chanson.",
+              "id": "q3",
               "options": ["chanson", "photo", "film", "jeu vidéo"],
-              "correctAnswers": [0],
-              "explanation": "歌 uta = chanson."
+              "question": "Sens de うた (uta) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de サッカー ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "サッカー sakkaa = football.",
+              "id": "q4",
               "options": ["sakkaa", "sake", "sakura", "sabishii"],
-              "correctAnswers": [0],
-              "explanation": "サッカー sakkaa = football."
+              "question": "Rōmaji de サッカー ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que signifie えいが (eiga) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "映画 eiga = film.",
+              "id": "q5",
               "options": [
                 "cinéma / film",
                 "image fixe",
-                " télévision",
-                " théâtre seulement"
+                "télévision",
+                "théâtre seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "映画 eiga = film."
+              "question": "Que signifie えいが (eiga) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dit-on « jouer (s'amuser) » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "遊ぶ asobu = jouer, s'amuser.",
+              "id": "q6",
               "options": [
                 "あそぶ (asobu)",
                 "はたらく (hataraku)",
                 "ねる (neru)",
                 "あるく (aruku)"
               ],
-              "correctAnswers": [0],
-              "explanation": "遊ぶ asobu = jouer, s'amuser."
+              "question": "Comment dit-on « jouer (s'amuser) » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Signification de テニス (tenisu) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Emprunt tennis.",
+              "id": "q7",
               "options": ["tennis", "natation", "basket", "judo"],
-              "correctAnswers": [0],
-              "explanation": "Emprunt tennis."
+              "question": "Signification de テニス (tenisu) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel verbe : « écouter (musique) » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "聞く kiku = écouter.",
+              "id": "q8",
               "options": [
                 "きく (kiku)",
                 "みる (miru)",
                 "のむ (nomu)",
                 "たべる (taberu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "聞く kiku = écouter."
+              "question": "Quel verbe : « écouter (musique) » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire しゅみ (shumi) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "趣味 shumi = hobby.",
+              "id": "q9",
               "options": [
                 "passe-temps / hobby",
                 "travail",
                 "devoir",
                 "maladie"
               ],
-              "correctAnswers": [0],
-              "explanation": "趣味 shumi = hobby."
+              "question": "Que veut dire しゅみ (shumi) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de ピアノ ?",
-              "type": "single_choice",
-              "options": ["piano", "piza", "pikku", "panda"],
               "correctAnswers": [0],
-              "explanation": "ピアノ piano = piano."
+              "explanation": "ピアノ piano = piano.",
+              "id": "q10",
+              "options": ["piano", "piza", "pikku", "panda"],
+              "question": "Rōmaji de ピアノ ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Loisirs et sport"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Sorties entre amis",
           "questions": [
             {
-              "question": "Quels lieux de sortie sont courants en 2nde ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Parc et café = sorties ; université/hôpital moins « loisir » immédiat.",
+              "id": "q1",
               "options": [
                 "こうえん (kouen)",
                 "カフェ (kafe)",
                 "だいがく (daigaku)",
                 "びょういん (byouin)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Parc et café = sorties ; université/hôpital moins « loisir » immédiat."
+              "question": "Quels lieux de sortie sont courants en 2nde ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dit-on « parc » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "公園 kouen = parc.",
+              "id": "q2",
               "options": [
                 "こうえん (kouen)",
                 "えき (eki)",
                 "みせ (mise)",
                 "うみ (umi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "公園 kouen = parc."
+              "question": "Comment dit-on « parc » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de いっしょに (issho ni) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "一緒に issho ni = ensemble.",
+              "id": "q3",
               "options": ["ensemble", "seul", "avant", "après"],
-              "correctAnswers": [0],
-              "explanation": "一緒に issho ni = ensemble."
+              "question": "Sens de いっしょに (issho ni) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 買い物 (shopping) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "買い物 kaimono = courses, shopping.",
+              "id": "q4",
               "options": ["kaimono", "kaisha", "kaeru", "kawaii"],
-              "correctAnswers": [0],
-              "explanation": "買い物 kaimono = courses, shopping."
+              "question": "Rōmaji de 買い物 (shopping) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que signifie たのしい (tanoshii) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "楽しい tanoshii = amusant, joyeux.",
+              "id": "q5",
               "options": [
                 "amusant / agréable",
                 "triste",
                 "difficile",
                 "dangereux"
               ],
-              "correctAnswers": [0],
-              "explanation": "楽しい tanoshii = amusant, joyeux."
+              "question": "Que signifie たのしい (tanoshii) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment inviter : « On y va ? » (forme simple) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "行こう ikou = allons-y ! (invitation familière).",
+              "id": "q6",
               "options": [
                 "いこう (ikou)",
                 "いく (iku)",
                 "きた (kita)",
                 "きます (kimasu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "行こう ikou = allons-y ! (invitation familière)."
+              "question": "Comment inviter : « On y va ? » (forme simple) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Signification de えき (eki) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "駅 eki = gare.",
+              "id": "q7",
               "options": ["gare", "aéroport", "port", "arrêt de bus seulement"],
-              "correctAnswers": [0],
-              "explanation": "駅 eki = gare."
+              "question": "Signification de えき (eki) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel mot pour « photo (appareil) » emprunté ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "カメラ kamera = appareil photo.",
+              "id": "q8",
               "options": [
                 "カメラ (kamera)",
                 "ラジオ (rajo)",
                 "パソコン (pasokon)",
                 "テレビ (terebi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "カメラ kamera = appareil photo."
+              "question": "Quel mot pour « photo (appareil) » emprunté ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire まつ (matsu) au présent ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "待つ matsu = attendre.",
+              "id": "q9",
               "options": ["attendre", "rencontrer", "quitter", "oublier"],
-              "correctAnswers": [0],
-              "explanation": "待つ matsu = attendre."
+              "question": "Que veut dire まつ (matsu) au présent ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 会う (rencontrer) ?",
-              "type": "single_choice",
-              "options": ["au", "iu", "ou", "ae"],
               "correctAnswers": [0],
-              "explanation": "会う au = rencontrer quelqu'un."
+              "explanation": "会う au = rencontrer quelqu'un.",
+              "id": "q10",
+              "options": ["au", "iu", "ou", "ae"],
+              "question": "Rōmaji de 会う (rencontrer) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sorties entre amis"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Repas et goûters",
           "questions": [
             {
-              "question": "Quels mots concernent manger au quotidien ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "ごはん = riz/repas ; 水 mizu = eau. Téléphone et chaussures non.",
+              "id": "q1",
               "options": [
                 "ごはん (gohan)",
                 "みず (mizu)",
                 "でんわ (denwa)",
                 "くつ (kutsu)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "ごはん = riz/repas ; 水 mizu = eau. Téléphone et chaussures non."
+              "question": "Quels mots concernent manger au quotidien ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dit-on « manger » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "食べる taberu = manger.",
+              "id": "q2",
               "options": [
                 "たべる (taberu)",
                 "のむ (nomu)",
                 "ねる (neru)",
                 "はなす (hanasu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "食べる taberu = manger."
+              "question": "Comment dit-on « manger » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de あさごはん (asagohan) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "朝ごはん = repas du matin.",
+              "id": "q3",
               "options": [
                 "petit-déjeuner",
                 "déjeuner",
                 "dîner",
                 "goûter seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "朝ごはん = repas du matin."
+              "question": "Sens de あさごはん (asagohan) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de おちゃ (thé) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "お茶 ocha = thé (souvent romanisé ocha).",
+              "id": "q4",
               "options": ["ocha", "ocha vs otya", "osake", "onigiri"],
-              "correctAnswers": [0],
-              "explanation": "お茶 ocha = thé (souvent romanisé ocha)."
+              "question": "Rōmaji de おちゃ (thé) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que signifie おにぎり (onigiri) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "おにぎり = riz en boule.",
+              "id": "q5",
               "options": ["boulette de riz", "soupe", "salade", "pâtes"],
-              "correctAnswers": [0],
-              "explanation": "おにぎり = riz en boule."
+              "question": "Que signifie おにぎり (onigiri) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dit-on « boire » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "飲む nomu = boire.",
+              "id": "q6",
               "options": [
                 "のむ (nomu)",
                 "みる (miru)",
                 "かう (kau)",
                 "つくる (tsukuru)"
               ],
-              "correctAnswers": [0],
-              "explanation": "飲む nomu = boire."
+              "question": "Comment dit-on « boire » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Signification de おいしい (oishii) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "美味しい oishii = bon, délicieux.",
+              "id": "q7",
               "options": ["délicieux", "cher", "froid", "épicé seulement"],
-              "correctAnswers": [0],
-              "explanation": "美味しい oishii = bon, délicieux."
+              "question": "Signification de おいしい (oishii) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel mot : « lait » emprunté ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "ミルク miruku = lait.",
+              "id": "q8",
               "options": [
                 "ミルク (miruku)",
                 "ミート (miito)",
                 "メロン (meron)",
                 "マンガ (manga)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ミルク miruku = lait."
+              "question": "Quel mot : « lait » emprunté ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire レストラン (resutoran) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Emprunt restaurant.",
+              "id": "q9",
               "options": [
                 "restaurant",
                 "supermarché",
                 "cuisine maison",
                 "cantine scolaire seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Emprunt restaurant."
+              "question": "Que veut dire レストラン (resutoran) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Hiragana de « su » dans すし (sushi lu souvent sushi) ?",
-              "type": "single_choice",
-              "options": ["す", "し", "さ", "せ"],
               "correctAnswers": [0],
-              "explanation": "寿司 : す + し ; le premier caractère est す."
+              "explanation": "寿司 : す + し ; le premier caractère est す.",
+              "id": "q10",
+              "options": ["す", "し", "さ", "せ"],
+              "question": "Hiragana de « su » dans すし (sushi lu souvent sushi) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Repas et goûters"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Hiragana du quotidien",
           "questions": [
             {
-              "question": "Quels hiragana sont des voyelles de base ?",
-              "type": "multiple_choice",
-              "options": ["あ", "い", "つ", "ん"],
               "correctAnswers": [0, 1],
-              "explanation": "あ a et い i sont voyelles ; つ tsu, ん n sont consonnes."
+              "explanation": "あ a et い i sont voyelles ; つ tsu, ん n sont consonnes.",
+              "id": "q1",
+              "options": ["あ", "い", "つ", "ん"],
+              "question": "Quels hiragana sont des voyelles de base ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Quelle lecture pour ふ ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "ふ se romanise fu en Hepburn moderne.",
+              "id": "q2",
               "options": ["fu", "hu (ancien)", "pu", "bu"],
-              "correctAnswers": [0],
-              "explanation": "ふ se romanise fu en Hepburn moderne."
+              "question": "Quelle lecture pour ふ ?",
+              "type": "single_choice"
             },
             {
-              "question": "Combien de caractères dans la ligne « sa » (さしすせそ) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Chaque ligne kana de base a 5 sons.",
+              "id": "q3",
               "options": ["5", "4", "10", "3"],
-              "correctAnswers": [0],
-              "explanation": "Chaque ligne kana de base a 5 sons."
+              "question": "Combien de caractères dans la ligne « sa » (さしすせそ) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de め ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "め = me (ligne ma).",
+              "id": "q4",
               "options": ["me", "ma", "mi", "mo"],
-              "correctAnswers": [0],
-              "explanation": "め = me (ligne ma)."
+              "question": "Rōmaji de め ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel caractère pour « wo » particule (rare) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "を wo marque souvent l'objet (prononcé o).",
+              "id": "q5",
               "options": ["を", "お", "わ", "ゔ"],
-              "correctAnswers": [0],
-              "explanation": "を wo marque souvent l'objet (prononcé o)."
+              "question": "Quel caractère pour « wo » particule (rare) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Lecture de っ (petit tsu) dans がっこう ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Le petit っ indique une consonne geminée : gakkou.",
+              "id": "q6",
               "options": [
                 "double consonne (pause)",
                 "tsu long",
                 "u muet",
                 "ignore"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le petit っ indique une consonne geminée : gakkou."
+              "question": "Lecture de っ (petit tsu) dans がっこう ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quel hiragana : « ri » n'existe pas ; on écrit ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "り se romanise ri en Hepburn (ra line).",
+              "id": "q7",
               "options": ["り (ra line)", "りい", "いり", "ル"],
-              "correctAnswers": [0],
-              "explanation": "り se romanise ri en Hepburn (ra line)."
+              "question": "Quel hiragana : « ri » n'existe pas ; on écrit ?",
+              "type": "single_choice"
             },
             {
-              "question": "Son de じ (ji) vient de quelle ligne modifiée ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "し + deux points = じ ji.",
+              "id": "q8",
               "options": [
                 "sa + dakuten",
                 "ta + dakuten",
                 "ka + dakuten",
                 "ha + dakuten"
               ],
-              "correctAnswers": [0],
-              "explanation": "し + deux points = じ ji."
+              "question": "Son de じ (ji) vient de quelle ligne modifiée ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de ちいさい (petit) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "小さい chiisai = petit.",
+              "id": "q9",
               "options": ["chiisai", "chiisa", "tiisai", "shii sai"],
-              "correctAnswers": [0],
-              "explanation": "小さい chiisai = petit."
+              "question": "Rōmaji de ちいさい (petit) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que représente ん ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "ん = n nasal syllabique unique.",
+              "id": "q10",
               "options": [
                 "nasale en fin de syllabe",
                 "voyelle",
                 "double voyelle",
                 "ponctuation"
               ],
-              "correctAnswers": [0],
-              "explanation": "ん = n nasal syllabique unique."
+              "question": "Que représente ん ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hiragana du quotidien"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Phrases simples sur la famille",
           "questions": [
             {
-              "question": "Quelles traductions sont correctes pour présenter sa famille ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Phrase sur la taille de la famille et statut d'élève ; les autres sont vraies mais pas « famille ».",
+              "id": "q1",
               "options": [
                 "かぞくは よにん です (Kazoku wa yonin desu)",
                 "わたしは がくせい です (Watashi wa gakusei desu)",
                 "これは ペン です",
                 "にほんごは むずかしい です"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Phrase sur la taille de la famille et statut d'élève ; les autres sont vraies mais pas « famille »."
+              "question": "Quelles traductions sont correctes pour présenter sa famille ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dire « Il y a quatre personnes dans ma famille » (modèle simple) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "四人 yonin = quatre personnes ; 家族は…です.",
+              "id": "q2",
               "options": [
                 "かぞくは よにん です",
                 "かぞくは みっつ です",
                 "いえは よにん です",
                 "ともだちは よにん です"
               ],
-              "correctAnswers": [0],
-              "explanation": "四人 yonin = quatre personnes ; 家族は…です."
+              "question": "Comment dire « Il y a quatre personnes dans ma famille » (modèle simple) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Particule de thème dans わたしは がくせい です ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "は marque le thème de la phrase.",
+              "id": "q3",
               "options": ["は (wa)", "が (ga)", "を (o)", "に (ni)"],
-              "correctAnswers": [0],
-              "explanation": "は marque le thème de la phrase."
+              "question": "Particule de thème dans わたしは がくせい です ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de これ (kore) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "これ = chose proche du locuteur.",
+              "id": "q4",
               "options": [
                 "ceci (près de moi)",
                 "cela (près de vous)",
                 "cela là-bas",
                 "question"
               ],
-              "correctAnswers": [0],
-              "explanation": "これ = chose proche du locuteur."
+              "question": "Sens de これ (kore) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 兄弟 (frères et sœurs) lu kyoudai ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "兄弟 kyoudai = frères (parfois fratrie).",
+              "id": "q5",
               "options": ["kyoudai", "kyoudai vs shimai", "kazoku", "kodomo"],
-              "correctAnswers": [0],
-              "explanation": "兄弟 kyoudai = frères (parfois fratrie)."
+              "question": "Rōmaji de 兄弟 (frères et sœurs) lu kyoudai ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « mon père » poliment à un ami ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Pour « mon père » on dit ちち ; おとうさん = votre père ou poli général.",
+              "id": "q6",
               "options": [
                 "ちち (humble) vs おとうさん (your father polite)",
                 "はは",
                 "あに",
                 "Sensei"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pour « mon père » on dit ちち ; おとうさん = votre père ou poli général."
+              "question": "Comment dire « mon père » poliment à un ami ?",
+              "type": "single_choice"
             },
             {
-              "question": "Fin de phrase polie : です signifie ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "です = copule polie.",
+              "id": "q7",
               "options": ["être (poli)", "passé", "négation", "question seule"],
-              "correctAnswers": [0],
-              "explanation": "です = copule polie."
+              "question": "Fin de phrase polie : です signifie ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire だれ (dare) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "誰 dare = qui.",
+              "id": "q8",
               "options": ["qui ?", "où ?", "quoi ?", "quand ?"],
-              "correctAnswers": [0],
-              "explanation": "誰 dare = qui."
+              "question": "Que veut dire だれ (dare) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Négation polie de です ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Forme négative polie standard.",
+              "id": "q9",
               "options": [
                 "ではありません / じゃありません",
                 "ですね",
                 "でした",
                 "ましょう"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme négative polie standard."
+              "question": "Négation polie de です ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot pour « sœur » en général (forme polie courante) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Aînée お姉さん, cadette 妹 ; poli selon contexte.",
+              "id": "q10",
               "options": [
                 "おねえさん / いもうと selon âge",
                 "おにいさん",
                 "おかあさん",
                 "おじいさん"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aînée お姉さん, cadette 妹 ; poli selon contexte."
+              "question": "Mot pour « sœur » en général (forme polie courante) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases simples sur la famille"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision unité 1",
           "questions": [
             {
-              "question": "Quels mots appartiennent au thème « école et loisirs » ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Étudier et jouer ; banque et médicament hors thème.",
+              "id": "q1",
               "options": [
                 "べんきょう (benkyou)",
                 "あそぶ (asobu)",
                 "ぎんこう (ginkou)",
                 "くすり (kusuri)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Étudier et jouer ; banque et médicament hors thème."
+              "question": "Quels mots appartiennent au thème « école et loisirs » ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Traduction de « professeur » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "先生 sensei = professeur, maître.",
+              "id": "q2",
               "options": [
                 "せんせい (sensei)",
                 "がくせい (gakusei)",
                 "いしゃ (isha)",
                 "かいしゃいん (kaishain)"
               ],
-              "correctAnswers": [0],
-              "explanation": "先生 sensei = professeur, maître."
+              "question": "Traduction de « professeur » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 友達 ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "友達 tomodachi.",
+              "id": "q3",
               "options": ["tomodachi", "tomodati", "tomo dachi", "domachi"],
-              "correctAnswers": [0],
-              "explanation": "友達 tomodachi."
+              "question": "Rōmaji de 友達 ?",
+              "type": "single_choice"
             },
             {
-              "question": "Hiragana : 学校 se lit ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "がっこう gakkou avec gemination.",
+              "id": "q4",
               "options": ["がっこう", "がくこう", "がっこ", "がこう"],
-              "correctAnswers": [0],
-              "explanation": "がっこう gakkou avec gemination."
+              "question": "Hiragana : 学校 se lit ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de 毎週 (maishuu) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "毎週 = toutes les semaines.",
+              "id": "q5",
               "options": [
                 "chaque semaine",
                 "chaque mois",
                 "chaque année",
                 "chaque jour"
               ],
-              "correctAnswers": [0],
-              "explanation": "毎週 = toutes les semaines."
+              "question": "Sens de 毎週 (maishuu) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Verbe « regarder la télé » composé courant ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "見る miru = regarder.",
+              "id": "q6",
               "options": [
                 "テレビを みる",
                 "テレビを きく",
                 "テレビを たべる",
                 "テレビを のむ"
               ],
-              "correctAnswers": [0],
-              "explanation": "見る miru = regarder."
+              "question": "Verbe « regarder la télé » composé courant ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que signifie 元気 (genki) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "元気 genki = bien, en forme.",
+              "id": "q7",
               "options": ["en forme / va bien", "fatigué", "malade", "fâché"],
-              "correctAnswers": [0],
-              "explanation": "元気 genki = bien, en forme."
+              "question": "Que signifie 元気 (genki) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « j'aime le sport » (modèle ～が すき) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "好き prend が pour l'objet aimé.",
+              "id": "q8",
               "options": [
                 "スポーツが すき です",
                 "スポーツを すき です",
                 "スポーツは たべます",
                 "スポーツに のみます"
               ],
-              "correctAnswers": [0],
-              "explanation": "好き prend が pour l'objet aimé."
+              "question": "Comment dire « j'aime le sport » (modèle ～が すき) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Chiffre 3 + compteur personnes さん = ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "三人 sannin = trois personnes.",
+              "id": "q9",
               "options": [
                 "さんにん (sannin)",
                 "さんじ (sanji)",
                 "みっつ (mittsu)",
                 "さんにち (sannichi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "三人 sannin = trois personnes."
+              "question": "Chiffre 3 + compteur personnes さん = ?",
+              "type": "single_choice"
             },
             {
-              "question": "Salutation après les vacances : おげんき ですか signifie ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "お元気ですか = demande de nouvelles.",
+              "id": "q10",
               "options": [
                 "Comment allez-vous ? / Ça va ?",
                 "Bonjour (matin)",
                 "Au revoir",
                 "Merci"
               ],
-              "correctAnswers": [0],
-              "explanation": "お元気ですか = demande de nouvelles."
+              "question": "Salutation après les vacances : おげんき ですか signifie ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision unité 1"
         }
-      ]
+      ],
+      "title": "Famille, école et loisirs"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Décrire et raconter",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Adjectifs en -i",
           "questions": [
             {
-              "question": "Quels adjectifs en -i décrivent une personne ou une chose ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "高い grand/cher, 低い bas ; école et téléphone ne sont pas adjectifs.",
+              "id": "q1",
               "options": [
                 "たかい (takai)",
                 "ひくい (hikui)",
                 "がっこう (gakkou)",
                 "でんわ (denwa)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "高い grand/cher, 低い bas ; école et téléphone ne sont pas adjectifs."
+              "question": "Quels adjectifs en -i décrivent une personne ou une chose ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dit-on « grand (taille) » avec un adjectif -i ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "高い = haut/grand ; 低い = bas.",
+              "id": "q2",
               "options": [
                 "たかい (takai)",
                 "ひくい (hikui)",
                 "ちいさい (chiisai)",
                 "ながい (nagai)"
               ],
-              "correctAnswers": [0],
-              "explanation": "高い = haut/grand ; 低い = bas."
+              "question": "Comment dit-on « grand (taille) » avec un adjectif -i ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de あたらしい (atarashii) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "新しい = neuf, nouveau.",
+              "id": "q3",
               "options": ["nouveau", "vieux", "sale", "lourd"],
-              "correctAnswers": [0],
-              "explanation": "新しい = neuf, nouveau."
+              "question": "Sens de あたらしい (atarashii) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 古い (vieux) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "古い furui = vieux.",
+              "id": "q4",
               "options": ["furui", "furusato", "fujii", "fuku"],
-              "correctAnswers": [0],
-              "explanation": "古い furui = vieux."
+              "question": "Rōmaji de 古い (vieux) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Opposé de あつい (atsui = chaud) pour le froid ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "寒い samui = froid (météo).",
+              "id": "q5",
               "options": [
                 "さむい (samui)",
                 "あたたかい (atatakai)",
                 "あかるい (akarui)",
                 "あまい (amai)"
               ],
-              "correctAnswers": [0],
-              "explanation": "寒い samui = froid (météo)."
+              "question": "Opposé de あつい (atsui = chaud) pour le froid ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire むずかしい (muzukashii) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "難しい = difficile.",
+              "id": "q6",
               "options": ["difficile", "facile", "rapide", "silencieux"],
-              "correctAnswers": [0],
-              "explanation": "難しい = difficile."
+              "question": "Que veut dire むずかしい (muzukashii) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Adjectif « facile » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "優しい/易しい yasashii = facile (易) ou gentil selon kanji ; en 2nde souvent 易しい.",
+              "id": "q7",
               "options": [
                 "やさしい (yasashii)",
                 "きれい (kirei)",
                 "しずか (shizuka)",
                 "にぎやか (nigiyaka)"
               ],
-              "correctAnswers": [0],
-              "explanation": "優しい/易しい yasashii = facile (易) ou gentil selon kanji ; en 2nde souvent 易しい."
+              "question": "Adjectif « facile » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Forme négative de たかい ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adjectif -i : racine + くない.",
+              "id": "q8",
               "options": [
                 "たかくない",
                 "たかいない",
                 "たかくありません seulement",
                 "たかいじゃ"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adjectif -i : racine + くない."
+              "question": "Forme négative de たかい ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de おもしろい (omoshiroi) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "面白い = intéressant.",
+              "id": "q9",
               "options": [
                 "intéressant / drôle",
                 "ennuyeux",
                 "douloureux",
                 "sale"
               ],
-              "correctAnswers": [0],
-              "explanation": "面白い = intéressant."
+              "question": "Sens de おもしろい (omoshiroi) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Hiragana final typique des adjectifs -i ?",
-              "type": "single_choice",
-              "options": ["い", "な", "だ", "する"],
               "correctAnswers": [0],
-              "explanation": "Les adjectifs en -i se terminent par い (ex. たのしい)."
+              "explanation": "Les adjectifs en -i se terminent par い (ex. たのしい).",
+              "id": "q10",
+              "options": ["い", "な", "だ", "する"],
+              "question": "Hiragana final typique des adjectifs -i ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Adjectifs en -i"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Adjectifs en -na",
           "questions": [
             {
-              "question": "Quels mots sont des adjectifs en -na (dictionnaire) ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "きれい et 静か shizuka ; manger et aller sont verbes.",
+              "id": "q1",
               "options": [
                 "きれい (kirei)",
                 "しずか (shizuka)",
                 "たべる (taberu)",
                 "いく (iku)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "きれい et 静か shizuka ; manger et aller sont verbes."
+              "question": "Quels mots sont des adjectifs en -na (dictionnaire) ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Avant un nom, きれい devient ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adjectif -na : ～な + nom.",
+              "id": "q2",
               "options": [
                 "きれいな + nom",
                 "きれいの + nom",
                 "きれいに + nom",
                 "きれいだ + nom"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adjectif -na : ～な + nom."
+              "question": "Avant un nom, きれい devient ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de げんき (genki) devant un nom ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "元気な子供 = enfant en forme.",
+              "id": "q3",
               "options": [
                 "元気な = en forme",
                 "元気に = adverbe",
                 "元気の",
                 "元気い"
               ],
-              "correctAnswers": [0],
-              "explanation": "元気な子供 = enfant en forme."
+              "question": "Sens de げんき (genki) devant un nom ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de にぎやか (animé) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "賑やか nigiyaka = animé, bruyant (positif).",
+              "id": "q4",
               "options": [
                 "nigiyaka",
                 "nigi yaka",
                 "nigiyaka na seulement",
                 "nigiyaki"
               ],
-              "correctAnswers": [0],
-              "explanation": "賑やか nigiyaka = animé, bruyant (positif)."
+              "question": "Rōmaji de にぎやか (animé) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Phrase : この へやは しずか です signifie ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "静か = calme, silencieux.",
+              "id": "q5",
               "options": [
                 "Cette chambre est calme",
                 "Cette chambre est sale",
                 "Cette chambre est grande",
                 "Cette chambre est chère"
               ],
-              "correctAnswers": [0],
-              "explanation": "静か = calme, silencieux."
+              "question": "Phrase : この へやは しずか です signifie ?",
+              "type": "single_choice"
             },
             {
-              "question": "Adjectif -na pour « célèbre » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "有名 yuumei = célèbre.",
+              "id": "q6",
               "options": [
                 "ゆうめい (yuumei)",
                 "ゆうき (yuuki)",
                 "ゆめ (yume)",
                 "ゆうがた (yuugata)"
               ],
-              "correctAnswers": [0],
-              "explanation": "有名 yuumei = célèbre."
+              "question": "Adjectif -na pour « célèbre » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Négation polie de きれいです ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Na-adj : ～ではありません.",
+              "id": "q7",
               "options": [
                 "きれいではありません",
                 "きれいくないです",
                 "きれいない",
                 "きれいじゃ"
               ],
-              "correctAnswers": [0],
-              "explanation": "Na-adj : ～ではありません."
+              "question": "Négation polie de きれいです ?",
+              "type": "single_choice"
             },
             {
-              "question": "Signification de べんり (benri) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "便利 = pratique.",
+              "id": "q8",
               "options": ["pratique / commode", "dangereux", "cher", "lent"],
-              "correctAnswers": [0],
-              "explanation": "便利 = pratique."
+              "question": "Signification de べんり (benri) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Modificateur adverbial de しずか ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "～に pour l'adverbe : parler calmement.",
+              "id": "q9",
               "options": [
                 "しずかに (shizuka ni)",
                 "しずかな",
                 "しずかだ",
                 "しずかの"
               ],
-              "correctAnswers": [0],
-              "explanation": "～に pour l'adverbe : parler calmement."
+              "question": "Modificateur adverbial de しずか ?",
+              "type": "single_choice"
             },
             {
-              "question": "Antonyme approximatif de にぎやか ?",
-              "type": "single_choice",
-              "options": ["しずか", "たのしい", "あたらしい", "ゆうめい"],
               "correctAnswers": [0],
-              "explanation": "Calme vs animé."
+              "explanation": "Calme vs animé.",
+              "id": "q10",
+              "options": ["しずか", "たのしい", "あたらしい", "ゆうめい"],
+              "question": "Antonyme approximatif de にぎやか ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Adjectifs en -na"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Décrire une personne",
           "questions": [
             {
-              "question": "Quelles phrases décrivent une personne en 2nde ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Taille et caractère ; stylo et futur ne décrivent pas un portrait.",
+              "id": "q1",
               "options": [
                 "かれは せが たかい です",
                 "かのじょは やさしい です",
                 "これは ペン です",
                 "あした いきます"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Taille et caractère ; stylo et futur ne décrivent pas un portrait."
+              "question": "Quelles phrases décrivent une personne en 2nde ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dire « il est grand (taille) » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "背が高い = être grand.",
+              "id": "q2",
               "options": [
                 "かれは せが たかい です",
                 "かれは せが ひくい です",
                 "かれは めが あおい です",
                 "かれは 12さい です"
               ],
-              "correctAnswers": [0],
-              "explanation": "背が高い = être grand."
+              "question": "Comment dire « il est grand (taille) » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot pour « cheveux » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "髪 kami = cheveux.",
+              "id": "q3",
               "options": [
                 "かみ (kami)",
                 "め (me)",
                 "はな (hana)",
                 "くち (kuchi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "髪 kami = cheveux."
+              "question": "Mot pour « cheveux » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Couleur « bleu/vert » souvent あおい pour les yeux ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "青い aoi couvre bleu et parfois vert clair selon contexte.",
+              "id": "q4",
               "options": [
                 "あおい (aoi)",
                 "あかい (akai)",
                 "しろい (shiroi)",
                 "くろい (kuroi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "青い aoi couvre bleu et parfois vert clair selon contexte."
+              "question": "Couleur « bleu/vert » souvent あおい pour les yeux ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji : 彼女は 親切 です (gentille) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "親切 shinsetsu = gentil, kind.",
+              "id": "q5",
               "options": [
                 "Kanojo wa shinsetsu desu",
                 "Kare wa shinsetsu",
                 "Kanojo shinsetsu",
                 "Shinsetsu kanojo"
               ],
-              "correctAnswers": [0],
-              "explanation": "親切 shinsetsu = gentil, kind."
+              "question": "Rōmaji : 彼女は 親切 です (gentille) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Âge : 15さい se lit ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "十五歳 juugosai = 15 ans.",
+              "id": "q6",
               "options": [
                 "juugosai",
                 "juugosai (15 + sai)",
                 "juugo nin",
                 "juugosai desu pattern"
               ],
-              "correctAnswers": [0],
-              "explanation": "十五歳 juugosai = 15 ans."
+              "question": "Âge : 15さい se lit ?",
+              "type": "single_choice"
             },
             {
-              "question": "Signification de かっこいい (kakkoii) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "格好いい = cool.",
+              "id": "q7",
               "options": [
                 "cool / beau (style)",
                 "mignon seulement",
                 "effrayant",
                 "triste"
               ],
-              "correctAnswers": [0],
-              "explanation": "格好いい = cool."
+              "question": "Signification de かっこいい (kakkoii) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « cheveux longs » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "長い nagai = long.",
+              "id": "q8",
               "options": [
                 "かみが ながい",
                 "かみが みじかい",
                 "かみが あかい",
                 "かみが たかい"
               ],
-              "correctAnswers": [0],
-              "explanation": "長い nagai = long."
+              "question": "Comment dire « cheveux longs » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Pronom « elle » neutre courant ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "彼女 kanojo = elle.",
+              "id": "q9",
               "options": [
                 "かのじょ (kanojo)",
                 "かれ (kare)",
                 "あなた (anata)",
                 "わたし (watashi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "彼女 kanojo = elle."
+              "question": "Pronom « elle » neutre courant ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot 性格 (seikaku) ?",
-              "type": "single_choice",
-              "options": ["personnalité / caractère", "taille", "poids", "âge"],
               "correctAnswers": [0],
-              "explanation": "性格 = caractère."
+              "explanation": "性格 = caractère.",
+              "id": "q10",
+              "options": ["personnalité / caractère", "taille", "poids", "âge"],
+              "question": "Mot 性格 (seikaku) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire une personne"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Décrire un lieu",
           "questions": [
             {
-              "question": "Quels adjectifs décrivent un lieu ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Animé et calme ; manger et chiffre un non.",
+              "id": "q1",
               "options": [
                 "にぎやか (nigiyaka)",
                 "しずか (shizuka)",
                 "たべる (taberu)",
                 "いち (ichi)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Animé et calme ; manger et chiffre un non."
+              "question": "Quels adjectifs décrivent un lieu ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Phrase : この まちは ゆうめい です ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "有名 = célèbre.",
+              "id": "q2",
               "options": [
                 "Cette ville est célèbre",
                 "Cette ville est petite",
                 "Cette ville est ancienne",
                 "Cette ville est loin"
               ],
-              "correctAnswers": [0],
-              "explanation": "有名 = célèbre."
+              "question": "Phrase : この まちは ゆうめい です ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « il y a beaucoup de magasins » (modèle simple) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "たくさん arimasu = il y a beaucoup.",
+              "id": "q3",
               "options": [
                 "みせが たくさん あります",
                 "みせを たくさん たべます",
                 "みせが すき です",
                 "みせに いきます seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "たくさん arimasu = il y a beaucoup."
+              "question": "Comment dire « il y a beaucoup de magasins » (modèle simple) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de とおい (tooi) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "遠い = loin.",
+              "id": "q4",
               "options": ["loin", "proche", "large", "étroit"],
-              "correctAnswers": [0],
-              "explanation": "遠い = loin."
+              "question": "Sens de とおい (tooi) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Opposé de とおい ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "近い chikai = proche.",
+              "id": "q5",
               "options": [
                 "ちかい (chikai)",
                 "ながい (nagai)",
                 "ひくい (hikui)",
                 "ふるい (furui)"
               ],
-              "correctAnswers": [0],
-              "explanation": "近い chikai = proche."
+              "question": "Opposé de とおい ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 便利な 場所 (lieu pratique) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "便利な場所 benri na basho.",
+              "id": "q6",
               "options": [
                 "benri na basho",
                 "benri basho",
                 "benri no basho",
                 "benri de basho"
               ],
-              "correctAnswers": [0],
-              "explanation": "便利な場所 benri na basho."
+              "question": "Rōmaji de 便利な 場所 (lieu pratique) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot 景色 (keshiki) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "景色 = paysage.",
+              "id": "q7",
               "options": ["paysage / vue", "carte", "météo", "bruit"],
-              "correctAnswers": [0],
-              "explanation": "景色 = paysage."
+              "question": "Mot 景色 (keshiki) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Il y a … : structure avec あります pour lieu ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "場所に物がある.",
+              "id": "q8",
               "options": [
                 "[lieu]に [chose]が あります",
                 "[lieu]を [chose]が",
                 "[chose]に [lieu]を",
                 "[lieu]が [chose]を"
               ],
-              "correctAnswers": [0],
-              "explanation": "場所に物がある."
+              "question": "Il y a … : structure avec あります pour lieu ?",
+              "type": "single_choice"
             },
             {
-              "question": "Adjectif « large / spacieux » courant ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "広い = large ; 狭い = étroit.",
+              "id": "q9",
               "options": [
                 "ひろい (hiroi)",
                 "せまい (semai)",
                 "ふとい (futoi)",
                 "ほそい (hosoi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "広い = large ; 狭い = étroit."
+              "question": "Adjectif « large / spacieux » courant ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « la mer est belle » (modèle きれい) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Thème + は + adjectif + です.",
+              "id": "q10",
               "options": [
                 "うみは きれい です",
                 "うみを きれい です",
                 "うみが きれい たべます",
                 "うみに きれい います"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thème + は + adjectif + です."
+              "question": "Comment dire « la mer est belle » (modèle きれい) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire un lieu"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Passé en -masu (raconté simple)",
           "questions": [
             {
-              "question": "Quelles formes sont au passé poli en -ました ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Passé poli ; présent/futur et dictionnaire non.",
+              "id": "q1",
               "options": [
                 "いきました (ikimashita)",
                 "たべました (tabemashita)",
                 "いきます (ikimasu)",
                 "たべる (taberu)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Passé poli ; présent/futur et dictionnaire non."
+              "question": "Quelles formes sont au passé poli en -ました ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Passé de みます (miru) poli ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "～ました = passé poli.",
+              "id": "q2",
               "options": [
                 "みました (mimashita)",
                 "みます (mimasu)",
                 "みません (mimasen)",
                 "みましょう"
               ],
-              "correctAnswers": [0],
-              "explanation": "～ました = passé poli."
+              "question": "Passé de みます (miru) poli ?",
+              "type": "single_choice"
             },
             {
-              "question": "Traduction : きのう えいがを みました ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "昨日 + objet を + verbe passé.",
+              "id": "q3",
               "options": [
                 "Hier j'ai regardé un film",
                 "Demain je regarderai",
                 "Je regarde souvent",
                 "Je n'ai pas regardé"
               ],
-              "correctAnswers": [0],
-              "explanation": "昨日 + objet を + verbe passé."
+              "question": "Traduction : きのう えいがを みました ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot きのう (kinou) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "昨日 = hier.",
+              "id": "q4",
               "options": [
                 "hier",
                 "aujourd'hui",
                 "demain",
                 "la semaine dernière"
               ],
-              "correctAnswers": [0],
-              "explanation": "昨日 = hier."
+              "question": "Mot きのう (kinou) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 買いました ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "買う → 買いました kaimashita.",
+              "id": "q5",
               "options": ["kaimashita", "kaimasu", "kau", "katte"],
-              "correctAnswers": [0],
-              "explanation": "買う → 買いました kaimashita."
+              "question": "Rōmaji de 買いました ?",
+              "type": "single_choice"
             },
             {
-              "question": "Passé négatif poli de 行きます ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "～ませんでした = passé négatif.",
+              "id": "q6",
               "options": [
                 "行きませんでした",
                 "行きません",
                 "行きました",
                 "行かない"
               ],
-              "correctAnswers": [0],
-              "explanation": "～ませんでした = passé négatif."
+              "question": "Passé négatif poli de 行きます ?",
+              "type": "single_choice"
             },
             {
-              "question": "Expression temporelle « samedi dernier » simple ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "先週の土曜日 ou contexte 先週.",
+              "id": "q7",
               "options": ["せんしゅうの 土曜日", "あした", "まいにち", "いま"],
-              "correctAnswers": [0],
-              "explanation": "先週の土曜日 ou contexte 先週."
+              "question": "Expression temporelle « samedi dernier » simple ?",
+              "type": "single_choice"
             },
             {
-              "question": "Verbe « rencontrer » passé poli ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "会う → 会いました.",
+              "id": "q8",
               "options": [
                 "会いました (aimashita)",
                 "会います",
                 "会う",
                 "会って"
               ],
-              "correctAnswers": [0],
-              "explanation": "会う → 会いました."
+              "question": "Verbe « rencontrer » passé poli ?",
+              "type": "single_choice"
             },
             {
-              "question": "Phrase : とても たのしかった です (adjectif passé) signifie ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "～かったです = passé pour adjectif -i.",
+              "id": "q9",
               "options": [
                 "C'était très amusant",
                 "Ce sera amusant",
                 "Ce n'est pas amusant",
                 "C'est amusant maintenant"
               ],
-              "correctAnswers": [0],
-              "explanation": "～かったです = passé pour adjectif -i."
+              "question": "Phrase : とても たのしかった です (adjectif passé) signifie ?",
+              "type": "single_choice"
             },
             {
-              "question": "Ordre logique pour raconter : d'abord souvent ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "きのう、…ました structure narrative simple.",
+              "id": "q10",
               "options": [
                 "marqueur de temps puis action",
                 "action sans temps",
                 "nom seulement",
                 "question d'abord"
               ],
-              "correctAnswers": [0],
-              "explanation": "きのう、…ました structure narrative simple."
+              "question": "Ordre logique pour raconter : d'abord souvent ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Passé en -masu (raconté simple)"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Enchaîner des événements",
           "questions": [
             {
-              "question": "Quels connecteurs enchaînent des actions au passé ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Ensuite / et puis ; でも = mais ; は = thème.",
+              "id": "q1",
               "options": [
                 "それから (sorekara)",
                 "そして (soshite)",
                 "でも (demo)",
                 "は (wa)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ensuite / et puis ; でも = mais ; は = thème."
+              "question": "Quels connecteurs enchaînent des actions au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Sens de それから ?",
-              "type": "single_choice",
-              "options": ["après ça / ensuite", "avant", "pendant", "jamais"],
               "correctAnswers": [0],
-              "explanation": "それから = then, after that."
+              "explanation": "それから = then, after that.",
+              "id": "q2",
+              "options": ["après ça / ensuite", "avant", "pendant", "jamais"],
+              "question": "Sens de それから ?",
+              "type": "single_choice"
             },
             {
-              "question": "Traduction : 公園で あそびました。それから ごはんを たべました。?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Deux actions passées enchaînées.",
+              "id": "q3",
               "options": [
                 "J'ai joué au parc, puis j'ai mangé",
                 "Je joue au parc et mange",
                 "Je n'ai pas joué",
                 "Je mangerai au parc"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux actions passées enchaînées."
+              "question": "Traduction : 公園で あそびました。それから ごはんを たべました。?",
+              "type": "single_choice"
             },
             {
-              "question": "Particule de lieu d'action : 公園__ あそびました ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "で marque le lieu où l'action a lieu.",
+              "id": "q4",
               "options": ["で (de)", "に (ni)", "を (o)", "が (ga)"],
-              "correctAnswers": [0],
-              "explanation": "で marque le lieu où l'action a lieu."
+              "question": "Particule de lieu d'action : 公園__ あそびました ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 最初に (saisho ni) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "最初に = d'abord.",
+              "id": "q5",
               "options": ["saisho ni", "saigo ni", "saa", "soshite"],
-              "correctAnswers": [0],
-              "explanation": "最初に = d'abord."
+              "question": "Rōmaji de 最初に (saisho ni) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot pour « enfin / à la fin » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "最後に = enfin.",
+              "id": "q6",
               "options": ["最後に (saigo ni)", "最初に", "いつも", "ときどき"],
-              "correctAnswers": [0],
-              "explanation": "最後に = enfin."
+              "question": "Mot pour « enfin / à la fin » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Connecteur « mais » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "でも = cependant.",
+              "id": "q7",
               "options": [
                 "でも (demo)",
                 "だから (dakara)",
                 "それから",
                 "そして"
               ],
-              "correctAnswers": [0],
-              "explanation": "でも = cependant."
+              "question": "Connecteur « mais » ?",
+              "type": "single_choice"
             },
             {
-              "question": "だから exprime ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "だから = therefore.",
+              "id": "q8",
               "options": [
                 "donc / c'est pourquoi",
                 "mais",
                 "ou",
                 "si (condition)"
               ],
-              "correctAnswers": [0],
-              "explanation": "だから = therefore."
+              "question": "だから exprime ?",
+              "type": "single_choice"
             },
             {
-              "question": "Fréquence « parfois » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "時々 = parfois.",
+              "id": "q9",
               "options": [
                 "ときどき (tokidoki)",
                 "いつも (itsumo)",
                 "ぜんぜん (zenzen)",
                 "まいにち"
               ],
-              "correctAnswers": [0],
-              "explanation": "時々 = parfois."
+              "question": "Fréquence « parfois » ?",
+              "type": "single_choice"
             },
             {
-              "question": "En rōmaji : そして うちに 帰りました ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Et puis je suis rentré(e) à la maison.",
+              "id": "q10",
               "options": [
                 "Soshite uchi ni kaerimashita",
                 "Sorekara kaeru",
                 "Demo kaerimashita",
                 "Saisho kaeru"
               ],
-              "correctAnswers": [0],
-              "explanation": "Et puis je suis rentré(e) à la maison."
+              "question": "En rōmaji : そして うちに 帰りました ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Enchaîner des événements"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Météo et sensations",
           "questions": [
             {
-              "question": "Quels mots servent à décrire la météo ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Beau temps et pluie ; chaussures et livre non.",
+              "id": "q1",
               "options": [
                 "はれ (hare)",
                 "あめ (ame)",
                 "くつ (kutsu)",
                 "ほん (hon)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Beau temps et pluie ; chaussures et livre non."
+              "question": "Quels mots servent à décrire la météo ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dit-on « il pleut » (modèle simple) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "雨が降っています = il pleut.",
+              "id": "q2",
               "options": [
                 "あめが ふっています",
                 "あめを たべます",
                 "あめが すき",
                 "あめに いきます"
               ],
-              "correctAnswers": [0],
-              "explanation": "雨が降っています = il pleut."
+              "question": "Comment dit-on « il pleut » (modèle simple) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de あつい (atsui) pour la température ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "暑い = chaud (été).",
+              "id": "q3",
               "options": ["chaud", "froid", "venteux", "nuageux"],
-              "correctAnswers": [0],
-              "explanation": "暑い = chaud (été)."
+              "question": "Sens de あつい (atsui) pour la température ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 雪 (yuki) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "雪 yuki = neige.",
+              "id": "q4",
               "options": ["yuki", "yuku", "yukkuri", "yume"],
-              "correctAnswers": [0],
-              "explanation": "雪 yuki = neige."
+              "question": "Rōmaji de 雪 (yuki) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Phrase : きょうは さむい です ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "寒い = froid.",
+              "id": "q5",
               "options": [
                 "Il fait froid aujourd'hui",
                 "Il fait chaud",
                 "Il pleut",
                 "Il neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "寒い = froid."
+              "question": "Phrase : きょうは さむい です ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot 風 (kaze) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "風 = vent.",
+              "id": "q6",
               "options": ["vent", "pluie", "soleil", "nuage"],
-              "correctAnswers": [0],
-              "explanation": "風 = vent."
+              "question": "Mot 風 (kaze) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « ciel clair » (soleil) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "晴れ = beau temps.",
+              "id": "q7",
               "options": ["はれ (hare)", "くもり (kumori)", "あめ", "ゆき"],
-              "correctAnswers": [0],
-              "explanation": "晴れ = beau temps."
+              "question": "Comment dire « ciel clair » (soleil) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Nuageux : くもり です ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "曇り = couvert.",
+              "id": "q8",
               "options": [
                 "Il fait nuageux",
                 "Il pleut fort",
                 "Orage",
                 "Vent fort seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "曇り = couvert."
+              "question": "Nuageux : くもり です ?",
+              "type": "single_choice"
             },
             {
-              "question": "Saison « été » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "夏 natsu = été.",
+              "id": "q9",
               "options": [
                 "なつ (natsu)",
                 "ふゆ (fuyu)",
                 "はる (haru)",
                 "あき (aki)"
               ],
-              "correctAnswers": [0],
-              "explanation": "夏 natsu = été."
+              "question": "Saison « été » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Raconter : 冬は さむかった です signifie ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Passé adjectif 寒かった.",
+              "id": "q10",
               "options": [
                 "L'hiver était froid",
                 "L'hiver est chaud",
                 "L'été était froid",
                 "Il neige maintenant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passé adjectif 寒かった."
+              "question": "Raconter : 冬は さむかった です signifie ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Météo et sensations"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Raconter sa journée",
           "questions": [
             {
-              "question": "Quels éléments structurent le récit d'une journée ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Matin et soir cadrent le récit ; stylo et chiffre un moins centraux.",
+              "id": "q1",
               "options": [
                 "あさ (asa)",
                 "よる (yoru)",
                 "ペン (pen)",
                 "いち (ichi)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Matin et soir cadrent le récit ; stylo et chiffre un moins centraux."
+              "question": "Quels éléments structurent le récit d'une journée ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Traduction : 朝 7時に 起きました ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "起きる = se lever ; に pour l'heure.",
+              "id": "q2",
               "options": [
                 "Je me suis levé(e) à 7 h du matin",
                 "Je me couche à 7 h",
                 "Je mange à 7 h",
                 "Je pars à 19 h"
               ],
-              "correctAnswers": [0],
-              "explanation": "起きる = se lever ; に pour l'heure."
+              "question": "Traduction : 朝 7時に 起きました ?",
+              "type": "single_choice"
             },
             {
-              "question": "Verbe « se coucher » poli présent ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "寝ます = dormir/se coucher.",
+              "id": "q3",
               "options": [
                 "ねます (nemasu)",
                 "おきます (okimasu)",
                 "はたらきます",
                 "およぎます"
               ],
-              "correctAnswers": [0],
-              "explanation": "寝ます = dormir/se coucher."
+              "question": "Verbe « se coucher » poli présent ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 学校へ 行きました ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Direction : へ (e) + aller.",
+              "id": "q4",
               "options": [
                 "Gakkou e ikimashita",
                 "Gakkou de ikimashita",
                 "Gakkou o ikimashita",
                 "Gakkou ni tabemashita"
               ],
-              "correctAnswers": [0],
-              "explanation": "Direction : へ (e) + aller."
+              "question": "Rōmaji de 学校へ 行きました ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot 昼ごはん (hirugohan) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "昼ごはん = repas de midi.",
+              "id": "q5",
               "options": ["déjeuner", "petit-déjeuner", "dîner", "collation"],
-              "correctAnswers": [0],
-              "explanation": "昼ごはん = repas de midi."
+              "question": "Mot 昼ごはん (hirugohan) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Après l'école souvent : 放課後 (houkago) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "放課後 = après la classe.",
+              "id": "q6",
               "options": [
                 "après les cours",
                 "avant les cours",
                 "pendant le cours",
                 "vacances"
               ],
-              "correctAnswers": [0],
-              "explanation": "放課後 = après la classe."
+              "question": "Après l'école souvent : 放課後 (houkago) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Phrase : 夜 友達と 話しました ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "話す passé ; と = avec.",
+              "id": "q7",
               "options": [
                 "Le soir j'ai parlé avec un ami",
                 "Le matin j'ai écouté",
                 "Hier j'ai couru",
                 "Demain je parlerai"
               ],
-              "correctAnswers": [0],
-              "explanation": "話す passé ; と = avec."
+              "question": "Phrase : 夜 友達と 話しました ?",
+              "type": "single_choice"
             },
             {
-              "question": "Particule avec interlocuteur : 友達__ ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Avec quelqu'un : と.",
+              "id": "q8",
               "options": ["と (to)", "を (o)", "が (ga) seul", "で (de) seul"],
-              "correctAnswers": [0],
-              "explanation": "Avec quelqu'un : と."
+              "question": "Particule avec interlocuteur : 友達__ ?",
+              "type": "single_choice"
             },
             {
-              "question": "Expression « tous les matins » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "毎朝 = chaque matin.",
+              "id": "q9",
               "options": [
                 "まいあさ (maiasa)",
                 "まいばん (maiban)",
                 "きのう",
                 "ときどき"
               ],
-              "correctAnswers": [0],
-              "explanation": "毎朝 = chaque matin."
+              "question": "Expression « tous les matins » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Fin de récit poli : たのしかった です ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Impression passée sur la journée.",
+              "id": "q10",
               "options": [
                 "C'était agréable (conclusion)",
                 "Ce sera agréable",
                 "Ce n'est pas agréable",
                 "Question"
               ],
-              "correctAnswers": [0],
-              "explanation": "Impression passée sur la journée."
+              "question": "Fin de récit poli : たのしかった です ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Raconter sa journée"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Questions pour relancer le récit",
           "questions": [
             {
-              "question": "Quels mots interrogatifs relancent un récit ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Quand et où ; stylo et copule ne sont pas interrogatifs.",
+              "id": "q1",
               "options": [
                 "いつ (itsu)",
                 "どこ (doko)",
                 "ペン (pen)",
                 "です (desu)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Quand et où ; stylo et copule ne sont pas interrogatifs."
+              "question": "Quels mots interrogatifs relancent un récit ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment demander « Quand ? » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "いつ = quand.",
+              "id": "q2",
               "options": [
                 "いつ (itsu)",
                 "なに (nani)",
                 "だれ (dare)",
                 "どう (dou)"
               ],
-              "correctAnswers": [0],
-              "explanation": "いつ = quand."
+              "question": "Comment demander « Quand ? » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Réponse à どこで あそびましたか : 公園__ ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "公園で = au parc.",
+              "id": "q3",
               "options": ["で (de)", "を (o)", "が (ga)", "は (wa) seul"],
-              "correctAnswers": [0],
-              "explanation": "公園で = au parc."
+              "question": "Réponse à どこで あそびましたか : 公園__ ?",
+              "type": "single_choice"
             },
             {
-              "question": "Sens de どうでしたか (dou deshita ka) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Demande une évaluation passée.",
+              "id": "q4",
               "options": [
                 "Comment c'était ?",
                 "Où c'était ?",
                 "Qui c'était ?",
                 "Combien ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Demande une évaluation passée."
+              "question": "Sens de どうでしたか (dou deshita ka) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji de 何を しましたか ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Qu'as-tu fait ?",
+              "id": "q5",
               "options": [
                 "Nani o shimashita ka",
                 "Doko o shimashita",
                 "Itsu desu ka",
                 "Dare desu ka"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qu'as-tu fait ?"
+              "question": "Rōmaji de 何を しましたか ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot なぜ / どうして (pourquoi) niveau 2nde ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "どうして = pourquoi (courant oral).",
+              "id": "q6",
               "options": [
                 "どうして (doushite)",
                 "いつ",
                 "どれ",
                 "どちら seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "どうして = pourquoi (courant oral)."
+              "question": "Mot なぜ / どうして (pourquoi) niveau 2nde ?",
+              "type": "single_choice"
             },
             {
-              "question": "Particule finale de question polie ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "…ですか / …ましたか.",
+              "id": "q7",
               "options": [
                 "か (ka)",
                 "ね (ne) seule",
                 "よ (yo) seule",
                 "の (no) seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "…ですか / …ましたか."
+              "question": "Particule finale de question polie ?",
+              "type": "single_choice"
             },
             {
-              "question": "Répondre « avec ma sœur » : 妹__ ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "妹と = avec ma petite sœur.",
+              "id": "q8",
               "options": ["と (to)", "を (o)", "に (ni) seul", "で (de)"],
-              "correctAnswers": [0],
-              "explanation": "妹と = avec ma petite sœur."
+              "question": "Répondre « avec ma sœur » : 妹__ ?",
+              "type": "single_choice"
             },
             {
-              "question": "Combien de temps : どのくらい (donokurai) approxime ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "どのくらい = environ combien (durée).",
+              "id": "q9",
               "options": [
                 "combien de temps / durée",
                 "quelle heure exacte",
                 "quel jour",
                 "quel lieu"
               ],
-              "correctAnswers": [0],
-              "explanation": "どのくらい = environ combien (durée)."
+              "question": "Combien de temps : どのくらい (donokurai) approxime ?",
+              "type": "single_choice"
             },
             {
-              "question": "Relance : それから 何を しましたか signifie ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Enchaînement narratif interrogatif.",
+              "id": "q10",
               "options": [
                 "Et après, qu'as-tu fait ?",
                 "Où es-tu né ?",
                 "Quel âge as-tu ?",
                 "Comment t'appelles-tu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enchaînement narratif interrogatif."
+              "question": "Relance : それから 何を しましたか signifie ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Questions pour relancer le récit"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision décrire et raconter",
           "questions": [
             {
-              "question": "Quelles compétences résument l'unité 2 ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Description + récit au passé poli.",
+              "id": "q1",
               "options": [
                 "adjectifs い/な",
                 "passé ～ました",
                 "compter jusqu'à 100 seulement sans phrase",
                 "hiragana seul sans sens"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Description + récit au passé poli."
+              "question": "Quelles compétences résument l'unité 2 ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Phrase correcte : « Tokyo est une grande ville » (modèle) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "大きな (na) + 町 ; は thème.",
+              "id": "q2",
               "options": [
                 "とうきょうは 大きな まち です",
                 "とうきょうを 大きい です",
                 "とうきょうが たべます",
                 "とうきょうに い adj"
               ],
-              "correctAnswers": [0],
-              "explanation": "大きな (na) + 町 ; は thème."
+              "question": "Phrase correcte : « Tokyo est une grande ville » (modèle) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Passé de 楽しいです (c'était amusant) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adjectif -i : ～かったです.",
+              "id": "q3",
               "options": [
                 "楽しかった です",
                 "楽しいでした",
                 "楽しかった ます",
                 "楽しい ました"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adjectif -i : ～かったです."
+              "question": "Passé de 楽しいです (c'était amusant) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Rōmaji : 先週 京都へ 行きました ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "La semaine dernière, aller à Kyoto.",
+              "id": "q4",
               "options": [
                 "Senshuu Kyouto e ikimashita",
                 "Kinou Tokyo de",
                 "Ashita ikimasu",
                 "Mainichi tabemasu"
               ],
-              "correctAnswers": [0],
-              "explanation": "La semaine dernière, aller à Kyoto."
+              "question": "Rōmaji : 先週 京都へ 行きました ?",
+              "type": "single_choice"
             },
             {
-              "question": "Connecteur pour additionner deux faits passés ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Et / ensuite.",
+              "id": "q5",
               "options": ["そして / それから", "でも seul", "は", "の"],
-              "correctAnswers": [0],
-              "explanation": "Et / ensuite."
+              "question": "Connecteur pour additionner deux faits passés ?",
+              "type": "single_choice"
             },
             {
-              "question": "Décrire le temps : 曇りでした ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "曇り passé avec でした (nom).",
+              "id": "q6",
               "options": [
                 "Il faisait nuageux",
                 "Il pleut",
                 "Il fait beau",
                 "Il neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "曇り passé avec でした (nom)."
+              "question": "Décrire le temps : 曇りでした ?",
+              "type": "single_choice"
             },
             {
-              "question": "Adjectif -na passé poli de 静か ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Na-adj : ～でした.",
+              "id": "q7",
               "options": [
                 "静かでした",
                 "静かかった",
                 "静かくなかった seule",
                 "静かだした"
               ],
-              "correctAnswers": [0],
-              "explanation": "Na-adj : ～でした."
+              "question": "Adjectif -na passé poli de 静か ?",
+              "type": "single_choice"
             },
             {
-              "question": "Récit : d'abord 勉強して、それから サッカーを しました structure ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "…して、それから …しました (niveau introductif).",
+              "id": "q8",
               "options": [
                 "te-forme enchaînée puis action finale",
                 "un seul verbe",
                 "adjectif seul",
                 "nom seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "…して、それから …しました (niveau introductif)."
+              "question": "Récit : d'abord 勉強して、それから サッカーを しました structure ?",
+              "type": "single_choice"
             },
             {
-              "question": "Mot 思い出 (omoide) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "思い出 = souvenir mémorable.",
+              "id": "q9",
               "options": ["souvenir", "projets", "devoir", "carte"],
-              "correctAnswers": [0],
-              "explanation": "思い出 = souvenir mémorable."
+              "question": "Mot 思い出 (omoide) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Pour conclure un petit récit oral poli :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Expression de satisfaction sur l'expérience racontée.",
+              "id": "q10",
               "options": [
                 "とても よかった です",
                 "おはよう ございます",
                 "さようなら",
                 "ありがとう ございます seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression de satisfaction sur l'expérience racontée."
+              "question": "Pour conclure un petit récit oral poli :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision décrire et raconter"
         }
-      ]
+      ],
+      "title": "Décrire et raconter"
     }
-  ]
+  ],
+  "year": "2nde"
 }

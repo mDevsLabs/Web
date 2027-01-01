@@ -40,9 +40,14 @@ export function estExempteLectureMaintenance(
   }
 
   if (
-    normalise.startsWith("/ping") ||
+    normalise === "/ping" ||
+    normalise === "/ping/" ||
     normalise.startsWith(BOTID_CLIENT_PREFIX) ||
     normalise.startsWith("/api/cron/") ||
+    normalise === "/api/site/cron/purge-support" ||
+    normalise === "/api/site/cron/purge-support/" ||
+    normalise === "/api/maintenance/status" ||
+    normalise === "/api/maintenance/status/" ||
     normalise === "/api/app-version" ||
     normalise === "/api/health" ||
     normalise.startsWith("/api/health/")
@@ -71,8 +76,12 @@ export function estExempteDeMaintenance(
     return true;
   }
 
-  return PREFIXES_EXEMPTES_MAINTENANCE.some(
-    (prefix) => normalise === prefix || normalise.startsWith(prefix)
+  // Correspondance exacte ou sous-chemin réel : `/ping-admin` ou
+  // `/api/app-version-debug` ne doivent pas hériter d'une exemption.
+  return PREFIXES_EXEMPTES_MAINTENANCE.some((prefix) =>
+    prefix.endsWith("/")
+      ? normalise.startsWith(prefix)
+      : normalise === prefix || normalise.startsWith(`${prefix}/`)
   );
 }
 
@@ -83,11 +92,13 @@ export function estExempteDeMaintenance(
  * redirigé vers /site (non exempté) qui le renverrait vers /maintenance — boucle.
  */
 export function estPageMaintenance(pathname: string, basePath = ""): boolean {
-  return (
-    pathname === "/maintenance" ||
-    (basePath !== "" && pathname === `${basePath}/maintenance`)
-  );
+  const normalise = cheminSansBasePath(pathname, basePath);
+  const sansSlashFinal =
+    normalise.length > 1 && normalise.endsWith("/")
+      ? normalise.slice(0, -1)
+      : normalise;
+  return sansSlashFinal === "/maintenance";
 }
 
 export const MESSAGE_MAINTENANCE_API =
-  "Une maintenance de nos serveurs est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite.";
+  "Une maintenance est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite.";

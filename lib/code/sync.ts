@@ -44,7 +44,7 @@ export type SyncedCodeSkill = {
   name: string;
   slug: string;
   tools: string[];
-  updatedAt: string;
+  updatedAt: string | null;
 };
 
 export type CodeSyncBundle = {
@@ -178,10 +178,21 @@ function formatSkillMarkdown(params: {
  * Aucun secret déchiffré ni URL interne d'infrastructure n'est inclus :
  * l'exécution passe exclusivement par les passerelles MCP authentifiées.
  */
+export type CodeSyncMode = "agent" | "plan";
+
+export function parseCodeSyncMode(
+  raw: string | null | undefined
+): CodeSyncMode {
+  return raw?.trim().toLowerCase() === "plan" ? "plan" : "agent";
+}
+
 export async function buildCodeSyncBundle(params: {
+  mode?: CodeSyncMode;
   userId: string;
 }): Promise<CodeSyncBundle> {
   const { userId } = params;
+  const mode: CodeSyncMode = params.mode === "plan" ? "plan" : "agent";
+  const modeQuery = mode === "plan" ? "?mode=plan" : "";
   const [installations, customPlugins, mcpServers, rawMcpPrefs, userSkills] =
     await Promise.all([
       getPluginInstallationsByUserId({ userId }),
@@ -192,13 +203,22 @@ export async function buildCodeSyncBundle(params: {
     ]);
 
   const usedPluginSlugs = new Set<string>(["mai_plugins", "plugins"]);
+  const seenBuiltinPluginIds = new Set<string>();
   const plugins: SyncedCodePlugin[] = [];
   for (const installation of installations) {
     if (!installation.isEnabled) {
       continue;
     }
     const manifest = getPluginManifest(installation.pluginId);
-    if (!manifest) {
+    if (!manifest || seenBuiltinPluginIds.has(manifest.id)) {
+      continue;
+    }
+    seenBuiltinPluginIds.add(manifest.id);
+    const visibleTools =
+      mode === "plan"
+        ? manifest.tools.filter((t) => t.effect !== "write")
+        : manifest.tools;
+    if (mode === "plan" && visibleTools.length === 0) {
       continue;
     }
 
@@ -206,7 +226,7 @@ export async function buildCodeSyncBundle(params: {
     plugins.push({
       category: manifest.category,
       description: manifest.description,
-      endpointPath: `/api/code/mcp/${gatewayTarget}`,
+      endpointPath: `/api/code/mcp/${gatewayTarget}${modeQuery}`,
       id: manifest.id,
       kind: "builtin",
       mcpTarget: gatewayTarget,
@@ -216,7 +236,7 @@ export async function buildCodeSyncBundle(params: {
         usedPluginSlugs,
         manifest.id
       ),
-      toolIds: manifest.tools.map((t) => t.id),
+      toolIds: visibleTools.map((t) => t.id),
       version: installation.version,
     });
   }
@@ -229,7 +249,7 @@ export async function buildCodeSyncBundle(params: {
     plugins.push({
       category: "custom-oauth",
       description: custom.description || `Plugin OAuth ${custom.name}`,
-      endpointPath: `/api/code/mcp/${gatewayTarget}`,
+      endpointPath: `/api/code/mcp/${gatewayTarget}${modeQuery}`,
       hasToken: Boolean(custom.connected),
       id: custom.id,
       kind: "oauth",
@@ -270,7 +290,7 @@ export async function buildCodeSyncBundle(params: {
       syncedMcpServers.push({
         authType: server.authType ?? "none",
         cachedToolCount: cachedTools.length,
-        endpointPath: `/api/code/mcp/${gatewayTarget}`,
+        endpointPath: `/api/code/mcp/${gatewayTarget}${modeQuery}`,
         gatewayTarget,
         id: server.id,
         name: server.name,
@@ -314,15 +334,14 @@ export async function buildCodeSyncBundle(params: {
       slug,
       tools,
       updatedAt:
-        skill.updatedAt instanceof Date
-          ? skill.updatedAt.toISOString()
-          : new Date().toISOString(),
+        skill.updatedAt instanceof Date ? skill.updatedAt.toISOString() : null,
     });
   }
 
   return {
     endpoints: {
-      pluginsMcpPath: plugins.length > 0 ? "/api/code/mcp/plugins" : null,
+      pluginsMcpPath:
+        plugins.length > 0 ? `/api/code/mcp/plugins${modeQuery}` : null,
     },
     mcpServers: syncedMcpServers,
     plugins,

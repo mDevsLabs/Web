@@ -1,0 +1,2784 @@
+{
+  "flashcards": [
+    {
+      "answer": "Avancer prudemment, tester à petite échelle et surveiller quand les effets d’une nouveauté restent incertains",
+      "hint": "La précaution ne bloque pas tout progrès : elle impose une avancée prudente et surveillée face à l’incertitude.",
+      "id": "6e-emc-09-fc-1",
+      "question": "Que demande le principe de précaution, en une phrase ?"
+    },
+    {
+      "answer": "Accepter après avoir compris les informations essentielles, sans pression, et pouvoir se retirer à tout moment",
+      "hint": "Un accord éclairé suppose une information comprise et une liberté réelle de refuser ou de partir.",
+      "id": "6e-emc-09-fc-2",
+      "question": "Qu’est-ce qu’un consentement vraiment éclairé ?"
+    },
+    {
+      "answer": "Un groupe indépendant qui vérifie, avant leur lancement, la protection et l’information des personnes concernées",
+      "hint": "Ce groupe examine les risques et les bénéfices d’un projet pour protéger les personnes participantes.",
+      "id": "6e-emc-09-fc-3",
+      "question": "À quoi sert un comité d’éthique, simplement ?"
+    },
+    {
+      "answer": "Écouter chaque avis jusqu’au bout, vérifier les faits invoqués et décider ensemble dans le respect des règles",
+      "hint": "Dans un débat réglé, on peut aussi changer d’avis quand des faits nouveaux ou solides le justifient.",
+      "id": "6e-emc-09-fc-4",
+      "question": "Que signifie bien débattre avant une décision commune ?"
+    }
+  ],
+  "id": "6e-emc-09",
+  "order": 9,
+  "subject": "emc",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Confondre débattre et imposer son avis : un bon débat écoute les autres, s’appuie sur des faits vérifiés et peut amener à changer d’avis."
+    ],
+    "keyPoints": [
+      "Les sciences et les techniques apportent des progrès réels, mais leurs bénéfices doivent être pesés avec leurs risques éventuels.",
+      "Respecter la personne, obtenir un consentement libre et éclairé, appliquer la précaution et ne pas nuire guident la recherche.",
+      "La recherche médicale et les comités d’éthique encadrent les essais pour protéger les volontaires et vérifier les résultats.",
+      "L’intelligence artificielle peut aider sur des tâches simples, mais ses réponses se vérifient et l’humain décide en dernier.",
+      "L’environnement est un bien commun : chacun y contribue, et un débat réglé permet de décider ensemble pour le bien commun."
+    ],
+    "summary": "Synthèse de Enseignement moral et civique (6e) sur « Débats éthiques et sociétaux » : Sciences et bioéthique et Responsabilité collective.",
+    "title": "Débats éthiques et sociétaux"
+  },
+  "title": "Débats éthiques et sociétaux",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Les lunettes et le vélo répondent à des besoins concrets : voir, lire et se déplacer au quotidien.",
+              "id": "q1",
+              "options": [
+                "Les lunettes aident à lire le tableau de la classe",
+                "Un sablier posé sur un bureau sert de décoration",
+                "Le vélo permet de se déplacer avec la force des jambes",
+                "Un calendrier ancien indique les jours déjà passés"
+              ],
+              "question": "Quelles inventions aident des personnes dans la vie quotidienne ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des lunettes adaptées corrigent la vision et rendent les mots du tableau plus nets et lisibles.",
+              "id": "q2",
+              "options": [
+                "Entendre la voix de l’enseignant plus clairement",
+                "Retenir sans effort toutes les leçons de la journée",
+                "Changer la couleur des murs de la salle de classe",
+                "Lire les mots du tableau avec plus de netteté"
+              ],
+              "question": "Maya distingue mal les mots écrits au tableau. Que peuvent lui apporter des lunettes adaptées ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La lampe de poche produit une lumière portable, utile pour voir dans le noir sans courant.",
+              "id": "q3",
+              "options": [
+                "Elle chauffe rapidement l’eau du repas du soir",
+                "Elle éclaire un petit chemin sans brancher d’appareil",
+                "Elle indique la température dans la cour du collège",
+                "Elle signale l’heure précise du départ du train"
+              ],
+              "question": "Pendant une coupure de courant, une lampe de poche est très utile. Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le filtre laisse passer l’eau en retenant une partie des impuretés, ce qui la rend plus sûre.",
+              "id": "q4",
+              "options": [
+                "Il retient une partie des impuretés de l’eau",
+                "Il ajoute une couleur bleue agréable dans le verre",
+                "Il fait monter le niveau d’eau dans le puits",
+                "Il remplace le lavage des mains avant le repas"
+              ],
+              "question": "Un filtre à eau rend l’eau plus sûre à boire. Comment agit-il principalement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une application de traduction convertit un texte dans une autre langue pour le rendre compréhensible.",
+              "id": "q5",
+              "options": [
+                "En lui indiquant le chemin le plus court à pied",
+                "En réservant une place dans un train pour le retour",
+                "En décrivant la météo prévue pendant son voyage",
+                "En transformant le texte dans une langue qu’il connaît"
+              ],
+              "question": "Théo ne comprend pas un panneau écrit en voyage. Une application de traduction peut l’aider comment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un progrès technique améliore concrètement la vie, par exemple en aidant à voir, bouger ou communiquer.",
+              "id": "q6",
+              "options": [
+                "Un objet nouveau vendu très cher en magasin",
+                "Une idée compliquée comprise par peu de personnes",
+                "Une invention qui améliore concrètement la vie",
+                "Un changement qui plaît seulement à son inventeur"
+              ],
+              "question": "Qu’est-ce qu’un progrès technique, au sens simple ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La prothèse adaptée rend la course accessible, sans supprimer l’effort ni l’entraînement nécessaires.",
+              "id": "q7",
+              "options": [
+                "Une technique supprime tous les efforts de l’athlète",
+                "Une technique rend toutes les courses plus faciles",
+                "Une technique peut rendre une activité plus accessible",
+                "Une technique remplace l’entraînement régulier du sportif"
+              ],
+              "question": "Une prothèse de jambe adaptée permet à un sportif de courir. Que montre cet exemple ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Quand une invention répond à un besoin réel et partagé, de nombreuses personnes souhaitent l’utiliser.",
+              "id": "q8",
+              "options": [
+                "Son prix augmente sans aucune raison pour les acheteurs",
+                "Seul son inventeur a le droit de l’utiliser ensuite",
+                "Les autres inventions disparaissent toutes aussitôt",
+                "Beaucoup de personnes l’adoptent pour le même besoin"
+              ],
+              "question": "Quand une invention répond à un besoin réel, que se passe-t-il souvent ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le réveil automatique aide à se lever à l’heure choisie, ce qui facilite le départ pour l’école.",
+              "id": "q9",
+              "options": [
+                "Préparer toute seule le petit-déjeuner du matin",
+                "Choisir les vêtements adaptés à la météo du jour",
+                "Ranger le cartable laissé près de la porte d’entrée",
+                "Être réveillé à l’heure choisie chaque matin d’école"
+              ],
+              "question": "Inès utilise un réveil automatique avant l’école. Quel besoin cette technique satisfait-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Éclairer autant avec moins d’énergie est un progrès, car la ressource utilisée est mieux préservée.",
+              "id": "q10",
+              "options": [
+                "Elle brille plus fort qu’une bougie dans la nuit",
+                "Elle coûte toujours moins cher qu’une autre lampe",
+                "Elle obtient le même éclairage en utilisant moins d’énergie",
+                "Elle fonctionne même lorsqu’elle est débranchée"
+              ],
+              "question": "Une nouvelle lampe consomme moins d’énergie pour éclairer autant. En quoi est-ce un progrès ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Des inventions qui aident au quotidien"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Les deux bonnes réponses associent un avantage et un danger possibles de la même technique.",
+              "id": "q1",
+              "options": [
+                "Une bicyclette roule sans essence et sans moteur",
+                "Un médicament soulage, mais une mauvaise dose peut nuire",
+                "Un livre se lit partout sans aucun branchement",
+                "Une voiture va vite, mais elle peut polluer davantage"
+              ],
+              "question": "Quelles affirmations présentent un bénéfice et un risque d’une même technique ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le casque protège la tête lors d’une chute et diminue ainsi le risque de blessure grave.",
+              "id": "q2",
+              "options": [
+                "Il permet de rouler plus vite sur les routes",
+                "Il réduit le risque de blessure si l’on tombe",
+                "Il remplace l’attention nécessaire dans la circulation",
+                "Il évite de devoir signaler un changement de direction"
+              ],
+              "question": "Un casque de vélo protège la tête en cas de chute. Quel est son principal bénéfice ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Regarder son téléphone détourne l’attention des véhicules et des dangers de la traversée.",
+              "id": "q3",
+              "options": [
+                "Il rallonge soudainement la distance jusqu’au trottoir",
+                "Il rend les feux de circulation moins visibles la nuit",
+                "Il détourne son regard de la route et des véhicules",
+                "Il empêche les autres piétons de traverser à leur tour"
+              ],
+              "question": "Pourquoi utiliser un téléphone distrait un piéton qui traverse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Il faut comparer le bénéfice du matériau à son inconvénient durable, comme la difficulté de recyclage.",
+              "id": "q4",
+              "options": [
+                "Peser l’avantage durable et la difficulté de recyclage",
+                "Choisir ce matériau uniquement parce qu’il est très léger",
+                "Ignorer le recyclage car la fabrication semble facile",
+                "Vendre ce matériau à tous les magasins du quartier"
+              ],
+              "question": "Un nouveau matériau léger casse moins souvent, mais il se recycle mal. Que faut-il faire avant de l’adopter ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Face à la chaleur du four, il faut se protéger les mains et ne jamais laisser un enfant seul devant.",
+              "id": "q5",
+              "options": [
+                "Laisser portes et manches près de la chaleur forte",
+                "Utiliser des protections et rester à proximité",
+                "Toucher le plat chaud avec les mains sans protection",
+                "Laisser un jeune enfant seul devant le four chaud"
+              ],
+              "question": "Le four chauffe vite les plats, mais il peut brûler. Quelle attitude est prudente ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’alerte météo avertit à l’avance et permet de se préparer avant que la tempête n’arrive.",
+              "id": "q6",
+              "options": [
+                "Elle empêche la tempête de se former dans le ciel",
+                "Elle supprime le vent prévu pendant la soirée",
+                "Elle rend les maisons plus solides contre les rafales",
+                "Elle permet de se préparer avant l’arrivée du danger"
+              ],
+              "question": "Une alerte météo annonce une forte tempête. Quel bénéfice apporte cette information ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un produit nettoyant utile peut aussi irriter : son étiquette indique les précautions à prendre.",
+              "id": "q7",
+              "options": [
+                "Le produit rend la surface propre sans aucun danger",
+                "Le produit peut être bu comme une boisson ordinaire",
+                "Le produit aide le ménage, mais demande des précautions",
+                "Le produit agit mieux lorsqu’on touche les yeux"
+              ],
+              "question": "Que faut-il remarquer avant d’utiliser un produit nettoyant irritant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un risque n’impose pas toujours une interdiction totale : des règles adaptées peuvent souvent le réduire.",
+              "id": "q8",
+              "options": [
+                "Oui, le moindre risque rend toute technique interdite",
+                "Non, on peut réduire le risque par des règles adaptées",
+                "Oui, seule la nouveauté décide de l’interdiction",
+                "Non, un risque connu ne demande jamais de précaution"
+              ],
+              "question": "Faut-il toujours interdire une technique dès qu’elle présente un risque ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La ceinture retient les passagers lors d’un freinage brutal et limite les blessures possibles.",
+              "id": "q9",
+              "options": [
+                "Elle rend la voiture plus rapide sur les longues routes",
+                "Elle remplace les règles de circulation en ville",
+                "Elle permet de dormir sans regarder la route",
+                "Elle retient le passager lors d’un freinage brutal"
+              ],
+              "question": "À quoi sert la ceinture de sécurité lors d’un freinage brutal ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une décision équilibrée garde l’aide du logiciel tout en limitant la distraction par des moments d’usage.",
+              "id": "q10",
+              "options": [
+                "Autoriser ce logiciel à tout moment de la journée",
+                "Supprimer tous les outils utiles de la classe entière",
+                "Laisser chaque élève décider seul de son usage",
+                "Fixer des moments d’usage et surveiller les distractions"
+              ],
+              "question": "Un logiciel aide en classe, mais il distrait aussi certains élèves. Quelle décision est équilibrée ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Bénéfices et risques d’une technique"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Compter et relever des mesures fournissent des données pour comparer et décider, plutôt que de deviner.",
+              "id": "q1",
+              "options": [
+                "Compter les trajets à vélo pendant une semaine entière",
+                "Choisir la taille des plants selon leur couleur préférée",
+                "Deviner le nombre de cyclistes sans jamais les observer",
+                "Relever la taille des plants avant de comparer leur croissance"
+              ],
+              "question": "Quelles démarches aident à décider à partir de données ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Compter les préférences de tous les élèves permet de connaître leurs goûts réellement exprimés.",
+              "id": "q2",
+              "options": [
+                "Le comptage choisit automatiquement le jeu le plus bruyant",
+                "Le choix repose sur leurs goûts réellement exprimés",
+                "Le comptage évite de tenir compte des avis contraires",
+                "Le comptage donne le même avis à chaque élève"
+              ],
+              "question": "Pour choisir un jeu de cour, la classe compte les préférences de tous les élèves. Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour comprendre un graphique, il faut d’abord lire ses titres et ses nombres.",
+              "id": "q3",
+              "options": [
+                "Les couleurs choisies pour décorer la bibliothèque scolaire",
+                "Les nombres et les titres inscrits sur le graphique",
+                "Le nombre de pages du livre posé près de lui",
+                "L’avis de son voisin sur le dernier roman lu"
+              ],
+              "question": "Un élève lit un graphique sur les livres empruntés. Que doit-il regarder d’abord ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Mesurer chaque semaine montre l’évolution des plants au fil du temps et permet de les comparer.",
+              "id": "q4",
+              "options": [
+                "Elle obtient toujours le même résultat à chaque fois",
+                "Elle évite de comparer les deux plants entre eux",
+                "Elle observe leur croissance au fil du temps passé",
+                "Elle choisit le plant doté de la plus belle fleur"
+              ],
+              "question": "Maya mesure deux plants chaque lundi pendant un mois. Pourquoi répéter cette mesure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dix réponses sur mille donnent seulement une petite indication, insuffisante pour décrire tout le monde.",
+              "id": "q5",
+              "options": [
+                "Le résultat décrit avec certitude l’avis de tous",
+                "Le résultat donne une indication, mais elle reste limitée",
+                "Le résultat vaut autant qu’un comptage de tous",
+                "Le résultat permet d’ignorer les réponses obtenues"
+              ],
+              "question": "Une enquête interroge seulement dix élèves sur mille. Que peut-on en conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Mesurer au même moment dans chaque cour rend la comparaison du bruit plus fiable.",
+              "id": "q6",
+              "options": [
+                "Écouter une seule cour pendant la récréation du matin",
+                "Comparer ses souvenirs de deux journées différentes",
+                "Mesurer le bruit aux mêmes moments dans chaque cour",
+                "Demander à un seul élève son impression sonore"
+              ],
+              "question": "Lina veut comparer le bruit dans deux cours. Quelle mesure est la plus fiable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un tableau de températures permet de comparer les journées et de repérer des évolutions régulières.",
+              "id": "q7",
+              "options": [
+                "À prévoir avec certitude le temps du mois prochain",
+                "À remplacer toutes les observations faites dehors",
+                "À choisir la couleur des vêtements selon la date",
+                "À comparer des journées et repérer des évolutions"
+              ],
+              "question": "Un tableau indique les températures relevées chaque jour. À quoi sert-il pour décider ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La date et le lieu précisent les conditions de l’observation, ce qui aide à bien l’interpréter.",
+              "id": "q8",
+              "options": [
+                "Ils rendent la mesure vraie dans tous les endroits",
+                "Ils permettent de situer les conditions de l’observation",
+                "Ils dispensent de noter les nombres relevés",
+                "Ils changent les préférences des personnes interrogées ce jour-là"
+              ],
+              "question": "Pourquoi une date et un lieu précis rendent-ils une mesure plus utile ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un sondage sur les livres du CDI doit porter sur les lectures, et non sur des sujets sans rapport.",
+              "id": "q9",
+              "options": [
+                "Le plat préféré des élèves interrogés ce matin-là",
+                "Celles qui portent sur les livres et les lectures",
+                "Le nombre de frères et sœurs de chaque participant",
+                "La couleur du cartable apporté par chaque élève"
+              ],
+              "question": "Lors d’un sondage sur les livres du CDI, quelles questions faut-il poser aux élèves ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Quand les données contredisent une première idée, il faut revoir cette idée plutôt que cacher les résultats.",
+              "id": "q10",
+              "options": [
+                "Cacher les comptages qui dérangent son idée première",
+                "Revoir son idée à partir des comptages effectués",
+                "Modifier les nombres pour confirmer son idée",
+                "Arrêter le comptage dès le premier résultat obtenu"
+              ],
+              "question": "Les données contredisent l’idée première de Karim sur les trajets à pied. Que doit-il faire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Décider à partir de données"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Respecter une personne, c’est écouter son avis et protéger les informations privées qu’elle confie.",
+              "id": "q1",
+              "options": [
+                "Se moquer de son apparence devant les autres élèves",
+                "Écouter son avis avant de décider pour elle",
+                "Garder pour elle une information privée confiée",
+                "Utiliser sa photo sans lui demander son avis"
+              ],
+              "question": "Quelles attitudes témoignent du respect d’une personne ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le respect de la personne demande de demander son avis avant de publier une photo la concernant.",
+              "id": "q2",
+              "options": [
+                "Publier la photo car elle a été prise dans la cour",
+                "Cacher son prénom pour ne jamais la prévenir",
+                "Lui demander si elle accepte la publication",
+                "Montrer la photo à toute la classe avant son accord"
+              ],
+              "question": "Pour un exposé, Sam veut publier la photo d’une camarade. Que doit-il faire d’abord ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Respecter la personne consiste à ne pas se moquer et à lui laisser le temps de s’exprimer.",
+              "id": "q3",
+              "options": [
+                "L’imiter devant les autres pour faire rire la classe",
+                "Lui couper la parole pour finir ses phrases à sa place",
+                "Ne pas se moquer et la laisser parler à son rythme",
+                "Lui demander de répéter plus fort devant tout le monde"
+              ],
+              "question": "Une élève rougit quand on parle de son bégaiement. Quelle réaction est respectueuse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une information privée confiée doit rester secrète, sauf danger grave où il faut alerter un adulte.",
+              "id": "q4",
+              "options": [
+                "Le partager en récréation pour obtenir les rires de ses camarades",
+                "Garder ce secret et ne pas le raconter aux autres",
+                "L’écrire sur le journal du collège sans prévenir",
+                "Le répéter à chaque élève croisé dans le couloir"
+              ],
+              "question": "Un camarade confie à Hugo un secret de famille difficile. Que doit faire Hugo ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Traiter quelqu’un comme une personne à part entière, c’est lui expliquer le but et respecter ses refus.",
+              "id": "q5",
+              "options": [
+                "Lui expliquer le but et respecter ses refus",
+                "Le considérer seulement comme un numéro anonyme",
+                "L’obliger à continuer même s’il se sent mal",
+                "Ignorer ses questions pendant toute l’expérience"
+              ],
+              "question": "Que signifie traiter un participant à une expérience comme une personne à part entière ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le respect exige de laisser chaque personne faire ses choix, sans décider à sa place.",
+              "id": "q6",
+              "options": [
+                "Lui proposer le même choix qu’aux autres élèves",
+                "Décider à sa place à cause de son fauteuil roulant",
+                "L’écarter du jeu pour éviter toute difficulté",
+                "Parler seulement à son accompagnateur pendant le jeu"
+              ],
+              "question": "Un élève en fauteuil roulant choisit un jeu avec ses camarades. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les enfants comprennent moins bien les risques éventuels : leur protection doit donc être renforcée.",
+              "id": "q7",
+              "options": [
+                "Ils connaissent déjà toutes les règles des adultes",
+                "Ils acceptent toujours les expériences proposées",
+                "Ils n’ont jamais besoin d’explications supplémentaires",
+                "Ils comprennent moins bien les risques éventuels"
+              ],
+              "question": "Pourquoi les enfants demandent-ils une protection particulière dans une recherche ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Respecter la personne, c’est accepter son refus de participer, sans insistance ni moquerie.",
+              "id": "q8",
+              "options": [
+                "L’obliger à répondre devant toute la classe entière",
+                "Se moquer d’elle pour son refus de participer",
+                "Accepter son refus sans la critiquer ni insister",
+                "Lui faire promettre de changer d’avis après"
+              ],
+              "question": "Nora refuse de participer à un sondage en classe. Comment ses camarades doivent-ils réagir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Lire le carnet de santé d’un camarade sans permission dévoile une information privée et manque de respect.",
+              "id": "q9",
+              "options": [
+                "Il referme le carnet sans lire les pages privées",
+                "Il dévoile une information privée sans son accord",
+                "Il demande à son camarade avant d’ouvrir ce carnet",
+                "Il confie ce carnet fermé au professeur de la classe"
+              ],
+              "question": "Un élève lit le carnet de santé d’un camarade sans permission. En quoi ce geste manque-t-il de respect ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une personne ne se réduit pas à des chiffres : le respect demande de garder une attention à la personne elle-même.",
+              "id": "q10",
+              "options": [
+                "L’importance accordée à la rapidité de publication",
+                "Le prestige espéré pour le laboratoire de recherche",
+                "L’attention portée à la personne derrière les chiffres",
+                "Le nombre de résultats présentés dans le rapport final"
+              ],
+              "question": "Un chercheur présente un volontaire uniquement par ses résultats chiffrés. Que lui manque-t-il ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Le respect de la personne"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le consentement éclairé réunit la compréhension des informations et la liberté de refuser.",
+              "id": "q1",
+              "options": [
+                "Comprendre les informations avant d’accepter",
+                "Accepter vite pour ne pas poser de questions",
+                "Pouvoir refuser librement sans subir de pression",
+                "Dire oui parce que tous les autres ont accepté"
+              ],
+              "question": "Que faut-il pour donner un consentement vraiment éclairé ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Expliquer le but et les questions permet à chacun d’accepter ou de refuser en connaissance de cause.",
+              "id": "q2",
+              "options": [
+                "Pour que chacun accepte en connaissance de cause",
+                "Pour décider à l’avance des réponses attendues des élèves",
+                "Pour choisir les élèves qui répondront le mieux",
+                "Pour empêcher les élèves d’écrire leurs réponses"
+              ],
+              "question": "Avant un sondage en classe, l’enseignante explique le but et les questions. Pourquoi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un accord n’est pas éclairé si la personne n’a pas compris les risques : il faut les expliquer avant.",
+              "id": "q3",
+              "options": [
+                "Oui, une signature suffit même sans aucune explication",
+                "Oui, les risques n’ont aucune importance ici",
+                "Non, seuls les adultes peuvent signer un accord",
+                "Non, il faut d’abord lui expliquer clairement les risques"
+              ],
+              "question": "Un élève signe un accord de participation sans avoir compris les risques. Son accord est-il valable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Consentir librement, c’est choisir sans être forcé ni trompé, par exemple par une promesse mensongère.",
+              "id": "q4",
+              "options": [
+                "Choisir sans être forcé ni trompé par quelqu’un",
+                "Choisir le cadeau offert à tous les participants",
+                "Choisir la réponse attendue par la personne interrogée",
+                "Choisir de répondre plus vite que les autres élèves"
+              ],
+              "question": "Que signifie « librement » dans un consentement libre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le consentement peut être retiré : si un participant veut partir, son choix doit être respecté.",
+              "id": "q5",
+              "options": [
+                "Lui demander de rester jusqu’à la fin prévue",
+                "Respecter son retrait et arrêter sa participation",
+                "Lui retirer un cadeau promis pour sa participation",
+                "Lui expliquer que son retrait gêne les chercheurs"
+              ],
+              "question": "Un participant souhaite quitter une expérience en cours. Que doit-on faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Laisser du temps permet de réfléchir aux informations reçues et de poser des questions avant de décider.",
+              "id": "q6",
+              "options": [
+                "Pour réfléchir et poser des questions tranquillement",
+                "Pour oublier plus facilement les informations reçues",
+                "Pour laisser les autres décider à sa place ensuite",
+                "Pour signer plus vite avant le début de l’expérience"
+              ],
+              "question": "Pourquoi laisser du temps avant de signer un accord important ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dire oui par crainte d’être exclu n’est pas un choix libre : la liberté de refuser fait défaut.",
+              "id": "q7",
+              "options": [
+                "La liberté de refuser sans crainte du groupe",
+                "La présence de tous ses amis pendant l’activité",
+                "Le nombre de questions posées sur l’activité",
+                "La rapidité avec laquelle il a répondu oui"
+              ],
+              "question": "Un camarade dit oui seulement parce qu’il craint d’être exclu du groupe. Que manque-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Publier une photo de personnes demande leur accord, ou celui de leurs parents quand ils sont trop jeunes.",
+              "id": "q8",
+              "options": [
+                "L’accord des personnes photographiées ou de leurs parents",
+                "L’accord du photographe seulement pour l’usage de sa photo",
+                "L’accord des élèves absents ce jour-là au collège",
+                "Aucun accord si la photo montre des sourires"
+              ],
+              "question": "Pour une photo de classe publiée sur un site, quel accord faut-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Quand on n’a pas compris, il faut demander une autre explication avant de prendre sa décision.",
+              "id": "q9",
+              "options": [
+                "Accepter aussitôt pour ne pas paraître lente",
+                "Laisser son voisin décider à sa place entièrement",
+                "Ignorer l’explication et signer le document",
+                "Demander une autre explication avant de décider"
+              ],
+              "question": "Que peut faire une personne qui n’a pas compris une explication importante ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’accord de Léa est éclairé : elle a reçu les informations, posé des questions et garde la liberté d’arrêter.",
+              "id": "q10",
+              "options": [
+                "Automatique, car elle a écouté toutes les explications",
+                "Éclairé, car elle a compris et choisi librement",
+                "Définitif, car elle ne pourra plus changer d’avis",
+                "Valable seulement si ses amis acceptent aussi"
+              ],
+              "question": "Léa accepte de tester un jeu de lecture après des explications complètes. Elle a posé des questions et peut arrêter quand elle veut. Son accord est…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Le consentement éclairé"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "La précaution consiste à tester prudemment et à surveiller quand les effets d’une nouveauté restent incertains.",
+              "id": "q1",
+              "options": [
+                "Lancer partout une nouveauté sans aucun essai préalable",
+                "Tester prudemment un produit dont l’effet est incertain",
+                "Ignorer un danger possible faute de preuve complète",
+                "Surveiller les effets avant d’étendre une nouveauté"
+              ],
+              "question": "Quelles décisions appliquent le principe de précaution ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Face à un effet incertain, on commence petit, on observe, puis on décide d’élargir ou non l’essai.",
+              "id": "q2",
+              "options": [
+                "L’épandre sur tout le jardin dès le premier matin",
+                "L’essayer sur un petit espace avant de l’utiliser partout",
+                "Attendre que les plants meurent pour réagir ensuite",
+                "Mélanger ce spray avec tous les autres produits"
+              ],
+              "question": "Un nouveau spray menace peut-être les plants du jardin. Que faire au départ ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Ne pas avoir trouvé de danger ne prouve pas l’innocuité : il faut continuer à vérifier avec soin.",
+              "id": "q3",
+              "options": [
+                "On a prouvé que le produit est totalement sûr",
+                "Aucun danger n’a encore été découvert à ce stade",
+                "On a prouvé que le produit est dangereux",
+                "On n’a plus besoin d’étudier ses effets possibles"
+              ],
+              "question": "Que signifie « absence de preuve de danger » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Avec un matériau inconnu, la précaution impose de vérifier sa solidité et d’éviter tout contact dangereux.",
+              "id": "q4",
+              "options": [
+                "Laisser les enfants tester ce matériau avec la bouche",
+                "Distribuer ce jouet à toute la classe dès son arrivée",
+                "Vérifier sa solidité et éviter l’ingestion par les enfants",
+                "Confier ce jouet aux plus jeunes sans aucun contrôle des adultes"
+              ],
+              "question": "Un jouet nouveau contient un matériau inconnu. Quelle réaction est précautionneuse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La précaution n’interdit pas toute nouveauté : elle demande des essais prudents et une surveillance attentive.",
+              "id": "q5",
+              "options": [
+                "Non, elle demande d’avancer prudemment et par étapes",
+                "Oui, toute nouveauté doit être refusée par précaution",
+                "Oui, seule une certitude totale autorise un essai",
+                "Non, la précaution supprime le besoin de tout essai"
+              ],
+              "question": "La précaution interdit-elle toute nouveauté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Face à un risque incertain pour l’eau, la prudence demande d’écarter le danger et de prévenir des adultes.",
+              "id": "q6",
+              "options": [
+                "Autoriser la baignade car aucun effet n’est encore visible",
+                "Boire un peu d’eau pour vérifier son goût ensuite",
+                "Attendre une semaine avant d’informer qui que ce soit",
+                "Prévenir des adultes et interdire la baignade par prudence"
+              ],
+              "question": "Une rivière reçoit peut-être un liquide inconnu déversé la nuit. Que faut-il faire d’abord ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un essai à petite échelle limite les dégâts possibles tout en donnant des informations utiles.",
+              "id": "q7",
+              "options": [
+                "Pour la rendre célèbre plus rapidement dans l’école",
+                "Pour limiter les dégâts si un problème apparaît",
+                "Pour éviter de noter les résultats de l’essai",
+                "Pour convaincre tout le monde avant tout résultat"
+              ],
+              "question": "Pourquoi tester d’abord une nouveauté à petite échelle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Si un effet grave est seulement possible, la précaution demande de ralentir et de vérifier davantage.",
+              "id": "q8",
+              "options": [
+                "Ralentir, vérifier davantage et limiter l’exposition au risque",
+                "Étendre l’usage partout pour obtenir la certitude vite",
+                "Ignorer ce risque possible faute de preuve définitive",
+                "Transférer ce risque sur les personnes les plus jeunes"
+              ],
+              "question": "Un effet grave est possible, mais pas certain. Quelle décision suit la précaution ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des effets inquiétants observés doivent conduire à suspendre l’essai et à analyser les problèmes.",
+              "id": "q9",
+              "options": [
+                "Poursuivre l’essai plus largement pour voir la suite",
+                "Cacher ces effets pour éviter les questions des autres",
+                "Remplacer l’essai par une simple opinion favorable",
+                "Suspendre l’essai et analyser les problèmes observés"
+              ],
+              "question": "Après un essai prudent, des effets inquiétants sont observés. Que faut-il décider ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La précaution demande d’avancer prudemment face à l’incertitude, surtout si le dommage pourrait être grave.",
+              "id": "q10",
+              "options": [
+                "En cas d’incertitude, foncer sans jamais vérifier les effets",
+                "En cas d’incertitude, interdire tout progrès pour toujours",
+                "En cas d’incertitude, avancer prudemment plutôt que risquer un dommage grave",
+                "En cas d’incertitude, laisser les autres assumer les risques"
+              ],
+              "question": "Quelle phrase résume le mieux le principe de précaution ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "La précaution face à l’incertitude"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Ne pas nuire signifie observer sans détruire et arrêter une expérience dès que quelqu’un souffre.",
+              "id": "q1",
+              "options": [
+                "Observer des insectes sans détruire leur habitat naturel",
+                "Blesser un animal pour observer sa réaction à la douleur",
+                "Continuer un essai malgré la souffrance d’un volontaire",
+                "Arrêter une expérience dès qu’un participant souffre"
+              ],
+              "question": "Quelles recherches respectent l’idée de ne pas nuire ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Observer la nature sans nuire demande de remettre les abris en place et de laisser les animaux tranquilles.",
+              "id": "q2",
+              "options": [
+                "Garder les insectes dans un bocal fermé une semaine",
+                "Déplacer tout le tas de pierres dans la cour entière",
+                "Remettre les pierres et les abris à leur place",
+                "Écraser quelques insectes pour les observer de près"
+              ],
+              "question": "Pour étudier les cloportes, des élèves soulèvent des pierres. Que doivent-ils faire ensuite ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un mauvais dosage peut nuire au plant : une expérience doit donc être conduite avec soin et mesure.",
+              "id": "q3",
+              "options": [
+                "Une expérience réussie donne toujours de belles plantes",
+                "La croissance d’un plant ignore la quantité d’engrais",
+                "Une expérience peut nuire si elle est mal dosée",
+                "Un seul essai suffit pour connaître tous les dosages"
+              ],
+              "question": "Un plant testé reçoit trop d’engrais et jaunit. Que montre cet essai mal conduit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une simulation permet de tester un robot dangereux sans exposer de personne à un accident.",
+              "id": "q4",
+              "options": [
+                "Elle rend le robot plus rapide que dans la réalité",
+                "Elle permet d’essayer sans exposer personne au danger",
+                "Elle supprime le besoin de vérifier le résultat ensuite",
+                "Elle dispense ensuite de construire le robot réel"
+              ],
+              "question": "Pourquoi préférer une simulation sur ordinateur pour tester un robot dangereux ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Si un volontaire souffre, l’essai doit s’arrêter pour lui et des soins doivent lui être apportés.",
+              "id": "q5",
+              "options": [
+                "Lui demander d’attendre la fin de l’expérience prévue",
+                "Lui proposer de continuer pour les résultats des autres",
+                "Noter sa douleur sans interrompre l’essai en cours",
+                "Arrêter l’essai pour cette personne et la soigner"
+              ],
+              "question": "Un volontaire ressent une douleur pendant un essai médical encadré. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Ne pas nuire, c’est éviter de causer un dommage, à une personne comme à la nature qui nous entoure.",
+              "id": "q6",
+              "options": [
+                "Éviter seulement les dommages visibles immédiatement",
+                "Éviter les expériences qui demandent beaucoup d’efforts",
+                "Éviter de causer un dommage à une personne ou à la nature",
+                "Éviter de déranger les chercheurs pendant leur travail"
+              ],
+              "question": "Que signifie le principe « ne pas nuire » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une expérience dans le sol doit protéger ce sol et se terminer par le retrait des déchets laissés.",
+              "id": "q7",
+              "options": [
+                "Enfouir aussi des piles usagées avec ce papier neuf",
+                "Laisser tous les déchets dans le jardin du collège",
+                "Protéger le sol et retirer les déchets à la fin",
+                "Arroser le sol avec un produit nettoyant inconnu"
+              ],
+              "question": "Des élèves testent un papier biodégradable dans le sol. Quel soin doivent-ils prendre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un avantage espéré ne justifie pas de blesser un volontaire : la personne ne doit jamais être sacrifiée.",
+              "id": "q8",
+              "options": [
+                "Oui, si les résultats peuvent aider beaucoup de monde",
+                "Non, un avantage ne justifie jamais une blessure évitable",
+                "Oui, dès que les chercheurs promettent un cadeau au volontaire",
+                "Non, sauf si la blessure reste très légère et brève"
+              ],
+              "question": "L’avantage espéré d’une recherche suffit-il à justifier de blesser un volontaire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Observer à distance et discrètement permet d’étudier les oiseaux sans les effrayer ni les déranger.",
+              "id": "q9",
+              "options": [
+                "Courir vers eux pour les photographier de très près",
+                "Secouer les branches où ils viennent de se poser",
+                "Apporter un haut-parleur diffusant leurs cris enregistrés",
+                "Rester discret et observer à distance avec des jumelles"
+              ],
+              "question": "Pour observer des oiseaux sans les effrayer, quelle méthode est la meilleure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Chercher ne dispense pas de protéger : il faut prévoir ses expériences pour limiter les dommages causés.",
+              "id": "q10",
+              "options": [
+                "Chercher autorise à polluer si les résultats sont utiles",
+                "Un jardin scolaire n’a jamais besoin d’être protégé",
+                "Chercher exige de prévoir et de limiter les dommages causés",
+                "Les dommages d’un essai disparaissent toujours seuls"
+              ],
+              "question": "Un essai sur les plantes pollue un coin du jardin scolaire. Quelle leçon tirer ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Chercher sans faire de mal"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Les volontaires doivent être informés des risques et surveillés pendant tout l’essai médical.",
+              "id": "q1",
+              "options": [
+                "Cacher les risques pour obtenir davantage de volontaires",
+                "Expliquer le traitement étudié et ses risques possibles",
+                "Surveiller la santé des volontaires pendant tout l’essai",
+                "Laisser les volontaires décider seuls de leur traitement"
+              ],
+              "question": "Quelles règles protègent les volontaires d’un essai médical ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Tester prudemment permet de vérifier l’effet d’un traitement et de repérer ses dangers éventuels.",
+              "id": "q2",
+              "options": [
+                "Pour vendre ce traitement au plus grand nombre possible",
+                "Pour éviter de comparer ce traitement avec les autres traitements",
+                "Pour vérifier son effet et repérer ses dangers éventuels",
+                "Pour prouver dès le départ qu’il guérit tout le monde"
+              ],
+              "question": "Pourquoi un nouveau traitement est-il d’abord testé avec prudence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un effet grave impose d’arrêter ou de modifier l’essai afin de protéger les volontaires concernés.",
+              "id": "q3",
+              "options": [
+                "Ils cachent cet effet grave pour poursuivre l’essai",
+                "Ils augmentent la dose pour observer davantage d’effets",
+                "Ils attendent la fin prévue sans réagir à l’effet grave",
+                "Ils arrêtent ou modifient l’essai pour protéger les volontaires"
+              ],
+              "question": "Dans un essai, que font les médecins quand un effet grave apparaît ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Deux réussites ne suffisent pas pour conclure : il faut tester davantage de personnes avec rigueur.",
+              "id": "q4",
+              "options": [
+                "Rien de général : il faut tester davantage de personnes",
+                "Le traitement guérit certainement tous les malades",
+                "Le traitement doit être distribué dans toutes les pharmacies",
+                "Le traitement est inutile car deux réussites sont peu"
+              ],
+              "question": "Un traitement réussit sur deux volontaires seulement. Que peut-on conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Comparer deux groupes aide à distinguer l’effet réel du traitement d’une évolution naturelle de la maladie.",
+              "id": "q5",
+              "options": [
+                "Pour donner un meilleur traitement à un seul groupe choisi",
+                "Pour distinguer l’effet du traitement d’une évolution naturelle",
+                "Pour éviter de surveiller la santé des volontaires présents",
+                "Pour décider du traitement selon le premier groupe observé"
+              ],
+              "question": "Pourquoi compare-t-on parfois deux groupes dans un essai médical ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Avant de participer, un volontaire doit recevoir des informations claires sur le but, les risques et la durée.",
+              "id": "q6",
+              "options": [
+                "Des informations claires sur le but, les risques et la durée",
+                "Une promesse de guérison rapide et certaine sans risque",
+                "Le nom des médicaments pris par les autres volontaires",
+                "Un cadeau offert seulement s’il termine l’essai coûte que coûte"
+              ],
+              "question": "Que doit recevoir un volontaire avant de participer à un essai ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sans contrôle extérieur, rien ne garantit que la sécurité des volontaires sera vraiment vérifiée.",
+              "id": "q7",
+              "options": [
+                "Les chercheurs pourraient négliger la sécurité des volontaires",
+                "Les résultats seraient forcément faux dans tous les cas possibles",
+                "Les volontaires refuseraient toujours de participer à l’essai",
+                "Les médicaments testés deviendraient immédiatement dangereux"
+              ],
+              "question": "Un essai se déroule sans aucun contrôle extérieur. Quel problème cela pose-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La vérification par d’autres équipes confirme que les résultats ne doivent rien au hasard ni à une erreur.",
+              "id": "q8",
+              "options": [
+                "Pour rapporter plus vite ces résultats dans les journaux",
+                "Pour augmenter le prix du traitement nouvellement testé",
+                "Pour empêcher les autres équipes de tester ce traitement",
+                "Pour confirmer qu’ils ne doivent rien au hasard ni à une erreur"
+              ],
+              "question": "Pourquoi les résultats d’un essai sont-ils répétés et vérifiés par d’autres équipes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Participer à un essai ne supprime pas les soins : la santé du volontaire reste surveillée et soignée.",
+              "id": "q9",
+              "options": [
+                "Non, participer à un essai interdit tout autre soin médical",
+                "Non, seuls les chercheurs décident des soins à recevoir",
+                "Oui, sa santé reste surveillée et soignée pendant l’essai",
+                "Oui, mais seulement après la fin complète de l’essai"
+              ],
+              "question": "Un volontaire peut-il recevoir tous les soins nécessaires pendant un essai ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un essai bien conduit teste prudemment avec des volontaires informés, surveillés et protégés.",
+              "id": "q10",
+              "options": [
+                "Tester très vite un produit nouveau sur le plus de monde possible",
+                "Tester un produit secret sans informer les volontaires retenus",
+                "Tester avec des volontaires informés, surveillés et protégés",
+                "Tester un produit coûteux réservé aux personnes les plus riches"
+              ],
+              "question": "Quelle phrase décrit le mieux un essai médical bien conduit ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "La recherche médicale bien encadrée"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le comité vérifie la protection des participants et examine si les risques restent proportionnés aux bénéfices.",
+              "id": "q1",
+              "options": [
+                "Vérifier que les participants seront bien protégés",
+                "Choisir le traitement d’un patient précis nommé dans l’hôpital",
+                "Examiner si les risques sont proportionnés aux bénéfices",
+                "Décider seul du budget du laboratoire qui mène la recherche"
+              ],
+              "question": "À quoi sert un comité d’éthique avant une recherche ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un comité réunit des spécialistes et des personnes extérieures aux chercheurs pour garder un regard indépendant.",
+              "id": "q2",
+              "options": [
+                "Seulement les chercheurs qui proposent le projet étudié",
+                "Seulement les volontaires inscrits dans ce projet précis",
+                "Des spécialistes et des personnes extérieures aux chercheurs",
+                "Seulement les journalistes invités à suivre la recherche"
+              ],
+              "question": "Qui peut faire partie d’un comité d’éthique, simplement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’indépendance permet au comité de refuser un projet dangereux, même si les chercheurs y tiennent beaucoup.",
+              "id": "q3",
+              "options": [
+                "Pour oser refuser un projet qui mettrait les personnes en danger",
+                "Pour publier les résultats plus vite que les chercheurs eux-mêmes",
+                "Pour choisir les volontaires les plus motivés pour l’essai",
+                "Pour augmenter les chances de succès du projet présenté"
+              ],
+              "question": "Pourquoi le comité doit-il être indépendant des chercheurs ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Si les explications sont confuses, le comité demande des textes plus clairs avant d’autoriser le début.",
+              "id": "q4",
+              "options": [
+                "Des explications plus claires avant le début de l’essai",
+                "Le début immédiat de l’essai pour gagner du temps précieux",
+                "Des volontaires plus jeunes pour mieux comprendre",
+                "La suppression de toute explication aux volontaires"
+              ],
+              "question": "Le comité remarque que les explications aux volontaires sont confuses. Que demande-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le comité d’éthique examine surtout la protection des personnes dans les recherches, sans gérer l’ensemble des services d’un hôpital.",
+              "id": "q5",
+              "options": [
+                "Oui, il examine aussi le menu prévu à la cantine de l’hôpital",
+                "Oui, il décide de tous les services proposés aux patients",
+                "Non, il interdit toute recherche menée dans les hôpitaux",
+                "Non, il examine surtout la protection des personnes dans les recherches"
+              ],
+              "question": "Un comité d’éthique décide-t-il de l’organisation de tous les services d’un hôpital ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Face à un risque évitable pour des enfants, le comité demande des modifications ou refuse le projet.",
+              "id": "q6",
+              "options": [
+                "Autoriser ce projet car les enfants sont courageux",
+                "Demander des modifications ou refuser ce projet risqué",
+                "Autoriser ce projet sans poser aucune autre question",
+                "Laisser les parents décider sans aucune protection"
+              ],
+              "question": "Que doit décider le comité si un projet expose des enfants à un risque évitable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des regards différents au sein du comité permettent de repérer des dangers auxquels les chercheurs pensent moins.",
+              "id": "q7",
+              "options": [
+                "Parce que des regards différents repèrent d’autres dangers",
+                "Parce que les chercheurs ignorent toutes les règles de recherche",
+                "Parce que les volontaires se moquent des questions du comité",
+                "Parce que le comité veut retarder toutes les recherches"
+              ],
+              "question": "Pourquoi un comité pose-t-il des questions auxquelles les chercheurs ne pensent pas ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les modifications exigées par le comité rendent le projet plus sûr pour les personnes qui y participent.",
+              "id": "q8",
+              "options": [
+                "Ils rendent le projet plus rapide à réaliser pour les chercheurs",
+                "Ils obligent les volontaires à rester plus longtemps dans l’essai",
+                "Ils permettent de recruter davantage de volontaires rapidement",
+                "Ils rendent le projet plus sûr pour les personnes concernées"
+              ],
+              "question": "Le comité approuve un projet après plusieurs modifications. Pourquoi ces changements comptent-ils ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le comité ne remplace pas les lois : il s’ajoute aux règles existantes et vérifie leur application.",
+              "id": "q9",
+              "options": [
+                "Oui, ses avis suffisent à supprimer toutes les lois",
+                "Oui, il peut autoriser ce que la loi interdit formellement",
+                "Non, il s’ajoute aux règles et vérifie leur application",
+                "Non, il s’occupe seulement des recherches déjà terminées"
+              ],
+              "question": "Un comité d’éthique remplace-t-il les lois qui encadrent la recherche ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La question centrale du comité est de savoir si les personnes concernées sont vraiment protégées.",
+              "id": "q10",
+              "options": [
+                "Le projet rapportera-t-il beaucoup d’argent au laboratoire ?",
+                "Les personnes concernées sont-elles vraiment protégées ?",
+                "Les chercheurs finiront-ils leur travail avant les vacances ?",
+                "Les résultats seront-ils publiés dans un grand journal ?"
+              ],
+              "question": "Quelle question un comité d’éthique se pose-t-il toujours ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Le rôle d’un comité d’éthique"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Une IA peut aider pour des tâches simples comme traduire ou signaler des fautes, sans décider à la place des humains.",
+              "id": "q1",
+              "options": [
+                "Décider seule d’un traitement grave pour un patient",
+                "Traduire un petit texte dans une autre langue",
+                "Remplacer le jugement d’un enseignant sur une copie",
+                "Signaler des fautes possibles dans un brouillon"
+              ],
+              "question": "Quelles aides une intelligence artificielle peut-elle apporter ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une IA apprend à partir d’exemples pour proposer des réponses, sans ressentir ni comprendre comme une personne.",
+              "id": "q2",
+              "options": [
+                "Un robot qui ressent de la joie quand il réussit une tâche",
+                "Un ordinateur qui comprend tout comme une personne réelle",
+                "Un appareil qui décide toujours sans aucune erreur possible",
+                "Un programme qui apprend des exemples pour proposer des réponses"
+              ],
+              "question": "Comment reconnaître simplement une intelligence artificielle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une IA peut se tromper ou inventer : ses affirmations doivent être vérifiées dans des sources fiables.",
+              "id": "q3",
+              "options": [
+                "Copier cette affirmation dans l’exposé sans la vérifier",
+                "Supprimer toutes les autres informations sur cet animal",
+                "Vérifier cette affirmation dans des sources fiables",
+                "Conclure que l’IA a forcément raison sur ce sujet"
+              ],
+              "question": "Une IA affirme qu’un animal vit dans une région où il n’a jamais été vu. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans un cas grave, le médecin examine la personne et assume sa décision : une IA ne peut pas prendre cette responsabilité.",
+              "id": "q4",
+              "options": [
+                "L’IA connaît déjà tous les médicaments et tous les malades",
+                "Le médecin examine la personne et assume sa décision",
+                "L’IA examine la personne malade avant de proposer une réponse",
+                "L’IA doit être programmée pour répondre à chaque question"
+              ],
+              "question": "Pourquoi une IA ne peut-elle pas remplacer le jugement d’un médecin dans un cas grave ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une proposition d’application doit être comparée à un guide fiable ou à l’avis d’un adulte, surtout pour une plante.",
+              "id": "q5",
+              "options": [
+                "Conclure aussitôt que la plante est comestible sans risque",
+                "Comparer cette proposition avec un guide ou un adulte",
+                "Envoyer cette photo aux amis pour confirmer le nom",
+                "Supprimer toutes les photos de plantes du téléphone"
+              ],
+              "question": "Pour une photo de plante, une application propose un nom. Quelle précaution prendre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Il ne faut pas partager d’informations personnelles ni de photos privées avec une application d’IA.",
+              "id": "q6",
+              "options": [
+                "La liste des courses prévue pour le repas du soir",
+                "Des informations personnelles et des photos privées",
+                "Le titre d’un livre lu pendant les vacances scolaires",
+                "Une question de grammaire sur une phrase simple"
+              ],
+              "question": "Que faut-il éviter de partager avec une application d’IA ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une réponse rapide sans source doit être vérifiée : il faut chercher d’où vient l’information.",
+              "id": "q7",
+              "options": [
+                "Chercher d’où vient l’information et la vérifier",
+                "Recopier cette réponse exactement dans le devoir final",
+                "Oublier toutes les réponses données par les adultes",
+                "Choisir la réponse la plus longue parmi les propositions"
+              ],
+              "question": "Une IA donne une réponse rapide mais sans aucune source. Comment réagir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une IA reproduit des régularités apprises dans ses exemples, y compris leurs erreurs et leurs défauts.",
+              "id": "q8",
+              "options": [
+                "Elle reproduit des régularités, y compris leurs défauts",
+                "Elle choisit volontairement de tromper chaque utilisateur",
+                "Elle refuse toujours de tenir compte des exemples reçus",
+                "Elle copie les erreurs pour amuser les personnes"
+              ],
+              "question": "Pourquoi une IA peut-elle répéter une erreur présente dans ses exemples ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Utiliser une IA de façon responsable demande de lire, de comprendre et de décider soi-même des changements.",
+              "id": "q9",
+              "options": [
+                "Coller le texte proposé sans jamais le relire avant",
+                "Lire, comprendre et décider seul des changements gardés",
+                "Envoyer ce texte à la place de son devoir personnel",
+                "Cacher cet usage alors que l’enseignant l’interdit"
+              ],
+              "question": "Un élève utilise une IA pour reformuler son brouillon. Quelle utilisation est responsable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Pour un choix important, l’humain garde la décision finale après avoir examiné l’aide proposée par la machine.",
+              "id": "q10",
+              "options": [
+                "Suivre automatiquement la première proposition de la machine",
+                "Décider en dernier après avoir examiné l’aide proposée",
+                "Laisser la machine choisir pour ne pas être responsable",
+                "Refuser toute aide proposée par une machine intelligente"
+              ],
+              "question": "Dans un choix important pour une personne, quel rôle doit garder l’humain ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Intelligence artificielle : aides et limites"
+        }
+      ],
+      "title": "Sciences et bioéthique"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "L’air et les rivières sont partagés par de nombreuses personnes : ce sont des biens communs à préserver.",
+              "id": "q1",
+              "options": [
+                "L’air, dont tout le monde a besoin chaque jour",
+                "Un cahier rangé dans le sac d’un seul élève",
+                "Un jouet gardé dans une chambre fermée",
+                "Une rivière, qui traverse plusieurs villages voisins"
+              ],
+              "question": "Quels biens sont partagés par de nombreuses personnes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les déchets jetés en amont atteignent les habitants en aval : un bien commun engage donc tout le monde.",
+              "id": "q2",
+              "options": [
+                "Les déchets atteignent aussi les habitants situés en aval",
+                "Les déchets disparaissent dès qu’ils quittent le village",
+                "Seuls les habitants du premier village sont concernés",
+                "La rivière nettoie elle-même tous les déchets jetés"
+              ],
+              "question": "Un village jette ses déchets dans la rivière avant un autre village. Que se passe-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’environnement concerne tout le monde, car ses dégradations touchent toutes les personnes qui en dépendent.",
+              "id": "q3",
+              "options": [
+                "Parce qu’une seule personne peut tout réparer seule pour tous",
+                "Parce que ses dégradations touchent tout le monde",
+                "Parce que seuls les spécialistes ont le droit d’en parler",
+                "Parce que la nature retrouve toujours seule son équilibre"
+              ],
+              "question": "Pourquoi dit-on que l’environnement est l’affaire de tous ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un parc partagé par tous demande à chacun de l’utiliser en le laissant propre pour les autres visiteurs.",
+              "id": "q4",
+              "options": [
+                "Chacun peut y laisser ses déchets sans les ramasser",
+                "Un seul habitant peut décider de fermer tout le parc",
+                "Les enfants doivent éviter ce parc municipal tous les jours",
+                "Chacun peut l’utiliser en le laissant propre pour les autres"
+              ],
+              "question": "Un parc municipal appartient à tous les habitants. Quel devoir en découle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les générations futures auront aussi besoin d’eau propre : il faut donc la protéger dès aujourd’hui.",
+              "id": "q5",
+              "options": [
+                "Utiliser toute l’eau disponible sans penser à demain",
+                "Laisser les enfants de demain résoudre seuls nos déchets",
+                "Réserver l’eau propre aux seuls habitants actuels",
+                "Protéger l’eau aujourd’hui pour les générations futures"
+              ],
+              "question": "Les enfants de demain auront aussi besoin d’eau propre. Que faut-il en déduire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un bien commun n’appartient à personne en particulier, mais chacun a le devoir d’en prendre soin.",
+              "id": "q6",
+              "options": [
+                "Que son usage doit respecter les autres personnes",
+                "Que personne n’a le devoir d’en prendre soin",
+                "Que sa protection demande des règles partagées",
+                "Que tous ses habitants en profitent chaque jour"
+              ],
+              "question": "Un bien commun n’appartient à personne en particulier. Que faut-il éviter de conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des papiers laissés dans la cour partagée gênent tous les élèves qui utilisent cette cour chaque jour.",
+              "id": "q7",
+              "options": [
+                "Seuls les membres de ce groupe précisément",
+                "Personne, car les papiers disparaissent pendant la nuit",
+                "Uniquement les élèves absents ce jour-là à l’école",
+                "Tous les élèves qui utilisent la cour chaque jour"
+              ],
+              "question": "Dans une cour partagée, un groupe laisse des papiers partout. Qui en subit les conséquences ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un règlement protège un bien commun en fixant des limites pour que chacun puisse en profiter justement.",
+              "id": "q8",
+              "options": [
+                "Il réserve ce bien aux personnes les plus rapides du quartier",
+                "Il empêche toute personne d’utiliser ce bien partagé",
+                "Il fixe des limites pour que chacun puisse en profiter",
+                "Il remplace le besoin de respecter les autres usagers"
+              ],
+              "question": "Pourquoi un règlement protège-t-il parfois un bien commun ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’air pollué d’une rue touche les personnes qui y vivent, y passent ou y jouent chaque jour.",
+              "id": "q9",
+              "options": [
+                "Uniquement la personne qui a produit cette pollution",
+                "Personne, car le vent disperse aussitôt toute cette pollution",
+                "Seulement les véhicules qui traversent cette rue",
+                "Les personnes qui vivent, passent ou jouent dans cette rue"
+              ],
+              "question": "Polluer l’air d’une rue touche surtout qui ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Être responsable d’un bien commun, c’est en prendre soin parce qu’on n’en est pas le seul propriétaire.",
+              "id": "q10",
+              "options": [
+                "Je peux en faire ce que je veux sans consulter personne",
+                "Je n’en suis pas le seul propriétaire, je dois donc en prendre soin",
+                "Ce bien ne m’appartient pas, son état ne me concerne pas",
+                "Seul son propriétaire officiel doit s’en occuper toujours"
+              ],
+              "question": "Quelle phrase résume la responsabilité envers un bien commun ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "L’environnement, un bien commun"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Trier et réparer chaque jour, à de nombreuses personnes, produit un effet bien plus grand qu’un geste isolé.",
+              "id": "q1",
+              "options": [
+                "Ramasser une seule feuille tombée dans une grande rue",
+                "Trier les déchets chaque jour au collège et à la maison",
+                "Réparer des objets au lieu de les jeter trop vite",
+                "Éteindre une lampe une seule fois pendant les vacances"
+              ],
+              "question": "Quelles actions ont plus d’effet quand beaucoup de personnes les font ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des gestes simples répétés par tout un collège réduisent réellement les gaspillages d’eau, de papier et d’énergie.",
+              "id": "q2",
+              "options": [
+                "Ils dispensent l’école de toute autre action durable",
+                "Ils rendent les autres gestes complètement inutiles",
+                "Leur répétition par beaucoup réduit les gaspillages",
+                "Ils donnent automatiquement de bonnes notes aux élèves"
+              ],
+              "question": "Pourquoi des gestes simples partagés par tout un collège comptent-ils ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Nettoyer ensemble permet à chacun d’apporter sa part et rend le travail collectif plus rapide.",
+              "id": "q3",
+              "options": [
+                "Le ruisseau reste propre sans aucun effort de personne",
+                "Une seule personne aurait pu tout faire en une heure",
+                "Les habitants présents n’ont pas besoin de se coordonner entre eux",
+                "Chacun apporte sa part et le travail devient plus rapide"
+              ],
+              "question": "Un quartier nettoie son ruisseau en une matinée collective. Quel est l’intérêt de le faire ensemble ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Réparer un cartable évite la production d’un nouvel objet et la quantité de déchets associée.",
+              "id": "q4",
+              "options": [
+                "Il rend le cartable complètement neuf dès le lendemain",
+                "Il évite de produire un nouvel objet et des déchets",
+                "Il augmente la quantité de déchets à évacuer au collège",
+                "Il oblige à acheter deux cartables neufs chaque année"
+              ],
+              "question": "Réparer un cartable abîmé plutôt que le remplacer. Quel bénéfice a ce choix ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Organiser des trajets partagés limite le nombre de voitures qui se rendent chaque matin au collège.",
+              "id": "q5",
+              "options": [
+                "Chaque famille prend sa voiture au même moment précis",
+                "Chaque élève demande un trajet individuel en voiture",
+                "Partager un trajet en groupe ou venir à pied ensemble",
+                "Le collège supprime toutes les arrivées à pied le matin"
+              ],
+              "question": "Pour limiter les trajets en voiture vers le collège, quelle organisation collective aide ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un geste isolé peut sembler petit, mais il compte davantage lorsque beaucoup de personnes le partagent.",
+              "id": "q6",
+              "options": [
+                "Chaque geste compte davantage quand beaucoup le partagent",
+                "Il a raison, seul un geste unique peut changer les choses",
+                "Il doit attendre que les adultes agissent seuls pour lui",
+                "Son geste sera inutile sauf s’il agit complètement seul"
+              ],
+              "question": "Un élève dit : « Mon seul geste ne sert à rien, donc je ne ferai rien. » Que répondre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Économiser l’eau passe par des habitudes simples, comme fermer les robinets et éviter le gaspillage au repas.",
+              "id": "q7",
+              "options": [
+                "Fermer les robinets et éviter de gaspiller pendant le repas",
+                "Laisser couler l’eau pendant tout le temps du repas",
+                "Remplir des bouteilles sans aucun besoin pour la journée",
+                "Arroser les plantes avec de l’eau potable chaque midi"
+              ],
+              "question": "Économiser l’eau à la cantine demande quelles habitudes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des règles communes encouragent chacun à faire régulièrement sa part pour l’environnement partagé.",
+              "id": "q8",
+              "options": [
+                "Elles punissent automatiquement toutes les erreurs possibles",
+                "Elles réservent ces gestes aux seuls élèves déjà convaincus",
+                "Elles suppriment le besoin de comprendre ces gestes utiles",
+                "Elles encouragent chacun à faire sa part régulièrement"
+              ],
+              "question": "Pourquoi les règles communes aident-elles des gestes écologiques ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un jardin scolaire montre des élèves cultivant ensemble une partie de la nourriture de leur cantine.",
+              "id": "q9",
+              "options": [
+                "Le jardin dispense la cantine de tout autre légume acheté",
+                "Les élèves cultivent ensemble une nourriture plus locale",
+                "Les légumes du jardin poussent sans aucun effort des élèves",
+                "Seuls les enseignants ont le droit de travailler dans ce jardin"
+              ],
+              "question": "Un jardin scolaire produit des légumes pour la cantine. Quel progrès collectif montre-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La responsabilité environnementale concerne les enfants, les adultes et les institutions, chacun à son niveau.",
+              "id": "q10",
+              "options": [
+                "Non, les adultes et les institutions ont aussi un rôle majeur",
+                "Oui, les enfants doivent résoudre seuls ces problèmes",
+                "Oui, les adultes ne peuvent rien changer à leurs habitudes",
+                "Non, seules les entreprises portent toute cette responsabilité"
+              ],
+              "question": "La responsabilité pour la planète repose-t-elle seulement sur les enfants ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Agir ensemble pour la planète"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Penser aux effets durables demande de suivre le devenir d’un objet et d’identifier les personnes touchées plus tard.",
+              "id": "q1",
+              "options": [
+                "Que deviendra cet objet une fois jeté après usage ?",
+                "Quelle couleur rendra cet objet le plus attrayant en magasin ?",
+                "Qui sera touché par ce choix dans quelques années ?",
+                "Combien de voisins admireront ce nouvel objet acheté ?"
+              ],
+              "question": "Quelles questions aident à penser aux effets durables d’un choix ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un sac jeté dans un fossé persiste longtemps : ses effets dépassent largement le moment où on le jette.",
+              "id": "q2",
+              "options": [
+                "Son effet dépasse le moment où on le jette au sol",
+                "Son effet s’arrête dès qu’il touche le sol du fossé",
+                "Son effet devient positif en vieillissant dans la nature",
+                "Son effet concerne seulement les personnes présentes"
+              ],
+              "question": "Un sac plastique jeté dans un fossé peut rester longtemps dans la nature. Que faut-il en déduire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Suivre un produit de sa fabrication à ses déchets permet de connaître l’ensemble de ses effets.",
+              "id": "q3",
+              "options": [
+                "Pour admirer seulement son emballage coloré en magasin",
+                "Pour connaître ses effets de fabrication jusqu’aux déchets",
+                "Pour choisir le produit le plus cher parmi tous ceux exposés",
+                "Pour éviter de comparer ce produit avec les autres présents"
+              ],
+              "question": "Pourquoi regarder le trajet complet d’un produit avant de l’acheter ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des piles jetées avec les ordures peuvent polluer le sol durablement et gêner les êtres vivants qui en dépendent.",
+              "id": "q4",
+              "options": [
+                "Le sol pollué peut gêner les plantes et les êtres vivants",
+                "Le sol devient immédiatement plus fertile pour les plantes",
+                "La pollution disparaît dès que les piles sont enterrées",
+                "Seules les piles anciennes posent encore ce problème"
+              ],
+              "question": "Des piles jetées avec les ordures peuvent contaminer le sol. Quelle conséquence lointaine faut-il prévoir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Réparer un vélo évite de produire un nouveau vélo et d’ajouter ce vélo jeté aux déchets futurs.",
+              "id": "q5",
+              "options": [
+                "La nécessité de rouler plus souvent à vélo chaque jour",
+                "La fabrication de pièces neuves pour réparer ce vélo",
+                "La production d’un nouveau vélo et de nombreux déchets",
+                "Les trajets à pied pendant la réparation de ce vélo"
+              ],
+              "question": "Réparer un vélo plutôt que le jeter évite quel effet futur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Décider en tenant compte de l’avenir évite de choisir un confort immédiat qui salirait l’eau pour demain.",
+              "id": "q6",
+              "options": [
+                "Choisir toujours le confort immédiat sans regarder la suite",
+                "Tenir compte de l’avenir, pas seulement du confort immédiat",
+                "Laisser les générations futures payer les conséquences",
+                "Éviter toute décision qui demande de réfléchir longtemps"
+              ],
+              "question": "Un choix semble pratique aujourd’hui, mais salit l’eau pour demain. Comment décider ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Certains dommages détruisent des équilibres naturels qui mettent très longtemps à revenir, parfois sans retour complet.",
+              "id": "q7",
+              "options": [
+                "Parce que la nature se répare toujours en une seule journée",
+                "Parce qu’ils détruisent des équilibres qui mettent longtemps à revenir",
+                "Parce qu’aucune personne ne remarque ces dommages futurs",
+                "Parce que ces dommages concernent seulement les objets"
+              ],
+              "question": "Pourquoi certains dommages à la nature sont-ils difficiles à réparer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Avant de couper un arbre, il faut examiner son ombre, son abri et le long temps nécessaire pour le remplacer.",
+              "id": "q8",
+              "options": [
+                "La seule place libre gagnée immédiatement pour ce jeu",
+                "Le nombre de feuilles tombées sur le sol chaque automne",
+                "La couleur des feuilles de cet arbre au printemps",
+                "L’ombre, l’abri et le temps nécessaires pour le remplacer"
+              ],
+              "question": "Avant de couper un arbre de la cour pour agrandir un jeu, que faut-il examiner ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une conséquence lointaine est un effet qui apparaît plus tard, ou loin du lieu de la décision initiale.",
+              "id": "q9",
+              "options": [
+                "Un effet immédiat visible par toutes les personnes présentes",
+                "Un effet imaginaire que personne ne peut jamais observer",
+                "Un effet réservé aux seules décisions prises par les adultes",
+                "Un effet qui apparaît plus tard ou loin de la décision initiale"
+              ],
+              "question": "Qu’est-ce qu’une conséquence lointaine ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une fontaine durable peut réduire les bouteilles jetées pendant de nombreuses années, malgré le travail initial.",
+              "id": "q10",
+              "options": [
+                "Il permet de jeter des bouteilles dans la cour chaque jour",
+                "Il réduit les bouteilles jetées pendant de nombreuses années",
+                "Il supprime tous les autres besoins en eau du collège entier",
+                "Il évite de réfléchir aux usages futurs de cette fontaine"
+              ],
+              "question": "Installer une fontaine durable demande plus de travail au départ. Pourquoi ce choix peut-il être bon ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Penser aux conséquences lointaines"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Écouter un avis contraire demande de laisser l’autre finir et de poser une question pour mieux comprendre.",
+              "id": "q1",
+              "options": [
+                "Interrompre dès le premier désaccord entendu",
+                "Laisser l’autre finir son idée sans l’interrompre",
+                "Préparer sa réponse sans écouter la fin du propos",
+                "Poser une question pour mieux comprendre son avis"
+              ],
+              "question": "Quelles attitudes aident à écouter un avis contraire ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dans un débat, il faut laisser son camarade terminer avant de répondre, sans le couper à chaque phrase.",
+              "id": "q2",
+              "options": [
+                "Laisser son camarade terminer avant de répondre",
+                "Parler plus fort pour couvrir la voix de son camarade",
+                "Répéter son propre avis pendant tout le débat entier",
+                "Quitter la discussion dès le premier désaccord venu"
+              ],
+              "question": "En débat, Théo coupe la parole à chaque phrase. Que doit-il changer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Noter l’argument adverse permet de répondre ensuite à ce qui a vraiment été dit, et non à une idée inventée.",
+              "id": "q3",
+              "options": [
+                "Pour oublier plus facilement son argument après le débat",
+                "Pour interrompre l’autre dès les premiers mots entendus",
+                "Pour critiquer un mot isolé plutôt que l’argument entier",
+                "Pour répondre à ce qu’il a vraiment dit ensuite"
+              ],
+              "question": "Pourquoi noter l’argument de son adversaire pendant un débat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Écouter avec curiosité, c’est chercher à comprendre un avis avant de le juger, sans pour autant tout accepter.",
+              "id": "q4",
+              "options": [
+                "Elle accepte automatiquement toutes les idées présentées",
+                "Elle renonce à défendre sa propre position ensuite",
+                "Elle cherche à comprendre avant de juger cet avis",
+                "Elle prépare déjà la réponse la plus cinglante possible"
+              ],
+              "question": "Maya écoute un avis opposé avec curiosité. Que montre son attitude ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Quand un argument reste incompris, il faut demander calmement à la personne de le réexpliquer.",
+              "id": "q5",
+              "options": [
+                "Demander à la personne de le réexpliquer calmement",
+                "Critiquer cet argument comme s’il disait l’inverse",
+                "Faire semblant d’avoir compris pour terminer le débat",
+                "Attaquer la personne plutôt que son argument précis"
+              ],
+              "question": "Que faire quand on n’a pas compris un argument contraire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Écouter un avis différent sur la cour demande d’entendre les raisons liées à ses usages, sans chercher de défauts.",
+              "id": "q6",
+              "options": [
+                "Chercher ses défauts pour discréditer tous ses arguments",
+                "Écouter ses raisons liées aux usages de la cour",
+                "Écouter seulement les mots qui confirment son propre avis",
+                "Ignorer ses raisons car elles contredisent les siennes"
+              ],
+              "question": "Un camarade défend un avis différent sur l’aménagement de la cour. Quelle écoute est juste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le silence pendant l’intervention d’un camarade permet d’entendre son argument jusqu’au bout.",
+              "id": "q7",
+              "options": [
+                "Il prouve que son argument est déjà accepté par tous",
+                "Il empêche toute réponse à la fin de son intervention",
+                "Il permet d’entendre son argument jusqu’au bout",
+                "Il montre que personne ne s’intéresse à son avis"
+              ],
+              "question": "Pourquoi le silence pendant l’intervention d’un camarade est-il utile ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Écouter un avis contraire ne signifie pas l’adopter aussitôt : cela permet d’abord de le comprendre.",
+              "id": "q8",
+              "options": [
+                "Non, écouter permet d’abord de comprendre cet avis",
+                "Oui, écouter impose d’adopter l’avis de l’autre personne",
+                "Oui, un bon débat finit toujours par un seul avis commun",
+                "Non, écouter dispense ensuite de répondre à cet avis"
+              ],
+              "question": "Écouter un avis contraire signifie-t-il changer immédiatement d’avis ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Grimacer pendant l’intervention d’un camarade décourage celui-ci de poursuivre son raisonnement jusqu’au bout.",
+              "id": "q9",
+              "options": [
+                "Elle rend l’argument du camarade immédiatement faux",
+                "Elle montre clairement que le débat est terminé pour tous",
+                "Elle oblige le camarade à changer d’avis sur-le-champ",
+                "Elle décourage l’autre de poursuivre son raisonnement"
+              ],
+              "question": "Un élève grimace pendant que son camarade parle. Que risque cette attitude ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Demander une précision est une bonne première réponse : elle aide à comprendre le fond du désaccord.",
+              "id": "q10",
+              "options": [
+                "« Ton idée est ridicule et ne mérite aucune réponse. »",
+                "« Tout le monde sait que tu as toujours tort là-dessus. »",
+                "« Peux-tu préciser ce qui te fait penser cela ? »",
+                "« Répète plus fort ce que tu as dit au début. »"
+              ],
+              "question": "La meilleure première réponse à un désaccord est souvent…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Écouter un avis différent du sien"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Un argument appuyé s’appuie sur un fait observé, comme un comptage, et non sur un simple goût personnel.",
+              "id": "q1",
+              "options": [
+                "« Sur vingt trajets comptés, douze se font à pied. »",
+                "« Je déteste ce coin, il devrait donc disparaître vite. »",
+                "« Tout le monde est d’accord avec moi sur ce point. »",
+                "« Le coin lecture est occupé chaque midi par des élèves. »"
+              ],
+              "question": "Quelles phrases présentent un argument appuyé par un fait ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Compter trente vélos chaque matin fournit un fait précis qui soutient la demande d’un abri plus grand.",
+              "id": "q2",
+              "options": [
+                "« Trente vélos sont déjà rangés chaque matin devant l’entrée »",
+                "« Un grand abri serait beaucoup plus joli à regarder »",
+                "« Les élèves aiment les vélos depuis toujours ici »",
+                "« Un abri immense ferait taire toutes les objections des élèves »"
+              ],
+              "question": "Pour défendre un abri à vélos plus grand, quel argument est solide ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un fait peut être vérifié par tous, tandis qu’un avis exprime une préférence personnelle qui peut varier.",
+              "id": "q3",
+              "options": [
+                "Le fait se vérifie, l’avis exprime une préférence personnelle",
+                "Le fait est prouvé pour tous, l’avis est interdit dans un débat",
+                "Le fait plaît au plus grand nombre, l’avis ne plaît jamais à personne",
+                "Le fait concerne le passé, l’avis concerne uniquement l’avenir"
+              ],
+              "question": "Quelle différence y a-t-il entre un fait et un avis dans un débat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Mesurer le bruit au même endroit chaque jour apporte une preuve plus solide qu’une simple affirmation.",
+              "id": "q4",
+              "options": [
+                "L’affirmation que plusieurs élèves détestent cette cour",
+                "Une grimace au moment de traverser la cour bruyante",
+                "Le souvenir d’une seule récréation particulièrement agitée",
+                "Une mesure du bruit prise au même endroit chaque jour"
+              ],
+              "question": "Nora dit : « Cette cour est trop bruyante pour travailler. » Quelle preuve renforcerait son propos ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Il faut expliquer en quoi le fait cité soutient la conclusion, pour que le lien entre les deux soit clair.",
+              "id": "q5",
+              "options": [
+                "Citer le fait le plus long pour impressionner l’assistance",
+                "Ranger les faits dans l’ordre alphabétique de leurs titres",
+                "Expliquer en quoi ce fait soutient la conclusion proposée",
+                "Terminer par un fait sans aucun rapport avec la conclusion"
+              ],
+              "question": "Comment relier clairement un fait à une conclusion dans un débat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des observations relevées sur plusieurs journées sont plus fiables qu’un seul souvenir vague d’une journée.",
+              "id": "q6",
+              "options": [
+                "Raconter ce souvenir avec davantage de détails décoratifs",
+                "Demander à ses amis de confirmer ce vague souvenir",
+                "Le répéter à ses amis pour obtenir leur confirmation immédiate",
+                "Relever des observations sur plusieurs journées différentes"
+              ],
+              "question": "Un argument repose sur un souvenir vague d’une seule journée. Comment l’améliorer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Si un fait manque, il faut le chercher ou admettre honnêtement qu’il n’est pas encore connu.",
+              "id": "q7",
+              "options": [
+                "Le chercher ou admettre qu’il manque pour le moment",
+                "Inventer ce fait pour ne pas perdre la discussion en cours",
+                "Attaquer la personne qui pose la question gênante",
+                "Changer de sujet dès qu’une question précise est posée"
+              ],
+              "question": "Que faire si l’on ne connaît pas encore un fait nécessaire au débat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un fait mesuré avec soin pèse davantage qu’une rumeur entendue dans la cour, qui reste à vérifier.",
+              "id": "q8",
+              "options": [
+                "Accorder le même poids aux deux sans les vérifier",
+                "Choisir la rumeur car elle circule depuis plus longtemps",
+                "Accorder davantage de poids au fait mesuré avec soin",
+                "Éviter de conclure pour ne froisser aucune personne présente"
+              ],
+              "question": "Un débat oppose un fait mesuré à une simple rumeur entendue dans la cour. Que conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un exemple précis montre concrètement la situation, alors qu’une affirmation générale reste vague et difficile à vérifier.",
+              "id": "q9",
+              "options": [
+                "Il permet de parler plus longtemps devant les autres",
+                "Il évite de donner la parole aux personnes contraires",
+                "Il montre concrètement la situation dont on parle",
+                "Il rend l’argument vrai même s’il est isolé et rare"
+              ],
+              "question": "Pourquoi un exemple précis vaut-il mieux qu’une affirmation très générale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Insulter l’adversaire affaiblit l’échange : dans un débat, on discute des idées et des faits, jamais des personnes.",
+              "id": "q10",
+              "options": [
+                "Insulter la personne qui défend l’avis contraire",
+                "Présenter ses faits dans un ordre facile à suivre",
+                "Écouter la réponse de la personne qui le conteste",
+                "Préciser la source d’un comptage effectué en classe"
+              ],
+              "question": "Quelle attitude affaiblit un argument, même appuyé par des faits ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Argumenter avec des faits"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Reformuler avec « Si je comprends bien… » permet à l’autre de confirmer ou de corriger ce qui a été entendu.",
+              "id": "q1",
+              "options": [
+                "« Tu as dit exactement le contraire de ce que tu penses. »",
+                "« Si je comprends bien, tu demandes un coin calme le midi. »",
+                "« Tu voudrais plus de places assises près des arbres, c’est cela ? »",
+                "« Ton idée est si bizarre que je la répète en riant. »"
+              ],
+              "question": "Quelles reformulations aident à vérifier qu’on a bien compris ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Reformuler consiste à redire l’idée de l’autre avec ses propres mots, fidèlement et sans la déformer.",
+              "id": "q2",
+              "options": [
+                "La recopier mot pour mot sans jamais la comprendre",
+                "La redire avec ses propres mots, sans la déformer",
+                "La transformer en caricature pour faire rire la classe",
+                "La résumer en supprimant son argument principal précis"
+              ],
+              "question": "Que signifie reformuler l’idée d’un camarade ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Après une reformulation, l’auteur doit pouvoir confirmer qu’elle est juste ou la corriger si besoin.",
+              "id": "q3",
+              "options": [
+                "Confirmer ou corriger la reformulation proposée",
+                "Approuver automatiquement toute reformulation présentée",
+                "Terminer le débat pour éviter de corriger un malentendu",
+                "Répéter son idée exactement avec les mêmes mots"
+              ],
+              "question": "Après une reformulation, que doit faire l’auteur de l’idée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Reformuler avant de répondre évite de discuter une idée inventée que l’autre n’a jamais défendue.",
+              "id": "q4",
+              "options": [
+                "Pour gagner du temps sans écouter l’argument adverse précis",
+                "Pour montrer que l’on connaît mieux le sujet que l’autre",
+                "Pour obliger l’autre à changer immédiatement d’avis",
+                "Pour éviter de répondre à une idée que l’autre n’a pas dite"
+              ],
+              "question": "Pourquoi reformuler avant de répondre à un désaccord ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Résumer les deux avis permet à chacun de reconnaître son idée et de vérifier que le débat a été fidèle.",
+              "id": "q5",
+              "options": [
+                "Chacun reconnaît son avis dans le résumé présenté",
+                "Le résumé remplace le vote prévu à la fin du débat",
+                "Le résumé désigne le perdant du débat devant tous",
+                "Le résumé interdit de nouvelles questions après la discussion"
+              ],
+              "question": "Un élève résume deux avis opposés avant la synthèse. Quel est l’intérêt ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Affirmer que l’autre veut supprimer tous les arbres déforme un propos plus limité, comme déplacer ou réparer un banc.",
+              "id": "q6",
+              "options": [
+                "« Tu veux supprimer tous les arbres de la cour pour toujours. »",
+                "« Tu voudrais déplacer un banc loin des racines. »",
+                "« Tu proposes un banc supplémentaire près des arbres. »",
+                "« Tu demandes simplement de réparer ce banc cassé. »"
+              ],
+              "question": "Quelle reformulation déforme un propos ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Bien reformuler un argument contesté demande de le présenter fidèlement, comme son auteur le reconnaîtrait.",
+              "id": "q7",
+              "options": [
+                "Le présenter fidèlement, comme son auteur le reconnaîtrait",
+                "Le présenter sous sa forme la plus ridicule possible",
+                "Le présenter en gonflant ses défauts avec des exagérations",
+                "Le présenter sans mentionner sa raison principale donnée"
+              ],
+              "question": "Comment bien reformuler un argument que l’on conteste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La phrase d’Inès vérifie sa compréhension du problème de bruit avant de poursuivre la discussion.",
+              "id": "q8",
+              "options": [
+                "Elle décide seule de supprimer le coin lecture entier",
+                "Elle résume un avis qu’elle n’a jamais entendu auparavant",
+                "Elle vérifie sa compréhension avant de poursuivre",
+                "Elle met fin au débat sur le bruit dans ce coin précis"
+              ],
+              "question": "Inès reformule : « Si je te suis, le bruit gêne surtout le coin lecture le midi. » Que fait-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Demander « Est-ce exact ? » laisse à l’autre la possibilité de corriger un éventuel malentendu.",
+              "id": "q9",
+              "options": [
+                "Pour obliger l’autre à répéter son argument sans fin",
+                "Pour laisser l’autre corriger un éventuel malentendu",
+                "Pour montrer que la reformulation est déjà parfaite",
+                "Pour terminer poliment une discussion devenue pénible"
+              ],
+              "question": "Pourquoi demander « Est-ce exact ? » après une reformulation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Reformuler les deux côtés avant de voter évite de caricaturer l’avis minoritaire au moment de décider.",
+              "id": "q10",
+              "options": [
+                "Rendre le vote inutile pour tout le monde ensuite",
+                "Choisir l’avis le plus souvent reformulé dans la salle de classe",
+                "Prendre une décision sans caricaturer l’avis minoritaire",
+                "Convaincre les observateurs que le débat fut trop long"
+              ],
+              "question": "Dans un débat, reformuler les deux côtés avant de voter sert à…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Reformuler pour se comprendre"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "On change d’avis à bon escient quand un comptage nouveau ou un argument convaincant vient contredire l’idée précédente.",
+              "id": "q1",
+              "options": [
+                "Un comptage nouveau contredit son idée précédente",
+                "Un groupe d’amis se moque de son premier avis exprimé",
+                "Un argument contraire bien expliqué convainc la personne",
+                "Un élève plus âgé lui ordonne de changer d’avis vite"
+              ],
+              "question": "Quelles situations montrent qu’on peut changer d’avis à bon escient ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Reconnaître une erreur à partir d’un comptage montre une attitude honnête dans le débat.",
+              "id": "q2",
+              "options": [
+                "Cacher le comptage pour garder son idée première",
+                "Accuser les cyclistes comptés d’avoir faussé les résultats",
+                "Refuser de revoir sa proposition malgré ce comptage",
+                "Reconnaître son erreur et ajuster sa proposition"
+              ],
+              "question": "Après un comptage, Karim découvre plus de cyclistes que prévu. Que peut-il faire honnêtement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Changer d’avis n’est pas une faiblesse : c’est souvent le signe d’une réflexion honnête qui suit des faits nouveaux.",
+              "id": "q3",
+              "options": [
+                "Non, c’est souvent le signe d’une réflexion honnête et ouverte",
+                "Oui, une personne sérieuse ne change jamais d’avis affiché",
+                "Oui, seul le perdant d’un débat est amené à changer d’avis",
+                "Non, changer d’avis dispense d’expliquer ses nouvelles raisons"
+              ],
+              "question": "Changer d’avis est-il un signe de faiblesse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Ce sont des faits nouveaux et des arguments solides, présentés calmement, qui peuvent légitimement convaincre.",
+              "id": "q4",
+              "options": [
+                "Des faits nouveaux et des arguments solides présentés calmement",
+                "Le nombre de personnes qui crient le plus fort dans la cour",
+                "La popularité de la personne qui défend l’autre avis",
+                "La fatigue éprouvée après un très long débat en classe"
+              ],
+              "question": "Qu’est-ce qui peut légitimement convaincre quelqu’un de changer d’avis ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Admettre que l’expérience contredit l’idée première montre la volonté de revoir son idée face aux résultats.",
+              "id": "q5",
+              "options": [
+                "Elle renonce définitivement à toute expérience future menée",
+                "Elle accepte de revoir son idée face aux résultats obtenus",
+                "Elle accuse les autres élèves d’avoir faussé son expérience",
+                "Elle préfère cacher ses résultats pour garder son idée"
+              ],
+              "question": "Lina admet : « Mon expérience contredit mon idée première. » Que montre cette phrase ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Changer d’avis pour plaire au groupe manque de fondement : aucune raison appuyée sur des faits ne le soutient.",
+              "id": "q6",
+              "options": [
+                "Une occasion de parler devant toute la classe réunie",
+                "Une approbation spontanée de tous ses camarades présents",
+                "Un temps de parole plus long pendant le débat en cours",
+                "Une raison fondée sur des faits ou des arguments"
+              ],
+              "question": "Une personne change d’avis seulement pour plaire au groupe. Que manque-t-il à ce changement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Quand on change d’avis, il faut expliquer ce qui a modifié le jugement pendant la discussion.",
+              "id": "q7",
+              "options": [
+                "Pourquoi l’autre camp avait tort depuis le début entier",
+                "Combien de temps le débat a duré avant ce changement d’avis",
+                "Ce qui a modifié notre jugement au cours de la discussion",
+                "Qui parlait le plus fort dans la salle pendant le débat"
+              ],
+              "question": "Si l’on change d’avis dans un débat, que faut-il expliquer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Si un comptage précis fait réfléchir deux élèves au point de changer d’avis, le débat a rempli son rôle.",
+              "id": "q8",
+              "options": [
+                "Les deux élèves ont simplement perdu le débat engagé",
+                "Les deux élèves ont subi la pression de tout le groupe",
+                "Les deux élèves auraient dû garder leur premier avis",
+                "Les faits présentés ont permis à chacun de réfléchir"
+              ],
+              "question": "Deux élèves changent d’avis après avoir entendu un comptage précis. Comment juger ce débat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans un débat, on discute des idées et des faits, jamais de la valeur des personnes qui les défendent.",
+              "id": "q9",
+              "options": [
+                "Oui, contester une personne suffit à réfuter son idée",
+                "Oui, l’âge d’une personne décide de la valeur de son idée",
+                "Non, ce sont toujours les plus âgés qui ont raison ici",
+                "Le débat porte sur les idées, pas sur la valeur des personnes"
+              ],
+              "question": "Sur quoi doit porter la critique dans un débat respectueux ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’ouverture d’esprit se montre en écoutant une objection nouvelle sans la rejeter d’avance par principe.",
+              "id": "q10",
+              "options": [
+                "Refuser d’entendre toute objection à ses propres idées",
+                "Écouter une objection nouvelle sans la rejeter d’avance",
+                "Choisir seulement les faits favorables à son premier avis",
+                "Interrompre l’autre dès qu’une objection commence à venir"
+              ],
+              "question": "Quel comportement montre une ouverture d’esprit dans un débat ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Changer d’avis, c’est possible"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Un débat réglé donne à chacun un tour de parole limité et discute des idées sans attaquer les personnes.",
+              "id": "q1",
+              "options": [
+                "Le plus fort décide seul du moment de conclure le débat",
+                "Chacun parle à son tour pendant un temps limité",
+                "Les avis contraires sont exclus dès le début de la discussion",
+                "Les idées sont discutées sans attaques personnelles"
+              ],
+              "question": "Quelles règles rendent un débat réglé et respectueux ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’animateur distribue la parole et veille au respect des règles, sans imposer son propre avis aux participants.",
+              "id": "q2",
+              "options": [
+                "Imposer son propre avis à tous les participants réunis",
+                "Choisir à l’avance le camp qui doit gagner le débat",
+                "Distribuer la parole et veiller au respect des règles",
+                "Interrompre chaque intervention dès son premier mot"
+              ],
+              "question": "Quel est le rôle d’un animateur de débat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un temps de parole limité pour chacun permet à toutes les voix d’être entendues pendant le débat.",
+              "id": "q3",
+              "options": [
+                "Pour terminer le débat avant de commencer la discussion",
+                "Pour laisser les plus rapides parler pendant tout le débat",
+                "Pour empêcher toute personne de poser une question",
+                "Pour que toutes les voix puissent être entendues"
+              ],
+              "question": "Pourquoi fixer un temps de parole pour chacun ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Garantir un tour de parole à un avis minoritaire le protège et permet au débat d’entendre toutes les positions.",
+              "id": "q4",
+              "options": [
+                "Lui interdire de s’exprimer devant tout le groupe réuni",
+                "Lui demander de convaincre tout le monde avant de parler",
+                "Lui accorder la parole seulement après le vote final",
+                "Lui garantir un tour de parole comme aux autres avis"
+              ],
+              "question": "Quelle règle protège particulièrement un avis minoritaire dans un débat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un débat réglé se distingue d’une dispute par des règles communes qui organisent l’échange des arguments.",
+              "id": "q5",
+              "options": [
+                "Une seule personne crie plus fort que toutes les autres",
+                "Aucune règle ne limite les interruptions pendant l’échange",
+                "La personne la plus âgée y parle pendant tout le temps prévu",
+                "Des règles communes organisent l’échange des arguments"
+              ],
+              "question": "Un débat réglé se distingue d’une dispute parce que…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Quand deux élèves se coupent sans arrêt, l’animateur rappelle le tour de parole et redistribue la parole équitablement.",
+              "id": "q6",
+              "options": [
+                "Laisser la discussion devenir une dispute plus bruyante",
+                "Donner raison au premier des deux qui a crié le plus fort",
+                "Rappeler le tour de parole et redonner la parole à chacun",
+                "Clore le débat sans que personne ait pu s’exprimer vraiment"
+              ],
+              "question": "Que doit faire l’animateur quand deux élèves se coupent sans arrêt ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une question précise permet à tous de discuter du même sujet, sans s’écarter peu à peu de la question posée.",
+              "id": "q7",
+              "options": [
+                "Pour savoir d’avance quelle réponse sera la bonne ensuite",
+                "Pour empêcher les participants de citer le moindre fait précis",
+                "Pour discuter du même sujet sans s’écarter de la question",
+                "Pour laisser l’animateur décider seul de la réponse attendue"
+              ],
+              "question": "Avant de débattre, pourquoi formuler une question précise ensemble ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La synthèse finale rappelle les arguments présentés et les désaccords qui demeurent avant la décision.",
+              "id": "q8",
+              "options": [
+                "À déclarer un vainqueur sans écouter les arguments contraires",
+                "À effacer les avis minoritaires exprimés pendant la discussion",
+                "À remplacer toute décision collective prise après le débat",
+                "À rappeler les arguments et les désaccords qui demeurent"
+              ],
+              "question": "À quoi sert une synthèse à la fin d’un débat réglé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’animateur doit rappeler que le débat porte sur les idées et les faits, jamais sur les personnes par des insultes.",
+              "id": "q9",
+              "options": [
+                "Que le débat est terminé dès la première insulte prononcée",
+                "Que seuls les avis les plus populaires méritent d’être entendus",
+                "Que l’insulte rend automatiquement un argument plus convaincant",
+                "Discuter des idées et des faits, sans insulter les personnes"
+              ],
+              "question": "Un participant insulte l’idée d’un camarade plutôt que de la discuter. Que doit rappeler l’animateur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le but d’un débat réglé est de mieux comprendre le sujet, afin de décider ensuite ensemble de façon éclairée.",
+              "id": "q10",
+              "options": [
+                "Désigner le meilleur orateur de toute la classe réunie",
+                "Terminer la discussion le plus vite possible ce jour-là",
+                "Mieux comprendre un sujet pour décider ensemble ensuite",
+                "Prouver que son premier avis était le seul acceptable"
+              ],
+              "question": "Quel est le but premier d’un débat réglé en classe ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Les règles d’un débat réglé"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Décider pour le bien commun demande de tenir compte des besoins de tous et de prévoir l’application du choix.",
+              "id": "q1",
+              "options": [
+                "Tenir compte des besoins de tous les élèves de l’école",
+                "Favoriser seulement le groupe qui a proposé l’idée première",
+                "Décider vite sans considérer les effets sur les autres",
+                "Prévoir qui appliquera la décision après le choix final"
+              ],
+              "question": "Quelles décisions cherchent vraiment le bien commun ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Chercher le bien commun commence par écouter les usages de chacun avant de comparer les propositions.",
+              "id": "q2",
+              "options": [
+                "Imposer l’idée du groupe le plus bruyant de la cour entière",
+                "Choisir le projet le plus coûteux sans examiner son usage",
+                "Écouter les usages de chacun avant de comparer les propositions",
+                "Voter immédiatement sans entendre les besoins des autres"
+              ],
+              "question": "La classe doit choisir l’aménagement d’un coin de cour. Quelle démarche vise le bien commun ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Après un vote, la décision commune s’applique à tous, tout en continuant de respecter chaque personne.",
+              "id": "q3",
+              "options": [
+                "Son avis ne comptait pas pendant le débat organisé",
+                "La décision commune s’applique à tous, dans le respect de chacun",
+                "Il doit contester seul cette décision pendant la récréation",
+                "Le groupe vainqueur peut ignorer ses besoins ensuite"
+              ],
+              "question": "Après un vote, un élève du camp minoritaire boude pendant des jours. Que faut-il lui rappeler ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un compromis est une bonne décision collective lorsqu’il tient compte des besoins essentiels de chacun.",
+              "id": "q4",
+              "options": [
+                "Oui, s’il tient compte des besoins essentiels de chacun",
+                "Non, un compromis déçoit toujours toutes les personnes concernées",
+                "Non, seule une victoire totale honore le groupe entier",
+                "Oui, dès qu’il évite de prendre la moindre décision commune"
+              ],
+              "question": "Un compromis peut-il être une bonne décision collective ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Prévoir qui appliquera la décision évite qu’elle reste une belle idée sans mise en œuvre réelle.",
+              "id": "q5",
+              "options": [
+                "Pour désigner les coupables si la décision déplaît ensuite",
+                "Pour que le choix ne reste pas seulement une belle idée",
+                "Pour éviter de discuter des effets de cette décision commune",
+                "Pour laisser les adultes seuls appliquer toutes les décisions"
+              ],
+              "question": "Pourquoi prévoir qui appliquera une décision collective ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Même majoritaire, une décision doit chercher une solution qui protège aussi les besoins essentiels d’un petit groupe.",
+              "id": "q6",
+              "options": [
+                "Appliquer la décision sans discuter longuement de ce besoin essentiel",
+                "Ignorer ce petit groupe car il est peu nombreux ici",
+                "Chercher une solution qui protège aussi ce besoin essentiel",
+                "Reporter la décision pour éviter toute discussion ensuite"
+              ],
+              "question": "Une décision plaît à la majorité, mais prive un petit groupe d’un besoin essentiel. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Évaluer une décision collective demande d’observer ses effets réels sur toutes les personnes concernées.",
+              "id": "q7",
+              "options": [
+                "Vérifier seulement que le vote a bien eu lieu ce jour-là",
+                "Demander son avis au seul groupe qui l’a proposée au départ",
+                "Observer ses effets réels sur toutes les personnes concernées",
+                "Célébrer la décision sans jamais regarder ses effets réels"
+              ],
+              "question": "Comment évaluer une décision collective quelques semaines plus tard ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le bien commun ne se réduit pas à l’intérêt du plus grand nombre : il doit aussi respecter les besoins de chacun.",
+              "id": "q8",
+              "options": [
+                "Oui, la majorité décide toujours de ce qui est juste",
+                "Oui, un petit groupe ne compte jamais dans une décision",
+                "Non, le bien commun consiste à ne décider de rien du tout",
+                "Non, il doit aussi respecter les besoins de chacun"
+              ],
+              "question": "Le bien commun est-il simplement l’intérêt du groupe le plus nombreux ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Partager les efforts du nettoyage du parc est juste quand chacun contribue selon ses possibilités.",
+              "id": "q9",
+              "options": [
+                "Quelques élèves font tout le travail pour les autres",
+                "Seuls les plus jeunes nettoient pendant que les autres regardent",
+                "Seuls les habitants les plus forts font tout le travail des autres",
+                "Chacun contribue selon ses possibilités, sans en exclure quelques-uns"
+              ],
+              "question": "Partager les efforts d’un nettoyage du parc est plus juste quand…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une décision aux effets néfastes doit être réexaminée ensemble, à partir des effets réellement observés.",
+              "id": "q10",
+              "options": [
+                "La défendre coûte que coûte parce qu’elle a été votée",
+                "La réexaminer ensemble à partir des effets observés",
+                "Accuser les personnes minoritaires d’avoir mal débattu",
+                "La laisser en place pour éviter tout nouveau débat"
+              ],
+              "question": "Si une décision collective produit des effets néfastes, que faut-il faire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Décider ensemble pour le bien commun"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Une bonne démarche formule la question, vérifie les faits, écoute les avis contraires, puis compare les effets.",
+              "id": "q1",
+              "options": [
+                "Décider d’abord vite et chercher ensuite des faits favorables",
+                "Formuler la question et vérifier les faits disponibles",
+                "Écouter les avis contraires puis comparer arguments et effets",
+                "Inviter seulement les personnes déjà convaincues du résultat"
+              ],
+              "question": "Quelles étapes forment une bonne démarche de débat avant une décision ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Avant d’installer des nichoirs, il faut observer les oiseaux présents et comprendre leurs besoins réels.",
+              "id": "q2",
+              "options": [
+                "Observer les oiseaux présents et leurs besoins réels",
+                "Commander les nichoirs avant toute observation des oiseaux",
+                "Interdire aux élèves toute question sur ces nichoirs possibles",
+                "Choisir les nichoirs selon leur couleur la plus voyante"
+              ],
+              "question": "La classe veut installer des nichoirs dans la cour. Quelle première étape est juste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une synthèse honnête présente les avantages et les limites de chaque horaire proposé, sans déformer les avis.",
+              "id": "q3",
+              "options": [
+                "Présenter seulement les avantages de l’horaire préféré de l’animateur",
+                "Présenter les avantages et les limites de chaque horaire proposé",
+                "Présenter l’avis minoritaire comme une simple erreur évidente",
+                "Terminer le débat sans rappeler les désaccords encore présents"
+              ],
+              "question": "Un débat sur les horaires du coin lecture oppose deux avis. Quelle synthèse est honnête ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Face à des effets incertains, la précaution conduit à essayer à petite échelle, observer, puis ajuster si besoin.",
+              "id": "q4",
+              "options": [
+                "L’essayer à petite échelle, observer, puis ajuster si besoin",
+                "L’imposer partout dès le premier jour sans observation",
+                "L’abandonner aussitôt que quelqu’un exprime une préférence",
+                "Laisser les effets incertains décider seuls de la suite"
+              ],
+              "question": "Les effets d’une nouvelle organisation de la cour sont incertains. Quelle décision démontre de la précaution ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une proposition d’IA doit être examinée avec des faits : la classe décide ensuite ensemble, en connaissance de cause.",
+              "id": "q5",
+              "options": [
+                "Appliquer ce plan automatiquement sans le discuter ensemble",
+                "Rejeter ce plan seulement parce qu’une machine l’a proposé",
+                "Examiner sa proposition avec des faits et décider ensemble",
+                "Choisir ce plan parce qu’il est le plus long des trois proposés"
+              ],
+              "question": "Une IA propose un plan pour ranger la bibliothèque. Comment la classe doit-elle l’utiliser ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des comptages montrant un progrès appuient le choix, tout en invitant à continuer de surveiller ses effets.",
+              "id": "q6",
+              "options": [
+                "Les données appuient ce choix, tout en restant à surveiller",
+                "Les données prouvent que ce choix sera bon pour toujours",
+                "Les données dispensent de tenir compte des avis contraires",
+                "Les données obligent à arrêter immédiatement cet essai"
+              ],
+              "question": "Après l’essai d’une nouvelle organisation, les comptages montrent un progrès. Que conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Résumer fidèlement l’avis contraire montre que tous les arguments ont été réellement entendus avant de décider.",
+              "id": "q7",
+              "options": [
+                "Cela prouve déjà que cet avis contraire est le meilleur de tous",
+                "Cela permet de voter sans jamais écouter les autres avis",
+                "Cela remplace la nécessité de vérifier les faits présentés",
+                "Cela montre que tous les arguments ont été réellement entendus"
+              ],
+              "question": "Un élève résume fidèlement l’avis contraire avant la décision finale. Pourquoi est-ce précieux ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Même si sa proposition n’est pas retenue, l’élève garde le respect dû à sa personne et la possibilité de réviser plus tard.",
+              "id": "q8",
+              "options": [
+                "Le respect de sa personne et la possibilité de réviser plus tard",
+                "Le souvenir de sa défaite devant toute la classe réunie",
+                "L’obligation pour lui de changer d’avis sur-le-champ",
+                "L’interdiction de reparler de ce sujet pendant l’année"
+              ],
+              "question": "La décision finale contredit l’avis d’un élève très argumenté. Que doit-on garder ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La qualité d’une décision collective se vérifie à ses effets réels, et au respect des besoins de toutes les personnes.",
+              "id": "q9",
+              "options": [
+                "Ses effets réels respectent-ils les besoins de toutes les personnes ?",
+                "Le groupe majoritaire a-t-il applaudi assez fort après le vote ?",
+                "L’animateur a-t-il parlé pendant toute la durée du débat réglé ?",
+                "Le débat a-t-il duré exactement le temps prévu à l’avance ?"
+              ],
+              "question": "Quelle question finale permet de vérifier la qualité d’une décision collective ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un bon débat peut aboutir à une décision commune, même lorsqu’un désaccord demeure entre les participants.",
+              "id": "q10",
+              "options": [
+                "Non, il peut aboutir à une décision commune malgré un désaccord",
+                "Oui, sans accord unanime, le débat a complètement échoué ici",
+                "Oui, seule une unanimité permet de respecter les participants",
+                "Non, un désaccord persistant interdit toute décision collective"
+              ],
+              "question": "Un bon débat aboutit-il toujours à un accord unanime ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Débattre pour mieux décider"
+        }
+      ],
+      "title": "Responsabilité collective"
+    }
+  ],
+  "year": "6e"
+}

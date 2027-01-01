@@ -1,6 +1,9 @@
 "use client";
 
 import { Edit3Icon as Edit3, EyeIcon as Eye } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Input } from "@mdevs/ui/primitives/input";
+import { Textarea } from "@mdevs/ui/primitives/textarea";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -33,9 +36,9 @@ export function TicketProblemStep({
             {title.length}/120
           </span>
         </div>
-        <input
+        <Input
           aria-describedby="ticket-title-help"
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-500/10"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-zinc-700 focus:bg-white focus:ring-4 focus:ring-zinc-700/10"
           id="ticket-title"
           maxLength={120}
           name="title"
@@ -62,22 +65,24 @@ export function TicketProblemStep({
             aria-label="Mode de saisie de la description"
             className="flex items-center gap-1 rounded-xl bg-slate-100 p-1 border-0 m-0"
           >
-            <button
+            <Button
               aria-pressed={!previewMode}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold ${previewMode ? "text-slate-500" : "bg-white text-slate-900 shadow-2xs"}`}
               onClick={() => onPreviewModeChange(false)}
-              type="button"
+              size="sm"
+              variant={previewMode ? "ghost" : "soft"}
             >
               <Edit3 aria-hidden="true" className="h-3.5 w-3.5" /> Rédiger
-            </button>
-            <button
+            </Button>
+            <Button
               aria-pressed={previewMode}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold ${previewMode ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500"}`}
               onClick={() => onPreviewModeChange(true)}
-              type="button"
+              size="sm"
+              variant={previewMode ? "soft" : "ghost"}
             >
               <Eye aria-hidden="true" className="h-3.5 w-3.5" /> Aperçu
-            </button>
+            </Button>
           </fieldset>
         </div>
         {previewMode ? (
@@ -94,9 +99,9 @@ export function TicketProblemStep({
             )}
           </div>
         ) : (
-          <textarea
+          <Textarea
             aria-describedby="ticket-description-help"
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-500/10"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-zinc-700 focus:bg-white focus:ring-4 focus:ring-zinc-700/10"
             id="ticket-description"
             name="description"
             onChange={(event) => onDescriptionChange(event.target.value)}

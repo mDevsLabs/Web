@@ -1,2253 +1,2314 @@
 {
+  "flashcards": [
+    {
+      "answer": "puto / amo",
+      "hint": "Puto et amo appartiennent aux verbes d'avis et de sentiment étudiés en 5e.",
+      "id": "5e-latin-07-fc-1",
+      "question": "Quels mots latins de ce chapitre expriment une pensée ou un sentiment à la première personne ?"
+    },
+    {
+      "answer": "amo / puto",
+      "hint": "Amo exprime l'affection ; puto peut aussi accompagner un sentiment mais amo est le verbe d'amour.",
+      "id": "5e-latin-07-fc-2",
+      "question": "Quels verbes latins expriment un sentiment positif ou une appréciation personnelle ?"
+    },
+    {
+      "answer": "amo / timeo",
+      "hint": "Amo et timeo portent affection et peur ; puto reste plus mental.",
+      "id": "5e-latin-07-fc-3",
+      "question": "Quels verbes de ce chapitre peuvent traduire une émotion plutôt qu'une simple idée neutre ?"
+    },
+    {
+      "answer": "puto / timeo",
+      "hint": "Puto et timeo sont des verbes d'avis ou de sentiment ; sed sert à nuancer plus loin.",
+      "id": "5e-latin-07-fc-4",
+      "question": "Quels mots servent à donner son avis ou son ressenti en latin (pas à relier deux idées) ?"
+    }
+  ],
   "id": "5e-latin-07",
-  "year": "5e",
-  "subject": "latin",
-  "title": "Opinions et sentiments en latin",
   "order": 7,
+  "subject": "latin",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Donner son avis » et « Nuancer »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Donner son avis",
+      "Unité 2 — Nuancer",
+      "Puto et amo appartiennent aux verbes d'avis et de sentiment étudiés en 5e.",
+      "Amo exprime l'affection ; puto peut aussi accompagner un sentiment mais amo est le verbe d'amour.",
+      "Amo et timeo portent affection et peur ; puto reste plus mental."
+    ],
+    "summary": "Synthèse de Latin (5e) sur « Opinions et sentiments en latin » : Donner son avis et Nuancer.",
+    "title": "Opinions et sentiments en latin"
+  },
+  "title": "Opinions et sentiments en latin",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Donner son avis",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots latins de ce chapitre expriment une pensée ou un sentiment à la première personne ?",
+              "correctAnswers": [0, 1],
               "explanation": "Puto et amo appartiennent aux verbes d'avis et de sentiment étudiés en 5e.",
+              "id": "q1",
               "options": ["puto", "amo", "sed", "et"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots latins de ce chapitre expriment une pensée ou un sentiment à la première personne ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « puto » ?",
+              "correctAnswers": [0],
               "explanation": "Puto signifie « je pense » ou « j'estime ».",
+              "id": "q2",
               "options": ["Je pense", "J'aime", "Je crains", "Je marche"],
-              "correctAnswers": [0]
+              "question": "Que signifie « puto » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "La terminaison -o de « puto » indique surtout quelle personne ?",
+              "correctAnswers": [0],
               "explanation": "En latin courant, -o marque la première personne du singulier : je.",
+              "id": "q3",
               "options": ["Je", "Tu", "Il", "Vous"],
-              "correctAnswers": [0]
+              "question": "La terminaison -o de « puto » indique surtout quelle personne ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Puto librum bonum esse » : quel rôle joue puto ?",
+              "correctAnswers": [0],
               "explanation": "Puto introduit le jugement de l'élève sur le livre.",
+              "id": "q4",
               "options": [
                 "Exprimer une opinion",
                 "Exprimer une peur",
                 "Exprimer un amour",
                 "Nier une idée"
               ],
-              "correctAnswers": [0]
+              "question": "« Puto librum bonum esse » : quel rôle joue puto ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle traduction française convient pour commencer un avis avec puto ?",
+              "correctAnswers": [0],
               "explanation": "On rend puto par « je pense que » suivi de l'idée.",
+              "id": "q5",
               "options": ["Je pense que", "J'aime", "Peut-être", "Mais"],
-              "correctAnswers": [0]
+              "question": "Quelle traduction française convient pour commencer un avis avec puto ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Puto est plutôt un verbe de…",
+              "correctAnswers": [0],
               "explanation": "Puto décrit un acte mental, pas un mouvement.",
+              "id": "q6",
               "options": ["Pensée", "Course", "Manger", "Dormir"],
-              "correctAnswers": [0]
+              "question": "Puto est plutôt un verbe de…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle phrase contient puto ?",
+              "correctAnswers": [0],
               "explanation": "Puto hoc verum esse = je pense que c'est vrai.",
+              "id": "q7",
               "options": [
                 "Puto hoc verum esse",
                 "Amo panem",
                 "Timeo lupum",
                 "Curro in horto"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase contient puto ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour dire « je pense que la leçon est facile », quel verbe mets-tu en tête ?",
+              "correctAnswers": [0],
               "explanation": "Puto ouvre la phrase d'avis.",
+              "id": "q8",
               "options": ["Puto", "Amo", "Timeo", "Fortasse"],
-              "correctAnswers": [0]
+              "question": "Pour dire « je pense que la leçon est facile », quel verbe mets-tu en tête ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Puto peut-il introduire ce que tu crois vrai ou faux ?",
+              "correctAnswers": [0],
               "explanation": "Puto sert à énoncer une croyance ou un jugement.",
+              "id": "q9",
               "options": [
                 "Oui",
                 "Non, seulement des ordres",
                 "Non, seulement des questions",
                 "Non, seulement des négations"
               ],
-              "correctAnswers": [0]
+              "question": "Puto peut-il introduire ce que tu crois vrai ou faux ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas un synonyme français de puto ?",
+              "correctAnswers": [0],
               "explanation": "« Je crains » correspond à timeo, pas à puto.",
+              "id": "q10",
               "options": ["Je crains", "Je pense", "J'estime", "Je crois"],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas un synonyme français de puto ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes latins expriment un sentiment positif ou une appréciation personnelle ?",
+              "correctAnswers": [0, 1],
               "explanation": "Amo exprime l'affection ; puto peut aussi accompagner un sentiment mais amo est le verbe d'amour.",
+              "id": "q1",
               "options": ["amo", "puto", "timeo", "non"],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes latins expriment un sentiment positif ou une appréciation personnelle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « amo » ?",
+              "correctAnswers": [0],
               "explanation": "Amo signifie « j'aime ».",
+              "id": "q2",
               "options": ["J'aime", "Je pense", "Je crains", "Je nie"],
-              "correctAnswers": [0]
+              "question": "Que signifie « amo » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Amo Latinam » se traduit par…",
+              "correctAnswers": [0],
               "explanation": "Amo + complément = j'aime + ce que j'aime.",
+              "id": "q3",
               "options": [
                 "J'aime le latin",
                 "Je crains le latin",
                 "Je pense au latin",
                 "Je n'aime pas le latin"
               ],
-              "correctAnswers": [0]
+              "question": "« Amo Latinam » se traduit par…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Amo exprime plutôt…",
+              "correctAnswers": [0],
               "explanation": "Amo relève du sentiment, pas de la simple opinion.",
+              "id": "q4",
               "options": [
                 "Un sentiment d'affection",
                 "Une peur",
                 "Une pure négation",
                 "Un « peut-être »"
               ],
-              "correctAnswers": [0]
+              "question": "Amo exprime plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle phrase dit « j'aime la musique » en latin (musica) ?",
+              "correctAnswers": [0],
               "explanation": "Amo musicam : amo + accusatif.",
+              "id": "q5",
               "options": [
                 "Amo musicam",
                 "Timeo musicam",
                 "Puto musicam",
                 "Non amo musicam"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase dit « j'aime la musique » en latin (musica) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "La terminaison de « amo » indique…",
+              "correctAnswers": [0],
               "explanation": "Comme puto, amo se termine en -o : je.",
+              "id": "q6",
               "options": ["Je", "Tu", "Ils", "Nous"],
-              "correctAnswers": [0]
+              "question": "La terminaison de « amo » indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel verbe n'exprime pas l'amour ou l'appréciation ?",
+              "correctAnswers": [0],
               "explanation": "Timeo exprime la crainte.",
-              "options": ["Timeo", "Amo", "Amo", "Amo"],
-              "correctAnswers": [0]
+              "id": "q7",
+              "options": ["Timeo", "Amo", "Diligo", "Laudo"],
+              "question": "Quel verbe n'exprime pas l'amour ou l'appréciation ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Amo magistrum » : qui est aimé ?",
+              "correctAnswers": [0],
               "explanation": "Magistrum est l'accusatif de magister : le professeur.",
+              "id": "q8",
               "options": ["Le professeur", "Le loup", "La peur", "Le « non »"],
-              "correctAnswers": [0]
+              "question": "« Amo magistrum » : qui est aimé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour parler de ce que tu aimes en classe, tu utilises surtout…",
+              "correctAnswers": [0],
               "explanation": "Amo convient pour dire ce qu'on aime.",
+              "id": "q9",
               "options": ["Amo", "Timeo", "Fortasse", "Sed"],
-              "correctAnswers": [0]
+              "question": "Pour parler de ce que tu aimes en classe, tu utilises surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Amo et puto : quelle différence simple ?",
+              "correctAnswers": [0],
               "explanation": "Amo = sentiment ; puto = pensée ou jugement.",
+              "id": "q10",
               "options": [
                 "Amo = j'aime, puto = je pense",
                 "Les deux signifient je crains",
                 "Les deux signifient non",
                 "Amo = peut-être"
               ],
-              "correctAnswers": [0]
+              "question": "Amo et puto : quelle différence simple ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes de ce chapitre peuvent traduire une émotion plutôt qu'une simple idée neutre ?",
+              "correctAnswers": [0, 1],
               "explanation": "Amo et timeo portent affection et peur ; puto reste plus mental.",
+              "id": "q1",
               "options": ["amo", "timeo", "puto", "et"],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes de ce chapitre peuvent traduire une émotion plutôt qu'une simple idée neutre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « timeo » ?",
+              "correctAnswers": [0],
               "explanation": "Timeo signifie « je crains » ou « j'ai peur ».",
+              "id": "q2",
               "options": ["Je crains", "J'aime", "Je pense", "Je marche"],
-              "correctAnswers": [0]
+              "question": "Que signifie « timeo » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Timeo lupum » signifie…",
+              "correctAnswers": [0],
               "explanation": "Lupum = le loup ; timeo = je crains.",
+              "id": "q3",
               "options": [
                 "Je crains le loup",
                 "J'aime le loup",
                 "Je pense au loup",
                 "Je ne crains pas le loup"
               ],
-              "correctAnswers": [0]
+              "question": "« Timeo lupum » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Timeo exprime surtout…",
+              "correctAnswers": [0],
               "explanation": "Timeo indique la peur ou l'inquiétude.",
+              "id": "q4",
               "options": [
                 "La peur",
                 "L'amour",
                 "Le « mais »",
                 "Le « peut-être »"
               ],
-              "correctAnswers": [0]
+              "question": "Timeo exprime surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle phrase exprime une crainte ?",
+              "correctAnswers": [0],
               "explanation": "Timeo + complément = je crains…",
+              "id": "q5",
               "options": [
                 "Timeo tempestatem",
                 "Amo tempestatem",
                 "Puto tempestatem",
                 "Fortasse tempestas"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase exprime une crainte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "En français, timeo correspond le mieux à…",
+              "correctAnswers": [0],
               "explanation": "Je crains / j'ai peur de rendent timeo.",
+              "id": "q6",
               "options": ["Je crains", "J'aime", "Je pense que", "Mais"],
-              "correctAnswers": [0]
+              "question": "En français, timeo correspond le mieux à…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Timeo » : quelle personne ?",
+              "correctAnswers": [0],
               "explanation": "Terminaison -o : je crains.",
+              "id": "q7",
               "options": ["Je", "Tu", "Il", "Nous"],
-              "correctAnswers": [0]
+              "question": "« Timeo » : quelle personne ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel verbe n'exprime pas la peur ?",
+              "correctAnswers": [0],
               "explanation": "Amo exprime l'affection positive.",
-              "options": ["Amo", "Timeo", "Timeo", "Timeo"],
-              "correctAnswers": [0]
+              "id": "q8",
+              "options": ["Amo", "Timeo", "Metuo", "Vereor"],
+              "question": "Quel verbe n'exprime pas la peur ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Puto, amo, timeo : lequel parle de danger ressenti ?",
+              "correctAnswers": [0],
               "explanation": "Timeo convient pour la peur.",
+              "id": "q9",
               "options": ["Timeo", "Amo", "Puto", "Sed"],
-              "correctAnswers": [0]
+              "question": "Puto, amo, timeo : lequel parle de danger ressenti ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Timeo peut-il être suivi d'un nom (accusatif) ?",
+              "correctAnswers": [0],
               "explanation": "On craint quelque chose : timeo + accusatif.",
+              "id": "q10",
               "options": [
                 "Oui",
                 "Non, jamais",
                 "Seulement avec non",
                 "Seulement avec fortasse"
               ],
-              "correctAnswers": [0]
+              "question": "Timeo peut-il être suivi d'un nom (accusatif) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots servent à donner son avis ou son ressenti en latin (pas à relier deux idées) ?",
+              "correctAnswers": [0, 1],
               "explanation": "Puto et timeo sont des verbes d'avis ou de sentiment ; sed sert à nuancer plus loin.",
+              "id": "q1",
               "options": ["puto", "timeo", "sed", "fortasse"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots servent à donner son avis ou son ressenti en latin (pas à relier deux idées) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction de « Puto verum esse » ?",
+              "correctAnswers": [0],
               "explanation": "Puto + idée = je pense que c'est vrai.",
+              "id": "q2",
               "options": [
                 "Je pense que c'est vrai",
                 "J'aime la vérité",
                 "Je crains la vérité",
                 "Ce n'est pas vrai"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction de « Puto verum esse » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduction de « Amo scholam » ?",
+              "correctAnswers": [0],
               "explanation": "Scholam = l'école ; amo = j'aime.",
+              "id": "q3",
               "options": [
                 "J'aime l'école",
                 "Je crains l'école",
                 "Je pense à l'école",
                 "Peut-être l'école"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction de « Amo scholam » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Traduction de « Timeo canem » ?",
+              "correctAnswers": [0],
               "explanation": "Canem = le chien ; timeo = je crains.",
+              "id": "q4",
               "options": [
                 "Je crains le chien",
                 "J'aime le chien",
                 "Je pense au chien",
                 "Le chien craint"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction de « Timeo canem » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel verbe choisis-tu pour « je pense que l'exercice est difficile » ?",
+              "correctAnswers": [0],
               "explanation": "Puto introduit le jugement sur la difficulté.",
+              "id": "q5",
               "options": ["Puto", "Amo", "Timeo", "Non"],
-              "correctAnswers": [0]
+              "question": "Quel verbe choisis-tu pour « je pense que l'exercice est difficile » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel verbe pour « j'aime les histoires romaines » ?",
+              "correctAnswers": [0],
               "explanation": "Amo exprime l'appréciation.",
+              "id": "q6",
               "options": ["Amo", "Puto", "Timeo", "Sed"],
-              "correctAnswers": [0]
+              "question": "Quel verbe pour « j'aime les histoires romaines » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel verbe pour « je crains l'examen » ?",
+              "correctAnswers": [0],
               "explanation": "Timeo marque la peur face à l'examen.",
+              "id": "q7",
               "options": ["Timeo", "Amo", "Puto", "Fortasse"],
-              "correctAnswers": [0]
+              "question": "Quel verbe pour « je crains l'examen » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Les trois verbes puto, amo, timeo sont à la…",
+              "correctAnswers": [0],
               "explanation": "Ils se terminent en -o : je.",
+              "id": "q8",
               "options": [
                 "Première personne (je)",
                 "Deuxième personne (tu)",
                 "Troisième personne (il)",
                 "Pluriel (nous)"
               ],
-              "correctAnswers": [0]
+              "question": "Les trois verbes puto, amo, timeo sont à la…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle phrase est une opinion ?",
+              "correctAnswers": [0],
               "explanation": "Puto indique ce que l'on pense.",
+              "id": "q9",
               "options": [
                 "Puto hoc facile esse",
                 "Amo facile",
                 "Timeo facile",
                 "Non facile"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est une opinion ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quelle phrase est un sentiment d'affection ?",
+              "correctAnswers": [0],
               "explanation": "Amo + complément traduit j'aime…",
+              "id": "q10",
               "options": [
                 "Amo amicos meos",
                 "Puto amicos",
                 "Timeo amicos",
                 "Sed amicos"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est un sentiment d'affection ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans une phrase d'avis, quels verbes peuvent ouvrir ce que dit l'élève ?",
+              "correctAnswers": [0, 1],
               "explanation": "Puto ouvre une pensée ; amo peut ouvrir un aveu de goût.",
+              "id": "q1",
               "options": ["puto", "amo", "et", "sed"],
-              "correctAnswers": [0, 1]
+              "question": "Dans une phrase d'avis, quels verbes peuvent ouvrir ce que dit l'élève ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Amo legere » peut signifier en contexte scolaire…",
+              "correctAnswers": [0],
               "explanation": "Amo + infinitif ou activité : j'aime lire.",
+              "id": "q2",
               "options": [
                 "J'aime lire",
                 "Je crains de lire",
                 "Je pense lire",
                 "Je ne lis pas"
               ],
-              "correctAnswers": [0]
+              "question": "« Amo legere » peut signifier en contexte scolaire…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Opposé de « j'aime » en latin dans ce chapitre, on peut dire…",
+              "correctAnswers": [0],
               "explanation": "Non amo = je n'aime pas (non nie l'idée).",
+              "id": "q3",
               "options": ["Non amo", "Amo", "Puto", "Timeo amo"],
-              "correctAnswers": [0]
+              "question": "Opposé de « j'aime » en latin dans ce chapitre, on peut dire…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Amo est-il adapté pour parler d'un plat que tu apprécies ?",
+              "correctAnswers": [0],
               "explanation": "Amo convient pour ce qu'on aime.",
+              "id": "q4",
               "options": [
                 "Oui",
                 "Non, seulement puto",
                 "Non, seulement timeo",
                 "Non, seulement sed"
               ],
-              "correctAnswers": [0]
+              "question": "Amo est-il adapté pour parler d'un plat que tu apprécies ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel mot latin dans « Amo Romam » est l'objet aimé ?",
+              "correctAnswers": [0],
               "explanation": "Romam est l'accusatif de Roma.",
+              "id": "q5",
               "options": ["Romam", "Amo", "Romae", "Romani"],
-              "correctAnswers": [0]
+              "question": "Quel mot latin dans « Amo Romam » est l'objet aimé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« J'aime la classe » avec classis (classe) : quel verbe ?",
+              "correctAnswers": [0],
               "explanation": "Amo + accusatif de la chose aimée.",
+              "id": "q6",
               "options": ["Amo", "Puto", "Timeo", "Fortasse"],
-              "correctAnswers": [0]
+              "question": "« J'aime la classe » avec classis (classe) : quel verbe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Amo exprime-t-il toujours une émotion positive ?",
+              "correctAnswers": [0],
               "explanation": "Amo indique affection ou goût, pas la peur.",
+              "id": "q7",
               "options": [
                 "Oui, de l'affection ou du goût",
                 "Non, toujours la peur",
                 "Non, toujours la négation",
                 "Non, toujours le doute"
               ],
-              "correctAnswers": [0]
+              "question": "Amo exprime-t-il toujours une émotion positive ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle réponse française correspond à amo + sport ?",
+              "correctAnswers": [0],
               "explanation": "Structure : j'aime + le sport.",
+              "id": "q8",
               "options": [
                 "J'aime le sport",
                 "Je crains le sport",
                 "Je pense au sport",
                 "Peut-être le sport"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle réponse française correspond à amo + sport ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Entre puto et amo, lequel dit ce que tu ressens comme plaisir ?",
+              "correctAnswers": [0],
               "explanation": "Amo porte le plaisir ou l'affection.",
+              "id": "q9",
               "options": ["Amo", "Puto", "Timeo", "Non"],
-              "correctAnswers": [0]
+              "question": "Entre puto et amo, lequel dit ce que tu ressens comme plaisir ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase correcte en latin pour « j'aime le théâtre » (theatrum) ?",
+              "correctAnswers": [0],
               "explanation": "Amo theatrum : accusatif theatrum.",
+              "id": "q10",
               "options": [
                 "Amo theatrum",
                 "Timeo theatrum",
                 "Puto theatrum",
                 "Sed theatrum"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte en latin pour « j'aime le théâtre » (theatrum) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes permettent de parler de ce qui te fait peur ou inquiétude ?",
+              "correctAnswers": [0, 1],
               "explanation": "Timeo exprime la peur ; puto peut formuler une crainte mais timeo est le verbe dédié.",
+              "id": "q1",
               "options": ["timeo", "puto", "amo", "et"],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes permettent de parler de ce qui te fait peur ou inquiétude ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Timeo errare » peut signifier…",
+              "correctAnswers": [0],
               "explanation": "Timeo + infinitif : je crains de me tromper / de faire une erreur.",
+              "id": "q2",
               "options": [
                 "Je crains de me tromper",
                 "J'aime me tromper",
                 "Je pense me tromper",
                 "Je ne me trompe pas"
               ],
-              "correctAnswers": [0]
+              "question": "« Timeo errare » peut signifier…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Pour dire « je n'ai pas peur », on peut utiliser…",
+              "correctAnswers": [0],
               "explanation": "Non timeo nie la peur.",
+              "id": "q3",
               "options": ["Non timeo", "Timeo", "Amo", "Fortasse timeo"],
-              "correctAnswers": [0]
+              "question": "Pour dire « je n'ai pas peur », on peut utiliser…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Timeo convient pour parler de…",
+              "correctAnswers": [0],
               "explanation": "Un examen, un animal, une situation : timeo + complément.",
+              "id": "q4",
               "options": [
                 "Ce qui fait peur",
                 "Ce qu'on adore",
                 "Un simple « mais »",
                 "Un « peut-être » seul"
               ],
-              "correctAnswers": [0]
+              "question": "Timeo convient pour parler de…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Timeo noctem » : traduction ?",
+              "correctAnswers": [0],
               "explanation": "Noctem = la nuit ; timeo = je crains.",
+              "id": "q5",
               "options": [
                 "Je crains la nuit",
                 "J'aime la nuit",
                 "Je pense à la nuit",
                 "La nuit craint"
               ],
-              "correctAnswers": [0]
+              "question": "« Timeo noctem » : traduction ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel verbe remplace mal « je crains » ?",
+              "correctAnswers": [0],
               "explanation": "Amo traduit l'amour, pas la peur.",
-              "options": ["Amo", "Timeo", "Timeo", "Timeo"],
-              "correctAnswers": [0]
+              "id": "q6",
+              "options": ["Amo", "Timeo", "Metuo", "Paveo"],
+              "question": "Quel verbe remplace mal « je crains » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Puto, amo, timeo : lequel n'est ni opinion ni amour ?",
+              "correctAnswers": [0],
               "explanation": "Timeo = peur.",
+              "id": "q7",
               "options": ["Timeo", "Puto", "Amo", "Puto et amo"],
-              "correctAnswers": [0]
+              "question": "Puto, amo, timeo : lequel n'est ni opinion ni amour ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une phrase avec timeo exprime…",
+              "correctAnswers": [0],
               "explanation": "Un sentiment de crainte.",
+              "id": "q8",
               "options": [
                 "Un sentiment de crainte",
                 "Une certitude",
                 "Un connecteur « mais »",
                 "Un « et »"
               ],
-              "correctAnswers": [0]
+              "question": "Une phrase avec timeo exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Je crains le bruit » : quel verbe latin en tête ?",
+              "correctAnswers": [0],
               "explanation": "Timeo + bruit (sonus, accusatif sonum).",
+              "id": "q9",
               "options": ["Timeo", "Amo", "Puto", "Sed"],
-              "correctAnswers": [0]
+              "question": "« Je crains le bruit » : quel verbe latin en tête ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Timeo et amo : ils expriment tous deux…",
+              "correctAnswers": [0],
               "explanation": "Ce sont des sentiments, contrairement à puto qui est plus mental.",
+              "id": "q10",
               "options": [
                 "Des sentiments",
                 "Seulement des négations",
                 "Seulement des conjonctions",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Timeo et amo : ils expriment tous deux…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Associe correctement : quels couples verbe latin / sens français sont justes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Puto = je pense et amo = j'aime sont les bases du chapitre.",
+              "id": "q1",
               "options": [
                 "puto → je pense",
                 "amo → j'aime",
                 "timeo → j'aime",
                 "puto → je crains"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Associe correctement : quels couples verbe latin / sens français sont justes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "timeo → …",
+              "correctAnswers": [0],
               "explanation": "Timeo = je crains.",
+              "id": "q2",
               "options": ["Je crains", "J'aime", "Je pense", "Mais"],
-              "correctAnswers": [0]
+              "question": "timeo → …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Pour un avis sur un film, tu choisis plutôt…",
+              "correctAnswers": [0],
               "explanation": "Puto : je pense que le film est…",
+              "id": "q3",
               "options": ["Puto", "Timeo", "Amo seul sans sens", "Et"],
-              "correctAnswers": [0]
+              "question": "Pour un avis sur un film, tu choisis plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour dire que tu adores ton animal, tu choisis…",
+              "correctAnswers": [0],
               "explanation": "Amo + animal.",
+              "id": "q4",
               "options": ["Amo", "Timeo", "Non", "Sed"],
-              "correctAnswers": [0]
+              "question": "Pour dire que tu adores ton animal, tu choisis…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour dire que les orages te font peur…",
+              "correctAnswers": [0],
               "explanation": "Timeo + tempête / tonnerre.",
+              "id": "q5",
               "options": ["Timeo", "Amo", "Puto", "Fortasse"],
-              "correctAnswers": [0]
+              "question": "Pour dire que les orages te font peur…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Trois verbes à retenir pour donner son avis et ses sentiments :",
+              "correctAnswers": [0],
               "explanation": "Puto, amo, timeo couvrent pensée, affection et peur.",
+              "id": "q6",
               "options": [
                 "Puto, amo, timeo",
                 "Sed, et, non",
                 "Fortasse seul",
                 "Curro, video, audio"
               ],
-              "correctAnswers": [0]
+              "question": "Trois verbes à retenir pour donner son avis et ses sentiments :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Puto » dans une conversation de classe sert à…",
+              "correctAnswers": [0],
               "explanation": "Partager son point de vue.",
+              "id": "q7",
               "options": [
                 "Donner son point de vue",
                 "Refuser avec non",
                 "Nuancer avec sed",
                 "Douter avec fortasse seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Puto » dans une conversation de classe sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Lequel n'appartient pas au trio opinion/sentiment de u1 ?",
+              "correctAnswers": [0],
               "explanation": "Fortasse nuance le doute ; il est surtout étudié en u2.",
+              "id": "q8",
               "options": ["Fortasse", "Puto", "Amo", "Timeo"],
-              "correctAnswers": [0]
+              "question": "Lequel n'appartient pas au trio opinion/sentiment de u1 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase : « Puto… sed… » : puto introduit…",
+              "correctAnswers": [0],
               "explanation": "Puto pose l'avis ; sed viendra nuancer plus tard.",
+              "id": "q9",
               "options": [
                 "L'avis principal",
                 "Seulement la négation",
                 "Rien",
                 "Un ordre"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « Puto… sed… » : puto introduit…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En résumé, u1 « Donner son avis » repose surtout sur…",
+              "correctAnswers": [0],
               "explanation": "Trois verbes à la première personne.",
+              "id": "q10",
               "options": [
                 "Puto, amo, timeo",
                 "Non, sed, fortasse seuls",
                 "Et, sed, non",
                 "Subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "En résumé, u1 « Donner son avis » repose surtout sur…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions françaises correspondent à des verbes latins de u1 ?",
+              "correctAnswers": [0, 1],
               "explanation": "Je pense et j'aime rendent puto et amo.",
+              "id": "q1",
               "options": ["Je pense", "J'aime", "Mais", "Peut-être"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles traductions françaises correspondent à des verbes latins de u1 ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Latin pour « je crains » ?",
+              "correctAnswers": [0],
               "explanation": "Timeo.",
+              "id": "q2",
               "options": ["Timeo", "Amo", "Puto", "Sed"],
-              "correctAnswers": [0]
+              "question": "Latin pour « je crains » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Latin pour « je pense » ?",
+              "correctAnswers": [0],
               "explanation": "Puto.",
+              "id": "q3",
               "options": ["Puto", "Amo", "Timeo", "Non"],
-              "correctAnswers": [0]
+              "question": "Latin pour « je pense » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Latin pour « j'aime » ?",
+              "correctAnswers": [0],
               "explanation": "Amo.",
+              "id": "q4",
               "options": ["Amo", "Puto", "Timeo", "Fortasse"],
-              "correctAnswers": [0]
+              "question": "Latin pour « j'aime » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Je pense que c'est intéressant » commence en latin par…",
+              "correctAnswers": [0],
               "explanation": "Puto + le reste de l'idée.",
+              "id": "q5",
               "options": ["Puto", "Amo", "Timeo", "Et"],
-              "correctAnswers": [0]
+              "question": "« Je pense que c'est intéressant » commence en latin par…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« J'aime les jeux » : verbe latin ?",
+              "correctAnswers": [0],
               "explanation": "Amo + ludum/ludos.",
+              "id": "q6",
               "options": ["Amo", "Puto", "Timeo", "Sed"],
-              "correctAnswers": [0]
+              "question": "« J'aime les jeux » : verbe latin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Je crains les araignées » : verbe latin ?",
+              "correctAnswers": [0],
               "explanation": "Timeo + araneas (accusatif pluriel).",
+              "id": "q7",
               "options": ["Timeo", "Amo", "Puto", "Non"],
-              "correctAnswers": [0]
+              "question": "« Je crains les araignées » : verbe latin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel verbe latin ne figure pas dans la consigne « opinions et sentiments » de u1 ?",
+              "correctAnswers": [0],
               "explanation": "Sed sert à nuancer, pas à ouvrir un sentiment pur.",
+              "id": "q8",
               "options": ["Sed", "Puto", "Amo", "Timeo"],
-              "correctAnswers": [0]
+              "question": "Quel verbe latin ne figure pas dans la consigne « opinions et sentiments » de u1 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Trouver l'intrus : puto, amo, timeo, sed",
+              "correctAnswers": [0],
               "explanation": "Sed est une conjonction, pas un verbe d'avis.",
+              "id": "q9",
               "options": ["Sed", "Puto", "Amo", "Timeo"],
-              "correctAnswers": [0]
+              "question": "Trouver l'intrus : puto, amo, timeo, sed",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Les verbes u1 se disent à la première personne « je » grâce à la terminaison…",
+              "correctAnswers": [0],
               "explanation": "-o en latin courant pour je.",
+              "id": "q10",
               "options": ["-o", "-s", "-t", "-mus"],
-              "correctAnswers": [0]
+              "question": "Les verbes u1 se disent à la première personne « je » grâce à la terminaison…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans quelles phrases latines reconnais-tu un verbe de u1 à la forme « je » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Puto librum bonum et amo magistrum contiennent puto et amo.",
+              "id": "q1",
               "options": [
                 "Puto librum bonum",
                 "Amo magistrum",
                 "Sed fortasse",
                 "Et non"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Dans quelles phrases latines reconnais-tu un verbe de u1 à la forme « je » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Timeo responsum » : sens ?",
+              "correctAnswers": [0],
               "explanation": "Responsum = la réponse ; timeo = je crains.",
+              "id": "q2",
               "options": [
                 "Je crains la réponse",
                 "J'aime la réponse",
                 "Je pense à la réponse",
                 "Pas de réponse"
               ],
-              "correctAnswers": [0]
+              "question": "« Timeo responsum » : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Puto exercitium longum esse » : sens global ?",
+              "correctAnswers": [0],
               "explanation": "Je pense que l'exercice est long.",
+              "id": "q3",
               "options": [
                 "Je pense que l'exercice est long",
                 "J'aime l'exercice long",
                 "Je crains l'exercice",
                 "L'exercice n'est pas long"
               ],
-              "correctAnswers": [0]
+              "question": "« Puto exercitium longum esse » : sens global ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle phrase dit « j'aime les vacances » (feriae) ?",
+              "correctAnswers": [0],
               "explanation": "Amo ferias.",
+              "id": "q4",
               "options": [
                 "Amo ferias",
                 "Timeo ferias",
                 "Puto ferias",
                 "Non feriae"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase dit « j'aime les vacances » (feriae) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel verbe manque : « ___ Latinam amo » (j'aime le latin) ?",
+              "correctAnswers": [0],
               "explanation": "Amo est déjà là ; la phrase montre amo en action.",
+              "id": "q5",
               "options": [
                 "Amo est déjà le verbe d'amour",
                 "Puto",
                 "Timeo",
                 "Sed"
               ],
-              "correctAnswers": [0]
+              "question": "Quel verbe manque : « ___ Latinam amo » (j'aime le latin) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ordre logique en français : verbe latin puto se place…",
+              "correctAnswers": [0],
               "explanation": "Comme en français : je pense que…",
+              "id": "q6",
               "options": [
                 "Au début de l'avis",
                 "Toujours à la fin seule",
                 "Jamais en phrase",
                 "Après sed seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre logique en français : verbe latin puto se place…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Peut-on enchaîner puto puis une idée sur un livre ?",
+              "correctAnswers": [0],
               "explanation": "Oui : puto + jugement sur le livre.",
+              "id": "q7",
               "options": [
                 "Oui",
                 "Non",
                 "Seulement avec subjonctif",
                 "Seulement à la 3e personne"
               ],
-              "correctAnswers": [0]
+              "question": "Peut-on enchaîner puto puis une idée sur un livre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Amo peut-il être suivi d'un nom en accusatif ?",
+              "correctAnswers": [0],
               "explanation": "Amo + accusatif : j'aime quelque chose.",
+              "id": "q8",
               "options": [
                 "Oui",
                 "Non",
                 "Seulement au pluriel",
                 "Seulement avec non"
               ],
-              "correctAnswers": [0]
+              "question": "Amo peut-il être suivi d'un nom en accusatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Timeo peut-il être suivi d'un nom en accusatif ?",
+              "correctAnswers": [0],
               "explanation": "Timeo + accusatif : je crains quelque chose.",
+              "id": "q9",
               "options": ["Oui", "Non", "Seulement puto", "Seulement fortasse"],
-              "correctAnswers": [0]
+              "question": "Timeo peut-il être suivi d'un nom en accusatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase mixte : avis + sentiment positif utilise typiquement…",
+              "correctAnswers": [0],
               "explanation": "Puto pour l'avis, amo pour l'affection selon le contexte.",
+              "id": "q10",
               "options": [
                 "Puto ou amo selon le sens",
                 "Sed seul",
                 "Non seul",
                 "Fortasse seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase mixte : avis + sentiment positif utilise typiquement…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour réviser u1, quels verbes latins doivent être reconnus immédiatement ?",
+              "correctAnswers": [0, 1],
               "explanation": "Puto, amo et timeo sont le cœur de l'unité.",
+              "id": "q1",
               "options": ["puto", "amo", "timeo", "curro"],
-              "correctAnswers": [0, 1]
+              "question": "Pour réviser u1, quels verbes latins doivent être reconnus immédiatement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : puto = ?",
+              "correctAnswers": [0],
               "explanation": "Je pense.",
+              "id": "q2",
               "options": ["Je pense", "J'aime", "Je crains", "Non"],
-              "correctAnswers": [0]
+              "question": "Révision : puto = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : amo = ?",
+              "correctAnswers": [0],
               "explanation": "J'aime.",
+              "id": "q3",
               "options": ["J'aime", "Je pense", "Je crains", "Mais"],
-              "correctAnswers": [0]
+              "question": "Révision : amo = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Révision : timeo = ?",
+              "correctAnswers": [0],
               "explanation": "Je crains.",
+              "id": "q4",
               "options": ["Je crains", "J'aime", "Je pense", "Peut-être"],
-              "correctAnswers": [0]
+              "question": "Révision : timeo = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel verbe pour un jugement sur la difficulté ?",
+              "correctAnswers": [0],
               "explanation": "Puto.",
+              "id": "q5",
               "options": ["Puto", "Amo", "Timeo", "Et"],
-              "correctAnswers": [0]
+              "question": "Quel verbe pour un jugement sur la difficulté ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel verbe pour un goût personnel ?",
+              "correctAnswers": [0],
               "explanation": "Amo.",
+              "id": "q6",
               "options": ["Amo", "Puto", "Timeo", "Sed"],
-              "correctAnswers": [0]
+              "question": "Quel verbe pour un goût personnel ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel verbe pour une peur ?",
+              "correctAnswers": [0],
               "explanation": "Timeo.",
+              "id": "q7",
               "options": ["Timeo", "Amo", "Puto", "Fortasse"],
-              "correctAnswers": [0]
+              "question": "Quel verbe pour une peur ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "u1 prépare surtout à…",
+              "correctAnswers": [0],
               "explanation": "Exprimer pensée et sentiments avant de nuancer en u2.",
+              "id": "q8",
               "options": [
                 "Exprimer pensée et sentiments",
                 "Decliner tous les cas",
                 "Conjuguer au subjonctif",
                 "Traduire Cicéron intégral"
               ],
-              "correctAnswers": [0]
+              "question": "u1 prépare surtout à…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Intruse dans la liste puto, amo, timeo, video (je vois) ?",
+              "correctAnswers": [0],
               "explanation": "Video n'est pas du programme de ce chapitre.",
+              "id": "q9",
               "options": ["Video", "Puto", "Amo", "Timeo"],
-              "correctAnswers": [0]
+              "question": "Intruse dans la liste puto, amo, timeo, video (je vois) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Les trois verbes u1 sont tous à la forme…",
+              "correctAnswers": [0],
               "explanation": "Je : puto, amo, timeo.",
+              "id": "q10",
               "options": ["Je (1re personne)", "Tu", "Il", "Ils"],
-              "correctAnswers": [0]
+              "question": "Les trois verbes u1 sont tous à la forme…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Donner son avis"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Nuancer",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots latins de u2 servent à modifier ou affiner une idée ?",
+              "correctAnswers": [0, 1],
               "explanation": "Non nie ; sed et fortasse nuancent une affirmation.",
+              "id": "q1",
               "options": ["non", "sed", "puto seul", "amo seul"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots latins de u2 servent à modifier ou affiner une idée ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « non » en latin ?",
+              "correctAnswers": [0],
               "explanation": "Non signifie « non » et nie le mot ou l'idée qui suit.",
+              "id": "q2",
               "options": ["Non", "Mais", "Peut-être", "Et"],
-              "correctAnswers": [0]
+              "question": "Que signifie « non » en latin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Non amo » signifie…",
+              "correctAnswers": [0],
               "explanation": "Non + amo = je n'aime pas.",
+              "id": "q3",
               "options": [
                 "Je n'aime pas",
                 "J'aime",
                 "Je crains",
                 "Mais j'aime"
               ],
-              "correctAnswers": [0]
+              "question": "« Non amo » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Non se place en latin généralement…",
+              "correctAnswers": [0],
               "explanation": "Juste avant ce qu'on nie : non + verbe ou non + adjectif.",
+              "id": "q4",
               "options": [
                 "Avant ce qu'on nie",
                 "Toujours en fin de phrase seule",
                 "Jamais avec un verbe",
                 "Après sed seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Non se place en latin généralement…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Non timeo » : traduction ?",
+              "correctAnswers": [0],
               "explanation": "Je ne crains pas.",
+              "id": "q5",
               "options": [
                 "Je ne crains pas",
                 "Je crains",
                 "J'aime",
                 "Peut-être je crains"
               ],
-              "correctAnswers": [0]
+              "question": "« Non timeo » : traduction ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Non est-il un verbe ?",
+              "correctAnswers": [0],
               "explanation": "Non est un adverbe de négation.",
+              "id": "q6",
               "options": [
                 "Non, c'est une négation",
                 "Oui, je marche",
                 "Oui, j'aime",
                 "Oui, je pense"
               ],
-              "correctAnswers": [0]
+              "question": "Non est-il un verbe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour nuancer en disant le contraire d'« j'aime »…",
+              "correctAnswers": [0],
               "explanation": "Non amo.",
+              "id": "q7",
               "options": ["Non amo", "Amo", "Sed amo", "Fortasse amo"],
-              "correctAnswers": [0]
+              "question": "Pour nuancer en disant le contraire d'« j'aime »…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Non puto » peut signifier…",
+              "correctAnswers": [0],
               "explanation": "Je ne pense pas (pas d'accord avec une idée).",
+              "id": "q8",
               "options": [
                 "Je ne pense pas",
                 "Je pense",
                 "J'aime penser",
                 "Peut-être je pense"
               ],
-              "correctAnswers": [0]
+              "question": "« Non puto » peut signifier…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Non en français correspond à…",
+              "correctAnswers": [0],
               "explanation": "La particule de négation non.",
+              "id": "q9",
               "options": ["Non", "Mais", "Peut-être", "Et"],
-              "correctAnswers": [0]
+              "question": "Non en français correspond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sans non, « amo » est positif ; avec non devant amo…",
+              "correctAnswers": [0],
               "explanation": "La phrase devient négative.",
+              "id": "q10",
               "options": [
                 "La phrase est négative",
                 "La phrase est plus forte en amour",
                 "Rien ne change",
                 "C'est sed"
               ],
-              "correctAnswers": [0]
+              "question": "Sans non, « amo » est positif ; avec non devant amo…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots introduisent une opposition ou un correctif dans une phrase ?",
+              "correctAnswers": [0, 1],
               "explanation": "Sed marque le contraste ; non peut précéder une correction.",
+              "id": "q1",
               "options": ["sed", "non", "et", "amo"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots introduisent une opposition ou un correctif dans une phrase ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « sed » ?",
+              "correctAnswers": [0],
               "explanation": "Sed signifie « mais ».",
+              "id": "q2",
               "options": ["Mais", "Non", "Peut-être", "Et"],
-              "correctAnswers": [0]
+              "question": "Que signifie « sed » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Amo Latinam, sed difficilis est » : sed introduit…",
+              "correctAnswers": [0],
               "explanation": "Une idée qui contraste : j'aime, mais c'est difficile.",
+              "id": "q3",
               "options": [
                 "Une nuance ou un contraste",
                 "Une négation totale",
                 "Un « et » simple",
                 "Une peur"
               ],
-              "correctAnswers": [0]
+              "question": "« Amo Latinam, sed difficilis est » : sed introduit…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "En français, sed se traduit le plus souvent par…",
+              "correctAnswers": [0],
               "explanation": "Mais.",
+              "id": "q4",
               "options": ["Mais", "Non", "Peut-être", "Parce que"],
-              "correctAnswers": [0]
+              "question": "En français, sed se traduit le plus souvent par…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Sed relie deux parties qui sont…",
+              "correctAnswers": [0],
               "explanation": "Souvent opposées ou complémentaires avec tension.",
+              "id": "q5",
               "options": [
                 "En contraste ou nuancées",
                 "Identiques sans lien",
                 "Toujours négatives",
                 "Toujours des questions"
               ],
-              "correctAnswers": [0]
+              "question": "Sed relie deux parties qui sont…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Puto facile esse, sed timeo errare » : sens de sed ?",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est facile, mais je crains de me tromper.",
+              "id": "q6",
               "options": ["Mais (contraste)", "Non", "Et", "Peut-être"],
-              "correctAnswers": [0]
+              "question": "« Puto facile esse, sed timeo errare » : sens de sed ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Sed est une…",
+              "correctAnswers": [0],
               "explanation": "Conjonction de coordination.",
+              "id": "q7",
               "options": [
                 "Conjonction",
                 "Verbe",
                 "Négation seule",
                 "Interjection"
               ],
-              "correctAnswers": [0]
+              "question": "Sed est une…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase utilise sed correctement pour nuancer ?",
+              "correctAnswers": [0],
               "explanation": "Amo ludum, sed parvus est = j'aime le jeu, mais il est court.",
+              "id": "q8",
               "options": [
                 "Amo ludum, sed parvus est",
                 "Non sed amo",
                 "Sed non latin",
                 "Amo sed"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase utilise sed correctement pour nuancer ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Sed et « et » (et) : différence simple ?",
+              "correctAnswers": [0],
               "explanation": "Sed oppose ou nuance ; et additionne.",
+              "id": "q9",
               "options": [
                 "Sed = mais, et = et",
                 "Les deux = non",
                 "Les deux = peur",
                 "Sed = j'aime"
               ],
-              "correctAnswers": [0]
+              "question": "Sed et « et » (et) : différence simple ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour répondre avec une réserve après un avis positif, tu ajoutes…",
+              "correctAnswers": [0],
               "explanation": "Sed + la réserve.",
+              "id": "q10",
               "options": [
                 "Sed",
                 "Non seul sans verbe",
                 "Amo seul",
                 "Timeo seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pour répondre avec une réserve après un avis positif, tu ajoutes…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots latins expriment le doute ou adoucissent une certitude ?",
+              "correctAnswers": [0, 1],
               "explanation": "Fortasse = peut-être ; non peut aussi atténuer en niant trop fort.",
+              "id": "q1",
               "options": ["fortasse", "non", "sed", "puto"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots latins expriment le doute ou adoucissent une certitude ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « fortasse » ?",
+              "correctAnswers": [0],
               "explanation": "Fortasse signifie « peut-être ».",
+              "id": "q2",
               "options": ["Peut-être", "Mais", "Non", "Et"],
-              "correctAnswers": [0]
+              "question": "Que signifie « fortasse » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Fortasse cras veniam » : nuance ?",
+              "correctAnswers": [0],
               "explanation": "Je viendrai peut-être demain : pas de certitude.",
+              "id": "q3",
               "options": [
                 "Incertitude",
                 "Certitude absolue",
                 "Négation totale",
                 "Peur seule"
               ],
-              "correctAnswers": [0]
+              "question": "« Fortasse cras veniam » : nuance ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Fortasse en français…",
+              "correctAnswers": [0],
               "explanation": "Peut-être.",
+              "id": "q4",
               "options": ["Peut-être", "Mais", "Non", "J'aime"],
-              "correctAnswers": [0]
+              "question": "Fortasse en français…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Puto, fortasse, difficile est » : fortasse…",
+              "correctAnswers": [0],
               "explanation": "Adoucit l'avis : je pense, peut-être, que c'est difficile.",
+              "id": "q5",
               "options": [
                 "Adoucit ou doute",
                 "Remplace puto",
                 "Signifie j'aime",
                 "Signifie je crains toujours"
               ],
-              "correctAnswers": [0]
+              "question": "« Puto, fortasse, difficile est » : fortasse…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Fortasse est plutôt…",
+              "correctAnswers": [0],
               "explanation": "Un adverbe de doute.",
+              "id": "q6",
               "options": [
                 "Un adverbe de doute",
                 "Un verbe",
                 "Une négation forte",
                 "Un « et »"
               ],
-              "correctAnswers": [0]
+              "question": "Fortasse est plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle phrase est incertaine grâce à fortasse ?",
+              "correctAnswers": [0],
               "explanation": "Fortasse pluit = il pleut peut-être.",
+              "id": "q7",
               "options": [
                 "Fortasse pluit",
                 "Non pluit certe",
                 "Pluit sed",
                 "Amo pluit"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est incertaine grâce à fortasse ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Fortasse vs puto : différence ?",
+              "correctAnswers": [0],
               "explanation": "Puto affirme penser ; fortasse marque le maybe.",
+              "id": "q8",
               "options": [
                 "Fortasse = peut-être, puto = je pense",
                 "Identiques",
                 "Fortasse = non",
                 "Puto = peut-être seul"
               ],
-              "correctAnswers": [0]
+              "question": "Fortasse vs puto : différence ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour nuancer un « oui » hésitant en latin, on peut dire…",
+              "correctAnswers": [0],
               "explanation": "Fortasse oui / fortasse verum est.",
+              "id": "q9",
               "options": ["Fortasse", "Non seul", "Sed seul", "Timeo seul"],
-              "correctAnswers": [0]
+              "question": "Pour nuancer un « oui » hésitant en latin, on peut dire…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Fortasse convient quand tu…",
+              "correctAnswers": [0],
               "explanation": "N'es pas sûr de ta réponse.",
+              "id": "q10",
               "options": [
                 "N'es pas sûr",
                 "Es totalement certain",
                 "Nies tout avec non",
                 "Contrasts avec sed seul"
               ],
-              "correctAnswers": [0]
+              "question": "Fortasse convient quand tu…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots combinent négation et contraste dans ce chapitre ?",
+              "correctAnswers": [0, 1],
               "explanation": "Non nie ; sed oppose la deuxième partie à la première.",
+              "id": "q1",
               "options": ["non", "sed", "fortasse", "amo"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots combinent négation et contraste dans ce chapitre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Non amo, sed timeo » : deux nuances ?",
+              "correctAnswers": [0],
               "explanation": "Je n'aime pas, mais je crains (contraste).",
+              "id": "q2",
               "options": [
                 "Négation puis contraste",
                 "Double amour",
                 "Double peur seule",
                 "Peut-être seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Non amo, sed timeo » : deux nuances ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ordre logique : d'abord non pour…",
+              "correctAnswers": [0],
               "explanation": "Nier, puis sed pour ajouter l'autre face.",
+              "id": "q3",
               "options": [
                 "Nier puis contraster",
                 "Aimer puis craindre sans lien",
                 "Penser sans mots",
                 "Subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre logique : d'abord non pour…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Non puto, sed fortasse verum est » : sens global ?",
+              "correctAnswers": [0],
               "explanation": "Je ne pense pas, mais peut-être que c'est vrai.",
+              "id": "q4",
               "options": [
                 "Négation d'avis + doute possible",
                 "Certitude",
                 "Amour",
                 "Peur seule"
               ],
-              "correctAnswers": [0]
+              "question": "« Non puto, sed fortasse verum est » : sens global ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Non + sed en français ressemble à…",
+              "correctAnswers": [0],
               "explanation": "Pas… mais… / non… mais…",
+              "id": "q5",
               "options": [
                 "Non… mais…",
                 "Peut-être… et…",
                 "J'aime… donc…",
                 "Je crains… et…"
               ],
-              "correctAnswers": [0]
+              "question": "Non + sed en français ressemble à…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quelle phrase mélange non et un verbe de u1 ?",
+              "correctAnswers": [0],
               "explanation": "Non timeo = je ne crains pas.",
+              "id": "q6",
               "options": [
                 "Non timeo",
                 "Sed timeo",
                 "Fortasse timeo seul",
                 "Et timeo"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase mélange non et un verbe de u1 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Sed après une idée négative sert à…",
+              "correctAnswers": [0],
               "explanation": "Présenter l'autre aspect.",
+              "id": "q7",
               "options": [
                 "Présenter l'autre aspect",
                 "Répéter non",
                 "Effacer fortasse",
                 "Conjuguer"
               ],
-              "correctAnswers": [0]
+              "question": "Sed après une idée négative sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Non difficile, sed longum » : nuance ?",
+              "correctAnswers": [0],
               "explanation": "Ce n'est pas difficile, mais c'est long.",
+              "id": "q8",
               "options": [
                 "Correction de jugement",
                 "Peur",
                 "Amour",
                 "Question"
               ],
-              "correctAnswers": [0]
+              "question": "« Non difficile, sed longum » : nuance ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Non sans verbe peut parfois nier…",
+              "correctAnswers": [0],
               "explanation": "Un adjectif ou une courte réponse : non, difficile.",
+              "id": "q9",
               "options": [
                 "Un adjectif ou une réponse courte",
                 "Toujours sed",
                 "Toujours fortasse",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Non sans verbe peut parfois nier…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "u2 commence par non et sed pour…",
+              "correctAnswers": [0],
               "explanation": "Affiner ce qu'on dit après puto/amo/timeo.",
+              "id": "q10",
               "options": [
                 "Affiner les avis de u1",
                 "Apprendre le subjonctif",
                 "Decliner",
                 "Ignorer les sentiments"
               ],
-              "correctAnswers": [0]
+              "question": "u2 commence par non et sed pour…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots adoucissent ou modulent une affirmation ?",
+              "correctAnswers": [0, 1],
               "explanation": "Fortasse adoucit ; sed modère en opposant une nuance.",
+              "id": "q1",
               "options": ["fortasse", "sed", "non seul toujours", "curro"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots adoucissent ou modulent une affirmation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Puto bonum, fortasse optimum » : fortasse…",
+              "correctAnswers": [0],
               "explanation": "Passe de « bon » à « peut-être excellent » avec prudence.",
+              "id": "q2",
               "options": [
                 "Renforce avec prudence",
                 "Nie tout",
                 "Remplace sed",
                 "Exprime peur"
               ],
-              "correctAnswers": [0]
+              "question": "« Puto bonum, fortasse optimum » : fortasse…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Amo, sed fortasse non semper » : deux nuances ?",
+              "correctAnswers": [0],
               "explanation": "J'aime, mais peut-être pas toujours.",
+              "id": "q3",
               "options": [
                 "Contraste + doute",
                 "Certitude",
                 "Négation pure",
                 "Peur"
               ],
-              "correctAnswers": [0]
+              "question": "« Amo, sed fortasse non semper » : deux nuances ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Fortasse avec puto : effet ?",
+              "correctAnswers": [0],
               "explanation": "Je pense, peut-être… = avis moins catégorique.",
+              "id": "q4",
               "options": [
                 "Avis moins catégorique",
                 "Amour certain",
                 "Peur certaine",
                 "Non total"
               ],
-              "correctAnswers": [0]
+              "question": "Fortasse avec puto : effet ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Traduction : « Peut-être je viens » ?",
+              "correctAnswers": [0],
               "explanation": "Fortasse venio.",
+              "id": "q5",
               "options": [
                 "Fortasse venio",
                 "Non venio",
                 "Sed venio certe",
                 "Amo venio"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Peut-être je viens » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Fortasse se place souvent…",
+              "correctAnswers": [0],
               "explanation": "En tête ou avant l'idée doutée.",
+              "id": "q6",
               "options": [
                 "Avant l'idée incertaine",
                 "Seulement en fin de livre",
                 "Jamais avec verbe",
                 "Après subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "Fortasse se place souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Nuancer avec fortasse évite…",
+              "correctAnswers": [0],
               "explanation": "Une affirmation trop sûre.",
+              "id": "q7",
               "options": [
                 "Une certitude excessive",
                 "Toute phrase",
                 "Non et sed",
                 "Puto"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer avec fortasse évite…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Fortasse timeo» : sens ?",
+              "correctAnswers": [0],
               "explanation": "Peut-être je crains / j'ai peut-être peur.",
+              "id": "q8",
               "options": [
                 "Peut-être je crains",
                 "Je ne crains pas",
                 "J'aime",
                 "Mais je crains"
               ],
-              "correctAnswers": [0]
+              "question": "« Fortasse timeo» : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quel trio u2 pour nuancer ?",
+              "correctAnswers": [0],
               "explanation": "Non, sed, fortasse.",
+              "id": "q9",
               "options": [
                 "Non, sed, fortasse",
                 "Puto, amo, timeo seuls",
                 "Et, et, et",
                 "Subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "Quel trio u2 pour nuancer ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Fortasse est l'outil principal pour…",
+              "correctAnswers": [0],
               "explanation": "Le doute poli.",
+              "id": "q10",
               "options": [
                 "Le doute poli",
                 "La haine",
                 "La course",
                 "La négation seule"
               ],
-              "correctAnswers": [0]
+              "question": "Fortasse est l'outil principal pour…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Repère les traductions correctes des mots de nuance u2.",
+              "correctAnswers": [0, 1],
               "explanation": "Non = non, sed = mais.",
+              "id": "q1",
               "options": [
                 "non → non",
                 "sed → mais",
                 "fortasse → mais",
                 "non → et"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Repère les traductions correctes des mots de nuance u2.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "fortasse → …",
+              "correctAnswers": [0],
               "explanation": "Peut-être.",
+              "id": "q2",
               "options": ["Peut-être", "Mais", "Non", "J'aime"],
-              "correctAnswers": [0]
+              "question": "fortasse → …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase : « J'aime, mais c'est difficile » en latin ?",
+              "correctAnswers": [0],
               "explanation": "Amo, sed difficile est.",
+              "id": "q3",
               "options": [
                 "Amo, sed difficile est",
                 "Non amo difficile",
                 "Fortasse amo",
                 "Timeo sed"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « J'aime, mais c'est difficile » en latin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase : « Je ne pense pas » ?",
+              "correctAnswers": [0],
               "explanation": "Non puto.",
+              "id": "q4",
               "options": [
                 "Non puto",
                 "Puto non",
                 "Sed puto",
                 "Fortasse puto certe"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « Je ne pense pas » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase : « Peut-être demain » (cras) ?",
+              "correctAnswers": [0],
               "explanation": "Fortasse cras.",
+              "id": "q5",
               "options": [
                 "Fortasse cras",
                 "Non cras",
                 "Sed cras certe",
                 "Amo cras"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : « Peut-être demain » (cras) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Sed dans « Timeo, sed venio » ?",
+              "correctAnswers": [0],
               "explanation": "Je crains, mais je viens quand même.",
+              "id": "q6",
               "options": ["Contraste", "Négation", "Peut-être seul", "Amour"],
-              "correctAnswers": [0]
+              "question": "Sed dans « Timeo, sed venio » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Non dans « Non timeo lupum » ?",
+              "correctAnswers": [0],
               "explanation": "Je ne crains pas le loup.",
+              "id": "q7",
               "options": ["Négation", "Mais", "Peut-être", "Et"],
-              "correctAnswers": [0]
+              "question": "Non dans « Non timeo lupum » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas de u2 ?",
+              "correctAnswers": [0],
               "explanation": "Puto est surtout u1, même s'il revient dans les phrases.",
+              "id": "q8",
               "options": [
                 "Puto comme mot de nuance u2",
                 "Non",
                 "Sed",
                 "Fortasse"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas de u2 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Intruse : non, sed, fortasse, amo (verbe d'amour u1)",
+              "correctAnswers": [0],
               "explanation": "Amo n'est pas un outil de nuance comme les trois autres.",
+              "id": "q9",
               "options": ["Amo", "Non", "Sed", "Fortasse"],
-              "correctAnswers": [0]
+              "question": "Intruse : non, sed, fortasse, amo (verbe d'amour u1)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Nuancer en latin 5e repose sur…",
+              "correctAnswers": [0],
               "explanation": "Non, sed, fortasse avec puto/amo/timeo.",
+              "id": "q10",
               "options": [
                 "Non, sed, fortasse",
                 "Subjonctif",
                 "Ablatif seul",
                 "Génitif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer en latin 5e repose sur…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans une réponse de classe nuancée, quels mots latins peuvent apparaître ?",
+              "correctAnswers": [0, 1],
               "explanation": "Non pour refuser partiellement, fortasse pour douter.",
+              "id": "q1",
               "options": ["non", "fortasse", "sed", "subjunctivus"],
-              "correctAnswers": [0, 1]
+              "question": "Dans une réponse de classe nuancée, quels mots latins peuvent apparaître ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Réponse nuancée à « Aimes-tu le devoir ? » : « J'aime, ___ c'est long »",
+              "correctAnswers": [0],
               "explanation": "Sed = mais.",
+              "id": "q2",
               "options": ["sed", "non", "fortasse seul", "et"],
-              "correctAnswers": [0]
+              "question": "Réponse nuancée à « Aimes-tu le devoir ? » : « J'aime, ___ c'est long »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« ___ amo carnem » = je n'aime pas la viande",
+              "correctAnswers": [0],
               "explanation": "Non amo carnem.",
+              "id": "q3",
               "options": ["Non", "Sed", "Fortasse", "Et"],
-              "correctAnswers": [0]
+              "question": "« ___ amo carnem » = je n'aime pas la viande",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ___ verum est » = c'est peut-être vrai",
+              "correctAnswers": [0],
               "explanation": "Fortasse verum est.",
+              "id": "q4",
               "options": ["Fortasse", "Non", "Sed", "Timeo"],
-              "correctAnswers": [0]
+              "question": "« ___ verum est » = c'est peut-être vrai",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Enchaîner puto + sed sert à…",
+              "correctAnswers": [0],
               "explanation": "Donner un avis puis le corriger.",
+              "id": "q5",
               "options": [
                 "Avis puis correction",
                 "Peur seule",
                 "Amour seul",
                 "Nier puto"
               ],
-              "correctAnswers": [0]
+              "question": "Enchaîner puto + sed sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Non + amo + sed + timeo peut signifier…",
+              "correctAnswers": [0],
               "explanation": "Je n'aime pas, mais je crains (exemple de contraste).",
+              "id": "q6",
               "options": [
                 "Contraste entre sentiment et peur",
                 "Certitude",
                 "Subjonctif",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "Non + amo + sed + timeo peut signifier…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Fortasse après puto rend l'élève…",
+              "correctAnswers": [0],
               "explanation": "Moins catégorique.",
+              "id": "q7",
               "options": [
                 "Moins catégorique",
                 "En colère",
                 "Sans verbe",
                 "Toujours négatif"
               ],
-              "correctAnswers": [0]
+              "question": "Fortasse après puto rend l'élève…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le titre u2 « Nuancer » signifie…",
+              "correctAnswers": [0],
               "explanation": "Modifier la force d'une phrase.",
+              "id": "q8",
               "options": [
                 "Modifier la force d'une phrase",
                 "Tout nier",
                 "Tout affirmer fort",
                 "Oublier le latin"
               ],
-              "correctAnswers": [0]
+              "question": "Le titre u2 « Nuancer » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle phrase est la plus prudente ?",
+              "correctAnswers": [0],
               "explanation": "Fortasse rend l'affirmation prudente.",
+              "id": "q9",
               "options": [
                 "Fortasse recte respondi",
                 "Certe certe certe",
                 "Non non non",
                 "Sed sed sed"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase est la plus prudente ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mots u2 à retenir avec puto/amo/timeo :",
+              "correctAnswers": [0],
               "explanation": "Non, sed, fortasse.",
+              "id": "q10",
               "options": [
                 "Non, sed, fortasse",
                 "Et, et, et",
                 "Curro, video",
                 "Subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "Mots u2 à retenir avec puto/amo/timeo :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases latines mélangent un verbe u1 et un mot u2 ?",
+              "correctAnswers": [0, 1],
               "explanation": "Non amo et puto, sed difficile est combinent les deux unités.",
+              "id": "q1",
               "options": [
                 "Non amo",
                 "Puto, sed difficile est",
                 "Et video",
                 "Curro"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases latines mélangent un verbe u1 et un mot u2 ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Puto facile, sed longum » : traduction ?",
+              "correctAnswers": [0],
               "explanation": "Je pense que c'est facile, mais long.",
+              "id": "q2",
               "options": [
                 "Je pense facile, mais long",
                 "J'aime long",
                 "Je crains facile",
                 "Peut-être long seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Puto facile, sed longum » : traduction ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Amo magistrum, non timeo eum » : nuances ?",
+              "correctAnswers": [0],
               "explanation": "J'aime le prof, je ne le crains pas.",
+              "id": "q3",
               "options": [
                 "Amour et absence de peur",
                 "Peur seule",
                 "Doute seul",
                 "Mais seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Amo magistrum, non timeo eum » : nuances ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Fortasse amo, non certe » : sens ?",
+              "correctAnswers": [0],
               "explanation": "Peut-être j'aime, pas sûrement.",
+              "id": "q4",
               "options": [
                 "Amour incertain",
                 "Amour certain",
                 "Peur",
                 "Non = mais"
               ],
-              "correctAnswers": [0]
+              "question": "« Fortasse amo, non certe » : sens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Chapitre complet : verbes + nuance =",
+              "correctAnswers": [0],
               "explanation": "Puto, amo, timeo avec non, sed, fortasse.",
+              "id": "q5",
               "options": [
                 "Puto/amo/timeo + non/sed/fortasse",
                 "Subjonctif seul",
                 "Sans non",
                 "Sans verbes"
               ],
-              "correctAnswers": [0]
+              "question": "Chapitre complet : verbes + nuance =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Non timeo, sed timeo errare » : paradoxe nuancé ?",
+              "correctAnswers": [0],
               "explanation": "Je ne crains pas (X), mais je crains de me tromper.",
+              "id": "q6",
               "options": [
                 "Nuancer la peur",
                 "Double négation vide",
                 "Amour",
                 "Et"
               ],
-              "correctAnswers": [0]
+              "question": "« Non timeo, sed timeo errare » : paradoxe nuancé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Sed peut-il suivre puto ?",
+              "correctAnswers": [0],
               "explanation": "Oui : je pense… mais…",
+              "id": "q7",
               "options": [
                 "Oui",
                 "Non jamais",
                 "Seulement avec subjonctif",
                 "Seulement en 6e"
               ],
-              "correctAnswers": [0]
+              "question": "Sed peut-il suivre puto ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Non peut-il précéder timeo ?",
+              "correctAnswers": [0],
               "explanation": "Oui : non timeo.",
+              "id": "q8",
               "options": [
                 "Oui",
                 "Non jamais",
                 "Seulement sed",
                 "Seulement fortasse"
               ],
-              "correctAnswers": [0]
+              "question": "Non peut-il précéder timeo ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Fortasse peut-il accompagner amo ?",
+              "correctAnswers": [0],
               "explanation": "Oui : peut-être j'aime.",
+              "id": "q9",
               "options": [
                 "Oui",
                 "Non jamais",
                 "Remplace amo",
                 "Interdit en 5e"
               ],
-              "correctAnswers": [0]
+              "question": "Fortasse peut-il accompagner amo ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif du chapitre 07 en 5e :",
+              "correctAnswers": [0],
               "explanation": "Opinions, sentiments et nuance sans subjonctif.",
+              "id": "q10",
               "options": [
                 "Opinions, sentiments, nuance",
                 "Subjonctif",
                 "Guerre des Gaules intégrale",
                 "Déclinaisons seules"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif du chapitre 07 en 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis les bonnes équivalences français ↔ latin pour ce chapitre.",
+              "correctAnswers": [0, 1],
               "explanation": "Sed = mais et fortasse = peut-être.",
+              "id": "q1",
               "options": [
                 "sed → mais",
                 "fortasse → peut-être",
                 "non → et",
                 "puto → mais"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Choisis les bonnes équivalences français ↔ latin pour ce chapitre.",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "non → …",
+              "correctAnswers": [0],
               "explanation": "Non.",
+              "id": "q2",
               "options": ["Non", "Mais", "Peut-être", "Je pense"],
-              "correctAnswers": [0]
+              "question": "non → …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Situation : tu n'es pas d'accord. Mot latin utile ?",
+              "correctAnswers": [0],
               "explanation": "Non ou non puto.",
+              "id": "q3",
               "options": ["Non", "Fortasse seul", "Amo", "Et"],
-              "correctAnswers": [0]
+              "question": "Situation : tu n'es pas d'accord. Mot latin utile ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Situation : tu es d'accord en partie. Mot latin utile ?",
+              "correctAnswers": [0],
               "explanation": "Sed pour la réserve.",
+              "id": "q4",
               "options": ["Sed", "Non seul", "Timeo seul", "Curro"],
-              "correctAnswers": [0]
+              "question": "Situation : tu es d'accord en partie. Mot latin utile ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Situation : tu hésites. Mot latin utile ?",
+              "correctAnswers": [0],
               "explanation": "Fortasse.",
+              "id": "q5",
               "options": ["Fortasse", "Non certe", "Sed certe", "Amo certe"],
-              "correctAnswers": [0]
+              "question": "Situation : tu hésites. Mot latin utile ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Je pense, mais je ne suis pas sûr » pourrait utiliser…",
+              "correctAnswers": [0],
               "explanation": "Puto + sed ou fortasse.",
+              "id": "q6",
               "options": [
                 "Puto et fortasse ou sed",
                 "Subjonctif",
                 "Rien",
                 "Curro"
               ],
-              "correctAnswers": [0]
+              "question": "« Je pense, mais je ne suis pas sûr » pourrait utiliser…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel mot transforme « j'aime » en « je n'aime pas » ?",
+              "correctAnswers": [0],
               "explanation": "Non devant amo.",
+              "id": "q7",
               "options": ["Non", "Sed", "Fortasse", "Et"],
-              "correctAnswers": [0]
+              "question": "Quel mot transforme « j'aime » en « je n'aime pas » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot n'annule pas mais oppose deux idées ?",
+              "correctAnswers": [0],
               "explanation": "Sed.",
+              "id": "q8",
               "options": ["Sed", "Non", "Fortasse", "Amo"],
-              "correctAnswers": [0]
+              "question": "Quel mot n'annule pas mais oppose deux idées ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quel mot marque l'incertitude sans nier ?",
+              "correctAnswers": [0],
               "explanation": "Fortasse.",
+              "id": "q9",
               "options": ["Fortasse", "Non", "Sed", "Timeo seul"],
-              "correctAnswers": [0]
+              "question": "Quel mot marque l'incertitude sans nier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En débat en latin 5e, tu combines surtout…",
+              "correctAnswers": [0],
               "explanation": "Verbes d'avis/sentiment + non/sed/fortasse.",
+              "id": "q10",
               "options": [
                 "Puto/amo/timeo + non/sed/fortasse",
                 "Subjonctif",
                 "Grec",
                 "Sans mots"
               ],
-              "correctAnswers": [0]
+              "question": "En débat en latin 5e, tu combines surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Révision finale : quels mots du chapitre 07 sont indispensables ?",
+              "correctAnswers": [0, 1],
               "explanation": "Les six : puto, amo, timeo, non, sed, fortasse.",
+              "id": "q1",
               "options": ["puto", "non", "sed", "subjunctivus"],
-              "correctAnswers": [0, 1]
+              "question": "Révision finale : quels mots du chapitre 07 sont indispensables ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : amo = ?",
+              "correctAnswers": [0],
               "explanation": "J'aime.",
+              "id": "q2",
               "options": ["J'aime", "Non", "Mais", "Peut-être"],
-              "correctAnswers": [0]
+              "question": "Révision : amo = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : timeo = ?",
+              "correctAnswers": [0],
               "explanation": "Je crains.",
+              "id": "q3",
               "options": ["Je crains", "Mais", "Non", "Peut-être"],
-              "correctAnswers": [0]
+              "question": "Révision : timeo = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Révision : sed = ?",
+              "correctAnswers": [0],
               "explanation": "Mais.",
+              "id": "q4",
               "options": ["Mais", "Non", "Peut-être", "Je pense"],
-              "correctAnswers": [0]
+              "question": "Révision : sed = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Révision : fortasse = ?",
+              "correctAnswers": [0],
               "explanation": "Peut-être.",
+              "id": "q5",
               "options": ["Peut-être", "Mais", "Non", "J'aime"],
-              "correctAnswers": [0]
+              "question": "Révision : fortasse = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Révision : non = ?",
+              "correctAnswers": [0],
               "explanation": "Non.",
+              "id": "q6",
               "options": ["Non", "Mais", "Peut-être", "Je crains"],
-              "correctAnswers": [0]
+              "question": "Révision : non = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "u1 + u2 : titre du chapitre ?",
+              "correctAnswers": [0],
               "explanation": "Opinions et sentiments en latin.",
+              "id": "q7",
               "options": [
                 "Opinions et sentiments en latin",
                 "Guerre et paix",
                 "Subjonctif",
                 "Chiffres romains"
               ],
-              "correctAnswers": [0]
+              "question": "u1 + u2 : titre du chapitre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ce chapitre évite volontairement…",
+              "correctAnswers": [0],
               "explanation": "Pas de subjonctif en 5e ici.",
+              "id": "q8",
               "options": ["Le subjonctif", "Puto", "Amo", "Non"],
-              "correctAnswers": [0]
+              "question": "Ce chapitre évite volontairement…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase modèle : « Je pense, j'aime, je crains, mais peut-être non » utilise…",
+              "correctAnswers": [0],
               "explanation": "Tout le vocabulaire du chapitre.",
+              "id": "q9",
               "options": [
                 "Puto, amo, timeo, sed, fortasse, non",
                 "Subjonctif",
                 "Un seul mot",
                 "Aucun verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle : « Je pense, j'aime, je crains, mais peut-être non » utilise…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Après ce chapitre, tu peux surtout…",
+              "correctAnswers": [0],
               "explanation": "Donner ton avis et le nuancer en latin simple.",
+              "id": "q10",
               "options": [
                 "Donner ton avis et le nuancer",
                 "Traduire Virgile entier",
                 "Conjuguer au subjonctif",
                 "Sans puto"
               ],
-              "correctAnswers": [0]
+              "question": "Après ce chapitre, tu peux surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Nuancer"
     }
-  ]
+  ],
+  "year": "5e"
 }

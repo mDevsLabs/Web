@@ -78,20 +78,24 @@ export const PostShareModal: React.FC<PostShareModalProps> = ({
   const [isSending, setIsSending] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
-  // Recherche d'utilisateurs (debounce 300 ms, comme MessagesPage)
+  // Recherche d'utilisateurs (debounce 300 ms, garde d'annulation BUG-24)
   useEffect(() => {
     if (tab !== "message" || selectedUser) return;
+    let cancelled = false;
     const q = recipientQuery.trim();
     const timer = setTimeout(
       async () => {
         if (!q) {
-          setResults([]);
-          setIsSearching(false);
+          if (!cancelled) {
+            setResults([]);
+            setIsSearching(false);
+          }
           return;
         }
         setIsSearching(true);
         try {
           const res = await ApiService.searchUsers(q.replace(/^@/, ""));
+          if (cancelled) return;
           setResults(
             (res?.users || []).filter(
               (u) =>
@@ -100,14 +104,17 @@ export const PostShareModal: React.FC<PostShareModalProps> = ({
             )
           );
         } catch {
-          setResults([]);
+          if (!cancelled) setResults([]);
         } finally {
-          setIsSearching(false);
+          if (!cancelled) setIsSearching(false);
         }
       },
       q ? 300 : 0
     );
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [recipientQuery, tab, selectedUser, post.username]);
 
   const handleSendDM = async () => {

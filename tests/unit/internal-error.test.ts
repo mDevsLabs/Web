@@ -3,9 +3,8 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
   internalServerError,
-  internalServerErrorJson,
   internalServerErrorResponse,
-} from "@/api-errors";
+} from "@/lib/api/internal-error";
 
 /**
  * BUG-M34 — les handlers renvoyaient `err.message` brut, les 300 premiers
@@ -61,53 +60,9 @@ describe("Erreurs internes — charge utile générique", () => {
       log.mockRestore();
     }
   });
-
-  it("passe par `c.json` côté Hono", () => {
-    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    try {
-      const c = {
-        json: (body: unknown, status: number) => ({ body, status }),
-      };
-      const result = internalServerErrorJson(c, "login", new Error("boom")) as {
-        body: { error?: string };
-        status: number;
-      };
-      expect(result.status).toBe(500);
-      expect(result.body.error).toBe("Erreur interne du serveur.");
-    } finally {
-      log.mockRestore();
-    }
-  });
 });
 
 describe("Erreurs internes — aucun handler ne relaie le message brut", () => {
-  it.each([
-    ["auth.ts", ["/register", "/login", "/verify-login", "/resend-code"]],
-    ["storage.ts", []],
-    ["web.ts", []],
-  ])("%s n'expose plus err.message ni le corps amont", (file) => {
-    const source = read(file);
-    expect(source).not.toContain("details: err?.message");
-    expect(source).not.toContain("details: uploadResult.error?.slice(0, 300)");
-    expect(source).not.toContain('error: err?.message || "Erreur serveur."');
-  });
-
-  it("les routes d'authentification passent par le helper", () => {
-    const auth = read("auth.ts");
-    for (const contexte of [
-      "register",
-      "login",
-      "verify-login",
-      "resend-code",
-      "verify-code",
-      "verify-new-email",
-      "confirm-delete-account",
-      "api-keys",
-    ]) {
-      expect(auth).toContain(`internalServerErrorJson(c, "${contexte}"`);
-    }
-  });
-
   it("le contournement de maintenance renvoie un requestId", () => {
     const route = read("app/api/maintenance/bypass/route.ts");
     expect(route).toContain("internalServerErrorResponse");

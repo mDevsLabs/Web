@@ -1,2763 +1,2785 @@
 {
+  "flashcards": [
+    {
+      "answer": "Former un jugement autonome plutôt qu'un par cœur stérile / Former le jugement par l'expérience et la lecture choisie",
+      "hint": "Montaigne veut un esprit capable de juger par lui-même et formé par l'expérience variée, loin du par cœur stérile et de la discipline muette.",
+      "id": "terminale-hlp-01-fc-1",
+      "question": "Selon Montaigne, une éducation digne de ce nom doit viser principalement :"
+    },
+    {
+      "answer": "Respecte le rythme naturel de l'enfant / Commence par une éducation négative qui préserve la nature",
+      "hint": "Rousseau protège d'abord la nature de l'enfant avant d'introduire sociabilité et savoirs ; le corps et les sens comptent, contrairement à l'option qui prétend les négliger.",
+      "id": "terminale-hlp-01-fc-2",
+      "question": "Dans l'Émile, Rousseau défend une éducation qui :"
+    },
+    {
+      "answer": "L'école publique gratuite, laïque et obligatoire / La laïcisation de l'enseignement public",
+      "hint": "Les lois Ferry rendent l'école accessible à tous et affranchissent l'instruction du contrôle des congrégations.",
+      "id": "terminale-hlp-01-fc-3",
+      "question": "Les lois Ferry (1880-1882) instituent notamment :"
+    },
+    {
+      "answer": "De récits et d'exemples vécus / De valeurs transmises au quotidien",
+      "hint": "Parents et proches transmettent par les gestes, les histoires et les normes implicites.",
+      "id": "terminale-hlp-01-fc-4",
+      "question": "La transmission familiale peut prendre la forme :"
+    }
+  ],
   "id": "terminale-hlp-01",
-  "year": "terminale",
-  "subject": "hlp",
-  "title": "La recherche de soi",
   "order": 1,
+  "subject": "hlp",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre logos (argumentation rationnelle), ethos (crédibilité de l'orateur) et pathos (émotion suscitée).",
+      "Séparer art de convaincre et analyse littéraire dans une question d'interprétation."
+    ],
+    "formulaOrRule": "Rhétorique d'Aristote : Logos (Raison) + Ethos (Orateur) + Pathos (Auditoire)",
+    "keyPoints": [
+      "Les pouvoirs de la parole relient rhétorique antique, littérature engagée et philosophie du langage.",
+      "La représentation du monde interroge la découverte d'autrui, l'homme et l'animal et le progrès scientifique.",
+      "La recherche de soi explore l'éducation, la sensibilité et les métamorphoses du sujet."
+    ],
+    "mnemonic": "Ethos = confiance, Pathos = émotion, Logos = logique.",
+    "summary": "Humanités, littérature et philosophie : pouvoirs de la parole, représentation du monde et quête de sens.",
+    "title": "Pouvoirs de la parole & Humanités (HLP)"
+  },
+  "title": "La recherche de soi",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Éducation et transmission",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Montaigne et la formation du jugement",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "question": "Selon Montaigne, une éducation digne de ce nom doit viser principalement :",
+              "correctAnswers": [0, 2],
+              "explanation": "Montaigne veut un esprit capable de juger par lui-même et formé par l'expérience variée, loin du par cœur stérile et de la discipline muette.",
+              "id": "q1",
               "options": [
                 "Former un jugement autonome plutôt qu'un par cœur stérile",
                 "Préparer uniquement aux carrières lucratives",
                 "Former le jugement par l'expérience et la lecture choisie",
                 "Remplacer la famille par l'État"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Montaigne veut un esprit capable de juger par lui-même et formé par l'expérience variée, loin du par cœur stérile et de la discipline muette."
+              "question": "Selon Montaigne, une éducation digne de ce nom doit viser principalement :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "question": "Dans « De l'institution des enfants », Montaigne préconise surtout :",
+              "correctAnswers": [0],
+              "explanation": "Le voyage et la confrontation au divers élargissent le jugement, cœur du projet humaniste montaignien.",
+              "id": "q2",
               "options": [
                 "L'apprentissage par l'expérience et le voyage",
                 "L'isolement total du monde",
                 "L'abandon de toute lecture",
                 "La répétition mécanique des textes sacrés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le voyage et la confrontation au divers élargissent le jugement, cœur du projet humaniste montaignien."
+              "question": "Dans « De l'institution des enfants », Montaigne préconise surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "question": "La « maison d'école » chez Montaigne désigne :",
+              "correctAnswers": [0],
+              "explanation": "L'école doit éduquer la personne dans sa globalité, non réduire l'élève à un porteur de savoirs fragmentés.",
+              "id": "q3",
               "options": [
                 "Un lieu où l'on forge l'homme entier, corps et âme",
                 "Une prison pour adolescents",
                 "Un marché aux manuels scolaires",
                 "Un séminaire exclusivement théologique"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'école doit éduquer la personne dans sa globalité, non réduire l'élève à un porteur de savoirs fragmentés."
+              "question": "La « maison d'école » chez Montaigne désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "question": "Montaigne critique les pédagogies qui :",
+              "correctAnswers": [0],
+              "explanation": "Accumuler des citations sans les digérer produit des « têtes pleines » incapables de penser par elles-mêmes.",
+              "id": "q4",
               "options": [
                 "Gonflent la mémoire sans éclairer l'entendement",
                 "Encouragent la curiosité",
                 "Valorise la conversation",
                 "Admettent l'erreur comme étape"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accumuler des citations sans les digérer produit des « têtes pleines » incapables de penser par elles-mêmes."
+              "question": "Montaigne critique les pédagogies qui :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "question": "Pour Montaigne, connaître soi-même est :",
+              "correctAnswers": [0],
+              "explanation": "L'examen de soi fonde la mesure et la liberté intérieure que l'éducation doit cultiver.",
+              "id": "q5",
               "options": [
                 "Préalable à toute sagesse pratique",
                 "Un luxe réservé aux philosophes",
                 "Impossible sans maîtriser le latin",
                 "Secondaire face au succès social"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'examen de soi fonde la mesure et la liberté intérieure que l'éducation doit cultiver."
+              "question": "Pour Montaigne, connaître soi-même est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "question": "Le stoïcisme influence Montaigne lorsqu'il insiste sur :",
+              "correctAnswers": [0],
+              "explanation": "Il emprunte aux stoïciens l'idée de se régler sur ce qui dépend de nous, sans nier la sensibilité.",
+              "id": "q6",
               "options": [
                 "La modération face aux passions",
                 "Le rejet de toute émotion",
                 "La haine du corps",
                 "La fuite du monde public"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il emprunte aux stoïciens l'idée de se régler sur ce qui dépend de nous, sans nier la sensibilité."
+              "question": "Le stoïcisme influence Montaigne lorsqu'il insiste sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "question": "L'exemple des pères est central chez Montaigne car :",
+              "correctAnswers": [0],
+              "explanation": "La transmission est relationnelle : le comportement des éducateurs compte autant que les discours.",
+              "id": "q7",
               "options": [
                 "L'éducation passe aussi par l'imitation et la conversation",
                 "Seuls les pères peuvent enseigner",
                 "La mère est exclue de la transmission",
                 "La loi remplace l'exemple"
               ],
-              "correctAnswers": [0],
-              "explanation": "La transmission est relationnelle : le comportement des éducateurs compte autant que les discours."
+              "question": "L'exemple des pères est central chez Montaigne car :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "question": "Montaigne juge utile d'étudier les langues étrangères pour :",
+              "correctAnswers": [0],
+              "explanation": "Le plurilinguisme ouvre à l'altérité culturelle, ressource pour la recherche de soi.",
+              "id": "q8",
               "options": [
                 "Sortir de sa langue et découvrir d'autres façons de penser",
                 "Impressionner la cour",
                 "Éviter toute réflexion philosophique",
                 "Remplacer l'étude des sciences"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le plurilinguisme ouvre à l'altérité culturelle, ressource pour la recherche de soi."
+              "question": "Montaigne juge utile d'étudier les langues étrangères pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "question": "La « gloire » comme fin de l'éducation est pour Montaigne :",
+              "correctAnswers": [0],
+              "explanation": "Poursuivre la renommée détourne de la vie intérieure et de la sagesse.",
+              "id": "q9",
               "options": [
                 "Une vanité dangereuse",
                 "Le seul moteur légitime",
                 "Un devoir républicain absolu",
                 "Indifférente"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poursuivre la renommée détourne de la vie intérieure et de la sagesse."
+              "question": "La « gloire » comme fin de l'éducation est pour Montaigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "question": "Les Essais montrent que l'éducation est :",
+              "correctAnswers": [0],
+              "explanation": "S'éduquer, c'est se transformer sans cesse — le projet des Essais en est la preuve.",
+              "id": "q10",
               "options": [
                 "Un travail sur soi qui dure toute la vie",
                 "Close à seize ans",
                 "Réservée aux nobles",
                 "Un simple transfert d'informations"
               ],
-              "correctAnswers": [0],
-              "explanation": "S'éduquer, c'est se transformer sans cesse — le projet des Essais en est la preuve."
+              "question": "Les Essais montrent que l'éducation est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Montaigne et la formation du jugement"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Rousseau et l'Émile",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "question": "Dans l'Émile, Rousseau défend une éducation qui :",
+              "correctAnswers": [0, 2],
+              "explanation": "Rousseau protège d'abord la nature de l'enfant avant d'introduire sociabilité et savoirs ; le corps et les sens comptent, contrairement à l'option qui prétend les négliger.",
+              "id": "q1",
               "options": [
                 "Respecte le rythme naturel de l'enfant",
                 "Impose dès le berceau la vie en société artificielle",
                 "Commence par une éducation négative qui préserve la nature",
                 "Néglige totalement le corps"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Rousseau protège d'abord la nature de l'enfant avant d'introduire sociabilité et savoirs ; le corps et les sens comptent, contrairement à l'option qui prétend les négliger."
+              "question": "Dans l'Émile, Rousseau défend une éducation qui :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "question": "L'éducation négative signifie :",
+              "correctAnswers": [0],
+              "explanation": "Il s'agit d'écarter ce qui déforme la nature avant d'introduire le savoir utile.",
+              "id": "q2",
               "options": [
                 "Préserver l'enfant des préjugés avant de lui apprendre positivement",
                 "Ne jamais rien enseigner",
                 "Punir systématiquement",
                 "Abandonner l'enfant à la nature sans guide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il s'agit d'écarter ce qui déforme la nature avant d'introduire le savoir utile."
+              "question": "L'éducation négative signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "question": "Le précepteur d'Émile doit être :",
+              "correctAnswers": [0],
+              "explanation": "La relation personnalisée garantit un suivi adapté, contrairement à l'école de masse critiquée.",
+              "id": "q3",
               "options": [
                 "Un tuteur unique, discret et attentif",
                 "Une institution scolaire massive",
                 "Un prêtre rigoriste",
                 "Un marchand d'expériences"
               ],
-              "correctAnswers": [0],
-              "explanation": "La relation personnalisée garantit un suivi adapté, contrairement à l'école de masse critiquée."
+              "question": "Le précepteur d'Émile doit être :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "question": "L'apprentissage de la botanique chez Émile sert à :",
+              "correctAnswers": [0],
+              "explanation": "Les sciences naturelles ancrent la connaissance dans l'expérience sensible.",
+              "id": "q4",
               "options": [
                 "Observer concrètement avant d'abstraire",
                 "Remplacer toute morale",
                 "Fuir la société définitivement",
                 "Imposer une carrière scientifique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les sciences naturelles ancrent la connaissance dans l'expérience sensible."
+              "question": "L'apprentissage de la botanique chez Émile sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "question": "Sophie, dans le livre V, illustre :",
+              "correctAnswers": [0],
+              "explanation": "Rousseau assigne à Sophie un rôle domestique : point critique majeur pour les lectures contemporaines.",
+              "id": "q5",
               "options": [
                 "Une éducation genrée conforme aux mœurs de l'époque",
                 "L'égalité parfaite des programmes",
                 "L'absence de toute transmission morale",
                 "Le rejet du mariage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rousseau assigne à Sophie un rôle domestique : point critique majeur pour les lectures contemporaines."
+              "question": "Sophie, dans le livre V, illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "question": "Le contrat social intervient dans l'éducation d'Émile lorsque :",
+              "correctAnswers": [0],
+              "explanation": "La citoyenneté complète l'homme naturel sans annuler la liberté intérieure.",
+              "id": "q6",
               "options": [
                 "L'adolescent doit apprendre à vivre avec les autres",
                 "L'enfant est nourri",
                 "Émile apprend à lire seul",
                 "Il découvre la botanique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citoyenneté complète l'homme naturel sans annuler la liberté intérieure."
+              "question": "Le contrat social intervient dans l'éducation d'Émile lorsque :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "question": "Rousseau critique les livres précoces parce qu'ils :",
+              "correctAnswers": [0],
+              "explanation": "Lire avant d'avoir senti et agi risque de fabriquer des êtres creux.",
+              "id": "q7",
               "options": [
                 "Substituent l'expérience vécue par des opinions d'autrui",
                 "Sont trop coûteux",
                 "Manquent de illustrations",
                 "Sont en latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lire avant d'avoir senti et agi risque de fabriquer des êtres creux."
+              "question": "Rousseau critique les livres précoces parce qu'ils :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "question": "La pitié naturelle chez l'enfant doit être :",
+              "correctAnswers": [0],
+              "explanation": "La sensibilité morale est une ressource éducative essentielle.",
+              "id": "q8",
               "options": [
                 "Cultivée avant que l'amour-propre ne la corrompe",
                 "Éradiquée",
                 "Remplacée par la compétition",
                 "Ignorée"
               ],
-              "correctAnswers": [0],
-              "explanation": "La sensibilité morale est une ressource éducative essentielle."
+              "question": "La pitié naturelle chez l'enfant doit être :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "question": "L'Émile est un ouvrage :",
+              "correctAnswers": [0],
+              "explanation": "Rousseau expose un idéal éducatif par le récit, conscient de sa difficulté réelle.",
+              "id": "q9",
               "options": [
                 "Théorique et fictionnel, non un manuel pratique",
                 "Un journal intime authentique",
                 "Un code pénal",
                 "Un traité de médecine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rousseau expose un idéal éducatif par le récit, conscient de sa difficulté réelle."
+              "question": "L'Émile est un ouvrage :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "question": "Pour Rousseau, la société corrompt souvent parce qu'elle :",
+              "correctAnswers": [0],
+              "explanation": "L'inégalité morale naît du regard d'autrui et de la vanité.",
+              "id": "q10",
               "options": [
                 "Favorise la comparaison et l'amour-propre",
                 "Enseigne trop lentement",
                 "Manque de livres",
                 "Respecte trop la nature"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'inégalité morale naît du regard d'autrui et de la vanité."
+              "question": "Pour Rousseau, la société corrompt souvent parce qu'elle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Rousseau et l'Émile"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "École républicaine et citoyenneté",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "question": "Les lois Ferry (1880-1882) instituent notamment :",
+              "correctAnswers": [0, 1],
+              "explanation": "Les lois Ferry rendent l'école accessible à tous et affranchissent l'instruction du contrôle des congrégations.",
+              "id": "q1",
               "options": [
                 "L'école publique gratuite, laïque et obligatoire",
                 "La laïcisation de l'enseignement public",
                 "La fin de l'instruction primaire",
                 "L'interdiction d'apprendre à lire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les lois Ferry rendent l'école accessible à tous et affranchissent l'instruction du contrôle des congrégations."
+              "question": "Les lois Ferry (1880-1882) instituent notamment :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "question": "Pour les républicains du XIXe siècle, l'école doit :",
+              "correctAnswers": [0],
+              "explanation": "Instruction et morale civique unissent nation et individu.",
+              "id": "q2",
               "options": [
                 "Former des citoyens éclairés",
                 "Former uniquement des ouvriers",
                 "Interdire la langue française",
                 "Supprimer les manuels"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instruction et morale civique unissent nation et individu."
+              "question": "Pour les républicains du XIXe siècle, l'école doit :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "question": "La laïcité à l'école signifie :",
+              "correctAnswers": [0],
+              "explanation": "L'État n'impose pas de dogme dans l'espace scolaire.",
+              "id": "q3",
               "options": [
                 "Neutralité religieuse de l'institution",
                 "Interdiction d'enseigner les sciences",
                 "Obligation d'un culte unique",
                 "Absence de toute morale"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'État n'impose pas de dogme dans l'espace scolaire."
+              "question": "La laïcité à l'école signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "question": "Le maître d'école de la IIIe République incarnait :",
+              "correctAnswers": [0],
+              "explanation": "Il diffuse savoirs, langue nationale et valeurs républicaines.",
+              "id": "q4",
               "options": [
                 "Une figure de transmission civique locale",
                 "Un agent secret uniquement",
                 "L'absence d'autorité",
                 "Le rejet du livre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il diffuse savoirs, langue nationale et valeurs républicaines."
+              "question": "Le maître d'école de la IIIe République incarnait :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "question": "L'instruction obligatoire vise aussi à :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu social et démocratique majeur.",
+              "id": "q5",
               "options": [
                 "Réduire l'analphabétisme",
                 "Interdire le travail des adultes",
                 "Supprimer la famille",
                 "Éliminer la culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu social et démocratique majeur."
+              "question": "L'instruction obligatoire vise aussi à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "question": "Un manuel scolaire du XIXe siècle transmet :",
+              "correctAnswers": [0],
+              "explanation": "Support matériel de la transmission collective.",
+              "id": "q6",
               "options": [
                 "Un récit national partagé",
                 "Uniquement des recettes",
                 "Aucun contenu",
                 "Seulement des cartes sans texte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Support matériel de la transmission collective."
+              "question": "Un manuel scolaire du XIXe siècle transmet :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "question": "Condorcet lie instruction publique et :",
+              "correctAnswers": [0],
+              "explanation": "Projet encyclopédique d'émancipation par le savoir.",
+              "id": "q7",
               "options": [
                 "Progrès des Lumières et égalité",
                 "Retour à l'Ancien Régime",
                 "Guerre permanente",
                 "Silence des élèves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Projet encyclopédique d'émancipation par le savoir."
+              "question": "Condorcet lie instruction publique et :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "question": "L'école comme « creuset » national suggère :",
+              "correctAnswers": [0],
+              "explanation": "Métaphore de l'unité républicaine par l'éducation.",
+              "id": "q8",
               "options": [
                 "Intégration d'enfants d'horizons divers",
                 "Ségrégation systématique",
                 "Fermeture aux filles",
                 "Interdiction du français"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métaphore de l'unité républicaine par l'éducation."
+              "question": "L'école comme « creuset » national suggère :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "question": "Le débat sur le « bouclier » ou la neutralité concerne :",
+              "correctAnswers": [0],
+              "explanation": "Tension entre autorité scolaire et convictions privées.",
+              "id": "q9",
               "options": [
                 "Rôle protecteur de l'école face aux familles",
                 "Couleur des uniformes seule",
                 "Taille des salles",
                 "Absence de programme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tension entre autorité scolaire et convictions privées."
+              "question": "Le débat sur le « bouclier » ou la neutralité concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "question": "Former le citoyen, c'est aussi lui apprendre à :",
+              "correctAnswers": [0],
+              "explanation": "Citoyenneté = autonomie de jugement dans le cadre républicain.",
+              "id": "q10",
               "options": [
                 "Discuter et comprendre les institutions",
                 "Obéir sans réfléchir",
                 "Ignorer l'histoire",
                 "Rejeter la laïcité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Citoyenneté = autonomie de jugement dans le cadre républicain."
+              "question": "Former le citoyen, c'est aussi lui apprendre à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "École républicaine et citoyenneté"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Famille et transmission",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "question": "La transmission familiale peut prendre la forme :",
+              "correctAnswers": [0, 1],
+              "explanation": "Parents et proches transmettent par les gestes, les histoires et les normes implicites.",
+              "id": "q1",
               "options": [
                 "De récits et d'exemples vécus",
                 "De valeurs transmises au quotidien",
                 "D'un examen national unique",
                 "D'une absence totale de parole"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Parents et proches transmettent par les gestes, les histoires et les normes implicites."
+              "question": "La transmission familiale peut prendre la forme :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "question": "Le conflit des générations éducatif oppose souvent :",
+              "correctAnswers": [0],
+              "explanation": "Chaque génération reçoit et transforme un héritage.",
+              "id": "q2",
               "options": [
                 "Repères familiaux et culture jeunesse",
                 "Deux langues identiques",
                 "Aucune différence",
                 "Uniquement des sports"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque génération reçoit et transforme un héritage."
+              "question": "Le conflit des générations éducatif oppose souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "question": "L'autorité parentale moderne tend à :",
+              "correctAnswers": [0],
+              "explanation": "Évolution des modèles éducatifs dans les sociétés contemporaines.",
+              "id": "q3",
               "options": [
                 "Combiner affection et règles négociées",
                 "Supprimer toute règle",
                 "Interdire la parole à l'enfant",
                 "Remplacer l'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évolution des modèles éducatifs dans les sociétés contemporaines."
+              "question": "L'autorité parentale moderne tend à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "question": "Un héritage culturel familial peut inclure :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine immatériel transmis dans l'intimité.",
+              "id": "q4",
               "options": [
                 "Langue, cuisine, rites",
                 "Uniquement des biens matériels",
                 "Rien de transmissible",
                 "Seulement des dettes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine immatériel transmis dans l'intimité."
+              "question": "Un héritage culturel familial peut inclure :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "question": "La « dette éducative » désigne parfois :",
+              "correctAnswers": [0],
+              "explanation": "Métaphore du fil des générations et de la reconnaissance.",
+              "id": "q5",
               "options": [
                 "Ce que l'on reçoit et peut transmettre à son tour",
                 "Un prêt bancaire obligatoire",
                 "Une punition scolaire",
                 "Un devoir militaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métaphore du fil des générations et de la reconnaissance."
+              "question": "La « dette éducative » désigne parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "question": "Éducation et reproduction sociale (Bourdieu) :",
+              "correctAnswers": [0],
+              "explanation": "Inégalités de transmission entre milieux sociaux.",
+              "id": "q6",
               "options": [
                 "Les familles transmettent aussi des capitaux culturels",
                 "Tous les enfants reçoivent strictement les mêmes ressources",
                 "L'école n'a aucun effet",
                 "La culture n'existe pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inégalités de transmission entre milieux sociaux."
+              "question": "Éducation et reproduction sociale (Bourdieu) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "question": "Le conte du soir illustre :",
+              "correctAnswers": [0],
+              "explanation": "Parole intime qui façonne l'imaginaire de l'enfant.",
+              "id": "q7",
               "options": [
                 "Transmission orale affective",
                 "Un code pénal",
                 "Un manuel scientifique",
                 "Un silence imposé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole intime qui façonne l'imaginaire de l'enfant."
+              "question": "Le conte du soir illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "question": "Scolarisation précoce questionne :",
+              "correctAnswers": [0],
+              "explanation": "Débat sur l'âge et les lieux de l'éducation.",
+              "id": "q8",
               "options": [
                 "Partage des rôles entre famille et institution",
                 "Suppression des parents",
                 "Fin de l'enfance à la naissance",
                 "Interdiction de jouer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat sur l'âge et les lieux de l'éducation."
+              "question": "Scolarisation précoce questionne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "question": "Transmission et identité :",
+              "correctAnswers": [0],
+              "explanation": "Lien entre héritage et recherche de soi.",
+              "id": "q9",
               "options": [
                 "Ce qu'on reçoit contribue à se construire",
                 "L'identité est figée à la naissance",
                 "Rien ne se transmet",
                 "Seul le génome compte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien entre héritage et recherche de soi."
+              "question": "Transmission et identité :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "question": "Rebelle adolescent peut signifier :",
+              "correctAnswers": [0],
+              "explanation": "Distanciation créative face aux modèles familiaux.",
+              "id": "q10",
               "options": [
                 "Qu'il repense la transmission reçue",
                 "Qu'il n'a aucune émotion",
                 "Qu'il rejette toute parole",
                 "Qu'il est hors culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distanciation créative face aux modèles familiaux."
+              "question": "Rebelle adolescent peut signifier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Famille et transmission"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Culture, patrimoine et mémoire",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "question": "Transmettre une culture, c'est aussi :",
+              "correctAnswers": [0, 1],
+              "explanation": "Patrimoine matériel et immatériel vivent par la reprise critique.",
+              "id": "q1",
               "options": [
                 "Préserver des œuvres et des pratiques",
                 "Interpréter le passé pour le présent",
                 "Effacer toute mémoire",
                 "Interdire la lecture"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Patrimoine matériel et immatériel vivent par la reprise critique."
+              "question": "Transmettre une culture, c'est aussi :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "question": "UNESCO et patrimoine mondial visent à :",
+              "correctAnswers": [0],
+              "explanation": "Reconnaissance internationale de lieux et traditions.",
+              "id": "q2",
               "options": [
                 "Protéger biens culturels partagés",
                 "Supprimer les musées",
                 "Interdire les langues",
                 "Nier l'histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reconnaissance internationale de lieux et traditions."
+              "question": "UNESCO et patrimoine mondial visent à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "question": "Un musée scolaire ou visite de monument sert à :",
+              "correctAnswers": [0],
+              "explanation": "Rencontre sensible avec l'héritage collectif.",
+              "id": "q3",
               "options": [
                 "Incarner la transmission hors classe",
                 "Remplacer toute réflexion",
                 "Interdire le dialogue",
                 "Éliminer les œuvres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rencontre sensible avec l'héritage collectif."
+              "question": "Un musée scolaire ou visite de monument sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "question": "Mémoire collective (Halbwachs) :",
+              "correctAnswers": [0],
+              "explanation": "On se souvient avec et pour les autres.",
+              "id": "q4",
               "options": [
                 "Se construit dans les groupes sociaux",
                 "Est identique pour chaque individu seul",
                 "N'existe pas",
                 "Est purement génétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "On se souvient avec et pour les autres."
+              "question": "Mémoire collective (Halbwachs) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "question": "Patrimoine immatériel (UNESCO) inclut :",
+              "correctAnswers": [0],
+              "explanation": "Traditions transmises par la pratique.",
+              "id": "q5",
               "options": [
                 "Savoir-faire, fêtes, oralité",
                 "Uniquement châteaux",
                 "Seulement monnaies",
                 "Rien de vivant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traditions transmises par la pratique."
+              "question": "Patrimoine immatériel (UNESCO) inclut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "question": "Controverse sur restitution d'œuvres :",
+              "correctAnswers": [0],
+              "explanation": "Débat sur justice et mémoire des collections.",
+              "id": "q6",
               "options": [
                 "Interroge qui transmet et à qui",
                 "Est sans enjeu éthique",
                 "Concerne seulement la météo",
                 "Ignore l'histoire coloniale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat sur justice et mémoire des collections."
+              "question": "Controverse sur restitution d'œuvres :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "question": "Langue régionale à l'école pose question de :",
+              "correctAnswers": [0],
+              "explanation": "Tension entre diversité et curriculum commun.",
+              "id": "q7",
               "options": [
                 "Transmission identitaire et unité nationale",
                 "Suppression du français",
                 "Fin de la géographie",
                 "Interdiction de parler"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tension entre diversité et curriculum commun."
+              "question": "Langue régionale à l'école pose question de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "question": "Canon littéraire scolaire :",
+              "correctAnswers": [0],
+              "explanation": "Outil de socialisation culturelle, toujours discuté.",
+              "id": "q8",
               "options": [
                 "Sélection d'œuvres de référence transmises",
                 "Liste figée sans débat",
                 "Absence de textes",
                 "Uniquement auteurs vivants"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil de socialisation culturelle, toujours discuté."
+              "question": "Canon littéraire scolaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "question": "Oublier volontairement (mémoire) :",
+              "correctAnswers": [0],
+              "explanation": "Mémoire inclut silences et occultations.",
+              "id": "q9",
               "options": [
                 "Peut être choix collectif de ne pas transmettre",
                 "Est impossible",
                 "Est toujours virtuel",
                 "N'a aucun sens politique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoire inclut silences et occultations."
+              "question": "Oublier volontairement (mémoire) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "question": "Éducation artistique transmet :",
+              "correctAnswers": [0],
+              "explanation": "Lien entre culture, émotion et formation du goût.",
+              "id": "q10",
               "options": [
                 "Sensibilité et regard sur les formes",
                 "Seulement des techniques sans sens",
                 "Rien de personnel",
                 "Uniquement des chiffres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien entre culture, émotion et formation du goût."
+              "question": "Éducation artistique transmet :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Culture, patrimoine et mémoire"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Sénèque et la formation de l'âme",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "question": "Dans les Lettres à Lucilius, Sénèque insiste sur :",
+              "correctAnswers": [0, 1],
+              "explanation": "Sénèque pratique une pédagogie de l'âme par le dialogue épistolaire ; il modère les passions sans les nier totalement.",
+              "id": "q1",
               "options": [
                 "La philosophie comme exercice quotidien",
                 "La formation morale de soi par la lecture et l'écriture",
                 "Le rejet de toute émotion humaine",
                 "L'abandon de toute amitié"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Sénèque pratique une pédagogie de l'âme par le dialogue épistolaire ; il modère les passions sans les nier totalement."
+              "question": "Dans les Lettres à Lucilius, Sénèque insiste sur :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "question": "L'otium chez Sénèque, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Loisir philosophique au service de la vie.",
+              "id": "q2",
               "options": [
                 "Un temps consacré à réfléchir et s'améliorer",
                 "Une paresse coupable",
                 "Un exil forcé sans livres",
                 "Un combat gladiatorial"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loisir philosophique au service de la vie."
+              "question": "L'otium chez Sénèque, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "question": "Se choisir un modèle (exemple) sert à :",
+              "correctAnswers": [0],
+              "explanation": "Transmission vertueuse par l'exemplarité critique.",
+              "id": "q3",
               "options": [
                 "Guider sa conduite sans copier bêtement",
                 "Imiter sans réfléchir",
                 "Renoncer à la liberté",
                 "Supprimer la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transmission vertueuse par l'exemplarité critique."
+              "question": "Se choisir un modèle (exemple) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "question": "La mort, dans Sénèque, est un thème :",
+              "correctAnswers": [0],
+              "explanation": "Memento mori structure la recherche de sagesse.",
+              "id": "q4",
               "options": [
                 "Qui invite à vivre lucidement",
                 "Interdit à l'éducation",
                 "Sans rapport à l'âme",
                 "Purement comique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Memento mori structure la recherche de sagesse."
+              "question": "La mort, dans Sénèque, est un thème :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "question": "La colère est pour Sénèque :",
+              "correctAnswers": [0],
+              "explanation": "Traité De ira : pédagogie du self-control.",
+              "id": "q5",
               "options": [
                 "Une passion dangereuse à surveiller",
                 "Une vertu cardinale",
                 "Un devoir politique",
                 "Une illusion sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traité De ira : pédagogie du self-control."
+              "question": "La colère est pour Sénèque :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "question": "Écrire à un ami, pour Sénèque, :",
+              "correctAnswers": [0],
+              "explanation": "La lettre est lieu de transmission philosophique.",
+              "id": "q6",
               "options": [
                 "Continue l'enseignement mutuel",
                 "Remplace la pensée",
                 "Est interdit au stoïcien",
                 "N'a aucun lien avec l'éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La lettre est lieu de transmission philosophique."
+              "question": "Écrire à un ami, pour Sénèque, :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "question": "Fortuna (le hasard) enseigne à :",
+              "correctAnswers": [0],
+              "explanation": "Stoïcisme pratique face à l'adversité.",
+              "id": "q7",
               "options": [
                 "Distinguer ce qui dépend de nous",
                 "Tout attribuer au destin sans agir",
                 "Rejeter la raison",
                 "Croire que rien n'est transmissible"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stoïcisme pratique face à l'adversité."
+              "question": "Fortuna (le hasard) enseigne à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "question": "Sénèque critique la foule parce qu'elle :",
+              "correctAnswers": [0],
+              "explanation": "Attention à ce qui entre par les mœurs publics.",
+              "id": "q8",
               "options": [
                 "Diffuse des valeurs viles",
                 "Enseigne toujours la sagesse",
                 "Est le seul maître valable",
                 "Lit trop de philosophie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Attention à ce qui entre par les mœurs publics."
+              "question": "Sénèque critique la foule parce qu'elle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "question": "La lecture sélective recommandée vise à :",
+              "correctAnswers": [0],
+              "explanation": "Discernement dans la transmission textuelle.",
+              "id": "q9",
               "options": [
                 "Nourrir l'âme sans la disperser",
                 "Lire tout sans tri",
                 "Interdire les auteurs antiques",
                 "Supprimer l'écriture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discernement dans la transmission textuelle."
+              "question": "La lecture sélective recommandée vise à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "question": "Philosophie et vie chez Sénèque :",
+              "correctAnswers": [0],
+              "explanation": "Pas de savoir décoratif : se transformer.",
+              "id": "q10",
               "options": [
                 "Doivent coïncider dans les actes",
                 "Restent séparées",
                 "Sont réservées aux sénateurs",
                 "N'intéressent pas l'éducation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de savoir décoratif : se transformer."
+              "question": "Philosophie et vie chez Sénèque :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sénèque et la formation de l'âme"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Critiques de l'école contemporaine",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "question": "Les critiques actuelles de l'école portent parfois sur :",
+              "correctAnswers": [0, 1],
+              "explanation": "Débats sur justice, bien-être et efficacité ; les options absurdes ne décrivent pas le système réel.",
+              "id": "q1",
               "options": [
                 "La sur-sélection et le stress des examens",
                 "Les inégalités scolaires persistantes",
                 "L'absence totale de tout programme",
                 "L'interdiction d'apprendre à lire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Débats sur justice, bien-être et efficacité ; les options absurdes ne décrivent pas le système réel."
+              "question": "Les critiques actuelles de l'école portent parfois sur :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "question": "Le concept de « decrochage » désigne :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu de réinclusion et de transmission adaptée.",
+              "id": "q2",
               "options": [
                 "Un arrêt ou une rupture du parcours scolaire",
                 "Une réussite maximale",
                 "Un sport scolaire",
                 "Un examen obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu de réinclusion et de transmission adaptée."
+              "question": "Le concept de « decrochage » désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "question": "École inclusive :",
+              "correctAnswers": [0],
+              "explanation": "Élargir qui bénéficie de la transmission commune.",
+              "id": "q3",
               "options": [
                 "Accueille élèves en situation de handicap",
                 "Exclut toute adaptation",
                 "Supprime les enseignants",
                 "Interdit le soutien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Élargir qui bénéficie de la transmission commune."
+              "question": "École inclusive :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "question": "Le numérique à l'école interroge :",
+              "correctAnswers": [0],
+              "explanation": "Outils nouveaux, mêmes questions de formation du soi.",
+              "id": "q4",
               "options": [
                 "Modes de transmission et attention",
                 "Uniquement la couleur des murs",
                 "La fin de toute langue",
                 "L'absence de savoirs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outils nouveaux, mêmes questions de formation du soi."
+              "question": "Le numérique à l'école interroge :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "question": "Orientation et « parcours » :",
+              "correctAnswers": [0],
+              "explanation": "Accompagner la construction du projet personnel.",
+              "id": "q5",
               "options": [
                 "Structurent les choix éducatifs",
                 "Sont sans effet sur les élèves",
                 "Remplacent toute réflexion",
                 "Interdisent le lycée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accompagner la construction du projet personnel."
+              "question": "Orientation et « parcours » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "question": "Violences scolaires questionnent :",
+              "correctAnswers": [0],
+              "explanation": "L'école comme espace de vie et de socialisation.",
+              "id": "q6",
               "options": [
                 "Climat de transmission et respect",
                 "Uniquement les uniformes",
                 "La météo",
                 "Les manuels du XIXe siècle seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'école comme espace de vie et de socialisation."
+              "question": "Violences scolaires questionnent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "question": "Pédagogie de projet :",
+              "correctAnswers": [0],
+              "explanation": "Apprendre en faisant, lien avec la recherche de soi.",
+              "id": "q7",
               "options": [
                 "Met l'élève acteur de sa recherche",
                 "Interdit toute autonomie",
                 "Supprime les savoirs",
                 "Est interdite en France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprendre en faisant, lien avec la recherche de soi."
+              "question": "Pédagogie de projet :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "question": "ZEP et politiques de quartier visent à :",
+              "correctAnswers": [0],
+              "explanation": "Dispositifs de justice éducative.",
+              "id": "q8",
               "options": [
                 "Compenser inégalités de transmission",
                 "Augmenter les écarts",
                 "Fermer les établissements",
                 "Interdire l'école publique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dispositifs de justice éducative."
+              "question": "ZEP et politiques de quartier visent à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "question": "Formation des maîtres concerne :",
+              "correctAnswers": [0],
+              "explanation": "Professionnalisation du geste éducatif.",
+              "id": "q9",
               "options": [
                 "Qualité de ceux qui transmettent",
                 "Uniquement les vacances",
                 "L'absence de réflexion pédagogique",
                 "Le rejet du contenu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Professionnalisation du geste éducatif."
+              "question": "Formation des maîtres concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "question": "Critiquer l'école, en HLP, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Pensée critique au service d'un idéal éducatif.",
+              "id": "q10",
               "options": [
                 "Réfléchir à ce qu'elle doit transmettre",
                 "Nier toute instruction",
                 "Ignorer l'histoire",
                 "Refuser le débat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pensée critique au service d'un idéal éducatif."
+              "question": "Critiquer l'école, en HLP, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Critiques de l'école contemporaine"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Loisirs, travail et éducation",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "question": "Le loisir éducatif peut :",
+              "correctAnswers": [0, 1],
+              "explanation": "Scouts, clubs, sport associatif complètent l'école ; ils ne suppriment pas le cadre.",
+              "id": "q1",
               "options": [
                 "Développer créativité et coopération",
                 "Offrir expériences hors temps scolaire",
                 "Supprimer toute règle sociale",
                 "Interdire la transmission"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Scouts, clubs, sport associatif complètent l'école ; ils ne suppriment pas le cadre."
+              "question": "Le loisir éducatif peut :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "question": "Travail et formation (apprentissage) :",
+              "correctAnswers": [0],
+              "explanation": "Alternance et métier comme voies de formation.",
+              "id": "q2",
               "options": [
                 "Transmettent savoir-faire professionnels",
                 "Sont sans lien avec l'identité",
                 "Interdisent toute théorie",
                 "N'existent pas en France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alternance et métier comme voies de formation."
+              "question": "Travail et formation (apprentissage) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "question": "Distinction travail manuel / intellectuel, chez Rousseau ou ailleurs :",
+              "correctAnswers": [0],
+              "explanation": "Pédagogies qui réhabilitent la pratique.",
+              "id": "q3",
               "options": [
                 "A été questionnée pour éduquer le corps et l'esprit",
                 "Est absolue et intouchable",
                 "N'intéresse pas HLP",
                 "Supprime les métiers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pédagogies qui réhabilitent la pratique."
+              "question": "Distinction travail manuel / intellectuel, chez Rousseau ou ailleurs :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "question": "Écran et temps libre posent question de :",
+              "correctAnswers": [0],
+              "explanation": "Loisirs numériques : nouvelle écologie éducative.",
+              "id": "q4",
               "options": [
                 "Autodirection et modèles transmis",
                 "Uniquement la nutrition",
                 "La fin de la culture",
                 "L'absence de choix"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loisirs numériques : nouvelle écologie éducative."
+              "question": "Écran et temps libre posent question de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "question": "Sport scolaire transmet :",
+              "correctAnswers": [0],
+              "explanation": "Dimension morale et identitaire du jeu éducatif.",
+              "id": "q5",
               "options": [
                 "Règles, corps collectif, effort",
                 "Seulement la compétition sans éthique",
                 "Rien sur le soi",
                 "Uniquement des médailles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension morale et identitaire du jeu éducatif."
+              "question": "Sport scolaire transmet :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "question": "Travail des mineurs au XIXe siècle a motivé :",
+              "correctAnswers": [0],
+              "explanation": "Lien entre condition matérielle et droit à l'éducation.",
+              "id": "q6",
               "options": [
                 "Lois sur l'instruction et protection",
                 "Suppression de l'école",
                 "Plus de travail à l'usine",
                 "Interdiction de lire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien entre condition matérielle et droit à l'éducation."
+              "question": "Travail des mineurs au XIXe siècle a motivé :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "question": "Bénévolat étudiant peut :",
+              "correctAnswers": [0],
+              "explanation": "Engagement comme apprentissage de soi et des autres.",
+              "id": "q7",
               "options": [
                 "Compléter formation citoyenne",
                 "Remplacer toutes les classes",
                 "Interdire les études",
                 "Nier la transmission"
               ],
-              "correctAnswers": [0],
-              "explanation": "Engagement comme apprentissage de soi et des autres."
+              "question": "Bénévolat étudiant peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "question": "Loisir créatif (théâtre amateur) :",
+              "correctAnswers": [0],
+              "explanation": "Formation esthétique hors cadre strictement scolaire.",
+              "id": "q8",
               "options": [
                 "Prolonge expression et sensibilité",
                 "Est sans lien avec HLP",
                 "Interdit la parole",
                 "Remplace la philosophie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formation esthétique hors cadre strictement scolaire."
+              "question": "Loisir créatif (théâtre amateur) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "question": "Équilibre travail-études-vie personnelle :",
+              "correctAnswers": [0],
+              "explanation": "Recherche de soi inclut rythmes et charge.",
+              "id": "q9",
               "options": [
                 "Conditionne la réussite éducative",
                 "Est sans importance",
                 "Concerne seulement les retraités",
                 "Interdit le sommeil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Recherche de soi inclut rythmes et charge."
+              "question": "Équilibre travail-études-vie personnelle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "question": "Éducation permanente désigne :",
+              "correctAnswers": [0],
+              "explanation": "Transmission continue au-delà de l'école initiale.",
+              "id": "q10",
               "options": [
                 "Apprendre tout au long de la vie",
                 "Études closes à vingt ans",
                 "Fin des formations",
                 "Rejet du loisir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transmission continue au-delà de l'école initiale."
+              "question": "Éducation permanente désigne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Loisirs, travail et éducation"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Altérité et acculturation",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "question": "Acculturation désigne des processus où :",
+              "correctAnswers": [0, 1],
+              "explanation": "Échanges et recompositions identitaires ; pas effacement total ni rejet du traduire.",
+              "id": "q1",
               "options": [
                 "On intègre des éléments d'une autre culture",
                 "On vit un contact entre cultures",
                 "On supprime toute identité",
                 "On interdit toute traduction"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Échanges et recompositions identitaires ; pas effacement total ni rejet du traduire."
+              "question": "Acculturation désigne des processus où :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "question": "Élève allophone à l'école :",
+              "correctAnswers": [0],
+              "explanation": "Politiques d'accueil et de maîtrise du français.",
+              "id": "q2",
               "options": [
                 "Nécessite dispositifs de scolarisation adaptés",
                 "Doit renoncer à sa langue familiale obligatoirement",
                 "Ne peut pas réussir",
                 "Est exclu du programme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politiques d'accueil et de maîtrise du français."
+              "question": "Élève allophone à l'école :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "question": "Ouvrir des classiques étrangers au lycée :",
+              "correctAnswers": [0],
+              "explanation": "Comparaisons et dialogue des cultures.",
+              "id": "q3",
               "options": [
                 "Élargit horizons de transmission",
                 "Réduit la culture à rien",
                 "Interdit la France",
                 "Supprime la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comparaisons et dialogue des cultures."
+              "question": "Ouvrir des classiques étrangers au lycée :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "question": "Migration et récit familial :",
+              "correctAnswers": [0],
+              "explanation": "Récits migratoires façonnent identité et héritage.",
+              "id": "q4",
               "options": [
                 "Transmet mémoires de parcours",
                 "Est sans effet sur l'enfant",
                 "Interdit l'école",
                 "Efface l'histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Récits migratoires façonnent identité et héritage."
+              "question": "Migration et récit familial :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "question": "Ethnocentrisme en éducation :",
+              "correctAnswers": [0],
+              "explanation": "Obstacle à une transmission ouverte à l'altérité.",
+              "id": "q5",
               "options": [
                 "Consiste à croire son culture centre du monde",
                 "Favorise l'ouverture",
                 "Est un outil scientifique",
                 "N'existe pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Obstacle à une transmission ouverte à l'altérité."
+              "question": "Ethnocentrisme en éducation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "question": "Programme d'échanges scolaires :",
+              "correctAnswers": [0],
+              "explanation": "Mobilité comme formation du regard.",
+              "id": "q6",
               "options": [
                 "Favorise découverte d'autres modes de vie",
                 "Interdit le retour",
                 "Supprime les langues",
                 "N'a aucun but éducatif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mobilité comme formation du regard."
+              "question": "Programme d'échanges scolaires :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "question": "Universalisme républicain et diversité :",
+              "correctAnswers": [0],
+              "explanation": "Question vive de la transmission des valeurs.",
+              "id": "q7",
               "options": [
                 "Se débattent autour de l'égalité et des différences",
                 "Sont toujours identiques sans tension",
                 "Excluent tout débat",
                 "Interdisent HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question vive de la transmission des valeurs."
+              "question": "Universalisme républicain et diversité :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "question": "Traduction d'œuvres en classe :",
+              "correctAnswers": [0],
+              "explanation": "Médiation linguistique = transmission élargie.",
+              "id": "q8",
               "options": [
                 "Permet accès à des voix lointaines",
                 "Empêche toute réflexion",
                 "Remplace le français partout",
                 "Est interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Médiation linguistique = transmission élargie."
+              "question": "Traduction d'œuvres en classe :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "question": "Stéréotypes transmis à l'enfant :",
+              "correctAnswers": [0],
+              "explanation": "Rôle critique de l'institution et des familles.",
+              "id": "q9",
               "options": [
                 "Peuvent être déconstruits par l'éducation",
                 "Sont immuables",
                 "Sont toujours vrais",
                 "Ne concernent pas l'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rôle critique de l'institution et des familles."
+              "question": "Stéréotypes transmis à l'enfant :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "question": "Se construire avec l'autre, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Thème central de la recherche de soi en HLP.",
+              "id": "q10",
               "options": [
                 "Reconnaître que soi se forme dans le relationnel",
                 "Renoncer à toute identité",
                 "Copier l'autre sans choix",
                 "Ignorer la transmission"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thème central de la recherche de soi en HLP."
+              "question": "Se construire avec l'autre, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Altérité et acculturation"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse — éducation et transmission",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "question": "Transmettre, c'est aussi :",
+              "correctAnswers": [0, 1],
+              "explanation": "Transmission active : tri, interprétation, parfois rupture créative.",
+              "id": "q1",
               "options": [
                 "Sélectionner ce qui mérite de passer",
                 "Transformer ce qu'on reçoit",
                 "Effacer le passé sans trace",
                 "Interdire toute critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Transmission active : tri, interprétation, parfois rupture créative."
+              "question": "Transmettre, c'est aussi :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "question": "Éducation et liberté :",
+              "correctAnswers": [0],
+              "explanation": "Paradoxe fertile : se soumettre au savoir pour se libérer.",
+              "id": "q2",
               "options": [
                 "Visent autonomie du sujet éduqué",
                 "Imposent pensée unique",
                 "Interdisent le doute",
                 "Nient la recherche de soi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paradoxe fertile : se soumettre au savoir pour se libérer."
+              "question": "Éducation et liberté :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "question": "L'unité u1 prépare à comprendre :",
+              "correctAnswers": [0],
+              "explanation": "Passage vers expressions de la sensibilité (u2).",
+              "id": "q3",
               "options": [
                 "Comment les générations se donnent formes de vie",
                 "Uniquement des formules mathématiques",
                 "Rien sur la sensibilité",
                 "Seulement la politique étrangère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passage vers expressions de la sensibilité (u2)."
+              "question": "L'unité u1 prépare à comprendre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "question": "École, famille, pairs :",
+              "correctAnswers": [0],
+              "explanation": "Écologie pluraliste de l'éducation.",
+              "id": "q4",
               "options": [
                 "Sont plusieurs instances de transmission",
                 "N'ont aucun effet",
                 "Se remplacent toujours",
                 "Interdisent la culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Écologie pluraliste de l'éducation."
+              "question": "École, famille, pairs :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "question": "Refuser une transmission reçue :",
+              "correctAnswers": [0],
+              "explanation": "Distanciation critique, fil de la modernité.",
+              "id": "q5",
               "options": [
                 "Peut être acte de liberté réfléchie",
                 "Est toujours une faute",
                 "Impossible intellectuellement",
                 "Interdit en terminale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distanciation critique, fil de la modernité."
+              "question": "Refuser une transmission reçue :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "question": "Humanisme éducatif revendique :",
+              "correctAnswers": [0],
+              "explanation": "Fil rouge Montaigne–Rousseau–républicanisme.",
+              "id": "q6",
               "options": [
                 "Dignité et développement de la personne",
                 "Réduction de l'homme à l'outil",
                 "Silence des élèves",
                 "Fin des arts"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fil rouge Montaigne–Rousseau–républicanisme."
+              "question": "Humanisme éducatif revendique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "question": "Savoirs disciplinaires et formation du soi :",
+              "correctAnswers": [0],
+              "explanation": "HLP articule culture, philosophie et histoire des idées.",
+              "id": "q7",
               "options": [
                 "Se croisent dans le parcours lycéen",
                 "Sont totalement séparés",
                 "Excluent la littérature",
                 "N'intéressent pas HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "HLP articule culture, philosophie et histoire des idées."
+              "question": "Savoirs disciplinaires et formation du soi :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "question": "Mentor ou tuteur :",
+              "correctAnswers": [0],
+              "explanation": "Figure récurrente de l'Émile au coach contemporain.",
+              "id": "q8",
               "options": [
                 "Personnalise la transmission",
                 "Remplace toute institution",
                 "Est toujours dangereux",
                 "Interdit la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure récurrente de l'Émile au coach contemporain."
+              "question": "Mentor ou tuteur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "question": "Échec scolaire peut être analysé comme :",
+              "correctAnswers": [0],
+              "explanation": "Approche sociologique et pédagogique, pas essentialiste.",
+              "id": "q9",
               "options": [
                 "Signal de mauvaise adéquation éducative",
                 "Preuve de bêtise innée",
                 "Fin de toute transmission",
                 "Succès absolu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Approche sociologique et pédagogique, pas essentialiste."
+              "question": "Échec scolaire peut être analysé comme :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "question": "Objectif terminal de u1 :",
+              "correctAnswers": [0],
+              "explanation": "Pont vers l'unité sur les expressions de la sensibilité.",
+              "id": "q10",
               "options": [
                 "Comprendre comment on devient soi par ce qu'on reçoit",
                 "Mémoriser des dates sans sens",
                 "Rejeter toute institution",
                 "Ignorer la sensibilité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pont vers l'unité sur les expressions de la sensibilité."
+              "question": "Objectif terminal de u1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse — éducation et transmission"
         }
-      ]
+      ],
+      "title": "Éducation et transmission"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Expressions de la sensibilité",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Stendhal et la cristallisation",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "La cristallisation chez Stendhal désigne :",
+              "correctAnswers": [0, 1],
+              "explanation": "Dans De l'amour, l'imagination dépose des « cristaux » sur l'être aimé ; la métaphore scientifique sert la psychologie.",
+              "id": "q1",
               "options": [
                 "Un processus d'idéalisation amoureuse",
                 "Une métaphore chimique appliquée au désir",
                 "Un calcul mathématique",
                 "Un rejet total de l'émotion"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dans De l'amour, l'imagination dépose des « cristaux » sur l'être aimé ; la métaphore scientifique sert la psychologie."
+              "question": "La cristallisation chez Stendhal désigne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "Stendhal distingue plusieurs phases de l'amour, dont :",
+              "correctAnswers": [0],
+              "explanation": "Analyse fine des métamorphoses du sentiment.",
+              "id": "q2",
               "options": [
                 "La cristallisation et la décristallisation",
                 "Uniquement la haine",
                 "L'absence de passion",
                 "Le rejet de la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse fine des métamorphoses du sentiment."
+              "question": "Stendhal distingue plusieurs phases de l'amour, dont :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Pour Stendhal, la sensibilité moderne :",
+              "correctAnswers": [0],
+              "explanation": "Le Rouge et le Noir montre conflit intérieur et codes.",
+              "id": "q3",
               "options": [
                 "Se heurte parfois à l'hypocrisie sociale",
                 "N'existe pas",
                 "Est identique partout",
                 "Interdit l'art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Rouge et le Noir montre conflit intérieur et codes."
+              "question": "Pour Stendhal, la sensibilité moderne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "Julien Sorel incarne :",
+              "correctAnswers": [0],
+              "explanation": "Héros romanesque de la recherche de soi.",
+              "id": "q4",
               "options": [
                 "Passion, ambition et malaise de soi",
                 "Indifférence totale",
                 "Un personnage sans émotion",
                 "Un manuel scolaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Héros romanesque de la recherche de soi."
+              "question": "Julien Sorel incarne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "De l'amour (1822) est :",
+              "correctAnswers": [0],
+              "explanation": "Texte fondateur pour penser la sensibilité amoureuse.",
+              "id": "q5",
               "options": [
                 "Un essai sur les passions",
                 "Un code civil",
                 "Un traité de botanique",
                 "Un poème épique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte fondateur pour penser la sensibilité amoureuse."
+              "question": "De l'amour (1822) est :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Stendhal pratique l'autobiographie (Vie de Henry Brulard) pour :",
+              "correctAnswers": [0],
+              "explanation": "Parole intime au service de la connaissance de soi.",
+              "id": "q6",
               "options": [
                 "Explorer sa propre sensibilité",
                 "Cacher toute émotion",
                 "Écrire sans je",
                 "Rejeter la mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole intime au service de la connaissance de soi."
+              "question": "Stendhal pratique l'autobiographie (Vie de Henry Brulard) pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "« Promesses du bonheur » renvoie à :",
+              "correctAnswers": [0],
+              "explanation": "Expression stendhalienne liée à la cristallisation.",
+              "id": "q7",
               "options": [
                 "Projection idéalisée sur l'autre",
                 "Contrat juridique",
                 "Théorème",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression stendhalienne liée à la cristallisation."
+              "question": "« Promesses du bonheur » renvoie à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Stendhal et la musique (Haydn, Mozart) :",
+              "correctAnswers": [0],
+              "explanation": "Sensibilité artistique multiple.",
+              "id": "q8",
               "options": [
                 "Nourrissent son émotion esthétique",
                 "Sont ignorées",
                 "Interdisent l'amour",
                 "Remplacent le roman"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sensibilité artistique multiple."
+              "question": "Stendhal et la musique (Haydn, Mozart) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "Cristallisation et déception amoureuse :",
+              "correctAnswers": [0],
+              "explanation": "Retour du réel après l'idéalisation.",
+              "id": "q9",
               "options": [
                 "Montrent fragilité des idéaux",
                 "Prouvent absence de sens",
                 "Nient la psychologie",
                 "Sont sans lien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Retour du réel après l'idéalisation."
+              "question": "Cristallisation et déception amoureuse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Lire Stendhal en HLP, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Pont entre fiction et réflexivité.",
+              "id": "q10",
               "options": [
                 "Relier roman, passion et analyse de soi",
                 "Éviter la philosophie",
                 "Ignorer l'histoire",
                 "Refuser la sensibilité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pont entre fiction et réflexivité."
+              "question": "Lire Stendhal en HLP, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Stendhal et la cristallisation"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Romantisme et subjectivité",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Le romantisme valorise souvent :",
+              "correctAnswers": [0, 1],
+              "explanation": "Subjectivité et création ; le romantisme célèbre la nature, il ne l'efface pas.",
+              "id": "q1",
               "options": [
                 "Le moi et l'expression des passions",
                 "L'imagination et le rêve",
                 "L'effacement total du sujet",
                 "Le rejet de toute nature"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Subjectivité et création ; le romantisme célèbre la nature, il ne l'efface pas."
+              "question": "Le romantisme valorise souvent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "Le « mal du siècle » évoque :",
+              "correctAnswers": [0],
+              "explanation": "Obermann, René : figures du spleen naissant.",
+              "id": "q2",
               "options": [
                 "Ennui et malaise des jeunes générations romantiques",
                 "Joie pure",
                 "Absence de littérature",
                 "Code pénal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Obermann, René : figures du spleen naissant."
+              "question": "Le « mal du siècle » évoque :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Lamartine et la poésie méditative :",
+              "correctAnswers": [0],
+              "explanation": "Le Lac : voix du cœur et du temps qui passe.",
+              "id": "q3",
               "options": [
                 "Exprime émotion et souvenir",
                 "Est sans lyrisme",
                 "Interdit le je",
                 "Est manuel scientifique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Lac : voix du cœur et du temps qui passe."
+              "question": "Lamartine et la poésie méditative :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "Hugo proclame le poète :",
+              "correctAnswers": [0],
+              "explanation": "Poésie engagée et sensibilité sociale.",
+              "id": "q4",
               "options": [
                 "Guide et voix du peuple",
                 "Fonctionnaire muet",
                 "Ennemi des émotions",
                 "Scientifique seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poésie engagée et sensibilité sociale."
+              "question": "Hugo proclame le poète :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "Le Byronic hero :",
+              "correctAnswers": [0],
+              "explanation": "Archétype de la sensibilité romantique.",
+              "id": "q5",
               "options": [
                 "Incarnation rebelle et mélancolique",
                 "Personnage comique sans profondeur",
                 "Figure mathématique",
                 "Silence absolu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Archétype de la sensibilité romantique."
+              "question": "Le Byronic hero :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Nature chez les romantiques :",
+              "correctAnswers": [0],
+              "explanation": "Paysage intériorisé (le « paysage est une âme »).",
+              "id": "q6",
               "options": [
                 "Miroir et refuge des états d'âme",
                 "Décoration sans sens",
                 "Interdite en poésie",
                 "Uniquement urbaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paysage intériorisé (le « paysage est une âme »)."
+              "question": "Nature chez les romantiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Musset et la nuit de mai :",
+              "correctAnswers": [0],
+              "explanation": "Théâtre poétique de la sensibilité.",
+              "id": "q7",
               "options": [
                 "Dialogue entre poète et muse sur la souffrance",
                 "Traité juridique",
                 "Silence",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Théâtre poétique de la sensibilité."
+              "question": "Musset et la nuit de mai :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Exotisme romantique sert à :",
+              "correctAnswers": [0],
+              "explanation": "Ailleurs comme espace de l'âme.",
+              "id": "q8",
               "options": [
                 "Projeter désirs et peurs loin du quotidien",
                 "Nier l'imaginaire",
                 "Supprimer l'émotion",
                 "Interdire le voyage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ailleurs comme espace de l'âme."
+              "question": "Exotisme romantique sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "Romantisme et révolte :",
+              "correctAnswers": [0],
+              "explanation": "Liberté créatrice et politique.",
+              "id": "q9",
               "options": [
                 "L'individu affirme sa sensibilité contre l'ordre étroit",
                 "Interdit toute émotion",
                 "Est purement classique",
                 "Nie l'art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liberté créatrice et politique."
+              "question": "Romantisme et révolte :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "Subjectivité romantique influence :",
+              "correctAnswers": [0],
+              "explanation": "Héritage dans la culture du soi.",
+              "id": "q10",
               "options": [
                 "Notre idée moderne de l'intériorité",
                 "Uniquement le XIXe siècle",
                 "Rien aujourd'hui",
                 "Seulement la peinture abstraite du XXe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Héritage dans la culture du soi."
+              "question": "Subjectivité romantique influence :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Romantisme et subjectivité"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Burke et le sublime",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Pour Burke, le sublime se lie à :",
+              "correctAnswers": [0, 1],
+              "explanation": "Enquiry (1757) : obscurité, grandeur, danger lointain provoquent admiration mêlée de crainte.",
+              "id": "q1",
               "options": [
                 "La terreur modifiée par la distance",
                 "Une intensité qui dépasse la simple beauté",
                 "Un calcul géométrique",
                 "L'absence de toute émotion"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Enquiry (1757) : obscurité, grandeur, danger lointain provoquent admiration mêlée de crainte."
+              "question": "Pour Burke, le sublime se lie à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Le beau, chez Burke, est plutôt associé à :",
+              "correctAnswers": [0],
+              "explanation": "Opposition analytique beau / sublime.",
+              "id": "q2",
               "options": [
                 "Douceur et plaisir",
                 "Terreur pure",
                 "Silence",
                 "Haine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposition analytique beau / sublime."
+              "question": "Le beau, chez Burke, est plutôt associé à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Tempête en mer ou abîme peut susciter :",
+              "correctAnswers": [0],
+              "explanation": "Exemples classiques d'excès perceptifs.",
+              "id": "q3",
               "options": [
                 "Sentiment sublime",
                 "Seulement indifférence",
                 "Uniquement beauté décorative",
                 "Rien esthétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemples classiques d'excès perceptifs."
+              "question": "Tempête en mer ou abîme peut susciter :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "Obscurité et sublime :",
+              "correctAnswers": [0],
+              "explanation": "Puissance de ce qu'on n'entrevoit pas totalement.",
+              "id": "q4",
               "options": [
                 "L'incomplet de la perception stimule l'imagination",
                 "Tout doit être clair",
                 "Interdit la peur",
                 "Nie la sensibilité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puissance de ce qu'on n'entrevoit pas totalement."
+              "question": "Obscurité et sublime :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Burke influence :",
+              "correctAnswers": [0],
+              "explanation": "Esthétique de la sensation au XVIIIe siècle.",
+              "id": "q5",
               "options": [
                 "Peintures de tempêtes et romantisme",
                 "Seulement la comptabilité",
                 "Rien en France",
                 "La fin de l'art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esthétique de la sensation au XVIIIe siècle."
+              "question": "Burke influence :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Sublime et corps :",
+              "correctAnswers": [0],
+              "explanation": "Sensibilité incarnée face à l'excès.",
+              "id": "q6",
               "options": [
                 "Réaction physique (frisson, saisissement)",
                 "Absence de réaction",
                 "Uniquement intellect",
                 "Interdit en HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sensibilité incarnée face à l'excès."
+              "question": "Sublime et corps :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Distance sécurisante :",
+              "correctAnswers": [0],
+              "explanation": "Tableau, littérature : médiation esthétique.",
+              "id": "q7",
               "options": [
                 "Permet de jouir de ce qui effraierait de près",
                 "Supprime le sublime",
                 "Interdit la représentation",
                 "Est sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tableau, littérature : médiation esthétique."
+              "question": "Distance sécurisante :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "Kant reprendra le sublime en insistant sur :",
+              "correctAnswers": [0],
+              "explanation": "Dialogue des esthétiques modernes.",
+              "id": "q8",
               "options": [
                 "Réaction de la raison face à l'excès",
                 "Uniquement le plaisir sensuel",
                 "Rejet de l'art",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dialogue des esthétiques modernes."
+              "question": "Kant reprendra le sublime en insistant sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Catastrophe représentée (peinture) :",
+              "correctAnswers": [0],
+              "explanation": "Distinction catégories esthétiques.",
+              "id": "q9",
               "options": [
                 "Peut être sublime sans être belle",
                 "Est toujours agréable",
                 "N'a pas de sens",
                 "Interdit l'émotion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction catégories esthétiques."
+              "question": "Catastrophe représentée (peinture) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Étudier Burke en terminale HLP :",
+              "correctAnswers": [0],
+              "explanation": "Lien culture et expérience intérieure.",
+              "id": "q10",
               "options": [
                 "Éclaire comment l'art saisit l'âme",
                 "Ignore la littérature",
                 "Remplace la philosophie",
                 "Nie la sensibilité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien culture et expérience intérieure."
+              "question": "Étudier Burke en terminale HLP :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Burke et le sublime"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Kant et le goût",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "Dans la Critique de la faculté de juger, Kant distingue :",
+              "correctAnswers": [0, 1],
+              "explanation": "Le beau est apprécié sans concept ; la forme paraît vouée à notre faculté de représenter.",
+              "id": "q1",
               "options": [
                 "Jugement esthétique et jugement cognitif",
                 "Goût comme « finalité sans fin »",
                 "Art et absence totale de sens",
                 "Sublime et multiplication"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le beau est apprécié sans concept ; la forme paraît vouée à notre faculté de représenter."
+              "question": "Dans la Critique de la faculté de juger, Kant distingue :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "Jugement de goût est :",
+              "correctAnswers": [0],
+              "explanation": "« Le beau est ce qui plaît universellement sans concept ».",
+              "id": "q2",
               "options": [
                 "Subjectif mais revendiquant une universalité communicable",
                 "Purement arbitraire sans dialogue",
                 "Identique à une loi morale",
                 "Un calcul"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Le beau est ce qui plaît universellement sans concept »."
+              "question": "Jugement de goût est :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Désintéressé, le plaisir esthétique :",
+              "correctAnswers": [0],
+              "explanation": "Contemplation libre vs appétit.",
+              "id": "q3",
               "options": [
                 "Ne vise pas posséder l'objet",
                 "Cherche toujours profit",
                 "Est faim physique",
                 "Est interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contemplation libre vs appétit."
+              "question": "Désintéressé, le plaisir esthétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Genie kantien :",
+              "correctAnswers": [0],
+              "explanation": "Production d'œuvres exemplaires.",
+              "id": "q4",
               "options": [
                 "Don naturel de créer des règles pour l'art",
                 "Copie mécanique",
                 "Interdit l'originalité",
                 "Science exacte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Production d'œuvres exemplaires."
+              "question": "Genie kantien :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Sublime dynamique :",
+              "correctAnswers": [0],
+              "explanation": "Raison triomphe symboliquement de la limitation sensible.",
+              "id": "q5",
               "options": [
                 "Confronte l'imagination à une puissance supérieure",
                 "Est petit et joli",
                 "N'existe pas",
                 "Est recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Raison triomphe symboliquement de la limitation sensible."
+              "question": "Sublime dynamique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Goût et éducation :",
+              "correctAnswers": [0],
+              "explanation": "Formation esthétique du sujet.",
+              "id": "q6",
               "options": [
                 "Se cultivent par exposition et réflexion",
                 "Sont innés fixés",
                 "Interdisent le débat",
                 "N'ont pas de lien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formation esthétique du sujet."
+              "question": "Goût et éducation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Art et moralité chez Kant :",
+              "correctAnswers": [0],
+              "explanation": "Autonomie esthétique et éthique.",
+              "id": "q7",
               "options": [
                 "Distincts mais art peut préparer dispositions morales",
                 "Identiques strictement",
                 "Art toujours immoral",
                 "Morale interdit l'art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autonomie esthétique et éthique."
+              "question": "Art et moralité chez Kant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "Critique kantienne du pur agréable :",
+              "correctAnswers": [0],
+              "explanation": "Chocolat plaît sans être beau au sens strict.",
+              "id": "q8",
               "options": [
                 "Ne fonde pas le jugement de goût",
                 "Est seul critère",
                 "Remplace le beau",
                 "Est théorème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chocolat plaît sans être beau au sens strict."
+              "question": "Critique kantienne du pur agréable :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Nature et beau kantien :",
+              "correctAnswers": [0],
+              "explanation": "Finalité apparente de la nature.",
+              "id": "q9",
               "options": [
                 "Formes organisées peuvent éveiller le goût",
                 "Nature est laide par définition",
                 "Interdit paysage",
                 "Sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Finalité apparente de la nature."
+              "question": "Nature et beau kantien :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Kant en HLP aide à :",
+              "correctAnswers": [0],
+              "explanation": "Philosophie du ressenti esthétique.",
+              "id": "q10",
               "options": [
                 "Articuler sensibilité et réflexion",
                 "Nier l'émotion",
                 "Supprimer l'art",
                 "Ignorer la modernité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Philosophie du ressenti esthétique."
+              "question": "Kant en HLP aide à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Kant et le goût"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Peinture et émotion",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Un tableau peut exprimer la sensibilité par :",
+              "correctAnswers": [0, 1],
+              "explanation": "Forme et contenu travaillent l'émotion du spectateur.",
+              "id": "q1",
               "options": [
                 "Couleur, lumière et composition",
                 "Le choix du sujet et de sa mise en scène",
                 "Uniquement des chiffres",
                 "L'absence de regard"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme et contenu travaillent l'émotion du spectateur."
+              "question": "Un tableau peut exprimer la sensibilité par :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Géricault et le Radeau de la Méduse :",
+              "correctAnswers": [0],
+              "explanation": "Romantisme historique : corps et souffrance.",
+              "id": "q2",
               "options": [
                 "Pathétique et indignation",
                 "Indifférence",
                 "Pure décoration",
                 "Abstraction totale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Romantisme historique : corps et souffrance."
+              "question": "Géricault et le Radeau de la Méduse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "Delacroix et la liberté guidant le peuple :",
+              "correctAnswers": [0],
+              "explanation": "Couleur et mouvement au service de l'enthousiasme.",
+              "id": "q3",
               "options": [
                 "Allégorie émotive et dynamique",
                 "Nature morte neutre",
                 "Portrait officiel froid",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couleur et mouvement au service de l'enthousiasme."
+              "question": "Delacroix et la liberté guidant le peuple :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Expressionnisme :",
+              "correctAnswers": [0],
+              "explanation": "Priorité au ressenti sur le réalisme.",
+              "id": "q4",
               "options": [
                 "Déforme pour traduire états intérieurs",
                 "Copie photographique",
                 "Rejette l'émotion",
                 "Est sans couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Priorité au ressenti sur le réalisme."
+              "question": "Expressionnisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "Portrait et sensibilité :",
+              "correctAnswers": [0],
+              "explanation": "De Rembrandt à Modigliani : psychologie picturale.",
+              "id": "q5",
               "options": [
                 "Regard et traits révèlent intériorité",
                 "Ne montre jamais d'âme",
                 "Interdit l'émotion",
                 "Est interdit en HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "De Rembrandt à Modigliani : psychologie picturale."
+              "question": "Portrait et sensibilité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "Nature morte peut susciter :",
+              "correctAnswers": [0],
+              "explanation": "Vanités : sensibilité mélancolique.",
+              "id": "q6",
               "options": [
                 "Méditation sur le temps et la fragilité",
                 "Seulement faim",
                 "Rien",
                 "Colère systématique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vanités : sensibilité mélancolique."
+              "question": "Nature morte peut susciter :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Regarder un tableau au musée :",
+              "correctAnswers": [0],
+              "explanation": "Station, distance, attention : sensibilité en acte.",
+              "id": "q7",
               "options": [
                 "Est expérience esthétique corporelle",
                 "Est sans émotion",
                 "Interdit réflexion",
                 "Remplace la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Station, distance, attention : sensibilité en acte."
+              "question": "Regarder un tableau au musée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "Couleurs chaudes/froides :",
+              "correctAnswers": [0],
+              "explanation": "Langage pictural de la sensibilité.",
+              "id": "q8",
               "options": [
                 "Modulent l'atmosphère émotionnelle",
                 "Sont sans effet",
                 "Interdites",
                 "Uniquement décoratives"
               ],
-              "correctAnswers": [0],
-              "explanation": "Langage pictural de la sensibilité."
+              "question": "Couleurs chaudes/froides :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Art abstrait XXe siècle :",
+              "correctAnswers": [0],
+              "explanation": "Kandinsky : couleur comme âme.",
+              "id": "q9",
               "options": [
                 "Peut exprimer émotion sans figuration",
                 "Nie toute sensibilité",
                 "Est interdit",
                 "Est recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Kandinsky : couleur comme âme."
+              "question": "Art abstrait XXe siècle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Peinture et recherche de soi :",
+              "correctAnswers": [0],
+              "explanation": "Art comme miroir et exploration.",
+              "id": "q10",
               "options": [
                 "Le spectateur se reconnaît ou se transforme",
                 "Aucun rapport",
                 "Interdit en terminale",
                 "Remplace la philosophie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art comme miroir et exploration."
+              "question": "Peinture et recherche de soi :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Peinture et émotion"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Musique et sensibilité",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "La musique touche la sensibilité par :",
+              "correctAnswers": [0, 1],
+              "explanation": "Art du temps : corps et souvenir s'unissent à l'écoute.",
+              "id": "q1",
               "options": [
                 "Rythme, mélodie et timbre",
                 "Association avec mémoires et affects",
                 "Absence de son",
                 "Uniquement des paroles sans mélodie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Art du temps : corps et souvenir s'unissent à l'écoute."
+              "question": "La musique touche la sensibilité par :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "Schopenhauer voit en musique :",
+              "correctAnswers": [0],
+              "explanation": "Philosophie romantique de l'art sonore.",
+              "id": "q2",
               "options": [
                 "Expression directe de la volonté",
                 "Bruit sans sens",
                 "Interdit esthétique",
                 "Copie du visible"
               ],
-              "correctAnswers": [0],
-              "explanation": "Philosophie romantique de l'art sonore."
+              "question": "Schopenhauer voit en musique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "Opéra romantique :",
+              "correctAnswers": [0],
+              "explanation": "Totalité artistique de la sensibilité.",
+              "id": "q3",
               "options": [
                 "Fusionne voix, orchestre et drame",
                 "Interdit l'émotion",
                 "Est silence",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Totalité artistique de la sensibilité."
+              "question": "Opéra romantique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "Lied romantique (Schubert) :",
+              "correctAnswers": [0],
+              "explanation": "Expression lyrique du moi.",
+              "id": "q4",
               "options": [
                 "Lie poésie et mélodie intime",
                 "Est pure symphonie",
                 "Nie le texte",
                 "Est code pénal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression lyrique du moi."
+              "question": "Lied romantique (Schubert) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Musique et film :",
+              "correctAnswers": [0],
+              "explanation": "Bande sonore comme guide sensible.",
+              "id": "q5",
               "options": [
                 "Oriente l'émotion du spectateur",
                 "Est toujours muette",
                 "Sans effet",
                 "Interdit art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bande sonore comme guide sensible."
+              "question": "Musique et film :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Écoute active en cours de musique :",
+              "correctAnswers": [0],
+              "explanation": "Pédagogie de l'oreille et du corps.",
+              "id": "q6",
               "options": [
                 "Développe attention et vocabulaire ressenti",
                 "Interdit parole",
                 "Supprime sensibilité",
                 "Remplace histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pédagogie de l'oreille et du corps."
+              "question": "Écoute active en cours de musique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "Danse et musique :",
+              "correctAnswers": [0],
+              "explanation": "Expression corporelle de la sensibilité.",
+              "id": "q7",
               "options": [
                 "Incarnent rythme et émotion",
                 "Sont sans lien",
                 "Interdisent le corps",
                 "Nient HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression corporelle de la sensibilité."
+              "question": "Danse et musique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Blues ou jazz et mémoire :",
+              "correctAnswers": [0],
+              "explanation": "Musiques liées à l'expérience vécue.",
+              "id": "q8",
               "options": [
                 "Portent souffrance et résilience",
                 "Sans histoire",
                 "Interdit émotion",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Musiques liées à l'expérience vécue."
+              "question": "Blues ou jazz et mémoire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "Silence musical (Cage, 4'33'') interroge :",
+              "correctAnswers": [0],
+              "explanation": "Perception du environnement sonore.",
+              "id": "q9",
               "options": [
                 "Ce qui compte comme écoute et sensibilité",
                 "Fin de l'art",
                 "Uniquement bruit",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perception du environnement sonore."
+              "question": "Silence musical (Cage, 4'33'') interroge :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "Musique personnelle et identité :",
+              "correctAnswers": [0],
+              "explanation": "Culture contemporaine de la sensibilité.",
+              "id": "q10",
               "options": [
                 "Playlist peut exprimer qui l'on est",
                 "Sans lien avec soi",
                 "Interdit",
                 "Remplace lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Culture contemporaine de la sensibilité."
+              "question": "Musique personnelle et identité :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Musique et sensibilité"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Poésie lyrique",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "La poésie lyrique se caractérise par :",
+              "correctAnswers": [0, 1],
+              "explanation": "Je poétique et rythme : cœur du lyrisme.",
+              "id": "q1",
               "options": [
                 "Expression du moi et des émotions",
                 "Musicalité du langage",
                 "Uniquement des statistiques",
                 "Absence de voix"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Je poétique et rythme : cœur du lyrisme."
+              "question": "La poésie lyrique se caractérise par :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Baudelaire et spleen :",
+              "correctAnswers": [0],
+              "explanation": "Fleurs du Mal : sensibilité urbaine.",
+              "id": "q2",
               "options": [
                 "Ennui et douleur modernes",
                 "Joie constante",
                 "Absence de poésie",
                 "Code civil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fleurs du Mal : sensibilité urbaine."
+              "question": "Baudelaire et spleen :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "Verlaine « de la musique avant toute chose » :",
+              "correctAnswers": [0],
+              "explanation": "Symbolisme et sensibilité raffinée.",
+              "id": "q3",
               "options": [
                 "Priorité à la sonorité et au nu",
                 "Rejet de l'émotion",
                 "Prose seule",
                 "Interdit rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Symbolisme et sensibilité raffinée."
+              "question": "Verlaine « de la musique avant toute chose » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Rimbaud revendique :",
+              "correctAnswers": [0],
+              "explanation": "Poète voyant : bouleversement sensible.",
+              "id": "q4",
               "options": [
                 "Dérèglement systématique des sens",
                 "Immobile classicisme",
                 "Silence",
                 "Manuel comptable"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poète voyant : bouleversement sensible."
+              "question": "Rimbaud revendique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Élégie :",
+              "correctAnswers": [0],
+              "explanation": "Genre de la sensibilité triste.",
+              "id": "q5",
               "options": [
                 "Poème de deuil ou mélancolie",
                 "Blague",
                 "Théorème",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre de la sensibilité triste."
+              "question": "Élégie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Ode :",
+              "correctAnswers": [0],
+              "explanation": "Exaltation lyrique.",
+              "id": "q6",
               "options": [
                 "Célébration enthousiaste",
                 "Silence",
                 "Recette",
                 "Code"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exaltation lyrique."
+              "question": "Ode :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "Apostrophe poétique :",
+              "correctAnswers": [0],
+              "explanation": "Débordement passionnel du discours.",
+              "id": "q7",
               "options": [
                 "S'adresse à absent ou personnifié",
                 "Supprime le je",
                 "Est prose administrative",
                 "Interdit émotion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débordement passionnel du discours."
+              "question": "Apostrophe poétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Poésie engagée (Éluard) :",
+              "correctAnswers": [0],
+              "explanation": "Liberté comme cri du cœur.",
+              "id": "q8",
               "options": [
                 "Lie émotion et combat",
                 "Nie sensibilité",
                 "Est interdite",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liberté comme cri du cœur."
+              "question": "Poésie engagée (Éluard) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "Lire à voix haute un poème :",
+              "correctAnswers": [0],
+              "explanation": "Oralité du lyrisme.",
+              "id": "q9",
               "options": [
                 "Révèle rythme et affects",
                 "Est inutile",
                 "Interdit en HLP",
                 "Efface le sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Oralité du lyrisme."
+              "question": "Lire à voix haute un poème :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "Lyrisme et recherche de soi :",
+              "correctAnswers": [0],
+              "explanation": "Art de formuler l'intériorité.",
+              "id": "q10",
               "options": [
                 "Mettre en mots ce qu'on ressent",
                 "Effacer le sujet",
                 "Interdit introspection",
                 "Remplace éducation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art de formuler l'intériorité."
+              "question": "Lyrisme et recherche de soi :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Poésie lyrique"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Théâtre et pathétique",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Le pathétique au théâtre provoque :",
+              "correctAnswers": [0, 1],
+              "explanation": "Catharsis ou émotion partagée : sensibilité collective.",
+              "id": "q1",
               "options": [
                 "Pitié et crainte (tradition aristotélicienne)",
                 "Identification à la souffrance du personnage",
                 "Indifférence obligatoire",
                 "Absence de spectateur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Catharsis ou émotion partagée : sensibilité collective."
+              "question": "Le pathétique au théâtre provoque :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Phèdre de Racine :",
+              "correctAnswers": [0],
+              "explanation": "Tragédie de la sensibilité dévorante.",
+              "id": "q2",
               "options": [
                 "Passion interdite et déchirement",
                 "Comédie légère",
                 "Silence",
                 "Manuel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tragédie de la sensibilité dévorante."
+              "question": "Phèdre de Racine :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "Andromaque :",
+              "correctAnswers": [0],
+              "explanation": "Pathos des choix impossibles.",
+              "id": "q3",
               "options": [
                 "Conflit entre devoir et amour",
                 "Absence d'émotion",
                 "Farce",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pathos des choix impossibles."
+              "question": "Andromaque :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Drame romantique (Hugo) :",
+              "correctAnswers": [0],
+              "explanation": "Liberté formelle au service du cœur.",
+              "id": "q4",
               "options": [
                 "Mélange genres et excès passionnels",
                 "Pure tragédie classique stricte",
                 "Interdit parole",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liberté formelle au service du cœur."
+              "question": "Drame romantique (Hugo) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Comédie du sentiment :",
+              "correctAnswers": [0],
+              "explanation": "Larmes et sourires mêlés.",
+              "id": "q5",
               "options": [
                 "Explore émotions avec légèreté",
                 "Nie toute sensibilité",
                 "Est code pénal",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Larmes et sourires mêlés."
+              "question": "Comédie du sentiment :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Jeu d'acteur :",
+              "correctAnswers": [0],
+              "explanation": "Incarnation scénique de la sensibilité.",
+              "id": "q6",
               "options": [
                 "Transmet émotion par voix et corps",
                 "Est sans effet",
                 "Interdit public",
                 "Remplace texte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Incarnation scénique de la sensibilité."
+              "question": "Jeu d'acteur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Théâtre de l'absurde (Ionesco) :",
+              "correctAnswers": [0],
+              "explanation": "Sensibilité face au vide de sens.",
+              "id": "q7",
               "options": [
                 "Peut susciter rire mêlé d'inquiétude",
                 "Sans réception",
                 "Interdit émotion",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sensibilité face au vide de sens."
+              "question": "Théâtre de l'absurde (Ionesco) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Tragédie et faute :",
+              "correctAnswers": [0],
+              "explanation": "Lien éthique et pathétique.",
+              "id": "q8",
               "options": [
                 "Souffrance éveille réflexion morale",
                 "Sans enjeu",
                 "Interdit débat",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien éthique et pathétique."
+              "question": "Tragédie et faute :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "Spectateur actif :",
+              "correctAnswers": [0],
+              "explanation": "Contrat émotionnel de la représentation.",
+              "id": "q9",
               "options": [
                 "Réagit, pleure, rit selon la pièce",
                 "Doit rester insensible",
                 "Interdit en HLP",
                 "Silence légal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrat émotionnel de la représentation."
+              "question": "Spectateur actif :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Théâtre et connaissance de soi :",
+              "correctAnswers": [0],
+              "explanation": "Miroir dramatique de l'âme.",
+              "id": "q10",
               "options": [
                 "Reconnaître ses propres conflits dans fiction",
                 "Aucun lien",
                 "Interdit",
                 "Remplace éducation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Miroir dramatique de l'âme."
+              "question": "Théâtre et connaissance de soi :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Théâtre et pathétique"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Corps et sensibilité",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "La sensibilité s'exprime aussi par le corps :",
+              "correctAnswers": [0, 1],
+              "explanation": "HLP relie esprit et chair dans l'expérience esthétique.",
+              "id": "q1",
               "options": [
                 "Gestes, posture, souffle",
                 "Réactions physiques à l'art (larmes, frisson)",
                 "Uniquement des équations",
                 "Rejet de toute incarnation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "HLP relie esprit et chair dans l'expérience esthétique."
+              "question": "La sensibilité s'exprime aussi par le corps :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "Merleau-Ponty et chair du monde :",
+              "correctAnswers": [0],
+              "explanation": "Phénoménologie de la sensibilité incarnée.",
+              "id": "q2",
               "options": [
                 "Percevoir, c'est être corps au monde",
                 "Corps sans sens",
                 "Interdit art",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phénoménologie de la sensibilité incarnée."
+              "question": "Merleau-Ponty et chair du monde :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Douleur et littérature :",
+              "correctAnswers": [0],
+              "explanation": "Témoignages et fiction du corps souffrant.",
+              "id": "q3",
               "options": [
                 "Peut être mise en récit pour comprendre",
                 "Doit être effacée",
                 "Sans intérêt",
                 "Interdit HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Témoignages et fiction du corps souffrant."
+              "question": "Douleur et littérature :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "Plaisir esthétique :",
+              "correctAnswers": [0],
+              "explanation": "Regard, oreille, peau : réception totale.",
+              "id": "q4",
               "options": [
                 "Impliquer souvent corps et sens",
                 "Pure abstraction",
                 "Interdit",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regard, oreille, peau : réception totale."
+              "question": "Plaisir esthétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "Danse contemporaine :",
+              "correctAnswers": [0],
+              "explanation": "Art du corps sensible.",
+              "id": "q5",
               "options": [
                 "Exprime affects par mouvement",
                 "Sans émotion",
                 "Interdit spectateur",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art du corps sensible."
+              "question": "Danse contemporaine :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Civilisation des sentiments (Elias) :",
+              "correctAnswers": [0],
+              "explanation": "Sensibilité socialement formatée.",
+              "id": "q6",
               "options": [
                 "Historise contrôle et expression des affects",
                 "Nie histoire",
                 "Interdit émotion",
                 "Manuel maths"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sensibilité socialement formatée."
+              "question": "Civilisation des sentiments (Elias) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "Empathie face à une œuvre :",
+              "correctAnswers": [0],
+              "explanation": "Pont entre soi et autre par l'art.",
+              "id": "q7",
               "options": [
                 "Se mettre à la place du personnage ou auteur",
                 "Refuser toute émotion",
                 "Interdit",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pont entre soi et autre par l'art."
+              "question": "Empathie face à une œuvre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Photographie du corps :",
+              "correctAnswers": [0],
+              "explanation": "Image et intimité.",
+              "id": "q8",
               "options": [
                 "Peut révéler vulnérabilité et désir",
                 "Sans sensibilité",
                 "Interdit",
                 "Recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Image et intimité."
+              "question": "Photographie du corps :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Handicap et représentation :",
+              "correctAnswers": [0],
+              "explanation": "Diversité des corps sensibles.",
+              "id": "q9",
               "options": [
                 "Interroge normes du ressenti et visibilité",
                 "Sans enjeu",
                 "Interdit débat",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diversité des corps sensibles."
+              "question": "Handicap et représentation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Corps et recherche de soi :",
+              "correctAnswers": [0],
+              "explanation": "Devenir soi aussi par ce qu'on ressent corporellement.",
+              "id": "q10",
               "options": [
                 "Habiter sa sensibilité physique et morale",
                 "Nier incarnation",
                 "Interdit HLP",
                 "Remplace transmission"
               ],
-              "correctAnswers": [0],
-              "explanation": "Devenir soi aussi par ce qu'on ressent corporellement."
+              "question": "Corps et recherche de soi :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Corps et sensibilité"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse — expressions de la sensibilité",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Exprimer sa sensibilité, c'est :",
+              "correctAnswers": [0, 1],
+              "explanation": "Création et partage : deux pôles de l'expression sensible.",
+              "id": "q1",
               "options": [
                 "Donner forme à ce qu'on ressent",
                 "Communiquer avec autrui par l'art ou la parole",
                 "Effacer toute émotion",
                 "Interdire la culture"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Création et partage : deux pôles de l'expression sensible."
+              "question": "Exprimer sa sensibilité, c'est :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "L'unité u2 complète u1 en montrant :",
+              "correctAnswers": [0],
+              "explanation": "Transmission et sensibilité forment la recherche de soi.",
+              "id": "q2",
               "options": [
                 "Comment le soi se découvre aussi par l'émotion",
                 "Que l'éducation est inutile",
                 "Que l'art est interdit",
                 "Que seul compte le sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transmission et sensibilité forment la recherche de soi."
+              "question": "L'unité u2 complète u1 en montrant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "La recherche de soi, au programme HLP terminale :",
+              "correctAnswers": [0],
+              "explanation": "Titre du chapitre 01 : devenir soi par ce qu'on reçoit et ressent.",
+              "id": "q3",
               "options": [
                 "Articule culture, affects et réflexion",
                 "Ignore les œuvres",
                 "Interdit la philosophie",
                 "Se limite aux dates"
               ],
-              "correctAnswers": [0],
-              "explanation": "Titre du chapitre 01 : devenir soi par ce qu'on reçoit et ressent."
+              "question": "La recherche de soi, au programme HLP terminale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Comparer Stendhal et Kant :",
+              "correctAnswers": [0],
+              "explanation": "Méthode HLP : croiser disciplines et sensibilités.",
+              "id": "q4",
               "options": [
                 "Relie expérience amoureuse et réflexion esthétique",
                 "Est impossible",
                 "Interdit en classe",
                 "Remplace lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode HLP : croiser disciplines et sensibilités."
+              "question": "Comparer Stendhal et Kant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "Une œuvre « me parle » signifie :",
+              "correctAnswers": [0],
+              "explanation": "Réception subjective légitime et réfléchie.",
+              "id": "q5",
               "options": [
                 "Elle résonne avec mon expérience intérieure",
                 "Elle parle seule sans moi",
                 "Elle est muette",
                 "Elle est interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réception subjective légitime et réfléchie."
+              "question": "Une œuvre « me parle » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Sensibilité et rationalité :",
+              "correctAnswers": [0],
+              "explanation": "Penser ce qu'on ressent : exigence du programme.",
+              "id": "q6",
               "options": [
                 "Peuvent se compléter dans la connaissance de soi",
                 "S'excluent toujours",
                 "Interdisent HLP",
                 "Nient l'art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Penser ce qu'on ressent : exigence du programme."
+              "question": "Sensibilité et rationalité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Diary ou journal intime :",
+              "correctAnswers": [0],
+              "explanation": "Genre proche de la recherche de soi.",
+              "id": "q7",
               "options": [
                 "Expression écrite de la sensibilité",
                 "Code pénal",
                 "Carte",
                 "Silence obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre proche de la recherche de soi."
+              "question": "Diary ou journal intime :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Culture numérique (réseaux) :",
+              "correctAnswers": [0],
+              "explanation": "Enjeux contemporains du chapitre.",
+              "id": "q8",
               "options": [
                 "Nouveaux espaces d'expression émotionnelle",
                 "Fin de la sensibilité",
                 "Interdit débat",
                 "Remplace éducation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeux contemporains du chapitre."
+              "question": "Culture numérique (réseaux) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Distanciation critique face à une émotion esthétique :",
+              "correctAnswers": [0],
+              "explanation": "HLP combine émotion et argumentation.",
+              "id": "q9",
               "options": [
                 "Permet d'analyser sans nier le ressenti",
                 "Interdit tout plaisir",
                 "Supprime l'art",
                 "Est interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "HLP combine émotion et argumentation."
+              "question": "Distanciation critique face à une émotion esthétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Objectif du fichier terminale-hlp-01 :",
+              "correctAnswers": [0],
+              "explanation": "Synthèse des deux unités — La recherche de soi.",
+              "id": "q10",
               "options": [
                 "Maîtriser éducation/transmission et expressions de la sensibilité",
                 "Oublier la culture",
                 "Rejeter la réflexion",
                 "Ignorer le programme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Synthèse des deux unités — La recherche de soi."
+              "question": "Objectif du fichier terminale-hlp-01 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse — expressions de la sensibilité"
         }
-      ]
+      ],
+      "title": "Expressions de la sensibilité"
     }
-  ]
+  ],
+  "year": "terminale"
 }

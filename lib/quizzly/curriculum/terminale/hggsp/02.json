@@ -1,2538 +1,2759 @@
 {
+  "flashcards": [
+    {
+      "answer": "Capacité militaire et coercitive / Budget et outils de contrainte matérielle",
+      "hint": "La hard power repose sur la force armée, économique et les moyens de contrainte directe, distincte de l'attraction (soft power).",
+      "id": "terminale-hggsp-02-fc-1",
+      "question": "Quels éléments composent classiquement la « puissance hard » d'un État ?"
+    },
+    {
+      "answer": "Stabilité politique interne / Réseaux d'alliance",
+      "hint": "Stabilité, alliances et projection (militaire, économique) augmentent l'influence ; l'isolement la réduit.",
+      "id": "terminale-hggsp-02-fc-2",
+      "question": "Quels facteurs renforcent la puissance d'un État sur la scène internationale ?"
+    },
+    {
+      "answer": "Sanctions ciblées / Menaces militaires crédibles",
+      "hint": "Sanctions et menaces visent à modifier le comportement d'un adversaire ; la coercition exige crédibilité.",
+      "id": "terminale-hggsp-02-fc-3",
+      "question": "Quels instruments relèvent de la diplomatie coercitive ?"
+    },
+    {
+      "answer": "Industrie culturelle (cinéma, séries) / Universités et recherche attractives",
+      "hint": "Culture et éducation attirent et diffusent des valeurs ; la flotte relève plutôt de la hard power.",
+      "id": "terminale-hggsp-02-fc-4",
+      "question": "Quels éléments illustrent la dimension « soft » de la puissance américaine ?"
+    }
+  ],
   "id": "terminale-hggsp-02",
-  "year": "terminale",
-  "subject": "hggsp",
-  "title": "Relations entre États",
   "order": 2,
+  "subject": "hggsp",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Confondre les notions de « Puissance » et « Coopération »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Puissance",
+      "Unité 2 — Coopération",
+      "La hard power repose sur la force armée, économique et les moyens de contrainte directe, distincte de l'attraction (soft power).",
+      "Stabilité, alliances et projection (militaire, économique) augmentent l'influence ; l'isolement la réduit.",
+      "Sanctions et menaces visent à modifier le comportement d'un adversaire ; la coercition exige crédibilité."
+    ],
+    "summary": "Synthèse de HGGSP (terminale) sur « Relations entre États » : Puissance et Coopération.",
+    "title": "Relations entre États"
+  },
+  "title": "Relations entre États",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Puissance",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Puissance — Quiz 1",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels éléments composent classiquement la « puissance hard » d'un État ?",
+              "correctAnswers": [0, 2],
+              "explanation": "La hard power repose sur la force armée, économique et les moyens de contrainte directe, distincte de l'attraction (soft power).",
+              "id": "q1",
               "options": [
                 "Capacité militaire et coercitive",
                 "Attractivité culturelle seule",
                 "Budget et outils de contrainte matérielle",
                 "Réseaux d'ONG transnationales"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "La hard power repose sur la force armée, économique et les moyens de contrainte directe, distincte de l'attraction (soft power)."
+              "question": "Quels éléments composent classiquement la « puissance hard » d'un État ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Qui a popularisé la notion de « soft power » ?",
+              "correctAnswers": [0],
+              "explanation": "Joseph Nye (années 1990) définit la soft power comme la capacité à obtenir des résultats par attraction plutôt que par contrainte.",
+              "id": "q2",
               "options": [
                 "Joseph Nye",
                 "Hans Morgenthau",
                 "Immanuel Wallerstein",
                 "Samuel Huntington"
               ],
-              "correctAnswers": [0],
-              "explanation": "Joseph Nye (années 1990) définit la soft power comme la capacité à obtenir des résultats par attraction plutôt que par contrainte."
+              "question": "Qui a popularisé la notion de « soft power » ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dans la théorie réaliste, l'unité d'analyse privilégiée est :",
+              "correctAnswers": [0],
+              "explanation": "Le réalisme classique (Morgenthau, Waltz) centre l'analyse sur l'État dans un système anarchique.",
+              "id": "q3",
               "options": [
                 "L'État",
                 "L'individu",
                 "Les classes sociales",
                 "Les firmes multinationales"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme classique (Morgenthau, Waltz) centre l'analyse sur l'État dans un système anarchique."
+              "question": "Dans la théorie réaliste, l'unité d'analyse privilégiée est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept d'« hégémonie » désigne surtout :",
+              "correctAnswers": [0],
+              "explanation": "L'hégémonie implique leadership et capacité à structurer les règles du jeu international (Gramsci, puis IR).",
+              "id": "q4",
               "options": [
                 "La domination durable d'un acteur sur le système",
                 "L'égalité juridique entre États",
                 "L'absence de hiérarchie",
                 "Le veto automatique de l'ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'hégémonie implique leadership et capacité à structurer les règles du jeu international (Gramsci, puis IR)."
+              "question": "Le concept d'« hégémonie » désigne surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La dissuasion nucléaire repose principalement sur :",
+              "correctAnswers": [0],
+              "explanation": "Dissuader, c'est rendre le coût d'une agression supérieur aux gains espérés via une riposte crédible.",
+              "id": "q5",
               "options": [
                 "La menace crédible de riposte",
                 "La supériorité conventionnelle seule",
                 "L'interdiction du traité TNP",
                 "La neutralité armée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dissuader, c'est rendre le coût d'une agression supérieur aux gains espérés via une riposte crédible."
+              "question": "La dissuasion nucléaire repose principalement sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un système international « multipolaire » se caractérise par :",
+              "correctAnswers": [0],
+              "explanation": "Multipolarité : plusieurs grandes puissances structurent équilibres et rivalités (ex. XIXe siècle européen).",
+              "id": "q6",
               "options": [
                 "Plusieurs pôles de puissance rivaux ou associés",
                 "Un seul super-puissant",
                 "L'absence d'États",
                 "La fin des alliances"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multipolarité : plusieurs grandes puissances structurent équilibres et rivalités (ex. XIXe siècle européen)."
+              "question": "Un système international « multipolaire » se caractérise par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le PIB est souvent utilisé comme indicateur de :",
+              "correctAnswers": [0],
+              "explanation": "Le PIB mesure la production économique ; il sert de proxy, avec limites, pour la capacité matérielle de l'État.",
+              "id": "q7",
               "options": [
                 "Puissance économique relative",
                 "Puissance culturelle exclusive",
                 "Légitimité démocratique",
                 "Capacité navale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le PIB mesure la production économique ; il sert de proxy, avec limites, pour la capacité matérielle de l'État."
+              "question": "Le PIB est souvent utilisé comme indicateur de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « smart power » combine :",
+              "correctAnswers": [0],
+              "explanation": "Nye propose d'articuler contrainte et attraction selon les objectifs et le contexte.",
+              "id": "q8",
               "options": [
                 "Hard et soft power de façon stratégique",
                 "Uniquement la force armée",
                 "Uniquement la diplomatie humanitaire",
                 "Le retrait des alliances"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nye propose d'articuler contrainte et attraction selon les objectifs et le contexte."
+              "question": "La « smart power » combine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le Conseil de sécurité de l'ONU concentre surtout :",
+              "correctAnswers": [0],
+              "explanation": "Chapitre VII : mesures coercitives ; les cinq permanents disposent du droit de veto.",
+              "id": "q9",
               "options": [
                 "La paix et la sécurité internationales",
                 "Le commerce mondial",
                 "Les droits des travailleurs",
                 "La santé publique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chapitre VII : mesures coercitives ; les cinq permanents disposent du droit de veto."
+              "question": "Le Conseil de sécurité de l'ONU concentre surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La notion de « puissance moyenne » désigne :",
+              "correctAnswers": [0],
+              "explanation": "Puissance moyenne : capacités significatives mais inférieures aux grandes puissances (ex. Canada, Australie selon les auteurs).",
+              "id": "q10",
               "options": [
                 "Un État capable d'influence régionale ou thématique limitée",
                 "Un micro-État sans armée",
                 "Un État sans diplomatie",
                 "Un État non membre de l'ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puissance moyenne : capacités significatives mais inférieures aux grandes puissances (ex. Canada, Australie selon les auteurs)."
+              "question": "La notion de « puissance moyenne » désigne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 1"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Puissance — Quiz 2",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels facteurs renforcent la puissance d'un État sur la scène internationale ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Stabilité, alliances et projection (militaire, économique) augmentent l'influence ; l'isolement la réduit.",
+              "id": "q1",
               "options": [
                 "Stabilité politique interne",
                 "Isolement diplomatique volontaire",
                 "Réseaux d'alliance",
                 "Capacité de projection"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Stabilité, alliances et projection (militaire, économique) augmentent l'influence ; l'isolement la réduit."
+              "question": "Quels facteurs renforcent la puissance d'un État sur la scène internationale ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le réalisme défensif (Waltz) insiste sur :",
+              "correctAnswers": [0],
+              "explanation": "Les États cherchent surtout à survivre ; la structure du système pousse à l'équilibre.",
+              "id": "q2",
               "options": [
                 "La quête de sécurité plus que l'agression",
                 "L'impérialisme systématique",
                 "La fin de la guerre",
                 "La primauté du droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les États cherchent surtout à survivre ; la structure du système pousse à l'équilibre."
+              "question": "Le réalisme défensif (Waltz) insiste sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance navale selon Mahan est liée à :",
+              "correctAnswers": [0],
+              "explanation": "Mahan (fin XIXe) lie puissance à la flotte et au commerce maritime.",
+              "id": "q3",
               "options": [
                 "Le contrôle des routes maritimes",
                 "Les déserts intérieurs",
                 "La monnaie numérique",
                 "Les satellites uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mahan (fin XIXe) lie puissance à la flotte et au commerce maritime."
+              "question": "La puissance navale selon Mahan est liée à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un « unipolaire moment » après 1991 renvoie surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Après la Guerre froide, les États-Unis dominent militairement et économiquement.",
+              "id": "q4",
               "options": [
                 "La prépondérance américaine",
                 "L'URSS victorieuse",
                 "L'effondrement de la Chine",
                 "La fin de l'OTAN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Après la Guerre froide, les États-Unis dominent militairement et économiquement."
+              "question": "Un « unipolaire moment » après 1991 renvoie surtout à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La capacité de « sanctionner » économiquement relève de :",
+              "correctAnswers": [0],
+              "explanation": "Embargos, gel d'actifs et restrictions commerciales sont des instruments coercitifs.",
+              "id": "q5",
               "options": [
                 "La hard power économique",
                 "La soft power exclusive",
                 "Du droit humanitaire",
                 "De la coutume tribale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Embargos, gel d'actifs et restrictions commerciales sont des instruments coercitifs."
+              "question": "La capacité de « sanctionner » économiquement relève de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept de « puissance normative » est surtout associé à :",
+              "correctAnswers": [0],
+              "explanation": "L'UE exporte des normes (droits, marché) plutôt que la force armée classique.",
+              "id": "q6",
               "options": [
                 "L'Union européenne",
                 "La Ligue des Arabes seule",
                 "L'OTAN",
                 "L'OPEP"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'UE exporte des normes (droits, marché) plutôt que la force armée classique."
+              "question": "Le concept de « puissance normative » est surtout associé à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La prolifération nucléaire augmente surtout :",
+              "correctAnswers": [0],
+              "explanation": "Plus d'acteurs nucléaires complexifient calculs stratégiques et non-prolifération.",
+              "id": "q7",
               "options": [
                 "Les risques de dissuasion et d'escalade",
                 "La paix automatique",
                 "La fin des alliances",
                 "Le désarmement total"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plus d'acteurs nucléaires complexifient calculs stratégiques et non-prolifération."
+              "question": "La prolifération nucléaire augmente surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le « pivot » géopolitique de Mackinder concernait :",
+              "correctAnswers": [0],
+              "explanation": "Contrôler l'Europe de l'Est/Heartland dominerait le World Island.",
+              "id": "q8",
               "options": [
                 "Le Heartland eurasiatique",
                 "L'Antarctique",
                 "Le Pacifique uniquement",
                 "L'Afrique subsaharienne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrôler l'Europe de l'Est/Heartland dominerait le World Island."
+              "question": "Le « pivot » géopolitique de Mackinder concernait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance démographique peut influer sur :",
+              "correctAnswers": [0],
+              "explanation": "Population = ressource humaine, consommation, parfois levée en masse (avec limites).",
+              "id": "q9",
               "options": [
                 "Le marché du travail et la défense",
                 "Le droit de veto seul",
                 "La monnaie commune obligatoire",
                 "L'abolition des frontières"
               ],
-              "correctAnswers": [0],
-              "explanation": "Population = ressource humaine, consommation, parfois levée en masse (avec limites)."
+              "question": "La puissance démographique peut influer sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un État « failli » (failed state) voit surtout :",
+              "correctAnswers": [0],
+              "explanation": "Faiblesse institutionnelle, violence, perte de monopole de la violence légitime.",
+              "id": "q10",
               "options": [
                 "L'effondrement de l'autorité sur le territoire",
                 "Une croissance record",
                 "Une neutralité reconnue",
                 "Un siège au G7"
               ],
-              "correctAnswers": [0],
-              "explanation": "Faiblesse institutionnelle, violence, perte de monopole de la violence légitime."
+              "question": "Un État « failli » (failed state) voit surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 2"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Puissance — Quiz 3",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels instruments relèvent de la diplomatie coercitive ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Sanctions et menaces visent à modifier le comportement d'un adversaire ; la coercition exige crédibilité.",
+              "id": "q1",
               "options": [
                 "Sanctions ciblées",
                 "Concerts gratuits",
                 "Menaces militaires crédibles",
                 "Boycott sportif unilatéral sans lien politique"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Sanctions et menaces visent à modifier le comportement d'un adversaire ; la coercition exige crédibilité."
+              "question": "Quels instruments relèvent de la diplomatie coercitive ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La théorie des relations internationales « constructiviste » met l'accent sur :",
+              "correctAnswers": [0],
+              "explanation": "Wendt et autres : les idées et normes structurent les intérêts et la coopération.",
+              "id": "q2",
               "options": [
                 "Les normes et identités",
                 "Le déterminisme biologique",
                 "Le PIB seul",
                 "La fin de l'État"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wendt et autres : les idées et normes structurent les intérêts et la coopération."
+              "question": "La théorie des relations internationales « constructiviste » met l'accent sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le « levier » énergétique d'un État exportateur repose sur :",
+              "correctAnswers": [0],
+              "explanation": "Contrôler l'offre (pétrole, gaz) confère un pouvoir de négociation et de pression.",
+              "id": "q3",
               "options": [
                 "La dépendance des importateurs",
                 "L'absence de demande",
                 "Le droit maritime",
                 "La neutralité suisse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrôler l'offre (pétrole, gaz) confère un pouvoir de négociation et de pression."
+              "question": "Le « levier » énergétique d'un État exportateur repose sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La course aux armements est analysée par :",
+              "correctAnswers": [0],
+              "explanation": "Dilemme de sécurité : actions défensives perçues comme offensives par l'autre.",
+              "id": "q4",
               "options": [
                 "La théorie des jeux et la sécurité collective",
                 "La géographie physique seule",
                 "L'astrologie politique",
                 "Le droit civil local"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dilemme de sécurité : actions défensives perçues comme offensives par l'autre."
+              "question": "La course aux armements est analysée par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un bloc militaire défensif type OTAN vise surtout :",
+              "correctAnswers": [0],
+              "explanation": "Article 5 : attaque contre un = attaque contre tous (dissuasion).",
+              "id": "q5",
               "options": [
                 "La dissuasion collective",
                 "La conquête coloniale",
                 "L'unification monétaire",
                 "La suppression des États"
               ],
-              "correctAnswers": [0],
-              "explanation": "Article 5 : attaque contre un = attaque contre tous (dissuasion)."
+              "question": "Un bloc militaire défensif type OTAN vise surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « puissance technologique » inclut :",
+              "correctAnswers": [0],
+              "explanation": "Avantage technologique (armes, réseaux, R&D) renforce hard et soft power.",
+              "id": "q6",
               "options": [
                 "IA, cyber, spatial",
                 "Uniquement l'agriculture",
                 "Les fêtes folkloriques",
                 "Le droit romain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avantage technologique (armes, réseaux, R&D) renforce hard et soft power."
+              "question": "La « puissance technologique » inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le réalisme offensif (Mearsheimer) suppose :",
+              "correctAnswers": [0],
+              "explanation": "Les grandes puissances cherchent à maximiser leur part de puissance.",
+              "id": "q7",
               "options": [
                 "Une quête d'hégémonie régionale",
                 "La confiance totale entre États",
                 "La primauté du droit humanitaire",
                 "L'absence de conflit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les grandes puissances cherchent à maximiser leur part de puissance."
+              "question": "Le réalisme offensif (Mearsheimer) suppose :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La notion de « puissance d'achat » renvoie à :",
+              "correctAnswers": [0],
+              "explanation": "Importations, investissements et aides conditionnent l'influence économique.",
+              "id": "q8",
               "options": [
                 "La capacité économique sur les marchés mondiaux",
                 "Le nombre de soldats",
                 "Les votes à l'ONU",
                 "Les médailles olympiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Importations, investissements et aides conditionnent l'influence économique."
+              "question": "La notion de « puissance d'achat » renvoie à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un empire informel se caractérise par :",
+              "correctAnswers": [0],
+              "explanation": "Influence économique, militaire et culturelle sans administration coloniale directe.",
+              "id": "q9",
               "options": [
                 "Domination sans annexions systématiques",
                 "Absence totale d'influence",
                 "Un seul continent",
                 "Pas de commerce"
               ],
-              "correctAnswers": [0],
-              "explanation": "Influence économique, militaire et culturelle sans administration coloniale directe."
+              "question": "Un empire informel se caractérise par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le G7 regroupe surtout :",
+              "correctAnswers": [0],
+              "explanation": "Forum de coordination économique et politique (sans institution formelle lourde).",
+              "id": "q10",
               "options": [
                 "Grandes économies démocratiques avancées",
                 "Tous les membres de l'ONU",
                 "Uniquement les pays du BRICS",
                 "Les micro-États"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forum de coordination économique et politique (sans institution formelle lourde)."
+              "question": "Le G7 regroupe surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 3"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Puissance — Quiz 4",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels éléments illustrent la dimension « soft » de la puissance américaine ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Culture et éducation attirent et diffusent des valeurs ; la flotte relève plutôt de la hard power.",
+              "id": "q1",
               "options": [
                 "Industrie culturelle (cinéma, séries)",
                 "Flotte de porte-avions uniquement",
                 "Universités et recherche attractives",
                 "Embargo total permanent"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Culture et éducation attirent et diffusent des valeurs ; la flotte relève plutôt de la hard power."
+              "question": "Quels éléments illustrent la dimension « soft » de la puissance américaine ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La montée de la Chine est souvent décrite comme :",
+              "correctAnswers": [0],
+              "explanation": "Puissance économique, militaire et initiative (BRI) reconfigure les équilibres.",
+              "id": "q2",
               "options": [
                 "Un défi à l'ordre libéral occidental",
                 "La fin de toute puissance",
                 "L'absence de commerce",
                 "Un retrait de l'ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puissance économique, militaire et initiative (BRI) reconfigure les équilibres."
+              "question": "La montée de la Chine est souvent décrite comme :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept de « Thucydide trap » évoque :",
+              "correctAnswers": [0],
+              "explanation": "Allison popularise le risque de guerre entre État dominant et challenger.",
+              "id": "q3",
               "options": [
                 "Rivalité puissance établie / puissance montante",
                 "Alliance éternelle",
                 "Paix par le commerce seul",
                 "Fin de la géopolitique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Allison popularise le risque de guerre entre État dominant et challenger."
+              "question": "Le concept de « Thucydide trap » évoque :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance aérienne stratégique permet :",
+              "correctAnswers": [0],
+              "explanation": "Aviation et missiles augmentent la portée opérationnelle de l'État.",
+              "id": "q4",
               "options": [
                 "Projection rapide et frappe à distance",
                 "Uniquement la parade",
                 "L'interdiction du commerce",
                 "La suppression du droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aviation et missiles augmentent la portée opérationnelle de l'État."
+              "question": "La puissance aérienne stratégique permet :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un pays enclavé géographiquement peut compenser par :",
+              "correctAnswers": [0],
+              "explanation": "Accords de transit, partenariats et réseaux atténuent la contrainte géographique.",
+              "id": "q5",
               "options": [
                 "Diplomatie et corridors commerciaux",
                 "L'absence de voisins",
                 "La guerre permanente",
                 "Le rejet du droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accords de transit, partenariats et réseaux atténuent la contrainte géographique."
+              "question": "Un pays enclavé géographiquement peut compenser par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « puissance grise » désigne souvent :",
+              "correctAnswers": [0],
+              "explanation": "Entre hard et soft : acteurs hybrides, cyber, paramilitaires.",
+              "id": "q6",
               "options": [
                 "Actions non étatiques ou parallèles (milices, hackers)",
                 "Uniformes officiels",
                 "Traité de paix",
                 "Sommet climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entre hard et soft : acteurs hybrides, cyber, paramilitaires."
+              "question": "La « puissance grise » désigne souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le traité de non-prolifération (TNP) vise à :",
+              "correctAnswers": [0],
+              "explanation": "1968 : five + non-prolifération + droit à l'énergie pacifique sous contrôle.",
+              "id": "q7",
               "options": [
                 "Limiter l'armement nucléaire à quelques États reconnus",
                 "Armer tous les États",
                 "Supprimer l'ONU",
                 "Interdire l'énergie civile"
               ],
-              "correctAnswers": [0],
-              "explanation": "1968 : five + non-prolifération + droit à l'énergie pacifique sous contrôle."
+              "question": "Le traité de non-prolifération (TNP) vise à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La supériorité navale britannique au XIXe siècle s'appelait :",
+              "correctAnswers": [0],
+              "explanation": "Royal Navy garantissait routes commerciales et équilibre européen.",
+              "id": "q8",
               "options": [
                 "Pax Britannica",
                 "Pax Americana",
                 "Pax Mongolica",
                 "Pax Romana moderne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Royal Navy garantissait routes commerciales et équilibre européen."
+              "question": "La supériorité navale britannique au XIXe siècle s'appelait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le pouvoir de veto au CSNU renforce :",
+              "correctAnswers": [0],
+              "explanation": "P5 peuvent bloquer résolutions contraignantes.",
+              "id": "q9",
               "options": [
                 "Les cinq membres permanents",
                 "Tous les États membres",
                 "Les ONG",
                 "Les entreprises"
               ],
-              "correctAnswers": [0],
-              "explanation": "P5 peuvent bloquer résolutions contraignantes."
+              "question": "Le pouvoir de veto au CSNU renforce :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « puissance territoriale » inclut :",
+              "correctAnswers": [0],
+              "explanation": "Géographie et ressources naturelles fondent capacités et stratégies.",
+              "id": "q10",
               "options": [
                 "Superficie, ressources, position",
                 "Uniquement la langue",
                 "Le nombre de partis",
                 "Les réseaux sociaux seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géographie et ressources naturelles fondent capacités et stratégies."
+              "question": "La « puissance territoriale » inclut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 4"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Puissance — Quiz 5",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles capacités relèvent du domaine cyber stratégique ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Cyber = offensive/defensive sur réseaux ; protection des infrastructures est enjeu de puissance.",
+              "id": "q1",
               "options": [
                 "Espionnage et sabotage informatique",
                 "Only soft culture",
                 "Défense des infrastructures critiques",
                 "Interdiction totale d'Internet"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Cyber = offensive/defensive sur réseaux ; protection des infrastructures est enjeu de puissance."
+              "question": "Quelles capacités relèvent du domaine cyber stratégique ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La Russie mobilise souvent une « puissance » combinant :",
+              "correctAnswers": [0],
+              "explanation": "Gaz, force armée, narratif (RT/Sputnik historiquement) et interventionnisme régional.",
+              "id": "q2",
               "options": [
                 "Ressources énergétiques, armée et communication",
                 "Uniquement le tourisme",
                 "Absence de diplomatie",
                 "Retrait du Conseil de l'Europe seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gaz, force armée, narratif (RT/Sputnik historiquement) et interventionnisme régional."
+              "question": "La Russie mobilise souvent une « puissance » combinant :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un État satellite pendant la Guerre froide était :",
+              "correctAnswers": [0],
+              "explanation": "Bloc de l'Est : régimes alignés sur Moscou (Pacte de Varsovie).",
+              "id": "q3",
               "options": [
                 "Soumis à l'URSS en Europe de l'Est",
                 "Membre du G7",
                 "Neutre suisse",
                 "Colonie française"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bloc de l'Est : régimes alignés sur Moscou (Pacte de Varsovie)."
+              "question": "Un État satellite pendant la Guerre froide était :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La dissuasion étendue (nucléaire) signifie :",
+              "correctAnswers": [0],
+              "explanation": "Parapluie nucléaire américain en Europe en est l'exemple historique.",
+              "id": "q4",
               "options": [
                 "Protéger des alliés par la garantie nucléaire",
                 "Renoncer à l'arme atomique",
                 "Vendre des armes",
                 "Quitter l'OTAN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parapluie nucléaire américain en Europe en est l'exemple historique."
+              "question": "La dissuasion étendue (nucléaire) signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept de « puissance d'influence » au Conseil de l'Europe/UE diffère de :",
+              "correctAnswers": [0],
+              "explanation": "Influence normative et politique sans annexions (modèle européen post-1945).",
+              "id": "q5",
               "options": [
                 "La conquête territoriale classique",
                 "La diplomatie",
                 "Le commerce",
                 "La culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Influence normative et politique sans annexions (modèle européen post-1945)."
+              "question": "Le concept de « puissance d'influence » au Conseil de l'Europe/UE diffère de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'Inde est considérée comme puissance émergente grâce à :",
+              "correctAnswers": [0],
+              "explanation": "1,4 milliard d'habitants, croissance, arsenal nucléaire et projection régionale.",
+              "id": "q6",
               "options": [
                 "Démographie, économie, armée nucléaire",
                 "Absence de frontières",
                 "Retrait de l'ONU",
                 "Monarchie absolue"
               ],
-              "correctAnswers": [0],
-              "explanation": "1,4 milliard d'habitants, croissance, arsenal nucléaire et projection régionale."
+              "question": "L'Inde est considérée comme puissance émergente grâce à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « doctrine Monroe » (1823) visait :",
+              "correctAnswers": [0],
+              "explanation": "Hémisphère occidental comme zone d'influence des États-Unis.",
+              "id": "q7",
               "options": [
                 "Exclure les puissances européennes des Amériques",
                 "Unir l'Europe",
                 "Coloniser l'Afrique",
                 "Créer l'ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hémisphère occidental comme zone d'influence des États-Unis."
+              "question": "La « doctrine Monroe » (1823) visait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un embargo arms signifie :",
+              "correctAnswers": [0],
+              "explanation": "Mesure coercitive limitant l'accès aux matériels militaires.",
+              "id": "q8",
               "options": [
                 "Interdiction de vente d'armes",
                 "Libre commerce d'armes",
                 "Fusion des armées",
                 "Élections"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mesure coercitive limitant l'accès aux matériels militaires."
+              "question": "Un embargo arms signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance spatiale inclut :",
+              "correctAnswers": [0],
+              "explanation": "Renseignement, GPS, communications : enjeu stratégique majeur.",
+              "id": "q9",
               "options": [
                 "Satellites militaires et commerciaux",
                 "Uniquement la science-fiction",
                 "Interdiction des fusées",
                 "Droit local"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renseignement, GPS, communications : enjeu stratégique majeur."
+              "question": "La puissance spatiale inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le réalisme néoclassique (Waltz) distingue :",
+              "correctAnswers": [0],
+              "explanation": "Structure anarchique contraint comportements des États unitaires.",
+              "id": "q10",
               "options": [
                 "Structure systémique et unités",
                 "Seulement les individus",
                 "Uniquement le climat",
                 "Les entreprises"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure anarchique contraint comportements des États unitaires."
+              "question": "Le réalisme néoclassique (Waltz) distingue :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 5"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Puissance — Quiz 6",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels pays sont membres permanents du CSNU avec veto ?",
-              "options": ["France", "Allemagne", "Chine", "Brésil"],
               "correctAnswers": [0, 2],
-              "explanation": "P5 : USA, Russie, Chine, France, Royaume-Uni. Allemagne et Brésil ne sont pas permanents."
+              "explanation": "P5 : USA, Russie, Chine, France, Royaume-Uni. Allemagne et Brésil ne sont pas permanents.",
+              "id": "q1",
+              "options": ["France", "Allemagne", "Chine", "Brésil"],
+              "question": "Quels pays sont membres permanents du CSNU avec veto ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « guerre hybride » combine :",
+              "correctAnswers": [0],
+              "explanation": "Approche multi-domaines sous seuil de guerre ouverte (ex. Crimée 2014).",
+              "id": "q2",
               "options": [
                 "Moyens militaires, cyber, info et économiques",
                 "Uniquement batailles rangées",
                 "Seulement la paix",
                 "Droit canon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Approche multi-domaines sous seuil de guerre ouverte (ex. Crimée 2014)."
+              "question": "La « guerre hybride » combine :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le Japon post-1945 limite sa hard power via :",
+              "correctAnswers": [0],
+              "explanation": "Renonciation à la guerre ; forces « auto-défense » avec interprétation évolutive.",
+              "id": "q3",
               "options": [
                 "Article 9 de la Constitution",
                 "Traité de Rome",
                 "Pacte de Varsovie",
                 "Traité de Tordesillas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renonciation à la guerre ; forces « auto-défense » avec interprétation évolutive."
+              "question": "Le Japon post-1945 limite sa hard power via :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance financière d'une monnaie internationale repose sur :",
+              "correctAnswers": [0],
+              "explanation": "Dollar et euro servent de réserves et d'instrument de sanctions (SWIFT).",
+              "id": "q4",
               "options": [
                 "Confiance, liquidité, réseaux",
                 "Uniquement l'or",
                 "Interdiction du commerce",
                 "Pas de banque centrale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dollar et euro servent de réserves et d'instrument de sanctions (SWIFT)."
+              "question": "La puissance financière d'une monnaie internationale repose sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un proxy war est :",
+              "correctAnswers": [0],
+              "explanation": "Affrontement indirect (ex. Guerre froide en Afrique, Moyen-Orient).",
+              "id": "q5",
               "options": [
                 "Conflit où grandes puissances soutiennent des acteurs locaux",
                 "Guerre sans armes",
                 "Match sportif",
                 "Élection"
               ],
-              "correctAnswers": [0],
-              "explanation": "Affrontement indirect (ex. Guerre froide en Afrique, Moyen-Orient)."
+              "question": "Un proxy war est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La notion de « puissance attractive » s'oppose à :",
+              "correctAnswers": [0],
+              "explanation": "Soft power : faire désirer ce que l'État veut, sans force.",
+              "id": "q6",
               "options": [
                 "La contrainte pure",
                 "La diplomatie",
                 "Le commerce",
                 "La culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soft power : faire désirer ce que l'État veut, sans force."
+              "question": "La notion de « puissance attractive » s'oppose à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le BRICS symbolise :",
+              "correctAnswers": [0],
+              "explanation": "Brésil, Russie, Inde, Chine, Afrique du Sud (+ élargissements) : voix alternative.",
+              "id": "q7",
               "options": [
                 "Regroupement de puissances émergentes/non occidentales",
                 "Alliance militaire atlantique",
                 "Union africaine seule",
                 "Micro-États"
               ],
-              "correctAnswers": [0],
-              "explanation": "Brésil, Russie, Inde, Chine, Afrique du Sud (+ élargissements) : voix alternative."
+              "question": "Le BRICS symbolise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La stratégie de « containment » visait :",
+              "correctAnswers": [0],
+              "explanation": "Kennan/Truman : limiter influence communiste sans guerre totale immédiate.",
+              "id": "q8",
               "options": [
                 "Endiguer l'expansion soviétique",
                 "Conquérir Moscou",
                 "Supprimer l'OTAN",
                 "Créer l'UE"
               ],
-              "correctAnswers": [0],
-              "explanation": "Kennan/Truman : limiter influence communiste sans guerre totale immédiate."
+              "question": "La stratégie de « containment » visait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance législative internationale faible s'explique par :",
+              "correctAnswers": [0],
+              "explanation": "Le droit international lie par consentement ; pas de législateur supranational.",
+              "id": "q9",
               "options": [
                 "Souveraineté des États et absence de gouvernement mondial",
                 "Trop de lois",
                 "Un monde policier",
                 "Pas de traités"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le droit international lie par consentement ; pas de législateur supranational."
+              "question": "La puissance législative internationale faible s'explique par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un État « buffer » sert à :",
+              "correctAnswers": [0],
+              "explanation": "État tampon (ex. Afghanistan historique, Belgique XIXe) réduit friction directe.",
+              "id": "q10",
               "options": [
                 "Séparer des puissances rivales",
                 "Augmenter les conflits volontairement",
                 "Supprimer les frontières",
                 "Créer l'ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "État tampon (ex. Afghanistan historique, Belgique XIXe) réduit friction directe."
+              "question": "Un État « buffer » sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 6"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Puissance — Quiz 7",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels leviers la France utilise-t-elle comme puissance nucléaire moyenne ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Bombe atomique, siège P5 et diplomatie (francophonie, Afrique) composent le profil français.",
+              "id": "q1",
               "options": [
                 "Dissuasion stratégique",
                 "Siège permanent au CSNU",
                 "Abandon du droit international",
                 "Force de frappe et diplomatie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Bombe atomique, siège P5 et diplomatie (francophonie, Afrique) composent le profil français."
+              "question": "Quels leviers la France utilise-t-elle comme puissance nucléaire moyenne ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « puissance maritime » contemporaine inclut :",
+              "correctAnswers": [0],
+              "explanation": "SNLE, porte-avions, patrouilles : sécurité et dissuasion.",
+              "id": "q2",
               "options": [
                 "Sous-marins nucléaires lanceurs",
                 "Uniquement pêche",
                 "Pas de ports",
                 "Désarmement total"
               ],
-              "correctAnswers": [0],
-              "explanation": "SNLE, porte-avions, patrouilles : sécurité et dissuasion."
+              "question": "La « puissance maritime » contemporaine inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept de « leadership » hégémonique libéral (Ikenberry) insiste sur :",
+              "correctAnswers": [0],
+              "explanation": "Ordre basé sur institutions (OMC, FMI) incitant à la participation.",
+              "id": "q3",
               "options": [
                 "Institutions ouvertes et règles",
                 "Fermeture des marchés",
                 "Guerre permanente",
                 "Fin des traités"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre basé sur institutions (OMC, FMI) incitant à la participation."
+              "question": "Le concept de « leadership » hégémonique libéral (Ikenberry) insiste sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La dépendance stratégique en semi-conducteurs illustre :",
+              "correctAnswers": [0],
+              "explanation": "Puissance = contrôle de technologies critiques (Taïwan, lithographie).",
+              "id": "q4",
               "options": [
                 "Vulnérabilité des chaînes d'approvisionnement",
                 "Fin de la tech",
                 "Paix automatique",
                 "Droit romain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puissance = contrôle de technologies critiques (Taïwan, lithographie)."
+              "question": "La dépendance stratégique en semi-conducteurs illustre :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un régime autoritaire peut avoir une puissance :",
+              "correctAnswers": [0],
+              "explanation": "Puissance ≠ démocratie ; capacités coercitives et économiques existent.",
+              "id": "q5",
               "options": [
                 "Matérielle sans légitimité démocratique",
                 "Nulle toujours",
                 "Uniquement soft",
                 "Sans armée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puissance ≠ démocratie ; capacités coercitives et économiques existent."
+              "question": "Un régime autoritaire peut avoir une puissance :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « zone grise » en mer de Chine concerne :",
+              "correctAnswers": [0],
+              "explanation": "Paracels, Spratleys : enjeu de souveraineté et de libre passage.",
+              "id": "q6",
               "options": [
                 "Revendications et îles disputées",
                 "Antarctique",
                 "Méditerranée occidentale seule",
                 "Amazonie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paracels, Spratleys : enjeu de souveraineté et de libre passage."
+              "question": "La « zone grise » en mer de Chine concerne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance d'un État peut décliner par :",
+              "correctAnswers": [0],
+              "explanation": "Épuisement, économie et démographie affectent la position relative.",
+              "id": "q7",
               "options": [
                 "Guerre, dette, vieillissement",
                 "Uniquement victoire",
                 "Trop de traités seuls",
                 "Éducation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Épuisement, économie et démographie affectent la position relative."
+              "question": "La puissance d'un État peut décliner par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept de « puissance structurante » renvoie à :",
+              "correctAnswers": [0],
+              "explanation": "Hégémon libère ordre institutionnel (Bretton Woods, GATT/OMC).",
+              "id": "q8",
               "options": [
                 "Capacité à fixer les règles du système",
                 "Isolement",
                 "Micro-État",
                 "Pas de budget"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hégémon libère ordre institutionnel (Bretton Woods, GATT/OMC)."
+              "question": "Le concept de « puissance structurante » renvoie à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La force de frappe aéroportée française opère depuis :",
+              "correctAnswers": [0],
+              "explanation": "Djibouti, N'Djamena, etc. : projection Afrique.",
+              "id": "q9",
               "options": [
                 "Bases en Afrique et Moyen-Orient historiquement",
                 "Uniquement Paris",
                 "Lune",
                 "Antarctique seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Djibouti, N'Djamena, etc. : projection Afrique."
+              "question": "La force de frappe aéroportée française opère depuis :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La notion de « puissance relative » signifie :",
+              "correctAnswers": [0],
+              "explanation": "Puissance se juge face aux autres acteurs (bilan de forces).",
+              "id": "q10",
               "options": [
                 "Comparaison entre États dans le système",
                 "Absolu sans comparaison",
                 "Uniquement culture",
                 "Pas de mesure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puissance se juge face aux autres acteurs (bilan de forces)."
+              "question": "La notion de « puissance relative » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 7"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Puissance — Quiz 8",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels facteurs expliquent la puissance des États-Unis au XXe siècle ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Industrie, R&D, géographie favorable ; alliances (OTAN) renforcent plutôt qu'affaiblissent.",
+              "id": "q1",
               "options": [
                 "Base industrielle et innovation",
                 "Absence totale de alliances",
                 "Océans protecteurs et ressources",
                 "Isolement du dollar"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Industrie, R&D, géographie favorable ; alliances (OTAN) renforcent plutôt qu'affaiblissent."
+              "question": "Quels facteurs expliquent la puissance des États-Unis au XXe siècle ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « puissance discursive » désigne :",
+              "correctAnswers": [0],
+              "explanation": "Qui cadre le débat (terrorisme, droits humains) oriente politiques.",
+              "id": "q2",
               "options": [
                 "Capacité à imposer un récit légitime",
                 "Silence diplomatique",
                 "Uniquement armes",
                 "Pas de médias"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qui cadre le débat (terrorisme, droits humains) oriente politiques."
+              "question": "La « puissance discursive » désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un État landlocked en Afrique peut souffrir de :",
+              "correctAnswers": [0],
+              "explanation": "Dépendance aux voisins pour accès à la mer (ex. Éthiopie, Mali).",
+              "id": "q3",
               "options": [
                 "Coûts logistiques élevés",
                 "Trop de ports",
                 "Monopole naval",
                 "Pas de voisins"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dépendance aux voisins pour accès à la mer (ex. Éthiopie, Mali)."
+              "question": "Un État landlocked en Afrique peut souffrir de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La course à l'armement nucléaire Inde-Pakistan relève de :",
+              "correctAnswers": [0],
+              "explanation": "Chacun se arme en réponse à l'autre ; dissuasion fragile.",
+              "id": "q4",
               "options": [
                 "Dilemme de sécurité régional",
                 "Union douanière",
                 "Zone euro",
                 "Pax romaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chacun se arme en réponse à l'autre ; dissuasion fragile."
+              "question": "La course à l'armement nucléaire Inde-Pakistan relève de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le « pivot Asie » américain (Obama) visait :",
+              "correctAnswers": [0],
+              "explanation": "Renforcement présence et alliances (Japon, Australie, Philippines).",
+              "id": "q5",
               "options": [
                 "Rééquilibrage face à la Chine",
                 "Abandon du Pacifique",
                 "Fusion avec Russie",
                 "Retrait de l'OTAN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renforcement présence et alliances (Japon, Australie, Philippines)."
+              "question": "Le « pivot Asie » américain (Obama) visait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance d'un veto économique (sanctions SWIFT) est :",
+              "correctAnswers": [0],
+              "explanation": "Exclusion du système de paiement pénalise économie adversaire.",
+              "id": "q6",
               "options": [
                 "Hard power financière",
                 "Soft power seule",
                 "Droit humanitaire",
                 "Culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exclusion du système de paiement pénalise économie adversaire."
+              "question": "La puissance d'un veto économique (sanctions SWIFT) est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept de « superpuissance » s'applique surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Projection mondiale militaire, économique, culturelle.",
+              "id": "q7",
               "options": [
                 "États à capacité globale (USA, URSS)",
                 "Micro-États",
                 "Villes",
                 "ONG"
               ],
-              "correctAnswers": [0],
-              "explanation": "Projection mondiale militaire, économique, culturelle."
+              "question": "Le concept de « superpuissance » s'applique surtout à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La militarisation de l'espace est débattue car :",
+              "correctAnswers": [0],
+              "explanation": "Traité espace 1967 limite armes nucléaires ; nouvelles menaces anti-satellites.",
+              "id": "q8",
               "options": [
                 "Risque d'escalade et débris orbitaux",
                 "Interdit par tous",
                 "Inexistant",
                 "Paix assurée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traité espace 1967 limite armes nucléaires ; nouvelles menaces anti-satellites."
+              "question": "La militarisation de l'espace est débattue car :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un État clientélaire accepte :",
+              "correctAnswers": [0],
+              "explanation": "Relation asymétrique (Guerre froide, Moyen-Orient historique).",
+              "id": "q9",
               "options": [
                 "Subordination en échange de protection/aide",
                 "Indépendance totale",
                 "Pas de traité",
                 "Guerre contre allié"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relation asymétrique (Guerre froide, Moyen-Orient historique)."
+              "question": "Un État clientélaire accepte :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance « smart » en HGGSP invite à :",
+              "correctAnswers": [0],
+              "explanation": "Articulation cohérente hard/soft/diplomatie publique.",
+              "id": "q10",
               "options": [
                 "Combiner instruments selon objectifs",
                 "N'utiliser que la force",
                 "Ignorer le droit",
                 "Quitter l'ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Articulation cohérente hard/soft/diplomatie publique."
+              "question": "La puissance « smart » en HGGSP invite à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 8"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Puissance — Quiz 9",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels territoires sont enjeux de puissance en Arctique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Fonte glace ouvre passages ; pétrole/gaz et pêche attisent rivalités (Russie, USA, Canada).",
+              "id": "q1",
               "options": [
                 "Routes maritimes dégagées",
                 "Ressources énergétiques",
                 "Désert du Sahara central",
                 "Canal de Panama seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Fonte glace ouvre passages ; pétrole/gaz et pêche attisent rivalités (Russie, USA, Canada)."
+              "question": "Quels territoires sont enjeux de puissance en Arctique ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance turque s'exprime via :",
+              "correctAnswers": [0],
+              "explanation": "Détroit, Syrie, Libye, drones Bayraktar : influence régionale.",
+              "id": "q2",
               "options": [
                 "Position géostratégique et armée OTAN",
                 "Absence de frontières",
                 "Pas de diplomatie",
                 "Retrait de l'ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Détroit, Syrie, Libye, drones Bayraktar : influence régionale."
+              "question": "La puissance turque s'exprime via :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept de « puissance d'acteur non étatique » inclut :",
+              "correctAnswers": [0],
+              "explanation": "GAFAM, groupes armés transforment équilibres (limites de souveraineté).",
+              "id": "q3",
               "options": [
                 "Multinationales et cartels",
                 "Uniquement l'ONU",
                 "Seulement rois",
                 "Pas de terrorisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "GAFAM, groupes armés transforment équilibres (limites de souveraineté)."
+              "question": "Le concept de « puissance d'acteur non étatique » inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La dissuasion minimum nucléaire française vise :",
+              "correctAnswers": [0],
+              "explanation": "Concept de dommages inacceptables, pas destruction globale.",
+              "id": "q4",
               "options": [
                 "Frapper capacités vitales adverses",
                 "Conquérir le monde",
                 "Zéro bombe",
                 "Guerre totale systématique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concept de dommages inacceptables, pas destruction globale."
+              "question": "La dissuasion minimum nucléaire française vise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un multipolarisme « instable » peut mener à :",
+              "correctAnswers": [0],
+              "explanation": "Transitions de puissance augmentent risques de conflit (Thucydide).",
+              "id": "q5",
               "options": [
                 "Compétition accrue entre pôles",
                 "Paix perpétuelle automatique",
                 "Fin des États",
                 "Un gouvernement mondial"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transitions de puissance augmentent risques de conflit (Thucydide)."
+              "question": "Un multipolarisme « instable » peut mener à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance des médias internationaux (BBC, CNN, Al Jazeera) est :",
+              "correctAnswers": [0],
+              "explanation": "Framing des événements influence opinions et politiques étrangères.",
+              "id": "q6",
               "options": [
                 "Soft power informationnelle",
                 "Hard power exclusive",
                 "Droit pénal",
                 "Monnaie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Framing des événements influence opinions et politiques étrangères."
+              "question": "La puissance des médias internationaux (BBC, CNN, Al Jazeera) est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le traité INF (1987) concernait :",
+              "correctAnswers": [0],
+              "explanation": "Désarmement Euromissiles ; sortie USA 2019, fin traité.",
+              "id": "q7",
               "options": [
                 "Missiles à portée intermédiaire USA-URSS",
                 "Commerce agricole",
                 "Climat",
                 "Espace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Désarmement Euromissiles ; sortie USA 2019, fin traité."
+              "question": "Le traité INF (1987) concernait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La « puissance agricole » peut devenir géopolitique via :",
+              "correctAnswers": [0],
+              "explanation": "Ukraine/Russie blé : arme économique et humanitaire.",
+              "id": "q8",
               "options": [
                 "Export céréales et crises alimentaires",
                 "Uniquement art",
                 "Pas de famine",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ukraine/Russie blé : arme économique et humanitaire."
+              "question": "La « puissance agricole » peut devenir géopolitique via :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un État sans accès à la mer en Europe :",
+              "correctAnswers": [0],
+              "explanation": "Accords avec voisins pour commerce international.",
+              "id": "q9",
               "options": [
                 "Dépend du transit (ex. Autriche, Suisse)",
                 "A une flotte océanique native",
                 "Pas de commerce",
                 "Guerre obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accords avec voisins pour commerce international."
+              "question": "Un État sans accès à la mer en Europe :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La notion de « puissance civilisationnelle » (Huntington) est :",
+              "correctAnswers": [0],
+              "explanation": "Choc des civilisations (1996) débattu ; simplifie identités.",
+              "id": "q10",
               "options": [
                 "Controversée et critiquée",
                 "Consensus universel",
                 "Juridique ONU",
                 "Test PISA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choc des civilisations (1996) débattu ; simplifie identités."
+              "question": "La notion de « puissance civilisationnelle » (Huntington) est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 9"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Puissance — Quiz 10",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels indicateurs composent un bilan de puissance en HGGSP ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Dépenses militaires, réseau diplomatique et arsenal nucléaire entrent dans les analyses ; les réseaux sociaux ne suffisent pas.",
+              "id": "q1",
               "options": [
                 "Military Spending Index",
                 "Nombre de followers Instagram seul",
                 "Diplomatic network",
                 "Capacité nucléaire"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Dépenses militaires, réseau diplomatique et arsenal nucléaire entrent dans les analyses ; les réseaux sociaux ne suffisent pas."
+              "question": "Quels indicateurs composent un bilan de puissance en HGGSP ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La fin de l'empire soviétique (1991) a créé :",
+              "correctAnswers": [0],
+              "explanation": "Quinze républiques, élargissement OTAN/UE, conflits post-soviétiques.",
+              "id": "q2",
               "options": [
                 "États indépendants et déséquilibres",
                 "Union européenne unique",
                 "Pax mongole",
                 "Fin de la géopolitique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quinze républiques, élargissement OTAN/UE, conflits post-soviétiques."
+              "question": "La fin de l'empire soviétique (1991) a créé :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance « par le droit » suppose :",
+              "correctAnswers": [0],
+              "explanation": "États puissants utilisent aussi institutions juridiques (CIJ, arbitrages).",
+              "id": "q3",
               "options": [
                 "Légitimité normative et respect des traités",
                 "Absence de contrainte",
                 "Guerre seule",
                 "Veto généralisé"
               ],
-              "correctAnswers": [0],
-              "explanation": "États puissants utilisent aussi institutions juridiques (CIJ, arbitrages)."
+              "question": "La puissance « par le droit » suppose :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un État rentier pétrolier tire sa puissance de :",
+              "correctAnswers": [0],
+              "explanation": "Revenus hydrocarbures financent budget, armée, influence (Golfe).",
+              "id": "q4",
               "options": [
                 "Rentes des ressources",
                 "Industrie légère seule",
                 "Pas d'export",
                 "Neutralité suisse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Revenus hydrocarbures financent budget, armée, influence (Golfe)."
+              "question": "Un État rentier pétrolier tire sa puissance de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La stratégie de « offshore balancing » propose :",
+              "correctAnswers": [0],
+              "explanation": "Mearsheimer/Walt : éviter engagement terrestre coûteux (débat USA).",
+              "id": "q5",
               "options": [
                 "S'appuyer sur régionaux plutôt que présence massive",
                 "Occupation permanente partout",
                 "Désarmement unilatéral",
                 "Fin des alliances"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mearsheimer/Walt : éviter engagement terrestre coûteux (débat USA)."
+              "question": "La stratégie de « offshore balancing » propose :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance des organisations terroristes transnationales repose sur :",
+              "correctAnswers": [0],
+              "explanation": "Faible coût, impact psychologique, réseaux clandestins.",
+              "id": "q6",
               "options": [
                 "Asymétrie et propagande",
                 "Flottes de porte-avions",
                 "Siège CSNU",
                 "Monnaie reserve"
               ],
-              "correctAnswers": [0],
-              "explanation": "Faible coût, impact psychologique, réseaux clandestins."
+              "question": "La puissance des organisations terroristes transnationales repose sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le concept de « deep state » en IR est :",
+              "correctAnswers": [0],
+              "explanation": "Débat sur autonomie appareils sécurité vs élus (Turquie, USA).",
+              "id": "q7",
               "options": [
                 "Sujet polémique sur bureaucracies sécuritaires",
                 "Texte ONU",
                 "Théorie prouvée partout",
                 "Carte IGN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat sur autonomie appareils sécurité vs élus (Turquie, USA)."
+              "question": "Le concept de « deep state » en IR est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La puissance européenne de défense (PEDC) vise :",
+              "correctAnswers": [0],
+              "explanation": "Coopération structurée permanente, autonomie stratégique débattue.",
+              "id": "q8",
               "options": [
                 "Compléter capacités militaires UE",
                 "Remplacer tous les États",
                 "Supprimer l'OTAN obligatoirement",
                 "Fin du droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coopération structurée permanente, autonomie stratégique débattue."
+              "question": "La puissance européenne de défense (PEDC) vise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Comparer puissance et influence permet de :",
+              "correctAnswers": [0],
+              "explanation": "Grand budget n'assure pas succès diplomatique (ex. Vietnam, Afghanistan).",
+              "id": "q9",
               "options": [
                 "Distinguer capacités et résultats obtenus",
                 "Confondre tout",
                 "Ignorer le contexte",
                 "Supprimer la géographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grand budget n'assure pas succès diplomatique (ex. Vietnam, Afghanistan)."
+              "question": "Comparer puissance et influence permet de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "En terminale HGGSP, étudier la puissance sert surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Comprendre logiques de domination, coopération et conflictualité entre États.",
+              "id": "q10",
               "options": [
                 "Analyser rivalités et ordre international",
                 "Mémoriser capitales",
                 "Ignorer le droit",
                 "Réduire l'histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comprendre logiques de domination, coopération et conflictualité entre États."
+              "question": "En terminale HGGSP, étudier la puissance sert surtout à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Puissance — Quiz 10"
         }
-      ]
+      ],
+      "title": "Puissance"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Coopération",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Coopération — Quiz 1",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels principes fondent le multilatéralisme ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Multilatéralisme : règles communes via ONU, accords ; rejet de l'unilatéralisme pur.",
+              "id": "q1",
               "options": [
                 "Égalité souveraine formelle",
                 "Domination d'un empire",
                 "Institutions communes",
                 "Recours exclusif à la guerre"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Multilatéralisme : règles communes via ONU, accords ; rejet de l'unilatéralisme pur."
+              "question": "Quels principes fondent le multilatéralisme ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La Charte des Nations unies date de :",
-              "options": ["1945", "1919", "1789", "2001"],
               "correctAnswers": [0],
-              "explanation": "San Francisco, après WWII ; succède à la SDN."
+              "explanation": "San Francisco, après WWII ; succède à la SDN.",
+              "id": "q2",
+              "options": ["1945", "1919", "1789", "2001"],
+              "question": "La Charte des Nations unies date de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'OMC succède principalement au :",
+              "correctAnswers": [0],
+              "explanation": "1995 : organisation du commerce basée sur négociations multilatérales.",
+              "id": "q3",
               "options": [
                 "GATT",
                 "Pacte de Varsovie",
                 "Comecon",
                 "Traité de Versailles seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "1995 : organisation du commerce basée sur négociations multilatérales."
+              "question": "L'OMC succède principalement au :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un traité international lie :",
+              "correctAnswers": [0],
+              "explanation": "Pacta sunt servanda ; ratification nationale requise (sauf signature simple selon cas).",
+              "id": "q4",
               "options": [
                 "Les États signataires qui l'ont ratifié",
                 "Tous les humains sans ratification",
                 "Seulement les ONG",
                 "Uniquement l'UE"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pacta sunt servanda ; ratification nationale requise (sauf signature simple selon cas)."
+              "question": "Un traité international lie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération sécuritaire européenne post-1945 inclut :",
+              "correctAnswers": [0],
+              "explanation": "1949 Conseil Europe (droits) ; OTAN défense occidentale.",
+              "id": "q5",
               "options": [
                 "Conseil de l'Europe et OTAN",
                 "Pacte de Varsovie seul",
                 "Isolation",
                 "Fin des traités"
               ],
-              "correctAnswers": [0],
-              "explanation": "1949 Conseil Europe (droits) ; OTAN défense occidentale."
+              "question": "La coopération sécuritaire européenne post-1945 inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Les opérations de maintien de la paix ONU (Casques bleus) :",
+              "correctAnswers": [0],
+              "explanation": "Chapitre VI/VII ; neutralité et mandat CSNU.",
+              "id": "q6",
               "options": [
                 "Nécessitent consentement des parties",
                 "Invadent sans mandat",
                 "Remplacent gouvernements",
                 "Sont privées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chapitre VI/VII ; neutralité et mandat CSNU."
+              "question": "Les opérations de maintien de la paix ONU (Casques bleus) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'Accord de Paris (2015) concerne :",
+              "correctAnswers": [0],
+              "explanation": "Limiter réchauffement ; contributions déterminées au niveau national.",
+              "id": "q7",
               "options": ["Climat", "Commerce armes", "Espace", "Pêche seule"],
-              "correctAnswers": [0],
-              "explanation": "Limiter réchauffement ; contributions déterminées au niveau national."
+              "question": "L'Accord de Paris (2015) concerne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie multilatérale se déroule souvent à :",
+              "correctAnswers": [0],
+              "explanation": "Sièges ONU, agences, conférences (COP, etc.).",
+              "id": "q8",
               "options": [
                 "New York, Genève, Vienne",
                 "Uniquement capitales",
                 "Pas de lieux",
                 "Mars"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sièges ONU, agences, conférences (COP, etc.)."
+              "question": "La diplomatie multilatérale se déroule souvent à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La Cour pénale internationale (CPI) juge :",
+              "correctAnswers": [0],
+              "explanation": "Génocide, crimes contre l'humanité, crimes de guerre ; complémentarité.",
+              "id": "q9",
               "options": [
                 "Crimes internationaux majeurs",
                 "Contrats privés",
                 "Amendes routières",
                 "Divorces"
               ],
-              "correctAnswers": [0],
-              "explanation": "Génocide, crimes contre l'humanité, crimes de guerre ; complémentarité."
+              "question": "La Cour pénale internationale (CPI) juge :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération régionale africaine passe par :",
+              "correctAnswers": [0],
+              "explanation": "UA succède OUA ; paix, intégration économique (ZLECAf en projet).",
+              "id": "q10",
               "options": [
                 "Union africaine",
                 "OTAN",
                 "ASEAN seule",
                 "Mercosur seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "UA succède OUA ; paix, intégration économique (ZLECAf en projet)."
+              "question": "La coopération régionale africaine passe par :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 1"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Coopération — Quiz 2",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels objectifs poursuit l'Union européenne comme projet de coopération ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Schuman/Monnet : paix par intégration économique et institutions supranationales.",
+              "id": "q1",
               "options": [
                 "Paix entre membres",
                 "Guerre permanente",
                 "Marché unique et politiques communes",
                 "Isolement du droit"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Schuman/Monnet : paix par intégration économique et institutions supranationales."
+              "question": "Quels objectifs poursuit l'Union européenne comme projet de coopération ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le principe de subsidiarité signifie :",
+              "correctAnswers": [0],
+              "explanation": "UE n'agit que si mieux qu'État ou région.",
+              "id": "q2",
               "options": [
                 "Décider au niveau le plus pertinent",
                 "Tout à Bruxelles",
                 "Tout local sans lien",
                 "Fin de l'État"
               ],
-              "correctAnswers": [0],
-              "explanation": "UE n'agit que si mieux qu'État ou région."
+              "question": "Le principe de subsidiarité signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'espace Schengen concerne :",
+              "correctAnswers": [0],
+              "explanation": "Suppression contrôles aux frontières internes (avec Dublin, etc.).",
+              "id": "q3",
               "options": [
                 "Libre circulation des personnes",
                 "Monnaie unique seule",
                 "Armée commune obligatoire",
                 "Langue unique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Suppression contrôles aux frontières internes (avec Dublin, etc.)."
+              "question": "L'espace Schengen concerne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le FMI aide surtout via :",
+              "correctAnswers": [0],
+              "explanation": "Stabilité financière internationale ; ajustements structurels critiqués.",
+              "id": "q4",
               "options": [
                 "Prêts conditionnés et surveillance",
                 "Guerre",
                 "Colonisation",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stabilité financière internationale ; ajustements structurels critiqués."
+              "question": "Le FMI aide surtout via :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La Banque mondiale finance surtout :",
+              "correctAnswers": [0],
+              "explanation": "Infrastructures, santé, éducation dans pays membres.",
+              "id": "q5",
               "options": [
                 "Projets développement",
                 "Armes",
                 "Élections locales seules",
                 "Casinos"
               ],
-              "correctAnswers": [0],
-              "explanation": "Infrastructures, santé, éducation dans pays membres."
+              "question": "La Banque mondiale finance surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un sommet du G20 sert à :",
+              "correctAnswers": [0],
+              "explanation": "Crises 2008 renforcent forum ; pas de secrétariat permanent lourd.",
+              "id": "q6",
               "options": [
                 "Coordonner économie mondiale",
                 "Remplacer l'ONU",
                 "Éliminer États",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Crises 2008 renforcent forum ; pas de secrétariat permanent lourd."
+              "question": "Un sommet du G20 sert à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération humanitaire repose sur :",
+              "correctAnswers": [0],
+              "explanation": "CICR, OCHA : aide aux populations vulnérables.",
+              "id": "q7",
               "options": [
                 "Principes neutralité, impartialité, indépendance",
                 "Partisanat armé",
                 "Profit seul",
                 "Ignorer le droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "CICR, OCHA : aide aux populations vulnérables."
+              "question": "La coopération humanitaire repose sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le droit international humanitaire protège :",
+              "correctAnswers": [0],
+              "explanation": "Conventions de Genève : civils, prisonniers, symboles.",
+              "id": "q8",
               "options": [
                 "Victimes de conflits armés",
                 "Uniquement combattants",
                 "Entreprises",
                 "Animaux seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conventions de Genève : civils, prisonniers, symboles."
+              "question": "Le droit international humanitaire protège :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La COP réunit :",
+              "correctAnswers": [0],
+              "explanation": "Convention cadre UNFCCC ; négociations annuelles.",
+              "id": "q9",
               "options": [
                 "Conférences parties climat",
                 "Conseil OTAN",
                 "Banque centrale",
                 "FIFA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention cadre UNFCCC ; négociations annuelles."
+              "question": "La COP réunit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération franco-allemande est pivot pour :",
+              "correctAnswers": [0],
+              "explanation": "Traité Élysée 1963 ; moteur historique intégration.",
+              "id": "q10",
               "options": [
                 "Construction européenne",
                 "Fin de l'UE",
                 "Guerre",
                 "Retrait ONU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traité Élysée 1963 ; moteur historique intégration."
+              "question": "La coopération franco-allemande est pivot pour :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 2"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Coopération — Quiz 3",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mécanismes favorisent la coopération internationale ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Institutions et droit permettent coordination ; la guerre détruit coopération.",
+              "id": "q1",
               "options": [
                 "Traités et accords",
                 "Secret total sans dialogue",
                 "Organisations internationales",
                 "Guerre préventive systématique"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Institutions et droit permettent coordination ; la guerre détruit coopération."
+              "question": "Quels mécanismes favorisent la coopération internationale ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'ASEAN regroupe surtout :",
+              "correctAnswers": [0],
+              "explanation": "10 membres ; économie, dialogue régional (sans défense intégrée).",
+              "id": "q2",
               "options": [
                 "Asie du Sud-Est",
                 "Amérique latine",
                 "Scandinavie",
                 "Maghreb"
               ],
-              "correctAnswers": [0],
-              "explanation": "10 membres ; économie, dialogue régional (sans défense intégrée)."
+              "question": "L'ASEAN regroupe surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le Mercosur est un :",
+              "correctAnswers": [0],
+              "explanation": "Brésil, Argentine, etc. ; libre-échange partiel.",
+              "id": "q3",
               "options": [
                 "Marché commun régional sud-américain",
                 "Alliance militaire",
                 "Monnaie mondiale",
                 "Tribunal pénal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Brésil, Argentine, etc. ; libre-échange partiel."
+              "question": "Le Mercosur est un :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie climatique vise à :",
+              "correctAnswers": [0],
+              "explanation": "Kyoto, Paris : objectifs collectifs, responsabilités communes différenciées.",
+              "id": "q4",
               "options": [
                 "Réduire émissions via accords",
                 "Augmenter charbon",
                 "Fin ONU",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Kyoto, Paris : objectifs collectifs, responsabilités communes différenciées."
+              "question": "La diplomatie climatique vise à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un régime international (KRASner) est :",
+              "correctAnswers": [0],
+              "explanation": "Ex. non-prolifération, commerce : coordonne attentes États.",
+              "id": "q5",
               "options": [
                 "Ensemble de principes, normes, règles, procédures",
                 "Un gouvernement mondial",
                 "Une entreprise",
                 "Une armée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. non-prolifération, commerce : coordonne attentes États."
+              "question": "Un régime international (KRASner) est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération dans l'OTAN repose sur :",
+              "correctAnswers": [0],
+              "explanation": "Alliance défensive ; 2 % PIB débattu.",
+              "id": "q6",
               "options": [
                 "Article 5 et planification commune",
                 "Un État seul",
                 "Pas de budget",
                 "Secret défense zéro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alliance défensive ; 2 % PIB débattu."
+              "question": "La coopération dans l'OTAN repose sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'UNESCO promeut :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine mondial, programmes éducatifs.",
+              "id": "q7",
               "options": [
                 "Éducation, science, culture",
                 "Guerre",
                 "Armement",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine mondial, programmes éducatifs."
+              "question": "L'UNESCO promeut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La responsabilité de protéger (R2P) concerne :",
+              "correctAnswers": [0],
+              "explanation": "2005 : souveraineté + devoir protéger populations ; controversé (Libye).",
+              "id": "q8",
               "options": [
                 "Prévenir atrocités massives",
                 "Invasion systématique",
                 "Commerce seul",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "2005 : souveraineté + devoir protéger populations ; controversé (Libye)."
+              "question": "La responsabilité de protéger (R2P) concerne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération policière Interpol aide à :",
+              "correctAnswers": [0],
+              "explanation": "Notices rouges ; pas de police propre armée.",
+              "id": "q9",
               "options": [
                 "Coordonner lutte criminalité transnationale",
                 "Remplacer États",
                 "Guerre nucléaire",
                 "Climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Notices rouges ; pas de police propre armée."
+              "question": "La coopération policière Interpol aide à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le libéralisme en RI valorise :",
+              "correctAnswers": [0],
+              "explanation": "Keohane/Nye : coopération réduit conflits via commerce et IO.",
+              "id": "q10",
               "options": [
                 "Institutions et interdépendance",
                 "Guerre permanente",
                 "Isolement",
                 "Fin traités"
               ],
-              "correctAnswers": [0],
-              "explanation": "Keohane/Nye : coopération réduit conflits via commerce et IO."
+              "question": "Le libéralisme en RI valorise :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 3"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Coopération — Quiz 4",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels défis poussent à la coopération transnationale ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Enjeux globaux dépassent frontières ; cyber aussi mais pandémie/climat sont classiques HGGSP.",
+              "id": "q1",
               "options": [
                 "Changement climatique",
                 "Pandémies",
                 "Isolement volontaire",
                 "Cybercriminalité"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Enjeux globaux dépassent frontières ; cyber aussi mais pandémie/climat sont classiques HGGSP."
+              "question": "Quels défis poussent à la coopération transnationale ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'OMS relève de :",
-              "options": ["Système Nations unies", "OTAN", "Mercosur", "OPEP"],
               "correctAnswers": [0],
-              "explanation": "Agence spécialisée ; santé publique mondiale (COVID-19)."
+              "explanation": "Agence spécialisée ; santé publique mondiale (COVID-19).",
+              "id": "q2",
+              "options": ["Système Nations unies", "OTAN", "Mercosur", "OPEP"],
+              "question": "L'OMS relève de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le protocole de Kyoto (1997) a introduit :",
+              "correctAnswers": [0],
+              "explanation": "Premier accord chiffré ; USA non ratifié ; remplacé logiquement par Paris.",
+              "id": "q3",
               "options": [
                 "Objectifs binding pour pays développés",
                 "Fin du pétrole",
                 "Guerre climat",
                 "Monnaie verte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Premier accord chiffré ; USA non ratifié ; remplacé logiquement par Paris."
+              "question": "Le protocole de Kyoto (1997) a introduit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La zone euro est :",
+              "correctAnswers": [0],
+              "explanation": "BCE ; 20+ États partagent l'euro.",
+              "id": "q4",
               "options": [
                 "Union monétaire UE",
                 "Alliance militaire",
                 "ONU",
                 "ASEAN"
               ],
-              "correctAnswers": [0],
-              "explanation": "BCE ; 20+ États partagent l'euro."
+              "question": "La zone euro est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie parlementaire inclut :",
+              "correctAnswers": [0],
+              "explanation": "Parlements échangent, contrôlent exécutifs sur affaires extérieures.",
+              "id": "q5",
               "options": [
                 "Assemblée parlementaire UE, OSCE",
                 "Uniquement chefs État",
                 "Pas de débat",
                 "Armée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parlements échangent, contrôlent exécutifs sur affaires extérieures."
+              "question": "La diplomatie parlementaire inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un accord de libre-échange vise à :",
+              "correctAnswers": [0],
+              "explanation": "CETA, accords UE-Mercosur négociés longtemps.",
+              "id": "q6",
               "options": [
                 "Réduire barrières douanières",
                 "Fermer frontières",
                 "Guerre",
                 "Supprimer droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "CETA, accords UE-Mercosur négociés longtemps."
+              "question": "Un accord de libre-échange vise à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La Cour internationale de Justice tranche :",
+              "correctAnswers": [0],
+              "explanation": "CIJ à La Haye ; consentement des parties souvent requis.",
+              "id": "q7",
               "options": [
                 "Différends entre États",
                 "Crimes individuels",
                 "Divorces",
                 "Amendes"
               ],
-              "correctAnswers": [0],
-              "explanation": "CIJ à La Haye ; consentement des parties souvent requis."
+              "question": "La Cour internationale de Justice tranche :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération franco-britannique (Traité Lancaster House) porte sur :",
+              "correctAnswers": [0],
+              "explanation": "2010 : partage capacités défense post-Brexit partiellement maintenu.",
+              "id": "q8",
               "options": [
                 "Défense et nucléaire",
                 "Monnaie unique",
                 "Schengen",
                 "Agriculture seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "2010 : partage capacités défense post-Brexit partiellement maintenu."
+              "question": "La coopération franco-britannique (Traité Lancaster House) porte sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le Programme alimentaire mondial (PAM) :",
+              "correctAnswers": [0],
+              "explanation": "Prix Nobel paix 2020 ; logistique humanitaire.",
+              "id": "q9",
               "options": [
                 "Lutte faim en crises",
                 "Armement",
                 "Espace",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prix Nobel paix 2020 ; logistique humanitaire."
+              "question": "Le Programme alimentaire mondial (PAM) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La confiance mutuelle en coopération est :",
+              "correctAnswers": [0],
+              "explanation": "Sans confiance, triche et défection (théorie jeux) minent régimes.",
+              "id": "q10",
               "options": [
                 "Condition de stabilité des accords",
                 "Inutile",
                 "Interdite",
                 "Militaire seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sans confiance, triche et défection (théorie jeux) minent régimes."
+              "question": "La confiance mutuelle en coopération est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 4"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Coopération — Quiz 5",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels instruments de soft law existent en coopération internationale ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Soft law oriente sans contrainte juridique forte ; utile en environnement et droits.",
+              "id": "q1",
               "options": [
                 "Déclarations et résolutions non contraignantes",
                 "Constitution mondiale",
                 "Codes de conduite et guidelines",
                 "Invasion"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Soft law oriente sans contrainte juridique forte ; utile en environnement et droits."
+              "question": "Quels instruments de soft law existent en coopération internationale ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le Conseil de l'Europe (47 membres) surveille surtout :",
+              "correctAnswers": [0],
+              "explanation": "Cour EDH Strasbourg ; distinct de l'UE.",
+              "id": "q2",
               "options": [
                 "Droits de l'homme (CEDH)",
                 "Commerce OMC",
                 "Pétrole",
                 "Espace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cour EDH Strasbourg ; distinct de l'UE."
+              "question": "Le Conseil de l'Europe (47 membres) surveille surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération transfrontalière en Europe inclut :",
+              "correctAnswers": [0],
+              "explanation": "Projets UE liant régions voisines.",
+              "id": "q3",
               "options": [
                 "Euro-régions et INTERREG",
                 "Guerre",
                 "Fin frontières administratives",
                 "Colonisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Projets UE liant régions voisines."
+              "question": "La coopération transfrontalière en Europe inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'AIEA contrôle :",
+              "correctAnswers": [0],
+              "explanation": "Inspections Iran, etc. ; non-prolifération.",
+              "id": "q4",
               "options": [
                 "Usage pacifique nucléaire",
                 "Armée OTAN",
                 "Pêche",
                 "Football"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inspections Iran, etc. ; non-prolifération."
+              "question": "L'AIEA contrôle :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un cessez-le-feu négocié illustre :",
+              "correctAnswers": [0],
+              "explanation": "Accords Oslo, Minsk (débattus) : tentatives coopératives.",
+              "id": "q5",
               "options": [
                 "Diplomatie de paix",
                 "Victoire totale",
                 "Absence dialogue",
                 "Fin droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accords Oslo, Minsk (débattus) : tentatives coopératives."
+              "question": "Un cessez-le-feu négocié illustre :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération sud-sud désigne :",
+              "correctAnswers": [0],
+              "explanation": "BRICS, IBSA : échanges sans pivot Nord.",
+              "id": "q6",
               "options": [
                 "Entre pays en développement",
                 "Uniquement G7",
                 "OTAN-UE",
                 "Antarctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "BRICS, IBSA : échanges sans pivot Nord."
+              "question": "La coopération sud-sud désigne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le droit de la mer (CNUDM) régit :",
+              "correctAnswers": [0],
+              "explanation": "1982 : ZEE, détroit, plateau continental.",
+              "id": "q7",
               "options": [
                 "Zones maritimes et navigation",
                 "Espace",
                 "Air seul",
                 "Internet"
               ],
-              "correctAnswers": [0],
-              "explanation": "1982 : ZEE, détroit, plateau continental."
+              "question": "Le droit de la mer (CNUDM) régit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie sportive (JO) peut :",
+              "correctAnswers": [0],
+              "explanation": "Ping-pong USA-Chine 1971 ; soft power limité.",
+              "id": "q8",
               "options": [
                 "Faciliter échanges symboliques",
                 "Remplacer traités",
                 "Garantir paix",
                 "Supprimer conflits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ping-pong USA-Chine 1971 ; soft power limité."
+              "question": "La diplomatie sportive (JO) peut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'integration européenne « élargie » depuis 2004 a :",
+              "correctAnswers": [0],
+              "explanation": "Élargissement majeur ; débats cohésion et valeurs.",
+              "id": "q9",
               "options": [
                 "Intégré ex-bloc de l'Est",
                 "Supprimé États",
                 "Fin ONU",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Élargissement majeur ; débats cohésion et valeurs."
+              "question": "L'integration européenne « élargie » depuis 2004 a :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération sécuritaire OSCE inclut :",
+              "correctAnswers": [0],
+              "explanation": "57 membres ; dialogue Est-Ouest post-Guerre froide.",
+              "id": "q10",
               "options": [
                 "Observation élections, Minsk",
                 "OTAN article 5",
                 "Monnaie",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "57 membres ; dialogue Est-Ouest post-Guerre froide."
+              "question": "La coopération sécuritaire OSCE inclut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 5"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Coopération — Quiz 6",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels acteurs participent à la gouvernance mondiale ?",
+              "correctAnswers": [0, 1],
+              "explanation": "États restent centraux ; IO et parfois ONG/entreprises dans forums (G20, COP).",
+              "id": "q1",
               "options": [
                 "États",
                 "Organisations internationales",
                 "Uniquement entreprises sans États",
                 "Société civile consultée"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "États restent centraux ; IO et parfois ONG/entreprises dans forums (G20, COP)."
+              "question": "Quels acteurs participent à la gouvernance mondiale ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le principe « common but differentiated responsibilities » concerne :",
-              "options": ["Climat", "Football", "Monnaie", "Espace"],
               "correctAnswers": [0],
-              "explanation": "Pays développés historiquement plus émetteurs ; aide aux PVD."
+              "explanation": "Pays développés historiquement plus émetteurs ; aide aux PVD.",
+              "id": "q2",
+              "options": ["Climat", "Football", "Monnaie", "Espace"],
+              "question": "Le principe « common but differentiated responsibilities » concerne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie de sommet permet :",
+              "correctAnswers": [0],
+              "explanation": "G7, G20, bilatéraux : impulsions politiques.",
+              "id": "q3",
               "options": [
                 "Décisions rapides au plus haut niveau",
                 "Remplacer tout droit",
                 "Guerre",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "G7, G20, bilatéraux : impulsions politiques."
+              "question": "La diplomatie de sommet permet :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le traité sur le commerce des armes (ATT) vise :",
+              "correctAnswers": [0],
+              "explanation": "2014 : réduire flux vers zones conflit/droits humains violés.",
+              "id": "q4",
               "options": [
                 "Réguler transferts d'armes",
                 "Libre vente",
                 "Fin armée",
                 "Espace"
               ],
-              "correctAnswers": [0],
-              "explanation": "2014 : réduire flux vers zones conflit/droits humains violés."
+              "question": "Le traité sur le commerce des armes (ATT) vise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération judiciaire européenne (Eurojust) cible :",
+              "correctAnswers": [0],
+              "explanation": "Coordination enquêtes UE.",
+              "id": "q5",
               "options": [
                 "Criminalité transfrontière",
                 "Agriculture",
                 "Climat",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coordination enquêtes UE."
+              "question": "La coopération judiciaire européenne (Eurojust) cible :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un peacebuilding post-conflit inclut :",
+              "correctAnswers": [0],
+              "explanation": "ONU, banques : stabilisation long terme.",
+              "id": "q6",
               "options": [
                 "Institutions, réconciliation, développement",
                 "Occupation éternelle",
                 "Pas d'aide",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "ONU, banques : stabilisation long terme."
+              "question": "Un peacebuilding post-conflit inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La Francophonie est un espace de :",
+              "correctAnswers": [0],
+              "explanation": "88 États/gouvernements ; éducation, démocratie.",
+              "id": "q7",
               "options": [
                 "Coopération linguistique et politique",
                 "Monnaie unique",
                 "Armée",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "88 États/gouvernements ; éducation, démocratie."
+              "question": "La Francophonie est un espace de :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le Commonwealth relie surtout :",
+              "correctAnswers": [0],
+              "explanation": "Coopération politique et économique légère.",
+              "id": "q8",
               "options": [
                 "Ancien empire britannique",
                 "Amérique latine",
                 "Scandinavie",
                 "Maghreb"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coopération politique et économique légère."
+              "question": "Le Commonwealth relie surtout :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La solidarité internationale en aide publique (APD) :",
+              "correctAnswers": [0],
+              "explanation": "Peu de pays atteignent ; débat efficacité et conditionnalité.",
+              "id": "q9",
               "options": [
                 "0,7 % RNB objectif ONU pour pays développés",
                 "10 % obligatoire",
                 "Zéro",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peu de pays atteignent ; débat efficacité et conditionnalité."
+              "question": "La solidarité internationale en aide publique (APD) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération Chine-Afrique (FOCAC) illustre :",
+              "correctAnswers": [0],
+              "explanation": "Investissements, prêts, infrastructures ; débats dette.",
+              "id": "q10",
               "options": [
                 "Partenariat économique et politique",
                 "Isolation",
                 "OTAN",
                 "Mercosur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Investissements, prêts, infrastructures ; débats dette."
+              "question": "La coopération Chine-Afrique (FOCAC) illustre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 6"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Coopération — Quiz 7",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels obstacles freinent la coopération internationale ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Égoïsme national et free-rider (climat, sécurité) affaiblissent accords ; institutions existent mais insuffisantes parfois.",
+              "id": "q1",
               "options": [
                 "Intérêts nationaux divergents",
                 "Unanimité parfaite permanente",
                 "Free-riding",
                 "Manque total d'institutions"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Égoïsme national et free-rider (climat, sécurité) affaiblissent accords ; institutions existent mais insuffisantes parfois."
+              "question": "Quels obstacles freinent la coopération internationale ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le Brexit a montré :",
+              "correctAnswers": [0],
+              "explanation": "Négociations longues ; nouvelles frontières douanières.",
+              "id": "q2",
               "options": [
                 "Difficulté de quitter intégration profonde",
                 "Facilité totale",
                 "Fin commerce",
                 "Guerre UE-RU"
               ],
-              "correctAnswers": [0],
-              "explanation": "Négociations longues ; nouvelles frontières douanières."
+              "question": "Le Brexit a montré :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie humanitaire négocie :",
+              "correctAnswers": [0],
+              "explanation": "CICR dialogue belligérants pour corridors.",
+              "id": "q3",
               "options": [
                 "Accès aux victimes",
                 "Armement",
                 "Colonisation",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "CICR dialogue belligérants pour corridors."
+              "question": "La diplomatie humanitaire négocie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le Pacte vert européen vise :",
+              "correctAnswers": [0],
+              "explanation": "Fit for 55 ; taxonomie, ETS renforcé.",
+              "id": "q4",
               "options": [
                 "Neutralité carbone 2050",
                 "Charbon illimité",
                 "Fin agriculture",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fit for 55 ; taxonomie, ETS renforcé."
+              "question": "Le Pacte vert européen vise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération antiterroriste UNCTC :",
+              "correctAnswers": [0],
+              "explanation": "Sanctions listes, normes sécurité aérienne.",
+              "id": "q5",
               "options": [
                 "Coordonne résolutions CSNU",
                 "Remplace États",
                 "Guerre seule",
                 "Climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sanctions listes, normes sécurité aérienne."
+              "question": "La coopération antiterroriste UNCTC :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un accord bilateral de sécurité (AUKUS) montre :",
+              "correctAnswers": [0],
+              "explanation": "USA-UK-Australie sous-marins ; minilateralisme.",
+              "id": "q6",
               "options": [
                 "Coalitions ad hoc",
                 "Fin multilatéralisme total",
                 "ONU seule",
                 "Mercosur"
               ],
-              "correctAnswers": [0],
-              "explanation": "USA-UK-Australie sous-marins ; minilateralisme."
+              "question": "Un accord bilateral de sécurité (AUKUS) montre :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie climat « just transition » pense :",
+              "correctAnswers": [0],
+              "explanation": "Accompagner reconversion (charbon, acier).",
+              "id": "q7",
               "options": [
                 "Travailleurs et territoires dépendants fossiles",
                 "Uniquement urbains",
                 "Guerre",
                 "Pas emploi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accompagner reconversion (charbon, acier)."
+              "question": "La diplomatie climat « just transition » pense :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mécanisme de dialogue Iran-JCPOA concernait :",
+              "correctAnswers": [0],
+              "explanation": "2015 accord ; USA sortie 2018 complique coopération.",
+              "id": "q8",
               "options": [
                 "Programme nucléaire iranien",
                 "Football",
                 "Pêche",
                 "Espace"
               ],
-              "correctAnswers": [0],
-              "explanation": "2015 accord ; USA sortie 2018 complique coopération."
+              "question": "Le mécanisme de dialogue Iran-JCPOA concernait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération dans l'Arctique (Conseil) exclut :",
+              "correctAnswers": [0],
+              "explanation": "Conseil Arctique : science, environnement ; pas défense.",
+              "id": "q9",
               "options": [
                 "Questions sécurité militaire du mandat",
                 "Environnement",
                 "Peuples autochtones",
                 "Science"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conseil Arctique : science, environnement ; pas défense."
+              "question": "La coopération dans l'Arctique (Conseil) exclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La paradiplomatie désigne :",
+              "correctAnswers": [0],
+              "explanation": "Régions, villes signent accords, réseaux (C40 climat).",
+              "id": "q10",
               "options": [
                 "Action internationale des collectivités",
                 "Uniquement président",
                 "Guerre",
                 "ONU seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Régions, villes signent accords, réseaux (C40 climat)."
+              "question": "La paradiplomatie désigne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 7"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Coopération — Quiz 8",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels exemples illustrent la coopération en matière de droits humains ?",
+              "correctAnswers": [0, 1],
+              "explanation": "DUDH déclarative ; pactes onusiens et conventions créent obligations ; pas d'interdiction des normes.",
+              "id": "q1",
               "options": [
                 "DUDH 1948",
                 "Convention contre torture",
                 "Interdiction totale de toute norme",
                 "Pacte civil et politique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "DUDH déclarative ; pactes onusiens et conventions créent obligations ; pas d'interdiction des normes."
+              "question": "Quels exemples illustrent la coopération en matière de droits humains ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le HCR protège :",
+              "correctAnswers": [0],
+              "explanation": "Convention 1951 ; camps, resettlement.",
+              "id": "q2",
               "options": [
                 "Réfugiés et déplacés",
                 "Investisseurs",
                 "Armées",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention 1951 ; camps, resettlement."
+              "question": "Le HCR protège :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération vaccinale COVAX visait :",
+              "correctAnswers": [0],
+              "explanation": "Inégalités Nord-Sud mises en lumière.",
+              "id": "q3",
               "options": [
                 "Accès équitable vaccins COVID",
                 "Monopole un pays",
                 "Fin OMS",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inégalités Nord-Sud mises en lumière."
+              "question": "La coopération vaccinale COVAX visait :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le principe de non-ingérence est contredit par :",
+              "correctAnswers": [0],
+              "explanation": "Tension souveraineté vs droits universels.",
+              "id": "q4",
               "options": [
                 "R2P et sanctions",
                 "Diplomatie",
                 "Commerce",
                 "Culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tension souveraineté vs droits universels."
+              "question": "Le principe de non-ingérence est contredit par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération euro-méditerranéenne (UPM) concerne :",
+              "correctAnswers": [0],
+              "explanation": "Barcelone 1995 ; paix, développement (limites politiques).",
+              "id": "q5",
               "options": [
                 "Région méditerranée",
                 "Pacifique",
                 "Arctique seul",
                 "Antarctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Barcelone 1995 ; paix, développement (limites politiques)."
+              "question": "La coopération euro-méditerranéenne (UPM) concerne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un traité de désarmement bilatéral USA-Russie (START) :",
+              "correctAnswers": [0],
+              "explanation": "Successeurs SALT ; New START prolongé.",
+              "id": "q6",
               "options": [
                 "Limite ogives stratégiques",
                 "Augmente armes",
                 "Fin ONU",
                 "Climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Successeurs SALT ; New START prolongé."
+              "question": "Un traité de désarmement bilatéral USA-Russie (START) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération scientifique CERN montre :",
+              "correctAnswers": [0],
+              "explanation": "Physique des particules ; Europe et partenaires mondiaux.",
+              "id": "q7",
               "options": [
                 "Projets communs au-delà conflits",
                 "Guerre",
                 "Secret total",
                 "Fin science"
               ],
-              "correctAnswers": [0],
-              "explanation": "Physique des particules ; Europe et partenaires mondiaux."
+              "question": "La coopération scientifique CERN montre :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La gouvernance Internet multistakeholder inclut :",
+              "correctAnswers": [0],
+              "explanation": "ICANN, IGF : débat souveraineté numérique.",
+              "id": "q8",
               "options": [
                 "États, entreprises, société civile",
                 "Uniquement armées",
                 "Personne",
                 "ONU seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "ICANN, IGF : débat souveraineté numérique."
+              "question": "La gouvernance Internet multistakeholder inclut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération anti-piraterie (Corne de l'Afrique) :",
+              "correctAnswers": [0],
+              "explanation": "Atalanta, etc. ; sécuriser routes.",
+              "id": "q9",
               "options": [
                 "Opérations navales coordonnées ONU/UE/OTAN",
                 "Un pays seul",
                 "Pas de mer",
                 "Climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Atalanta, etc. ; sécuriser routes."
+              "question": "La coopération anti-piraterie (Corne de l'Afrique) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le « multilatéralisme efficace » (Macron, ONU) plaide pour :",
+              "correctAnswers": [0],
+              "explanation": "Débat réforme CSNU, financement PKO.",
+              "id": "q10",
               "options": [
                 "Réformes institutions et engagement collectif",
                 "Unilatéralisme",
                 "Fin traités",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat réforme CSNU, financement PKO."
+              "question": "Le « multilatéralisme efficace » (Macron, ONU) plaide pour :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 8"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Coopération — Quiz 9",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels domaines relèvent de la coopération économique internationale ?",
+              "correctAnswers": [0, 3],
+              "explanation": "OMC et FMI structurent échanges et crises ; aide complète ; guerre commerciale n'est pas coopération.",
+              "id": "q1",
               "options": [
                 "Commerce (OMC)",
                 "Aide au développement",
                 "Guerre commerciale permanente seule",
                 "Stabilité financière (FMI)"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "OMC et FMI structurent échanges et crises ; aide complète ; guerre commerciale n'est pas coopération."
+              "question": "Quels domaines relèvent de la coopération économique internationale ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La ZLECAf vise :",
+              "correctAnswers": [0],
+              "explanation": "Accord AfCFTA 2018 ; intégration marché africain.",
+              "id": "q2",
               "options": [
                 "Zone libre-échange continent africain",
                 "Monnaie euro",
                 "OTAN",
                 "ASEAN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accord AfCFTA 2018 ; intégration marché africain."
+              "question": "La ZLECAf vise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération franco-québécoise illustre :",
+              "correctAnswers": [0],
+              "explanation": "Accords culture, éducation, économie.",
+              "id": "q3",
               "options": [
                 "Relations transatlantiques francophones",
                 "Guerre",
                 "OTAN",
                 "Mercosur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accords culture, éducation, économie."
+              "question": "La coopération franco-québécoise illustre :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mécanisme de dialogue transatlantique UE-USA porte sur :",
+              "correctAnswers": [0],
+              "explanation": "Conseil transatlantique ; tensions tarifs, IA.",
+              "id": "q4",
               "options": [
                 "Commerce, tech, sécurité",
                 "Fusion États",
                 "Fin ONU",
                 "Pétrole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conseil transatlantique ; tensions tarifs, IA."
+              "question": "Le mécanisme de dialogue transatlantique UE-USA porte sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération dans le domaine migratoire Schengen/Dublin :",
+              "correctAnswers": [0],
+              "explanation": "Dublin III : premier pays entrée ; réforme débattue.",
+              "id": "q5",
               "options": [
                 "Répartition responsabilités asile",
                 "Ouverture totale sans règle",
                 "Guerre",
                 "Fin frontières monde"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dublin III : premier pays entrée ; réforme débattue."
+              "question": "La coopération dans le domaine migratoire Schengen/Dublin :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un fonds vert climat finance :",
+              "correctAnswers": [0],
+              "explanation": "100 milliards promis ; retard contributions.",
+              "id": "q6",
               "options": [
                 "Adaptation/attenuation pays vulnérables",
                 "Armées",
                 "Espace",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "100 milliards promis ; retard contributions."
+              "question": "Un fonds vert climat finance :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie économique française (Business France) :",
+              "correctAnswers": [0],
+              "explanation": "Lien public-privé promotion économique.",
+              "id": "q7",
               "options": [
                 "Soutient exportations et investissements",
                 "Remplace OMC",
                 "Guerre",
                 "Fin État"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien public-privé promotion économique."
+              "question": "La diplomatie économique française (Business France) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération UE-ONU en PKO :",
+              "correctAnswers": [0],
+              "explanation": "UE missions (Mali, Bosnie) sous mandat ONU parfois.",
+              "id": "q8",
               "options": [
                 "Financement et forces",
                 "Uniquement veto",
                 "Pas de troupes",
                 "Climat seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "UE missions (Mali, Bosnie) sous mandat ONU parfois."
+              "question": "La coopération UE-ONU en PKO :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le principe de précaution en environnement :",
+              "correctAnswers": [0],
+              "explanation": "Charte environnement 1991 ; UE l'intègre.",
+              "id": "q9",
               "options": [
                 "Agir face risque scientifique incertain",
                 "Attendre certitude absolue",
                 "Ignorer",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Charte environnement 1991 ; UE l'intègre."
+              "question": "Le principe de précaution en environnement :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération triangulaire implique :",
+              "correctAnswers": [0],
+              "explanation": "Ex. expertise Brésil en Afrique lusophone.",
+              "id": "q10",
               "options": [
                 "Pays développé + émergent + bénéficiaire",
                 "Deux seulement",
                 "Guerre",
                 "Pas d'aide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. expertise Brésil en Afrique lusophone."
+              "question": "La coopération triangulaire implique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 9"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Coopération — Quiz 10",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels enjeux futurs demandent plus de coopération selon le programme HGGSP ?",
+              "correctAnswers": [0, 3],
+              "explanation": "Biodiversité (COP15), eau, numérique : biens communs ; la guerre n'est pas objectif coopératif.",
+              "id": "q1",
               "options": [
                 "Biodiversité",
                 "Gouvernance numérique",
                 "Retour systématique à la guerre",
                 "Eau et ressources communes"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Biodiversité (COP15), eau, numérique : biens communs ; la guerre n'est pas objectif coopératif."
+              "question": "Quels enjeux futurs demandent plus de coopération selon le programme HGGSP ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La SDN a échoué partly car :",
+              "correctAnswers": [0],
+              "explanation": "Leçons pour ONU : veto P5, Chapitre VII.",
+              "id": "q2",
               "options": [
                 "USA non membres, unanimité, faiblesse coercitive",
                 "Trop forte",
                 "Fin conflits",
                 "OTAN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Leçons pour ONU : veto P5, Chapitre VII."
+              "question": "La SDN a échoué partly car :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération « minilatérale » signifie :",
+              "correctAnswers": [0],
+              "explanation": "Quad, AUKUS : réactivité vs lourdeur multilatérale.",
+              "id": "q3",
               "options": [
                 "Petits groupes d'États",
                 "Tous 193 ONU",
                 "Guerre",
                 "Pas d'accord"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quad, AUKUS : réactivité vs lourdeur multilatérale."
+              "question": "La coopération « minilatérale » signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le respect du droit international renforce :",
+              "correctAnswers": [0],
+              "explanation": "Règles communes réduisent incertitude (ideal-type libéral).",
+              "id": "q4",
               "options": [
                 "Prévisibilité et légitimité",
                 "Chaos",
                 "Guerre",
                 "Isolement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règles communes réduisent incertitude (ideal-type libéral)."
+              "question": "Le respect du droit international renforce :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La diplomatie féministe (Suède, Canada) met l'accent sur :",
+              "correctAnswers": [0],
+              "explanation": "1325 ONU femmes paix sécurité ; politiques extérieures inclusives.",
+              "id": "q5",
               "options": [
                 "Égalité genre et droits",
                 "Armement",
                 "Pétrole",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "1325 ONU femmes paix sécurité ; politiques extérieures inclusives."
+              "question": "La diplomatie féministe (Suède, Canada) met l'accent sur :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération humano-diplomatique « corps civils de paix » :",
+              "correctAnswers": [0],
+              "explanation": "Volontaires français, EU CSDP civils.",
+              "id": "q6",
               "options": [
                 "Renforce résilience locales",
                 "Remplace États",
                 "Guerre",
                 "Pétrole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Volontaires français, EU CSDP civils."
+              "question": "La coopération humano-diplomatique « corps civils de paix » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Un traité désarmement chimique (CWC) :",
+              "correctAnswers": [0],
+              "explanation": "OPCW vérifie ; Syrie controverses.",
+              "id": "q7",
               "options": [
                 "Interdit armes chimiques",
                 "Les autorise",
                 "Fin ONU",
                 "Espace"
               ],
-              "correctAnswers": [0],
-              "explanation": "OPCW vérifie ; Syrie controverses."
+              "question": "Un traité désarmement chimique (CWC) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La coopération académique Erasmus+ promeut :",
+              "correctAnswers": [0],
+              "explanation": "Soft power européen, compréhension mutuelle.",
+              "id": "q8",
               "options": [
                 "Mobilité étudiants UE/partenaires",
                 "Armée",
                 "Pétrole",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soft power européen, compréhension mutuelle."
+              "question": "La coopération académique Erasmus+ promeut :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Analyser coopération vs conflictualité en HGGSP permet :",
+              "correctAnswers": [0],
+              "explanation": "Relations internationales = tension entre intérêts et normes communes.",
+              "id": "q9",
               "options": [
                 "Comprendre jeux combinés puissance/droit",
                 "Ignorer institutions",
                 "Réduire à carte",
                 "Oublier histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relations internationales = tension entre intérêts et normes communes."
+              "question": "Analyser coopération vs conflictualité en HGGSP permet :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La Charte ONU interdit en principe :",
+              "correctAnswers": [0],
+              "explanation": "Exceptions : légitime défense, autorisation CSNU Chapitre VII.",
+              "id": "q10",
               "options": [
                 "Usage force contraire au droit (art. 2§4)",
                 "Toute défense",
                 "Diplomatie",
                 "Commerce"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exceptions : légitime défense, autorisation CSNU Chapitre VII."
+              "question": "La Charte ONU interdit en principe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coopération — Quiz 10"
         }
-      ]
+      ],
+      "title": "Coopération"
     }
-  ]
+  ],
+  "year": "terminale"
 }

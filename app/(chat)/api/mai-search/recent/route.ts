@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import {
@@ -114,9 +115,17 @@ export async function PATCH(request: Request) {
         status: 401,
       });
     }
-    const parsed = patchSchema.safeParse(
-      await request.json().catch(() => null)
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
     );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = patchSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message: "Modification d'historique invalide.",
@@ -167,7 +176,17 @@ export async function DELETE(request: Request) {
       });
     }
 
-    const parsed = bodySchema.safeParse(await request.json().catch(() => null));
+    const bodyResult2 = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult2.ok) {
+      return bodyResult2.response;
+    }
+    const parsed = bodySchema.safeParse(bodyResult2.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message: "Requête de suppression invalide.",

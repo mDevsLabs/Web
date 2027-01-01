@@ -4,7 +4,7 @@
 
 Retrieve currently registered skills.
 
-Returns: `{ location: Location.PublicRef; data: Skill.Info[] }`
+Renvoie : `{ location: Location.PublicRef; data: Skill.Info[] }`
 
 ## Types
 

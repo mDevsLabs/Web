@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import {
   planGuardResponse,
@@ -42,7 +43,9 @@ export async function GET(
   const found = await getAgentById({ id, userId });
   // Allow fetching own agent or public template fallback via same id? Only own for now
   if (!found) {
-    return errorResponse("not_found", { message: "Bot introuvable." });
+    return errorResponse("not_found", {
+      message: "Modèle d'agent introuvable.",
+    });
   }
   return Response.json(found);
 }
@@ -59,14 +62,23 @@ export async function PATCH(
   const userId = user.id || user.email;
   const { id } = await params;
   try {
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = updateAgentSchema.parse(json);
     if (parsed.instructions) {
       parsed.instructions = parsed.instructions.slice(0, 5000);
     }
     const updated = await updateAgent({ data: parsed as any, id, userId });
     if (!updated) {
-      return errorResponse("not_found", { message: "Bot introuvable." });
+      return errorResponse("not_found", {
+        message: "Modèle d'agent introuvable.",
+      });
     }
     return Response.json(updated);
   } catch (err: any) {
@@ -80,7 +92,7 @@ export async function PATCH(
     }
     logError("Erreur mise à jour agent", err);
     return errorResponse("internal_error", {
-      message: "Erreur lors de la mise à jour du bot.",
+      message: "Erreur lors de la mise à jour du modèle d'agent.",
     });
   }
 }
@@ -98,7 +110,9 @@ export async function DELETE(
   const { id } = await params;
   const deleted = await deleteAgent({ id, userId });
   if (!deleted) {
-    return errorResponse("not_found", { message: "Bot introuvable." });
+    return errorResponse("not_found", {
+      message: "Modèle d'agent introuvable.",
+    });
   }
-  return Response.json({ message: "Bot supprimé", success: true });
+  return Response.json({ message: "Modèle d'agent supprimé", success: true });
 }

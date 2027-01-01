@@ -2,8 +2,8 @@
 
 > Périmètre : l'application sociale **Vibe**, portée de `apps/vibe/` (app Vite +
 > react-router) sous `/vibe` dans l'application Next. Pour le portage composant
-> par composant, voir `components/vibe/README.md` ; pour le backend qui sert
-> Vibe (`/v1/*`), voir `docs/BACKEND_API.md` §7.
+> par composant, voir `components/vibe/README.md` ; pour les routes API
+> Vibe (`/api/vibe/**`), voir `lib/vibe/server/api/local-app.ts`.
 
 ---
 
@@ -194,15 +194,11 @@ Toute écriture Vibe faite hors de `/vibe` était touchée du même défaut.
   plus en query string : `EventSource` ne porte pas d'en-tête, et c'était
   précisément pourquoi le jeton y figurait.
 - **Il relaie les `FormData` tels quels**, sans fixer `Content-Type` : le
-  runtime recalcule la frontière multipart (même contrainte que
-  `upstreamForm`, `lib/api/upstream.ts`).
+  runtime recalcule la frontière multipart.
 
-### 7.3 Ce qui reste en accès direct
+### 7.3 Authentification et session
 
-Seules l'authentification Vibe et la révocation de session (route inexistante
-côté backend, conservée par prudence) partent en accès direct vers
-`NEXT_PUBLIC_MAI_API_URL`. C'est pourquoi cette origine reste déclarée dans
-le `connect-src` de la CSP (`next.config.ts`).
+L'authentification s'appuie directement sur le cookie httpOnly de session mAI (`mai_session_token`) côté serveur Next.js (`lib/vibe/server/api/local-auth.ts`).
 
 ### 7.4 Ce que ça change pour le client
 
@@ -219,27 +215,24 @@ le `connect-src` de la CSP (`next.config.ts`).
   chemin normal, et le backend expose déjà les deux alias (`/v1/…` et
   `/api/vibe/…`).
 
-`apps/vibe/src/services/api.ts` (source Vite de référence) reste **inchangée** :
-elle n'est pas compilée par Next et conserve l'accès direct.
+- `apps/vibe/src/services/api.ts` (source Vite) relaie les appels relatifs.
 
-### 7bis. Pré-hydratation : les lectures de premier écran viennent de Postgres
+### 7bis. Pré-hydratation : les lectures de premier écran côté serveur
 
-Depuis la migration « lectures base », les GET de premier écran ne partent
+Depuis la migration « lectures directes », les GET de premier écran ne partent
 plus du navigateur : les pages générées (`scripts/build-vibe-routes.mjs`,
-template async) appellent `getVibeHydration()` — `lib/vibe/server/` lit le
-**même Neon Postgres** que le backend (`DATABASE_URL` partagé, pooler
-`-pooler`) et transmet une graine `{ as, hydratedAt, key, data }` aux
+template async) appellent `getVibeHydration()` — `lib/vibe/server/` lit les
+données côté serveur et transmet une graine `{ as, hydratedAt, key, data }` aux
 adaptateurs de `vibe-routes.tsx`. Concrètement : `/vibe` (session : /v1/me,
 réglages, badges), le profil, Explorer, une publication + ses réponses, les
 notifications, les conversations, les Livres et le Cercle s'affichent sans
-aucun appel `mai.val.run` au premier rendu.
+appel API réseau au premier rendu.
 
 Contrats à respecter en intervenant sur cette couche :
 
-- **Les écritures, l'IA et le SSE restent à l'API.** Un lecteur serveur ne
+- **Les écritures, l'IA et le SSE passent par `/api/vibe/**`.** Un lecteur serveur ne
   fait jamais `POST`/`PATCH`/`DELETE`, n'appelle pas les modèles, et
-  n'exécute aucun DDL : les tables Vibe appartiennent au backend
-  (`ensure*`). Table ou colonne absente ⇒ graine `null` ⇒ repli API.
+  n'exécute aucun DDL : table ou colonne absente ⇒ graine `null` ⇒ repli API.
 - **Toute erreur de lecture vaut `data: null`**, jamais une exception : la
   page se comporte alors exactement comme avant la migration.
 - **Les graines portent l'identité du lecteur (`as`)** : une page rejette une
@@ -247,16 +240,16 @@ Contrats à respecter en intervenant sur cette couche :
   cache d'`ApiService` passent par `seedEndpointFor`/`profileEndpoint`/
   `feedEndpoint` — clés identiques aux getters, sinon le cache ne sert pas.
 - **Pas de prefetch** : le `Link` de `components/vibe/router.tsx` pose
-  `prefetch={false}`, sinon chaque survol exécuterait des lectures Postgres.
+  `prefetch={false}`, sinon chaque survol déclencherait des lectures serveur inutiles.
 - La publication des contenus programmés, effet de bord caché des GET du
-  backend, est déportée dans `app/api/cron/vibe` (déclenché à la demande via
-  `scripts/cron/run-tick.mjs` ; le val Val Town `cron.ts` est **désactivé** pour
-  préserver le quota CU Neon) ; le backend garde sa publication paresseuse pour mobile.
+  backend, est déportée dans `app/api/cron/vibe` (déclenché via le point
+  d'entrée horaire consolidé ou manuellement via `scripts/cron/run-tick.mjs`) ;
+  le backend garde sa publication paresseuse pour mobile.
 - **Flux temps réel (`lib/vibe/server/api/backend/realtime.ts`)** : backoff progressif
   de scrutation (1 s → 5 s → 15 s) avec fermeture propre au bout de 5 minutes
   (`stream_end`), pause/reprise automatique côté client sur `visibilitychange`,
   purge `DELETE` throttlée à 1×/min max par instance, et indicateurs `dm_typing`
-  diffusés uniquement par Redis pub/sub (jamais écrits dans Postgres).
+  diffusés uniquement en temps réel (jamais persistés en base).
 
 ## 8. Décisions de lint
 

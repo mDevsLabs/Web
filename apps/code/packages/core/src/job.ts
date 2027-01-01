@@ -1,251 +1,64 @@
 export * as Job from "./job.js"
 
-import { and, asc, eq, exists, isNull, or } from "drizzle-orm"
-import {
-  Array,
-  Cause,
-  Clock,
-  Context,
-  Deferred,
-  Effect,
-  Exit,
-  Layer,
-  Option,
-  Ref,
-  Schema,
-  Scope,
-  SynchronizedRef,
-} from "effect"
+import { asc, eq, or } from "drizzle-orm"
+import { Array, Cause, Clock, Deferred, Effect, Exit, Layer, Option, Ref, Scope, SynchronizedRef } from "effect"
 import { makeGlobalNode } from "@mdevs/mai-util/effect/app-node"
 import { Event } from "@mdevs/mai-schema/job"
 import type { Info as JobInfo } from "@mdevs/mai-schema/job"
 import { Bus } from "./bus.js"
 import { Database } from "./database/database.js"
 import { JobList } from "./job/list.js"
-import { type Recovery, RecoverySchema } from "./job/recovery.js"
+import type { Recovery } from "./job/recovery.js"
 import { JobTable } from "./job/sql.js"
+import {
+  BlockingParent,
+  COMPLETED_LIMIT,
+  Service,
+  cloneProgress,
+  decodeBackground,
+  decrementSession,
+  errorText,
+  incrementSession,
+  matchesSession,
+  ownerSessionID,
+  progressEqual,
+  recoveryTitle,
+  snapshot,
+  type Active,
+  type BackgroundResult,
+  type BlockInput,
+  type BlockStart,
+  type FinishResult,
+  type Info,
+  type Interface,
+  type RehydrateResult,
+  type State,
+  type Status,
+  type SubagentReportState,
+  type WaitResult,
+} from "./job/types.js"
 import { SessionMessage } from "./session/message.js"
-import { SessionInboxTable, SessionTable } from "./session/sql.js"
-import { SessionSchema } from "./session/schema.js"
+import type { SessionSchema } from "./session/schema.js"
 
 export type { Recovery }
-
-/** A session-wide background request releases the outer blocker; its nested waits keep their own deadlines. */
-export const BlockingParent = Context.Reference<string | undefined>("@mdevs/mai-Job/BlockingParent", {
-  defaultValue: () => undefined,
-})
-
-const Background = Schema.Struct({
-  id: Schema.String,
-  notificationID: SessionMessage.ID,
-  recovery: RecoverySchema,
-  status: Schema.Literals(["running", "completed", "error", "cancelled"]),
-  output: Schema.optionalKey(Schema.String),
-  error: Schema.optionalKey(Schema.String),
-})
-
-export type Background = typeof Background.Type
-export type Status = Background["status"]
-
-export type SubagentReportState =
-  | {
-      readonly mode: "background"
-      readonly notificationID: SessionMessage.ID
-      readonly recovery: Extract<Recovery, { kind: "subagent" }>
-      readonly startedAt: number
-    }
-  | { readonly mode: "none" }
-
-export type SubagentOutboxReport = {
-  readonly notificationID: SessionMessage.ID
-  readonly recovery: Extract<Recovery, { kind: "subagent" }>
-  readonly status: Exclude<Status, "running">
-  readonly output?: string
-  readonly error?: string
-  readonly startedAt?: number
-}
-
-const decodeBackground = Schema.decodeUnknownResult(Background)
-const COMPLETED_LIMIT = 25
-
-export type Info = {
-  id: string
-  type: string
-  title?: string
-  status: Status
-  started_at: number
-  completed_at?: number
-  output?: string
-  error?: string
-  metadata?: Record<string, unknown>
-  notificationID?: SessionMessage.ID
-  /** Cancelled with `quiet`: the caller reported the cancel itself, so no completion notice follows. */
-  quiet?: true
-}
-
-type Active = {
-  info: Info
-  done: Deferred.Deferred<Info>
-  backgrounded: Deferred.Deferred<Info>
-  scope: Scope.Closeable
-  generation: number
-  blockingSessions: Map<SessionSchema.ID, number>
-  isBackgrounded: boolean
-  settling: boolean
-  consumed: boolean
-  reported: boolean
-  cancelledByCaller: boolean
-  recovery?: Recovery
-  cancel?: Effect.Effect<void>
-}
-
-type State = {
-  jobs: SynchronizedRef.SynchronizedRef<Map<string, Active>>
-  generations: Ref.Ref<number>
-  scope: Scope.Scope
-}
-
-type FinishResult = {
-  info?: Info
-  done?: Deferred.Deferred<Info>
-  cancel?: Effect.Effect<void>
-  scope?: Scope.Closeable
-  generation?: Scope.Closeable
-  listed?: JobInfo
-}
-
-type BackgroundResult = {
-  info?: Info
-  backgrounded?: Deferred.Deferred<Info>
-}
-
-type StartResult = { info: Info } | { info: Info; job: Active }
-
-type BlockWait = {
-  done: Deferred.Deferred<Info>
-  backgrounded: Deferred.Deferred<Info>
-  generation: Scope.Closeable
-}
-
-type BlockStart =
-  | { type: "missing" }
-  | { type: "finished"; info: Info; generation: Scope.Closeable }
-  | { type: "backgrounded"; info: Info }
-  | { type: "wait"; wait: BlockWait }
-
-export type StartInput = {
-  id: string
-  type: string
-  title?: string
-  metadata?: Record<string, unknown>
-  recovery?: Recovery
-  notificationID?: SessionMessage.ID
-  background?: boolean
-  run: Effect.Effect<string, unknown>
-  // Runs when the job is cancelled (`cancel`, `cancelSession`), before its work is interrupted. Teardown, such as
-  // a server shutdown, interrupts the work without it.
-  cancel?: Effect.Effect<void>
-}
-
-export type WaitInput = {
-  id: string
-  timeout?: number
-}
-
-export type WaitResult = {
-  info?: Info
-  timedOut: boolean
-}
-
-export type BlockInput = {
-  id: string
-  sessionID: SessionSchema.ID
-}
-
-export type BlockResult = { type: "finished"; info: Info } | { type: "backgrounded"; info: Info }
-
-export type BackgroundAllInput = {
-  sessionID: SessionSchema.ID
-  type?: string
-}
-
-export interface Interface {
-  readonly get: (id: string) => Effect.Effect<Info | undefined>
-  readonly start: (input: StartInput) => Effect.Effect<Info>
-  readonly wait: (input: WaitInput) => Effect.Effect<WaitResult>
-  readonly block: (input: BlockInput) => Effect.Effect<BlockResult | undefined>
-  readonly background: (id: string) => Effect.Effect<Info | undefined>
-  readonly backgroundAll: (input: BackgroundAllInput) => Effect.Effect<Info[]>
-  /** With `quiet`, no completion notice follows and the job's outbox row is removed. */
-  readonly cancel: (id: string, options?: { readonly quiet?: boolean }) => Effect.Effect<Info | undefined>
-  /** With `quiet`, like a quiet `cancel` for each job: none of them sends a notice. */
-  readonly cancelSession: (sessionID: SessionSchema.ID, options?: { readonly quiet?: boolean }) => Effect.Effect<Info[]>
-  readonly pendingBackground: Effect.Effect<readonly Background[]>
-  readonly runningBackground: Effect.Effect<readonly Recovery[]>
-  readonly backgroundJobs: Effect.Effect<readonly JobList.Item[]>
-  readonly completeBackground: (notificationID: SessionMessage.ID, wakeParent?: SessionSchema.ID) => Effect.Effect<void>
-  /** Whether an explicit caller cancellation stopped this job (not shutdown teardown). */
-  readonly isCancelled: (id: string) => Effect.Effect<boolean>
-  readonly currentGeneration: (
-    id: string,
-  ) => Effect.Effect<{ readonly generation: number; readonly running: boolean } | undefined>
-  readonly prepareSubagentReport: (id: string, boundGeneration?: number) => Effect.Effect<SubagentReportState>
-  readonly recordSubagentReport: (report: SubagentOutboxReport) => Effect.Effect<void>
-  readonly deleteBackgroundRow: (notificationID: SessionMessage.ID) => Effect.Effect<void>
-}
-
-export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-Job") {}
-
-function snapshot(job: Active): Info {
-  return {
-    ...job.info,
-    ...(job.info.metadata ? { metadata: { ...job.info.metadata } } : {}),
-  }
-}
-
-function ownerSessionID(recovery: Recovery): SessionSchema.ID {
-  return recovery.kind === "subagent" ? recovery.parentSessionID : recovery.sessionID
-}
-
-function recoveryTitle(job: Active, recovery: Recovery): string | null {
-  if (job.info.title !== undefined) return job.info.title
-  if (recovery.kind === "shell") return recovery.command
-  if (recovery.kind === "subagent") return recovery.description
-  if (recovery.kind === "codemode") return "Code Mode script"
-  return recovery.path
-}
-
-function matchesSession(job: Active, sessionID: SessionSchema.ID) {
-  if (job.info.metadata?.sessionID === sessionID) return true
-  if (job.blockingSessions.has(sessionID)) return true
-  if (!job.recovery) return false
-  if (job.recovery.kind === "subagent")
-    return job.recovery.parentSessionID === sessionID || job.recovery.childSessionID === sessionID
-  return job.recovery.sessionID === sessionID
-}
-
-function errorText(cause: Cause.Cause<unknown>) {
-  const render = (error: Error): string => {
-    const message = error.message || error.name || "Unknown error"
-    if (!(error.cause instanceof Error)) return message
-    const detail = render(error.cause)
-    return detail === message || detail.startsWith(`${message}\n`) ? detail : `${message}\nCaused by: ${detail}`
-  }
-  return Cause.prettyErrors(cause).map(render).join("\n") || "Unknown error"
-}
-
-function incrementSession(input: Map<SessionSchema.ID, number>, sessionID: SessionSchema.ID) {
-  return new Map(input).set(sessionID, (input.get(sessionID) ?? 0) + 1)
-}
-
-function decrementSession(input: Map<SessionSchema.ID, number>, sessionID: SessionSchema.ID) {
-  const count = input.get(sessionID)
-  if (count === undefined) return input
-  const next = new Map(input)
-  if (count <= 1) next.delete(sessionID)
-  else next.set(sessionID, count - 1)
-  return next
-}
+export {
+  BlockingParent,
+  Service,
+  type Background,
+  type BackgroundAllInput,
+  type BlockInput,
+  type BlockResult,
+  type Info,
+  type Interface,
+  type RehydrateInput,
+  type StartInput,
+  type Status,
+  type SubagentOutboxReport,
+  type SubagentReportState,
+  type UnacknowledgedBackground,
+  type WaitInput,
+  type WaitResult,
+} from "./job/types.js"
 
 /**
  * Makes one scoped, process-local registry backed by the durable SQLite `job` table for
@@ -259,6 +72,7 @@ export const make = Effect.gen(function* () {
     scope: yield* Scope.Scope,
   }
   const bus = Option.getOrUndefined(yield* Effect.serviceOption(Bus.Service))
+  const settledListeners = new Set<(info: Info) => Effect.Effect<void>>()
 
   // Clients follow listed jobs through this instead of polling the list.
   const updated = (listed: JobInfo | undefined) =>
@@ -317,6 +131,17 @@ export const make = Effect.gen(function* () {
   })
 
   const settle = Effect.fnUntraced(function* (id: string, active: Active, exit: Exit.Exit<string, unknown>) {
+    // A held job's successful run stays open across idle turns. Wait for the hold to clear (report
+    // acknowledged or cancellation) before this generation can settle or mark the job completed.
+    if (Exit.isSuccess(exit)) {
+      const held = yield* SynchronizedRef.get(state.jobs).pipe(
+        Effect.map((jobs) => {
+          const job = jobs.get(id)
+          return job?.scope === active.scope ? job.held : active.held
+        }),
+      )
+      if (held) yield* Deferred.await(held)
+    }
     const completed_at = yield* Clock.currentTimeMillis
     const status: Exclude<Status, "running"> = Exit.isSuccess(exit)
       ? "completed"
@@ -377,63 +202,104 @@ export const make = Effect.gen(function* () {
     return snapshot(job)
   })
 
+  const progress: Interface["progress"] = Effect.fnUntraced(function* (id, nextProgress) {
+    const clean = cloneProgress(nextProgress)
+    const result = yield* SynchronizedRef.modify(
+      state.jobs,
+      (
+        jobs,
+      ): readonly [
+        { readonly info: Info; readonly recovery?: Recovery; readonly changed: boolean } | undefined,
+        Map<string, Active>,
+      ] => {
+        const job = jobs.get(id)
+        if (!job || job.info.status !== "running") return [undefined, jobs]
+        if (progressEqual(job.info.progress, clean)) return [{ info: snapshot(job), changed: false }, jobs]
+        const next = { ...job, info: { ...job.info, progress: clean } }
+        return [{ info: snapshot(next), recovery: job.recovery, changed: true }, new Map(jobs).set(id, next)]
+      },
+    )
+    if (result?.changed) yield* updated(listed(result.info, result.recovery))
+    return result?.info
+  })
+
+  const create = Effect.fnUntraced(function* (input: {
+    readonly id: string
+    readonly type: string
+    readonly title?: string
+    readonly metadata?: Record<string, unknown>
+    readonly recovery?: Recovery
+    readonly notificationID?: SessionMessage.ID
+    readonly background?: boolean
+    readonly held?: boolean
+    readonly started_at: number
+    readonly persist: boolean
+    readonly run: Effect.Effect<string, unknown>
+    readonly cancel?: Effect.Effect<void>
+  }) {
+    const done = yield* Deferred.make<Info>()
+    const backgrounded = yield* Deferred.make<Info>()
+    const result = yield* SynchronizedRef.modifyEffect(
+      state.jobs,
+      Effect.fnUntraced(function* (jobs): Effect.fn.Return<readonly [RehydrateResult, Map<string, Active>]> {
+        const existing = jobs.get(input.id)
+        // A settling generation is already reporting; new work starts a fresh generation.
+        if (existing?.info.status === "running" && !existing.settling) {
+          return [{ info: snapshot(existing) }, jobs]
+        }
+        const scope = yield* Scope.fork(state.scope, "parallel")
+        // Closing the registry interrupts the work without settling it; interrupt its observers too.
+        yield* Scope.addFinalizer(scope, Deferred.interrupt(done))
+        const notificationID =
+          input.notificationID ?? (input.background && input.recovery ? SessionMessage.ID.create() : undefined)
+        const held = input.held ? yield* Deferred.make<void>() : undefined
+        const job: Active = {
+          info: {
+            id: input.id,
+            type: input.type,
+            title: input.title,
+            status: "running" as const,
+            started_at: input.started_at,
+            metadata: input.metadata,
+            ...(notificationID ? { notificationID } : {}),
+          },
+          done,
+          backgrounded,
+          acknowledged: yield* Deferred.make<void>(),
+          ...(held ? { held } : {}),
+          scope,
+          generation: yield* Ref.updateAndGet(state.generations, (generation) => generation + 1),
+          blockingSessions: new Map<SessionSchema.ID, number>(),
+          isBackgrounded: input.background === true,
+          settling: false,
+          consumed: false,
+          reported: false,
+          cancelledByCaller: false,
+          recovery: input.recovery,
+          cancel: input.cancel,
+        }
+        // Background work becomes durable before its run is forked, so no drain can observe
+        // an unmarked period.
+        if (input.persist && job.isBackgrounded) yield* persistBackground(job)
+        return [{ info: snapshot(job), job }, new Map(jobs).set(input.id, job)]
+      }),
+    )
+    if ("job" in result && result.job.isBackgrounded) yield* updated(listed(result.info, result.job.recovery))
+    if ("job" in result)
+      yield* input.run.pipe(
+        Effect.exit,
+        Effect.flatMap((exit) => settle(input.id, result.job, exit)),
+        Effect.asVoid,
+        Effect.forkIn(result.job.scope, { startImmediately: true }),
+      )
+    return result.info
+  })
+
   const start: Interface["start"] = Effect.fnUntraced(function* (input) {
     return yield* Effect.uninterruptibleMask((restore) =>
       Effect.gen(function* () {
         const started_at = yield* Clock.currentTimeMillis
-        const done = yield* Deferred.make<Info>()
-        const backgrounded = yield* Deferred.make<Info>()
-        const result = yield* SynchronizedRef.modifyEffect(
-          state.jobs,
-          Effect.fnUntraced(function* (jobs): Effect.fn.Return<readonly [StartResult, Map<string, Active>]> {
-            const existing = jobs.get(input.id)
-            // A settling generation is already reporting; new work starts a fresh generation.
-            if (existing?.info.status === "running" && !existing.settling) {
-              return [{ info: snapshot(existing) }, jobs]
-            }
-            const scope = yield* Scope.fork(state.scope, "parallel")
-            // Closing the registry interrupts the work without settling it; interrupt its observers too.
-            yield* Scope.addFinalizer(scope, Deferred.interrupt(done))
-            const notificationID =
-              input.notificationID ?? (input.background && input.recovery ? SessionMessage.ID.create() : undefined)
-            const job: Active = {
-              info: {
-                id: input.id,
-                type: input.type,
-                title: input.title,
-                status: "running" as const,
-                started_at,
-                metadata: input.metadata,
-                ...(notificationID ? { notificationID } : {}),
-              },
-              done,
-              backgrounded,
-              scope,
-              generation: yield* Ref.updateAndGet(state.generations, (generation) => generation + 1),
-              blockingSessions: new Map<SessionSchema.ID, number>(),
-              isBackgrounded: input.background === true,
-              settling: false,
-              consumed: false,
-              reported: false,
-              cancelledByCaller: false,
-              recovery: input.recovery,
-              cancel: input.cancel,
-            }
-            // Background work becomes durable before its run is forked, so no drain can observe
-            // an unmarked period.
-            if (job.isBackgrounded) yield* persistBackground(job)
-            return [{ info: snapshot(job), job }, new Map(jobs).set(input.id, job)]
-          }),
-        )
-        if ("job" in result && result.job.isBackgrounded) yield* updated(listed(result.info, result.job.recovery))
-        if ("job" in result)
-          yield* restore(input.run).pipe(
-            Effect.exit,
-            Effect.flatMap((exit) => settle(input.id, result.job, exit)),
-            Effect.asVoid,
-            Effect.forkIn(result.job.scope, { startImmediately: true }),
-          )
-        return result.info
+        return yield* create({ ...input, started_at, persist: true, run: restore(input.run) })
       }),
     )
   })
@@ -458,10 +324,10 @@ export const make = Effect.gen(function* () {
     )
   })
 
-  const removeBlock = Effect.fnUntraced(function* (input: BlockInput) {
+  const removeBlock = Effect.fnUntraced(function* (input: BlockInput, generation: Scope.Closeable) {
     yield* SynchronizedRef.update(state.jobs, (jobs) => {
       const job = jobs.get(input.id)
-      if (job?.info.status !== "running" || job.isBackgrounded) return jobs
+      if (!job || job.scope !== generation || job.info.status !== "running" || job.isBackgrounded) return jobs
       return new Map(jobs).set(input.id, {
         ...job,
         blockingSessions: decrementSession(job.blockingSessions, input.sessionID),
@@ -498,7 +364,7 @@ export const make = Effect.gen(function* () {
       Deferred.await(result.wait.backgrounded).pipe(Effect.map((info) => ({ type: "backgrounded" as const, info }))),
     ).pipe(
       Effect.tap((outcome) => (outcome.type === "finished" ? consume(input.id, result.wait.generation) : Effect.void)),
-      Effect.ensuring(tracksSession ? removeBlock(input) : Effect.void),
+      Effect.ensuring(tracksSession ? removeBlock(input, result.wait.generation) : Effect.void),
     )
   })
 
@@ -597,7 +463,10 @@ export const make = Effect.gen(function* () {
             scope: job.scope,
             generation: job.scope,
             cancel: job.cancel,
+            acknowledged: job.acknowledged,
+            held: job.held,
             listed: listed(next.info, job.recovery),
+            cancelled: true,
           },
           new Map(jobs).set(id, next),
         ]
@@ -609,6 +478,9 @@ export const make = Effect.gen(function* () {
     if (result.done) yield* updated(result.listed)
     if (result.scope) yield* Scope.close(result.scope, Exit.void)
     if (result.generation) yield* consume(id, result.generation)
+    // Resolve acknowledgement only after closing the scope so active work is interrupted, not completed.
+    if (result.acknowledged) yield* Deferred.succeed(result.acknowledged, undefined)
+    if (result.held) yield* Deferred.succeed(result.held, undefined)
     // Nothing acknowledges a quiet cancel, so its entry goes now. Notifiers already waiting got its info above.
     if (result.info?.quiet && result.scope) {
       const scope = result.scope
@@ -618,6 +490,22 @@ export const make = Effect.gen(function* () {
         next.delete(id)
         return next
       })
+    }
+    // Quiet and teardown cancels send no completion notice of their own. Let held ancestors recheck
+    // whether this cancellation removed their last piece of blocking work.
+    if (result.cancelled && result.info && (mode === "quiet" || mode === "teardown")) {
+      yield* Effect.forEach(
+        [...settledListeners],
+        (listener) =>
+          listener(result.info!).pipe(
+            Effect.catchCause((cause) =>
+              Cause.hasInterruptsOnly(cause)
+                ? Effect.failCause(cause)
+                : Effect.logWarning("Job settled listener failed", { id, cause }).pipe(Effect.asVoid),
+            ),
+          ),
+        { discard: true },
+      )
     }
     return result.info
   }, Effect.uninterruptible)
@@ -676,49 +564,105 @@ export const make = Effect.gen(function* () {
     Effect.withSpan("Job.runningBackground"),
   )
 
-  const acknowledge = (notificationID: SessionMessage.ID, wakeParent?: SessionSchema.ID) => {
-    const remove = db.delete(JobTable).where(eq(JobTable.notification_id, notificationID)).run()
-    if (!wakeParent) return remove.pipe(Effect.orDie)
-
-    // Transfer the wake to the admitted row before losing the outbox. Promotion and
-    // inbox cancellation both consume the row, so neither can leave a stale wake.
-    const parent = db
-      .select({ id: SessionTable.id })
-      .from(SessionTable)
-      .where(and(eq(SessionTable.id, wakeParent), isNull(SessionTable.revert)))
-    return db
-      .transaction((tx) =>
-        tx
-          .update(SessionInboxTable)
-          .set({ wake_on_restart: true })
-          .where(
-            and(
-              eq(SessionInboxTable.id, notificationID),
-              eq(SessionInboxTable.session_id, wakeParent),
-              eq(SessionInboxTable.type, "synthetic"),
-              exists(parent),
-            ),
-          )
-          .run()
-          .pipe(Effect.andThen(remove)),
-      )
-      .pipe(Effect.orDie)
-  }
-
-  const completeBackground: Interface["completeBackground"] = Effect.fn("Job.completeBackground")(
-    (notificationID, wakeParent) =>
-      SynchronizedRef.updateEffect(state.jobs, (jobs) =>
-        Effect.gen(function* () {
-          yield* acknowledge(notificationID, wakeParent)
-          const entry = [...jobs].find(([, job]) => job.info.notificationID === notificationID)
-          if (!entry) return jobs
-          // Still-running work keeps its entry, but must not persist its row again when it settles.
-          if (entry[1].info.status === "running") return new Map(jobs).set(entry[0], { ...entry[1], consumed: true })
-          const next = new Map(jobs)
-          next.delete(entry[0])
-          return next
-        }),
+  const unacknowledgedBackground: Interface["unacknowledgedBackground"] = SynchronizedRef.get(state.jobs).pipe(
+    Effect.map((jobs) =>
+      [...jobs.values()].flatMap((job) =>
+        job.isBackgrounded && !job.consumed && job.recovery ? [{ id: job.info.id, recovery: job.recovery }] : [],
       ),
+    ),
+    Effect.withSpan("Job.unacknowledgedBackground"),
+  )
+
+  const acknowledged: Interface["acknowledged"] = Effect.fn("Job.acknowledged")(function* (id) {
+    return (yield* SynchronizedRef.get(state.jobs)).get(id)?.acknowledged
+  })
+
+  const hold: Interface["hold"] = Effect.fnUntraced(function* (id, afterSeq) {
+    yield* SynchronizedRef.modifyEffect(state.jobs, (jobs) =>
+      Effect.gen(function* () {
+        const job = jobs.get(id)
+        if (!job || job.info.status !== "running") return [undefined, jobs] as const
+        const recovery =
+          afterSeq !== undefined && job.recovery?.kind === "subagent" && job.recovery.afterSeq === undefined
+            ? { ...job.recovery, afterSeq }
+            : job.recovery
+        const changed = recovery !== job.recovery
+        if (!changed && job.held) return [undefined, jobs] as const
+        const next = {
+          ...job,
+          ...(recovery ? { recovery } : {}),
+          ...(job.held ? {} : { held: yield* Deferred.make<void>() }),
+        }
+        if (changed && next.isBackgrounded) yield* persistBackground(next)
+        return [undefined, new Map(jobs).set(id, next)] as const
+      }),
+    )
+  })
+
+  const subagentAfterSeq: Interface["subagentAfterSeq"] = Effect.fnUntraced(function* (id) {
+    const job = (yield* SynchronizedRef.get(state.jobs)).get(id)
+    return job?.recovery?.kind === "subagent" ? job.recovery.afterSeq : undefined
+  })
+
+  const awaitHeld: Interface["awaitHeld"] = Effect.fnUntraced(function* (id) {
+    const held = (yield* SynchronizedRef.get(state.jobs)).get(id)?.held
+    if (held) yield* Deferred.await(held)
+  })
+
+  const unhold: Interface["unhold"] = Effect.fnUntraced(function* (id) {
+    const held = (yield* SynchronizedRef.get(state.jobs)).get(id)?.held
+    if (held) yield* Deferred.succeed(held, undefined)
+  })
+
+  const onSettled: Interface["onSettled"] = Effect.fn("Job.onSettled")(function* (listener) {
+    settledListeners.add(listener)
+    return Effect.sync(() => void settledListeners.delete(listener))
+  })
+
+  const rehydrate: Interface["rehydrate"] = Effect.fn("Job.rehydrate")(function* (input) {
+    return yield* Effect.uninterruptibleMask((restore) =>
+      Effect.gen(function* () {
+        const row = yield* db
+          .select({ time_created: JobTable.time_created })
+          .from(JobTable)
+          .where(eq(JobTable.notification_id, input.notificationID))
+          .get()
+          .pipe(Effect.orDie)
+        const started_at = row?.time_created ?? (yield* Clock.currentTimeMillis)
+        return yield* create({
+          id: input.id,
+          type: input.type,
+          title: input.title,
+          metadata: input.metadata,
+          recovery: input.recovery,
+          notificationID: input.notificationID,
+          background: true,
+          cancel: input.cancel,
+          held: input.held,
+          started_at,
+          persist: false,
+          run: restore(input.run),
+        })
+      }),
+    )
+  })
+
+  const completeBackground: Interface["completeBackground"] = Effect.fn("Job.completeBackground")((notificationID) =>
+    SynchronizedRef.updateEffect(state.jobs, (jobs) =>
+      Effect.gen(function* () {
+        yield* db.delete(JobTable).where(eq(JobTable.notification_id, notificationID)).run().pipe(Effect.orDie)
+        const entry = [...jobs].find(([, job]) => job.info.notificationID === notificationID)
+        if (!entry) return jobs
+        yield* Deferred.succeed(entry[1].acknowledged, undefined)
+        // Cancellation releases held work after its scope closes; a running report acknowledgment releases it now.
+        if (entry[1].held && entry[1].info.status === "running") yield* Deferred.succeed(entry[1].held, undefined)
+        // Still-running work keeps its entry, but must not persist its row again when it settles.
+        if (entry[1].info.status === "running") return new Map(jobs).set(entry[0], { ...entry[1], consumed: true })
+        const next = new Map(jobs)
+        next.delete(entry[0])
+        return next
+      }),
+    ),
   )
 
   const currentGeneration: Interface["currentGeneration"] = Effect.fn("Job.currentGeneration")(function* (id) {
@@ -791,6 +735,7 @@ export const make = Effect.gen(function* () {
 
   return Service.of({
     get,
+    progress,
     start,
     wait,
     block,
@@ -800,7 +745,15 @@ export const make = Effect.gen(function* () {
     cancelSession,
     pendingBackground,
     runningBackground,
+    unacknowledgedBackground,
     backgroundJobs: JobList.read(db, state.jobs),
+    acknowledged,
+    hold,
+    subagentAfterSeq,
+    awaitHeld,
+    unhold,
+    rehydrate,
+    onSettled,
     completeBackground,
     isCancelled,
     currentGeneration,

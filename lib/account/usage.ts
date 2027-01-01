@@ -64,8 +64,34 @@ export async function fetchUsageBundle({
 }): Promise<UsageBundle> {
   const warnings: string[] = [];
 
-  const userTier = fallbackUser?.tier || "Free";
   const userId = fallbackUser?.id || fallbackUser?.email || "";
+  // BUG-48 : lire le forfait autoritatif depuis la base (fail-safe vers "free"
+  // avec avertissement explicite si la lecture échoue).
+  let userTier = fallbackUser?.tier || "Free";
+  let weeklyBoost = 0;
+  if (userId) {
+    try {
+      const [{ getPersistedTier }, { getRawClient }, { getUserQuotaBoost }] =
+        await Promise.all([
+          import("@/lib/db/users"),
+          import("@/lib/db/queries/connection"),
+          import("@/lib/site/tiers"),
+        ]);
+      const tierResult = await getPersistedTier({ userId });
+      if (tierResult.ok) {
+        userTier = tierResult.tier;
+      } else {
+        warnings.push("tier");
+      }
+      // BUG-49 (Q7=A) : refléter le boost actif `user_quota_boosts` dans l'affichage.
+      const sql = getRawClient();
+      if (sql) {
+        weeklyBoost = Math.max(0, await getUserQuotaBoost(sql, userId, "mai"));
+      }
+    } catch {
+      warnings.push("tier");
+    }
+  }
 
   const now = new Date();
   const monday = getUtcWeekStart(now);
@@ -106,6 +132,9 @@ export async function fetchUsageBundle({
       cloudData = storage;
       usedImagesToday = imagesCount;
       weeklyAiTokens = aiTokens;
+      if (aiTokens === null) {
+        warnings.push("ai");
+      }
       if (speech) {
         speechTokens = speech.tokensUsed;
         speechRequests = speech.requestsCount;
@@ -117,12 +146,20 @@ export async function fetchUsageBundle({
     }
   }
 
+  // La limite hebdomadaire est TOUJOURS dérivée du forfait canonique en base
+  // (+ boost actif BUG-49/Q7=A).
+  const baseWeeklyLimit = getTierChatWeeklyLimit(userTier);
+  const canonicalWeeklyLimit =
+    baseWeeklyLimit > 0 ? baseWeeklyLimit + weeklyBoost : baseWeeklyLimit;
+
   const result: UsageBundle = {
     aiUsage: {
-      limit: Number(fallbackUser?.limit || getTierChatWeeklyLimit(userTier)),
+      limit: canonicalWeeklyLimit,
       resetAt: fallbackUser?.resetAt || nextMonday.toISOString(),
       tier: userTier,
-      tokensUsed: Number(weeklyAiTokens ?? fallbackUser?.tokensUsed ?? 0),
+      // BUG-48 : ne jamais retomber silencieusement sur fallbackUser.tokensUsed
+      // (JWT périmé) si la lecture DB a échoué ; `warnings` signale l'état dégradé.
+      tokensUsed: weeklyAiTokens === null ? 0 : Number(weeklyAiTokens),
     },
     cloudUsage: cloudData
       ? {

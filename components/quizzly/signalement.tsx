@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangleIcon } from "@mdevs/icons";
-import { Button, Textarea } from "@mdevs/ui";
+import { Button, Textarea } from "@mdevs/ui/primitives";
 import { type FormEvent, useState } from "react";
 import {
   Dialog,

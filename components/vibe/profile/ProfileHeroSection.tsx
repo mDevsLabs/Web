@@ -202,7 +202,7 @@ export function ProfileHeroSection(props: ProfileHeroSectionProps) {
                 <button
                   className={`p-2.5 rounded-full font-semibold text-xs transition-all border ${
                     isPostNotifOn
-                      ? "border-sky-500/50 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20"
+                      ? "border-zinc-400/50 bg-zinc-500/10 text-zinc-200 hover:bg-zinc-500/20"
                       : "border-zinc-700 bg-transparent text-zinc-400 hover:text-white hover:bg-zinc-900"
                   }`}
                   onClick={handlePostNotifToggle}

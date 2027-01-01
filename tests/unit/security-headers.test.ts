@@ -74,21 +74,11 @@ describe("En-têtes de sécurité", () => {
   });
 
   it("aligne exactement img-src sur images.remotePatterns", () => {
-    const apiOrigin = (() => {
-      try {
-        return new URL(
-          process.env.NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run"
-        ).origin;
-      } catch {
-        return "https://mai.val.run";
-      }
-    })();
-
     const cspHosts = new Set(
       directive(POLICY, "img-src").filter((source) => source.startsWith("http"))
     );
     const patternHosts = new Set(
-      buildImageRemotePatterns(apiOrigin).map(
+      buildImageRemotePatterns().map(
         (pattern) => `${pattern.protocol}://${pattern.hostname}`
       )
     );
@@ -97,29 +87,15 @@ describe("En-têtes de sécurité", () => {
     // La version précédente ne vérifiait qu'un sens, ce qui laissait
     // `upload.fs.fr` accepté par la CSP et absent de l'optimiseur.
     expect([...cspHosts].sort()).toEqual([...patternHosts].sort());
+    expect(cspHosts.has("https://mai.val.run")).toBe(false);
   });
 
   it("borne le chemin de chaque motif distant", () => {
-    const apiHost = (() => {
-      try {
-        return new URL(
-          process.env.NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run"
-        ).hostname;
-      } catch {
-        return "mai.val.run";
-      }
-    })();
-
-    for (const pattern of buildImageRemotePatterns(
-      process.env.NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run"
-    )) {
+    for (const pattern of buildImageRemotePatterns()) {
       // Un `pathname` omis vaut `**` : c'est exactement le défaut corrigé.
       expect(pattern.pathname, pattern.hostname).toBeTruthy();
       expect(pattern.pathname, pattern.hostname).toMatch(/^\//);
-      if (
-        !UNBOUNDED_PATH_HOSTS.has(pattern.hostname) &&
-        pattern.hostname !== apiHost
-      ) {
+      if (!UNBOUNDED_PATH_HOSTS.has(pattern.hostname)) {
         expect(pattern.pathname, pattern.hostname).not.toBe("/**");
       }
     }
@@ -194,27 +170,6 @@ describe("En-têtes d'isolation et de transport (F-44)", () => {
     ]) {
       expect(policy).toContain(open);
     }
-  });
-
-  it("aligne apps/site sur l'application hôte", () => {
-    const site = readFileSync(
-      path.resolve(
-        import.meta.dirname,
-        "..",
-        "..",
-        "apps",
-        "site",
-        "next.config.ts"
-      ),
-      "utf8"
-    );
-    expect(site).toMatch(
-      /Cross-Origin-Opener-Policy[^}]*same-origin-allow-popups/
-    );
-    expect(site).toMatch(/Cross-Origin-Resource-Policy[^}]*same-origin/);
-    expect(site).toMatch(/Strict-Transport-Security[^}]*preload/);
-    expect(site).toMatch(/camera=\(self\)/);
-    expect(site).toMatch(/usb=\(\)/);
   });
 });
 

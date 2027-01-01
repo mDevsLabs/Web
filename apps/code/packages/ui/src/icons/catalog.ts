@@ -1,4 +1,5 @@
 // Toutes les icônes de ce catalogue proviennent exclusivement du paquet racine @mdevs/icons.
+import svg_arrows_arrow_down from "@mdevs/icons/svg/arrows/arrow-down?raw"
 import svg_arrows_arrow_down_to_line from "@mdevs/icons/svg/arrows/arrow-down-to-line?raw"
 import svg_arrows_arrow_left from "@mdevs/icons/svg/arrows/arrow-left?raw"
 import svg_arrows_arrow_right from "@mdevs/icons/svg/arrows/arrow-right?raw"
@@ -8,6 +9,7 @@ import svg_arrows_arrow_up_right from "@mdevs/icons/svg/arrows/arrow-up-right?ra
 import svg_arrows_chevron_down from "@mdevs/icons/svg/arrows/chevron-down?raw"
 import svg_arrows_chevron_left from "@mdevs/icons/svg/arrows/chevron-left?raw"
 import svg_arrows_chevron_right from "@mdevs/icons/svg/arrows/chevron-right?raw"
+import svg_arrows_chevron_up from "@mdevs/icons/svg/arrows/chevron-up?raw"
 import svg_arrows_corner_down_left from "@mdevs/icons/svg/arrows/corner-down-left?raw"
 import svg_arrows_corner_up_left from "@mdevs/icons/svg/arrows/corner-up-left?raw"
 import svg_arrows_rotate_cw from "@mdevs/icons/svg/arrows/rotate-cw?raw"
@@ -111,6 +113,7 @@ import svg_misc_zoom_in from "@mdevs/icons/svg/misc/zoom-in?raw"
 import svg_misc_zoom_out from "@mdevs/icons/svg/misc/zoom-out?raw"
 import svg_nature_globe from "@mdevs/icons/svg/nature/globe?raw"
 import svg_objects_bell from "@mdevs/icons/svg/objects/bell?raw"
+import svg_objects_bell_off from "@mdevs/icons/svg/objects/bell-off?raw"
 import svg_objects_box from "@mdevs/icons/svg/objects/box?raw"
 import svg_objects_trash_2 from "@mdevs/icons/svg/objects/trash-2?raw"
 import svg_science_flask_conical from "@mdevs/icons/svg/science/flask-conical?raw"
@@ -140,6 +143,7 @@ function fromMdevsSvg(raw: string, filled = false) {
 
 const icons = {
   "align-right": fromMdevsSvg(svg_symbols_align_right),
+  "arrow-down": fromMdevsSvg(svg_arrows_arrow_down),
   "arrow-up": fromMdevsSvg(svg_arrows_arrow_up),
   "arrow-left": fromMdevsSvg(svg_arrows_arrow_left),
   "arrow-right": fromMdevsSvg(svg_arrows_arrow_right),
@@ -152,6 +156,7 @@ const icons = {
   "chevron-down": fromMdevsSvg(svg_arrows_chevron_down),
   "chevron-left": fromMdevsSvg(svg_arrows_chevron_left),
   "chevron-right": fromMdevsSvg(svg_arrows_chevron_right),
+  "chevron-up": fromMdevsSvg(svg_arrows_chevron_up),
   "chevron-grabber-vertical": fromMdevsSvg(svg_misc_chevrons_up_down),
   "chevron-double-right": fromMdevsSvg(svg_misc_chevrons_right),
   "circle-x": fromMdevsSvg(svg_interface_circle_x),
@@ -227,6 +232,7 @@ const icons = {
   models: fromMdevsSvg(svg_misc_sparkles),
   appearance: fromMdevsSvg(svg_editing_palette),
   notifications: fromMdevsSvg(svg_objects_bell),
+  "bell-off": fromMdevsSvg(svg_objects_bell_off),
   extensions: fromMdevsSvg(svg_controls_sliders_vertical),
   cube: fromMdevsSvg(svg_objects_box),
   "post-skill": fromMdevsSvg(svg_files_book_open),

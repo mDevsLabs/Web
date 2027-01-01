@@ -2,6 +2,7 @@ import { SessionMessage } from "@mdevs/mai-schema/session-message"
 import { SessionInbox } from "@mdevs/mai-schema/session-inbox"
 import { PromptInput } from "@mdevs/mai-schema/prompt-input"
 import { Session } from "@mdevs/mai-schema/session"
+import { SessionAsset } from "@mdevs/mai-schema/session-asset"
 import { SessionContextUsage } from "@mdevs/mai-schema/session-context-usage"
 import { SessionStats } from "@mdevs/mai-schema/session-stats"
 import { TokenUsage } from "@mdevs/mai-schema/token-usage"
@@ -10,8 +11,7 @@ import { InstructionEntry } from "@mdevs/mai-schema/instruction-entry"
 import { Project } from "@mdevs/mai-schema/project"
 import { DateTimeUtcFromMillis, NonNegativeInt, optional, PositiveInt } from "@mdevs/mai-schema/schema"
 import { Event } from "@mdevs/mai-schema/event"
-import { SessionLegacy } from "@mdevs/mai-schema/session-legacy"
-import { Context, Schema, SchemaGetter, Struct } from "effect"
+import { Context, Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/http-api"
 import {
   ConflictError,
@@ -41,101 +41,18 @@ import { EventLog } from "@mdevs/mai-schema/event-log"
 import { FileDiff } from "@mdevs/mai-schema/file-diff"
 import { Form } from "@mdevs/mai-schema/form"
 import { PublicSessionMessage } from "./message.js"
+import {
+  BooleanFromString,
+  FormCreatePayload,
+  ImportedMessages,
+  PublicInboxInfo,
+  PublicSessionInfo,
+  PublicSessionTransfer,
+  SessionActive,
+  SessionsQuery,
+} from "./session/schemas.js"
 
-const SessionActive = Schema.Struct({
-  type: Schema.Literal("running"),
-}).annotate({ identifier: "SessionActive" })
-
-const PublicSessionInfo = Schema.Struct({
-  ...Struct.omit(Session.Info.fields, ["location"]),
-  location: Location.PublicRef,
-}).annotate({ identifier: "Session.Info" })
-
-const PublicSessionTransfer = Schema.Struct({
-  info: PublicSessionInfo,
-  messages: Schema.Array(PublicSessionMessage),
-}).annotate({ identifier: "SessionTransfer.Data" })
-
-const PublicMovePayload = Schema.Struct({
-  ...Struct.omit(SessionInbox.MovePayload.fields, ["location"]),
-  location: Location.PublicRef,
-}).annotate({ identifier: "Session.Inbox.MovePayload" })
-
-const PublicMove = Schema.Struct({
-  ...Struct.omit(SessionInbox.Move.fields, ["payload"]),
-  payload: PublicMovePayload,
-}).annotate({ identifier: "Session.Inbox.Move" })
-
-const PublicInboxInfo = Schema.Union([
-  SessionInbox.User,
-  SessionInbox.Synthetic,
-  SessionInbox.Compaction,
-  PublicMove,
-]).annotate({ identifier: "Session.Inbox.Info" })
-
-/** Experimental: the `session.inbox.list` response for clients that opt into `experimental-media-uri`. */
-export const SessionMediaInboxResponse = Schema.Struct({
-  data: Schema.Array(
-    Schema.Union([SessionInbox.MediaUser, SessionInbox.Synthetic, SessionInbox.Compaction, PublicMove]).annotate({
-      identifier: "Session.Inbox.MediaInfo",
-    }),
-  ),
-})
-
-// Transcripts exported before v2.1 carry older names for native data. The wire stays plain JSON so any export file
-// is accepted; decoding upgrades those names and then validates the current message shape.
-const ImportedMessages = Schema.Array(Schema.Json).pipe(
-  Schema.decodeTo(Schema.Array(Schema.Unknown), {
-    decode: SchemaGetter.transform(SessionLegacy.messages),
-    encode: SchemaGetter.passthrough({ strict: false }),
-  }),
-  Schema.decodeTo(Schema.Array(PublicSessionMessage), {
-    decode: SchemaGetter.passthrough({ strict: false }),
-    encode: SchemaGetter.passthrough({ strict: false }),
-  }),
-)
-
-const FormCreatePayload = Schema.Struct({
-  id: Form.ID.pipe(Schema.optional),
-  title: Form.Info.fields.title,
-  metadata: Form.Info.fields.metadata,
-  fields: Form.Info.fields.fields,
-}).annotate({ identifier: "Form.CreatePayload" })
-
-const BooleanFromString = Schema.Literals(["true", "false"]).pipe(
-  Schema.decodeTo(Schema.Boolean, {
-    decode: SchemaGetter.transform((value) => value === "true"),
-    encode: SchemaGetter.transform((value): "true" | "false" => (value ? "true" : "false")),
-  }),
-)
-
-// Kept so existing imports of SessionsCursor from Protocol keep working.
-export const SessionsCursor = Session.ListCursor
-export type SessionsCursor = Session.ListCursor
-
-export const SessionsQuery = Schema.Struct({
-  limit: Schema.NumberFromString.pipe(Schema.decodeTo(PositiveInt), Schema.optional).annotate({
-    description: "Maximum number of sessions to return. Defaults to the newest 50 sessions.",
-  }),
-  ...Session.ListFilter.fields,
-  search: Session.ListFilter.fields.search.annotateKey({
-    description: "Only sessions whose title contains this text, ignoring case. % and _ act as wildcards.",
-  }),
-  archived: Session.ListFilter.fields.archived.annotateKey({
-    description:
-      "Filter by archive state. Use true to return only archived sessions or false to exclude them. Omit to include both.",
-  }),
-  directory: Session.ListFilter.fields.directory.annotateKey({
-    description: "Only sessions whose directory is exactly this absolute path.",
-  }),
-  subpath: Session.ListFilter.fields.subpath.annotateKey({
-    description: "With project, only sessions at this path relative to the project directory.",
-  }),
-  cursor: Session.ListCursor.pipe(Schema.optional).annotateKey({
-    description:
-      "Opaque cursor from a previous page's cursor.next or cursor.previous. It carries that page's filters and order, so other filters are ignored.",
-  }),
-}).annotate({ identifier: "SessionsQuery" })
+export { SessionMediaInboxResponse, SessionsCursor, SessionsQuery } from "./session/schemas.js"
 
 export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI extends HttpApiMiddleware.AnyId, FormS>(
   sessionLocationMiddleware: Context.Key<I, S>,
@@ -312,6 +229,59 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
           summary: "Fork session",
           description:
             "Create a child session with this session's history before a message. Omit before to copy the full history.",
+        }),
+      ),
+    )
+    .add(
+      HttpApiEndpoint.post("session.side.create", "/api/experimental/session/:sessionID/side", {
+        params: { sessionID: Session.ID },
+        payload: Schema.Struct({ question: Schema.NonEmptyString }),
+        success: Schema.Struct({ data: PublicSessionInfo }),
+        error: [InvalidRequestError, SessionNotFoundError],
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "experimental.session.side.create",
+            summary: "Ask a side question",
+            description:
+              "Fork the session's current context into a /btw side thread, titled and prompted with the question. The thread blocks edit tools (shell follows the session's rules), can hand work to the session, and is listed only with its session's side threads. Returns once the question is queued. Experimental: may change without compatibility guarantees.",
+          }),
+        ),
+    )
+    .add(
+      HttpApiEndpoint.get("session.side.list", "/api/experimental/session/:sessionID/side", {
+        params: { sessionID: Session.ID },
+        success: Schema.Struct({ data: Schema.Array(PublicSessionInfo) }),
+        error: SessionNotFoundError,
+      }).annotateMerge(
+        OpenApi.annotations({
+          identifier: "experimental.session.side.list",
+          summary: "List side threads",
+          description:
+            "List the session's /btw side threads, newest first. Experimental: may change without compatibility guarantees.",
+        }),
+      ),
+    )
+    .add(
+      HttpApiEndpoint.get("session.side.metadata", "/api/experimental/session/:sessionID/side/metadata", {
+        params: { sessionID: Session.ID },
+        success: Schema.Struct({
+          data: Schema.NullOr(
+            Schema.Struct({
+              mainSessionID: Session.ID,
+              agent: Agent.ID.pipe(Schema.optional),
+              model: Model.Ref.pipe(Schema.optional),
+            }),
+          ),
+        }),
+        error: SessionNotFoundError,
+      }).annotateMerge(
+        OpenApi.annotations({
+          identifier: "experimental.session.side.metadata",
+          summary: "Get side thread metadata",
+          description:
+            "Return the main session and current selection of a /btw thread, or null for an ordinary session or fork. Experimental: may change without compatibility guarantees.",
         }),
       ),
     )
@@ -623,6 +593,49 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
       ),
     )
     .add(
+      HttpApiEndpoint.get("session.asset", "/api/experimental/session/:sessionID/asset", {
+        params: { sessionID: Session.ID },
+        query: Schema.Struct({
+          type: Schema.optional(Schema.ArrayEnsure(SessionAsset.Type)).annotateKey({
+            description: "Only these types. Repeat it for several, as in type=image&type=video.",
+          }),
+          order: SessionAsset.Order.pipe(Schema.optional).annotateKey({
+            description: "asc, oldest first (the default), or desc, newest first.",
+          }),
+          counts: BooleanFromString.pipe(Schema.optional).annotateKey({
+            description:
+              "When true, also return how many images, videos, audio files and documents match the other filters, for tab badges.",
+          }),
+          source: SessionAsset.Source.pipe(Schema.optional),
+          messageID: SessionMessage.ID.pipe(Schema.optional).annotateKey({
+            description: "Only the assets this message shows.",
+          }),
+          distinct: BooleanFromString.pipe(Schema.optional).annotateKey({
+            description: "Only the first appearance of each file, by key, whatever the order. Defaults to false.",
+          }),
+          limit: Schema.NumberFromString.pipe(Schema.decodeTo(PositiveInt), Schema.optional).annotateKey({
+            description: "Maximum number of assets to return. Defaults to 100.",
+          }),
+          cursor: SessionAsset.ListCursor.pipe(Schema.optional).annotateKey({
+            description: "Opaque cursor from a previous page's cursor.next, with the same filters.",
+          }),
+        }),
+        success: Schema.Struct({
+          data: Schema.Array(SessionAsset.Info),
+          cursor: Schema.Struct({ next: SessionAsset.ListCursor.pipe(Schema.optional) }),
+          counts: SessionAsset.Counts.pipe(Schema.optional),
+        }).annotate({ identifier: "SessionAsset.ListResponse" }),
+        error: [SessionNotFoundError, ServiceUnavailableError, UnknownError],
+      }).annotateMerge(
+        OpenApi.annotations({
+          identifier: "experimental.session.asset",
+          summary: "List session assets",
+          description:
+            "Experimental: may change without compatibility guarantees. Behind the session_asset flag; 503 while it is off. List the images, videos, audio files and documents a session's transcript shows, oldest first: user attachments, tool files, documents the read tool read, generated media, files finished replies name that exist, and media files and documents the write tool wrote. Text files, as Markdown, plain text and code, are not listed. Leaves out messages at or after a staged revert. session.asset.added, session.asset.updated and session.asset.removed events keep a listed session current; staging or clearing a revert changes what this returns without them, so list again on session.revert.staged and session.revert.cleared.",
+        }),
+      ),
+    )
+    .add(
       HttpApiEndpoint.get("session.context", "/api/session/:sessionID/context", {
         params: { sessionID: Session.ID },
         success: Schema.Struct({ data: Schema.Array(PublicSessionMessage) }),
@@ -757,12 +770,16 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
     .add(
       HttpApiEndpoint.post("session.generate", "/api/session/:sessionID/generate", {
         params: { sessionID: Session.ID },
-        payload: Schema.Struct({ prompt: Schema.String }),
+        payload: Schema.Struct({
+          prompt: Schema.String,
+          files: PromptInput.Prompt.fields.files,
+          skills: PromptInput.Prompt.fields.skills,
+        }),
         success: Schema.Struct({
           // Same `tokens` and `cost` an assistant message reports for a step.
           data: Schema.Struct({ text: Schema.String, tokens: TokenUsage.Info, cost: Money.USD }),
         }).annotate({ identifier: "SessionGenerateResponse" }),
-        error: [SessionNotFoundError, ServiceUnavailableError],
+        error: [SessionNotFoundError, InvalidRequestError, SkillLoadError, ServiceUnavailableError],
       })
         .middleware(sessionLocationMiddleware)
         .annotateMerge(

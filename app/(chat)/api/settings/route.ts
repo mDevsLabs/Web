@@ -230,17 +230,26 @@ export async function GET(req: NextRequest) {
   if (force) {
     invalidateSettingsCache(token);
     invalidateMaiUserCache(token);
-  } else {
-    const cached = getCachedSettings(token);
-    if (cached) {
-      return NextResponse.json(cached, {
-        headers: { "Cache-Control": "private, no-store" },
-      });
-    }
   }
 
   try {
-    const fallbackUser = (await getMaiUser(token)) ?? undefined;
+    // La session doit être résolue AVANT toute lecture du cache : un jeton
+    // révoqué ou un compte bloqué ne doit plus lire les données en cache.
+    const fallbackUser = await getMaiUser(token);
+    if (!fallbackUser) {
+      invalidateSettingsCache(token);
+      return errorResponse("auth_required", { message: "Non authentifié." });
+    }
+
+    if (!force) {
+      const cached = getCachedSettings(token);
+      if (cached) {
+        return NextResponse.json(cached, {
+          headers: { "Cache-Control": "private, no-store" },
+        });
+      }
+    }
+
     const result = await fetchUsageBundle({
       fallbackUser,
       sessionToken: token,
@@ -253,7 +262,9 @@ export async function GET(req: NextRequest) {
     });
   } catch (error) {
     logError("Erreur Settings GET", error);
-    return errorResponse("internal_error", { message: "Erreur serveur." });
+    return errorResponse("internal_error", {
+      message: "Le service est momentanément indisponible.",
+    });
   }
 }
 
@@ -595,7 +606,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     logError("Erreur update profil", err);
     return errorResponse("internal_error", {
-      message: "Erreur serveur lors de la mise à jour du profil.",
+      message: "Impossible de mettre à jour le profil pour le moment.",
     });
   }
 }

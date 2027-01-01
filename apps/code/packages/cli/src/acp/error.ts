@@ -124,18 +124,19 @@ export function toRequestError(error: Error): RequestError {
       )
     case "ACPInvalidRequestError":
       return RequestError.invalidParams(error.field ? { field: error.field } : {}, error.message)
-    case "ACPServiceFailureError":
-      return RequestError.internalError(
-        {
-          ...(error.service ? { service: error.service } : {}),
-          ...(error.errorName ? { errorName: error.errorName } : {}),
-          ...(error.status !== undefined ? { status: error.status } : {}),
-          ...(error.retryAfterMs !== undefined ? { retryAfterMs: error.retryAfterMs } : {}),
-        },
-        error.safeMessage,
-      )
+    case "ACPServiceFailureError": {
+      const data = {
+        ...(error.service ? { service: error.service } : {}),
+        ...(error.errorName ? { errorName: error.errorName } : {}),
+        ...(error.status !== undefined ? { status: error.status } : {}),
+        ...(error.retryAfterMs !== undefined ? { retryAfterMs: error.retryAfterMs } : {}),
+      }
+      if (error.service === "session" && error.errorName === "provider.quota")
+        return new RequestError(-32003, error.safeMessage, data)
+      return RequestError.internalError(data, error.safeMessage)
+    }
     case "ACPServerUnavailableError":
-      return RequestError.internalError({ errorName: "ServerUnavailable" }, "Le serveur mAI Code est indisponible")
+      return RequestError.internalError({ errorName: "ServerUnavailable" }, "Le serveur mAICLI est indisponible")
   }
   const exhaustive: never = error
   return exhaustive

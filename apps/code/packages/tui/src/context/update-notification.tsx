@@ -9,7 +9,12 @@ import { useEpilogue } from "./epilogue"
 import { useDialog } from "../ui/dialog"
 import { DialogUpdate } from "../component/dialog-update"
 
-type ClientNotice = { readonly type: "available" | "installed"; readonly version: string }
+type ClientNotice = {
+  readonly type: "available" | "installed"
+  readonly version: string
+  readonly notes?: string
+  readonly htmlUrl?: string
+}
 type Notice = ClientNotice & ({ readonly source: "client" } | { readonly source: "server"; readonly remote: boolean })
 export type UpdateState =
   | ClientNotice
@@ -99,7 +104,7 @@ export const { use: useUpdateNotification, provider: UpdateNotificationProvider 
     const restart = () => {
       const current = state()
       if (current?.type !== "installed") return
-      exit()
+      exit(undefined, { restart: true })
     }
 
     const open = (origin: "manual" | "notification") => {

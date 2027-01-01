@@ -16,6 +16,13 @@ export type DialogPromptAction = {
   onTrigger: (prompt: { setValue: (value: string) => void }) => void
 }
 
+export type DialogPromptSecondaryButton = {
+  label: string
+  /** Optional keybinding (e.g. "ctrl+o") active while the prompt is open. */
+  bind?: string
+  onTrigger: () => void
+}
+
 export type DialogPromptProps = {
   title: string
   size?: DialogSize
@@ -31,6 +38,7 @@ export type DialogPromptProps = {
   busy?: boolean
   busyText?: string
   actions?: DialogPromptAction[]
+  secondaryButton?: DialogPromptSecondaryButton
   onConfirm?: (value: string) => void
   onCancel?: () => void
 }
@@ -44,6 +52,8 @@ export function DialogPrompt(props: DialogPromptProps) {
   const [textareaTarget, setTextareaTarget] = createSignal<TextareaRenderable>()
   const [textValue, setTextValue] = createSignal(props.value ?? "")
   const [validationError, setValidationError] = createSignal<string | undefined>(props.error)
+  const [revealed, setRevealed] = createSignal(false)
+  const isMasked = () => Boolean(props.secret) && !revealed()
   let textarea: TextareaRenderable
 
   createEffect(() => {
@@ -90,8 +100,34 @@ export function DialogPrompt(props: DialogPromptProps) {
         id: "dialog.prompt.submit",
         title: "Valider le formulaire",
         group: "Dialogue",
-        run: confirm,
+        run: () => {
+          confirm()
+        },
       },
+      ...(props.secret
+        ? [
+            {
+              bind: "ctrl+r",
+              title: revealed() ? "Masquer la saisie" : "Afficher la saisie",
+              group: "Dialogue",
+              run: () => {
+                setRevealed((prev) => !prev)
+              },
+            },
+          ]
+        : []),
+      ...(props.secondaryButton?.bind
+        ? [
+            {
+              bind: props.secondaryButton.bind,
+              title: props.secondaryButton.label,
+              group: "Dialogue",
+              run: () => {
+                if (!props.busy) props.secondaryButton?.onTrigger()
+              },
+            },
+          ]
+        : []),
       ...(props.actions ?? []).map((action) => ({
         id: action.command,
         title: action.commandTitle ?? action.title,
@@ -160,14 +196,59 @@ export function DialogPrompt(props: DialogPromptProps) {
       }
       buttons={
         newDesigns() ? (
-          <DialogButtons buttons={[{ label: "Valider", run: confirm }]} active={0} hints={extraActions()} />
+          <DialogButtons
+            buttons={
+              props.secondaryButton
+                ? [
+                    {
+                      label: props.secondaryButton.label,
+                      run: () => {
+                        if (!props.busy) props.secondaryButton?.onTrigger()
+                      },
+                    },
+                    { label: "Valider", run: confirm },
+                  ]
+                : [{ label: "Valider", run: confirm }]
+            }
+            active={props.secondaryButton ? 1 : 0}
+            hints={[
+              ...(props.secondaryButton?.bind
+                ? [
+                    {
+                      title: props.secondaryButton.label,
+                      key: props.secondaryButton.bind,
+                      disabled: props.busy,
+                      onTrigger: () => {
+                        if (!props.busy) props.secondaryButton?.onTrigger()
+                      },
+                    },
+                  ]
+                : []),
+              ...extraActions(),
+            ]}
+          />
         ) : undefined
       }
       legacyFooter={
         <Show when={!props.busy} fallback={<text fg={theme.text.muted}>traitement…</text>}>
           <DialogFooter
             actions={{
-              secondary: [{ title: "valider", command: "dialog.prompt.submit", onTrigger: confirm }, ...extraActions()],
+              secondary: [
+                { title: "valider", command: "dialog.prompt.submit", onTrigger: confirm },
+                ...(props.secondaryButton
+                  ? [
+                      {
+                        title: props.secondaryButton.label,
+                        key: props.secondaryButton.bind,
+                        disabled: props.busy,
+                        onTrigger: () => {
+                          if (!props.busy) props.secondaryButton?.onTrigger()
+                        },
+                      },
+                    ]
+                  : []),
+                ...extraActions(),
+              ],
             }}
           />
         </Show>
@@ -186,7 +267,7 @@ export function DialogPrompt(props: DialogPromptProps) {
           <textarea
             height={1}
             wrapMode="none"
-            selectable={!props.secret}
+            selectable={!isMasked()}
             ref={(val: TextareaRenderable) => {
               textarea = val
               setTextareaTarget(val)
@@ -195,16 +276,16 @@ export function DialogPrompt(props: DialogPromptProps) {
             initialValue={props.value}
             placeholder={props.placeholder ?? "Enter text"}
             placeholderColor={theme.text.muted}
-            attributes={props.secret ? TextAttributes.HIDDEN : undefined}
+            attributes={isMasked() ? TextAttributes.HIDDEN : undefined}
             textColor={
-              props.secret
+              isMasked()
                 ? RGBA.fromInts(0, 0, 0, 0)
                 : props.busy
                   ? theme.text.formfield.disabled
                   : theme.text.formfield.base
             }
             focusedTextColor={
-              props.secret
+              isMasked()
                 ? RGBA.fromInts(0, 0, 0, 0)
                 : props.busy
                   ? theme.text.formfield.disabled
@@ -218,7 +299,7 @@ export function DialogPrompt(props: DialogPromptProps) {
               if (validationError()) setValidationError(undefined)
             }}
           />
-          <Show when={props.secret && textValue().length > 0}>
+          <Show when={isMasked() && textValue().length > 0}>
             <text
               position="absolute"
               top={0}
@@ -231,15 +312,29 @@ export function DialogPrompt(props: DialogPromptProps) {
             </text>
           </Show>
         </box>
+        <Show when={props.secret}>
+          <box flexDirection="row" justifyContent="space-between" gap={1}>
+            <text fg={theme.text.muted}>{revealed() ? "Saisie visible" : "Saisie masquée"}</text>
+            <box
+              onMouseUp={() => {
+                if (!props.busy) setRevealed((prev) => !prev)
+              }}
+            >
+              <text fg={theme.text.action.primary.base}>
+                {revealed() ? "[Masquer · Ctrl+R]" : "[Afficher · Ctrl+R]"}
+              </text>
+            </box>
+          </box>
+        </Show>
         <Show when={validationError()}>
           {(err) => (
             <text fg={theme.text.feedback.error.base} wrapMode="word">
-              ⚠ {err()}
+              [!] {err()}
             </text>
           )}
         </Show>
         <Show when={props.busy}>
-          <Spinner color={theme.text.muted}>{props.busyText ?? "Working…"}</Spinner>
+          <Spinner color={theme.text.muted}>{props.busyText ?? "En cours…"}</Spinner>
         </Show>
       </box>
     </DialogLayout>

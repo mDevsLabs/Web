@@ -17,7 +17,9 @@
  * se comporte exactement comme avant la migration : elle appelle l'API.
  */
 import "server-only";
+import { connection } from "next/server";
 import { cache } from "react";
+import { rethrowIfPrerenderError } from "@/lib/next/prerender";
 import type { VibeSessionHydration } from "@/lib/vibe/types/vibe";
 import { readFeedSeed } from "./api/feed-seed";
 import { vibeSql } from "./db";
@@ -163,26 +165,31 @@ export async function getVibeHydration<T = unknown>(
     searchParams = (await route.searchParams) || {};
   } catch {}
 
-  const base: VibeHydration<T> = {
+  // Garantit qu'aucune horloge (`Date.now()`) ni lecture DB ne s'exécute
+  // pendant un pré-rendu build ou prefetch PPR (`cacheComponents: true`).
+  await connection();
+
+  const buildBase = (): VibeHydration<T> => ({
     as: null,
     data: null,
     hydratedAt: Date.now(),
     key: describeKey(key, params),
-  };
+  });
 
   if (!vibeSql()) {
-    return base;
+    return buildBase();
   }
   const reader = readers[key];
   if (!reader) {
-    return base;
+    return buildBase();
   }
 
   let identity: VibeIdentity | null = null;
   try {
     identity = await resolveVibeIdentity();
-  } catch {
-    return base;
+  } catch (err) {
+    rethrowIfPrerenderError(err);
+    return buildBase();
   }
 
   try {
@@ -190,14 +197,15 @@ export async function getVibeHydration<T = unknown>(
     return {
       as: identity?.userId ?? null,
       data: data ?? null,
-      hydratedAt: base.hydratedAt,
-      key: base.key,
+      hydratedAt: Date.now(),
+      key: describeKey(key, params),
     };
   } catch (err) {
+    rethrowIfPrerenderError(err);
     if (process.env.NODE_ENV !== "production") {
       console.warn(`[vibe-server] hydratation « ${key} » en échec :`, err);
     }
-    return base;
+    return buildBase();
   }
 }
 
@@ -210,13 +218,15 @@ export async function getVibeHydration<T = unknown>(
  */
 export const readVibeSession = cache(
   async (): Promise<VibeSessionHydration | null> => {
+    await connection();
     if (!vibeSql()) {
       return null;
     }
     let identity: VibeIdentity | null = null;
     try {
       identity = await resolveVibeIdentity();
-    } catch {
+    } catch (err) {
+      rethrowIfPrerenderError(err);
       return null;
     }
     if (!identity) {

@@ -1,7 +1,7 @@
 {
   "author": "mAI",
   "category": "dev",
-  "description": "Reliez Linear par clé API personnelle : l'IA liste vos équipes, lit et recherche vos issues, et peut créer un ticket dans l'Agent après votre approbation.",
+  "description": "Reliez Linear via OAuth 2.0 (+ PKCE) ou clé API personnelle : l'IA liste vos équipes, lit et recherche vos issues, et peut créer un ticket dans l'Agent après votre approbation.",
   "icon": { "src": "/plugins/linear.svg", "type": "image" },
   "id": "linear",
   "name": "Linear",
@@ -11,7 +11,7 @@
     "requiresApproval": true,
     "writesUserData": true
   },
-  "tags": ["linear", "issues", "roadmap", "projet", "jeton"],
+  "tags": ["linear", "issues", "roadmap", "projet", "oauth", "jeton"],
   "tools": [
     {
       "description": "Liste les équipes Linear du compte.",

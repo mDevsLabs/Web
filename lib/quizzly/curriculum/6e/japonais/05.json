@@ -1,2128 +1,2189 @@
 {
+  "flashcards": [
+    {
+      "answer": "たべました (tabemashita) / のみました (nomimashita)",
+      "hint": "ます devient ました ; のむ nest pas le passé poli.",
+      "id": "6e-japonais-05-fc-1",
+      "question": "Quelles deux formes sont au passé poli (ました) ?"
+    },
+    {
+      "answer": "きのう、えいがをみました。 / きのう、コーヒーをのみました。",
+      "hint": "Hier avec みました ou のみました.",
+      "id": "6e-japonais-05-fc-2",
+      "question": "Quelles deux phrases disent hier + passé ?"
+    },
+    {
+      "answer": "かきました / あそびました",
+      "hint": "かき / あそび + ました.",
+      "id": "6e-japonais-05-fc-3",
+      "question": "Quels deux verbes sont en ました ?"
+    },
+    {
+      "answer": "きのう、テレビをみました。 / きのう、コーヒーをのみました。",
+      "hint": "みました / のみました avec きのう.",
+      "id": "6e-japonais-05-fc-4",
+      "question": "Deux phrases cohérentes hier + passé :"
+    }
+  ],
   "id": "6e-japonais-05",
-  "year": "6e",
-  "subject": "japonais",
-  "title": "Le passé en japonais",
   "order": 5,
+  "subject": "japonais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Raconter hier » et « Marqueurs de temps »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Raconter hier",
+      "Unité 2 — Marqueurs de temps",
+      "ます devient ました ; のむ nest pas le passé poli.",
+      "Hier avec みました ou のみました.",
+      "かき / あそび + ました."
+    ],
+    "summary": "Synthèse de Japonais (6e) sur « Le passé en japonais » : Raconter hier et Marqueurs de temps.",
+    "title": "Le passé en japonais"
+  },
+  "title": "Le passé en japonais",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Raconter hier",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "ます devient ました ; のむ nest pas le passé poli.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles deux formes sont au passé poli (ました) ?",
               "options": [
                 "たべました (tabemashita)",
                 "たべます (tabemasu)",
                 "のみました (nomimashita)",
                 "のむ (nomu)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "ます devient ました ; のむ nest pas le passé poli."
+              "question": "Quelles deux formes sont au passé poli (ました) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie きのう (kinō) ?",
-              "options": ["aujourdhui", "hier", "demain", "ce matin"],
               "correctAnswers": [1],
-              "explanation": "きのう = hier."
+              "explanation": "きのう = hier.",
+              "id": "q2",
+              "options": ["aujourdhui", "hier", "demain", "ce matin"],
+              "question": "Que signifie きのう (kinō) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Passé poli de たべます.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Jai mangé se dit :",
               "options": [
                 "たべます (tabemasu)",
                 "たべました (tabemashita)",
                 "たべる (taberu)",
                 "たべません (tabemasen)"
               ],
-              "correctAnswers": [1],
-              "explanation": "Passé poli de たべます."
+              "question": "Jai mangé se dit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "きのう + を + passé.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "きのう、パンをたべました signifie :",
               "options": [
                 "Je mangerai du pain demain",
                 "Jai mangé du pain hier",
                 "Je mange du pain",
                 "Je ne mange pas de pain"
               ],
-              "correctAnswers": [1],
-              "explanation": "きのう + を + passé."
+              "question": "きのう、パンをたべました signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ます → ました.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "みます au passé :",
               "options": [
                 "みました (mimashita)",
                 "みますた",
                 "みまし",
                 "みる seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "ます → ました."
+              "question": "みます au passé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "のみました = passé.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Jai bu :",
               "options": ["のみます", "のみました", "のむ", "のみません"],
-              "correctAnswers": [1],
-              "explanation": "のみました = passé."
+              "question": "Jai bu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "きのう (kinō).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Mot pour hier :",
               "options": ["きょう", "きのう", "あした", "いま"],
-              "correctAnswers": [1],
-              "explanation": "きのう (kinō)."
+              "question": "Mot pour hier :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "たべました est :",
-              "options": ["présent", "futur", "passé poli", "impératif"],
               "correctAnswers": [2],
-              "explanation": "ました = passé en 6e."
+              "explanation": "ました = passé en 6e.",
+              "id": "q8",
+              "options": ["présent", "futur", "passé poli", "impératif"],
+              "question": "たべました est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Action finie hier.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "きのう、すしを___。",
               "options": ["たべます", "たべました", "たべる", "たべません"],
-              "correctAnswers": [1],
-              "explanation": "Action finie hier."
+              "question": "きのう、すしを___。",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "On forme ました à partir de :",
-              "options": ["る seul", "forme ます", "を", "きのう"],
               "correctAnswers": [1],
-              "explanation": "たべます → たべました."
+              "explanation": "たべます → たべました.",
+              "id": "q10",
+              "options": ["る seul", "forme ます", "を", "きのう"],
+              "question": "On forme ました à partir de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Hier avec みました ou のみました.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles deux phrases disent hier + passé ?",
               "options": [
                 "きのう、えいがをみました。",
                 "あした、えいがをみます。",
                 "きのう、えいがをみます。",
                 "きのう、コーヒーをのみました。"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Hier avec みました ou のみました."
+              "question": "Quelles deux phrases disent hier + passé ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Passé de 見る.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "みました =",
               "options": ["je regarde", "jai regardé", "demain", "négation"],
-              "correctAnswers": [1],
-              "explanation": "Passé de 見る."
+              "question": "みました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "はなしました au passé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "きのう、ともだちと___。",
               "options": ["はなします", "はなしました", "はなす", "はなし"],
-              "correctAnswers": [1],
-              "explanation": "はなしました au passé."
+              "question": "きのう、ともだちと___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "を marque ce quon mange.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Particule objet avant たべました :",
               "options": ["は", "を", "に", "が"],
-              "correctAnswers": [1],
-              "explanation": "を marque ce quon mange."
+              "question": "Particule objet avant たべました :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Transcription kinō.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "きのう se lit :",
               "options": ["kyō", "kinō", "ashita", "ima"],
-              "correctAnswers": [1],
-              "explanation": "Transcription kinō."
+              "question": "きのう se lit :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "よみました vient de :",
-              "options": ["よむ", "のむ", "たべる", "みる"],
               "correctAnswers": [0],
-              "explanation": "読む → 読みました."
+              "explanation": "読む → 読みました.",
+              "id": "q6",
+              "options": ["よむ", "のむ", "たべる", "みる"],
+              "question": "よみました vient de :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour hier terminé on évite :",
-              "options": ["たべました", "きのう", "たべます seul", "を"],
               "correctAnswers": [2],
-              "explanation": "たべます = présent ou habitude."
+              "explanation": "たべます = présent ou habitude.",
+              "id": "q7",
+              "options": ["たべました", "きのう", "たべます seul", "を"],
+              "question": "Pour hier terminé on évite :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "ききました =",
-              "options": ["jécoute", "jai écouté", "je parle", "futur"],
               "correctAnswers": [1],
-              "explanation": "聞く au passé."
+              "explanation": "聞く au passé.",
+              "id": "q8",
+              "options": ["jécoute", "jai écouté", "je parle", "futur"],
+              "question": "ききました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Temps + objet + verbe.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Hier jai lu un manga :",
               "options": [
                 "まんがをきのう、よみました。",
                 "きのう、まんがをよみました。",
                 "よみましたきのうまんが。",
                 "きのうよみまんが。"
               ],
-              "correctAnswers": [1],
-              "explanation": "Temps + objet + verbe."
+              "question": "Hier jai lu un manga :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "ました en 6e est :",
-              "options": ["keigo", "passé poli courant", "interdit", "futur"],
               "correctAnswers": [1],
-              "explanation": "Forme de base sans keigo."
+              "explanation": "Forme de base sans keigo.",
+              "id": "q10",
+              "options": ["keigo", "passé poli courant", "interdit", "futur"],
+              "question": "ました en 6e est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels deux verbes sont en ました ?",
-              "options": ["かきました", "かきます", "あそびました", "あそぶ"],
               "correctAnswers": [0, 2],
-              "explanation": "かき / あそび + ました."
+              "explanation": "かき / あそび + ました.",
+              "id": "q1",
+              "options": ["かきました", "かきます", "あそびました", "あそぶ"],
+              "question": "Quels deux verbes sont en ました ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Étude terminée hier.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "きのう、うちで___。",
               "options": [
                 "べんきょうします",
                 "べんきょうしました",
                 "べんきょう",
                 "しません"
               ],
-              "correctAnswers": [1],
-              "explanation": "Étude terminée hier."
+              "question": "きのう、うちで___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "寝る au passé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ねました =",
               "options": ["je dors", "jai dormi", "couche-toi", "présent"],
-              "correctAnswers": [1],
-              "explanation": "寝る au passé."
+              "question": "ねました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "に = moment.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "７じにねました : particule heure",
               "options": ["を", "に", "で", "は"],
-              "correctAnswers": [1],
-              "explanation": "に = moment."
+              "question": "７じにねました : particule heure",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "きのう + あそびました.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Hier jai joué :",
               "options": [
                 "きのう、あそびました。",
                 "あした、あそびます。",
                 "きのう、あそびます。",
                 "いま、あそびました。"
               ],
-              "correctAnswers": [0],
-              "explanation": "きのう + あそびました."
+              "question": "Hier jai joué :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Même marqueur passé.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "たべました et のみました partagent :",
               "options": [
                 "ました",
                 "le même verbe",
                 "が obligatoire",
                 "demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même marqueur passé."
+              "question": "たべました et のみました partagent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "Annonce du jour.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "きのう se place souvent :",
               "options": [
                 "après verbe seul",
                 "jamais",
                 "avant laction",
                 "sans verbe"
               ],
-              "correctAnswers": [2],
-              "explanation": "Annonce du jour."
+              "question": "きのう se place souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "はしりました =",
-              "options": ["jai couru", "je cours", "stop", "négatif"],
               "correctAnswers": [0],
-              "explanation": "走る au passé."
+              "explanation": "走る au passé.",
+              "id": "q8",
+              "options": ["jai couru", "je cours", "stop", "négatif"],
+              "question": "はしりました =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pas hier :",
-              "options": ["きのう", "kinō", "あした", "きのう+ました"],
               "correctAnswers": [2],
-              "explanation": "あした = demain."
+              "explanation": "あした = demain.",
+              "id": "q9",
+              "options": ["きのう", "kinō", "あした", "きのう+ました"],
+              "question": "Pas hier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "しました = passé de する.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "かいものをしました =",
               "options": [
                 "futur courses",
                 "jai fait les courses",
                 "habitude",
                 "ordre"
               ],
-              "correctAnswers": [1],
-              "explanation": "しました = passé de する."
+              "question": "かいものをしました =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "みました / のみました avec きのう.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases cohérentes hier + passé :",
               "options": [
                 "きのう、テレビをみました。",
                 "きのう、テレビをみます。",
                 "あした、テレビをみました。",
                 "きのう、コーヒーをのみました。"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "みました / のみました avec きのう."
+              "question": "Deux phrases cohérentes hier + passé :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "起きる passé.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "おきました =",
               "options": ["je me lève", "je me suis levé", "ordre", "futur"],
-              "correctAnswers": [1],
-              "explanation": "起きる passé."
+              "question": "おきました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Levé à 6h hier.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "きのう６じに___。",
               "options": ["おきます", "おきました", "おきる", "おきません"],
-              "correctAnswers": [1],
-              "explanation": "Levé à 6h hier."
+              "question": "きのう６じに___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "き-の-う.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Hiragana de kinō :",
               "options": ["きょう", "きのう", "きね", "あした"],
-              "correctAnswers": [1],
-              "explanation": "き-の-う."
+              "question": "Hiragana de kinō :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Téléphoner au passé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "でんわをかけました =",
               "options": [
                 "jappelle",
                 "jai téléphoné",
                 "demain",
                 "je nappelle pas"
               ],
-              "correctAnswers": [1],
-              "explanation": "Téléphoner au passé."
+              "question": "でんわをかけました =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Forme présent ou futur poli :",
-              "options": ["いきました", "たべました", "きます", "のみました"],
               "correctAnswers": [2],
-              "explanation": "きます sans した."
+              "explanation": "きます sans した.",
+              "id": "q6",
+              "options": ["いきました", "たべました", "きます", "のみました"],
+              "question": "Forme présent ou futur poli :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "きのう、がっこうに___。",
-              "options": ["いきます", "いきました", "いく", "いきません"],
               "correctAnswers": [1],
-              "explanation": "行く passé + に."
+              "explanation": "行く passé + に.",
+              "id": "q7",
+              "options": ["いきます", "いきました", "いく", "いきません"],
+              "question": "きのう、がっこうに___。",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "まちました vient de :",
-              "options": ["待つ", "持つ", "町", "見る"],
               "correctAnswers": [0],
-              "explanation": "待ちます → まちました."
+              "explanation": "待ちます → まちました.",
+              "id": "q8",
+              "options": ["待つ", "持つ", "町", "見る"],
+              "question": "まちました vient de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Jour davant.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "きのう situe laction :",
               "options": [
                 "aujourdhui",
                 "la veille",
                 "semaine prochaine",
                 "maintenant"
               ],
-              "correctAnswers": [1],
-              "explanation": "Jour davant."
+              "question": "きのう situe laction :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "した dans しました indique :",
-              "options": ["négation", "passé", "question", "salut"],
               "correctAnswers": [1],
-              "explanation": "Passé poli."
+              "explanation": "Passé poli.",
+              "id": "q10",
+              "options": ["négation", "passé", "question", "salut"],
+              "question": "した dans しました indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Manger au passé poli.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux sens corrects de たべました :",
               "options": [
                 "jai mangé",
                 "je mange maintenant",
                 "jai bu",
                 "action passée polie terminée"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Manger au passé poli."
+              "question": "Deux sens corrects de たべました :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "なに + hier + passé.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "きのう、なにをたべましたか。",
               "options": [
                 "Que mangeras-tu ?",
                 "Quas-tu mangé hier ?",
                 "Où manges-tu ?",
                 "Manges-tu ?"
               ],
-              "correctAnswers": [1],
-              "explanation": "なに + hier + passé."
+              "question": "きのう、なにをたべましたか。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "を + のみました.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Boire de leau :",
               "options": [
                 "みずをのみました",
                 "みずがのみました",
                 "みずにのみました",
                 "みずはたべました"
               ],
-              "correctAnswers": [0],
-              "explanation": "を + のみました."
+              "question": "Boire de leau :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Film vu terminé.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "えいがをみました =",
               "options": [
                 "je regarde",
                 "jai regardé un film",
                 "film demain",
                 "lire"
               ],
-              "correctAnswers": [1],
-              "explanation": "Film vu terminé."
+              "question": "えいがをみました =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Opposé de hier (jour) :",
-              "options": ["きょう / あした", "きのう", "ました", "を"],
               "correctAnswers": [0],
-              "explanation": "Aujourdhui ou demain."
+              "explanation": "Aujourdhui ou demain.",
+              "id": "q5",
+              "options": ["きょう / あした", "きのう", "ました", "を"],
+              "question": "Opposé de hier (jour) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "と = avec.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Parler avec un ami :",
               "options": [
                 "ともだちをはなしました",
                 "ともだちとはなしました",
                 "ともだちがのみました",
                 "ともだちをたべました"
               ],
-              "correctAnswers": [1],
-              "explanation": "と = avec."
+              "question": "Parler avec un ami :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Unité Raconter hier.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "きのう + passé sert à :",
               "options": ["ordre", "raconter la veille", "compter", "saluer"],
-              "correctAnswers": [1],
-              "explanation": "Unité Raconter hier."
+              "question": "きのう + passé sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "聞く passé.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "おんがくをききました =",
               "options": [
                 "jai écouté de la musique",
                 "jai lu",
                 "jai mangé",
                 "demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "聞く passé."
+              "question": "おんがくをききました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je nai pas (poli).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "ませんでした est :",
               "options": [
                 "passé négatif poli",
                 "affirmatif",
                 "keigo seul",
                 "futur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je nai pas (poli)."
+              "question": "ませんでした est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation passée.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "きのう、べんきょうしませんでした。",
               "options": [
                 "Hier je nai pas étudié",
                 "Hier jai étudié",
                 "Demain",
                 "Maintenant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Négation passée."
+              "question": "きのう、べんきょうしませんでした。",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Deux actions hier.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases hier + passé :",
               "options": [
                 "きのう、たべました。",
                 "きのう、のみました。",
                 "あした、たべました。",
                 "きょう、たべます。"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Deux actions hier."
+              "question": "Deux phrases hier + passé :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Sport fait hier.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "きのう、スポーツを___。",
               "options": ["します", "しました", "する", "しません"],
-              "correctAnswers": [1],
-              "explanation": "Sport fait hier."
+              "question": "きのう、スポーツを___。",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "うたをうたいました =",
-              "options": ["jai chanté", "je chante", "demain", "silence"],
               "correctAnswers": [0],
-              "explanation": "歌う passé."
+              "explanation": "歌う passé.",
+              "id": "q3",
+              "options": ["jai chanté", "je chante", "demain", "silence"],
+              "question": "うたをうたいました =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "きのう、いそがし___。",
-              "options": ["しい", "しかったです", "しかった", "ます"],
               "correctAnswers": [1],
-              "explanation": "Adjectif passé poli simple."
+              "explanation": "Adjectif passé poli simple.",
+              "id": "q4",
+              "options": ["しい", "しかったです", "しかった", "ます"],
+              "question": "きのう、いそがし___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "撮る passé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "しゃしんをとりました =",
               "options": [
                 "jai pris une photo",
                 "je prends",
                 "photo demain",
                 "manger"
               ],
-              "correctAnswers": [0],
-              "explanation": "撮る passé."
+              "question": "しゃしんをとりました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Action passée concrète.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse à きのう、なにをしましたか。",
               "options": [
                 "パンをたべました。",
                 "あした、いきます。",
                 "きょう、きのう。",
                 "ををを。"
               ],
-              "correctAnswers": [0],
-              "explanation": "Action passée concrète."
+              "question": "Réponse à きのう、なにをしましたか。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "会う passé.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "ともだちにあいました =",
               "options": [
                 "jai rencontré un ami",
                 "ami mangé",
                 "demain",
                 "présent"
               ],
-              "correctAnswers": [0],
-              "explanation": "会う passé."
+              "question": "ともだちにあいました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Heure + dormir passé.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "きのう、９じにねました。",
               "options": [
                 "Dormi à 21h hier",
                 "Dors à 21h demain",
                 "Mange à 9h",
                 "Ne pas dormir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Heure + dormir passé."
+              "question": "きのう、９じにねました。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "使う passé.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "パソコンをつかいました =",
               "options": [
                 "jai utilisé lordinateur",
                 "ordi futur",
                 "boire",
                 "きのう seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "使う passé."
+              "question": "パソコンをつかいました =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Raconter hier : verbe en général",
-              "options": ["ます seul", "ました", "dictionary seul", "ka seul"],
               "correctAnswers": [1],
-              "explanation": "Passé poli."
+              "explanation": "Passé poli.",
+              "id": "q10",
+              "options": ["ます seul", "ました", "dictionary seul", "ka seul"],
+              "question": "Raconter hier : verbe en général",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "泳ぐ / 作る passés.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux passés polis corrects :",
               "options": [
                 "およぎました",
                 "およぎます",
                 "つくりました",
                 "つくる"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "泳ぐ / 作る passés."
+              "question": "Deux passés polis corrects :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "きのう、としょかんに___。",
-              "options": ["いきます", "いきました", "いく", "いきません"],
               "correctAnswers": [1],
-              "explanation": "Bibliothèque hier."
+              "explanation": "Bibliothèque hier.",
+              "id": "q2",
+              "options": ["いきます", "いきました", "いく", "いきません"],
+              "question": "きのう、としょかんに___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "書く passé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "てがみをかきました =",
               "options": [
                 "jai écrit une lettre",
                 "je lis",
                 "demain",
                 "négatif"
               ],
-              "correctAnswers": [0],
-              "explanation": "書く passé."
+              "question": "てがみをかきました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "楽しい → 楽しかったです.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "きのう、たのし___でした。",
               "options": ["い", "かった", "く", "み"],
-              "correctAnswers": [1],
-              "explanation": "楽しい → 楽しかったです."
+              "question": "きのう、たのし___でした。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "料理を作る.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "りょうりをつくりました =",
               "options": ["jai cuisiné", "jai couru", "regardé", "demain"],
-              "correctAnswers": [0],
-              "explanation": "料理を作る."
+              "question": "りょうりをつくりました =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "を in りんごをたべました marque :",
-              "options": ["lieu", "objet mangé", "heure", "avec"],
               "correctAnswers": [1],
-              "explanation": "Complément dobjet."
+              "explanation": "Complément dobjet.",
+              "id": "q6",
+              "options": ["lieu", "objet mangé", "heure", "avec"],
+              "question": "を in りんごをたべました marque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il a plu (passé).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "きのう、あめが___。",
               "options": ["ふりました", "ふります", "たべました", "きのう"],
-              "correctAnswers": [0],
-              "explanation": "Il a plu (passé)."
+              "question": "きのう、あめが___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "うちで = chez moi.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "うちで means :",
               "options": ["à la maison (lieu)", "objet", "heure", "hier"],
-              "correctAnswers": [0],
-              "explanation": "うちで = chez moi."
+              "question": "うちで means :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jeu fait (passé).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "ゲームを___。 (hier)",
               "options": ["しました", "します", "きのう", "をを"],
-              "correctAnswers": [0],
-              "explanation": "Jeu fait (passé)."
+              "question": "ゲームを___。 (hier)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription de たべました :",
-              "options": ["tabemashita", "tabemasu", "taberu", "kinō"],
               "correctAnswers": [0],
-              "explanation": "Lecture romaji 6e."
+              "explanation": "Lecture romaji 6e.",
+              "id": "q10",
+              "options": ["tabemashita", "tabemasu", "taberu", "kinō"],
+              "question": "Transcription de たべました :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Couru / repos hier.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases passées avec きのう :",
               "options": [
                 "きのう、はしりました。",
                 "きのう、はしります。",
                 "きのう、やすみました。",
                 "あした、やすみました。"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Couru / repos hier."
+              "question": "Deux phrases passées avec きのう :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "休む passé.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "やすみました =",
               "options": ["jai me reposé", "je cours", "demain", "manger"],
-              "correctAnswers": [0],
-              "explanation": "休む passé."
+              "question": "やすみました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "出ました = suis sorti.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "きのう、８じに___。 (sortie)",
               "options": ["でました", "でます", "でる", "きのう"],
-              "correctAnswers": [0],
-              "explanation": "出ました = suis sorti."
+              "question": "きのう、８じに___。 (sortie)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "乗る passé.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "バスにのりました =",
               "options": ["jai pris le bus", "bus mangé", "futur", "négatif"],
-              "correctAnswers": [0],
-              "explanation": "乗る passé."
+              "question": "バスにのりました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où + passé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "きのう、どこにいきましたか。",
               "options": [
                 "Où es-tu allé hier ?",
                 "Où iras-tu ?",
                 "Quas-tu mangé ?",
                 "Quelle heure ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où + passé."
+              "question": "きのう、どこにいきましたか。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "公園 + 行きました.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "こうえんにいきました =",
               "options": ["allé au parc", "mangé parc", "demain", "écouter"],
-              "correctAnswers": [0],
-              "explanation": "公園 + 行きました."
+              "question": "こうえんにいきました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contraste jours.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "きのう vs きょう :",
               "options": [
                 "hier / aujourdhui",
                 "demain / hier",
                 "passé / passé",
                 "を / は"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraste jours."
+              "question": "きのう vs きょう :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "で = lieu.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "みせでたべました =",
               "options": [
                 "mangé au magasin",
                 "magasin mangé",
                 "à demain",
                 "sans passé"
               ],
-              "correctAnswers": [0],
-              "explanation": "で = lieu."
+              "question": "みせでたべました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "帰る passé.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "かえりました =",
               "options": ["je suis rentré", "je pars", "demain", "boire"],
-              "correctAnswers": [0],
-              "explanation": "帰る passé."
+              "question": "かえりました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repère temporel.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "En récit きのう aide à :",
               "options": [
                 "situer dans le temps",
                 "conjuguer keigo",
                 "compter yen",
                 "lire kanji seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repère temporel."
+              "question": "En récit きのう aide à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "のみました = boire au passé poli.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux réponses justes pour のみました :",
               "options": [
                 "jai bu",
                 "action de boire terminée au passé",
                 "je bois maintenant",
                 "jai mangé"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "のみました = boire au passé poli."
+              "question": "Deux réponses justes pour のみました :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question passée sur boire.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "きのう、なにをのみましたか。",
               "options": [
                 "Quas-tu bu hier ?",
                 "Que boiras-tu ?",
                 "Où bois-tu ?",
                 "Manges-tu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question passée sur boire."
+              "question": "きのう、なにをのみましたか。",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "きのう、ミルクを___。",
-              "options": ["のみます", "のみました", "のむ", "のみません"],
               "correctAnswers": [1],
-              "explanation": "Lait bu hier."
+              "explanation": "Lait bu hier.",
+              "id": "q3",
+              "options": ["のみます", "のみました", "のむ", "のみません"],
+              "question": "きのう、ミルクを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "出す passé (rendre).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "レポートを出しました =",
               "options": [
                 "jai rendu un devoir",
                 "je sors",
                 "demain",
                 "chanter"
               ],
-              "correctAnswers": [0],
-              "explanation": "出す passé (rendre)."
+              "question": "レポートを出しました =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "きのう、とてもたのし___。",
-              "options": ["しい", "しかったです", "く", "ます"],
               "correctAnswers": [1],
-              "explanation": "Très amusant (passé)."
+              "explanation": "Très amusant (passé).",
+              "id": "q5",
+              "options": ["しい", "しかったです", "く", "ます"],
+              "question": "きのう、とてもたのし___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chez lami hier.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "ともだちのうちに___。",
               "options": ["いきました", "いきます", "たべました", "きのう"],
-              "correctAnswers": [0],
-              "explanation": "Chez lami hier."
+              "question": "ともだちのうちに___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jouer = ゲームをする passé.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "きのう、テレビゲームを___。",
               "options": ["しました", "します", "みました", "たべました"],
-              "correctAnswers": [0],
-              "explanation": "Jouer = ゲームをする passé."
+              "question": "きのう、テレビゲームを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "歯を磨く passé.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "はをみがきました =",
               "options": [
                 "jai brossé les dents",
                 "jai lavé cheveux",
                 "demain",
                 "manger"
               ],
-              "correctAnswers": [0],
-              "explanation": "歯を磨く passé."
+              "question": "はをみがきました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Devoirs faits hier.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "きのう、しゅくだいを___。",
               "options": ["しました", "しませんでした", "します", "たべました"],
-              "correctAnswers": [0],
-              "explanation": "Devoirs faits hier."
+              "question": "きのう、しゅくだいを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre temps + objet + passé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase modèle :",
               "options": [
                 "きのう、___を___ました。",
                 "あした、___ます。",
                 "___をきのう。",
                 "ました、きのう。"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre temps + objet + passé."
+              "question": "Phrase modèle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Hier + marqueur passé ました.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots-clés du chapitre :",
               "options": [
                 "きのう (kinō)",
                 "ました (mashita)",
                 "keigo",
                 "あした seul pour hier"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Hier + marqueur passé ました."
+              "question": "Deux mots-clés du chapitre :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Forme attendue en 6e.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Bilan : hier + mangé",
               "options": [
                 "きのう、たべます。",
                 "きのう、たべました。",
                 "あした、たべました。",
                 "きょう、たべる。"
               ],
-              "correctAnswers": [1],
-              "explanation": "Forme attendue en 6e."
+              "question": "Bilan : hier + mangé",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "たべました vient de :",
-              "options": ["たべます", "たべる seul", "のむ", "きのう"],
               "correctAnswers": [0],
-              "explanation": "Conjugaison depuis ます."
+              "explanation": "Conjugaison depuis ます.",
+              "id": "q3",
+              "options": ["たべます", "たべる seul", "のむ", "きのう"],
+              "question": "たべました vient de :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "きのう、７じに起きる passé :",
-              "options": ["おきます", "おきました", "おきる", "おきません"],
               "correctAnswers": [1],
-              "explanation": "Heure + passé."
+              "explanation": "Heure + passé.",
+              "id": "q4",
+              "options": ["おきます", "おきました", "おきる", "おきません"],
+              "question": "きのう、７じに起きる passé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme polie simple seulement.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pas de keigo : on dit",
               "options": [
                 "たべました",
                 "召し上がりました",
                 "いらっしゃいました",
                 "おっしゃいました"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme polie simple seulement."
+              "question": "Pas de keigo : on dit",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Film vu hier.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "きのう、えいがを___。",
               "options": ["みました", "みます", "みる", "みません"],
-              "correctAnswers": [0],
-              "explanation": "Film vu hier."
+              "question": "きのう、えいがを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Boire ≠ manger.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "のみました ≠",
               "options": ["たべました", "のむ présent", "passé", "poli"],
-              "correctAnswers": [0],
-              "explanation": "Boire ≠ manger."
+              "question": "のみました ≠",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure de lunité u1.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Raconter sa journée dhier :",
               "options": [
                 "きのう + verbes en ました",
                 "あした + ます",
                 "keigo",
                 "sans verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure de lunité u1."
+              "question": "Raconter sa journée dhier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Trois hiragana.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "きのう se écrit :",
               "options": ["きのう", "きの", "のうき", "きょう"],
-              "correctAnswers": [0],
-              "explanation": "Trois hiragana."
+              "question": "きのう se écrit :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le passé poli se termine souvent par :",
-              "options": ["ました", "ます seul", "る seul", "でした seulement"],
               "correctAnswers": [0],
-              "explanation": "Verbes en ました en 6e."
+              "explanation": "Verbes en ました en 6e.",
+              "id": "q10",
+              "options": ["ました", "ます seul", "る seul", "でした seulement"],
+              "question": "Le passé poli se termine souvent par :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Raconter hier"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Marqueurs de temps",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels deux mots sont des marqueurs de moment ?",
-              "options": ["あさ (asa)", "ひる (hiru)", "たべました", "を"],
               "correctAnswers": [0, 1],
-              "explanation": "Matin et midi ; pas particule objet."
+              "explanation": "Matin et midi ; pas particule objet.",
+              "id": "q1",
+              "options": ["あさ (asa)", "ひる (hiru)", "たべました", "を"],
+              "question": "Quels deux mots sont des marqueurs de moment ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "朝 = matin.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "あさ (asa) signifie :",
               "options": ["matin", "midi", "soir", "nuit"],
-              "correctAnswers": [0],
-              "explanation": "朝 = matin."
+              "question": "あさ (asa) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "昼 = journée / midi.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ひる (hiru) =",
               "options": ["midi", "matin", "soir", "hier"],
-              "correctAnswers": [0],
-              "explanation": "昼 = journée / midi."
+              "question": "ひる (hiru) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "の lie jour et moment.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "きのうのあさ =",
               "options": [
                 "hier matin",
                 "demain matin",
                 "aujourdhui soir",
                 "hier soir"
               ],
-              "correctAnswers": [0],
-              "explanation": "の lie jour et moment."
+              "question": "きのうのあさ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "晩 = soir.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "ばん (ban) =",
               "options": ["soir", "matin", "midi", "nuit seule"],
-              "correctAnswers": [0],
-              "explanation": "晩 = soir."
+              "question": "ばん (ban) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "夜 = nuit.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "よる (yoru) =",
               "options": ["nuit", "matin", "midi", "hier"],
-              "correctAnswers": [0],
-              "explanation": "夜 = nuit."
+              "question": "よる (yoru) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hier soir + passé.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "きのうのばん、テレビを___。",
               "options": ["みました", "みます", "みる", "みません"],
-              "correctAnswers": [0],
-              "explanation": "Hier soir + passé."
+              "question": "きのうのばん、テレビを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "きのうのあさ standard.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Ordre : hier + matin",
               "options": [
                 "あさ、きのう",
                 "きのうのあさ",
                 "のあさきのう",
                 "あさきのうの"
               ],
-              "correctAnswers": [1],
-              "explanation": "きのうのあさ standard."
+              "question": "Ordre : hier + matin",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "ひるごろ =",
-              "options": ["vers midi", "vers minuit", "hier", "passé"],
               "correctAnswers": [0],
-              "explanation": "ごろ = environ."
+              "explanation": "ごろ = environ.",
+              "id": "q9",
+              "options": ["vers midi", "vers minuit", "hier", "passé"],
+              "question": "ひるごろ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Unité marqueurs de temps.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueur + passé sert à :",
               "options": [
                 "préciser quand cest arrivé",
                 "keigo",
                 "compter",
                 "saluer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unité marqueurs de temps."
+              "question": "Marqueur + passé sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux expressions de moment du jour :",
-              "options": ["ゆうがた (yūgata)", "あさ (asa)", "ました", "を"],
               "correctAnswers": [0, 1],
-              "explanation": "Soirée et matin."
+              "explanation": "Soirée et matin.",
+              "id": "q1",
+              "options": ["ゆうがた (yūgata)", "あさ (asa)", "ました", "を"],
+              "question": "Deux expressions de moment du jour :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "夕方.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "ゆうがた =",
               "options": ["fin daprès-midi / soirée", "matin", "midi", "nuit"],
-              "correctAnswers": [0],
-              "explanation": "夕方."
+              "question": "ゆうがた =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Déjeuner hier midi.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "きのうのひる、___をたべました。",
               "options": ["ひるごはん", "あさ", "よる", "を"],
-              "correctAnswers": [0],
-              "explanation": "Déjeuner hier midi."
+              "question": "きのうのひる、___をたべました。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Heure + matin.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "あさ７じに =",
               "options": ["à 7h du matin", "à 7h du soir", "7 jours", "7 mois"],
-              "correctAnswers": [0],
-              "explanation": "Heure + matin."
+              "question": "あさ７じに =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "晩ごはん.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "ばんごはん =",
               "options": ["dîner", "petit-déjeuner", "déjeuner", "goûter"],
-              "correctAnswers": [0],
-              "explanation": "晩ごはん."
+              "question": "ばんごはん =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dormir hier nuit.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "きのうのよる、ね___。",
               "options": ["ました", "ます", "る", "ません"],
-              "correctAnswers": [0],
-              "explanation": "Dormir hier nuit."
+              "question": "きのうのよる、ね___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Genitif simple 6e.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "の entre きのう et あさ :",
               "options": [
                 "lie le jour au moment",
                 "objet",
                 "négation",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genitif simple 6e."
+              "question": "の entre きのう et あさ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moments différents.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ひる vs ばん :",
               "options": [
                 "midi-journée / soir",
                 "hier / demain",
                 "passé / présent",
                 "を / は"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moments différents."
+              "question": "ひる vs ばん :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "朝 + 8時.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "あさはちじにおきました =",
               "options": [
                 "levé à 8h du matin",
                 "levé à 8h du soir",
                 "hier seul",
                 "demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "朝 + 8時."
+              "question": "あさはちじにおきました =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "きのうの___、スポーツをしました。",
-              "options": ["あさ", "を", "ます", "keigo"],
               "correctAnswers": [0],
-              "explanation": "Sport hier matin."
+              "explanation": "Sport hier matin.",
+              "id": "q10",
+              "options": ["あさ", "を", "ます", "keigo"],
+              "question": "きのうの___、スポーツをしました。",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Hier matin / hier soir dormir.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases avec marqueur + ました :",
               "options": [
                 "きのうのあさ、パンをたべました。",
                 "あしたのあさ、パンをたべました。",
                 "きのうのばん、ねました。",
                 "パンをあさ。"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Hier matin / hier soir dormir."
+              "question": "Deux phrases avec marqueur + ました :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "午前.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "ごぜん (gozen) =",
               "options": ["matin (AM)", "après-midi (PM)", "soir", "nuit"],
-              "correctAnswers": [0],
-              "explanation": "午前."
+              "question": "ごぜん (gozen) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "午後.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ごご (gogo) =",
               "options": ["après-midi", "matin", "nuit", "hier"],
-              "correctAnswers": [0],
-              "explanation": "午後."
+              "question": "ごご (gogo) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "午前9時.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "ごぜん９じ =",
               "options": ["9h du matin", "9h du soir", "9 jours", "9 mois"],
-              "correctAnswers": [0],
-              "explanation": "午前9時."
+              "question": "ごぜん９じ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après-midi hier passé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "きのうのごご、___。",
               "options": [
                 "べんきょうしました",
                 "べんきょうします",
                 "あさ",
                 "をを"
               ],
-              "correctAnswers": [0],
-              "explanation": "Après-midi hier passé."
+              "question": "きのうのごご、___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "晩10時 en contexte 6e.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "ばん１０じ =",
               "options": [
                 "22h (10h du soir)",
                 "10h du matin",
                 "10 jours",
                 "midi"
               ],
-              "correctAnswers": [0],
-              "explanation": "晩10時 en contexte 6e."
+              "question": "ばん１０じ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "朝ごはん.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "あさごはんをたべました =",
               "options": ["petit-déjeuner mangé", "dîner", "nuit", "demain"],
-              "correctAnswers": [0],
-              "explanation": "朝ごはん."
+              "question": "あさごはんをたべました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "夕方 hier.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "きのうのゆうがた =",
               "options": [
                 "hier en fin daprès-midi",
                 "demain matin",
                 "midi demain",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "夕方 hier."
+              "question": "きのうのゆうがた =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "夜遅く.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "よるおそく =",
               "options": [
                 "tard dans la nuit",
                 "tôt le matin",
                 "midi",
                 "hier seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "夜遅く."
+              "question": "よるおそく =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moment puis action passée.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueur avant le verbe :",
               "options": [
                 "きのうのひる、うみにいきました。",
                 "うみに、ひるきのう。",
                 "ましたひる。",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moment puis action passée."
+              "question": "Marqueur avant le verbe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Hier matin / hier soir.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux marqueurs compatibles avec きのう :",
               "options": [
                 "きのうのあさ",
                 "きのうのばん",
                 "あしたのあさ",
                 "をの"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Hier matin / hier soir."
+              "question": "Deux marqueurs compatibles avec きのう :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "昼1時 = 13h en usage courant.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "いちじ (1h) + ひる =",
               "options": [
                 "1h de laprès-midi",
                 "1h du matin",
                 "1 jour",
                 "1 mois"
               ],
-              "correctAnswers": [0],
-              "explanation": "昼1時 = 13h en usage courant."
+              "question": "いちじ (1h) + ひる =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coucher hier soir.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "きのうのばん、８じに___。",
               "options": ["ねました", "ねます", "あさ", "を"],
-              "correctAnswers": [0],
-              "explanation": "Coucher hier soir."
+              "question": "きのうのばん、８じに___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opposition jour-nuit.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "あさ vs よる :",
               "options": [
                 "matin / nuit",
                 "soir / midi",
                 "passé / futur",
                 "を / に"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposition jour-nuit."
+              "question": "あさ vs よる :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "昼休み.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "ひるやすみ =",
               "options": ["pause de midi", "pause du soir", "nuit", "hier"],
-              "correctAnswers": [0],
-              "explanation": "昼休み."
+              "question": "ひるやすみ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jouer hier midi.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "きのうの___、ともだちとあそびました。",
               "options": ["ひる", "を", "ます", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Jouer hier midi."
+              "question": "きのうの___、ともだちとあそびました。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ゆうがた.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Transcription 夕方 :",
               "options": ["yūgata", "asa", "hiru", "ban"],
-              "correctAnswers": [0],
-              "explanation": "ゆうがた."
+              "question": "Transcription 夕方 :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "午後3時.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ごご３じに =",
               "options": ["15h", "3h du matin", "3 jours", "3 mois"],
-              "correctAnswers": [0],
-              "explanation": "午後3時."
+              "question": "ごご３じに =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Boisson au petit-déjeuner.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "きのうのあさ、___をのみました。",
               "options": ["ミルク", "を", "ばん", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Boisson au petit-déjeuner."
+              "question": "きのうのあさ、___をのみました。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rôle des marqueurs u2.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Le marqueur indique :",
               "options": [
                 "quand dans la journée",
                 "keigo",
                 "objet",
                 "négation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rôle des marqueurs u2."
+              "question": "Le marqueur indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux repas liés au moment :",
-              "options": ["あさごはん", "ばんごはん", "を", "ました seul"],
               "correctAnswers": [0, 1],
-              "explanation": "Petit-déj et dîner."
+              "explanation": "Petit-déj et dîner.",
+              "id": "q1",
+              "options": ["あさごはん", "ばんごはん", "を", "ました seul"],
+              "question": "Deux repas liés au moment :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repas du soir hier.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "きのうのばんごはん =",
               "options": [
                 "dîner dhier",
                 "petit-déj demain",
                 "midi",
                 "nuit seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repas du soir hier."
+              "question": "きのうのばんごはん =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réveil matin passé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "あさ、６じに___。",
               "options": ["おきました", "おきます", "よる", "を"],
-              "correctAnswers": [0],
-              "explanation": "Réveil matin passé."
+              "question": "あさ、６じに___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Midi passé bibliothèque.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "ひる、としょかんに___。",
               "options": ["いきました", "いきます", "あさ", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Midi passé bibliothèque."
+              "question": "ひる、としょかんに___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dormir la nuit passé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "よる、１０じに___。",
               "options": ["ねました", "ねます", "あさ", "ひる"],
-              "correctAnswers": [0],
-              "explanation": "Dormir la nuit passé."
+              "question": "よる、１０じに___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure complète.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "きのう + marqueur + passé :",
               "options": [
                 "précise jour et moment",
                 "keigo",
                 "sans verbe",
                 "demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure complète."
+              "question": "きのう + marqueur + passé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "TV le soir (passé).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "ばん、テレビを___。",
               "options": ["みました", "みます", "あさ", "をを"],
-              "correctAnswers": [0],
-              "explanation": "TV le soir (passé)."
+              "question": "ばん、テレビを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "AM / PM.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ごぜん６じ vs ごご６じ :",
               "options": ["6h matin / 18h", "même heure", "nuit", "hier"],
-              "correctAnswers": [0],
-              "explanation": "AM / PM."
+              "question": "ごぜん６じ vs ごご６じ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rentrer hier en fin de journée.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "きのうのゆうがた、___。",
               "options": [
                 "うちにかえりました",
                 "あしたいきます",
                 "を",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rentrer hier en fin de journée."
+              "question": "きのうのゆうがた、___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Niveau 6e.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueurs u2 en hiragana :",
               "options": [
                 "oui avec transcription",
                 "kanji seul obligatoire",
                 "keigo",
                 "sans ました"
               ],
-              "correctAnswers": [0],
-              "explanation": "Niveau 6e."
+              "question": "Marqueurs u2 en hiragana :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux heures du matin en japonais 6e :",
-              "options": ["ごぜん７じ", "あさ７じ", "よる７じ seul", "を７じ"],
               "correctAnswers": [0, 1],
-              "explanation": "午前7時 ou 朝7時."
+              "explanation": "午前7時 ou 朝7時.",
+              "id": "q1",
+              "options": ["ごぜん７じ", "あさ７じ", "よる７じ seul", "を７じ"],
+              "question": "Deux heures du matin en japonais 6e :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Manger à midi hier.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "きのうのひる、１２じに___。",
               "options": ["たべました", "たべます", "よる", "を"],
-              "correctAnswers": [0],
-              "explanation": "Manger à midi hier."
+              "question": "きのうのひる、１２じに___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "毎晩.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "まいばん =",
               "options": ["chaque soir", "chaque matin", "hier", "passé"],
-              "correctAnswers": [0],
-              "explanation": "毎晩."
+              "question": "まいばん =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "毎朝.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "まいあさ =",
               "options": ["chaque matin", "chaque soir", "nuit", "hier"],
-              "correctAnswers": [0],
-              "explanation": "毎朝."
+              "question": "まいあさ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sport matinal hier.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "きのうのあさ、ジョギングを___。",
               "options": ["しました", "します", "ばん", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Sport matinal hier."
+              "question": "きのうのあさ、ジョギングを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "夜11時.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "よる１１じ =",
               "options": ["23h", "11h matin", "11 jours", "midi"],
-              "correctAnswers": [0],
-              "explanation": "夜11時."
+              "question": "よる１１じ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dormir à midi passé.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "ひる、ね___。 (sieste)",
               "options": ["ました", "ます", "あさ", "を"],
-              "correctAnswers": [0],
-              "explanation": "Dormir à midi passé."
+              "question": "ひる、ね___。 (sieste)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Devoirs le soir hier.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "きのうのばん、しゅくだいを___。",
               "options": ["しました", "します", "あさ", "ひる"],
-              "correctAnswers": [0],
-              "explanation": "Devoirs le soir hier."
+              "question": "きのうのばん、しゅくだいを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "7じごろ.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "ごろ après heure :",
               "options": ["environ", "exactement jamais", "keigo", "objet"],
-              "correctAnswers": [0],
-              "explanation": "7じごろ."
+              "question": "ごろ après heure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ばん + passé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase : hier soir jai lu",
               "options": [
                 "きのうのばん、ほんをよみました。",
                 "あさ、ほんをよみます。",
                 "きのう、を。",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "ばん + passé."
+              "question": "Phrase : hier soir jai lu",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux moments opposés :",
-              "options": ["あさ", "よる", "を", "ました"],
               "correctAnswers": [0, 1],
-              "explanation": "Matin et nuit."
+              "explanation": "Matin et nuit.",
+              "id": "q1",
+              "options": ["あさ", "よる", "を", "ました"],
+              "question": "Deux moments opposés :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rentrer vers le soir.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "きのうの___、５じにかえりました。",
               "options": ["ゆうがた", "を", "ます", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Rentrer vers le soir."
+              "question": "きのうの___、５じにかえりました。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "朝早く.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "あさはやく =",
               "options": ["tôt le matin", "tard le soir", "midi", "hier"],
-              "correctAnswers": [0],
-              "explanation": "朝早く."
+              "question": "あさはやく =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Parler le soir passé.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "ばん、ともだちと___。",
               "options": ["はなしました", "はなします", "あさ", "をを"],
-              "correctAnswers": [0],
-              "explanation": "Parler le soir passé."
+              "question": "ばん、ともだちと___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Créneau midi.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "ひる、１じから２じまで =",
               "options": [
                 "de 13h à 14h (contexte 6e)",
                 "de 1h à 2h matin",
                 "nuit",
                 "demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Créneau midi."
+              "question": "ひる、１じから２じまで =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Café matin.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "きのうのあさ、___をのみました。",
               "options": ["コーヒー", "を", "ばん", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Café matin."
+              "question": "きのうのあさ、___をのみました。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peu dormi (négatif passé).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "よる、あまり___。 (pas beaucoup)",
               "options": ["ねませんでした", "ねました", "あさ", "を"],
-              "correctAnswers": [0],
-              "explanation": "Peu dormi (négatif passé)."
+              "question": "よる、あまり___。 (pas beaucoup)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "午前12時 = midi.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ごぜん１２じ =",
               "options": ["midi", "minuit", "soir", "hier"],
-              "correctAnswers": [0],
-              "explanation": "午前12時 = midi."
+              "question": "ごぜん１２じ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひるごろ + きのう.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "きのうのひるごろ =",
               "options": [
                 "vers midi hier",
                 "vers minuit demain",
                 "matin",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひるごろ + きのう."
+              "question": "きのうのひるごろ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moment + に + heure.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Marqueur + に + heure :",
               "options": [
                 "あさ７じにおきました",
                 "あさ７じをおきました",
                 "を７じ",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moment + に + heure."
+              "question": "Marqueur + に + heure :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Hier matin / soir.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux avec きのうの :",
               "options": [
                 "きのうのあさ",
                 "きのうのばん",
                 "あしたのあさ",
                 "をの"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Hier matin / soir."
+              "question": "Deux avec きのうの :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "École le matin.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "School le matin passé :",
               "options": [
                 "あさ、がっこうにいきました",
                 "よる、がっこうにいきました",
                 "を",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "École le matin."
+              "question": "School le matin passé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soir 9h.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ばん９じ =",
               "options": ["21h", "9h matin", "9 jours", "midi"],
-              "correctAnswers": [0],
-              "explanation": "Soir 9h."
+              "question": "ばん９じ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Musique la nuit hier.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "きのうのよる、___をききました。",
               "options": ["おんがく", "を", "あさ", "ます"],
-              "correctAnswers": [0],
-              "explanation": "Musique la nuit hier."
+              "question": "きのうのよる、___をききました。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Attendre à midi passé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "ひる、えきで___。",
               "options": ["まちました", "まちます", "よる", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Attendre à midi passé."
+              "question": "ひる、えきで___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repas matin et soir.",
               "id": "q6",
-              "type": "single_choice",
+              "options": ["朝ごはん / 晩ごはん", "même repas", "nuit", "hier"],
               "question": "あさ vs ばん (repas) :",
-              "options": ["朝ごはん / 晩ごはん", " même repas", "nuit", "hier"],
-              "correctAnswers": [0],
-              "explanation": "Repas matin et soir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Test hier matin (passé).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "きのうのごぜん、___。",
               "options": [
                 "テストがありました",
                 "テストがあります",
                 "よる",
                 "を"
               ],
-              "correctAnswers": [0],
-              "explanation": "Test hier matin (passé)."
+              "question": "きのうのごぜん、___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "午後5時.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ごご５じ =",
               "options": ["17h", "5h matin", "5 mois", "nuit"],
-              "correctAnswers": [0],
-              "explanation": "午後5時."
+              "question": "ごご５じ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Promenade fin de journée passée.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "ゆうがた、こうえんを___。",
               "options": ["さんぽしました", "さんぽします", "あさ", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Promenade fin de journée passée."
+              "question": "ゆうがた、こうえんを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jour > moment > heure.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Enchaîner marqueurs :",
               "options": [
                 "きのうのあさ７じに",
                 "７じにあさきのうの",
                 "を７じ",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jour > moment > heure."
+              "question": "Enchaîner marqueurs :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux questions sur le moment :",
-              "options": ["いつ (itsu)", "なんじ (nanji)", "を", "keigo"],
               "correctAnswers": [0, 1],
-              "explanation": "Quand / quelle heure."
+              "explanation": "Quand / quelle heure.",
+              "id": "q1",
+              "options": ["いつ (itsu)", "なんじ (nanji)", "を", "keigo"],
+              "question": "Deux questions sur le moment :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Heure de lever.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "なんじにおきましたか。",
               "options": [
                 "À quelle heure tes-tu levé ?",
                 "Où es-tu allé ?",
                 "Quas-tu mangé ?",
                 "Demain ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Heure de lever."
+              "question": "なんじにおきましたか。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Levé à 7h passé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse : ７じに ___。",
               "options": ["おきました", "おきます", "あさ", "を"],
-              "correctAnswers": [0],
-              "explanation": "Levé à 7h passé."
+              "question": "Réponse : ７じに ___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Quoi faire hier soir.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "きのうのばん、なにを___か。",
               "options": ["しました", "します", "あさ", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Quoi faire hier soir."
+              "question": "きのうのばん、なにを___か。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "いつ = quand.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "いつ あさごはんをたべましたか。",
               "options": [
                 "Quand as-tu pris le petit-déj ?",
                 "Où ?",
                 "Pourquoi keigo ?",
                 "Demain ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "いつ = quand."
+              "question": "いつ あさごはんをたべましたか。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vers midi.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "きのうのひる、１２じ___。",
               "options": ["ごろ", "を", "ます", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Vers midi."
+              "question": "きのうのひる、１２じ___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Téléphoner la nuit passé.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "よる、でんわを___。",
               "options": ["かけました", "かけます", "あさ", "ひる"],
-              "correctAnswers": [0],
-              "explanation": "Téléphoner la nuit passé."
+              "question": "よる、でんわを___。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tôt le matin.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "あさ、５じ =",
               "options": ["5h du matin", "17h", "5 jours", "soir"],
-              "correctAnswers": [0],
-              "explanation": "Tôt le matin."
+              "question": "あさ、５じ =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coucher 21h hier soir.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "きのうの___、９じにねました。",
               "options": ["ばん", "を", "ます", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "Coucher 21h hier soir."
+              "question": "きのうの___、９じにねました。",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objectif unité.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Bilan u2 :",
               "options": [
                 "marqueur + passé pour situer",
                 "keigo",
                 "sans temps",
                 "demain seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif unité."
+              "question": "Bilan u2 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots de lunité u2 :",
-              "options": ["あさ (asa)", "ばん (ban)", "keigo", "を seul"],
               "correctAnswers": [0, 1],
-              "explanation": "Matin et soir."
+              "explanation": "Matin et soir.",
+              "id": "q1",
+              "options": ["あさ (asa)", "ばん (ban)", "keigo", "を seul"],
+              "question": "Deux mots de lunité u2 :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jour + moment + heure + passé.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Phrase complète modèle :",
               "options": [
                 "きのうのばん、９じにねました。",
                 "あしたのあさ、ねます。",
                 "を９じ。",
                 "keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jour + moment + heure + passé."
+              "question": "Phrase complète modèle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "昼.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ひる (hiru) =",
               "options": ["midi / journée", "nuit", "hier", "passé"],
-              "correctAnswers": [0],
-              "explanation": "昼."
+              "question": "ひる (hiru) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Combinaison u1+u2.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "きのうのあさ + たべました =",
               "options": [
                 "mangé hier matin",
                 "mangera demain",
                 "keigo",
                 "objet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Combinaison u1+u2."
+              "question": "きのうのあさ + たべました =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "夜.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "よる (yoru) =",
               "options": ["nuit", "matin", "midi", "soir seul"],
-              "correctAnswers": [0],
-              "explanation": "夜."
+              "question": "よる (yoru) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poli simple.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Sans keigo on dit :",
               "options": [
                 "きのうのひる、のみました",
                 "召し上がりました",
                 "いらっしゃいました",
                 "おっしゃいました"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poli simple."
+              "question": "Sans keigo on dit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "AM PM.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "ごぜん / ごご distinguent :",
               "options": [
                 "matin vs après-midi",
                 "hier vs demain",
                 "を vs は",
                 "passé vs keigo"
               ],
-              "correctAnswers": [0],
-              "explanation": "AM PM."
+              "question": "ごぜん / ごご distinguent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "きのうのあさ.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "きのう (kinō) + あさ (asa) :",
               "options": ["hier matin", "demain matin", "nuit", "keigo"],
-              "correctAnswers": [0],
-              "explanation": "きのうのあさ."
+              "question": "きのう (kinō) + あさ (asa) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Passé situé.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Verbe en ました après marqueur :",
               "options": [
                 "action terminée à ce moment",
                 "futur",
                 "keigo",
                 "question seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passé situé."
+              "question": "Verbe en ました après marqueur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Passé et temps.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre 05 combine :",
               "options": [
                 "きのう + marqueurs + ました",
                 "keigo seul",
                 "kanji sans hiragana",
                 "demain seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passé et temps."
+              "question": "Chapitre 05 combine :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Marqueurs de temps"
     }
-  ]
+  ],
+  "year": "6e"
 }

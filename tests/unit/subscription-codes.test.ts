@@ -36,54 +36,6 @@ describe("Forfaits — ordre strict", () => {
   });
 });
 
-describe("Backend Deno — /verify-code", () => {
-  const source = read("auth.ts");
-  const handler = source.slice(
-    source.indexOf('app.post("/verify-code"'),
-    source.indexOf('app.post("/update-profile"')
-  );
-
-  it("refuse une rétrogradation avec un 409", () => {
-    expect(handler).toContain(
-      "getTierRank(targetTier) < getTierRank(currentTier)"
-    );
-    expect(handler).toContain("409");
-  });
-
-  it("insère le rachat AVANT d'incrémenter le compteur", () => {
-    const rachat = handler.indexOf(
-      "INSERT INTO subscription_code_redemptions (code_id, user_id)"
-    );
-    const compteur = handler.indexOf("UPDATE subscription_codes");
-    expect(rachat).toBeGreaterThanOrEqual(0);
-    expect(compteur).toBeGreaterThan(rachat);
-    expect(handler).toContain("RETURNING id");
-    expect(handler).toContain("CodeAbonnementError");
-  });
-
-  it("ne pré-contrôle plus « déjà utilisé » avant la réservation", () => {
-    // Le pré-contrôle était exécuté hors transaction : deux requêtes
-    // concurrentes passaient toutes les deux.
-    expect(handler).not.toContain(
-      "SELECT id FROM subscription_code_redemptions"
-    );
-  });
-
-  it("journalise les codes d'environnement", () => {
-    expect(handler).toContain("envCodeLabel");
-    expect(handler).toContain("code_label");
-  });
-
-  it("aligne les clés API sur l'ID canonique", () => {
-    expect(handler).toMatch(
-      /UPDATE mprojects_api_keys SET plan = \$\{targetTier\}/
-    );
-    expect(handler).toMatch(
-      /WHERE user_id::text = \$\{canonicalUserId\}::text/
-    );
-  });
-});
-
 describe("Next — redeemUpgradeCodeForUser", () => {
   const source = read("lib/auth/server/plans.ts");
   const fn = source.slice(

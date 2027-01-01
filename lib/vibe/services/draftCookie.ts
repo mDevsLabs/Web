@@ -104,9 +104,13 @@ export function saveVibeDraft(input: {
         return;
       }
       if (i === candidates.length - 1) {
-        // Dernier recours : tronquer progressivement le texte pour tenir.
-        while (draft.text.length > 0) {
-          draft.text = draft.text.slice(0, Math.floor(draft.text.length * 0.8));
+        // BUG-66 : tronquer sur une frontière de point de code Unicode (Array.from)
+        // afin de ne jamais couper une paire de substitution UTF-16 (URIError).
+        const codePoints = Array.from(draft.text);
+        let len = codePoints.length;
+        while (len > 0) {
+          len = Math.floor(len * 0.8);
+          draft.text = codePoints.slice(0, len).join("");
           draft.truncated = true;
           encoded = encodeURIComponent(JSON.stringify(draft));
           if (encoded.length <= MAX_COOKIE_BYTES) {
